@@ -20,6 +20,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-02 · Claude · basic (새 앱), assets/my-apps.js, myeverse, teacher/index.html, privacy.html · (선생님 요청) MY Basic Test 기초 레벨 테스트 추가: 6개 영역(알파벳·파닉스·사이트워드·그림 어휘·문장 읽기·기초 문법) 적응형 진단, 세분 레벨(알파벳 단계·Pre-A1 하/중/상·A1 하/중/상), Lexile(BR)·AR, 교사 화면(대상 학생·결과·레벨별 명단·영역별 지도 그룹·분포·문항 분석·설정). `basic/supabase_basic.sql` 실행 필요. 앱 서랍 v=4. 남은 일: Teacher Hub(hub.js)·MY English Journey 기록 카드, 학생 설명서 · PR
 - 2026-11-26 · Claude · app · (학생 제보) 밝은 책 색 카드·상세·퀴즈 머리글 글자가 흰색이라 안 보이던 문제: 배경 밝기로 진한 글자(.light) 자동 적용(76권), v65 · 이 커밋
 - 2026-11-26 · Claude · metro · (학생 제보) 단어 쓰기에서 빈칸 형태(records·interested 등)를 오답 처리하던 문제: 빈칸 낱말·표제어·forms 모두 정답, 글자 수·힌트도 빈칸 기준, app.js?v=2 · 이 커밋
 - 2026-11-26 · Claude · AGENTS.md · (선생님 요청) `deploy.ps1` 사용 금지 규칙 추가, Antigravity에 전달 · 이 커밋
