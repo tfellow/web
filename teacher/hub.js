@@ -569,8 +569,10 @@ function matchC123() {
   }
   raw.forEach(c => {
     const nm = String(c.name || "");
-    const g = num(c.grade) || num((nm.match(/(\d)\s*학년/) || [])[1]) || num((nm.match(/^(\d)\s*-\s*\d+/) || [])[1]);
-    const cl = num((nm.match(/(\d+)\s*반/) || [])[1]) || num((nm.match(/^\d\s*-\s*(\d+)/) || [])[1]);
+    // "2026-1-3", "2026년 1학년 3반"처럼 앞에 붙은 연도는 떼고 읽어요
+    const cn = nm.trim().replace(/^\d{4}\s*(?:년\s*)?[-./_\s]?\s*/, "");
+    const g = num(c.grade) || num((cn.match(/(\d)\s*학년/) || [])[1]) || num((cn.match(/^(\d)\s*-\s*\d+/) || [])[1]);
+    const cl = num((cn.match(/(\d+)\s*반/) || [])[1]) || num((cn.match(/^\d\s*-\s*(\d+)/) || [])[1]);
     toList(c.students).forEach(s => {
       const p = byName.get(`${g}-${cl}-${String(s.name || "").trim()}`) || byKey.get(`${g}-${cl}-${num(s.number)}`);
       if (!p) { state.c123Unmatched.push(`${nm} ${s.number}번 ${s.name}`); return; }
@@ -1193,7 +1195,7 @@ function viewReward(pend, M) {
       <button class="btn gold" id="btnGrant">⭐ 선택한 학생에게 지급</button><button class="btn" id="btnSkip">지급하지 않고 넘기기</button></div>
       <div class="tbl-wrap"><table><thead><tr><th></th><th>학생</th><th>규칙</th><th>으쓱</th><th>MY Class 반</th></tr></thead><tbody>${pendRows}</tbody></table></div>`
       : `<div class="empty">${Object.values(state.hub.rules).some(r => r.on) ? "지금은 받을 학생이 없어요." : "켜진 규칙이 없어요. 위에서 규칙을 켜 보세요."}</div>`}
-    ${state.c123Unmatched?.length ? `<details class="note"><summary>MY Class 학생 중 명단과 못 맞춘 ${state.c123Unmatched.length}명</summary>${state.c123Unmatched.map(esc).join(", ")}<br>MY Class의 반 이름을 "1학년 3반"처럼, 학생 이름을 명단과 똑같이 맞추면 연결돼요.</details>` : ""}
+    ${state.c123Unmatched?.length ? `<details class="note"><summary>MY Class 학생 중 명단과 못 맞춘 ${state.c123Unmatched.length}명</summary>${state.c123Unmatched.map(esc).join(", ")}<br>MY Class의 반 이름을 "2026-1-3"이나 "1학년 3반"처럼, 학생 이름을 명단과 똑같이 맞추면 연결돼요.</details>` : ""}
   </div>
   ${Object.keys(state.hub.hidden || {}).length ? `<div class="card panel"><h2>🙈 숨긴 계정 <span class="small muted">${Object.keys(state.hub.hidden).length}개</span></h2>
     <p class="note">테스트 계정처럼 숨긴 계정은 표, 보상, 학생 페이지에서 빠져요.</p><ul class="feed">${Object.values(state.hub.hidden).map(e => { const p = state.people.get(e); return `<li><span class="t"></span><span class="ic">🙈</span><span><b>${esc(p?.name || "")}</b> ${esc(e)}</span><span><button class="btn sm" data-unhide="${esc(e)}">다시 보이기</button></span></li>`; }).join("")}</ul></div>` : ""}
