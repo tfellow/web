@@ -1,6 +1,7 @@
 /* MY Sentence Gym · 문장 체육관 — 공통 기능
  * 자료: ../textbook/data/<학년>-<단원>.js (YBM 박준언 중1·2 본문·In Context 대화) + data/grammar.js (Language 페이지 예문)
- * 기록: 이 기기 브라우저(localStorage)에만 저장. 로그인·서버 저장 없음.
+ * 기록: 학교 구글 계정으로 로그인 → 게임 한 판마다 Supabase sg_plays, 오답 노트·최고 기록은 sg_progress (server.js).
+ *       이 기기에도 계정별로(sg_wrong@이메일) 함께 저장해서 인터넷이 끊겨도 잃지 않아요.
  */
 (function () {
 "use strict";
@@ -17,6 +18,9 @@ const LS = SG.LS = {
   get(k, d) { try { const v = localStorage.getItem("sg_" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem("sg_" + k, JSON.stringify(v)); } catch (e) { } }
 };
+// 계정별 저장 이름 (같은 태블릿을 여러 학생이 써도 오답 노트가 섞이지 않게)
+SG.user = { email: "", uid: "", admin: false };
+const uk = SG.ukey = k => SG.user.email ? k + "@" + SG.user.email : k;
 // 비교용 정규화: 굽은 따옴표, 대소문자, 문장부호
 const plain = SG.plain = s => String(s).replace(/[’‘`]/g, "'").replace(/[“”]/g, '"');
 SG.normWord = w => plain(w).toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, "");
@@ -113,7 +117,9 @@ const registerSet = SG.registerSet = set => {
   });
   return set;
 };
-SG.sets = () => LS.get("sets", []).map(s => { const items = s.lines.map((l, i) => SG.ITEMS[`t-${s.id}-${i}`]).filter(Boolean); return { ...s, items }; });
+SG.serverSets = [];   // 선생님이 서버(sg_sets)에 올린 세트 — server.js 가 채워요
+SG.localSets = () => LS.get("sets", []);
+SG.sets = () => SG.serverSets.concat(SG.localSets()).map(s => { const items = s.lines.map((l, i) => SG.ITEMS[`t-${s.id}-${i}`]).filter(Boolean); return { ...s, items }; });
 
 /* ---------- 고른 범위의 문장 ---------- */
 SG.pickState = () => {
@@ -135,14 +141,15 @@ SG.rangeLabel = (p = SG.pickState()) => {
 
 /* ---------- 오답 노트·기록 ---------- */
 SG.note = {
-  all() { return LS.get("wrong", {}); },
-  add(it) { const w = this.all(); w[it.id] = { n: ((w[it.id] || {}).n || 0) + 1, t: Date.now() }; LS.set("wrong", w); },
-  remove(id) { const w = this.all(); delete w[id]; LS.set("wrong", w); },
+  all() { return LS.get(uk("wrong"), {}); },
+  set(w) { LS.set(uk("wrong"), w); SG.saveProgress && SG.saveProgress(); },
+  add(it) { const w = this.all(); w[it.id] = { n: ((w[it.id] || {}).n || 0) + 1, t: Date.now() }; this.set(w); },
+  remove(id) { const w = this.all(); if (!w[id]) return; delete w[id]; this.set(w); },
   items() { const w = this.all(); return Object.keys(w).map(id => SG.ITEMS[id]).filter(Boolean).sort((a, b) => w[b.id].t - w[a.id].t); }
 };
 SG.stats = {
-  all() { return LS.get("stats", {}); },
-  save(game, pct) { const s = this.all(); const x = s[game] || { plays: 0, best: 0 }; x.plays++; x.best = Math.max(x.best, pct); s[game] = x; LS.set("stats", s); }
+  all() { return LS.get(uk("stats"), {}); },
+  save(game, pct) { const s = this.all(); const x = s[game] || { plays: 0, best: 0 }; x.plays++; x.best = Math.max(x.best, pct); s[game] = x; LS.set(uk("stats"), s); SG.saveProgress && SG.saveProgress(); }
 };
 
 /* ---------- 세션 엔진: 틀린 문장은 끝에서 다시, 모두 통과해야 클리어 ---------- */
@@ -177,6 +184,9 @@ SG.runSession = (game, items, opts = {}) => {
   const finish = () => {
     const pct = S.total ? Math.round(S.firstOk / S.total * 100) : 0;
     SG.stats.save(game.id, pct);
+    const seen = new Set();
+    SG.record && SG.record({ game: game.id, review: S.review, n: S.total, ok: S.firstOk, ms: Date.now() - S.startedAt,
+      misses: S.misses.filter(it => it && !seen.has(it.id) && seen.add(it.id)).map(it => ({ id: it.id, en: it.en })) });
     const stars = pct >= 90 ? "⭐⭐⭐" : pct >= 70 ? "⭐⭐" : "⭐";
     const sec = Math.round((Date.now() - S.startedAt) / 1000);
     main.innerHTML = `<div class="card center finish">
@@ -364,6 +374,7 @@ SG.route = (force) => {
   if (page === "play" || page === "review-play") return SG.startGame(arg, page === "review-play");
   if (page === "review") return SG.pages.review();
   if (page === "sets") return SG.pages.sets();
+  if (page === "teacher") return SG.user.admin && SG.pages.teacher ? SG.pages.teacher() : (location.hash = "#/");
   return SG.pages.home();
 };
 window.addEventListener("hashchange", () => SG.route());
@@ -416,6 +427,7 @@ SG.boot = async () => {
   TTS.init();
   try { await SG.load(); }
   catch (e) { $("#main").innerHTML = `<div class="card center err">교과서 자료를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.</div>`; return; }
+  if (SG.auth && !(await SG.auth())) return;   // 로그인 (server.js) — 실패하면 그 화면에 머물러요
   $("#nav").classList.remove("hidden");
   SG.route();
 };

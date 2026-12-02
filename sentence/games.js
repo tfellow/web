@@ -102,6 +102,7 @@ G({
   page(pool) {
     const main = $("#main");
     let level = LS.get("blankLevel", 1), write = false;
+    const t0 = Date.now(); main._lastRec = "";
     const groups = ["r", "c", "gr", "t"].map(s => [s, pool.filter(it => it.src === s).sort((a, b) => a.unit === b.unit ? a.order - b.order : a.unit < b.unit ? -1 : 1)]).filter(g => g[1].length);
     if (!groups.length) { main.innerHTML = `<div class="card center">고른 범위에 문장이 없어요. <a href="#/">← 범위 바꾸기</a></div>`; return; }
     const LV = ["전체 보기", "① 문법 빈칸", "② 동사·핵심어 빈칸", "③ 첫 글자 힌트", "④ 통문장"];
@@ -142,7 +143,7 @@ G({
           return `${esc(t.pre)}<button class="blank" data-ans="${esc(ans)}">${face}</button>${esc(t.post)}`;
         }).join(" ");
       }
-      return `<div class="srow">${SG.ttsBar(it.en, true)}<div class="s-main"><div class="s-en">${spk}${body}</div><div class="s-ko muted ${showKo ? "" : "hidden"}">${esc(it.ko)}</div></div></div>`;
+      return `<div class="srow" data-sid="${esc(it.id)}">${SG.ttsBar(it.en, true)}<div class="s-main"><div class="s-en">${spk}${body}</div><div class="s-ko muted ${showKo ? "" : "hidden"}">${esc(it.ko)}</div></div></div>`;
     };
     /* 칸 하나 채점: 빈칸이면 null, 아니면 true/false */
     const gradeOne = x => {
@@ -158,6 +159,11 @@ G({
       let right = 0, total = 0, empty = 0;
       $$("#sheet input.fill, #sheet textarea.whole").forEach(x => { const r = gradeOne(x); if (r === null) empty++; else { total++; if (r) right++; } });
       SG.toast(total ? `쓴 ${total}개 중 ${right}개 정답${right === total ? " 🎉" : ""}${empty ? ` · 빈칸 ${empty}개 남음` : ""}` : "빈칸에 먼저 써 보세요", 2800);
+      if (total && SG.record && main._lastRec !== level + ":" + total + ":" + right && (main._lastRec = level + ":" + total + ":" + right)) { // 채점하기 = 기록 1판 (같은 결과로 다시 누르면 안 쌓여요)
+        const miss = [];
+        $$("#sheet .srow").forEach(r => { if (r.querySelector(".wrong")) { const it = SG.ITEMS[r.dataset.sid]; if (it) miss.push({ id: it.id, en: it.en }); } });
+        SG.record({ game: "blanks", n: total, ok: right, ms: Date.now() - t0, misses: miss.slice(0, 40) });
+      }
     };
     /* 엔터 → 채점하고 다음 칸으로, 다른 칸으로 넘어가면(change) 바로 채점 */
     const FILL = "#sheet input.fill, #sheet textarea.whole";

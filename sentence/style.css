@@ -198,3 +198,24 @@ textarea.whole { font-size: 16px; }
   .mbtn { font-size: 14px; padding: 8px; }
   .opt { font-size: 16px; min-width: 90px; }
 }
+
+/* ---------- 로그인 · 교사 화면 ---------- */
+.login { padding: 28px 18px; }
+#who:empty { display: none; }
+select { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; min-height: 40px; background: #fff; }
+.t-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.t-head h2, .t-head h3 { margin: 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.kpis > div { background: var(--navy-soft); border-radius: 14px; padding: 10px 12px; }
+.kpis span { display: block; font-size: 13px; color: var(--muted); }
+.kpis b { font-size: 22px; color: var(--navy); }
+.tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tt { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tt th, .tt td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tt th { background: var(--paper); color: var(--muted); font-weight: 700; position: sticky; top: 0; }
+.tt tr.dim td { color: var(--muted); }
+.tt tr.click { cursor: pointer; }
+.tt tr.click:hover td, .tt tr.sel td { background: var(--gold-soft); }
+.ubar { display: inline-block; width: 54px; height: 8px; background: var(--navy-soft); border-radius: 99px; overflow: hidden; margin-right: 6px; vertical-align: middle; }
+.ubar i { display: block; height: 100%; background: var(--ok); }
+.miss-top { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }

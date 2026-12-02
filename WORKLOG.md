@@ -20,6 +20,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-03 · Claude · sentence, teacher, me, myeverse, privacy.html · (선생님 요청) MY Sentence Gym에 학교 계정 로그인·서버 기록(sg_plays, sg_progress 오답 노트 동기화)·선생님 문장 세트 서버 저장/공개(sg_sets)·교사 화면 #/teacher(반·기간별 현황, 학생별 기록, 게임별, 많이 틀린 문장, CSV, 학교 밖 계정 설정) 추가. Teacher Hub sgym 칸(hub.js v=21)·교사 링크, MY English Journey 카드, 개인정보처리방침, 첫 페이지 카드 문구, 설명서 갱신. `sentence/supabase_sentence.sql` 실행됨 · 이 커밋
 - 2026-12-02 · Claude · teacher · (선생님 요청) 보상 지급 대기함 "MY Class에서 못 찾음" 수정: MY Class 반 이름 "2026-1-3"처럼 앞에 연도가 붙은 형태를 읽게 함 (hub.js v=20) · 35f70b0
 - 2026-12-02 · Claude · steps · (선생님 요청) 설명서 guide.html에서 선생님 안내 칸 뺌 · f4759d1
 - 2026-12-02 · Claude · steps (새 앱), basic, assets/my-apps.js, myeverse, teacher, me, privacy.html · (선생님 요청) MY Basic Steps 기초 영어 단계 학습 추가: 5단계 38유닛(알파벳·파닉스, 기초 어휘, 문장 기초, 문법 확장, 짧은 글 읽기·쓰기), 유닛 = 개념 → 연습 5 → 퀴즈 10(8개 통과), 단계 마무리 테스트, 오답노트, 기초 레벨 테스트(bt_attempts) 결과로 시작 유닛 자동 배정, 교사 화면(#/teacher), 설명서. 기초 테스트 결과 화면에 학습 앱 버튼(basic app.js v=2). Teacher Hub(hub.js v=19)·MY English Journey에 기초 테스트·기초 학습 칸 추가, 앱 서랍 v=5, 자료 수(basic-steps) 집계 추가. `steps/supabase_steps.sql` 실행 필요 · PR

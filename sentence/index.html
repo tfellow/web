@@ -7,7 +7,9 @@
 <meta name="description" content="교과서 본문·대화·문법 예문으로 하는 문장 단위 영어 게임 — MYeVerse">
 <link rel="icon" href="../assets/myeverse/logo.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 </head>
 <body>
 <header class="top">
@@ -17,19 +19,23 @@
   </a>
   <div class="top-actions">
     <a class="btn sm" href="guide.html" target="_blank" rel="noopener">📖 설명서</a>
+    <span id="who" class="top-actions"></span>
   </div>
 </header>
 <nav class="nav hidden" id="nav">
   <a href="#/" data-r="">🏠 게임</a>
   <a href="#/review" data-r="review">📕 오답 노트</a>
   <a href="#/sets" data-r="sets">📝 내 문장 세트</a>
+  <a href="#/teacher" data-r="teacher" class="hidden">👩‍🏫 교사</a>
 </nav>
 <main id="main"><div class="card center muted">교과서 문장을 불러오는 중…</div></main>
 <div id="toast" class="toast hidden"></div>
 <script src="data/grammar.js?v=1"></script>
-<script src="core.js?v=1"></script>
-<script src="games.js?v=2"></script>
-<script src="pages.js?v=1"></script>
+<script src="core.js?v=2"></script>
+<script src="games.js?v=3"></script>
+<script src="pages.js?v=2"></script>
+<script src="server.js?v=1"></script>
+<script src="teacher.js?v=1"></script>
 <script>SG.boot();</script>
 <script src="../assets/my-apps.js?v=5" defer data-hide-hash="^#/(play|review-play)"></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
