@@ -16,7 +16,8 @@
     'history': [['전시실', '개', ['rooms']], q],
     'quiz-show': [['작품', '개', ['works']], q],
     'brain-up': [['문제', '개', ['questions']]],
-    'quiz-queens': [['기본 문제', '개', ['questions']]]
+    'quiz-queens': [['기본 문제', '개', ['questions']]],
+    'basic-steps': [['유닛', '개', ['units']], q]
   };
   const DAYS = 7;
   const total = (data, keys) => {

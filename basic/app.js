@@ -252,7 +252,7 @@
     if (last) {
       var R = last.result;
       html += '<div class="card"><h2>내 최근 결과 <span class="small muted">' + fmtDate(last.finished_at) + "</span></h2>" + miniSummary(R) +
-        '<div class="row-btns"><a class="btn gold" href="#/result/' + last.id + '">📄 결과 보고서 보기</a></div></div>';
+        '<div class="row-btns"><a class="btn gold" href="#/result/' + last.id + '">📄 결과 보고서 보기</a><a class="btn navy" href="../steps/">🪜 MY Basic Steps로 공부하기</a></div></div>';
     }
     if (state.mine.length > 1) html += '<div class="card"><h2>📈 나의 성장 기록</h2>' + growth(state.mine) + "</div>";
     $("#main").innerHTML = html;
@@ -429,6 +429,7 @@
       strandBars(R.strands) +
       (focus ? '<div class="focus"><b>👉 가장 먼저 연습할 것: ' + esc(focus.ico + " " + focus.name) + "</b><p>" + esc(STRAND_TIP[focus.id]) + "</p></div>" : '<div class="focus ok"><b>🎉 6개 영역을 모두 숙달했어요!</b><p>' + esc(info.next) + "</p></div>") +
       '<p class="next"><b>다음 단계로 가려면</b> ' + esc(info.next) + "</p></div>" +
+      (meta.back ? "" : '<div class="card no-print"><h2>🪜 이 결과로 기초 공부 시작하기</h2><p class="muted small">MY Basic Steps가 이 결과에 맞는 유닛부터 시작하게 해 줘요. 유닛마다 개념 → 연습 → 퀴즈 10문항으로 한 계단씩 올라가요.</p><div class="row-btns"><a class="btn navy big" href="../steps/">▶ MY Basic Steps로 공부하기</a></div></div>') +
       '<div class="card" id="recs"><h2>📕 지금 읽기 좋은 책</h2><p class="muted small">MY Reading Passport의 Pre-A1·A1 책 중에서 골랐어요.</p><div id="recList" class="recs muted">불러오는 중…</div></div>' +
       '<div class="card no-print"><div class="row-btns">' +
       (R.level === "A2" || R.level === "A1H" ? '<a class="btn gold" href="../level/">🧭 MY Level Test 보러 가기</a>' : "") +

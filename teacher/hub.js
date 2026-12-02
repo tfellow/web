@@ -33,6 +33,8 @@ const APPS = [
   { id: "writing", name: "영작문", icon: "✍️", src: "sb", url: "../writing1/" },
   { id: "speaking", name: "말하기", icon: "🎤", src: "sb", url: "../speaking/" },
   { id: "level", name: "레벨 테스트", icon: "🧭", src: "sb", url: "../level/" },
+  { id: "basic", name: "기초 테스트", icon: "🌱", src: "sb", url: "../basic/" },
+  { id: "steps", name: "기초 학습", icon: "🪜", src: "sb", url: "../steps/" },
   { id: "history", name: "역사 박물관", icon: "🏛️", src: "sb", url: "../history/" },
   { id: "myarcade", name: "English Arcade", icon: "🎮", src: "sb", url: "../my-english-arcade/" },
   { id: "wordrush", name: "Word Rush", icon: "🏁", src: "sb", url: "../wordrush/" },
@@ -42,7 +44,7 @@ const APPS = [
 ];
 const APP = Object.fromEntries(APPS.map(a => [a.id, a]));
 const SOURCES = {
-  sb: { name: "Supabase", desc: "독서 여권 · 지식 여권 · 리딩 메트로 · 문법 · 단어숲 · Cloze · 영작문 · Quiz Queens · Brain Up · 말하기 · 레벨 테스트 · 역사 박물관 · English Arcade · Word Rush · Word Arcade · 학생 명단" },
+  sb: { name: "Supabase", desc: "독서 여권 · 지식 여권 · 리딩 메트로 · 문법 · 단어숲 · Cloze · 영작문 · Quiz Queens · Brain Up · 말하기 · 레벨 테스트 · 기초 테스트 · 기초 학습 · 역사 박물관 · English Arcade · Word Rush · Word Arcade · 학생 명단" },
   fk: { name: "Firebase (Kahoot)", desc: "Kahoot · MY Class · 보상" },
 };
 
@@ -236,7 +238,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "history", "myarcade", "wordrush", "warcade"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "history", "myarcade", "wordrush", "warcade"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -302,6 +304,23 @@ async function sbLoad() {
     const rows = await sbAll(() => c.from("lt_attempts").select("email,finished_at,overall_cefr,overall_sub,vocab_size,lexile,ar"));
     rows.forEach(a => addEvent({ e: a.email, a: "level", t: toMs(a.finished_at), k: "test", title: "레벨 테스트", cefr: a.overall_cefr, sub: a.overall_sub, lex: a.lexile, ar: a.ar, vsize: a.vocab_size }));
   } catch (e) { if (!/lt_attempts|schema cache|does not exist|42P01|PGRST205/i.test((e.message || "") + (e.code || ""))) warn("레벨 테스트", e); }
+
+  try { // MY Basic Test (기초 레벨 테스트) — 표가 아직 없으면 조용히 넘어가요
+    const rows = await sbAll(() => c.from("bt_attempts").select("email,finished_at,level,lexile,ar,result"));
+    rows.forEach(a => addEvent({ e: a.email, a: "basic", t: toMs(a.finished_at), k: "test", title: "기초 레벨 테스트", lvl: a.level, label: a.result?.label || a.level, lex: a.lexile, ar: a.ar }));
+  } catch (e) { if (!/bt_attempts|schema cache|does not exist|42P01|PGRST205/i.test((e.message || "") + (e.code || ""))) warn("기초 테스트", e); }
+
+  try { // MY Basic Steps (기초 단계 학습) — 학생 1명 = 1행. 퀴즈·마무리 테스트 응시 기록(log) 1개 = 이벤트 1개
+    const rows = await sbAll(() => c.from("bs_progress").select("email,data,updated_at"));
+    rows.forEach(r => {
+      const d = r.data || {}, units = d.units || {}, email = low(r.email);
+      if (!person(email)) return;
+      const passed = Object.values(units).filter(u => u && u.passed).length;
+      const tests = Object.keys(d.st || {}).filter(k => d.st[k] && d.st[k].passed).length;
+      state.snap.steps.set(email, { passed, tests, start: d.start || "", wrong: Object.keys(d.wrong || {}).length, last: toMs(r.updated_at) });
+      (d.log || []).forEach(g => addEvent({ e: email, a: "steps", t: num(g.t), k: String(g.u).startsWith("T") ? "stage" : "unit", title: String(g.u).startsWith("T") ? String(g.u).slice(1) + "단계 마무리 테스트" : "유닛 " + g.u + " 퀴즈", unit: g.u, s: num(g.s), n: 10, p: num(g.s) * 10 }));
+    });
+  } catch (e) { if (!/bs_progress|schema cache|does not exist|42P01|PGRST205/i.test((e.message || "") + (e.code || ""))) warn("기초 학습", e); }
 
   try { // MY Brain Up (랜덤 상식 퀴즈) — 학생×날짜 합계 1줄 = 이벤트 1개 (그날 정오, 한국 시간)
     const rows = await sbAll(() => c.from("bu_daily").select("*"));
@@ -720,6 +739,18 @@ function cell(id, email, x) {
       const l = all.slice().sort((a, b) => b.t - a.t)[0];
       return { main: l.lex ?? 0, on, html: `<span class="m">${lvTxt(l)}</span><span class="sub">${lexTxt(l.lex)} · 단어 ${num(l.vsize).toLocaleString()}${all.length > 1 ? " · " + all.length + "회" : ""}</span>`, csv: `${lvTxt(l)} / ${lexTxt(l.lex)} / AR ${l.ar ?? ""} / 단어 ${l.vsize ?? ""}` };
     }
+    case "basic": { // 기초 테스트도 기간과 상관없이 가장 최근 결과를 보여 줘요
+      const all = evsOf(email).filter(e => e.a === "basic");
+      if (!all.length) return none;
+      const l = all.slice().sort((a, b) => b.t - a.t)[0];
+      return { main: l.lex ?? 0, on, html: `<span class="m">${esc(l.label || "")}</span><span class="sub">${lexTxt(l.lex)}${l.ar != null ? " · AR " + l.ar : ""}${all.length > 1 ? " · " + all.length + "회" : ""}</span>`, csv: `${l.label || ""} / ${lexTxt(l.lex)} / AR ${l.ar ?? ""}` };
+    }
+    case "steps": { // 통과 유닛은 누적, 응시·평균은 고른 기간
+      const g = state.snap.steps.get(email);
+      if (!g) return none;
+      const a = s ? avg(s.ps) : null;
+      return { main: g.passed, on, html: `<span class="m">🪜 ${g.passed}유닛 통과</span><span class="sub">${s ? s.n + "번 응시" + (a != null ? " · " + Math.round(a) + "%" : "") : fmtWhen(g.last)}${g.tests ? " · 마무리 " + g.tests + "단계" : ""}</span>`, csv: `통과 ${g.passed}유닛 / 마무리 ${g.tests}단계 / 응시 ${s ? s.n : 0} / 평균 ${a != null ? Math.round(a) + "%" : ""} / 오답 ${g.wrong}` };
+    }
     case "c123": {
       const c = state.snap.c123.get(email); if (!c) return none;
       return { main: c.e, on: false, html: `<span class="m">⭐${c.e}</span><span class="sub">🌧️${c.m}</span>`, csv: `으쓱 ${c.e} / 머쓱 ${c.m}` };
@@ -886,6 +917,8 @@ function studentSummary(p, Mall, Mweek) {
     if (id === "history") Object.assign(apps[id], { puzzles: sum("puzzles"), mastered: sum("mastered") });
   }
   const lt = items("level").slice().sort((a, b) => b.t - a.t); if (lt.length) apps.level = { n: lt.length, cefr: lt[0].cefr, sub: lt[0].sub, lex: lt[0].lex, ar: lt[0].ar, vsize: lt[0].vsize, last: lt[0].t };
+  const bt = items("basic").slice().sort((a, b) => b.t - a.t); if (bt.length) apps.basic = { n: bt.length, level: bt[0].lvl, label: bt[0].label, lex: bt[0].lex, ar: bt[0].ar, last: bt[0].t };
+  const bs = state.snap.steps.get(p.email), bsi = items("steps"); if (bs) apps.steps = { passed: bs.passed, tests: bs.tests, start: bs.start, wrong: bs.wrong, tries: bsi.length, avg: bsi.length ? Math.round(avg(bsi.map(e => num(e.p)))) : null, last: bs.last };
   const kh = items("kahoot"); if (kh.length) { const k = kahootStats(kh); apps.kahoot = { live: k.live, hw: k.hw, acc: k.acc != null ? Math.round(k.acc) : null, top3: k.top3, top10: k.top10, best: k.best, last: last("kahoot") }; }
   const c = state.snap.c123.get(p.email); if (c) apps.c123 = { e: c.e, m: c.m };
   const week = {}; APPS.forEach(a => { if (isActive(w, a.id)) week[a.id] = a.id === "grammar" ? (w.apps.grammar.attempts || w.apps.grammar.n) : a.id === "brainup" ? buStats(w.apps.brainup.items).n : a.id === "sentence2" ? w.apps.sentence2.items.reduce((t, e) => t + num(e.n), 0) : (w.apps[a.id].n || 1); });
@@ -962,7 +995,7 @@ function renderConn() {
   });
   box.querySelectorAll("[data-out]").forEach(b => b.onclick = async () => {
     const id = b.dataset.out;
-    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "history", "myarcade", "wordrush", "warcade"]); renderConn(); render(); }
+    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "history", "myarcade", "wordrush", "warcade"]); renderConn(); render(); }
     else fbSignOut(id);
   });
 }
@@ -1099,6 +1132,8 @@ function evValue(ev) {
   if (ev.a === "history") return ev.n ? `🏛️ ${ev.s}/${ev.n}` : "🏛️ 관람";
   if (ev.a === "brainup") return `🧠 ${ev.s}/${ev.n} · +${ev.pts}점`;
   if (ev.a === "level") return `🧭 ${lvTxt(ev)} · ${lexTxt(ev.lex)}`;
+  if (ev.a === "basic") return `🌱 ${ev.label || ""} · ${lexTxt(ev.lex)}`;
+  if (ev.a === "steps") return `🪜 ${ev.s}/10${ev.s >= 8 ? " 통과" : ""}`;
   if (ev.a === "writing") return `${ev.s}점${ev.cefr ? " · " + ev.cefr : ""}`;
   if (ev.k === "live") return `${ev.p}% · ${ev.rank}/${ev.of}등`;
   if (ev.n) return `${ev.s}/${ev.n}`;

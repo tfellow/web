@@ -52,7 +52,12 @@ const COUNTERS = {
     const works = JSON.parse(m[1]);
     return { works: works.length, questions: sum(works, w => w.questions.length) };
   },
-  'quiz-queens': r => ({ questions: run(r('quiz/questions.js'), 'DEFAULT_QUESTIONS').length })
+  'quiz-queens': r => ({ questions: run(r('quiz/questions.js'), 'DEFAULT_QUESTIONS').length }),
+  'basic-steps': r => {
+    // 연습·퀴즈 문항 + 2단계 낱말로 만드는 문항(낱말마다 1개로 셈)
+    const units = run(r('steps/content.js'), 'BL_CONTENT').stages.filter(s => s.ready).flatMap(s => s.units);
+    return { units: units.length, questions: sum(units, u => (u.practice || []).length + (u.quiz || []).length + (u.sent || []).length + (u.words || []).length) };
+  }
 };
 
 function countFiles(ref) {
