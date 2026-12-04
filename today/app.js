@@ -227,8 +227,8 @@
     synth.cancel();
     const utterance = new SpeechSynthesisUtterance(value);
     utterance.lang = "en-US";
-    utterance.rate = 0.9;
-    const voice = bestVoice(synth.getVoices());
+    utterance.rate = voicePrefs().rate;
+    const voice = chosenVoice();
     if (voice) utterance.voice = voice;
     synth.speak(utterance);
   }
@@ -516,6 +516,52 @@
       // 현재 화면에서는 선택을 유지해요.
     }
   });
+
+  // ---------- 음성 고르기 (이 기기에 기억) ----------
+  function voicePrefs() {
+    try { return Object.assign({ uri: "", rate: 0.9 }, JSON.parse(localStorage.getItem("td_voice") || "{}")); }
+    catch { return { uri: "", rate: 0.9 }; }
+  }
+  function saveVoicePrefs(p) { try { localStorage.setItem("td_voice", JSON.stringify(p)); } catch { /* 화면에서만 유지 */ } }
+  function englishVoices() {
+    return window.speechSynthesis.getVoices().filter((v) => /^en([-_]|$)/i.test(v.lang || ""));
+  }
+  function chosenVoice() {
+    const list = window.speechSynthesis.getVoices(), uri = voicePrefs().uri;
+    return (uri && list.find((v) => v.voiceURI === uri)) || bestVoice(list);
+  }
+  function drawVoicePanel() {
+    const panel = $("voicePanel");
+    if (!panel || panel.hidden) return;
+    const p = voicePrefs(), list = englishVoices(), auto = bestVoice(window.speechSynthesis.getVoices());
+    const opt = (v) => `<option value="${escapeHtml(v.voiceURI)}"${v.voiceURI === p.uri ? " selected" : ""}>${escapeHtml(v.name)} (${escapeHtml(v.lang)})${v === auto ? " ★" : ""}</option>`;
+    panel.innerHTML = list.length
+      ? `<label class="voice-row"><span>음성 <small>Voice</small></span>
+          <select id="voiceSel"><option value="">자동 (추천${auto ? ": " + escapeHtml(auto.name) : ""})</option>${list.map(opt).join("")}</select></label>
+         <label class="voice-row"><span>빠르기 <small>Speed</small></span>
+          <select id="voiceRate">${[[0.7, "아주 느리게"], [0.8, "느리게"], [0.9, "보통"], [1, "빠르게"]].map(([r, l]) => `<option value="${r}"${r === p.rate ? " selected" : ""}>${l}</option>`).join("")}</select></label>
+         <div class="voice-row"><button type="button" id="voiceTry">▶ 들어 보기</button><button type="button" id="voiceClose">닫기</button></div>
+         <p class="voice-note">이 기기에 있는 영어 음성이에요. ★ 표시가 자동으로 고른 음성이고, 고른 음성은 이 기기에 기억돼요.</p>`
+      : `<p class="voice-note">이 기기에는 영어 음성이 없어요. 기기 설정의 "텍스트 음성 변환"에서 영어 음성을 설치해 주세요.</p><button type="button" id="voiceClose">닫기</button>`;
+    const sel = $("voiceSel"), rate = $("voiceRate");
+    if (sel) sel.onchange = () => { const q = voicePrefs(); q.uri = sel.value; saveVoicePrefs(q); };
+    if (rate) rate.onchange = () => { const q = voicePrefs(); q.rate = Number(rate.value); saveVoicePrefs(q); };
+    if ($("voiceTry")) $("voiceTry").onclick = () => speak("Hello! This is your English voice for MY Today.");
+    $("voiceClose").onclick = () => { panel.hidden = true; $("voiceBtn").setAttribute("aria-expanded", "false"); };
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  if (speechAvailable && $("voiceBtn")) {
+    $("voiceBtn").hidden = false;
+    $("voiceBtn").addEventListener("click", () => {
+      const panel = $("voicePanel");
+      panel.hidden = !panel.hidden;
+      $("voiceBtn").setAttribute("aria-expanded", String(!panel.hidden));
+      drawVoicePanel();
+    });
+    window.speechSynthesis.addEventListener?.("voiceschanged", drawVoicePanel);
+  }
 
   window.addEventListener("hashchange", route);
   applyGlobalKorean();
