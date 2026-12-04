@@ -204,13 +204,31 @@
     return node;
   }
 
+  // 기기에 있는 영어 음성 중 가장 자연스러운 것을 골라요 (자연 음성 > 구글 > 온라인 > 그 밖의 미국 영어)
+  function bestVoice(list) {
+    const score = (v) => {
+      const n = v.name || "", l = (v.lang || "").replace("_", "-");
+      if (!/^en(-|$)/i.test(l)) return -1;
+      let s = /^en-US$/i.test(l) ? 20 : /^en-(GB|AU|CA)$/i.test(l) ? 10 : 5;
+      if (/natural|neural/i.test(n)) s += 100;                    // Edge·Windows 자연 음성 (Aria, Jenny, Ava…)
+      if (/google/i.test(n)) s += 60;                             // Chrome의 Google US English
+      if (/enhanced|premium|siri/i.test(n)) s += 60;               // iPhone·Mac 고급 음성
+      if (/samantha|ava|allison|aria|jenny|guy|zira/i.test(n)) s += 15;
+      if (v.localService === false) s += 10;                      // 온라인 음성이 대체로 더 자연스러워요
+      if (/david|mark|espeak|compact/i.test(n)) s -= 20;           // 기계음 같은 옛 음성
+      return s;
+    };
+    return list.map((v) => [score(v), v]).filter(([s]) => s >= 0).sort((a, b) => b[0] - a[0])[0]?.[1] || null;
+  }
+  if ("speechSynthesis" in window) speechSynthesis.getVoices();  // 음성 목록을 미리 불러요
+
   function speak(value) {
     const synth = window.speechSynthesis;
     synth.cancel();
     const utterance = new SpeechSynthesisUtterance(value);
     utterance.lang = "en-US";
     utterance.rate = 0.9;
-    const voice = synth.getVoices().find((item) => /^en[-_]US$/i.test(item.lang));
+    const voice = bestVoice(synth.getVoices());
     if (voice) utterance.voice = voice;
     synth.speak(utterance);
   }
