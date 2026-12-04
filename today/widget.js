@@ -15,7 +15,7 @@
     ".mvt-word{font-weight:800;color:#5644cb}.mvt-go{font-weight:800;color:#5644cb;white-space:nowrap;font-size:14px}" +
     "@media(max-width:720px){.mvt{grid-template-columns:1fr;padding:14px 16px;gap:8px}.mvt-items{font-size:14px}}";
   document.head.appendChild(css);
-  fetch(base + "data/" + mm + ".json?v=1").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+  fetch(base + "data/" + mm + ".json?v=2").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     var x = d && d[mm + "-" + dd];
     if (!x) return;
     var h = x.history && x.history[0], w = x.word;

@@ -132,7 +132,7 @@ function stampMonth() {
 let monthCache = {};
 async function monthData(day) {
   const mm = day.slice(5, 7);
-  if (!monthCache[mm]) monthCache[mm] = fetch(`data/${mm}.json?v=${TD.dataV || 1}`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  if (!monthCache[mm]) monthCache[mm] = fetch(`data/${mm}.json?v=${TD.dataV || 2}`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   return monthCache[mm];
 }
 let Q = null;  // { day, items, i, picks, done, saved }

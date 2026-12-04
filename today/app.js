@@ -93,7 +93,7 @@
 
   function getMonth(month) {
     if (!monthCache.has(month)) {
-      const request = fetch(`data/${month}.json?v=1`).then((response) => {
+      const request = fetch(`data/${month}.json?v=2`).then((response) => {
         if (response.status === 404) return {};
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json();
