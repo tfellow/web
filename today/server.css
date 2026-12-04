@@ -1,0 +1,63 @@
+/* MY Today · 퀴즈 · 학교 일정 · 교사 화면 (server.js) */
+.hidden { display: none !important; }
+.td-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; background: #5644cb; color: #fff; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
+.td-btn.sm { min-height: 36px; padding: 6px 14px; font-size: .9rem; }
+.td-btn.danger { background: #e5484d; }
+.td-btn:hover { filter: brightness(1.08); }
+.td-card .muted, .td-tview .muted { color: #6b6590; }
+.td-card .small, .td-tview .small { font-size: .88rem; }
+.td-card .err, .td-tview .err { color: #c62828; font-weight: 700; }
+.td-qhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.td-qhead h2 { margin: 0; }
+.td-qhead small, .td-sub small { font-size: .8em; font-weight: 600; color: #6b6590; }
+.td-streak { background: #fff1d6; color: #9a5b00; border-radius: 999px; padding: 4px 12px; font-weight: 800; }
+.td-gsi { display: flex; justify-content: center; margin: 10px 0 4px; }
+.td-q { margin-top: 10px; }
+.td-qn { font-weight: 800; color: #5644cb; }
+.td-qtext { font-size: 1.15rem; font-weight: 700; line-height: 1.5; margin: 6px 0 12px; }
+.td-choices { display: grid; gap: 10px; }
+.td-choice { min-height: 52px; text-align: left; padding: 10px 16px; border: 2px solid #d8d0ff; border-radius: 14px; background: #fff; font: inherit; font-size: 1.05rem; cursor: pointer; color: #1d1640; }
+.td-choice:hover:not(:disabled) { border-color: #5644cb; background: #f6f4ff; }
+.td-choice.right { border-color: #3aa34a; background: #e5f8d4; font-weight: 800; }
+.td-choice.wrong { border-color: #e5484d; background: #ffe5e5; }
+.td-result { font-size: 1.3rem; margin: 10px 0; }
+.td-review { padding-left: 1.3em; line-height: 1.5; }
+.td-review li { margin: 6px 0; }
+.td-review li.ok::marker { color: #3aa34a; }
+.td-review li.no::marker { color: #e5484d; }
+.td-review li.no b { color: #c62828; }
+.td-saved { color: #2e7d32; font-weight: 700; }
+.td-stamps { margin-top: 12px; max-width: 360px; }
+.td-dow, .td-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.td-dow b { font-size: .75rem; color: #6b6590; }
+.td-grid span { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: .85rem; color: #9b96b8; }
+.td-grid span.done { background: #d8d0ff; color: #1d1640; }
+.td-grid span.full { background: #c2ec91; }
+.td-grid span.today { outline: 2px dashed #5644cb; color: #5644cb; font-weight: 800; }
+#school select, .td-form input, .td-form select { min-height: 40px; border: 1px solid #cfc8f0; border-radius: 10px; padding: 6px 10px; font: inherit; background: #fff; }
+.td-events { list-style: none; padding: 0; margin: 8px 0; }
+.td-events li { padding: 8px 0; border-bottom: 1px solid #eee9ff; line-height: 1.5; }
+.td-events.today li { background: #fff8e1; border-radius: 10px; padding: 8px 10px; border: 0; margin-bottom: 6px; }
+.td-dday { display: inline-block; min-width: 58px; text-align: center; background: #5644cb; color: #fff; border-radius: 8px; padding: 1px 6px; font-size: .8rem; font-weight: 800; margin-right: 6px; }
+.td-edate { color: #6b6590; font-size: .9rem; }
+.td-tag { background: #c2ec91; border-radius: 6px; padding: 0 6px; font-size: .8rem; }
+.td-sub { margin: 18px 0 6px; font-size: 1.05rem; }
+/* 교사 화면 */
+body.td-teacher main:not(#tdTeacher), body.td-teacher .datebar, body.td-teacher #dateBar { display: none !important; }
+.td-tview { max-width: 980px; margin: 16px auto; padding: 0 12px; }
+.td-tview .td-card { background: #fff; border-radius: 20px; padding: 18px; box-shadow: 0 4px 18px rgba(86,68,203,.08); }
+.td-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+.td-tab { min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 2px solid #d8d0ff; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.td-tab.on { background: #5644cb; color: #fff; border-color: #5644cb; }
+.td-form { display: grid; gap: 10px; background: #f6f4ff; border-radius: 16px; padding: 14px; }
+.td-form h3 { margin: 0; }
+.td-form label { display: grid; gap: 4px; font-weight: 700; font-size: .92rem; }
+.td-check { display: flex !important; align-items: center; gap: 8px; font-weight: 700; }
+.td-check input { width: 22px; height: 22px; }
+.td-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.td-table th, .td-table td { padding: 8px 6px; border-bottom: 1px solid #eee9ff; text-align: left; vertical-align: top; }
+.td-table th { background: #f6f4ff; }
+.td-table tr.past { opacity: .55; }
+.td-tview { overflow-x: auto; }
+#tdToast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 30px); background: #1d1640; color: #fff; padding: 10px 18px; border-radius: 999px; opacity: 0; transition: .25s; z-index: 99; max-width: 90vw; text-align: center; pointer-events: none; }
+#tdToast.on { opacity: 1; transform: translate(-50%, 0); }

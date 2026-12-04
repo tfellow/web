@@ -1,0 +1,139 @@
+:root {
+  --primary: #5644cb;
+  --lavender: #d8d0ff;
+  --lime: #c2ec91;
+  --paper: #fff;
+  --background: #f6f4ff;
+  --ink: #1d1640;
+  --muted: #5d5576;
+  --line: #e5dffc;
+  font: 100%/1.55 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--background);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+a { color: var(--primary); text-underline-offset: .17em; }
+
+[hidden], .hidden { display: none !important; }
+.ko { display: none; }
+body.show-ko .ko,
+.card[data-ko="true"] .ko,
+.ko.control-label { display: revert; }
+.card[data-ko="false"] .ko { display: none; }
+
+.site-header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner, main {
+  width: min(100% - 2rem, 53rem);
+  margin-inline: auto;
+}
+
+.header-inner, .brand, .account {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.header-inner {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-block: .75rem;
+}
+
+.brand h1 { font-size: 1.65rem; line-height: 1.1; }
+.brand p, .date-heading p { color: var(--muted); }
+.account { flex-wrap: wrap; }
+#teacherLink { display: inline-grid; min-height: 44px; place-items: center; padding-inline: .75rem; }
+
+main { padding-block: 1rem 3rem; }
+
+.date-card, .card {
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.date-card { background: var(--lavender); }
+.date-heading { margin-bottom: .9rem; }
+.date-heading h2 { font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.15; }
+
+.date-controls, .card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+button, input[type="date"] {
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid #aba0e9;
+  border-radius: .7rem;
+  padding: .45rem .7rem;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+}
+
+button { cursor: pointer; font-weight: 650; touch-action: manipulation; }
+button:disabled { cursor: default; opacity: .55; }
+button[aria-pressed="true"], #today[aria-current="date"] {
+  color: white;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
+.status { margin-top: .75rem; color: var(--muted); }
+.status:empty { margin: 0; }
+
+.card-flow { display: grid; gap: .9rem; }
+.card-flow:not(:empty), #quiz:not(:empty), #school:not(:empty) { margin-top: .9rem; }
+
+.card {
+  background: var(--paper);
+  overflow-wrap: anywhere;
+  box-shadow: 0 3px 10px rgb(29 22 64 / .045);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .45rem .75rem;
+  margin-bottom: .6rem;
+}
+
+.card-header h2 { font-size: clamp(1.15rem, 3vw, 1.4rem); line-height: 1.25; }
+.card-actions button { padding-inline: .45rem; }
+.card-body { font-size: clamp(1.125rem, 2.8vw, 1.3rem); }
+.card-body p + p { margin-top: .35rem; }
+.card-body .ko { color: var(--muted); font-size: .95em; }
+.lead { font-weight: 750; }
+.word { font-size: 1.65em; font-weight: 800; line-height: 1.15; }
+.meta { color: var(--muted); font-size: .85em; }
+
+.records { list-style: none; padding: 0; margin: 0; }
+.records li + li { border-top: 1px solid var(--line); margin-top: .7rem; padding-top: .7rem; }
+.badge, mark { background: var(--lime); color: var(--ink); border-radius: .35em; padding-inline: .25em; }
+.badge { display: inline-block; font-size: .8em; font-weight: 800; margin-bottom: .25rem; }
+.source { display: inline-flex; min-height: 44px; align-items: center; font-size: .8em; }
+.answer-button { margin-top: .65rem; }
+.answer { margin-top: .55rem; border-left: 4px solid var(--lime); padding-left: .65rem; }
+
+@media (max-width: 360px) {
+  .header-inner, main { width: calc(100% - 1rem); }
+  .date-controls button { padding-inline: .45rem; }
+}
+
+.guide-link { display: inline-grid; min-height: 44px; place-items: center; padding-inline: .5rem; font-size: .9rem; }
+.brand .sub, .date-heading .sub { color: var(--muted); }

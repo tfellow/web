@@ -7,7 +7,7 @@
 작업을 시작할 때 한 줄 적고, 끝나면 지워요. 다른 AI가 같은 폴더를 작업 중이면 끝날 때까지 기다리거나 선생님께 물어봐요.
 형식: `- 폴더 · AI · 시작 시각 · 하는 일`
 
-- (없음)
+- today/data · Claude · 2026-12-05 · MY Today 1~11월 내용 생성·사실 확인 중 (12월분만 올라감)
 
 ## 요청 (다른 담당에게 부탁할 일)
 
@@ -20,6 +20,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-05 · Claude · today (새 앱), myeverse, assets/my-apps.js, teacher, me, privacy.html, 앱 index.html들(my-apps.js v=6) · (선생님 요청) MY Today 오늘의 영어: 날짜별 명언·속담·이날의 역사·오늘 태어난 사람·기념일·24절기·단어·관용어·질문·재미있는 사실·수수께끼(쉬운 영어, 한국어는 버튼), 어제/오늘/내일·날짜 고르기, 오늘의 퀴즈 3문항(로그인, 한국 시간 오늘만 기록, td_quiz), 학교 일정(td_events, 교사 #/teacher), 첫 페이지 오늘 카드(today/widget.js)·앱 카드, Teacher Hub today 칸·보상 규칙(hub.js v=22), MY English Journey 카드, 설명서. 내용: Gemini 초안 → check.js → Antigravity 사실 확인 → Codex 수정, 화면 초안 Codex. 12월분만 올림. `today/supabase_today.sql` 실행됨 · 이 커밋
 - 2026-12-03 · Claude · sentence, teacher, me, myeverse, privacy.html · (선생님 요청) MY Sentence Gym에 학교 계정 로그인·서버 기록(sg_plays, sg_progress 오답 노트 동기화)·선생님 문장 세트 서버 저장/공개(sg_sets)·교사 화면 #/teacher(반·기간별 현황, 학생별 기록, 게임별, 많이 틀린 문장, CSV, 학교 밖 계정 설정) 추가. Teacher Hub sgym 칸(hub.js v=21)·교사 링크, MY English Journey 카드, 개인정보처리방침, 첫 페이지 카드 문구, 설명서 갱신. `sentence/supabase_sentence.sql` 실행됨 · 이 커밋
 - 2026-12-02 · Claude · teacher · (선생님 요청) 보상 지급 대기함 "MY Class에서 못 찾음" 수정: MY Class 반 이름 "2026-1-3"처럼 앞에 연도가 붙은 형태를 읽게 함 (hub.js v=20) · 35f70b0
 - 2026-12-02 · Claude · steps · (선생님 요청) 설명서 guide.html에서 선생님 안내 칸 뺌 · f4759d1

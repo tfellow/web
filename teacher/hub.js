@@ -40,12 +40,13 @@ const APPS = [
   { id: "wordrush", name: "Word Rush", icon: "🏁", src: "sb", url: "../wordrush/" },
   { id: "warcade", name: "Word Arcade", icon: "🕹️", src: "sb", url: "../wordarcade/" },
   { id: "sgym", name: "문장 체육관", icon: "🏋️", src: "sb", url: "../sentence/" },
+  { id: "today", name: "오늘의 영어", icon: "📅", src: "sb", url: "../today/" },
   { id: "kahoot", name: "Kahoot", icon: "⚡", src: "fk", url: "../kahoot/" },
   { id: "c123", name: "MY Class", icon: "⭐", src: "fk", url: "../class123/", cumulative: true },
 ];
 const APP = Object.fromEntries(APPS.map(a => [a.id, a]));
 const SOURCES = {
-  sb: { name: "Supabase", desc: "독서 여권 · 지식 여권 · 리딩 메트로 · 문법 · 단어숲 · Cloze · 영작문 · Quiz Queens · Brain Up · 말하기 · 레벨 테스트 · 기초 테스트 · 기초 학습 · 역사 박물관 · English Arcade · Word Rush · Word Arcade · 문장 체육관 · 학생 명단" },
+  sb: { name: "Supabase", desc: "독서 여권 · 지식 여권 · 리딩 메트로 · 문법 · 단어숲 · Cloze · 영작문 · Quiz Queens · Brain Up · 말하기 · 레벨 테스트 · 기초 테스트 · 기초 학습 · 역사 박물관 · English Arcade · Word Rush · Word Arcade · 문장 체육관 · 오늘의 영어 · 학생 명단" },
   fk: { name: "Firebase (Kahoot)", desc: "Kahoot · MY Class · 보상" },
 };
 
@@ -67,6 +68,8 @@ const METRICS = {
   brainup_days: { app: "brainup", name: "Brain Up 도전한 날", unit: "일" },
   brainup_morning: { app: "brainup", name: "Brain Up 아침 보너스 (아침 시간에 10문제 완주)", unit: "회" },
   brainup_tier: { app: "brainup", name: "Brain Up 배지 단계 (8분야 합, 최대 32)", unit: "단계" },
+  today_quiz: { app: "today", name: "오늘의 영어 퀴즈를 푼 날", unit: "일", min: 0, minUnit: "% 이상" },
+  today_perfect: { app: "today", name: "오늘의 영어 퀴즈 만점", unit: "일" },
   brainup_queen: { app: "brainup", name: "Brain Up Brain Queen 등급 (최대 4)", unit: "등급" },
 };
 const DEFAULT_RULES = [
@@ -239,7 +242,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "history", "myarcade", "wordrush", "warcade", "sgym"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "history", "myarcade", "wordrush", "warcade", "sgym", "today"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -427,6 +430,12 @@ async function sbLoad() {
     rows.forEach(r => addEvent({ e: r.email, a: "sgym", t: toMs(r.created_at), k: "game", title: "문장 체육관 · " + (GAME[r.game] || r.game) + (r.scope ? " (" + r.scope + ")" : ""),
       s: num(r.ok), n: num(r.n) || null, p: num(r.n) ? pct(r.ok, r.n) : null }));
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || ""))) warn("문장 체육관", e); }
+
+  try { // MY Today — 하루 퀴즈 1번 = 이벤트 1개
+    const rows = await sbAll(() => c.from("td_quiz").select("id,email,day,n,ok,created_at").order("id"));
+    rows.forEach(r => addEvent({ e: r.email, a: "today", t: toMs(r.created_at), k: "game", title: "오늘의 영어 · " + r.day + " 퀴즈",
+      s: num(r.ok), n: num(r.n) || null, p: num(r.n) ? pct(r.ok, r.n) : null }));
+  } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || ""))) warn("오늘의 영어", e); }
 
   try { // Quiz Queens (구글 시트) — Supabase 로그인 토큰으로 선생님임을 확인해요
     const { data } = await c.auth.getSession();
@@ -735,11 +744,11 @@ function cell(id, email, x) {
       const ok = s.items.reduce((t, e) => t + num(e.s), 0), n = s.items.reduce((t, e) => t + num(e.n), 0), xp = s.items.reduce((t, e) => t + num(e.xp), 0);
       return { main: n, on, html: `<span class="m">${n}문항 · ${pct(ok, n)}%</span><span class="sub">${s.items.length}일 · +${xp} XP</span>`, csv: `${n}문항 / 정답률 ${pct(ok, n)}% / ${s.items.length}일 / XP ${xp}` };
     }
-    case "history": case "myarcade": case "wordrush": case "warcade": case "sgym": {
+    case "history": case "myarcade": case "wordrush": case "warcade": case "sgym": case "today": {
       if (!s) return x?.lastApp[id] ? { ...none, html: `<span class="sub">${fmtWhen(x.lastApp[id])}</span>`, main: 0 } : none;
       const a = avg(s.ps), sum = k => s.items.reduce((t, e) => t + num(e[k]), 0);
       const plays = id === "wordrush" ? sum("plays") : s.n;
-      const head = id === "history" ? `🏛️${s.n}실` : `${plays}판`;
+      const head = id === "history" ? `🏛️${s.n}실` : id === "today" ? `${s.n}일` : `${plays}판`;
       const sub = id === "history" ? `퍼즐 ${sum("puzzles")} · 카드 ${sum("mastered")}` : `${sum("n")}문제${sum("xp") ? " · " + sum("xp") + " XP" : ""}`;
       return { main: plays, on, html: `<span class="m">${head}${a != null ? " · " + Math.round(a) + "%" : ""}</span><span class="sub">${sub}</span>`, csv: `${head} / ${a != null ? Math.round(a) + "%" : ""} / ${sub}` };
     }
@@ -810,6 +819,8 @@ function ruleCount(rule, email) {
     case "kahoot_hw": return evs.filter(e => e.a === "kahoot" && e.k === "hw" && e.t >= since && num(e.p) >= min).length;
     case "brainup_correct": return evs.filter(e => e.a === "brainup" && e.t >= since).reduce((t, e) => t + num(e.s), 0);
     case "brainup_d10": return evs.filter(e => e.a === "brainup" && e.t >= since && e.d10 != null && e.d10 >= min).length;
+    case "today_quiz": return evs.filter(e => e.a === "today" && e.t >= since && num(e.p) >= min).length;
+    case "today_perfect": return evs.filter(e => e.a === "today" && e.t >= since && e.n && e.s === e.n).length;
     case "brainup_days": return evs.filter(e => e.a === "brainup" && e.t >= since).length;
     case "brainup_morning": return evs.filter(e => e.a === "brainup" && e.t >= since && e.morning).length;
     case "brainup_tier": return num(state.snap.brainup.get(email)?.tiers); // 지금까지 쌓인 값 (기간과 상관없음)
@@ -920,7 +931,7 @@ function studentSummary(p, Mall, Mweek) {
   const bq = state.snap.brainup.get(p.email); if (bq && apps.brainup) { apps.brainup.tiers = bq.tiers; apps.brainup.queen = bq.queen; }
   const spk = items("speaking"); if (spk.length) apps.speaking = { n: spk.length, avg: Math.round(avg(spk.map(e => num(e.s)))), lines: new Set(spk.map(e => e.set + ":" + e.line)).size, last: last("speaking") };
   const s2 = items("sentence2"); if (s2.length) { const ok = s2.reduce((t, e) => t + num(e.s), 0), n = s2.reduce((t, e) => t + num(e.n), 0); apps.sentence2 = { n, acc: pct(ok, n), days: s2.length, xp: s2.reduce((t, e) => t + num(e.xp), 0), last: last("sentence2") }; }
-  for (const id of ["history", "myarcade", "wordrush", "warcade", "sgym"]) {
+  for (const id of ["history", "myarcade", "wordrush", "warcade", "sgym", "today"]) {
     const it = items(id); if (!it.length) continue;
     const ps = it.map(e => e.p).filter(v => v != null), sum = k => it.reduce((t, e) => t + num(e[k]), 0);
     apps[id] = { n: id === "wordrush" ? sum("plays") : it.length, q: sum("n"), avg: ps.length ? Math.round(avg(ps)) : null, xp: sum("xp"), last: last(id) };
@@ -1005,7 +1016,7 @@ function renderConn() {
   });
   box.querySelectorAll("[data-out]").forEach(b => b.onclick = async () => {
     const id = b.dataset.out;
-    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "history", "myarcade", "wordrush", "warcade", "sgym"]); renderConn(); render(); }
+    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "history", "myarcade", "wordrush", "warcade", "sgym", "today"]); renderConn(); render(); }
     else fbSignOut(id);
   });
 }
@@ -1138,6 +1149,7 @@ function evValue(ev) {
   if (ev.k === "stamp") return "🏷️ 스탬프";
   if (ev.a === "speaking") return `🎤 ${ev.s}점`;
   if (ev.a === "metro") return ev.k === "summary" ? "🧩 완성" : `🚇 ${ev.s}/${ev.n}`;
+  if (ev.a === "today") return `📅 ${ev.s}/${ev.n}${ev.s === ev.n ? " ⭐" : ""}`;
   if (ev.a === "sentence2") return `📝 ${ev.s}/${ev.n}`;
   if (ev.a === "history") return ev.n ? `🏛️ ${ev.s}/${ev.n}` : "🏛️ 관람";
   if (ev.a === "brainup") return `🧠 ${ev.s}/${ev.n} · +${ev.pts}점`;

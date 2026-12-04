@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5644cb">
+  <title>MY Today · 오늘의 영어</title>
+  <link rel="icon" href="../assets/myeverse/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="server.css?v=1">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="../assets/myeverse/logo.svg" alt="" width="48" height="48">
+        <div>
+          <h1>MY Today</h1>
+          <p class="sub" lang="ko">오늘의 영어</p>
+        </div>
+      </div>
+      <div class="account">
+        <div id="who"></div>
+        <a href="guide.html" class="guide-link">사용 안내</a>
+        <a href="#/teacher" id="teacherLink" class="hidden">교사</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="date-card" aria-label="Choose a date">
+      <div class="date-heading">
+        <h2><time id="dateEn"></time></h2>
+        <p class="sub" id="dateKo" lang="ko"></p>
+      </div>
+      <nav class="date-controls" aria-label="Date navigation">
+        <button type="button" id="previous">◀ Yesterday</button>
+        <button type="button" id="today">Today</button>
+        <button type="button" id="next">Tomorrow ▶</button>
+        <input type="date" id="datePicker" aria-label="Choose a date"
+               min="0001-01-01" max="9999-12-31">
+        <button type="button" id="allKo" aria-pressed="false"
+                aria-label="🇰🇷 한국어 모두">🇰🇷 <span class="ko control-label" lang="ko">한국어 모두</span></button>
+        <button type="button" id="returnToday" hidden></button>
+      </nav>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+    <div id="cards" class="card-flow" aria-busy="true"></div>
+    <section id="quiz"></section>
+    <section id="school"></section>
+  </main>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
+  <script src="app.js?v=1" defer></script>
+  <script src="server.js?v=1" defer></script>
+  <script src="../assets/my-apps.js?v=6" defer></script>
+  <script src="../assets/myeverse-brand.js?v=3" defer></script>
+</body>
+</html>
