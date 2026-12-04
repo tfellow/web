@@ -222,10 +222,29 @@
   }
   if ("speechSynthesis" in window) speechSynthesis.getVoices();  // 음성 목록을 미리 불러요
 
+  // 연도(1000~2099)를 영어 글자로 바꿔요. 음성마다 숫자 읽는 법이 달라서 "nineteen ninety-eight"처럼 맞춰요.
+  const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+    "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+  const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+  function twoDigits(n) {
+    return n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? "-" + ONES[n % 10] : "");
+  }
+  function yearWords(y) {
+    if (y >= 2000 && y <= 2009) return "two thousand" + (y % 10 ? " " + ONES[y % 10] : "");
+    const hi = Math.floor(y / 100), lo = y % 100;
+    if (lo === 0) return twoDigits(hi) + " hundred";
+    return twoDigits(hi) + " " + (lo < 10 ? "oh " + ONES[lo] : twoDigits(lo));
+  }
+  function spokenYears(text) {
+    // 쉼표가 없는 네 자리 수만 (2,000 같은 수량은 그대로), 단위가 붙은 수(1500 meters)는 그대로
+    return String(text).replace(/(^|[^\d,.])(1\d{3}|20\d{2})(?![\d,.]\d)(?!\s*(?:meters?|km|kilometers?|people|years?|dollars?|won|kg|miles?|feet|degrees?))/gi,
+      (m, pre, y) => pre + yearWords(Number(y)));
+  }
+
   function speak(value) {
     const synth = window.speechSynthesis;
     synth.cancel();
-    const utterance = new SpeechSynthesisUtterance(value);
+    const utterance = new SpeechSynthesisUtterance(spokenYears(value));
     utterance.lang = "en-US";
     utterance.rate = voicePrefs().rate;
     const voice = chosenVoice();
