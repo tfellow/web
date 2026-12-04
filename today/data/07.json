@@ -1,0 +1,2291 @@
+{
+ "07-01": {
+  "quote": {
+   "en": "Thank goodness, I can always find something funny to keep me up.",
+   "who": "Jo March, in Little Women by Louisa May Alcott",
+   "ko": "다행히 나는 언제나 기분을 풀어 줄 재미있는 일을 찾을 수 있어."
+  },
+  "proverb": {
+   "en": "Every rose has its thorn.",
+   "meaning": "Even very good things have some small problems.",
+   "ko": "아무리 좋은 것에도 작은 단점은 있다.",
+   "ko_like": "옥에도 티가 있다"
+  },
+  "history": [
+   {
+    "year": 1903,
+    "en": "The first Tour de France bicycle race started near Paris, France.",
+    "ko": "최초의 투르 드 프랑스 자전거 대회가 프랑스 파리 근처에서 시작되었다.",
+    "wiki": "https://en.wikipedia.org/wiki/1903_Tour_de_France"
+   },
+   {
+    "year": 1979,
+    "en": "Sony started selling the first Walkman portable music player in Japan.",
+    "ko": "소니가 일본에서 최초의 휴대용 음악 재생기 워크맨을 판매하기 시작했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Walkman"
+   }
+  ],
+  "born": [
+   {
+    "name": "Carl Lewis",
+    "year": 1961,
+    "en": "Carl Lewis is an American track star. He won nine Olympic gold medals.",
+    "ko": "칼 루이스는 미국의 육상 스타이다. 올림픽 금메달을 아홉 개나 땄다.",
+    "wiki": "https://en.wikipedia.org/wiki/Carl_Lewis"
+   },
+   {
+    "name": "Diana, Princess of Wales",
+    "year": 1961,
+    "en": "Princess Diana was a British royal. People loved her for helping others.",
+    "ko": "다이애나 비는 영국의 왕세자비였다. 다른 사람들을 돕는 따뜻한 활동으로 사랑받았다.",
+    "wiki": "https://en.wikipedia.org/wiki/Diana,_Princess_of_Wales"
+   }
+  ],
+  "day": null,
+  "word": {
+   "word": "portable",
+   "pos": "adjective",
+   "def": "light and easy to carry from place to place",
+   "ex": "I bring a portable speaker to the park.",
+   "ko": "휴대용의, 들고 다닐 수 있는",
+   "ex_ko": "나는 공원에 휴대용 스피커를 가지고 간다."
+  },
+  "idiom": {
+   "en": "set the pace",
+   "def": "to move at a speed that others try to match",
+   "ex": "Mina ran fast and set the pace for our team.",
+   "ko": "속도를 이끌다, 기준을 세우다",
+   "ex_ko": "미나는 빠르게 달리며 우리 팀의 속도를 이끌었다."
+  },
+  "question": {
+   "en": "What song do you like to listen to while walking or riding a bike?",
+   "ko": "걷거나 자전거를 탈 때 어떤 노래를 듣는 것을 좋아하나요?"
+  },
+  "fact": {
+   "en": "Common swifts can stay in the air for ten months without landing.",
+   "ko": "유럽칼새는 땅에 내려앉지 않고 최대 10개월 동안 하늘을 날 수 있다."
+  },
+  "riddle": {
+   "q": "What hard hat sits on your head and protects you on a bike?",
+   "a": "A helmet.",
+   "q_ko": "머리 위에 써서 자전거를 탈 때 너를 지켜 주는 단단한 모자는?",
+   "a_ko": "헬멧"
+  }
+ },
+ "07-02": {
+  "quote": {
+   "en": "Reading gives us someplace to go when we have to stay where we are.",
+   "who": "Mason Cooley",
+   "ko": "독서는 우리가 제자리에 머물러야 할 때 갈 곳을 만들어 준다."
+  },
+  "proverb": {
+   "en": "A man is known by the company he keeps.",
+   "meaning": "People judge your character by the friends you choose.",
+   "ko": "사귀는 친구를 보면 그 사람의 성격을 알 수 있다.",
+   "ko_like": "친구를 보면 그 사람을 안다"
+  },
+  "history": [
+   {
+    "year": 1900,
+    "en": "The first Zeppelin airship made its first flight over Lake Constance in Germany.",
+    "ko": "최초의 체펠린 비행선이 독일 콘스탄츠 호수 위에서 첫 비행을 했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Zeppelin_LZ_1"
+   },
+   {
+    "year": 1964,
+    "en": "The United States signed the Civil Rights Act to protect equal rights.",
+    "ko": "미국이 평등한 권리를 보호하기 위해 민권법에 서명했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Civil_Rights_Act_of_1964"
+   }
+  ],
+  "born": [
+   {
+    "name": "Hermann Hesse",
+    "year": 1877,
+    "en": "Hermann Hesse was a German-Swiss writer. He won the Nobel Prize in Literature.",
+    "ko": "헤르만 헤세는 독일계 스위스 작가이다. 노벨 문학상을 받았다.",
+    "wiki": "https://en.wikipedia.org/wiki/Hermann_Hesse"
+   },
+   {
+    "name": "Thurgood Marshall",
+    "year": 1908,
+    "en": "Thurgood Marshall was an American lawyer. He became the first Black Supreme Court justice.",
+    "ko": "서굿 마셜은 미국의 법률가이다. 미국 최초의 흑인 연방 대법관이 되었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Thurgood_Marshall"
+   }
+  ],
+  "day": null,
+  "word": {
+   "word": "defend",
+   "pos": "verb",
+   "def": "to protect someone or something from harm or unfair treatment",
+   "ex": "Good friends always defend each other.",
+   "ko": "지키다, 옹호하다",
+   "ex_ko": "좋은 친구들은 언제나 서로를 지켜 준다."
+  },
+  "idiom": {
+   "en": "break down barriers",
+   "def": "to remove things that keep people apart",
+   "ex": "Learning another language helps break down barriers between cultures.",
+   "ko": "장벽을 허물다",
+   "ex_ko": "다른 언어를 배우면 문화 사이의 장벽을 허무는 데 도움이 된다."
+  },
+  "question": {
+   "en": "Who is a friend who helps you become a better person?",
+   "ko": "여러분이 더 나은 사람이 되도록 도와주는 친구는 누구인가요?"
+  },
+  "fact": {
+   "en": "The clear front of your eye has no blood vessels. It gets oxygen from air.",
+   "ko": "눈의 투명한 앞부분인 각막에는 혈관이 없다. 공기 중에서 직접 산소를 얻는다."
+  },
+  "riddle": {
+   "q": "Why are fish so smart?",
+   "a": "Because they live in schools.",
+   "q_ko": "물고기들이 그렇게 똑똑한 이유는 무엇일까요?",
+   "a_ko": "무리(school) 지어 살기 때문 (school = 학교 / 물고기 떼)"
+  }
+ },
+ "07-03": {
+  "quote": {
+   "en": "You see, but you do not observe.",
+   "who": "Sherlock Holmes, in A Scandal in Bohemia by Arthur Conan Doyle",
+   "ko": "자네는 보기는 하지만 자세히 살피지는 않아."
+  },
+  "proverb": {
+   "en": "You catch more flies with honey than with vinegar.",
+   "meaning": "Kind words work better than angry words.",
+   "ko": "화내는 말보다 친절한 말이 사람들의 마음을 더 잘 움직인다.",
+   "ko_like": "가는 말이 고와야 오는 말이 곱다"
+  },
+  "history": [
+   {
+    "year": 1886,
+    "en": "Karl Benz drove his first gasoline car on a public street in Germany.",
+    "ko": "카를 벤츠가 독일의 일반 도로에서 최초의 가솔린 자동차를 운전했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen"
+   },
+   {
+    "year": 1985,
+    "en": "The famous time-travel movie Back to the Future opened in American theaters.",
+    "ko": "유명한 시간 여행 영화 '백 투 더 퓨처'가 미국 극장에서 개봉했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Back_to_the_Future"
+   }
+  ],
+  "born": [
+   {
+    "name": "Franz Kafka",
+    "year": 1883,
+    "en": "Franz Kafka was a famous writer from Prague. He wrote imaginative, thoughtful stories.",
+    "ko": "프란츠 카프카는 프라하 출신의 유명한 작가이다. 상상력이 넘치고 깊은 이야기를 썼다.",
+    "wiki": "https://en.wikipedia.org/wiki/Franz_Kafka"
+   },
+   {
+    "name": "Sebastian Vettel",
+    "year": 1987,
+    "en": "Sebastian Vettel is a German racing driver. He won four Formula One titles.",
+    "ko": "제바스티안 페텔은 독일의 자동차 경주 선수이다. 포뮬러 원에서 네 번 우승했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Sebastian_Vettel"
+   }
+  ],
+  "day": {
+   "name": "International Plastic Bag Free Day",
+   "ko_name": "국제 비닐봉지 없는 날",
+   "en": "People around the world use reusable bags today to cut plastic waste.",
+   "ko": "오늘 세계 곳곳의 사람들이 플라스틱 쓰레기를 줄이기 위해 장바구니를 사용한다."
+  },
+  "word": {
+   "word": "reusable",
+   "pos": "adjective",
+   "def": "able to be used again and again",
+   "ex": "I carry a reusable bottle to school every day.",
+   "ko": "재사용할 수 있는",
+   "ex_ko": "나는 매일 학교에 재사용할 수 있는 물병을 가지고 다닌다."
+  },
+  "idiom": {
+   "en": "throw away",
+   "def": "to put something you do not need into the trash",
+   "ex": "Do not throw away glass jars that you can recycle.",
+   "ko": "버리다",
+   "ex_ko": "재활용할 수 있는 유리병은 버리지 마세요."
+  },
+  "question": {
+   "en": "If you could travel in time, which year would you visit?",
+   "ko": "시간 여행을 할 수 있다면 어느 해로 가 보고 싶나요?"
+  },
+  "fact": {
+   "en": "In some woodpeckers, the bones that hold the tongue curve around the skull.",
+   "ko": "일부 딱따구리는 혀를 받치는 뼈가 두개골을 감싸듯 휘어 있다."
+  },
+  "riddle": {
+   "q": "What kind of star wears sunglasses?",
+   "a": "A movie star.",
+   "q_ko": "선글라스를 쓰는 별(star)은 어떤 별일까요?",
+   "a_ko": "영화배우 (movie star, star = 별 / 인기 스타)"
+  }
+ },
+ "07-04": {
+  "quote": {
+   "en": "Love is a great beautifier.",
+   "who": "Louisa May Alcott",
+   "ko": "사랑은 모든 것을 아름답게 만드는 위대한 힘이다."
+  },
+  "proverb": {
+   "en": "Give credit where credit is due.",
+   "meaning": "Always praise and thank the person who did good work.",
+   "ko": "좋은 일을 한 사람에게는 마땅히 칭찬과 감사를 전해야 한다.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1972,
+    "en": "South and North Korea announced the July 4 Joint Statement for peaceful unity.",
+    "ko": "남한과 북한이 평화 통일의 원칙을 담은 7·4 남북 공동 성명을 발표했다.",
+    "wiki": "https://en.wikipedia.org/wiki/July_4_South%E2%80%93North_Joint_Statement"
+   },
+   {
+    "year": 2012,
+    "en": "CERN scientists announced a new particle. They thought it might be the Higgs boson.",
+    "ko": "유럽입자물리연구소 과학자들이 새로운 입자를 발견했다고 발표했다. 그들은 이 입자가 힉스 입자일 가능성이 있다고 보았다.",
+    "wiki": "https://en.wikipedia.org/wiki/Higgs_boson"
+   }
+  ],
+  "born": [
+   {
+    "name": "Nathaniel Hawthorne",
+    "year": 1804,
+    "en": "Nathaniel Hawthorne was an American writer. He wrote the classic novel The Scarlet Letter.",
+    "ko": "너새니얼 호손은 미국의 작가이다. 고전 소설 '주홍 글씨'를 썼다.",
+    "wiki": "https://en.wikipedia.org/wiki/Nathaniel_Hawthorne"
+   },
+   {
+    "name": "Henrietta Swan Leavitt",
+    "year": 1868,
+    "en": "Henrietta Swan Leavitt was an American astronomer. Her work helped measure distances to stars.",
+    "ko": "헨리에타 스완 레빗은 미국의 천문학자이다. 별까지의 거리를 재는 방법을 발견하는 데 기여했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Henrietta_Swan_Leavitt"
+   }
+  ],
+  "day": null,
+  "word": {
+   "word": "cooperate",
+   "pos": "verb",
+   "def": "to work together with others for a shared goal",
+   "ex": "Scientists from many countries cooperate on big projects.",
+   "ko": "협력하다, 협동하다",
+   "ex_ko": "여러 나라의 과학자들이 큰 연구에서 서로 협력한다."
+  },
+  "idiom": {
+   "en": "find common ground",
+   "def": "to find ideas or goals that everyone agrees on",
+   "ex": "The two groups talked and finally found common ground.",
+   "ko": "공통점을 찾다, 합의점을 찾다",
+   "ex_ko": "두 모임은 대화를 나눈 끝에 마침내 합의점을 찾았다."
+  },
+  "question": {
+   "en": "When do you enjoy working together with your classmates on a project?",
+   "ko": "반 친구들과 함께 과제를 할 때 언제 가장 즐거운가요?"
+  },
+  "fact": {
+   "en": "Io, a moon of Jupiter, has hundreds of volcanoes. Many of them are active.",
+   "ko": "목성의 위성 이오에는 화산이 수백 개 있다. 그중 많은 화산이 활동 중이다."
+  },
+  "riddle": {
+   "q": "I have a handle and a long nose. I give thirsty plants a drink.",
+   "a": "A watering can.",
+   "q_ko": "나는 손잡이와 긴 코가 있어요. 목마른 식물에게 물을 줘요.",
+   "a_ko": "물뿌리개."
+  }
+ },
+ "07-05": {
+  "quote": {
+   "en": "What stands in the way becomes the way.",
+   "who": "Marcus Aurelius",
+   "ko": "길을 막아서는 장애물이 곧 새로운 길이 된다."
+  },
+  "proverb": {
+   "en": "Good things take time.",
+   "meaning": "Great results need patience and steady effort.",
+   "ko": "좋은 결과를 얻으려면 인내와 꾸준한 노력이 필요하다.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1687,
+    "en": "Isaac Newton published his famous book Principia about gravity and motion.",
+    "ko": "아이작 뉴턴이 중력과 운동에 관한 유명한 책 '프린키피아'를 출판했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica"
+   },
+   {
+    "year": 1996,
+    "en": "Dolly the sheep was born in Scotland. She was the first mammal cloned from an adult cell.",
+    "ko": "양 돌리가 스코틀랜드에서 태어났다. 돌리는 다 자란 동물의 세포로 복제한 첫 포유류였다.",
+    "wiki": "https://en.wikipedia.org/wiki/Dolly_(sheep)"
+   }
+  ],
+  "born": [
+   {
+    "name": "Ernst Mayr",
+    "year": 1904,
+    "en": "Ernst Mayr was a famous biologist. He studied birds and how species change.",
+    "ko": "에른스트 마이어는 유명한 생물학자이다. 새와 생물 종의 변화에 대해 연구했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Ernst_Mayr"
+   },
+   {
+    "name": "Bill Watterson",
+    "year": 1958,
+    "en": "Bill Watterson is an American cartoonist. He created the comic strip Calvin and Hobbes.",
+    "ko": "빌 워터슨은 미국의 만화가이다. 인기 만화 '캘빈과 홉스'를 만들었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Bill_Watterson"
+   }
+  ],
+  "day": null,
+  "word": {
+   "word": "motion",
+   "pos": "noun",
+   "def": "the act or process of moving",
+   "ex": "We studied Newton's laws of motion in science class.",
+   "ko": "움직임, 운동",
+   "ex_ko": "우리는 과학 시간에 뉴턴의 운동 법칙을 배웠다."
+  },
+  "idiom": {
+   "en": "fall into place",
+   "def": "to fit together or work out smoothly",
+   "ex": "After some practice, all the dance steps fell into place.",
+   "ko": "제자리를 찾다, 순조롭게 풀리다",
+   "ex_ko": "조금 연습하고 나니 모든 춤 동작이 자연스럽게 맞아떨어졌다."
+  },
+  "question": {
+   "en": "What comic book or webtoon makes you laugh the most?",
+   "ko": "여러분을 가장 크게 웃게 만드는 만화책이나 웹툰은 무엇인가요?"
+  },
+  "fact": {
+   "en": "Lake Baikal is the world's deepest lake. It holds about one fifth of Earth's unfrozen fresh surface water.",
+   "ko": "바이칼호는 세계에서 가장 깊은 호수다. 지구 지표면에 있는 얼지 않은 담수의 약 5분의 1을 담고 있다."
+  },
+  "riddle": {
+   "q": "Why did the banana go to the doctor?",
+   "a": "Because it was not peeling well.",
+   "q_ko": "바나나가 병원에 간 이유는 무엇일까요?",
+   "a_ko": "몸이 좋지 않아서 (peeling '껍질을 벗기다'와 feeling '기분이 들다'의 발음 장난)"
+  }
+ },
+ "07-06": {
+  "quote": {
+   "en": "Feet, what do I need you for if I have wings to fly?",
+   "who": "Frida Kahlo",
+   "ko": "날아오를 날개가 있는데 나에게 발이 왜 필요하겠는가?"
+  },
+  "proverb": {
+   "en": "A good name is better than riches.",
+   "meaning": "Being respected by others is worth more than money.",
+   "ko": "많은 돈보다 사람들에게 존경받는 좋은 평판이 더 소중하다.",
+   "ko_like": "호랑이는 죽어서 가죽을 남기고 사람은 죽어서 이름을 남긴다"
+  },
+  "history": [
+   {
+    "year": 1885,
+    "en": "A doctor gave Joseph Meister his first dose of Louis Pasteur's rabies vaccine.",
+    "ko": "한 의사가 조제프 마이스테르에게 루이 파스퇴르의 광견병 백신을 처음 접종했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Louis_Pasteur"
+   },
+   {
+    "year": 2011,
+    "en": "At a meeting in Durban, Olympic officials chose Pyeongchang to host the 2018 Winter Olympics.",
+    "ko": "올림픽 위원들은 남아프리카공화국 더반에서 열린 회의에서 평창을 2018년 동계 올림픽 개최지로 선정했다.",
+    "wiki": "https://en.wikipedia.org/wiki/2018_Winter_Olympics"
+   }
+  ],
+  "born": [
+   {
+    "name": "Frida Kahlo",
+    "year": 1907,
+    "en": "Frida Kahlo was a famous Mexican painter. She is known for bright self-portraits.",
+    "ko": "프리다 칼로는 멕시코의 유명한 화가이다. 강렬하고 화려한 자화상으로 널리 알려져 있다.",
+    "wiki": "https://en.wikipedia.org/wiki/Frida_Kahlo"
+   },
+   {
+    "name": "Pau Gasol",
+    "year": 1980,
+    "en": "Pau Gasol is a Spanish basketball star. He won two NBA championships.",
+    "ko": "파우 가솔은 스페인의 농구 스타이다. NBA 우승을 두 번 차지했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Pau_Gasol"
+   }
+  ],
+  "day": {
+   "name": "World Rural Development Day",
+   "ko_name": "세계 농촌 개발의 날",
+   "en": "This UN day supports farmers and helps country towns grow in healthy ways.",
+   "ko": "이 유엔 기념일은 농민을 응원하고 농촌 지역이 건강하게 발전하도록 돕는다."
+  },
+  "word": {
+   "word": "boldly",
+   "pos": "adverb",
+   "def": "in a brave and confident way",
+   "ex": "She painted boldly with bright red and yellow colors.",
+   "ko": "대담하게, 용감하게",
+   "ex_ko": "그녀는 선명한 빨간색과 노란색으로 대담하게 그림을 그렸다."
+  },
+  "idiom": {
+   "en": "give it your all",
+   "def": "to try as hard as you possibly can",
+   "ex": "Every athlete promised to give it their all in the final.",
+   "ko": "최선을 다하다, 온 힘을 쏟다",
+   "ex_ko": "모든 선수가 결승전에서 온 힘을 다하겠다고 다짐했다."
+  },
+  "question": {
+   "en": "Which Winter Olympic sport do you like watching the most?",
+   "ko": "동계 올림픽 종목 중에서 어떤 경기를 보는 것을 가장 좋아하나요?"
+  },
+  "fact": {
+   "en": "Bluetooth was named after Harald Bluetooth. He was a 10th-century Viking king.",
+   "ko": "블루투스는 10세기 바이킹 왕 하랄드 블루투스의 이름에서 유래했다."
+  },
+  "riddle": {
+   "q": "What kind of ring is always square?",
+   "a": "A boxing ring.",
+   "q_ko": "언제나 네모난 링(ring)은 무엇일까요?",
+   "a_ko": "복싱 링 (ring = 둥근 반지 / 네모난 권투 경기장)"
+  }
+ },
+ "07-07": {
+  "quote": {
+   "en": "Kindness is the sunshine in which virtue grows.",
+   "who": "Robert G. Ingersoll",
+   "ko": "친절은 미덕이 자라나는 햇빛이다."
+  },
+  "proverb": {
+   "en": "A leopard cannot change its spots.",
+   "meaning": "It is very hard for people to change their basic habits.",
+   "ko": "사람의 타고난 성질이나 오랜 습관은 쉽게 바뀌지 않는다.",
+   "ko_like": "세 살 버릇 여든까지 간다"
+  },
+  "history": [
+   {
+    "year": 1928,
+    "en": "Machine-sliced bread went on sale for the first time in Missouri, United States.",
+    "ko": "기계로 자른 식빵이 미국 미주리주에서 처음으로 판매되었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Sliced_bread"
+   },
+   {
+    "year": 1970,
+    "en": "South Korea opened the full Gyeongbu Expressway linking Seoul and Busan.",
+    "ko": "대한민국에서 서울과 부산을 잇는 경부고속도로 전 구간이 개통되었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Gyeongbu_Expressway"
+   }
+  ],
+  "born": [
+   {
+    "name": "Gustav Mahler",
+    "year": 1860,
+    "en": "Gustav Mahler was an Austrian composer. He wrote grand and moving symphonies.",
+    "ko": "구스타프 말러는 오스트리아의 작곡가이다. 웅장하고 감동적인 교향곡들을 작곡했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Gustav_Mahler"
+   },
+   {
+    "name": "Ringo Starr",
+    "year": 1940,
+    "en": "Ringo Starr is an English musician. He played the drums for The Beatles.",
+    "ko": "링고 스타는 영국의 음악가이다. 전설적인 밴드 비틀즈의 드러머로 활동했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Ringo_Starr"
+   }
+  ],
+  "day": {
+   "name": "World Kiswahili Language Day",
+   "ko_name": "세계 스와힐리어의 날",
+   "en": "UNESCO celebrates Swahili, a major African language spoken by millions of people.",
+   "ko": "유네스코는 수백만 명이 사용하는 아프리카의 주요 언어인 스와힐리어를 기념한다."
+  },
+  "word": {
+   "word": "highway",
+   "pos": "noun",
+   "def": "a wide main road for fast travel between cities",
+   "ex": "We drove down the highway to visit my grandparents.",
+   "ko": "고속도로, 간선도로",
+   "ex_ko": "우리는 할머니 댁에 가기 위해 고속도로를 달렸다."
+  },
+  "idiom": {
+   "en": "the best thing since sliced bread",
+   "def": "a new idea or item that is very useful",
+   "ex": "My dad thinks his new coffee machine is the best thing since sliced bread.",
+   "ko": "최고의 발명품, 정말 끝내주는 것",
+   "ex_ko": "아빠는 새로 산 커피 머신이 최고의 발명품이라고 생각하신다."
+  },
+  "question": {
+   "en": "Where do you want to go on a road trip with your family?",
+   "ko": "가족과 함께 자동차 여행을 간다면 어디로 가고 싶나요?"
+  },
+  "fact": {
+   "en": "Kiwifruit comes from China. A New Zealand company named the fruit after the kiwi bird.",
+   "ko": "키위는 원래 중국에서 자라던 과일이다. 뉴질랜드의 한 회사가 키위새의 이름을 따서 이 과일의 이름을 지었다."
+  },
+  "riddle": {
+   "q": "Drop cold bread inside me, and I pop it back up warm. What am I?",
+   "a": "A toaster.",
+   "q_ko": "차가운 빵을 넣으면 따뜻하게 구워서 튀어 오르게 해 주는 나는 누구일까요?",
+   "a_ko": "토스터"
+  }
+ },
+ "07-08": {
+  "quote": {
+   "en": "Spring is the time of plans and projects.",
+   "who": "Leo Tolstoy, Anna Karenina (translated by Constance Garnett)",
+   "ko": "봄은 계획을 세우고 새로운 일을 시작하는 때다."
+  },
+  "proverb": {
+   "en": "Make new friends, but keep the old.",
+   "meaning": "Welcome new friendships while caring for your old friends too.",
+   "ko": "새 친구를 사귀되 오래된 친구도 소중히 여겨라.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1497,
+    "en": "Portuguese explorer Vasco da Gama set sail from Lisbon to reach India by sea.",
+    "ko": "포르투갈 탐험가 바스쿠 다 가마가 바닷길로 인도에 가기 위해 리스본에서 출항했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Vasco_da_Gama"
+   },
+   {
+    "year": 2011,
+    "en": "Space Shuttle Atlantis launched on NASA's final Space Shuttle mission.",
+    "ko": "우주왕복선 애틀랜티스호가 나사의 마지막 우주왕복선 임무를 위해 발사되었다.",
+    "wiki": "https://en.wikipedia.org/wiki/STS-135"
+   }
+  ],
+  "born": [
+   {
+    "name": "Artemisia Gentileschi",
+    "year": 1593,
+    "en": "Artemisia Gentileschi was an Italian painter. She made powerful and dramatic art.",
+    "ko": "아르테미시아 젠틸레스키는 이탈리아의 화가이다. 강렬하고 극적인 작품들을 남겼다.",
+    "wiki": "https://en.wikipedia.org/wiki/Artemisia_Gentileschi"
+   },
+   {
+    "name": "Son Heung-min",
+    "year": 1992,
+    "en": "Son Heung-min is a South Korean soccer star. He captains the national team.",
+    "ko": "손흥민은 대한민국의 축구 스타이다. 대한민국 축구 국가대표팀의 주장을 맡고 있다.",
+    "wiki": "https://en.wikipedia.org/wiki/Son_Heung-min"
+   }
+  ],
+  "day": null,
+  "word": {
+   "word": "captain",
+   "pos": "noun",
+   "def": "the leader of a sports team or a ship",
+   "ex": "Our team captain cheered for everyone before the match.",
+   "ko": "주장, 선장",
+   "ex_ko": "우리 팀 주장은 경기 전에 모두를 응원했다."
+  },
+  "idiom": {
+   "en": "set sail",
+   "def": "to start a trip by boat or ship",
+   "ex": "The explorers set sail early in the morning.",
+   "ko": "출항하다, 항해를 시작하다",
+   "ex_ko": "탐험가들은 이른 아침에 항해를 시작했다."
+  },
+  "question": {
+   "en": "Who is your favorite athlete, and what do you admire about them?",
+   "ko": "가장 좋아하는 운동선수는 누구이며, 그 선수의 어떤 점을 존경하나요?"
+  },
+  "fact": {
+   "en": "A beaver's front teeth never stop growing. They look orange because they contain iron.",
+   "ko": "비버의 앞니는 평생 자란다. 철분이 들어 있어서 주황색으로 보인다."
+  },
+  "riddle": {
+   "q": "What kind of lion lives in the sea and loves to bark?",
+   "a": "A sea lion.",
+   "q_ko": "바다에 살면서 짖기를 좋아하는 사자는 어떤 사자일까요?",
+   "a_ko": "바다사자 (sea lion)"
+  }
+ },
+ "07-09": {
+  "quote": {
+   "en": "What is a friend? A single soul dwelling in two bodies.",
+   "who": "Aristotle (attributed)",
+   "ko": "친구란 무엇인가? 두 몸에 깃든 하나의 영혼이다."
+  },
+  "proverb": {
+   "en": "If wishes were horses, beggars would ride.",
+   "meaning": "Wishing alone is not enough; you must work for your goals.",
+   "ko": "바라기만 해서는 이루어지지 않으며 직접 노력해야 한다.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1877,
+    "en": "The first Wimbledon tennis tournament began in London, England.",
+    "ko": "최초의 윔블던 테니스 대회가 영국 런던에서 시작되었다.",
+    "wiki": "https://en.wikipedia.org/wiki/1877_Wimbledon_Championship"
+   },
+   {
+    "year": 1979,
+    "en": "NASA's Voyager 2 spacecraft flew closest to Jupiter and sent clear photos.",
+    "ko": "나사의 보이저 2호 우주선이 목성에 가장 가까이 다가가 선명한 사진을 보냈다.",
+    "wiki": "https://en.wikipedia.org/wiki/Voyager_2"
+   }
+  ],
+  "born": [
+   {
+    "name": "David Hockney",
+    "year": 1937,
+    "en": "David Hockney was a British artist. He painted bright scenes of pools and nature.",
+    "ko": "데이비드 호크니는 영국의 화가이다. 수영장과 자연을 밝은 색채로 그린 작품으로 유명하다.",
+    "wiki": "https://en.wikipedia.org/wiki/David_Hockney"
+   },
+   {
+    "name": "Tom Hanks",
+    "year": 1956,
+    "en": "Tom Hanks is an American actor. He starred in many beloved movies.",
+    "ko": "톰 행크스는 미국의 배우이다. 많은 사랑을 받은 영화들에 주연으로 출연했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Tom_Hanks"
+   }
+  ],
+  "day": null,
+  "word": {
+   "word": "closely",
+   "pos": "adverb",
+   "def": "very near or with great care",
+   "ex": "Look closely at the photo to spot the hidden bird.",
+   "ko": "가까이서, 면밀히",
+   "ex_ko": "숨어 있는 새를 찾으려면 사진을 가까이서 잘 보아라."
+  },
+  "idiom": {
+   "en": "keep your eye on the ball",
+   "def": "to stay focused on what matters most",
+   "ex": "Keep your eye on the ball during exam week.",
+   "ko": "집중력을 유지하다, 핵심에 집중하다",
+   "ex_ko": "시험 기간에는 핵심에 집중력을 유지하세요."
+  },
+  "question": {
+   "en": "Which planet in our solar system would you like to see up close?",
+   "ko": "태양계의 행성 중 어느 행성을 가까이서 보고 싶나요?"
+  },
+  "fact": {
+   "en": "A narwhal's spiral horn is really a front tooth. It grows up to three meters.",
+   "ko": "일각고래의 나선형 뿔은 사실 앞니이다. 최대 3미터까지 자란다."
+  },
+  "riddle": {
+   "q": "Why did the golfer bring two pairs of pants?",
+   "a": "In case he got a hole in one.",
+   "q_ko": "골프 선수가 바지를 두 벌 챙겨 온 이유는 무엇일까요?",
+   "a_ko": "하나에 구멍이 날까 봐 (hole in one = 골프 홀인원 / 바지 한 벌에 난 구멍)"
+  }
+ },
+ "07-10": {
+  "quote": {
+   "en": "You get ideas from daydreaming.",
+   "who": "Neil Gaiman",
+   "ko": "공상하다 보면 아이디어가 떠오른다."
+  },
+  "proverb": {
+   "en": "A friend's eye is a good mirror.",
+   "meaning": "A true friend helps you see yourself honestly.",
+   "ko": "진정한 친구는 네 모습을 솔직하게 비춰 주는 거울과 같다.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1962,
+    "en": "NASA launched Telstar 1, the first satellite to send live TV across the Atlantic.",
+    "ko": "나사가 대서양 너머로 생방송 텔레비전을 중계한 최초의 통신 위성 텔스타 1호를 발사했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Telstar_1"
+   },
+   {
+    "year": 2008,
+    "en": "Apple opened the App Store with 500 apps for the iPhone.",
+    "ko": "애플이 아이폰용 앱 500개와 함께 앱스토어를 열었다.",
+    "wiki": "https://en.wikipedia.org/wiki/App_Store_(Apple)"
+   }
+  ],
+  "born": [
+   {
+    "name": "Nikola Tesla",
+    "year": 1856,
+    "en": "Nikola Tesla was a brilliant inventor. He helped build modern alternating current electricity.",
+    "ko": "니콜라 테슬라는 뛰어난 발명가이다. 현대의 교류 전기 시스템을 만드는 데 크게 기여했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+   },
+   {
+    "name": "Arthur Ashe",
+    "year": 1943,
+    "en": "Arthur Ashe was an American tennis champion. He won three Grand Slam singles titles.",
+    "ko": "아서 애시는 미국의 테니스 챔피언이다. 그랜드 슬램 단식 대회에서 세 번 우승했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Arthur_Ashe"
+   }
+  ],
+  "day": null,
+  "word": {
+   "word": "satellite",
+   "pos": "noun",
+   "def": "a machine sent into space to travel around Earth",
+   "ex": "A weather satellite helps us check storms from space.",
+   "ko": "인공위성, 위성",
+   "ex_ko": "기상 위성은 우주에서 태풍을 확인하는 데 도움을 준다."
+  },
+  "idiom": {
+   "en": "have a lightbulb moment",
+   "def": "to suddenly get a great new idea",
+   "ex": "I had a lightbulb moment and solved the math puzzle.",
+   "ko": "갑자기 좋은 생각이 떠오르다",
+   "ex_ko": "갑자기 번뜩이는 생각이 떠올라 수학 퍼즐을 풀었다."
+  },
+  "question": {
+   "en": "What app on a phone or tablet is the most helpful for you?",
+   "ko": "휴대폰이나 태블릿에서 여러분에게 가장 도움이 되는 앱은 무엇인가요?"
+  },
+  "fact": {
+   "en": "A Venus flytrap usually closes when something touches its tiny hairs twice within about 30 seconds.",
+   "ko": "파리지옥은 보통 약 30초 안에 작은 털이 두 번 건드려지면 잎을 닫는다."
+  },
+  "riddle": {
+   "q": "I cover your ears and play songs only you can hear. What am I?",
+   "a": "Headphones.",
+   "q_ko": "나는 귀를 덮고 너만 들을 수 있는 노래를 틀어 줘요. 나는 무엇일까요?",
+   "a_ko": "헤드폰."
+  }
+ },
+ "07-11": {
+  "quote": {
+   "en": "I think there's just one kind of folks. Folks.",
+   "who": "Harper Lee",
+   "ko": "세상에는 딱 한 종류의 사람만 있는 것 같아요. 그냥 사람요."
+  },
+  "proverb": {
+   "en": "Don't judge a man until you have walked a mile in his shoes.",
+   "meaning": "Try to understand someone's life before you criticize them.",
+   "ko": "다른 사람의 처지를 이해하기 전에는 함부로 판단하지 말라.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1900,
+    "en": "Charlotte Cooper won tennis singles in Paris as the first female individual Olympic champion.",
+    "ko": "샬럿 쿠퍼가 파리 올림픽 테니스 단식에서 우승하며 최초의 여성 개인 종목 올림픽 챔피언이 되었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Charlotte_Cooper_(tennis)"
+   },
+   {
+    "year": 1960,
+    "en": "Harper Lee published her classic novel To Kill a Mockingbird.",
+    "ko": "하퍼 리가 고전 소설 '앵무새 죽이기'를 출판했다.",
+    "wiki": "https://en.wikipedia.org/wiki/To_Kill_a_Mockingbird"
+   }
+  ],
+  "born": [
+   {
+    "name": "E. B. White",
+    "year": 1899,
+    "en": "E. B. White was an American writer. He wrote the children's classic Charlotte's Web.",
+    "ko": "E. B. 화이트는 미국의 작가이다. 어린이 고전 소설 '샬롯의 거미줄'을 썼다.",
+    "wiki": "https://en.wikipedia.org/wiki/E._B._White"
+   },
+   {
+    "name": "Giorgio Armani",
+    "year": 1934,
+    "en": "Giorgio Armani was an Italian fashion designer. People know him for clean, modern clothes.",
+    "ko": "조르조 아르마니는 이탈리아의 패션 디자이너이다. 깔끔하고 현대적인 의상 스타일로 유명하다.",
+    "wiki": "https://en.wikipedia.org/wiki/Giorgio_Armani"
+   }
+  ],
+  "day": {
+   "name": "World Population Day",
+   "ko_name": "세계 인구의 날",
+   "en": "This UN day raises awareness of global population issues and people's rights.",
+   "ko": "이 유엔 기념일은 세계 인구 문제와 사람들의 권리에 대한 관심을 높인다."
+  },
+  "word": {
+   "word": "population",
+   "pos": "noun",
+   "def": "the total number of people living in a place",
+   "ex": "The population of our city grew quickly this year.",
+   "ko": "인구",
+   "ex_ko": "우리 도시의 인구가 올해 빠르게 늘었다."
+  },
+  "idiom": {
+   "en": "speak out",
+   "def": "to say your opinion openly, especially to help others",
+   "ex": "She was brave enough to speak out against unfair rules.",
+   "ko": "공개적으로 목소리를 내다",
+   "ex_ko": "그녀는 불공정한 규칙에 맞서 용감하게 목소리를 냈다."
+  },
+  "question": {
+   "en": "What book taught you an important lesson about kindness or fairness?",
+   "ko": "친절이나 공정함에 대해 중요한 교훈을 준 책은 무엇인가요?"
+  },
+  "fact": {
+   "en": "Japan has 14,125 islands according to a 2023 official count using digital maps.",
+   "ko": "디지털 지도를 사용한 2023년 공식 조사에 따르면 일본에는 14,125개의 섬이 있다."
+  },
+  "riddle": {
+   "q": "I have two wheels and a seat. My bell says hello. What am I?",
+   "a": "A bicycle.",
+   "q_ko": "나는 바퀴 두 개와 안장이 있어요. 벨을 울려 인사해요. 나는 무엇일까요?",
+   "a_ko": "자전거"
+  }
+ },
+ "07-12": {
+  "quote": {
+   "en": "Education is the only solution. Education first.",
+   "who": "Malala Yousafzai",
+   "ko": "교육이 유일한 해답이다. 교육이 최우선이다."
+  },
+  "proverb": {
+   "en": "Hope springs eternal.",
+   "meaning": "People always keep hoping for good things, even in hard times.",
+   "ko": "희망은 끊임없이 샘솟는다.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1898,
+    "en": "Scientists William Ramsay and Morris Travers discovered the gas xenon in England.",
+    "ko": "과학자 윌리엄 램지와 모리스 트래버스가 영국에서 제논 기체를 발견했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Xenon"
+   },
+   {
+    "year": 1962,
+    "en": "Early that morning in France, a station used Telstar to send test pictures to America.",
+    "ko": "프랑스 현지 시각으로 이날 새벽, 한 방송국이 텔스타 위성으로 시험 영상을 미국에 보냈다.",
+    "wiki": "https://en.wikipedia.org/wiki/Telstar"
+   }
+  ],
+  "born": [
+   {
+    "name": "George Eastman",
+    "year": 1854,
+    "en": "George Eastman was an American inventor. He started Kodak and made photography easy for everyone.",
+    "ko": "조지 이스트먼은 미국의 발명가이다. 코닥을 세워 누구나 쉽게 사진을 찍게 했다.",
+    "wiki": "https://en.wikipedia.org/wiki/George_Eastman"
+   },
+   {
+    "name": "Malala Yousafzai",
+    "year": 1997,
+    "en": "Malala Yousafzai is a Pakistani activist for girls' education. She won the Nobel Peace Prize.",
+    "ko": "말랄라 유사프자이는 소녀들의 교육을 위해 힘쓰는 파키스탄 활동가이다. 노벨 평화상을 받았다.",
+    "wiki": "https://en.wikipedia.org/wiki/Malala_Yousafzai"
+   }
+  ],
+  "day": {
+   "name": "International Day of Hope",
+   "ko_name": "국제 희망의 날",
+   "en": "The United Nations created this day to share hope, peace, and kindness worldwide.",
+   "ko": "유엔은 전 세계에 희망과 평화, 친절을 나누기 위해 이 날을 만들었다."
+  },
+  "word": {
+   "word": "hopeful",
+   "pos": "adjective",
+   "def": "believing that something good will happen",
+   "ex": "She felt hopeful about her new school year.",
+   "ko": "희망에 찬",
+   "ex_ko": "그녀는 새 학년에 대해 희망을 품었다."
+  },
+  "idiom": {
+   "en": "look on the bright side",
+   "def": "to focus on the good parts of a hard situation",
+   "ex": "Try to look on the bright side when it rains.",
+   "ko": "긍정적인 면을 보다",
+   "ex_ko": "비가 올 때도 긍정적인 면을 보려고 해 봐."
+  },
+  "question": {
+   "en": "What makes you feel hopeful about your future?",
+   "ko": "여러분의 미래에 대해 희망을 느끼게 해 주는 것은 무엇인가요?"
+  },
+  "fact": {
+   "en": "Sharks are older than trees. Sharks lived over 400 million years ago, before trees grew.",
+   "ko": "상어는 나무보다 오래되었다. 상어는 나무가 자라기 전인 4억 년도 넘게 전부터 살았다."
+  },
+  "riddle": {
+   "q": "Point me at your friends, say cheese, and I freeze a moment. What am I?",
+   "a": "A camera.",
+   "q_ko": "친구들을 향해 나를 들고 치즈라고 하면 한순간을 멈춰 놓아요. 나는 무엇일까요?",
+   "a_ko": "카메라"
+  }
+ },
+ "07-13": {
+  "quote": {
+   "en": "As long as you live, keep learning how to live.",
+   "who": "Seneca",
+   "ko": "살아 있는 동안 계속해서 살아가는 법을 배워라."
+  },
+  "proverb": {
+   "en": "The best defense is a good offense.",
+   "meaning": "Taking strong action first is often the best way to protect yourself.",
+   "ko": "최선의 방어는 훌륭한 공격이다.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1930,
+    "en": "The first FIFA World Cup began in Uruguay. Thirteen national soccer teams joined the tournament.",
+    "ko": "최초의 FIFA 월드컵이 우루과이에서 열렸다. 13개 나라 축구 대표팀이 대회에 참가했다.",
+    "wiki": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup"
+   },
+   {
+    "year": 1985,
+    "en": "Huge Live Aid concerts took place in London and Philadelphia to help people in Ethiopia.",
+    "ko": "에티오피아 사람들을 돕기 위한 대규모 라이브 에이드 콘서트가 런던과 필라델피아에서 열렸다.",
+    "wiki": "https://en.wikipedia.org/wiki/Live_Aid"
+   }
+  ],
+  "born": [
+   {
+    "name": "Wole Soyinka",
+    "year": 1934,
+    "en": "Wole Soyinka is a Nigerian writer. He was the first African Nobel Prize literature winner.",
+    "ko": "월레 소잉카는 나이지리아의 작가이다. 아프리카인 최초로 노벨 문학상을 받았다.",
+    "wiki": "https://en.wikipedia.org/wiki/Wole_Soyinka"
+   },
+   {
+    "name": "Ernő Rubik",
+    "year": 1944,
+    "en": "Ernő Rubik is a Hungarian teacher and inventor. He created the famous Rubik's Cube.",
+    "ko": "에르뇌 루비크는 헝가리의 교수이자 발명가이다. 유명한 루빅스 큐브를 만들었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Ern%C5%91_Rubik"
+   }
+  ],
+  "day": null,
+  "word": {
+   "word": "puzzle",
+   "pos": "noun",
+   "def": "a game or problem that tests your thinking",
+   "ex": "My brother solved the colorful puzzle in two minutes.",
+   "ko": "퍼즐",
+   "ex_ko": "내 동생은 알록달록한 퍼즐을 2분 만에 풀었다."
+  },
+  "idiom": {
+   "en": "get together",
+   "def": "to meet and spend time with other people",
+   "ex": "Let's get together at the park this Saturday.",
+   "ko": "모이다, 만나다",
+   "ex_ko": "이번 토요일에 공원에서 같이 만나자."
+  },
+  "question": {
+   "en": "What sport or puzzle do you enjoy playing with your friends?",
+   "ko": "친구들과 함께 즐겨 하는 스포츠나 퍼즐은 무엇인가요?"
+  },
+  "fact": {
+   "en": "The Olympic flag has six colors including white. Every national flag shares at least one.",
+   "ko": "올림픽기에는 흰색을 포함해 여섯 가지 색이 있다. 모든 나라의 국기에는 이 중 한 색 이상이 들어간다."
+  },
+  "riddle": {
+   "q": "Why did the bicycle fall over?",
+   "a": "Because it was two-tired.",
+   "q_ko": "자전거가 왜 넘어졌을까요?",
+   "a_ko": "너무 피곤해서 (two-tired '바퀴가 두 개인'과 too tired '너무 피곤한'의 발음이 같다)"
+  }
+ },
+ "07-14": {
+  "quote": {
+   "en": "A thing of beauty is a joy for ever.",
+   "who": "John Keats",
+   "ko": "아름다운 것은 영원한 기쁨이다."
+  },
+  "proverb": {
+   "en": "Beauty is only skin deep.",
+   "meaning": "A person's kindness matters much more than how they look outside.",
+   "ko": "아름다움은 겉모습일 뿐이다.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1853,
+    "en": "A world fair opened in New York. Its main building was made of glass and iron.",
+    "ko": "뉴욕에서 세계 박람회가 열렸다. 박람회의 중심 건물은 유리와 철로 지어졌다.",
+    "wiki": "https://en.wikipedia.org/wiki/Exhibition_of_the_Industry_of_All_Nations"
+   },
+   {
+    "year": 2015,
+    "en": "NASA's New Horizons spacecraft flew past Pluto and showed its icy heart-shaped plain.",
+    "ko": "나사의 뉴 허라이즌스 탐사선이 명왕성을 지나며 얼음으로 된 하트 모양 평원을 보여 주었다.",
+    "wiki": "https://en.wikipedia.org/wiki/New_Horizons"
+   }
+  ],
+  "born": [
+   {
+    "name": "Gustav Klimt",
+    "year": 1862,
+    "en": "Gustav Klimt was an Austrian painter. He used bright gold in paintings like The Kiss.",
+    "ko": "구스타프 클림트는 오스트리아의 화가이다. '키스' 같은 그림에 화려한 금빛을 사용했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Gustav_Klimt"
+   }
+  ],
+  "day": null,
+  "word": {
+   "word": "surface",
+   "pos": "noun",
+   "def": "the outside or top layer of something",
+   "ex": "Space photos showed rocks on the surface of Mars.",
+   "ko": "표면",
+   "ex_ko": "우주 사진은 화성 표면의 바위들을 보여 주었다."
+  },
+  "idiom": {
+   "en": "catch a glimpse of",
+   "def": "to see someone or something for a very short time",
+   "ex": "We caught a glimpse of a shooting star last night.",
+   "ko": "잠깐 보다, 힐끗 보다",
+   "ex_ko": "우리는 어젯밤에 별똥별을 잠깐 보았다."
+  },
+  "question": {
+   "en": "What game would you teach a friend during lunch break?",
+   "ko": "점심시간에 친구에게 어떤 놀이를 가르쳐 주고 싶나요?"
+  },
+  "fact": {
+   "en": "One year on Pluto lasts 248 Earth years. Its first orbit since 1930 ends in 2178.",
+   "ko": "명왕성의 1년은 지구의 248년이다. 1930년에 발견된 뒤 첫 공전은 2178년에 끝난다."
+  },
+  "riddle": {
+   "q": "I carry people up and down. My doors can open on every floor.",
+   "a": "An elevator.",
+   "q_ko": "나는 사람들을 태우고 위아래로 움직여요. 내 문은 각 층에서 열릴 수 있어요.",
+   "a_ko": "엘리베이터."
+  }
+ },
+ "07-15": {
+  "quote": {
+   "en": "One language sets you in a corridor for life. Two languages open every door along the way.",
+   "who": "Frank Smith",
+   "ko": "한 가지 언어는 인생의 복도에 들어서게 한다. 두 가지 언어는 그 길의 모든 문을 열어 준다."
+  },
+  "proverb": {
+   "en": "You can't teach an old dog new tricks.",
+   "meaning": "It is hard to change habits that someone has had for a long time.",
+   "ko": "늙은 개에게 새 재주를 가르칠 수 없다.",
+   "ko_like": "세 살 버릇 여든까지 간다"
+  },
+  "history": [
+   {
+    "year": 1954,
+    "en": "The Boeing 367-80 flew for the first time. It helped Boeing develop the 707 jet.",
+    "ko": "보잉 367-80이 처음으로 하늘을 날았다. 이 비행기는 보잉이 707 제트기를 개발하는 데 도움이 되었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Boeing_367-80"
+   },
+   {
+    "year": 2006,
+    "en": "Twitter launched to the public. People started sharing short online messages around the world.",
+    "ko": "트위터가 대중에게 공개되었다. 사람들이 전 세계로 짧은 온라인 글을 나누기 시작했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Twitter"
+   }
+  ],
+  "born": [
+   {
+    "name": "Rembrandt",
+    "year": 1606,
+    "en": "Rembrandt was a famous Dutch painter. He used light and shadow to make lifelike portraits.",
+    "ko": "렘브란트는 유명한 네덜란드 화가이다. 빛과 그림자를 써서 생생한 초상화를 그렸다.",
+    "wiki": "https://en.wikipedia.org/wiki/Rembrandt"
+   },
+   {
+    "name": "Oh Seung-hwan",
+    "year": 1982,
+    "en": "Oh Seung-hwan is a retired South Korean pitcher. He holds the KBO League record for saves.",
+    "ko": "오승환은 은퇴한 한국 야구 투수다. 그는 KBO 리그 통산 최다 세이브 기록을 보유하고 있다.",
+    "wiki": "https://en.wikipedia.org/wiki/Oh_Seung-hwan"
+   }
+  ],
+  "day": {
+   "name": "World Youth Skills Day",
+   "ko_name": "세계 청년 기술의 날",
+   "en": "This UN day supports young people as they learn useful skills for work and life.",
+   "ko": "이 유엔 기념일은 젊은이들이 일과 삶에 유용한 기술을 배우도록 응원한다."
+  },
+  "word": {
+   "word": "translate",
+   "pos": "verb",
+   "def": "to change words from one language into another",
+   "ex": "Can you translate this short English sentence into Korean?",
+   "ko": "번역하다",
+   "ex_ko": "이 짧은 영어 문장을 한국어로 번역해 줄 수 있니?"
+  },
+  "idiom": {
+   "en": "pick up",
+   "def": "to learn a new skill or language naturally",
+   "ex": "You can pick up many English words by watching movies.",
+   "ko": "자연스럽게 배우다, 익히다",
+   "ex_ko": "영화를 보면서 많은 영어 단어를 자연스럽게 익힐 수 있다."
+  },
+  "question": {
+   "en": "What useful new skill would you like to learn this summer?",
+   "ko": "이번 여름에 배우고 싶은 유용한 새 기술은 무엇인가요?"
+  },
+  "fact": {
+   "en": "A fresh egg can float in water if you add enough salt.",
+   "ko": "물에 소금을 충분히 넣으면 신선한 달걀이 뜰 수 있어요."
+  },
+  "riddle": {
+   "q": "What five-letter word sounds the same when you remove its last four letters?",
+   "a": "Queue.",
+   "q_ko": "뒤의 네 글자를 빼도 똑같이 발음되는 다섯 글자 영어 단어는 무엇일까요?",
+   "a_ko": "queue (Q만 남겨도 똑같이 '큐'라고 읽는다)"
+  }
+ },
+ "07-16": {
+  "quote": {
+   "en": "We must have perseverance and above all confidence in ourselves.",
+   "who": "Marie Curie",
+   "ko": "우리는 끈기와 무엇보다 자기 자신에 대한 믿음을 가져야 한다."
+  },
+  "proverb": {
+   "en": "Love is blind.",
+   "meaning": "When you love someone, you may miss their faults.",
+   "ko": "사랑은 눈을 멀게 한다.",
+   "ko_like": "제 눈에 안경."
+  },
+  "history": [
+   {
+    "year": 1994,
+    "en": "Pieces of Comet Shoemaker-Levy 9 hit Jupiter. Scientists watched the event through telescopes.",
+    "ko": "슈메이커-레비 9 혜성 조각들이 목성에 부딪혔다. 과학자들이 망원경으로 그 장면을 관측했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Comet_Shoemaker%E2%80%93Levy_9"
+   },
+   {
+    "year": 1995,
+    "en": "Amazon opened its website as an online bookstore. It later grew into a global company.",
+    "ko": "아마존이 온라인 서점으로 웹사이트를 열었다. 나중에 세계적인 기업으로 성장했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Amazon_(company)"
+   }
+  ],
+  "born": [
+   {
+    "name": "Roald Amundsen",
+    "year": 1872,
+    "en": "Roald Amundsen was a Norwegian explorer. He led the first team to reach the South Pole.",
+    "ko": "로알 아문센은 노르웨이의 탐험가이다. 인류 최초로 남극점에 도달한 팀을 이끌었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Roald_Amundsen"
+   }
+  ],
+  "day": null,
+  "word": {
+   "word": "gently",
+   "pos": "adverb",
+   "def": "in a soft and careful way",
+   "ex": "Jina gently put the sleeping puppy on a blanket.",
+   "ko": "부드럽게, 조심스럽게",
+   "ex_ko": "지나는 잠든 강아지를 담요 위에 조심스럽게 내려놓았어요."
+  },
+  "idiom": {
+   "en": "push the limits",
+   "def": "to try harder than anyone has tried before",
+   "ex": "Great athletes push the limits of what people can do.",
+   "ko": "한계에 도전하다",
+   "ex_ko": "훌륭한 선수들은 인간의 한계에 도전한다."
+  },
+  "question": {
+   "en": "Would you rather explore a snowy mountain or a sunny island?",
+   "ko": "눈 덮인 산과 햇살 가득한 섬 중 어디를 탐험해 보고 싶나요?"
+  },
+  "fact": {
+   "en": "Crickets do not have ears on their heads. Instead, their ears are on their front legs.",
+   "ko": "귀뚜라미는 머리에 귀가 없다. 대신 앞다리에 귀가 달려 있다."
+  },
+  "riddle": {
+   "q": "I am born from water, but hot water makes me disappear. What am I?",
+   "a": "Ice.",
+   "q_ko": "나는 물에서 태어나지만 뜨거운 물에 들어가면 사라져요. 나는 무엇일까요?",
+   "a_ko": "얼음"
+  }
+ },
+ "07-17": {
+  "quote": {
+   "en": "The highest result of education is tolerance.",
+   "who": "Helen Keller",
+   "ko": "교육의 가장 높은 결실은 관용이다."
+  },
+  "proverb": {
+   "en": "A hungry man is an angry man.",
+   "meaning": "People may get angry more easily when they are hungry.",
+   "ko": "배가 고프면 화가 나기 쉽다.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1948,
+    "en": "South Korea officially announced its first Constitution. People remember this day every year.",
+    "ko": "대한민국이 첫 헌법을 공식 공포했다. 사람들은 매년 이날을 기념한다.",
+    "wiki": "https://en.wikipedia.org/wiki/Constitution_of_South_Korea"
+   },
+   {
+    "year": 1955,
+    "en": "Disneyland in California opened for invited guests. Everyone else could visit the next day.",
+    "ko": "캘리포니아의 디즈니랜드가 초대 손님을 맞았다. 일반 관람객은 다음 날부터 방문할 수 있었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Disneyland"
+   }
+  ],
+  "born": [
+   {
+    "name": "Georges Lemaître",
+    "year": 1894,
+    "en": "Georges Lemaître was a Belgian scientist. He first suggested the idea of the Big Bang.",
+    "ko": "조르주 르메트르는 벨기에의 과학자이다. 우주의 시작인 빅뱅 아이디어를 처음 제안했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Georges_Lema%C3%AEtre"
+   },
+   {
+    "name": "Angela Merkel",
+    "year": 1954,
+    "en": "Angela Merkel is a German scientist and leader. She served as Germany's first female Chancellor.",
+    "ko": "앙겔라 메르켈은 독일의 과학자이자 지도자이다. 독일 최초의 여성 총리를 지냈다.",
+    "wiki": "https://en.wikipedia.org/wiki/Angela_Merkel"
+   }
+  ],
+  "day": {
+   "name": "Constitution Day",
+   "ko_name": "제헌절",
+   "en": "South Korea celebrates the day its first national Constitution was announced in 1948.",
+   "ko": "대한민국은 1948년에 첫 헌법이 공포된 날을 기념한다."
+  },
+  "word": {
+   "word": "collect",
+   "pos": "verb",
+   "def": "to bring things together in one place",
+   "ex": "Please collect the papers at the end of class.",
+   "ko": "모으다, 거두다",
+   "ex_ko": "수업이 끝날 때 종이를 거둬 주세요."
+  },
+  "idiom": {
+   "en": "come together",
+   "def": "to join as one group to do something good",
+   "ex": "Our whole class came together to plan the festival.",
+   "ko": "하나로 모이다, 힘을 합치다",
+   "ex_ko": "우리 반 모두가 축제를 준비하려고 힘을 합쳤다."
+  },
+  "question": {
+   "en": "What rule at your school or home do you think is most helpful?",
+   "ko": "학교나 집의 규칙 가운데 가장 도움이 된다고 생각하는 것은 무엇인가요?"
+  },
+  "fact": {
+   "en": "Cheomseongdae is East Asia's oldest surviving place for watching the stars. It stands in Gyeongju.",
+   "ko": "첨성대는 동아시아에 남아 있는 가장 오래된 천문대다. 경주에 있다."
+  },
+  "riddle": {
+   "q": "Why did the teddy bear say no to dessert?",
+   "a": "Because it was stuffed.",
+   "q_ko": "곰 인형은 왜 디저트를 먹지 않겠다고 했을까요?",
+   "a_ko": "배가 불러서 (stuffed는 '솜이 채워진'과 '배가 부른'이라는 두 뜻이 있다)"
+  }
+ },
+ "07-18": {
+  "quote": {
+   "en": "Sport has the power to change the world. It has the power to inspire.",
+   "who": "Nelson Mandela",
+   "ko": "스포츠는 세상을 바꿀 힘이 있다. 스포츠는 사람들에게 영감을 줄 힘이 있다."
+  },
+  "proverb": {
+   "en": "Let bygones be bygones.",
+   "meaning": "Forget past arguments and forgive each other so you can move forward.",
+   "ko": "지나간 일은 잊고 앞으로 나아가라.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1968,
+    "en": "Robert Noyce and Gordon Moore founded Intel in California. Its chips powered modern computers.",
+    "ko": "로버트 노이스와 고든 무어가 캘리포니아에서 인텔을 세웠다. 인텔의 칩은 현대 컴퓨터를 이끌었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Intel"
+   },
+   {
+    "year": 1976,
+    "en": "Gymnast Nadia Comăneci scored the first perfect 10 in Olympic history in Montreal.",
+    "ko": "체조 선수 나디아 코마네치가 몬트리올에서 올림픽 사상 첫 10점 만점을 받았다.",
+    "wiki": "https://en.wikipedia.org/wiki/Nadia_Com%C4%83neci"
+   }
+  ],
+  "born": [
+   {
+    "name": "Nelson Mandela",
+    "year": 1918,
+    "en": "Nelson Mandela was a South African leader. He worked for peace and equality for all.",
+    "ko": "넬슨 만델라는 남아프리카공화국의 지도자이다. 모두의 평화와 평등을 위해 힘썼다.",
+    "wiki": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+   },
+   {
+    "name": "John Glenn",
+    "year": 1921,
+    "en": "John Glenn was an American astronaut. He became the first American to orbit Earth.",
+    "ko": "존 글렌은 미국의 우주비행사이다. 미국인 최초로 지구 궤도를 돌았다.",
+    "wiki": "https://en.wikipedia.org/wiki/John_Glenn"
+   }
+  ],
+  "day": {
+   "name": "Nelson Mandela International Day",
+   "ko_name": "넬슨 만델라 국제의 날",
+   "en": "This UN day honors Nelson Mandela and asks people to spend 67 minutes helping others.",
+   "ko": "이 유엔 기념일은 넬슨 만델라를 기리며 67분 동안 남을 돕자고 권한다."
+  },
+  "word": {
+   "word": "perfect",
+   "pos": "adjective",
+   "def": "having no mistakes at all",
+   "ex": "The gymnast practiced daily to earn a perfect score.",
+   "ko": "완벽한",
+   "ex_ko": "그 체조 선수는 완벽한 점수를 받기 위해 매일 연습했다."
+  },
+  "idiom": {
+   "en": "hit the mark",
+   "def": "to succeed and do something exactly right",
+   "ex": "Your helpful idea really hit the mark today.",
+   "ko": "정확히 해내다, 적중하다",
+   "ex_ko": "네가 낸 좋은 아이디어가 오늘 딱 들어맞았다."
+  },
+  "question": {
+   "en": "What smell reminds you of summer?",
+   "ko": "어떤 냄새를 맡으면 여름이 떠오르나요?"
+  },
+  "fact": {
+   "en": "In 1947, engineers found a moth stuck inside a Harvard computer. They taped it into their notebook.",
+   "ko": "1947년, 기술자들이 하버드의 컴퓨터 안에 끼어 있는 나방을 발견했다. 그들은 나방을 기록장에 테이프로 붙였다."
+  },
+  "riddle": {
+   "q": "Heat me up, and this hard yellow seed jumps into a white cloud. What am I?",
+   "a": "Popcorn.",
+   "q_ko": "열을 가하면 이 단단한 노란 씨앗이 하얀 구름처럼 톡 튀어요. 나는 무엇일까요?",
+   "a_ko": "팝콘"
+  }
+ },
+ "07-19": {
+  "quote": {
+   "en": "Try not to become a man of success, but a man of value.",
+   "who": "Albert Einstein",
+   "ko": "성공한 사람이 되려 하지 말고, 가치 있는 사람이 되려 노력하라."
+  },
+  "proverb": {
+   "en": "Even a worm will turn.",
+   "meaning": "Even a very quiet person will stand up if treated unfairly too long.",
+   "ko": "지렁이도 밟으면 꿈틀한다.",
+   "ko_like": "지렁이도 밟으면 꿈틀한다"
+  },
+  "history": [
+   {
+    "year": 1848,
+    "en": "The Seneca Falls Convention opened in New York. People met to discuss equal rights for women.",
+    "ko": "뉴욕에서 세네카폴스 대회가 열렸다. 사람들이 여성의 평등한 권리를 논의하기 위해 모였다.",
+    "wiki": "https://en.wikipedia.org/wiki/Seneca_Falls_Convention"
+   },
+   {
+    "year": 1900,
+    "en": "The Paris Métro opened its first subway line. Millions of riders still use it today.",
+    "ko": "파리 메트로가 첫 지하철 노선을 열었다. 오늘날에도 수백만 명이 이용한다.",
+    "wiki": "https://en.wikipedia.org/wiki/Paris_M%C3%A9tro"
+   }
+  ],
+  "born": [
+   {
+    "name": "Edgar Degas",
+    "year": 1834,
+    "en": "Edgar Degas was a French artist. He is famous for his lively paintings of ballet dancers.",
+    "ko": "에드가 드가는 프랑스의 화가이다. 생동감 넘치는 발레 무용수 그림으로 유명하다.",
+    "wiki": "https://en.wikipedia.org/wiki/Edgar_Degas"
+   },
+   {
+    "name": "Brian May",
+    "year": 1947,
+    "en": "Brian May plays guitar in Queen. He has also studied dust in our solar system.",
+    "ko": "브라이언 메이는 록 밴드 퀸에서 기타를 연주한다. 그는 태양계의 먼지를 연구하기도 했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Brian_May"
+   }
+  ],
+  "day": null,
+  "word": {
+   "word": "neighbor",
+   "pos": "noun",
+   "def": "a person who lives near you",
+   "ex": "Our neighbor grows flowers by her front door.",
+   "ko": "이웃",
+   "ex_ko": "우리 이웃은 현관문 옆에서 꽃을 키워요."
+  },
+  "idiom": {
+   "en": "raise your voice",
+   "def": "to speak openly about something important",
+   "ex": "Students raised their voice to save the old library.",
+   "ko": "목소리를 높이다, 의견을 당당히 말하다",
+   "ex_ko": "학생들은 오래된 도서관을 지키기 위해 목소리를 높였다."
+  },
+  "question": {
+   "en": "How do you usually travel around your town or city?",
+   "ko": "여러분은 주로 어떤 방법으로 동네나 도시를 이동하나요?"
+  },
+  "fact": {
+   "en": "Coffee beans are seeds inside a fruit called a coffee cherry. Some coffee cherries turn yellow when they are ready to pick.",
+   "ko": "커피콩은 커피 체리라는 열매 속의 씨앗이다. 어떤 커피 체리는 익어서 딸 때가 되면 노랗게 변한다."
+  },
+  "riddle": {
+   "q": "Why was the broom late for school?",
+   "a": "It over-swept.",
+   "q_ko": "빗자루가 왜 학교에 지각했을까요?",
+   "a_ko": "늦잠을 자서 (over-swept '너무 쓸었다'와 overslept '늦잠 잤다'의 말장난)"
+  }
+ },
+ "07-20": {
+  "quote": {
+   "en": "To affect the quality of the day, that is the highest of arts.",
+   "who": "Henry David Thoreau",
+   "ko": "하루의 질을 더 좋게 만드는 것이 가장 높은 예술이다."
+  },
+  "proverb": {
+   "en": "One man's loss is another man's gain.",
+   "meaning": "When one person loses something, someone else may gain from it.",
+   "ko": "한 사람의 손해가 다른 사람의 이익이 될 수 있다.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1969,
+    "en": "NASA's Apollo 11 landed on the Moon. Astronauts reached another world for the first time.",
+    "ko": "나사의 아폴로 11호가 달에 착륙했다. 우주비행사들이 인류 최초로 다른 천체에 닿았다.",
+    "wiki": "https://en.wikipedia.org/wiki/Apollo_11"
+   },
+   {
+    "year": 1976,
+    "en": "NASA's Viking 1 landed safely on Mars. It sent the first clear photos from its ground.",
+    "ko": "나사의 바이킹 1호가 화성에 안전하게 착륙했다. 화성 땅에서 찍은 첫 선명한 사진을 보냈다.",
+    "wiki": "https://en.wikipedia.org/wiki/Viking_1"
+   }
+  ],
+  "born": [
+   {
+    "name": "Edmund Hillary",
+    "year": 1919,
+    "en": "Edmund Hillary was a climber from New Zealand. With Tenzing Norgay, he first climbed Mount Everest.",
+    "ko": "에드먼드 힐러리는 뉴질랜드의 산악인이다. 텐징 노르가이와 함께 세계 최초로 에베레스트산에 올랐다.",
+    "wiki": "https://en.wikipedia.org/wiki/Edmund_Hillary"
+   },
+   {
+    "name": "Nam June Paik",
+    "year": 1932,
+    "en": "Nam June Paik was an early video artist from Korea. He made art with TV sets.",
+    "ko": "백남준은 한국 출신의 초기 비디오 아트 작가다. 그는 텔레비전으로 예술 작품을 만들었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Nam_June_Paik"
+   }
+  ],
+  "day": {
+   "name": "International Moon Day",
+   "ko_name": "국제 달의 날",
+   "en": "This UN day celebrates the 1969 Moon landing and peaceful space exploration.",
+   "ko": "이 유엔 기념일은 1969년 달 착륙과 평화로운 우주 탐사를 기념한다."
+  },
+  "word": {
+   "word": "footprint",
+   "pos": "noun",
+   "def": "a mark made by a foot or shoe on the ground",
+   "ex": "We saw a tiny bird footprint in the wet sand.",
+   "ko": "발자국",
+   "ex_ko": "우리는 젖은 모래 위에서 작은 새 발자국을 보았다."
+  },
+  "idiom": {
+   "en": "make history",
+   "def": "to do something famous that people will remember forever",
+   "ex": "The astronauts made history when they reached the Moon.",
+   "ko": "역사를 쓰다, 역사에 남을 일을 하다",
+   "ex_ko": "우주비행사들은 달에 도착했을 때 역사를 썼다."
+  },
+  "question": {
+   "en": "If your shoes could talk, what would they say about your day?",
+   "ko": "신발이 말을 할 수 있다면, 네 하루에 대해 뭐라고 말할까요?"
+  },
+  "fact": {
+   "en": "On average, Halley's Comet takes about 76 years to go around the Sun.",
+   "ko": "핼리 혜성이 태양을 한 바퀴 도는 데에는 평균 약 76년이 걸린다."
+  },
+  "riddle": {
+   "q": "Look through my glass tube, and faraway stars suddenly come close. What am I?",
+   "a": "A telescope.",
+   "q_ko": "내 유리관을 들여다보면 멀리 있는 별들이 갑자기 가까워져요. 나는 무엇일까요?",
+   "a_ko": "망원경"
+  }
+ },
+ "07-21": {
+  "quote": {
+   "en": "I mean grace under pressure.",
+   "who": "Ernest Hemingway, explaining what he meant by “guts”",
+   "ko": "어려운 상황에서도 침착함과 품위를 지키는 걸 말하는 거예요."
+  },
+  "proverb": {
+   "en": "You cannot serve two masters.",
+   "meaning": "It is hard to please two people who ask you to do different things.",
+   "ko": "두 주인을 섬길 수는 없다.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1897,
+    "en": "London held an opening ceremony for the art museum now called Tate Britain.",
+    "ko": "런던에서 오늘날 테이트 브리튼으로 불리는 미술관의 개관식이 열렸다.",
+    "wiki": "https://en.wikipedia.org/wiki/Tate_Britain"
+   },
+   {
+    "year": 2011,
+    "en": "The space shuttle Atlantis landed in Florida. It was NASA's last space shuttle flight.",
+    "ko": "우주왕복선 애틀랜티스가 플로리다에 착륙했다. 이 비행은 나사의 마지막 우주왕복선 비행이었다.",
+    "wiki": "https://en.wikipedia.org/wiki/STS-135"
+   }
+  ],
+  "born": [
+   {
+    "name": "Ernest Hemingway",
+    "year": 1899,
+    "en": "Ernest Hemingway was an American author. He wrote The Old Man and the Sea.",
+    "ko": "어니스트 헤밍웨이는 미국의 작가이다. '노인과 바다'를 썼다.",
+    "wiki": "https://en.wikipedia.org/wiki/Ernest_Hemingway"
+   },
+   {
+    "name": "Robin Williams",
+    "year": 1951,
+    "en": "Robin Williams was a beloved American actor. He brought laughter to movies like Aladdin.",
+    "ko": "로빈 윌리엄스는 사랑받는 미국 배우이다. '알라딘' 같은 영화로 사람들에게 웃음을 주었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Robin_Williams"
+   }
+  ],
+  "day": null,
+  "word": {
+   "word": "ticket",
+   "pos": "noun",
+   "def": "a paper or digital pass that lets you enter a place or ride",
+   "ex": "I showed my ticket before I got on the train.",
+   "ko": "표, 입장권, 승차권",
+   "ex_ko": "나는 기차에 타기 전에 승차권을 보여 줬어요."
+  },
+  "idiom": {
+   "en": "turn into",
+   "def": "to change and become something different",
+   "ex": "In the story, the small frog turned into a prince.",
+   "ko": "~로 변하다",
+   "ex_ko": "이야기 속에서 작은 개구리가 왕자로 변했다."
+  },
+  "question": {
+   "en": "What book or movie series did you love so much that you wanted more?",
+   "ko": "너무 재미있어서 다음 편을 더 보고 싶었던 책이나 영화 시리즈는 무엇인가요?"
+  },
+  "fact": {
+   "en": "Your body makes new cells that help you taste food. Many last about one to two weeks.",
+   "ko": "우리 몸은 음식 맛을 느끼는 데 필요한 세포를 새로 만든다. 이 세포 중 많은 수는 약 1~2주 동안 산다."
+  },
+  "riddle": {
+   "q": "I sleep inside a book so you never lose your page. What am I?",
+   "a": "A bookmark.",
+   "q_ko": "네가 읽던 쪽을 잃어버리지 않도록 책 속에서 잠을 자요. 나는 무엇일까요?",
+   "a_ko": "책갈피"
+  }
+ },
+ "07-22": {
+  "quote": {
+   "en": "Only if we understand can we care. Only if we care will we help.",
+   "who": "Jane Goodall",
+   "ko": "이해해야만 관심을 가질 수 있다. 관심을 가져야만 도울 수 있다."
+  },
+  "proverb": {
+   "en": "A small leak will sink a great ship.",
+   "meaning": "A tiny problem can cause big trouble if you do not fix it early.",
+   "ko": "작은 구멍 하나가 큰 배를 가라앉힌다.",
+   "ko_like": "천 리 제방도 개미구멍으로 무너진다"
+  },
+  "history": [
+   {
+    "year": 1933,
+    "en": "Pilot Wiley Post finished the first solo flight around the world in under eight days.",
+    "ko": "조종사 와일리 포스트가 8일도 안 되어 세계 최초로 단독 세계 일주 비행에 성공했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Wiley_Post"
+   },
+   {
+    "year": 1946,
+    "en": "Countries signed the Constitution of the World Health Organization to help keep people healthy.",
+    "ko": "세계 여러 나라가 사람들의 건강을 지키기 위해 세계보건기구 헌장에 서명했다.",
+    "wiki": "https://en.wikipedia.org/wiki/World_Health_Organization"
+   }
+  ],
+  "born": [
+   {
+    "name": "Alan Menken",
+    "year": 1949,
+    "en": "Alan Menken writes music. He wrote music for Disney's The Little Mermaid and Aladdin.",
+    "ko": "앨런 멩컨은 작곡가다. 디즈니의 '인어공주'와 '알라딘'의 음악을 썼다.",
+    "wiki": "https://en.wikipedia.org/wiki/Alan_Menken"
+   },
+   {
+    "name": "Tablo",
+    "year": 1980,
+    "en": "Tablo is a Korean-Canadian rapper and songwriter. He leads the hip-hop group Epik High.",
+    "ko": "타블로는 한국계 캐나다인 래퍼이자 작사가이다. 힙합 그룹 에픽하이를 이끌고 있다.",
+    "wiki": "https://en.wikipedia.org/wiki/Tablo"
+   }
+  ],
+  "day": null,
+  "word": {
+   "word": "sculpture",
+   "pos": "noun",
+   "def": "a piece of art made from stone, metal, or wood",
+   "ex": "There is a bright red sculpture in front of the museum.",
+   "ko": "조각품",
+   "ex_ko": "박물관 앞에 밝은 빨간색 조각품이 있다."
+  },
+  "idiom": {
+   "en": "take care of",
+   "def": "to look after someone or keep something healthy and safe",
+   "ex": "Remember to take care of your body by drinking water.",
+   "ko": "돌보다, 잘 챙기다",
+   "ex_ko": "물을 마시면서 몸을 잘 챙기는 것을 잊지 마."
+  },
+  "question": {
+   "en": "What is one healthy habit you try to keep every day?",
+   "ko": "매일 지키려고 노력하는 건강한 습관 한 가지는 무엇인가요?"
+  },
+  "fact": {
+   "en": "The North Star is almost directly above Earth's North Pole.",
+   "ko": "북극성은 지구 북극의 거의 바로 위에 있어요."
+  },
+  "riddle": {
+   "q": "What word sounds like the letters M and T said aloud?",
+   "a": "Empty.",
+   "q_ko": "영어 글자 M과 T를 차례로 소리 내어 읽으면 어떤 단어처럼 들릴까요?",
+   "a_ko": "empty. M과 T를 차례로 읽은 '엠티'가 '비어 있는'이라는 뜻의 empty와 비슷하게 들려요."
+  }
+ },
+ "07-23": {
+  "quote": {
+   "en": "Character is a power.",
+   "who": "Booker T. Washington",
+   "ko": "인격은 힘이다."
+  },
+  "proverb": {
+   "en": "He who makes no mistakes makes nothing.",
+   "meaning": "If you never try and make mistakes, you will never achieve anything.",
+   "ko": "실수를 하지 않는 사람은 아무것도 이루지 못한다.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1962,
+    "en": "Telstar 1 carried the first live TV broadcast for the public across the Atlantic Ocean.",
+    "ko": "텔스타 1호가 대서양을 건너 일반 시청자에게 처음으로 텔레비전 생방송을 전송했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Telstar"
+   },
+   {
+    "year": 1999,
+    "en": "Astronaut Eileen Collins became the first woman to command a U.S. Space Shuttle.",
+    "ko": "우주비행사 아일린 콜린스가 미국 우주왕복선의 첫 여성 사령관이 되었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Eileen_Collins"
+   }
+  ],
+  "born": [
+   {
+    "name": "Daniel Radcliffe",
+    "year": 1989,
+    "en": "Daniel Radcliffe is an English actor. He played Harry Potter in eight hit movies.",
+    "ko": "다니엘 래드클리프는 영국의 배우이다. 여덟 편의 인기 영화에서 해리 포터 역을 맡았다.",
+    "wiki": "https://en.wikipedia.org/wiki/Daniel_Radcliffe"
+   },
+   {
+    "name": "Hwasa",
+    "year": 1995,
+    "en": "Hwasa is a South Korean singer and songwriter. She sings with the group Mamamoo.",
+    "ko": "화사는 대한민국의 가수이자 작곡가이다. 그룹 마마무의 멤버로 활동한다.",
+    "wiki": "https://en.wikipedia.org/wiki/Hwasa"
+   }
+  ],
+  "day": null,
+  "word": {
+   "word": "command",
+   "pos": "verb",
+   "def": "to lead and give orders to a team or ship",
+   "ex": "Eileen Collins trained hard to command her space mission.",
+   "ko": "지휘하다",
+   "ex_ko": "아일린 콜린스는 우주 임무를 지휘하기 위해 열심히 훈련했다."
+  },
+  "idiom": {
+   "en": "take charge",
+   "def": "to become the leader and take control of a job",
+   "ex": "Minji decided to take charge of our science project.",
+   "ko": "책임을 맡다, 주도하다",
+   "ex_ko": "민지는 우리 과학 프로젝트를 주도하기로 했다."
+  },
+  "question": {
+   "en": "What would you write on a sign to welcome people to your town?",
+   "ko": "우리 동네에 온 사람들을 환영하는 표지판에 뭐라고 쓰고 싶나요?"
+  },
+  "fact": {
+   "en": "People often blink 15 to 20 times a minute. They may blink less when looking at a screen.",
+   "ko": "사람은 보통 1분에 15~20번 눈을 깜빡인다. 화면을 볼 때는 덜 깜빡일 수 있다."
+  },
+  "riddle": {
+   "q": "I bring faraway stars close to your eye without moving them. What am I?",
+   "a": "A telescope.",
+   "q_ko": "멀리 있는 별을 움직이지 않고 눈앞에 가까이 보여 주는 나는 무엇일까?",
+   "a_ko": "망원경"
+  }
+ },
+ "07-24": {
+  "quote": {
+   "en": "All human wisdom is contained in these two words: Wait and hope.",
+   "who": "Alexandre Dumas",
+   "ko": "인간의 모든 지혜는 두 단어에 담겨 있다. 기다리고 희망하라."
+  },
+  "proverb": {
+   "en": "Better to ask the way than go astray.",
+   "meaning": "It is smart to ask for help instead of getting lost.",
+   "ko": "길을 잃기 전에 물어보는 편이 낫다.",
+   "ko_like": "아는 길도 물어 가라"
+  },
+  "history": [
+   {
+    "year": 1911,
+    "en": "Explorer Hiram Bingham reached Machu Picchu, an ancient Inca city in Peru.",
+    "ko": "탐험가 하이럼 빙엄이 페루에 있는 고대 잉카 도시 마추픽추에 도달했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Machu_Picchu"
+   },
+   {
+    "year": 1969,
+    "en": "The Apollo 11 astronauts safely returned to Earth. They landed in the Pacific Ocean.",
+    "ko": "아폴로 11호 우주비행사들이 무사히 지구로 돌아왔다. 그들은 태평양에 착수했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Apollo_11"
+   }
+  ],
+  "born": [
+   {
+    "name": "Alexandre Dumas",
+    "year": 1802,
+    "en": "Alexandre Dumas was a French writer. He wrote The Three Musketeers.",
+    "ko": "알렉상드르 뒤마는 프랑스의 작가이다. 그는 《삼총사》를 썼다.",
+    "wiki": "https://en.wikipedia.org/wiki/Alexandre_Dumas"
+   },
+   {
+    "name": "Amelia Earhart",
+    "year": 1897,
+    "en": "Amelia Earhart was an American pilot. She flew alone across the Atlantic Ocean.",
+    "ko": "아멜리아 에어하트는 미국의 비행사이다. 여성 최초로 대서양 단독 비행에 성공했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Amelia_Earhart"
+   }
+  ],
+  "day": null,
+  "word": {
+   "word": "pilot",
+   "pos": "noun",
+   "def": "a person who flies an airplane or spacecraft",
+   "ex": "The brave pilot flew safely through the clouds.",
+   "ko": "조종사, 비행사",
+   "ex_ko": "용감한 조종사는 구름 사이를 안전하게 날았다."
+  },
+  "idiom": {
+   "en": "safe and sound",
+   "def": "not hurt and out of danger after a trip",
+   "ex": "After the long hike, we arrived home safe and sound.",
+   "ko": "무사히, 안전하게",
+   "ex_ko": "긴 등산 끝에 우리는 무사히 집에 도착했다."
+  },
+  "question": {
+   "en": "Which ancient place in the world would you love to visit someday?",
+   "ko": "언젠가 꼭 가 보고 싶은 세계의 고대 유적지는 어디인가요?"
+  },
+  "fact": {
+   "en": "The Amazon River is huge, yet no bridge crosses its main channel anywhere.",
+   "ko": "아마존강은 매우 크지만 본류를 가로지르는 다리가 단 하나도 없다."
+  },
+  "riddle": {
+   "q": "I carry your photo and visit many countries inside your pocket. What am I?",
+   "a": "A passport.",
+   "q_ko": "네 사진을 싣고 주머니 속에서 여러 나라를 함께 여행하는 나는 무엇일까?",
+   "a_ko": "여권"
+  }
+ },
+ "07-25": {
+  "quote": {
+   "en": "Science and everyday life cannot and should not be separated.",
+   "who": "Rosalind Franklin",
+   "ko": "과학과 일상은 분리될 수 없으며, 분리되어서도 안 된다."
+  },
+  "proverb": {
+   "en": "If you want a thing done well, do it yourself.",
+   "meaning": "You often get the best result when you do the work yourself.",
+   "ko": "일을 제대로 해내고 싶다면 직접 하라.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1909,
+    "en": "French pilot Louis Blériot made the first airplane flight across the English Channel.",
+    "ko": "프랑스 비행사 루이 블레리오가 비행기로 처음 영국 해협을 건넜다.",
+    "wiki": "https://en.wikipedia.org/wiki/Louis_Bl%C3%A9riot"
+   },
+   {
+    "year": 1984,
+    "en": "Soviet astronaut Svetlana Savitskaya became the first woman to do a spacewalk.",
+    "ko": "소련의 우주비행사 스베틀라나 사비츠카야가 여성 최초로 우주 유영을 했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Svetlana_Savitskaya"
+   }
+  ],
+  "born": [
+   {
+    "name": "Rosalind Franklin",
+    "year": 1920,
+    "en": "Rosalind Franklin was a British scientist. Her X-ray photos helped show DNA's shape.",
+    "ko": "로절린드 프랭클린은 영국의 과학자이다. 그녀의 엑스선 사진은 DNA 구조를 밝히는 데 큰 도움이 되었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Rosalind_Franklin"
+   }
+  ],
+  "day": {
+   "name": "World Drowning Prevention Day",
+   "ko_name": "세계 익사 예방의 날",
+   "en": "People learn water safety skills today to stay safe while swimming.",
+   "ko": "오늘 사람들은 물놀이를 할 때 안전하게 지내기 위한 수상 안전 수칙을 배운다."
+  },
+  "word": {
+   "word": "prevent",
+   "pos": "verb",
+   "def": "to stop something bad from happening",
+   "ex": "Wearing a life jacket can prevent water accidents.",
+   "ko": "예방하다, 막다",
+   "ex_ko": "구명조끼를 입으면 물놀이 사고를 예방할 수 있다."
+  },
+  "idiom": {
+   "en": "watch out",
+   "def": "to be careful because danger may be near",
+   "ex": "Watch out for slippery rocks near the river!",
+   "ko": "조심하다",
+   "ex_ko": "강가 근처의 미끄러운 바위를 조심해!"
+  },
+  "question": {
+   "en": "What water safety rule do you always follow in summer?",
+   "ko": "여름철 물놀이에서 꼭 지키는 안전 수칙은 무엇인가요?"
+  },
+  "fact": {
+   "en": "A platypus is a furry mammal, yet it lays eggs like a bird.",
+   "ko": "오리너구리는 털이 있는 포유류이지만 새처럼 알을 낳는다."
+  },
+  "riddle": {
+   "q": "What kind of boat goes under the ocean waves yet stays dry inside?",
+   "a": "A submarine.",
+   "q_ko": "바닷속 파도 아래로 내려가지만 안은 젖지 않는 배는 무엇일까?",
+   "a_ko": "잠수함"
+  }
+ },
+ "07-26": {
+  "quote": {
+   "en": "Imagination is the beginning of creation.",
+   "who": "George Bernard Shaw",
+   "ko": "상상력은 창조의 시작이다."
+  },
+  "proverb": {
+   "en": "Manners make the man.",
+   "meaning": "Polite behavior shows a person's true character.",
+   "ko": "예절이 사람을 만든다.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1887,
+    "en": "L. L. Zamenhof published the first book for Esperanto, a planned world language.",
+    "ko": "라자로 자멘호프가 국제 공용어로 만든 에스페란토의 첫 책을 출판했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Esperanto"
+   },
+   {
+    "year": 2021,
+    "en": "South Korea's Getbol tidal flats became a UNESCO World Heritage Site.",
+    "ko": "한국의 갯벌이 유네스코 세계자연유산에 등재되었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Getbol,_Korean_Tidal_Flats"
+   }
+  ],
+  "born": [
+   {
+    "name": "George Bernard Shaw",
+    "year": 1856,
+    "en": "George Bernard Shaw was an Irish writer. He won the Nobel Prize in Literature.",
+    "ko": "조지 버나드 쇼는 아일랜드의 극작가이다. 그는 노벨 문학상을 받았다.",
+    "wiki": "https://en.wikipedia.org/wiki/George_Bernard_Shaw"
+   }
+  ],
+  "day": {
+   "name": "International Day for the Conservation of the Mangrove Ecosystem",
+   "ko_name": "국제 맹그로브 생태계 보존의 날",
+   "en": "People celebrate mangrove forests today. These coastal trees protect shorelines and sea animals.",
+   "ko": "오늘 사람들은 맹그로브 숲의 소중함을 기린다. 이 해안 나무들은 해안선과 바다 생물을 지켜 준다."
+  },
+  "word": {
+   "word": "coast",
+   "pos": "noun",
+   "def": "the land right next to the sea",
+   "ex": "Many migratory birds rest along Korea's west coast.",
+   "ko": "해안, 바닷가",
+   "ex_ko": "많은 철새가 한국의 서해안을 따라 쉬어 간다."
+  },
+  "idiom": {
+   "en": "get across",
+   "def": "to make others understand your idea clearly",
+   "ex": "She used simple pictures to get her message across.",
+   "ko": "전달하다, 이해시키다",
+   "ex_ko": "그녀는 간단한 그림을 써서 자신의 뜻을 잘 전달했다."
+  },
+  "question": {
+   "en": "If you could create a new world language, what would you name it?",
+   "ko": "새로운 세계 공용어를 만들 수 있다면 어떤 이름을 붙이고 싶나요?"
+  },
+  "fact": {
+   "en": "Red mangroves grow in salty water. Their roots keep most of the salt out.",
+   "ko": "붉은맹그로브는 짠물에서 자란다. 뿌리가 소금의 대부분이 나무 안으로 들어오는 것을 막는다."
+  },
+  "riddle": {
+   "q": "I stand tall by the coast and shine bright light for ships. What am I?",
+   "a": "A lighthouse.",
+   "q_ko": "바닷가에 높이 서서 배들을 위해 밝은 빛을 비추는 나는 무엇일까?",
+   "a_ko": "등대"
+  }
+ },
+ "07-27": {
+  "quote": {
+   "en": "Courage is the price that life exacts for granting peace.",
+   "who": "Amelia Earhart",
+   "ko": "용기는 삶이 평화를 허락하며 요구하는 대가이다."
+  },
+  "proverb": {
+   "en": "The pot of gold is at the end of the rainbow.",
+   "meaning": "A wonderful prize may be waiting at the end of a long search.",
+   "ko": "무지개 끝에는 황금이 든 항아리가 있다.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1866,
+    "en": "Workers finished the first lasting telegraph cable under the Atlantic Ocean.",
+    "ko": "기술자들이 대서양 바다 밑을 잇는 첫 상시 전신 케이블을 완성했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
+   },
+   {
+    "year": 1921,
+    "en": "Frederick Banting and Charles Best prepared an early form of insulin. Their work helped doctors treat diabetes.",
+    "ko": "프레더릭 밴팅과 찰스 베스트가 초기 형태의 인슐린 추출물을 만들었다. 이 연구는 의사들이 당뇨병을 치료하는 데 도움이 되었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Insulin"
+   }
+  ],
+  "born": [
+   {
+    "name": "Demis Hassabis",
+    "year": 1976,
+    "en": "Demis Hassabis is a British AI scientist. He co-founded DeepMind and won a Nobel Prize.",
+    "ko": "데미스 허사비스는 영국의 인공지능 과학자이다. 딥마인드를 공동 설립하고 노벨상을 받았다.",
+    "wiki": "https://en.wikipedia.org/wiki/Demis_Hassabis"
+   }
+  ],
+  "day": null,
+  "word": {
+   "word": "treat",
+   "pos": "verb",
+   "def": "to give medical care to a sick person",
+   "ex": "Doctors use insulin to treat people with diabetes.",
+   "ko": "치료하다",
+   "ex_ko": "의사들은 당뇨병 환자를 치료하기 위해 인슐린을 사용한다."
+  },
+  "idiom": {
+   "en": "pull through",
+   "def": "to get better after a hard time or illness",
+   "ex": "With good care, the sick puppy will pull through.",
+   "ko": "위기를 넘기다, 회복하다",
+   "ex_ko": "잘 돌봐 주면 아픈 강아지가 곧 회복할 것이다."
+  },
+  "question": {
+   "en": "How do you think artificial intelligence will help people in the future?",
+   "ko": "미래에 인공지능이 사람들을 어떻게 도와줄 거라고 생각하나요?"
+  },
+  "fact": {
+   "en": "The first TV remote control in 1950 was not wireless. A long wire connected it.",
+   "ko": "1950년에 나온 첫 텔레비전 리모컨은 무선이 아니었다. 긴 전선으로 텔레비전과 연결되어 있었다."
+  },
+  "riddle": {
+   "q": "I have no legs, yet I can run out and stop your toys. What am I?",
+   "a": "A battery.",
+   "q_ko": "다리는 없지만 다 떨어지면(run out) 장난감을 멈추게 하는 나는 무엇일까?",
+   "a_ko": "건전지 (run out = 다 떨어지다 / 밖으로 뛰어나가다)"
+  }
+ },
+ "07-28": {
+  "quote": {
+   "en": "In wildness is the preservation of the world.",
+   "who": "Henry David Thoreau",
+   "ko": "야생 속에 세상의 보존이 있다."
+  },
+  "proverb": {
+   "en": "Better bend than break.",
+   "meaning": "It is wiser to be flexible than to stay too stubborn.",
+   "ko": "부러지는 것보다 휘는 편이 낫다.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1851,
+    "en": "Photographer Johann Julius Berkowski took the first photograph of a total solar eclipse.",
+    "ko": "사진가 요한 율리우스 베르코프스키가 개기일식의 첫 사진을 찍었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Solar_eclipse_of_July_28,_1851"
+   },
+   {
+    "year": 1984,
+    "en": "The Summer Olympic Games officially opened in Los Angeles, United States.",
+    "ko": "미국 로스앤젤레스에서 하계 올림픽이 공식 개막했다.",
+    "wiki": "https://en.wikipedia.org/wiki/1984_Summer_Olympics"
+   }
+  ],
+  "born": [
+   {
+    "name": "Beatrix Potter",
+    "year": 1866,
+    "en": "Beatrix Potter was an English writer and artist. She created The Tale of Peter Rabbit.",
+    "ko": "베아트릭스 포터는 영국의 작가이자 화가이다. 《피터 래빗 이야기》를 만들었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Beatrix_Potter"
+   }
+  ],
+  "day": {
+   "name": "World Nature Conservation Day",
+   "ko_name": "세계 자연 보전의 날",
+   "en": "People around the world think about saving wild animals, clean water, and trees today.",
+   "ko": "오늘 세계 곳곳의 사람들이 야생 동물과 깨끗한 물, 나무를 지키는 방법을 생각한다."
+  },
+  "word": {
+   "word": "shadow",
+   "pos": "noun",
+   "def": "a dark shape made when something blocks light",
+   "ex": "During a solar eclipse, the Moon's shadow falls on Earth.",
+   "ko": "그림자",
+   "ex_ko": "일식이 일어나면 달의 그림자가 지구에 드리워진다."
+  },
+  "idiom": {
+   "en": "in full swing",
+   "def": "already active and at its busiest point",
+   "ex": "By afternoon, the school sports festival was in full swing.",
+   "ko": "한창 진행 중인",
+   "ex_ko": "오후가 되자 학교 체육 대회가 한창 무르익었다."
+  },
+  "question": {
+   "en": "Which animal character from a book or cartoon do you like most?",
+   "ko": "책이나 만화에 나오는 동물 캐릭터 중 가장 좋아하는 것은 무엇인가요?"
+  },
+  "fact": {
+   "en": "Rabbits can see almost all the way around them without turning their heads.",
+   "ko": "토끼는 고개를 돌리지 않고도 자기 주변의 거의 모든 방향을 볼 수 있다."
+  },
+  "riddle": {
+   "q": "I have a bright yellow face and usually look toward the sunrise. What am I?",
+   "a": "A sunflower.",
+   "q_ko": "나는 밝은 노란 얼굴을 하고 보통 해가 뜨는 쪽을 바라봐요. 나는 무엇일까요?",
+   "a_ko": "해바라기"
+  }
+ },
+ "07-29": {
+  "quote": {
+   "en": "You get ideas when you ask yourself simple questions.",
+   "who": "Neil Gaiman",
+   "ko": "스스로에게 간단한 질문을 던지면 아이디어가 떠오른다."
+  },
+  "proverb": {
+   "en": "Think before you speak.",
+   "meaning": "Pause and choose kind, careful words before you talk.",
+   "ko": "말하기 전에 먼저 생각하라.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1954,
+    "en": "J. R. R. Tolkien published The Fellowship of the Ring, a famous fantasy novel.",
+    "ko": "J. R. R. 톨킨이 유명한 판타지 소설 《반지 원정대》를 출간했다.",
+    "wiki": "https://en.wikipedia.org/wiki/The_Fellowship_of_the_Ring"
+   },
+   {
+    "year": 1958,
+    "en": "The United States created NASA to explore space and study flight.",
+    "ko": "미국이 우주 탐사와 항공 연구를 위해 미 항공우주국(NASA)을 설립했다.",
+    "wiki": "https://en.wikipedia.org/wiki/NASA"
+   }
+  ],
+  "born": [
+   {
+    "name": "Fernando Alonso",
+    "year": 1981,
+    "en": "Fernando Alonso is a Spanish racing driver. He won two Formula One titles.",
+    "ko": "페르난도 알론소는 스페인의 자동차 경주 선수이다. 포뮬러 원에서 두 번 우승했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Fernando_Alonso"
+   }
+  ],
+  "day": {
+   "name": "International Tiger Day",
+   "ko_name": "세계 호랑이의 날",
+   "en": "People work together today to protect wild tigers and their forest homes.",
+   "ko": "오늘 사람들은 야생 호랑이와 호랑이가 사는 숲을 보호하기 위해 함께 힘쓴다."
+  },
+  "word": {
+   "word": "endangered",
+   "pos": "adjective",
+   "def": "at risk of disappearing forever from Earth",
+   "ex": "Wild tigers are endangered, so we must protect their forests.",
+   "ko": "멸종 위기에 처한",
+   "ex_ko": "야생 호랑이는 멸종 위기에 처해 있어서 숲을 지켜 주어야 한다."
+  },
+  "idiom": {
+   "en": "out of the blue",
+   "def": "suddenly and without any warning",
+   "ex": "My old friend called me out of the blue yesterday.",
+   "ko": "갑자기, 뜻밖에",
+   "ex_ko": "어제 옛 친구가 갑자기 나에게 전화를 걸었다."
+  },
+  "question": {
+   "en": "What would you do during a whole day without clocks?",
+   "ko": "시계 없이 하루를 보낸다면 무엇을 하고 싶나요?"
+  },
+  "fact": {
+   "en": "The first chemical lighter was invented in 1823, three years before the friction match.",
+   "ko": "최초의 화학 라이터는 마찰 성냥보다 3년 앞선 1823년에 발명되었다."
+  },
+  "riddle": {
+   "q": "I wait quietly between pages so you never lose your spot. What am I?",
+   "a": "A bookmark.",
+   "q_ko": "책장 사이에 조용히 기다리며 읽던 곳을 잊지 않게 돕는 나는 무엇일까?",
+   "a_ko": "책갈피"
+  }
+ },
+ "07-30": {
+  "quote": {
+   "en": "A friend may well be reckoned the masterpiece of nature.",
+   "who": "Ralph Waldo Emerson",
+   "ko": "친구는 자연이 빚은 걸작이라 할 만하다."
+  },
+  "proverb": {
+   "en": "A friend's frown is better than a fool's smile.",
+   "meaning": "Honest advice from a true friend helps more than fake praise.",
+   "ko": "친구의 찡그린 얼굴이 어리석은 자의 미소보다 낫다.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 2020,
+    "en": "NASA launched the Perseverance rover to search for signs of past life on Mars.",
+    "ko": "NASA가 화성에서 과거 생명체의 흔적을 찾기 위해 퍼서비어런스 탐사차를 발사했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+   },
+   {
+    "year": 2021,
+    "en": "South Korean archer An San won her third gold medal at the Tokyo Olympics.",
+    "ko": "대한민국 양궁 선수 안산이 도쿄 올림픽에서 세 번째 금메달을 따냈다.",
+    "wiki": "https://en.wikipedia.org/wiki/An_San"
+   }
+  ],
+  "born": [
+   {
+    "name": "Emily Brontë",
+    "year": 1818,
+    "en": "Emily Brontë was an English writer. She wrote the famous novel Wuthering Heights.",
+    "ko": "에밀리 브론테는 영국의 작가이다. 유명한 소설 《폭풍의 언덕》을 썼다.",
+    "wiki": "https://en.wikipedia.org/wiki/Emily_Bront%C3%AB"
+   },
+   {
+    "name": "Henry Ford",
+    "year": 1863,
+    "en": "Henry Ford was an American businessman. He made cars cheaper for everyday families.",
+    "ko": "헨리 포드는 미국의 기업가이다. 평범한 가정도 살 수 있도록 자동차를 더 저렴하게 만들었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Henry_Ford"
+   }
+  ],
+  "day": {
+   "name": "International Day of Friendship",
+   "ko_name": "국제 우정의 날",
+   "en": "The United Nations celebrates friendship today to bring people and cultures closer together.",
+   "ko": "유엔은 사람들과 문화가 더 가까워지도록 오늘 우정의 소중함을 기념한다."
+  },
+  "word": {
+   "word": "trust",
+   "pos": "verb",
+   "def": "to believe that someone is honest and kind",
+   "ex": "I trust my best friend to keep my secret.",
+   "ko": "믿다, 신뢰하다",
+   "ex_ko": "나는 가장 친한 친구가 내 비밀을 지켜 줄 거라고 믿는다."
+  },
+  "idiom": {
+   "en": "have someone's back",
+   "def": "to support and help a friend in hard times",
+   "ex": "Do not worry about the speech; I have your back.",
+   "ko": "든든한 편이 되어 주다",
+   "ex_ko": "발표 걱정하지 마, 내가 네 편이 되어 줄게."
+  },
+  "question": {
+   "en": "What makes someone a truly good friend to you?",
+   "ko": "여러분에게 진정으로 좋은 친구란 어떤 사람인가요?"
+  },
+  "fact": {
+   "en": "Prairie dogs greet family members by touching their front teeth together like a kiss.",
+   "ko": "프레리도그는 가족을 만날 때 입맞춤하듯 앞니를 맞대며 인사한다."
+  },
+  "riddle": {
+   "q": "When one friend goes up, the other goes down. What am I?",
+   "a": "A seesaw.",
+   "q_ko": "한 친구가 올라가면 다른 친구가 내려가는 나는 무엇일까?",
+   "a_ko": "시소"
+  }
+ },
+ "07-31": {
+  "quote": {
+   "en": "We do not need magic to transform our world.",
+   "who": "J. K. Rowling",
+   "ko": "세상을 바꾸기 위해 마법이 필요한 것은 아니다."
+  },
+  "proverb": {
+   "en": "Time will tell.",
+   "meaning": "You will learn the true result as time goes by.",
+   "ko": "시간이 지나면 알게 될 것이다.",
+   "ko_like": ""
+  },
+  "history": [
+   {
+    "year": 1954,
+    "en": "Two Italian climbers reached the top of K2, the world's second-highest mountain.",
+    "ko": "이탈리아 산악인 두 명이 세계에서 두 번째로 높은 산 K2 정상에 처음 올랐다.",
+    "wiki": "https://en.wikipedia.org/wiki/K2"
+   },
+   {
+    "year": 1971,
+    "en": "Apollo 15 astronauts drove an electric rover on the Moon for the first time.",
+    "ko": "아폴로 15호 우주비행사들이 달 표면에서 처음으로 전기 탐사차를 운전했다.",
+    "wiki": "https://en.wikipedia.org/wiki/Lunar_Roving_Vehicle"
+   }
+  ],
+  "born": [
+   {
+    "name": "Kim Soo-jung",
+    "year": 1950,
+    "en": "Kim Soo-jung is a South Korean cartoonist. He created Dooly the Little Dinosaur.",
+    "ko": "김수정은 대한민국의 만화가이다. 인기 캐릭터 아기공룡 둘리를 만들었다.",
+    "wiki": "https://en.wikipedia.org/wiki/Kim_Soo-jung"
+   },
+   {
+    "name": "J. K. Rowling",
+    "year": 1965,
+    "en": "J. K. Rowling is a British author. She wrote the famous Harry Potter books.",
+    "ko": "J. K. 롤링은 영국의 작가이다. 세계적으로 유명한 《해리 포터》 시리즈를 썼다.",
+    "wiki": "https://en.wikipedia.org/wiki/J._K._Rowling"
+   }
+  ],
+  "day": {
+   "name": "World Ranger Day",
+   "ko_name": "세계 레인저의 날",
+   "en": "Today we thank park rangers who guard national parks, forests, and wild animals.",
+   "ko": "오늘은 국립공원과 숲, 야생 동물을 지키는 공원 레인저들에게 감사하는 날이다."
+  },
+  "word": {
+   "word": "character",
+   "pos": "noun",
+   "def": "a person or animal in a book, cartoon, or movie",
+   "ex": "Dooly is a funny cartoon character loved in Korea.",
+   "ko": "등장인물, 캐릭터",
+   "ex_ko": "둘리는 한국에서 사랑받는 재미있는 만화 캐릭터이다."
+  },
+  "idiom": {
+   "en": "come alive",
+   "def": "to seem real, bright, and full of energy",
+   "ex": "The story really came alive when our teacher read it aloud.",
+   "ko": "생생하게 살아나다, 활기를 띠다",
+   "ex_ko": "선생님이 큰 소리로 읽어 주시자 이야기가 정말 생생하게 살아났다."
+  },
+  "question": {
+   "en": "Who is your favorite character from a comic book or novel?",
+   "ko": "만화책이나 소설 속에서 가장 좋아하는 등장인물은 누구인가요?"
+  },
+  "fact": {
+   "en": "The Mariana Trench is deeper than Mount Everest is tall. It goes 11 kilometers down.",
+   "ko": "마리아나 해구는 에베레스트산의 높이보다 더 깊다. 바닷속 11킬로미터 아래까지 내려간다."
+  },
+  "riddle": {
+   "q": "You carry me in a bag and sleep inside me under the stars. What am I?",
+   "a": "A tent.",
+   "q_ko": "가방에 넣어 다니다가 별빛 아래에서 내 안에 들어가 잠을 자는 나는 무엇일까?",
+   "a_ko": "텐트"
+  }
+ }
+}
