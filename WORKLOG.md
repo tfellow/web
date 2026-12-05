@@ -19,6 +19,8 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-05 · Claude · myeverse · 선생님 요청으로 히어로 행성("MYe / VERSE" 글자)을 로고 A와 같은 SVG(행성 + MY 모노그램 + 고리 + 라임 e 위성)로 교체, 라벨 위치 조정, styles.css?v=4 · (이 커밋)
+
 - 2026-12-05 · Claude · 여러 폴더 · 선생님 지시로 "문영/MOONYOUNG" 표기 삭제: Kahoot 예시 문제(MY = MYeVerse), Quiz Queens 미리보기 이메일·인증서 번호(MYeVerse-QQ), 각 앱 README·노트·변환 스크립트. AGENTS.md에 새 규칙(학교 이름 금지, MYeVerse 표기, Title Case 제목, 그림 잘림 확인) 추가 → ★ChatGPT★·★Antigravity★ 사본도 맞춤. Quiz Queens 학교 상식 문항과 wordrush/css 주석(Antigravity 작업 중)은 그대로 · 이 커밋
 - 2026-12-05 · Claude · today/data · MY Today 3~11월 내용 올림 → 1년 치 완성(Antigravity 작성 → Codex 겹침 정리 → Antigravity·Codex 사실 확인 → Codex 수정, check.js 오류 0) · 이 커밋
 - 2026-12-05 · Claude · today/data · MY Today 1월·2월 내용 올림(Antigravity 작성·검색 확인 → Claude 검토 → Codex 수정·중복 정리, check.js 오류 0), 12월 질문 2개 손봄 · ed77858
