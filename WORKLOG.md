@@ -19,6 +19,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-06 · Claude · myeverse · 첫 페이지 영어 학습에 "읽기 교재" 묶음 추가: MY Reading Passport A1·A2·B1 전자책(FlipHTML5) 카드 3개, 표지는 선생님이 주신 GIF를 잘라 assets/book-a1·a2·b1.gif로 · (이 커밋)
 - 2026-12-05 · Claude · brainup, grammar(DB만) · 학생 오류 제보 2건: Brain Up 직유법 #755 보기④를 의인법으로 바꿔 정답 하나로 + 해설 보완, 화폐 #108 정답에 ₩ 추가, bu_norm이 ₩·￦를 '원'으로 비교, 객관식 복수정답('1|3') 채점·50:50·정답 표시·업로드("1,3") 지원(supabase_fix_20261205.sql, DB 반영·확인 완료). Grammar M1-01-2는 04_fix_movie_question.sql이 미반영이라 DB에 적용("…good last night?") · (이 커밋)
 - 2026-12-05 · Claude · myeverse, assets/myeverse · 선생님이 e를 Playfair Display 이탤릭으로 다시 고르심: 히어로·logo.svg 두 곳의 e를 글꼴 윤곽 패스로 교체, AGENTS.md·AI 규칙 사본·★ChatGPT★ 사본/메모 갱신 · (이 커밋)
 
