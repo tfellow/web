@@ -19,6 +19,8 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-05 · Claude · myeverse, assets/myeverse · 선생님이 e를 Playfair Display 이탤릭으로 다시 고르심: 히어로·logo.svg 두 곳의 e를 글꼴 윤곽 패스로 교체, AGENTS.md·AI 규칙 사본·★ChatGPT★ 사본/메모 갱신 · (이 커밋)
+
 - 2026-12-05 · Claude · myeverse, assets/myeverse · 선생님 확정 로고 적용: 히어로 행성에 Verse 문구, 고리 앞쪽 테두리 제거, 라임 위성 e를 Quicksand 모양 패스로(logo.svg 두 곳 포함), styles.css?v=5, AGENTS.md 로고 규칙. ★ChatGPT★ 사본 교체 + Claude_전달사항_20261205_로고.md · (이 커밋)
 
 - 2026-12-05 · Claude · myeverse · 선생님 요청으로 히어로 행성("MYe / VERSE" 글자)을 로고 A와 같은 SVG(행성 + MY 모노그램 + 고리 + 라임 e 위성)로 교체, 라벨 위치 조정, styles.css?v=4 · (이 커밋)
