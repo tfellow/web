@@ -1,6 +1,6 @@
 # MY Word Rush · 교과서 단어·문장 챌린지 (`wordrush/`)
 
-서울문영여자중학교(MOONYOUNG) 영어 교과서 어휘·영영풀이·예문(중1 318개 + 중2 356개 = 총 674개)으로 즐기는 **8종 단어·문장 학습 게임 웹앱**입니다.
+우리 학교 영어 교과서 어휘·영영풀이·예문(중1 318개 + 중2 356개 = 총 674개)으로 즐기는 **8종 단어·문장 학습 게임 웹앱**입니다.
 
 - **배포 경로**: `https://tfellow.github.io/web/wordrush/`
 - **Supabase 접두어**: `wr_` (기존 `tfellow-web` 프로젝트 공유)
@@ -68,7 +68,7 @@
 |---|---|---|
 | `email` | `text` (PK) | 내부 식별자 (RPC 응답에는 절대 노출되지 않음) |
 | `game_id` | `text` (PK) | 게임 ID |
-| `display_name` | `text` | 표시용 이름/학번 (예: `1-3 김문영`) |
+| `display_name` | `text` | 표시용 이름/학번 (예: `1-3 김하늘`) |
 | `grade` | `int` | 학년 |
 | `best_score` | `int` | 해당 게임 최고 점수 |
 | `total_plays` | `int` | 누적 플레이 횟수 |

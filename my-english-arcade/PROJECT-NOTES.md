@@ -8,5 +8,5 @@
 - 통계는 로컬로 즉시 실행하고 Supabase 로그인·교사 통계 연결을 준비한다. 현재 프로젝트 URL·키는 미설정이며, 원격 SQL은 실행하지 않았다.
 - 관리자 허용 계정은 `tfellow@gmail.com`, `tfellow@smy.ms.kr`. 기본 학생 계정 도메인은 `smy.ms.kr`. 외부 Google 계정 허용은 관리자 옵션이다.
 - 학생은 Galaxy Tab S7 FE와 개인 휴대폰, 교사는 PC·탭·휴대폰을 사용한다.
-- 학교명은 서울문영여자중학교 / Seoul Moonyoung Girls’ Middle School. MY는 Moonyoung, 퀴즈반 이름은 Quiz Queens이다.
+- 학교 이름은 어디에도 쓰지 않는다(2026-12-05). MY는 MYeVerse(My English Universe)의 MY, 퀴즈반 이름은 Quiz Queens이다.
 - 원본 엑셀 파일은 수정하지 않는다. 배포 전 원문 데이터와 학습 목표를 교사가 확인한다.

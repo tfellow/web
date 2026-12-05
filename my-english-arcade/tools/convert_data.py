@@ -17,7 +17,7 @@ for path in sorted(ROOT.parent.glob('*.xlsx')):
             clean = lambda x: re.sub(r'\s+', ' ', str(x or '')).strip()
             items.append(dict(id=f'g{grade}-u{lesson}-r{rownum}',grade=int(grade),unit=clean(lesson),word=clean(word),meaning=clean(meaning),definition=clean(definition),sentence=clean(sentence),translation=clean(translation),acceptedAnswers=[],source={'file':path.name,'sheet':sheet.title,'row':rownum}))
     book.close()
-bank={'version':1,'title':'문영 중학교 영어 단어','items':items}
+bank={'version':1,'title':'중학교 영어 교과서 단어','items':items}
 (ROOT/'data').mkdir(exist_ok=True)
 payload=json.dumps(bank,ensure_ascii=False,indent=2)
 (ROOT/'data'/'bank.json').write_text(payload,encoding='utf-8')

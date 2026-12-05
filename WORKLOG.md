@@ -19,6 +19,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-05 · Claude · 여러 폴더 · 선생님 지시로 "문영/MOONYOUNG" 표기 삭제: Kahoot 예시 문제(MY = MYeVerse), Quiz Queens 미리보기 이메일·인증서 번호(MYeVerse-QQ), 각 앱 README·노트·변환 스크립트. AGENTS.md에 새 규칙(학교 이름 금지, MYeVerse 표기, Title Case 제목, 그림 잘림 확인) 추가 → ★ChatGPT★·★Antigravity★ 사본도 맞춤. Quiz Queens 학교 상식 문항과 wordrush/css 주석(Antigravity 작업 중)은 그대로 · 이 커밋
 - 2026-12-05 · Claude · today/data · MY Today 3~11월 내용 올림 → 1년 치 완성(Antigravity 작성 → Codex 겹침 정리 → Antigravity·Codex 사실 확인 → Codex 수정, check.js 오류 0) · 이 커밋
 - 2026-12-05 · Claude · today/data · MY Today 1월·2월 내용 올림(Antigravity 작성·검색 확인 → Claude 검토 → Codex 수정·중복 정리, check.js 오류 0), 12월 질문 2개 손봄 · ed77858
 - 2026-12-05 · Claude · today (새 앱), myeverse, assets/my-apps.js, teacher, me, privacy.html, 앱 index.html들(my-apps.js v=6) · (선생님 요청) MY Today 오늘의 영어: 날짜별 명언·속담·이날의 역사·오늘 태어난 사람·기념일·24절기·단어·관용어·질문·재미있는 사실·수수께끼(쉬운 영어, 한국어는 버튼), 어제/오늘/내일·날짜 고르기, 오늘의 퀴즈 3문항(로그인, 한국 시간 오늘만 기록, td_quiz), 학교 일정(td_events, 교사 #/teacher), 첫 페이지 오늘 카드(today/widget.js)·앱 카드, Teacher Hub today 칸·보상 규칙(hub.js v=22), MY English Journey 카드, 설명서. 내용: Gemini 초안 → check.js → Antigravity 사실 확인 → Codex 수정, 화면 초안 Codex. 12월분만 올림. `today/supabase_today.sql` 실행됨 · 이 커밋

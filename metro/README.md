@@ -1,4 +1,4 @@
-# MY Reading Metro · 문영 교과서 메트로
+# MY Reading Metro · 교과서 메트로
 
 2022 개정 영어 교과서 본문을 지하철 노선도처럼 따라가며 읽는 앱이에요. 첫 화면: https://tfellow.github.io/web/metro/
 

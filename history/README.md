@@ -1,4 +1,4 @@
-# MY History Museum · 문영 역사 박물관
+# MY History Museum · 역사 박물관
 
 2022 개정 중학교 역사 교과서(비상교육, 이병인 외) **역사 ①(세계사)·역사 ②(한국사)**를 한 박물관에서 나란히 관람하며 배우는 앱이에요.
 첫 화면: https://tfellow.github.io/web/history/

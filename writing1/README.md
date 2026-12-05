@@ -1,4 +1,4 @@
-# ✍️ 서울문영여중 AI 영작문 튜터 & 교사 통계 대시보드 (`writing1`) 종합 기능 명세 및 사용 설명서
+# ✍️ MY Writing Tutor · AI 영작문 튜터 & 교사 통계 대시보드 (`writing1`) 종합 기능 명세 및 사용 설명서
 
 - **서비스 배포 주소 (GitHub Pages):** https://tfellow.github.io/web/writing1/
 - **소스 코드 경로:** [`my_writing/public/`](file:///c:/Users/Rainbow/OneDrive%20-%20%EC%84%9C%EC%9A%B8%EB%AC%B8%EC%98%81%EC%97%AC%EC%9E%90%EC%A4%91%ED%95%99%EA%B5%90/%E2%98%85Antigravity%E2%98%85/my_writing/public) ([`index.html`](file:///c:/Users/Rainbow/OneDrive%20-%20%EC%84%9C%EC%9A%B8%EB%AC%B8%EC%98%81%EC%97%AC%EC%9E%90%EC%A4%91%ED%95%99%EA%B5%90/%E2%98%85Antigravity%E2%98%85/my_writing/public/index.html), [`app.js`](file:///c:/Users/Rainbow/OneDrive%20-%20%EC%84%9C%EC%9A%B8%EB%AC%B8%EC%98%81%EC%97%AC%EC%9E%90%EC%A4%91%ED%95%99%EA%B5%90/%E2%98%85Antigravity%E2%98%85/my_writing/public/app.js), [`styles.css`](file:///c:/Users/Rainbow/OneDrive%20-%20%EC%84%9C%EC%9A%B8%EB%AC%B8%EC%98%81%EC%97%AC%EC%9E%90%EC%A4%91%ED%95%99%EA%B5%90/%E2%98%85Antigravity%E2%98%85/my_writing/public/styles.css))
@@ -13,7 +13,7 @@
 ## 1. 사용자 인증 및 명렬표 자동 매칭 시스템
 
 ### ① 학교 구글 계정(`@smy.ms.kr`) 전용 로그인 및 교사 계정 자동 분기
-- **학생 로그인:** 서울문영여자중학교 공식 구글 계정(`2026학번@smy.ms.kr`, 예: `202610101@smy.ms.kr`)으로 로그인하면 **2026학년도 전교생(1~3학년, 총 282명) 내장 명렬표**(`STUDENT_ROSTER`)와 즉시 대조하여 **학년·반·번호·학번·성명**을 자동 입력합니다.
+- **학생 로그인:** 학교 구글 계정(`2026학번@smy.ms.kr`, 예: `202610101@smy.ms.kr`)으로 로그인하면 **2026학년도 전교생(1~3학년, 총 282명) 내장 명렬표**(`STUDENT_ROSTER`)와 즉시 대조하여 **학년·반·번호·학번·성명**을 자동 입력합니다.
 - **교사 관리자 로그인:** 등록된 교사 이메일(`tfellow@gmail.com`, `kunst33@smy.ms.kr`, `silver@smy.ms.kr`, `pure9613@smy.ms.kr`)로 로그인하면 **교사 통계 대시보드 및 과제 관리 화면**으로 자동 진입합니다.
 - **외부 계정 차단:** 허용되지 않은 일반 계정으로 로그인 시도 시 안내 메시지와 함께 즉시 로그아웃 처리됩니다.
 

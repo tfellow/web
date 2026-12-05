@@ -1,4 +1,4 @@
-# 👑 QUIZ QUEENS (퀴즈 퀸즈) — 서울문영여자중학교 운영 및 사용 설명서
+# 👑 QUIZ QUEENS (퀴즈 퀸즈) — 운영 및 사용 설명서
 
 **서울문영여자중학교 (Seoul Moonyoung Girls' Middle School)** 학생들의 상식을 넓히기 위해 제작된 트리비아 크랙 스타일 맞춤형 웹앱 **『QUIZ QUEENS (퀴즈 퀸즈) v1.1』**입니다.
 

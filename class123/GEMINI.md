@@ -8,7 +8,7 @@
 - 본 애플리케이션은 인가된 교사만 로그인하여 사용할 수 있는 관리자 전용 웹앱입니다.
 - **등록된 관리자 이메일 계정**:
   1. `tfellow@gmail.com` (Google 계정 / 개인)
-  2. `tfellow@smy.ms.kr` (서울문영여자중학교 교직원 계정)
+  2. `tfellow@smy.ms.kr` (학교 교직원 계정)
 - 로그인하지 않은 사용자는 모든 학생 명렬, 보상, 진도표 데이터를 열람할 수 없도록 로그인 게이트(`auth-gate-overlay`)로 차단됩니다.
 - 로그인은 Firebase Authentication Google 로그인만 사용해요 (비밀번호 로그인 없음). Realtime Database 규칙도 관리자 이메일만 허용해요. 가짜 로그인(prompt)이나 비밀번호 방식을 다시 넣지 마세요.
 

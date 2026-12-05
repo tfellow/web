@@ -1,6 +1,6 @@
-# MY English Arcade · 문영 영어 놀이터
+# MY English Arcade · 영어 놀이터
 
-서울문영여자중학교 교과서의 674개 어휘·예문으로 학습하는 12종 게임입니다.
+우리 학교 교과서의 674개 어휘·예문으로 학습하는 12종 게임입니다.
 
 주소: https://tfellow.github.io/web/my-english-arcade/
 

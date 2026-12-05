@@ -245,7 +245,7 @@ def main():
 
     payload = {
         "version": "1.0.0",
-        "school": "서울문영여자중학교",
+        "school": "우리 학교",
         "totalCount": len(items),
         "items": items,
     }

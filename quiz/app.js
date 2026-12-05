@@ -837,7 +837,7 @@ function quickLogin(mode) {
   if (location.protocol !== 'file:') return;
   if (mode === 'student') {
     loginWithProfile({
-      email: 'moonyoung07@smy.ms.kr',
+      email: 'student07@smy.ms.kr',
       nickname: '개나리퀸',
       name: '김하늘',
       classId: '2-2',
@@ -1953,7 +1953,7 @@ function renderCertificateCanvas(user, certLevel) {
   const titleObj = getLevelTitleObj(certLevel);
   const acc = user.totalSolved > 0 ? ((user.totalCorrect / user.totalSolved) * 100).toFixed(1) : '100.0';
   const todayStr = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
-  const serialNo = `MYEVERSE-QQ-${new Date().getFullYear()}-L${String(certLevel).padStart(2, '0')}-${String(user.studentNo || 1).padStart(2, '0')}`;
+  const serialNo = `MYeVerse-QQ-${new Date().getFullYear()}-L${String(certLevel).padStart(2, '0')}-${String(user.studentNo || 1).padStart(2, '0')}`;
 
   // 1. 배경
   const bgGrad = ctx.createLinearGradient(0, 0, W, H);

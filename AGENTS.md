@@ -8,6 +8,10 @@ ChatGPT·Codex, Antigravity·Gemini, Claude 등 이 저장소에서 작업하는
 
 - 사이트 이름은 **MYeVerse** (My English Universe)예요. 첫 페이지는 `myeverse/index.html`이고, 루트 `index.html`은 그쪽으로 넘겨 주기만 해요.
 - 화면에 **학교 이름이나 교표를 쓰지 않아요.** 학교를 말해야 하면 "우리 학교"라고 써요.
+- **"문영"·"서울문영여자중학교"·"Moonyoung"·"MOONYOUNG"은 어디에도 쓰지 않아요** (2026-12-05 선생님 지시). 화면뿐 아니라 README·주석·예시 데이터·교재·PDF도 같아요. 앱 부제도 "문영 ○○" 대신 "독서 여권"처럼 써요. "MY"를 설명해야 하면 "My English"의 MY라고 해요.
+- 브랜드는 대소문자까지 정확히 **MYeVerse**로 써요. CSS `text-transform:uppercase` 안에 넣으면 MYEVERSE로 바뀌니 그 부분은 대문자 변환을 꺼요.
+- 영어 제목·소제목·상자 제목은 **Title Case**로 통일해요 (예: "Talk with a Partner", "Words from the Story"). a/an/the, and/but/or, 짧은 전치사(at, by, in, of, on, to, from, with)만 소문자예요. 순서 문자는 "A · "로 써요.
+- 그림을 넣으면 잘린 데를 꼭 확인해요. 머리·얼굴·날개가 잘리거나 글씨가 얼굴을 가리면 `object-position`이나 크기를 고쳐요.
 - 로고: `assets/myeverse/logo.svg` (보라색 행성 타일). `myeverse/logo.svg`는 같은 파일의 복사본이에요.
 - 앱 이름: 영어로 "MY ○○" + 짧은 한국어 부제 (예: MY Word Forest · 단어숲).
 - 화면 글은 한국어, 영어 학습 내용은 영어를 같이 보여 줘요.

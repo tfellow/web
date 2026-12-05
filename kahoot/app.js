@@ -217,12 +217,12 @@ const MYKahoot = (() => {
         createdAt: '2026-10-28',
         questions: [
           {
-            question: '우리 학교(서울문영여자중학교)의 영문 이니셜을 딴 이 실시간 퀴즈 프로그램의 이름은?',
+            question: 'MYeVerse의 MY를 딴 이 실시간 퀴즈 프로그램의 이름은?',
             options: ['MY Kahoot', 'SM Kahoot', 'Girl Kahoot', 'Seoul Quiz'],
             answer: 0,
             timeLimit: 20,
             multiplier: 1,
-            explanation: 'Moonyoung의 이니셜 MY를 활용한 MY Kahoot입니다!'
+            explanation: 'MYeVerse(My English Universe)의 MY를 딴 MY Kahoot입니다!'
           },
           {
             question: 'Citizens pay ______ to the government to fund public services such as schools and roads.',
@@ -1005,7 +1005,7 @@ const MYKahoot = (() => {
     if (typeof XLSX === 'undefined') return;
     const rows = [
       ['번호', '문제', '보기1(▲빨강)', '보기2(◆파랑)', '보기3(●노랑)', '보기4(■초록)', '정답번호(1~4)', '제한시간(초)', '점수배수(1또는2)', '해설(선택)'],
-      [1, '우리 학교(서울문영여자중학교)의 이니셜을 딴 이 퀴즈 프로그램의 이름은?', 'MY Kahoot', 'SM Kahoot', 'Girl Kahoot', 'Seoul Quiz', 1, 20, 1, 'Moonyoung의 이니셜 MY를 사용한 MY Kahoot입니다.'],
+      [1, 'MYeVerse의 MY를 딴 이 퀴즈 프로그램의 이름은?', 'MY Kahoot', 'SM Kahoot', 'Girl Kahoot', 'Seoul Quiz', 1, 20, 1, 'MYeVerse(My English Universe)의 MY를 딴 MY Kahoot입니다.'],
       [2, 'Citizens pay ______ to the government to fund public services.', 'tuition', 'taxes', 'fines', 'tips', 2, 20, 1, '세금(taxes)은 공공 서비스를 위해 납부하는 비용입니다.'],
       [3, '[보너스 2배 점수!] 일차함수 y = 2x + 3 의 그래프의 y절편은?', '-2', '2', '-3', '3', 4, 20, 2, 'x=0을 대입하면 y=3입니다.']
     ];
