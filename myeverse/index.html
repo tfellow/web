@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <title>MYeVerse · 나만의 배움 세계</title>
 <link rel="icon" href="./logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=4">
+<link rel="stylesheet" href="./styles.css?v=5">
 <script defer src="./app.js?v=4"></script>
 <script defer src="./stats.js?v=4"></script>
 <script defer src="../today/widget.js?v=2"></script>
@@ -36,16 +36,21 @@
     <div class="universe" aria-hidden="true">
       <div class="universe-grid"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
       <svg class="planet-mark" viewBox="0 10 80 64" xmlns="http://www.w3.org/2000/svg">
-        <defs><radialGradient id="planet-fill" cx="32%" cy="24%" r="85%"><stop offset="0" stop-color="#a28bef"/><stop offset=".55" stop-color="#6a56d6"/><stop offset="1" stop-color="#4a36a8"/></radialGradient></defs>
-        <g transform="rotate(-18 40 42)"><path d="M4 42 A36 11 0 0 1 76 42" fill="none" stroke="#b9adf0" stroke-width="1.6" stroke-linecap="round"/></g>
+        <defs>
+          <radialGradient id="planet-fill" cx="32%" cy="24%" r="85%"><stop offset="0" stop-color="#a28bef"/><stop offset=".55" stop-color="#6a56d6"/><stop offset="1" stop-color="#4a36a8"/></radialGradient>
+          <clipPath id="planet-in"><circle cx="40" cy="42" r="21"/></clipPath>
+          <mask id="planet-out"><rect x="-10" y="0" width="100" height="90" fill="#fff"/><circle cx="40" cy="42" r="21" fill="#000"/></mask>
+        </defs>
+        <g transform="rotate(-18 40 42)"><path d="M4 42 A36 11 0 0 1 76 42" fill="none" stroke="#c4baf2" stroke-width="2" stroke-linecap="round"/></g>
         <circle cx="40" cy="42" r="21" fill="url(#planet-fill)"/>
-        <path d="M28 49.5 V34.5 L33 42 L38 34.5 V49.5 M42 34.5 L47 42 L52 34.5 M47 42 V49.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M29 40.5 V28.5 L33.5 34.5 L38 28.5 V40.5 M42 28.5 L46.5 34.5 L51 28.5 M46.5 34.5 V40.5" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="40" y="48.2" text-anchor="middle" font-family="Inter,'Segoe UI',sans-serif" font-size="5.6" font-weight="600" fill="#ece7ff">Verse</text>
         <g transform="rotate(-18 40 42)">
-          <path d="M4 42 A36 11 0 0 0 76 42" fill="none" stroke="#5644cb" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M4 42 A36 11 0 0 0 76 42" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
-          <circle cx="16" cy="50.2" r="6" fill="#c2ec91"/>
-          <path d="M13.3 50.4 H18.7 A2.7 2.7 0 1 0 17.9 52.4" fill="none" stroke="#3b2f9e" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M4 42 A36 11 0 0 0 76 42" fill="none" stroke="#6f5bdc" stroke-width="2" stroke-linecap="round" mask="url(#planet-out)"/>
+          <path d="M4 42 A36 11 0 0 0 76 42" fill="none" stroke="#fff" stroke-width="2" clip-path="url(#planet-in)"/>
         </g>
+        <circle cx="19.7" cy="57.2" r="6.3" fill="#c2ec91"/>
+        <path d="M17.1 57.2 H22.3 A2.6 2.6 0 1 0 21.69 58.87" fill="none" stroke="#3b2f9e" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <span class="orbit-label label-read"><span>▤</span> 읽고</span>
       <span class="orbit-label label-play"><span>✦</span> 놀고</span>

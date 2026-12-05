@@ -20,3 +20,4 @@ dialog{border:1px solid var(--line);border-radius:22px;padding:28px;width:min(44
 .planet-mark{width:380px;max-width:92%;height:auto;overflow:visible;filter:drop-shadow(0 26px 34px #6f58bb2e)}@media(max-width:1000px){.planet-mark{width:330px}}@media(max-width:720px){.planet-mark{width:270px}}
 .universe .label-create{bottom:14px;left:2%}@media(max-width:720px){.universe .label-create{bottom:6px;left:0}}
 @media(max-width:720px){.universe .dot-one{top:40px;left:6%}}
+@media(max-width:720px){.universe .dot-two{bottom:40px;right:30%}}
