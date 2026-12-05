@@ -166,14 +166,21 @@
         if (r.options.some(function (o) { return !o; })) e.push("객관식은 보기 4개가 모두 있어야 해요");
         var nn = r.options.map(norm);
         if (nn.some(function (x, i) { return x && nn.indexOf(x) !== i; })) e.push("같은 보기가 두 번 있어요");
-        var a = trim(r.rawAnswer).replace(/번$/, ""), idx = 0;
+        var a = trim(r.rawAnswer).replace(/번$/, ""), idx = 0, multi = null;
         if (/^[1-4]$/.test(a)) idx = +a;
         else if ("①②③④".indexOf(a) >= 0 && a) idx = "①②③④".indexOf(a) + 1;
         else if (/^[A-Da-d]$/.test(a)) idx = "abcd".indexOf(a.toLowerCase()) + 1;
+        else if (/^[1-4①②③④](\s*[,|/]?\s*[1-4①②③④])+$/.test(a)) {
+          // 복수정답: "1,3" · "1|3" · "①③" → '1|3' (그중 하나만 골라도 정답)
+          multi = (a.match(/[1-4①②③④]/g) || []).map(function (c) { return /[1-4]/.test(c) ? +c : "①②③④".indexOf(c) + 1; })
+            .filter(function (x, i, arr) { return arr.indexOf(x) === i; }).sort();
+          if (multi.length < 2 || multi.length > 3) { e.push("복수정답은 2~3개만 돼요: " + a); multi = null; }
+          else { idx = multi[0]; w.push("복수정답이에요 (" + multi.join(", ") + "번 모두 정답)"); }
+        }
         else if (a) { var k = nn.indexOf(norm(a)); if (k >= 0) idx = k + 1; }
         if (!idx) e.push(a ? "정답 번호를 모르겠어요: " + a : "정답이 비었어요");
-        out.answer = idx ? String(idx) : "";
-        if (idx && r.options.every(function (o) { return o; })) {
+        out.answer = multi ? multi.join("|") : idx ? String(idx) : "";
+        if (idx && !multi && r.options.every(function (o) { return o; })) {
           var L = r.options.map(function (o) { return o.length; }), right = L[idx - 1];
           var others = L.filter(function (_, i) { return i !== idx - 1; }), mx = Math.max.apply(null, others);
           if (right > mx * 1.3 && right - mx >= 4) w.push("정답 보기만 길어요 (보기 길이를 비슷하게)");
@@ -219,7 +226,7 @@
     ["언어", "한국어 또는 영어"],
     ["문제", "문제 글. 영어 문제는 아주 쉬운 영어(한 문장 15단어 이하)"],
     ["보기1~4", "객관식만. 4개 모두 채우기, 길이는 비슷하게. 단답형은 비워 두기"],
-    ["정답", "객관식: 정답 보기 번호(1~4) / 단답형: 정답. 다른 표기도 맞게 하려면 세미콜론(;)으로 (예: 세종대왕; 세종)"],
+    ["정답", "객관식: 정답 보기 번호(1~4), 복수정답은 1,3 / 단답형: 정답. 다른 표기도 맞게 하려면 세미콜론(;)으로 (예: 세종대왕; 세종)"],
     ["해설", "선택. 한 줄. 답을 낸 뒤에 보여요"],
     ["한국어 번역", "선택. 영어 문제만. '한국어 보기' 힌트로 쓰여요 (쓰면 영어 보너스 +1이 없어져요)"],
     ["학년", "선택. 1~3"],

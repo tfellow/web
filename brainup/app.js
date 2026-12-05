@@ -14,6 +14,10 @@
 
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  // 정답 글자: 객관식은 번호('1' 또는 복수정답 '1|3')를 보기 글자로, 단답형은 ' / '로 이어요
+  function ansKeys(r) { return String(r && r.answer != null ? r.answer : "").replace(/\s+/g, "").split("|").filter(Boolean); }
+  function isAns(r, i) { return ansKeys(r).indexOf(String(i)) >= 0; }
+  function ansText(r) { return r.qtype === "mc" ? ansKeys(r).map(function (k) { return (r.choices || [])[+k - 1]; }).filter(Boolean).join(" / ") : String(r.answer || "").split("|").join(" / "); }
   function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function low(s) { return String(s || "").toLowerCase().trim(); }
   function kday(ms) { return new Date((ms == null ? Date.now() : ms) + KST).toISOString().slice(0, 10); }
@@ -411,14 +415,14 @@
     var en = r.lang === "en", h = "";
     if (r.qtype === "mc") {
       $$("#ch .choice").forEach(function (b) {
-        if (b.dataset.i === String(r.answer)) b.classList.add("right");
+        if (isAns(r, b.dataset.i)) b.classList.add("right");
         else if (b.dataset.i === String(play.given)) b.classList.add("wrong");
       });
     }
-    var ansText = r.qtype === "mc" ? (r.choices || [])[+r.answer - 1] : String(r.answer || "").split("|").join(" / ");
+    var ansTxt = ansText(r);
     h += '<div class="result ' + (r.ok ? "ok" : "no") + '">';
     h += r.ok ? '<h3>⭕ 정답! <span class="pop">+' + r.points + "점</span>" + (r.double ? ' <span class="pill gold">👑 2배!</span>' : "") + "</h3>" : "<h3>" + (timeUp || r.timeout ? "⏰ 시간이 끝났어요" : "❌ 아쉬워요!") + "</h3>";
-    if (!r.ok || r.qtype === "sa") h += "<p>정답: <b>" + esc(ansText) + "</b>" + (r.qtype === "sa" && !r.ok && play.given ? ' <span class="small muted">(내 답: ' + esc(play.given) + ")</span>" : "") + "</p>";
+    if (!r.ok || r.qtype === "sa") h += "<p>정답: <b>" + esc(ansTxt) + "</b>" + (r.qtype === "sa" && !r.ok && play.given ? ' <span class="small muted">(내 답: ' + esc(play.given) + ")</span>" : "") + "</p>";
     if (r.explain) h += "<p>💡 " + esc(r.explain) + "</p>";
     if (en && r.ko) h += '<p class="small">💬 ' + esc(r.ko) + "</p>";
     var roundEnd = play.total && play.sess.n >= play.total, dailyEnd = r.mode === "daily" && r.d10len >= 10;
@@ -459,7 +463,7 @@
       '<div class="row-btns" style="justify-content:center"><button class="btn navy big" id="again">🔁 한 판 더</button><button class="btn gold" id="share">📋 결과 복사</button><a class="btn" href="#/">🏠 홈으로</a></div></div>';
     if (wrong.length) {
       h += '<div class="card"><h2>📝 이번 판에서 틀린 문제 <span class="small muted">' + wrong.length + "개 · 오답 노트에도 들어가요</span></h2>" + wrong.map(function (x) {
-        var r = x.r, ans = r.qtype === "mc" ? (r.choices || [])[+r.answer - 1] : String(r.answer || "").split("|").join(" / ");
+        var r = x.r, ans = ansText(r);
         var mine = r.qtype === "mc" ? (x.given ? (r.choices || [])[+x.given - 1] : "") : x.given;
         return '<div class="wrong-item"><b>' + ((CAT[r.category] || {}).icon || "") + " " + esc(x.q.question) + "</b>" +
           "<p>정답: <b>" + esc(ans) + "</b>" + (mine ? ' <span class="small muted">(내 답: ' + esc(mine) + ")</span>" : r.timeout ? ' <span class="small muted">(시간 초과)</span>' : "") + "</p>" +
@@ -633,7 +637,7 @@
     rpc("bu_wrong_list").then(function (list) {
       if (!list.length) { $("#wrong").innerHTML = '<p class="muted">틀린 문제가 없어요. 🎉</p>'; return; }
       $("#wrong").innerHTML = list.map(function (w) {
-        var ans = w.qtype === "mc" ? (w.choices || [])[+w.answer - 1] : String(w.answer).split("|").join(" / ");
+        var ans = ansText(w);
         return '<details class="wrong-item"><summary>' + (CAT[w.category] || {}).icon + " " + esc(w.question) + "</summary>" +
           "<p>정답: <b>" + esc(ans) + "</b></p>" + (w.explain ? "<p>💡 " + esc(w.explain) + "</p>" : "") + (w.lang === "en" && w.ko ? '<p class="small">💬 ' + esc(w.ko) + "</p>" : "") + "</details>";
       }).join("");
@@ -743,7 +747,7 @@
       rows.map(function (r) {
         var st = r.errors.length ? '<span class="st-err">❌ ' + r.errors.map(esc).join("<br>❌ ") + "</span>" : r.warns.length ? '<span class="st-warn">⚠️ ' + r.warns.map(esc).join("<br>⚠️ ") + "</span>" : '<span class="st-ok">✅</span>';
         var body = esc(r.question || "");
-        if (r.qtype === "mc" && r.choices) body += '<div class="sub">' + r.choices.map(function (c, i) { return (String(i + 1) === r.answer ? "<b style='color:var(--ok)'>" : "") + (i + 1) + ") " + esc(c) + (String(i + 1) === r.answer ? " ✔</b>" : ""); }).join(" · ") + "</div>";
+        if (r.qtype === "mc" && r.choices) body += '<div class="sub">' + r.choices.map(function (c, i) { return (isAns(r, i + 1) ? "<b style='color:var(--ok)'>" : "") + (i + 1) + ") " + esc(c) + (isAns(r, i + 1) ? " ✔</b>" : ""); }).join(" · ") + "</div>";
         else body += '<div class="sub">정답: <b>' + esc(String(r.answer || "").split("|").join(" / ")) + "</b></div>";
         return "<tr class='" + (r.errors.length ? "err-row" : "") + "'><td>" + r.line + "</td><td class='small'>" + st + "</td><td>" + (r.category ? catPill(r.category) : "-") + "</td><td class='small'>" + (r.qtype === "sa" ? "단답형" : "객관식") + (r.lang === "en" ? "<br>🌏 영어" : "") + "</td><td class='q'>" + body + "</td><td class='small'>" + esc(r.explain || "") + (r.ko ? "<div class='sub'>💬 " + esc(r.ko) + "</div>" : "") + "</td></tr>";
       }).join("") + "</table></div></div>";
@@ -788,7 +792,7 @@
       (QF.batch ? '<div class="row-btns" style="margin-top:0;margin-bottom:10px"><button class="btn red sm" id="delBatch">🗑️ 이 묶음 ' + f.length + "문제 모두 지우기</button></div>" : "") +
       '<div class="tbl-wrap"><table><tr><th>분야</th><th>문제 · 정답</th><th class="num">푼 학생</th><th class="num">정답률</th><th>켜기</th><th></th></tr>' +
       f.slice(0, 300).map(function (q) {
-        var s = st[q.id] || [0, 0, 0], ans = q.qtype === "mc" ? (q.choices || [])[+q.answer - 1] : String(q.answer).split("|").join(" / ");
+        var s = st[q.id] || [0, 0, 0], ans = ansText(q);
         return "<tr><td>" + catPill(q.category) + '<div class="sub">' + (q.qtype === "sa" ? "단답형" : "객관식") + (q.lang === "en" ? " · 🌏" : "") + (q.grade ? " · " + q.grade + "학년" : "") + "</div></td>" +
           "<td class='q'>" + esc(q.question) + '<div class="sub">정답: <b>' + esc(ans) + "</b>" + (q.explain ? " · 💡 " + esc(q.explain) : "") + "</div>" + (q.ko ? '<div class="sub">💬 ' + esc(q.ko) + "</div>" : "") + '<div class="sub">' + esc(q.batch || "") + "</div></td>" +
           "<td class='num'>" + s[0] + "</td><td class='num'>" + (s[1] ? pct(s[2], s[1]) + "%" : "-") + "</td>" +
@@ -1212,7 +1216,7 @@
         qids.map(function (id, i) {
           var q = qmap[id], n = 0, ok = 0;
           all10.forEach(function (d) { if (d.d10.length > i) { n++; if (d.d10[i] === 1) ok++; } });
-          var ans = q ? (q.qtype === "mc" ? (q.choices || [])[+q.answer - 1] : String(q.answer).split("|").join(" / ")) : "";
+          var ans = q ? ansText(q) : "";
           return "<tr><td>" + (i + 1) + "</td><td>" + (q ? catPill(q.category) : "-") + "</td><td class='q'>" + (q ? esc(q.question) + '<div class="sub">정답: <b>' + esc(ans) + "</b></div>" : '<span class="muted">지워진 문제</span>') + "</td>" +
             "<td class='num'>" + n + "</td><td class='num'><b>" + (n ? pct(ok, n) + "%" : "-") + "</b></td></tr>";
         }).join("") + "</table></div></div>";

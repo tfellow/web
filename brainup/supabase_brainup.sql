@@ -16,7 +16,7 @@ create table if not exists public.bu_questions (
   lang       text not null default 'ko' check (lang in ('ko','en')),
   question   text not null,
   choices    text[],                                          -- 객관식 보기 4개
-  answer     text not null,                                   -- 객관식 '1'~'4' / 단답형 '정답|다른 정답'
+  answer     text not null,                                   -- 객관식 '1'~'4' (복수정답 '1|3') / 단답형 '정답|다른 정답'
   explain    text,                                            -- 해설 한 줄 (선택)
   ko         text,                                            -- 영어 문제의 한국어 번역 (선택, 힌트로 씀)
   grade      smallint,
@@ -116,7 +116,8 @@ $$;
 
 create or replace function public.bu_norm(t text) returns text
 language sql immutable as $$
-  select regexp_replace(lower(coalesce(t, '')), '[[:space:][:punct:]·“”‘’…]', '', 'g')
+  -- ₩·￦ 기호는 '원'으로 바꿔요 (문장부호로 지워지지 않게, 2026-12-05 학생 제보)
+  select regexp_replace(lower(translate(coalesce(t, ''), '₩￦', '원원')), '[[:space:][:punct:]·“”‘’…]', '', 'g')
 $$;
 
 create or replace function public.bu_can() returns boolean
@@ -154,7 +155,8 @@ begin
   end if;
   if not p_timeout then
     if q.qtype = 'mc' then
-      okb := trim(coalesce(p_given, '')) = trim(q.answer);
+      -- 복수정답 '1|3' 이면 그중 하나만 골라도 정답 (2026-12-05)
+      okb := trim(coalesce(p_given, '')) = any (string_to_array(replace(q.answer, ' ', ''), '|'));
     else
       okb := exists (select 1 from unnest(string_to_array(q.answer, '|')) a
                      where public.bu_norm(a) <> '' and public.bu_norm(a) = public.bu_norm(p_given));
@@ -397,7 +399,9 @@ begin
   left_ := public.bu_use_item('fifty');
   select array_agg(i) into rm from (
     select i from generate_series(1, coalesce(array_length(q.choices, 1), 0)) i
-    where i::text <> trim(q.answer) order by random() limit 2) z;
+    where not (i::text = any (string_to_array(replace(q.answer, ' ', ''), '|')))
+    order by random()
+    limit greatest(0, least(2, coalesce(array_length(q.choices, 1), 0) - cardinality(string_to_array(replace(q.answer, ' ', ''), '|')) - 1))) z;
   update public.bu_ticket set fifty_rm = rm where user_id = uid;
   return jsonb_build_object('removed', to_jsonb(rm), 'left', left_);
 end $$;

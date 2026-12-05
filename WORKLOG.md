@@ -19,6 +19,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-05 · Claude · brainup, grammar(DB만) · 학생 오류 제보 2건: Brain Up 직유법 #755 보기④를 의인법으로 바꿔 정답 하나로 + 해설 보완, 화폐 #108 정답에 ₩ 추가, bu_norm이 ₩·￦를 '원'으로 비교, 객관식 복수정답('1|3') 채점·50:50·정답 표시·업로드("1,3") 지원(supabase_fix_20261205.sql, DB 반영·확인 완료). Grammar M1-01-2는 04_fix_movie_question.sql이 미반영이라 DB에 적용("…good last night?") · (이 커밋)
 - 2026-12-05 · Claude · myeverse, assets/myeverse · 선생님이 e를 Playfair Display 이탤릭으로 다시 고르심: 히어로·logo.svg 두 곳의 e를 글꼴 윤곽 패스로 교체, AGENTS.md·AI 규칙 사본·★ChatGPT★ 사본/메모 갱신 · (이 커밋)
 
 - 2026-12-05 · Claude · myeverse, assets/myeverse · 선생님 확정 로고 적용: 히어로 행성에 Verse 문구, 고리 앞쪽 테두리 제거, 라임 위성 e를 Quicksand 모양 패스로(logo.svg 두 곳 포함), styles.css?v=5, AGENTS.md 로고 규칙. ★ChatGPT★ 사본 교체 + Claude_전달사항_20261205_로고.md · (이 커밋)
