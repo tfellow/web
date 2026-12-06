@@ -104,6 +104,7 @@ const APPS = [
   { id: "level", name: "MY Level Test", icon: "🧭", url: "../level/" },
   { id: "basic", name: "MY Basic Test", icon: "🌱", url: "../basic/" },
   { id: "steps", name: "MY Basic Steps", icon: "🪜", url: "../steps/" },
+  { id: "boost", name: "MY Basic Boost", icon: "🌿", url: "../boost/" },
   { id: "history", name: "MY History Museum", icon: "🏛️", url: "../history/" },
   { id: "myarcade", name: "MY English Arcade", icon: "🎮", url: "../my-english-arcade/" },
   { id: "wordrush", name: "MY Word Rush", icon: "🏁", url: "../wordrush/" },
@@ -201,6 +202,7 @@ function show(d, email, updated) {
     appCard("level", A.level ? `${A.level.cefr === "A0" ? "Pre-A1" : A.level.cefr} ${A.level.sub || ""}` : "", [A.level && `Lexile ${A.level.lex < 0 ? "BR" + Math.abs(A.level.lex) : A.level.lex}L · AR ${A.level.ar}`, A.level && `어휘 약 ${Number(A.level.vsize || 0).toLocaleString()}단어`]),
     appCard("basic", A.basic ? `🌱 ${A.basic.label || ""}` : "", [A.basic && A.basic.lex != null ? `Lexile ${A.basic.lex < 0 ? "BR" + Math.abs(A.basic.lex) : A.basic.lex}L${A.basic.ar != null ? " · AR " + A.basic.ar : ""}` : "", A.basic && A.basic.n > 1 ? `테스트 ${A.basic.n}번` : ""]),
     appCard("steps", A.steps ? `🪜 ${A.steps.passed}유닛 통과` : "", [A.steps && A.steps.start ? `시작 유닛 ${A.steps.start}` : "", A.steps && A.steps.tests ? `🏁 마무리 테스트 ${A.steps.tests}단계 통과` : "", A.steps && A.steps.tries ? `퀴즈 ${A.steps.tries}번${A.steps.avg != null ? " · 평균 " + A.steps.avg + "%" : ""}` : "", A.steps && A.steps.wrong ? `📒 오답노트 ${A.steps.wrong}문제` : ""]),
+    appCard("boost", A.boost ? `🌿 ${A.boost.passed}/22 주제 통과` : "", [A.boost && A.boost.diag ? `진단 검사지 ${A.boost.diag}` : "", A.boost && A.boost.tries ? `퀴즈 ${A.boost.tries}번${A.boost.avg != null ? " · 평균 " + A.boost.avg + "%" : ""}` : "", A.boost && A.boost.wrong ? `📒 오답노트 ${A.boost.wrong}문제` : ""]),
     appCard("history", A.history ? `🏛️ ${A.history.n}실` : "", [A.history && A.history.avg != null ? `퀴즈 평균 ${A.history.avg}%` : "", A.history && (A.history.puzzles || A.history.mastered) ? `퍼즐 ${A.history.puzzles}개 · 카드 ${A.history.mastered}장 익힘` : ""]),
     (() => { const g = A.today; return appCard("today", g ? `퀴즈 ${g.n}일${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : ""]); })(),
     ...["myarcade", "wordrush", "warcade", "sgym"].map(id => { const g = A[id]; return appCard(id, g ? `${g.n}판${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : "", g && g.xp ? `+${g.xp} XP` : ""]); }),
@@ -234,7 +236,7 @@ function demoData() {
 }
 start();
 </script>
-<script src="../assets/my-apps.js?v=6" defer></script>
+<script src="../assets/my-apps.js?v=7" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

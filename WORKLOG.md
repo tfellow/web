@@ -19,6 +19,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-06 · Claude + Codex · boost (새 앱), assets/my-apps.js(v=7, 모든 페이지), myeverse, teacher(hub.js v=23), me, privacy.html, TEAM.md · (선생님 요청) MY Basic Boost 기초학력 다지기: 「기초학력 1학년 영어 늘품이」 22개 주제, 진단G·H·A01~A03 틀린 문항 번호 → 추천 주제, 주제 = 핵심 콕콕 → 연습 5 → 퀴즈 10(12개 중, 8개 통과·별), 낱말 순서 맞추기·듣기 문항, 오답노트, 교사 화면 #/teacher. 설계·SQL·검토·사이트 연결 Claude, 화면·문항 초안 Codex(문항은 모두 새로 씀, Claude가 애매한 보기·순서 글 손봄). Teacher Hub boost 칸, MY English Journey 카드. `boost/supabase_boost.sql` 실행 필요 · 이 커밋
 - 2026-12-06 · Claude · myeverse · 첫 페이지 영어 학습에 "읽기 교재" 묶음 추가: MY Reading Passport A1·A2·B1 전자책(FlipHTML5) 카드 3개, 표지는 선생님이 주신 GIF를 잘라 assets/book-a1·a2·b1.gif로 · (이 커밋)
 - 2026-12-05 · Claude · brainup, grammar(DB만) · 학생 오류 제보 2건: Brain Up 직유법 #755 보기④를 의인법으로 바꿔 정답 하나로 + 해설 보완, 화폐 #108 정답에 ₩ 추가, bu_norm이 ₩·￦를 '원'으로 비교, 객관식 복수정답('1|3') 채점·50:50·정답 표시·업로드("1,3") 지원(supabase_fix_20261205.sql, DB 반영·확인 완료). Grammar M1-01-2는 04_fix_movie_question.sql이 미반영이라 DB에 적용("…good last night?") · (이 커밋)
 - 2026-12-05 · Claude · myeverse, assets/myeverse · 선생님이 e를 Playfair Display 이탤릭으로 다시 고르심: 히어로·logo.svg 두 곳의 e를 글꼴 윤곽 패스로 교체, AGENTS.md·AI 규칙 사본·★ChatGPT★ 사본/메모 갱신 · (이 커밋)
