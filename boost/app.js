@@ -37,7 +37,7 @@
   function client() { return sb || (sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } })); }
   function showLogin(msg) {
     $("#nav").innerHTML = "";
-    $("#main").innerHTML = '<section class="card center login"><h2>MY Basic Boost</h2><p class="muted">22개 주제로 기초 영어를 다져요.</p>' +
+    $("#main").innerHTML = '<section class="card center login"><h2>MY Basic Boost</h2><p class="muted">중학교 1~3학년 주제별로 기초 영어를 다져요.</p>' +
       (msg ? '<p class="err">' + esc(msg) + "</p>" : "") +
       '<div id="gsi" style="display:flex;justify-content:center;margin-top:12px"></div>' +
       '<p class="note" style="margin-top:14px">학교 구글 계정(@smy.ms.kr)으로 로그인하세요.' + "</p></section>";
@@ -59,11 +59,25 @@
     return page(0);
   }
 
-  const units = C.units;
+  // 학년별 주제. 1학년은 예전 파일(content/points/skill.js)을 그대로 쓰고 주제 번호("1"~"22")도 그대로 둬요(학생 기록 유지).
+  // 2·3학년은 grade2.js·grade3.js, 주제 번호는 "2-1"처럼 써요.
   const SKILL = window.BB_SKILL || {};
-  units.forEach(unit => { unit.skill = SKILL[unit.id] || []; });
+  C.units.forEach((unit,i) => Object.assign(unit, {grade:1, no:i+1, linked:[6,16].includes(i+1), map:C.map[i] || {},
+    cards:(window.BB_POINTS || {})[unit.id], skill:SKILL[unit.id] || []}));
+  const GRADES = {1:{units:C.units, forms:C.forms,
+    groups:[["의사소통 표현 · 1~8",0,8],["의사소통 표현 · 9~16",8,16],["문법",16,18],["읽기",18,22]]}};
+  const EXTRA = window.BB_GRADES || {};
+  const GROUPS = {2:[["의사소통 표현 · 1~11",0,11],["의사소통 표현 · 12~22",11,22],["읽기",22,28]],
+    3:[["의사소통 표현 · 1~8",0,8],["읽기",8,16]]};
+  [2,3].forEach(g => {
+    if (!EXTRA[g]) return;
+    EXTRA[g].units.forEach(unit => Object.assign(unit, {grade:g, points:[], skill:unit.skill || []}));
+    GRADES[g] = {units:EXTRA[g].units, forms:C.forms, groups:GROUPS[g]};
+  });
+  const allUnits = Object.values(GRADES).flatMap(g => g.units);
+  const gradeOf = id => /^\d+-/.test(String(id)) ? Number(String(id).split("-")[0]) : 1;
   const items = new Map();
-  units.forEach(unit => ["practice","skill","quiz"].forEach(mode => {
+  allUnits.forEach(unit => ["practice","skill","quiz"].forEach(mode => {
     unit[mode].forEach((item, i) => {
       item.key = unit.id + "-" + mode[0] + (i + 1);
       item.unit = unit.id;
@@ -71,11 +85,14 @@
     });
   }));
   const state = {email:"", admin:false, ready:false, settings:{allow_external:false}};
-  const blank = () => ({diag:null, units:{}, skill:{}, wrong:{}, log:[]});
+  const blank = () => ({grade:1, diag:null, units:{}, skill:{}, wrong:{}, log:[]});
   const norm = value => Object.assign(blank(), value || {});
   const localKey = () => "bb.p." + state.email;
   const external = () => [true,"true"].includes(state.settings.allow_external);
-  let P = blank(), at = "", synced = "", saveT, inFlight, saveFail = false, view = 0;
+  let P = blank(), at = "", synced = "", saveT, inFlight, saveFail = false, view = 0, tGrade = 1;
+  const curGrade = () => GRADES[P.grade] ? Number(P.grade) : 1;
+  const units = () => GRADES[curGrade()].units;
+  const diagKey = g => g === 1 ? "diag" : "diag"+g;
 
   function keepLocal() { lset(localKey(), {data:P, at, synced}); }
   function save() {
@@ -148,13 +165,14 @@
     }
   }
 
-  const unitLink = (u, cls = "btn") => '<a class="'+cls+'" href="#/u/'+u.id+'">'+u.id+'. '+esc(u.title)+'</a>';
+  const label = (u, withGrade) => (withGrade ? u.grade+'학년 ' : '')+u.no+'. '+esc(u.title);
+  const unitLink = (u, cls = "btn") => '<a class="'+cls+'" href="#/u/'+u.id+'">'+label(u)+'</a>';
   const button = (label,id,cls = "btn") => '<button type="button" class="'+cls+'" id="'+id+'">'+label+'</button>';
   const audio = (en, label = "영어 듣기") => '<button type="button" class="spk" data-say="'+esc(en)+'" aria-label="'+esc(label)+'">🔊</button>';
   const meaning = ko => '<details class="trans"><summary>뜻 보기</summary><div>'+esc(ko)+'</div></details>';
   const stars = best => Math.max(0, (best || 0) - 7);
-  const rec = diag => diag ? units.filter(u => (C.map[Number(u.id)-1][diag.form] || []).some(n => diag.wrong.includes(n))) : [];
-  const findUnit = id => units.find(u => u.id === id);
+  const rec = (diag, g = curGrade()) => diag && GRADES[g] ? GRADES[g].units.filter(u => (u.map[diag.form] || []).some(n => diag.wrong.includes(n))) : [];
+  const findUnit = id => allUnits.find(u => u.id === id);
   function header() {
     const count = Object.keys(P.wrong).length;
     $("#nav").innerHTML = '<a class="btn sm" href="#/">학습 지도</a><a class="btn sm" href="#/note">오답노트'+
@@ -190,34 +208,41 @@
     home();
   }
 
+  const gradeTabs = (cur, id) => '<div class="tabs grade-tabs" id="'+id+'" aria-label="학년 고르기">'+Object.keys(GRADES).map(g =>
+    '<button type="button" class="btn" data-grade="'+g+'" aria-pressed="'+(Number(g) === cur)+'">'+g+'학년</button>').join("")+'</div>';
   function home() {
-    const recommended = rec(P.diag);
-    const last = findUnit(lget(localKey()+".resume","")) || findUnit(P.log.at(-1)?.u);
-    const next = last || recommended.find(u => !P.units[u.id]?.passed) || units.find(u => !P.units[u.id]?.passed) || units[0];
-    // Split the sixteen communication topics into two map groups.
-    const groups = [
-      ["의사소통 표현 · 1~8",0,8],["의사소통 표현 · 9~16",8,16],
-      ["문법",16,18],["읽기",18,22]
-    ];
-    main('<section class="card hero"><h2>학습 지도</h2><div class="row-btns"><a class="btn navy" href="#/diag">내 진단 결과로 추천 받기</a>'+
-      '<a class="btn gold" href="#/u/'+next.id+'">이어서 하기 · '+next.id+'번</a></div><h3>추천 주제</h3>'+
+    const g = curGrade(), list = units(), diag = P[diagKey(g)];
+    const recommended = rec(diag);
+    const last = [findUnit(lget(localKey()+".resume","")), findUnit(P.log.at(-1)?.u)].find(u => u && u.grade === g);
+    const next = last || recommended.find(u => !P.units[u.id]?.passed) || list.find(u => !P.units[u.id]?.passed) || list[0];
+    main('<section class="card hero"><h2>학습 지도</h2>'+gradeTabs(g,"gradeTabs")+
+      '<div class="row-btns"><a class="btn navy" href="#/diag">'+g+'학년 진단 결과로 추천 받기</a>'+
+      '<a class="btn gold" href="#/u/'+next.id+'">이어서 하기 · '+next.no+'번</a></div><h3>추천 주제</h3>'+
       (recommended.length ? '<div class="row-btns">'+recommended.map(u => unitLink(u)).join("")+'</div>'
-        : '<p class="muted">'+(P.diag ? '선택한 번호에 해당하는 추천 주제가 없어요.' : '진단 결과를 입력하면 추천 주제가 여기에 나와요.')+'</p>')+
-      '</section>'+groups.map(([name,from,to]) => '<section class="card"><h2>'+name+'</h2><div class="tiles-u">'+
-        units.slice(from,to).map(u => {
+        : '<p class="muted">'+(diag ? '선택한 번호에 해당하는 추천 주제가 없어요.' : '진단 결과를 입력하면 추천 주제가 여기에 나와요.')+'</p>')+
+      '</section>'+GRADES[g].groups.map(([name,from,to]) => '<section class="card"><h2>'+name+'</h2><div class="tiles-u">'+
+        list.slice(from,to).map(u => {
           const best = P.units[u.id]?.best;
-          return '<a class="tile-u" href="#/u/'+u.id+'"><b>'+u.id+'. '+esc(u.title)+'</b><span>'+
+          return '<a class="tile-u" href="#/u/'+u.id+'"><b>'+label(u)+'</b><span>'+
             '<span class="stars">★ '+stars(best)+'</span> · 최고 '+(best == null ? '—' : best+'/10')+'</span><span>'+
-            ([6,16].includes(Number(u.id)) ? '<span class="pill">연계 학습</span> ' : '')+
+            (u.linked ? '<span class="pill">연계 학습</span> ' : '')+
             (recommended.includes(u) ? '<span class="pill gold">추천</span>' : '')+
             (P.skill?.[u.id] ? ' <span class="pill">실력 '+P.skill[u.id].best+'/'+P.skill[u.id].n+'</span>' : '')+'</span></a>';
         }).join("")+'</div></section>').join(""));
+    $("#gradeTabs").onclick = e => {
+      const b = e.target.closest("[data-grade]");
+      if (!b || Number(b.dataset.grade) === g) return;
+      P.grade = Number(b.dataset.grade);
+      save();
+      home();
+    };
   }
 
   function diagView() {
-    let form = P.diag?.form || "";
-    let wrong = new Set(P.diag?.wrong || []);
-    main('<section class="card hero"><h2>진단 결과 입력</h2><p>결과통지표에서 틀린 문항 번호를 확인해서 눌러요.</p>'+
+    const g = curGrade(), key = diagKey(g), saved = P[key];
+    let form = saved?.form || "";
+    let wrong = new Set(saved?.wrong || []);
+    main('<section class="card hero"><h2>'+g+'학년 진단 결과 입력</h2><p>'+g+'학년 결과통지표에서 틀린 문항 번호를 확인해서 눌러요. 다른 학년은 학습 지도에서 학년을 바꿔요.</p>'+
       '<label for="form">검사지</label> <select id="form"><option value="">검사지 고르기</option>'+
       C.forms.map(s => '<option'+(form === s ? ' selected' : '')+'>'+s+'</option>').join("")+'</select>'+
       '<div class="numbers" id="numbers" aria-label="틀린 문항 번호"></div><div id="recommend" aria-live="polite"></div>'+
@@ -231,11 +256,11 @@
     function preview() {
       const list = rec({form,wrong:[...wrong]});
       $("#recommend").innerHTML = '<p>틀린 번호 '+wrong.size+'개 · 추천 주제 '+list.length+'개</p>'+
-        (list.length ? '<ul>'+list.map(u => '<li>'+u.id+'. '+esc(u.title)+'</li>').join("")+'</ul>' : '');
+        (list.length ? '<ul>'+list.map(u => '<li>'+label(u)+'</li>').join("")+'</ul>' : '');
     }
     $("#form").onchange = function () {
       form = this.value;
-      wrong = new Set(form === P.diag?.form ? P.diag.wrong : []);
+      wrong = new Set(form === saved?.form ? saved.wrong : []);
       update();
     };
     $("#numbers").onclick = e => {
@@ -248,7 +273,7 @@
     };
     $("#diagSave").onclick = () => {
       if (!form) return;
-      P.diag = {form,wrong:[...wrong].sort((a,b)=>a-b),at:new Date().toISOString()};
+      P[key] = {form,wrong:[...wrong].sort((a,b)=>a-b),at:new Date().toISOString()};
       save();
       location.hash = "#/";
     };
@@ -257,17 +282,18 @@
 
   function unitView(unit) {
     lset(localKey()+".resume",unit.id);
+    if (unit.grade !== curGrade()) { P.grade = unit.grade; save(); }
     const hasSkill = unit.skill.length > 0;
     const labels = hasSkill ? ["① 핵심 콕콕","② 연습 5문항","③ 실력 다지기","④ 퀴즈 10문항"] : ["① 핵심 콕콕","② 연습 5문항","③ 퀴즈 10문항"];
     const QUIZ = labels.length - 1;
-    main('<section class="card unit-h"><h2>'+unit.id+'. '+esc(unit.title)+'</h2><div class="tabs" aria-label="학습 순서">'+
+    main('<section class="card unit-h"><h2>'+label(unit, unit.grade !== 1)+'</h2><div class="tabs" aria-label="학습 순서">'+
       labels.map((l,i)=>button(l,"tab"+i)).join("")+'</div></section><div id="step"></div>');
     const el = $("#step");
     function step(i) {
       if (TTS) speechSynthesis.cancel();
       labels.forEach((_,j)=>$("#tab"+j).setAttribute("aria-pressed", i===j));
       if (i === 0) {
-        const rich = (window.BB_POINTS || {})[unit.id];
+        const rich = unit.cards;
         const wcard = (w,m) => '<button class="btn wcard" type="button" aria-pressed="false"><span lang="en">'+esc(w)+'</span><span hidden>'+esc(m)+'</span></button>';
         el.innerHTML = (rich ? '<p class="note kk-guide">카드를 차례로 읽고 🔊를 눌러 들어 보세요. 낱말 카드는 누르면 뜻이 나와요.</p>'+
           rich.map((p,n) => '<section class="card learn kk"><h3><span class="kk-n">'+(n+1)+'</span> '+esc(p.title)+'</h3>'+
@@ -486,9 +512,9 @@
     main('<section class="card"><h2>오답노트 · '+entries.length+'문항</h2><p>'+
       (entries.length ? '다시 풀어서 맞히면 오답노트에서 빠져요.' : '연습이나 퀴즈에서 틀린 문항이 여기에 모여요.')+'</p>'+
       (entries.length ? button(Math.min(QN,entries.length)+'문항 다시 풀기',"review","btn navy") : '')+
-      '</section><div id="reviewBody">'+units.map(u => {
+      '</section><div id="reviewBody">'+allUnits.map(u => {
         const list = entries.filter(([,w])=>w.unit===u.id);
-        return list.length ? '<section class="card"><h3>'+esc(u.title)+'</h3><ul>'+list.map(([key,w])=>{
+        return list.length ? '<section class="card"><h3>'+label(u, true)+'</h3><ul>'+list.map(([key,w])=>{
           const raw = items.get(key);
           return '<li>'+esc(raw.q?.split("\n")[0]?.replaceAll("~","") || raw.ko || raw.k)+' · '+w.n+'번 틀림</li>';
         }).join("")+'</ul></section>' : '';
@@ -518,9 +544,7 @@
         const d = norm(row.data), email = String(row.email).toLowerCase();
         const recent = [...Object.values(d.units).map(v=>v.at), ...Object.values(d.wrong).map(v=>v.at)]
           .filter(Boolean).sort().at(-1);
-        return {email,name:names.get(email)||"",d,recent,
-          passed:units.filter(u=>d.units[u.id]?.passed).length,
-          average:d.log.length ? (d.log.reduce((total,entry)=>total+entry.s,0)/d.log.length).toFixed(1) : "—"};
+        return {email,name:names.get(email)||"",d,recent};
       });
       drawTeacher(list);
     } catch (e) {
@@ -529,28 +553,41 @@
       if ($("#teacherRetry")) $("#teacherRetry").onclick = viewTeacher;
     }
   }
-  function drawTeacher(list) {
+  function drawTeacher(all) {
+    const g = tGrade, gu = GRADES[g].units, key = diagKey(g);
+    // 고른 학년에서 진단을 넣었거나 주제를 하나라도 푼 학생만 보여 줘요.
+    const list = all.filter(x => x.d[key] || gu.some(u => x.d.units[u.id] || x.d.skill?.[u.id]));
     const columns = ["이메일","이름","검사지","틀린 번호 수","추천 주제 수","통과 주제","평균 점수","최근 학습일"];
-    const values = list.map(({email,name,d,passed,average,recent})=>[email,name,d.diag?.form||"—",
-      d.diag?.wrong.length ?? "—",rec(d.diag).length,passed+"/22",average,formatDate(recent)]);
-    main('<section class="card"><div class="t-head"><h2>학생 학습 현황 · '+list.length+'명</h2>'+
-      button("CSV 내려받기","csv")+'</div><p class="note">평균 점수는 저장된 최근 퀴즈 기록(최대 400회)의 10점 만점 평균이에요.</p>'+
+    const values = list.map(({email,name,d,recent})=>{
+      const logs = d.log.filter(e => gradeOf(e.u) === g);
+      return [email,name,d[key]?.form||"—",d[key]?.wrong.length ?? "—",rec(d[key],g).length,
+        gu.filter(u=>d.units[u.id]?.passed).length+"/"+gu.length,
+        logs.length ? (logs.reduce((t,e)=>t+e.s,0)/logs.length).toFixed(1) : "—",formatDate(recent)];
+    });
+    main('<section class="card">'+gradeTabs(g,"tGradeTabs")+'<div class="t-head"><h2>'+g+'학년 학습 현황 · '+list.length+'명</h2>'+
+      button("CSV 내려받기","csv")+'</div><p class="note">평균 점수는 저장된 최근 퀴즈 기록(최대 400회) 중 이 학년 주제의 10점 만점 평균이에요.</p>'+
       table(columns, values.map((row,i)=>['<button class="btn sm student" data-student="'+i+'">'+esc(row[0])+'</button>',
       ...row.slice(1).map(esc)]))+'</section><div id="studentDetail"></div>'+
       '<section class="card"><h2>주제별 통과율</h2><p class="note">전체 기록 학생 중 주제를 통과한 비율이에요.</p>'+
-      table(["주제","응시","통과","통과율"],units.map(u=>{
+      table(["주제","응시","통과","통과율"],gu.map(u=>{
         const tried = list.filter(x=>x.d.units[u.id]?.tries).length;
         const pass = list.filter(x=>x.d.units[u.id]?.passed).length;
-        return [u.id+'. '+esc(u.title),tried,pass,list.length ? Math.round(100*pass/list.length)+'%' : "—"];
+        return [label(u),tried,pass,list.length ? Math.round(100*pass/list.length)+'%' : "—"];
       }))+'</section><section class="card"><h2>설정</h2><label class="form-row"><input type="checkbox" id="ext"'+
       (external() ? ' checked' : '')+'> 학교 밖 구글 계정도 로그인 허용 (기본: 끔)</label></section>');
+    $("#tGradeTabs").onclick = e => {
+      const b = e.target.closest("[data-grade]");
+      if (!b || Number(b.dataset.grade) === g) return;
+      tGrade = Number(b.dataset.grade);
+      drawTeacher(all);
+    };
     $$(".student").forEach(b => b.onclick = () => {
       const {email,name,d} = list[Number(b.dataset.student)];
       const detail = $("#studentDetail");
       detail.innerHTML = '<section class="card"><h2>'+esc(name || email)+'</h2><p>오답 '+Object.keys(d.wrong).length+'문항</p>'+
-        table(["주제","실력 다지기","퀴즈 최고","최근","시도","통과"],units.map(u=>{
+        table(["주제","실력 다지기","퀴즈 최고","최근","시도","통과"],gu.map(u=>{
           const p = d.units[u.id] || {}, k = (d.skill || {})[u.id];
-          return [u.id+'. '+esc(u.title),k ? k.best+"/"+k.n : "—",p.best ?? "—",p.last ?? "—",p.tries || 0,p.passed ? "통과" : "—"];
+          return [label(u),k ? k.best+"/"+k.n : "—",p.best ?? "—",p.last ?? "—",p.tries || 0,p.passed ? "통과" : "—"];
         }))+'</section>';
       detail.scrollIntoView({block:"start"});
     });
@@ -564,7 +601,7 @@
       const url = URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
       const a = document.createElement("a");
       a.href = url;
-      a.download = "my-basic-boost.csv";
+      a.download = "my-basic-boost-"+g+"grade.csv";
       a.click();
       setTimeout(()=>URL.revokeObjectURL(url),1000);
     };

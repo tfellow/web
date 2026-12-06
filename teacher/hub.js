@@ -334,7 +334,7 @@ async function sbLoad() {
       if (!person(email)) return;
       const passed = Object.values(units).filter(u => u && u.passed).length;
       state.snap.boost.set(email, { passed, diag: d.diag && d.diag.form ? d.diag.form : "", wrong: Object.keys(d.wrong || {}).length, last: toMs(r.updated_at) });
-      (d.log || []).forEach(g => addEvent({ e: email, a: "boost", t: num(g.t), k: "unit", title: "기초학력 주제 " + g.u + " 퀴즈", unit: g.u, s: num(g.s), n: 10, p: num(g.s) * 10 }));
+      (d.log || []).forEach(g => addEvent({ e: email, a: "boost", t: num(g.t), k: "unit", title: "기초학력 " + (/-/.test(String(g.u)) ? String(g.u).replace("-", "학년 ") + "번" : "1학년 " + g.u + "번") + " 퀴즈", unit: g.u, s: num(g.s), n: 10, p: num(g.s) * 10 }));
     });
   } catch (e) { if (!/bb_progress|schema cache|does not exist|42P01|PGRST205/i.test((e.message || "") + (e.code || ""))) warn("기초학력", e); }
 
