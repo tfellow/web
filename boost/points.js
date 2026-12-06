@@ -7,7 +7,8 @@
         title: "어떻게 생겼어요?",
         desc: ["한 사람의 겉모습을 물을 때 What does로 시작해요.", "키처럼 겉모습을 나타내는 말은 is 뒤에 써요.", "머리나 눈의 특징은 has 뒤에, 입고 있는 옷은 is wearing 뒤에 붙여요."],
         pattern: "What does + 사람 + look like?",
-        ex: [["What does Mina look like?", "미나는 어떻게 생겼어요?"], ["Mina is tall.", "미나는 키가 커요."], ["She has short black hair.", "미나는 짧은 검은 머리예요."], ["She is wearing a green coat.", "미나는 초록색 외투를 입고 있어요."]]
+        ex: [["What does Mina look like?", "미나는 어떻게 생겼어요?"], ["Mina is tall.", "미나는 키가 커요."], ["She has short black hair.", "미나는 짧은 검은 머리예요."], ["She is wearing a green coat.", "미나는 초록색 외투를 입고 있어요."]],
+        words: [["tall", "키가 큰"], ["short", "키가 작은, 짧은"], ["long hair", "긴 머리"], ["curly hair", "곱슬머리"], ["straight hair", "생머리"], ["glasses", "안경"], ["a cap", "모자"], ["a jacket", "재킷"]]
       },
       {
         title: "성격 말하기",
@@ -21,6 +22,7 @@
         desc: ["지금 하는 행동은 be동사와 동사에 -ing를 붙인 꼴로 말해요.", "보통 -ing를 바로 붙이고, make처럼 끝의 소리 나지 않는 e는 빼요.", "run처럼 한 음절이고 끝이 짧은 모음 하나와 자음 하나면 보통 끝 자음을 한 번 더 써요.", "lie처럼 ie로 끝나면 ie를 y로 바꾼 뒤 -ing를 붙여요."],
         pattern: "I am / He is / They are + 동사-ing",
         ex: [["I am washing a cup.", "나는 컵을 씻고 있어요."], ["Amy is making a kite.", "에이미는 연을 만들고 있어요."], ["They are running home.", "그들은 집으로 뛰어가고 있어요."], ["Tom is lying on the sofa.", "톰은 소파에 누워 있어요."]],
+        words: [["read → reading", "읽다"], ["eat → eating", "먹다"], ["make → making", "만들다"], ["write → writing", "쓰다"], ["run → running", "달리다"], ["swim → swimming", "수영하다"], ["lie → lying", "눕다"], ["tie → tying", "묶다"]],
         tip: "fix → fixing처럼 끝이 w, x, y이면 그 글자를 한 번만 써요."
       },
       {
@@ -42,6 +44,7 @@
         desc: ["날짜는 What's the date?로 물어요.", "답할 때는 월을 먼저 말하고 일을 뒤에 붙여요.", "January, February, March, April, May, June은 1월부터 6월까지예요.", "July, August, September, October, November, December는 7월부터 12월까지예요."],
         pattern: "It's + 월 + 일(서수).",
         ex: [["What's the date today?", "오늘은 몇 월 며칠이에요?"], ["It's February sixth.", "2월 6일이에요."], ["It's August twenty-third.", "8월 23일이에요."], ["It's November ninth.", "11월 9일이에요."]],
+        words: [["January", "1월"], ["February", "2월"], ["March", "3월"], ["April", "4월"], ["May", "5월"], ["June", "6월"], ["July", "7월"], ["August", "8월"], ["September", "9월"], ["October", "10월"], ["November", "11월"], ["December", "12월"]],
         tip: "달 이름의 첫 글자는 대문자로 써요."
       },
       {
@@ -54,7 +57,8 @@
         title: "그날은 언제예요?",
         desc: ["행사나 생일이 언제인지 물을 때 When is 뒤에 행사 이름이나 생일을 넣어요.", "행사가 열리는 날짜나 요일을 말할 때는 It's on으로 시작해요."],
         pattern: "When is + 행사? → It's on + 날짜 / 요일.",
-        ex: [["When is the dance show?", "댄스 공연은 언제예요?"], ["It's on April 22nd.", "4월 22일이에요."], ["When is the book sale?", "책 판매 행사는 언제예요?"], ["It's on Tuesday.", "화요일이에요."]]
+        ex: [["When is the dance show?", "댄스 공연은 언제예요?"], ["It's on April 22nd.", "4월 22일이에요."], ["When is the book sale?", "책 판매 행사는 언제예요?"], ["It's on Tuesday.", "화요일이에요."]],
+        words: [["birthday", "생일"], ["concert", "연주회"], ["school festival", "학교 축제"], ["field trip", "현장 체험 학습"], ["sports day", "운동회"], ["vacation", "방학"]]
       }
     ],
     "3": [
@@ -96,7 +100,8 @@
       {
         title: "기분을 알려 주는 단서",
         desc: ["You look 뒤에 기분을 나타내는 말을 붙이면 상대가 어떻게 보이는지 말할 수 있어요.", "기분을 고르는 문제에서는 어떤 일이 일어났는지 먼저 봐요.", "기분이 바뀌는 글이라면 처음과 나중의 단서를 각각 찾아요."],
-        ex: [["You look sleepy, Tom.", "톰, 졸려 보여요."], ["Mina lost her favorite pen.", "미나는 가장 좋아하는 펜을 잃어버렸어요."], ["She found it, so she feels better.", "펜을 찾아서 미나는 기분이 한결 나아요."]]
+        ex: [["You look sleepy, Tom.", "톰, 졸려 보여요."], ["Mina lost her favorite pen.", "미나는 가장 좋아하는 펜을 잃어버렸어요."], ["She found it, so she feels better.", "펜을 찾아서 미나는 기분이 한결 나아요."]],
+        words: [["sleepy", "졸린"], ["nervous", "긴장한"], ["scared", "무서운"], ["angry", "화난"], ["proud", "자랑스러운"], ["lonely", "외로운"]]
       }
     ],
     "5": [
@@ -111,6 +116,7 @@
         title: "규칙 과거형 만들기",
         desc: ["지난 일을 긍정문으로 말할 때는 동사를 과거형으로 바꿔요.", "보통 -ed를 붙이고, e로 끝나면 -d만 붙여요.", "자음 바로 뒤에 y가 오면 y를 i로 바꾸고 -ed를 붙여요.", "stop처럼 한 음절이고 끝이 짧은 모음 하나와 자음 하나면 보통 끝 자음을 한 번 더 써요."],
         ex: [["I cleaned my shoes last night.", "어젯밤에 신발을 닦았어요."], ["Amy smiled at me.", "에이미는 나를 보고 웃었어요."], ["Ben carried the box.", "벤은 상자를 날랐어요."], ["The bus stopped here.", "버스는 여기에 멈췄어요."]],
+        words: [["clean → cleaned", "청소하다"], ["play → played", "놀다"], ["smile → smiled", "웃다"], ["like → liked", "좋아하다"], ["carry → carried", "나르다"], ["study → studied", "공부하다"], ["stop → stopped", "멈추다"], ["plan → planned", "계획하다"]],
         tip: "play처럼 y 앞에 모음이 있으면 y를 그대로 두어 played로 써요."
       },
       {
@@ -124,6 +130,7 @@
         desc: ["언제 했는지 정하지 않고 지금까지의 경험을 물을 때 Have you ever로 시작해요.", "그 뒤에 eaten, seen 같은 과거분사를 써요. 과거분사는 have 뒤에 쓰는 동사 모양이에요.", "경험이 있으면 Yes, I have.로, 없으면 No, I haven't.로 답해요."],
         pattern: "Have you ever + 과거분사?",
         ex: [["Have you ever eaten a green tomato?", "초록색 토마토를 먹어 본 적 있어요?"], ["Yes, I have.", "네, 먹어 봤어요."], ["Have you ever seen a fox?", "여우를 본 적 있어요?"], ["No, I haven't.", "아니요, 본 적 없어요."]],
+        words: [["eat → eaten", "먹다"], ["see → seen", "보다"], ["ride → ridden", "타다"], ["hear → heard", "듣다"], ["try → tried", "해 보다"], ["visit → visited", "방문하다"]],
         tip: "yesterday처럼 끝난 때를 딱 짚어 묻는다면 Did you를 써요."
       }
     ],
@@ -131,7 +138,8 @@
       {
         title: "해야 할 행동 알려 주기",
         desc: ["상대에게 바로 행동을 안내할 때는 동사 원형으로 시작해요.", "상태를 지시할 때는 Be 뒤에 조용한, 조심스러운 같은 말을 붙여요.", "부드럽게 부탁하려면 please를 덧붙여요."],
-        ex: [["Close the gate, please.", "대문을 닫아 주세요."], ["Be careful near the pool.", "수영장 근처에서는 조심하세요."], ["Put your bag here.", "가방을 여기에 놓으세요."]]
+        ex: [["Close the gate, please.", "대문을 닫아 주세요."], ["Be careful near the pool.", "수영장 근처에서는 조심하세요."], ["Put your bag here.", "가방을 여기에 놓으세요."]],
+        words: [["sit down", "앉다"], ["stand up", "일어서다"], ["line up", "줄을 서다"], ["be quiet", "조용히 하다"], ["be careful", "조심하다"], ["wash your hands", "손을 씻다"]]
       },
       {
         title: "하면 안 되는 행동",
@@ -151,7 +159,8 @@
       {
         title: "어떤 일을 하고 싶어요?",
         desc: ["장래에 어떤 직업을 갖고 싶은지 What do you want to be?로 물어요.", "I want to be 뒤에 a나 an과 직업 이름을 붙여요."],
-        ex: [["What do you want to be, Leo?", "레오, 무엇이 되고 싶어요?"], ["I want to be a firefighter.", "소방관이 되고 싶어요."], ["I want to be an engineer.", "엔지니어가 되고 싶어요."]]
+        ex: [["What do you want to be, Leo?", "레오, 무엇이 되고 싶어요?"], ["I want to be a firefighter.", "소방관이 되고 싶어요."], ["I want to be an engineer.", "엔지니어가 되고 싶어요."]],
+        words: [["firefighter", "소방관"], ["engineer", "엔지니어"], ["scientist", "과학자"], ["vet", "수의사"], ["writer", "작가"], ["artist", "화가, 예술가"], ["programmer", "프로그래머"], ["nurse", "간호사"]]
       },
       {
         title: "지금 하는 일 물어보기",
@@ -231,7 +240,8 @@
       {
         title: "의문사에 맞춰 답하기",
         desc: ["Who는 사람, where는 장소, when은 때를 물어요.", "What은 무엇인지, which는 어느 것인지, how는 어떤 방법인지 물을 수 있어요.", "How much는 가격, how long은 걸리는 시간, why는 이유를 묻는 데 쓸 수 있어요.", "먼저 답에 들어갈 정보의 종류를 정하고 보기를 봐요."],
-        ex: [["Who made this card?", "누가 이 카드를 만들었어요?"], ["Yuna made it.", "유나가 만들었어요."], ["How long is the bus ride?", "버스로 얼마나 걸려요?"], ["It takes ten minutes.", "10분 걸려요."]]
+        ex: [["Who made this card?", "누가 이 카드를 만들었어요?"], ["Yuna made it.", "유나가 만들었어요."], ["How long is the bus ride?", "버스로 얼마나 걸려요?"], ["It takes ten minutes.", "10분 걸려요."]],
+        words: [["who", "누구"], ["where", "어디"], ["when", "언제"], ["what", "무엇"], ["which", "어느 것"], ["how", "어떻게"], ["how much", "얼마"], ["how long", "얼마나 오래"], ["why", "왜"]]
       },
       {
         title: "네, 아니요로 답하는 질문",
@@ -259,7 +269,8 @@
       {
         title: "힘든 친구 위로하기",
         desc: ["걱정하는 친구에게 Don't worry. 또는 Take it easy.로 마음을 편하게 해 줘요.", "안 좋은 소식을 들으면 That's too bad.나 I'm sorry to hear that.으로 마음을 전해요."],
-        ex: [["Don't worry about the game.", "경기 때문에 걱정하지 마세요."], ["Take it easy, Leo.", "레오, 마음을 편히 가져요."], ["I'm sorry to hear that, Emma.", "엠마, 그 말을 들으니 안타까워요."]]
+        ex: [["Don't worry about the game.", "경기 때문에 걱정하지 마세요."], ["Take it easy, Leo.", "레오, 마음을 편히 가져요."], ["I'm sorry to hear that, Emma.", "엠마, 그 말을 들으니 안타까워요."]],
+        words: [["Don't worry.", "걱정하지 마."], ["Take it easy.", "마음 편히 가져."], ["Cheer up!", "힘내!"], ["That's too bad.", "그것참 안됐다."], ["I'm sorry to hear that.", "그 말을 들으니 안타까워."]]
       }
     ],
     "13": [
@@ -278,12 +289,14 @@
       {
         title: "길 안내를 순서대로 듣기",
         desc: ["Go straight는 곧장 가라는 말이에요.", "Turn 뒤에 left나 right가 나오면 그쪽으로 돌아요.", "Take 뒤에는 탈 교통수단, get off at 뒤에는 내릴 곳이 나와요."],
-        ex: [["Go straight for one block.", "한 블록을 곧장 가세요."], ["Turn left at the bakery.", "빵집에서 왼쪽으로 도세요."], ["Take bus number five.", "5번 버스를 타세요."], ["Get off at the park.", "공원에서 내리세요."]]
+        ex: [["Go straight for one block.", "한 블록을 곧장 가세요."], ["Turn left at the bakery.", "빵집에서 왼쪽으로 도세요."], ["Take bus number five.", "5번 버스를 타세요."], ["Get off at the park.", "공원에서 내리세요."]],
+        words: [["go straight", "곧장 가다"], ["turn left", "왼쪽으로 돌다"], ["turn right", "오른쪽으로 돌다"], ["block", "블록, 구역"], ["corner", "모퉁이"], ["take", "(교통수단을) 타다"], ["get off", "내리다"]]
       },
       {
         title: "도착할 곳의 위치",
         desc: ["on your left나 right는 당신이 가는 방향에서 왼쪽이나 오른쪽이라는 뜻이에요.", "next to는 바로 옆, across from은 맞은편이에요.", "between 뒤에는 and로 이어진 두 장소가 나와요."],
-        ex: [["The bank is on your right.", "은행은 오른쪽에 있어요."], ["The library is next to the hospital.", "도서관은 병원 옆에 있어요."], ["It's across from the flower shop.", "꽃집 맞은편에 있어요."], ["It's between the bank and the park.", "은행과 공원 사이에 있어요."]]
+        ex: [["The bank is on your right.", "은행은 오른쪽에 있어요."], ["The library is next to the hospital.", "도서관은 병원 옆에 있어요."], ["It's across from the flower shop.", "꽃집 맞은편에 있어요."], ["It's between the bank and the park.", "은행과 공원 사이에 있어요."]],
+        words: [["on your left", "왼쪽에"], ["on your right", "오른쪽에"], ["next to", "~ 옆에"], ["across from", "~ 맞은편에"], ["between A and B", "A와 B 사이에"], ["in front of", "~ 앞에"]]
       }
     ],
     "14": [
@@ -320,14 +333,16 @@
         title: "Because로 이유 말하기",
         desc: ["이유를 말할 때 because를 써요.", "Because 뒤에 누가 무엇을 했는지 또는 어떤 상태인지 말해요.", "대화에서는 Because로 바로 대답해도 자연스러워요."],
         pattern: "Because + 주어 + 동사.",
-        ex: [["Because the room is cold.", "방이 춥기 때문이에요."], ["Because she likes a good puzzle.", "엠마는 재미있는 퍼즐을 좋아하거든요."], ["I walk because the office is near.", "직장이 가까워서 걸어가요."]]
+        ex: [["Because the room is cold.", "방이 춥기 때문이에요."], ["Because she likes a good puzzle.", "엠마는 재미있는 퍼즐을 좋아하거든요."], ["I walk because the office is near.", "직장이 가까워서 걸어가요."]],
+        words: [["because", "~ 때문에"], ["so", "그래서"], ["cold", "추운"], ["near", "가까운"], ["far", "먼"]]
       }
     ],
     "16": [
       {
         title: "좋아하는지 묻기",
         desc: ["Do you like 뒤에 음식이나 운동처럼 좋아하는지 알고 싶은 것을 넣어요.", "좋아하면 Yes, I do.로, 좋아하지 않으면 No, I don't.로 답해요."],
-        ex: [["Do you like grapes?", "포도를 좋아해요?"], ["Yes, I do.", "네, 좋아해요."], ["Do you like running?", "달리기를 좋아해요?"], ["No, I don't.", "아니요, 좋아하지 않아요."]]
+        ex: [["Do you like grapes?", "포도를 좋아해요?"], ["Yes, I do.", "네, 좋아해요."], ["Do you like running?", "달리기를 좋아해요?"], ["No, I don't.", "아니요, 좋아하지 않아요."]],
+        words: [["love", "아주 좋아하다"], ["like", "좋아하다"], ["don't like", "좋아하지 않다"], ["hate", "싫어하다"], ["grapes", "포도"], ["running", "달리기"]]
       },
       {
         title: "관심이 있는지 묻기",
@@ -345,12 +360,14 @@
       {
         title: "안에, 위에, 아래에",
         desc: ["어디 있는지 물을 때 하나면 Where is, 여럿이면 Where are를 써요.", "답할 때 하나는 It's로, 여럿은 They're로 받을 수 있어요.", "in은 안에, on은 표면에 닿아 있는 상태, under는 아래에 있다는 뜻이에요."],
-        ex: [["Where are my gloves?", "내 장갑은 어디 있어요?"], ["They're in the drawer.", "서랍 안에 있어요."], ["The map is on the wall.", "지도는 벽에 붙어 있어요."], ["My hat is under the chair.", "내 모자는 의자 아래에 있어요."]]
+        ex: [["Where are my gloves?", "내 장갑은 어디 있어요?"], ["They're in the drawer.", "서랍 안에 있어요."], ["The map is on the wall.", "지도는 벽에 붙어 있어요."], ["My hat is under the chair.", "내 모자는 의자 아래에 있어요."]],
+        words: [["in", "~ 안에"], ["on", "~ 위에(닿아서)"], ["under", "~ 아래에"], ["drawer", "서랍"], ["wall", "벽"], ["chair", "의자"]]
       },
       {
         title: "옆, 뒤, 앞, 사이",
         desc: ["next to는 바로 옆에, behind는 뒤에 있다는 뜻이에요.", "in front of는 앞에 있다는 뜻이에요.", "between 뒤에 기준이 되는 두 대상을 and로 이어 말해요."],
-        ex: [["The lamp is next to the sofa.", "램프는 소파 옆에 있어요."], ["The cat is behind the curtain.", "고양이는 커튼 뒤에 있어요."], ["Ben is in front of the gate.", "벤은 대문 앞에 있어요."], ["Amy sits between Mina and Tom.", "에이미는 미나와 톰 사이에 앉아요."]]
+        ex: [["The lamp is next to the sofa.", "램프는 소파 옆에 있어요."], ["The cat is behind the curtain.", "고양이는 커튼 뒤에 있어요."], ["Ben is in front of the gate.", "벤은 대문 앞에 있어요."], ["Amy sits between Mina and Tom.", "에이미는 미나와 톰 사이에 앉아요."]],
+        words: [["next to", "~ 옆에"], ["behind", "~ 뒤에"], ["in front of", "~ 앞에"], ["between", "~ 사이에"], ["near", "~ 가까이에"]]
       },
       {
         title: "어디에 무엇이 있어요",
@@ -370,7 +387,8 @@
         title: "두 대상을 비교해요",
         desc: ["어느 쪽이 더 크거나 빠른지 말할 때 비교급을 써요.", "많은 짧은 형용사는 뒤에 -er를 붙여요.", "than 뒤에 비교하는 다른 쪽을 넣어요."],
         pattern: "주어 + be동사 + 비교급 + than + 비교 대상",
-        ex: [["This cup is smaller than that one.", "이 컵은 저 컵보다 작아요."], ["My bike is faster than yours.", "내 자전거는 네 자전거보다 빨라요."], ["Leo is taller than Ben.", "레오는 벤보다 키가 커요."]]
+        ex: [["This cup is smaller than that one.", "이 컵은 저 컵보다 작아요."], ["My bike is faster than yours.", "내 자전거는 네 자전거보다 빨라요."], ["Leo is taller than Ben.", "레오는 벤보다 키가 커요."]],
+        words: [["tall → taller", "키가 큰 → 더 큰"], ["small → smaller", "작은 → 더 작은"], ["fast → faster", "빠른 → 더 빠른"], ["old → older", "나이 든 → 더 나이 든"], ["long → longer", "긴 → 더 긴"], ["cheap → cheaper", "싼 → 더 싼"]]
       },
       {
         title: "더 ~한, 가장 ~한",
@@ -381,7 +399,8 @@
       {
         title: "긴 낱말 앞의 more와 most",
         desc: ["expensive처럼 소리 덩어리가 셋 이상인 형용사에는 보통 more나 most를 앞에 써요.", "둘을 비교할 때는 more, 여럿 중 가장 ~할 때는 the most를 써요.", "이때 형용사의 모양은 그대로 써요."],
-        ex: [["This coat is more expensive than mine.", "이 코트는 내 것보다 더 비싸요."], ["This book is more interesting than that one.", "이 책은 저 책보다 더 재미있어요."], ["This is the most beautiful flower here.", "이게 여기서 가장 아름다운 꽃이에요."]]
+        ex: [["This coat is more expensive than mine.", "이 코트는 내 것보다 더 비싸요."], ["This book is more interesting than that one.", "이 책은 저 책보다 더 재미있어요."], ["This is the most beautiful flower here.", "이게 여기서 가장 아름다운 꽃이에요."]],
+        words: [["expensive", "비싼"], ["interesting", "재미있는"], ["beautiful", "아름다운"], ["difficult", "어려운"], ["popular", "인기 있는"], ["important", "중요한"]]
       },
       {
         title: "모양이 달라지는 비교 표현",
