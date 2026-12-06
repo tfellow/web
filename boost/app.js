@@ -262,9 +262,17 @@
       if (TTS) speechSynthesis.cancel();
       labels.forEach((_,j)=>$("#tab"+j).setAttribute("aria-pressed", i===j));
       if (i === 0) {
-        el.innerHTML = unit.points.map(p => '<section class="card learn"><h3>'+esc(p.ex)+'</h3><p class="eng" lang="en">'+
-          esc(p.en)+' '+audio(p.en)+'</p>'+meaning(p.ko)+'<button class="btn wcard" type="button" aria-pressed="false">'+
-          '<span lang="en">'+esc(p.word)+'</span><span hidden>'+esc(p.meaning)+'</span></button></section>').join("")+
+        const rich = (window.BB_POINTS || {})[unit.id];
+        const wcard = (w,m) => '<button class="btn wcard" type="button" aria-pressed="false"><span lang="en">'+esc(w)+'</span><span hidden>'+esc(m)+'</span></button>';
+        el.innerHTML = (rich ? '<p class="note kk-guide">카드를 차례로 읽고 🔊를 눌러 들어 보세요. 낱말 카드는 누르면 뜻이 나와요.</p>'+
+          rich.map((p,n) => '<section class="card learn kk"><h3><span class="kk-n">'+(n+1)+'</span> '+esc(p.title)+'</h3>'+
+            '<div class="kk-desc">'+(p.desc || []).map(d => '<p>'+esc(d)+'</p>').join("")+'</div>'+
+            (p.pattern ? '<p class="kk-pattern">'+esc(p.pattern)+'</p>' : '')+
+            ((p.ex || []).length ? '<ul class="kk-ex">'+p.ex.map(([en,ko]) => '<li><div><span class="eng" lang="en">'+esc(en)+'</span><span class="kk-ko">'+esc(ko)+'</span></div>'+audio(en)+'</li>').join("")+'</ul>' : '')+
+            ((p.words || []).length ? '<div class="kk-words">'+p.words.map(([w,m]) => wcard(w,m)).join("")+'</div>' : '')+
+            (p.tip ? '<p class="kk-tip">💡 '+esc(p.tip)+'</p>' : '')+'</section>').join("")
+          : unit.points.map(p => '<section class="card learn"><h3>'+esc(p.ex)+'</h3><p class="eng" lang="en">'+
+          esc(p.en)+' '+audio(p.en)+'</p>'+meaning(p.ko)+wcard(p.word,p.meaning)+'</section>').join(""))+
           button("연습 시작","startPractice","btn navy");
         $$(".wcard",el).forEach(b => b.onclick = () => {
           const flipped = b.getAttribute("aria-pressed") !== "true";
