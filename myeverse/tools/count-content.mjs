@@ -57,6 +57,14 @@ const COUNTERS = {
     // 연습·퀴즈 문항 + 2단계 낱말로 만드는 문항(낱말마다 1개로 셈)
     const units = run(r('steps/content.js'), 'BL_CONTENT').stages.filter(s => s.ready).flatMap(s => s.units);
     return { units: units.length, questions: sum(units, u => (u.practice || []).length + (u.quiz || []).length + (u.sent || []).length + (u.words || []).length) };
+  },
+  'xray': r => {
+    // 단원별 연습 + 퀴즈 풀 문항 (units-1.js … units-8.js)
+    const w = {}; w.window = w;
+    const ctx = vm.createContext(w);
+    for (let i = 1; i <= 8; i++) { try { vm.runInContext(r(`xray/units-${i}.js`), ctx); } catch (e) { /* 아직 없는 파일 */ } }
+    const units = w.SX_UNITS || [];
+    return { units: units.length, questions: sum(units, u => (u.practice || []).length + (u.quiz || []).length) };
   }
 };
 

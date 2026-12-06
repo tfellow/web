@@ -19,6 +19,8 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-06 · Claude + Codex · xray (새 앱), assets/my-apps.js(v=8, 모든 페이지), myeverse, teacher(hub.js v=25), me, privacy.html, TEAM.md · (선생님 요청) MY Sentence X-ray 품사·문장성분·절: 5층 36단원(품사 10, 문장성분·문장 형식 11, 구 4, 절 6, 고등 준비 5), 단원마다 개념 카드·연습 6·퀴즈 12(꼬리표 붙이기·괄호 치기·분류하기 등 648문항). Codex 초안 9개(추론 xhigh) → Claude 정답 검수·연결, 표 sx_progress·sx_settings(SQL은 선생님이 실행) · 이 커밋
+
 - 2026-12-06 · Claude + Codex · boost, teacher(hub.js v=24), me, myeverse · (선생님 요청) 2·3학년 늘품이 추가: grade2.js(28주제)·grade3.js(16주제), 주제마다 핵심 카드·연습 5·실력 다지기 8·퀴즈 12(모두 새로 씀), 학습 지도 학년 탭(data.grade), 학년별 진단(diag2·diag3)·추천, 교사 화면 학년 탭, Hub 활동 제목 "기초학력 2학년 5번", 학생 페이지 통과 수 표시. Codex 5개 동시(추론 xhigh) 초안 → Claude 1,100여 문항 검토·수정. 1학년 기록·주제 번호는 그대로 · 이 커밋
 - 2026-12-06 · Claude + Codex · boost · (선생님 요청: 단원마다 실력 다지기 문제 유형) skill.js 새로 추가: 22주제 × 8문항(고르기 106·영어로 쓰기 39·짝 맞추기 19·문장 순서 7·낱말 순서 5), 주제 화면에 ③ 실력 다지기 탭, 오답노트·학생 기록(data.skill)·교사 화면 칸, Codex 초안(high) → Claude 검토·수정, guide.html · 이 커밋
 - 2026-12-06 · Claude + Codex · boost · (선생님 요청: 핵심 콕콕 설명이 적음) points.js 새로 추가: 22주제 핵심 카드 78장(설명 2~4문장·공식·예문 3~4개 🔊·낱말 카드·팁), Codex 초안 → Claude 검토·수정, app.js v=2·style.css v=2 · 이 커밋

@@ -37,6 +37,7 @@
 | `quizshow/`, `kahoot/`, `reading2/`, `speaking/` | Quiz Show, Kahoot, Knowledge Passport, Speaking | Claude | Claude |
 | `sentence/`, `wordarcade/` | Sentence Gym, Word Arcade | Claude | Claude |
 | `boost/` | MY Basic Boost (기초학력 다지기) | Codex 초안 + Claude | Claude (문항·화면 수정은 Codex에 맡길 수 있음) |
+| `xray/` | MY Sentence X-ray (품사·문장성분·절) | Codex 초안 + Claude | Claude (문항·화면 수정은 Codex에 맡길 수 있음) |
 
 처음 만든 AI가 확실하지 않은 앱은 선생님이 알려 주시면 고쳐요.
 
