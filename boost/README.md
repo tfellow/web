@@ -14,6 +14,7 @@ Supabase → SQL Editor → `supabase_boost.sql` 붙여 넣고 Run (`bb_progress
 
 - `index.html`, `style.css` — 앱 진입점과 반응형 화면
 - `app.js` — Google 로그인, 진단 추천, 학습, 오답 복습, 진도 저장, 교사 화면
+- `skill.js` — 주제마다 실력 다지기 8문항(고르기·쓰기·짝 맞추기·문장 순서·낱말 순서), 모두 176문항
 - `content.js` — 22개 주제, 진단 매핑, 핵심 카드, 연습 110문항, 퀴즈 풀 264문항
 - `guide.html` — 학생 설명서
 

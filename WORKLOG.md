@@ -19,6 +19,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-06 · Claude + Codex · boost · (선생님 요청: 단원마다 실력 다지기 문제 유형) skill.js 새로 추가: 22주제 × 8문항(고르기 106·영어로 쓰기 39·짝 맞추기 19·문장 순서 7·낱말 순서 5), 주제 화면에 ③ 실력 다지기 탭, 오답노트·학생 기록(data.skill)·교사 화면 칸, Codex 초안(high) → Claude 검토·수정, guide.html · 이 커밋
 - 2026-12-06 · Claude + Codex · boost · (선생님 요청: 핵심 콕콕 설명이 적음) points.js 새로 추가: 22주제 핵심 카드 78장(설명 2~4문장·공식·예문 3~4개 🔊·낱말 카드·팁), Codex 초안 → Claude 검토·수정, app.js v=2·style.css v=2 · 이 커밋
 - 2026-12-06 · Claude + Codex · boost (새 앱), assets/my-apps.js(v=7, 모든 페이지), myeverse, teacher(hub.js v=23), me, privacy.html, TEAM.md · (선생님 요청) MY Basic Boost 기초학력 다지기: 「기초학력 1학년 영어 늘품이」 22개 주제, 진단G·H·A01~A03 틀린 문항 번호 → 추천 주제, 주제 = 핵심 콕콕 → 연습 5 → 퀴즈 10(12개 중, 8개 통과·별), 낱말 순서 맞추기·듣기 문항, 오답노트, 교사 화면 #/teacher. 설계·SQL·검토·사이트 연결 Claude, 화면·문항 초안 Codex(문항은 모두 새로 씀, Claude가 애매한 보기·순서 글 손봄). Teacher Hub boost 칸, MY English Journey 카드. `boost/supabase_boost.sql` 실행 필요 · 이 커밋
 - 2026-12-06 · Claude · myeverse · 첫 페이지 영어 학습에 "읽기 교재" 묶음 추가: MY Reading Passport A1·A2·B1 전자책(FlipHTML5) 카드 3개, 표지는 선생님이 주신 GIF를 잘라 assets/book-a1·a2·b1.gif로 · (이 커밋)

@@ -60,8 +60,10 @@
   }
 
   const units = C.units;
+  const SKILL = window.BB_SKILL || {};
+  units.forEach(unit => { unit.skill = SKILL[unit.id] || []; });
   const items = new Map();
-  units.forEach(unit => ["practice","quiz"].forEach(mode => {
+  units.forEach(unit => ["practice","skill","quiz"].forEach(mode => {
     unit[mode].forEach((item, i) => {
       item.key = unit.id + "-" + mode[0] + (i + 1);
       item.unit = unit.id;
@@ -69,7 +71,7 @@
     });
   }));
   const state = {email:"", admin:false, ready:false, settings:{allow_external:false}};
-  const blank = () => ({diag:null, units:{}, wrong:{}, log:[]});
+  const blank = () => ({diag:null, units:{}, skill:{}, wrong:{}, log:[]});
   const norm = value => Object.assign(blank(), value || {});
   const localKey = () => "bb.p." + state.email;
   const external = () => [true,"true"].includes(state.settings.allow_external);
@@ -207,7 +209,8 @@
           return '<a class="tile-u" href="#/u/'+u.id+'"><b>'+u.id+'. '+esc(u.title)+'</b><span>'+
             '<span class="stars">★ '+stars(best)+'</span> · 최고 '+(best == null ? '—' : best+'/10')+'</span><span>'+
             ([6,16].includes(Number(u.id)) ? '<span class="pill">연계 학습</span> ' : '')+
-            (recommended.includes(u) ? '<span class="pill gold">추천</span>' : '')+'</span></a>';
+            (recommended.includes(u) ? '<span class="pill gold">추천</span>' : '')+
+            (P.skill?.[u.id] ? ' <span class="pill">실력 '+P.skill[u.id].best+'/'+P.skill[u.id].n+'</span>' : '')+'</span></a>';
         }).join("")+'</div></section>').join(""));
   }
 
@@ -254,7 +257,9 @@
 
   function unitView(unit) {
     lset(localKey()+".resume",unit.id);
-    const labels = ["① 핵심 콕콕","② 연습 5문항","③ 퀴즈 10문항"];
+    const hasSkill = unit.skill.length > 0;
+    const labels = hasSkill ? ["① 핵심 콕콕","② 연습 5문항","③ 실력 다지기","④ 퀴즈 10문항"] : ["① 핵심 콕콕","② 연습 5문항","③ 퀴즈 10문항"];
+    const QUIZ = labels.length - 1;
     main('<section class="card unit-h"><h2>'+unit.id+'. '+esc(unit.title)+'</h2><div class="tabs" aria-label="학습 순서">'+
       labels.map((l,i)=>button(l,"tab"+i)).join("")+'</div></section><div id="step"></div>');
     const el = $("#step");
@@ -283,14 +288,24 @@
         $("#startPractice").onclick = () => { step(1); top(); };
         return;
       }
-      const mode = i === 1 ? "practice" : "quiz";
-      run(mode, unit, i === 1 ? unit.practice : shuffle(unit.quiz).slice(0, QN), el, () => step(i), () => step(2));
+      const mode = i === 1 ? "practice" : i === QUIZ ? "quiz" : "skill";
+      const pool = mode === "practice" ? unit.practice : mode === "skill" ? unit.skill : shuffle(unit.quiz).slice(0, QN);
+      run(mode, unit, pool, el, () => step(i), i < QUIZ ? () => { step(i + 1); top(); } : null);
     }
     labels.forEach((_,i)=>$("#tab"+i).onclick = () => step(i));
     step(0);
   }
 
   const english = s => esc(s).replace(/~([^~]+)~/g,"<u>$1</u>");
+  const normAns = v => String(v).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,]+$/,"").replace(/\s+/g," ").trim();
+  const writeOk = (raw, mine) => raw.a.some(a => normAns(a) === normAns(mine));
+  function answerHtml(raw) {
+    if (raw.o) return esc(raw.o[0]);
+    if (raw.t === "write") return esc(raw.a[0]);
+    if (raw.t === "match") return raw.pairs.map(pr => esc(pr[0])+" → "+esc(pr[1])).join("<br>");
+    if (raw.t === "sort") return (raw.q ? "1. "+esc(raw.q)+"<br>" : "")+raw.lines.map((l,i) => (i+(raw.q ? 2 : 1))+". "+esc(l)).join("<br>");
+    return esc(raw.a);
+  }
   function optionMeanings(options) {
     const glosses = options.map((o,i) => C.optionGloss.has(o) ? (i+1)+". "+C.optionGloss.get(o) : "").filter(Boolean);
     return glosses.length ? "\n\n"+glosses.join("\n") : "";
@@ -308,12 +323,12 @@
   }
 
   function run(mode, unit, pool, el, again, quiz) {
-    const labels = {practice:"연습",quiz:"퀴즈",review:"오답 복습"};
+    const labels = {practice:"연습",skill:"실력 다지기",quiz:"퀴즈",review:"오답 복습"};
     const ps = positions(pool.filter(item => item.o).length);
     const questions = pool.map(raw => {
       if (!raw.o) return {raw};
       // 번호·순서(1, 2 → 3 → 4) 보기는 섞지 않고 작은 수부터 보여 줘요.
-      if (raw.o.every(o => /^[\d →]+$/.test(o))) {
+      if (raw.o.every(o => /^[\d →]+$/.test(o)) || raw.o.every(o => /^[①②③④⑤⑥⑦⑧⑨]/.test(o))) {
         ps.shift();
         const options = raw.o.slice().sort();
         return {raw,options,right:options.indexOf(raw.o[0])};
@@ -326,20 +341,25 @@
     function draw() {
       const {raw,options,right} = questions[current];
       let picked = [];
-      const tokens = raw.a?.split(" ") || [];
+      const sorting = raw.t === "sort";
+      const tokens = sorting ? raw.lines.slice() : raw.t === "order" ? raw.a.split(" ") : [];
       let shuffled = shuffle(tokens.map((_,i)=>i));
-      if (shuffled.map(i=>tokens[i]).join(" ") === raw.a) shuffled = shuffled.slice(1).concat(shuffled[0]);
+      if (tokens.length > 1 && shuffled.every((v,i)=>v===i)) shuffled = shuffled.slice(1).concat(shuffled[0]);
       const listening = raw.t === "listen";
       el.innerHTML = '<section class="card qcard"><div class="q-top">'+labels[mode]+' · '+(current+1)+' / '+pool.length+'</div>'+
         '<progress aria-label="문항 진행" value="'+current+'" max="'+pool.length+'"></progress><h3>'+esc(raw.k)+'</h3>'+
-        (raw.q ? '<p class="eng passage" lang="en">'+english(raw.q)+'</p>' : '')+
+        (raw.q ? '<p class="eng passage" lang="en">'+(sorting ? '<span class="sort-first">1. </span>' : '')+english(raw.q)+'</p>' : '')+
         (listening ? audio(raw.say) + '<span class="listen-label"> 눌러서 들어요.</span>'+(!TTS ? '<p lang="en">'+esc(raw.say)+'</p>' : '') : '')+
         // 퀴즈에서는 뜻 보기를 숨겨요(뜻이 곧 정답인 문항이 많아요). 연습·오답 복습에서는 보여 줘요.
         (raw.ko && !listening && mode !== "quiz" ? (options ? meaning(raw.ko + optionMeanings(options)) : '<p>'+esc(raw.ko)+'</p>') : '')+
         (mode === "quiz" && !options ? '<p class="muted">뜻: '+esc(raw.ko)+'</p>' : '')+
         (options ? '<div class="opts">'+options.map((o,i) => '<button class="opt" type="button" '+(/^[A-Za-z]/.test(o) ? 'lang="en" ' : '')+
           'data-opt="'+i+'"><span>'+(i+1)+'</span> '+esc(o)+'</button>').join("")+'</div>'
-          : '<div id="placed" class="chips placed" aria-label="만든 문장"></div><div id="chips" class="chips" aria-label="낱말"></div>'+
+          : raw.t === "write" ? '<div class="write-row"><input id="wr" type="text" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어로 써요" aria-label="답 쓰기">'+
+            button("답 확인","check","btn navy")+'</div>'+(raw.hint ? '<p class="note">힌트: '+esc(raw.hint)+'</p>' : '')
+          : raw.t === "match" ? '<p class="note">왼쪽을 누른 다음, 짝이 되는 오른쪽을 눌러요. 다시 누르면 짝이 풀려요.</p><div class="match"><div id="mL" class="mcol"></div><div id="mR" class="mcol"></div></div>'+
+            button("답 확인","check","btn navy")
+          : '<div id="placed" class="chips placed'+(sorting ? ' lines' : '')+'" aria-label="'+(sorting ? '정한 순서' : '만든 문장')+'"></div><div id="chips" class="chips'+(sorting ? ' lines' : '')+'" aria-label="'+(sorting ? '문장' : '낱말')+'"></div>'+
             button("답 확인","check","btn navy"))+
         '<div id="feedback" aria-live="polite"></div></section>';
 
@@ -348,7 +368,7 @@
         if (TTS) speechSynthesis.cancel();
         result.push({raw,mine,ok});
         if (mode !== "quiz") record(raw,ok,mode);
-        $$(".opt, .chips button, #check",el).forEach(btn => btn.disabled = true);
+        $$(".opt, .chips button, .mcol button, #check, #wr",el).forEach(btn => btn.disabled = true);
         if (mode === "quiz") {
           const selected = $(".opt[data-opt='"+options?.indexOf(mine)+"']",el);
           if (selected) selected.classList.add("selected");
@@ -358,7 +378,7 @@
         }
         const feedback = $("#feedback",el);
         feedback.innerHTML = (mode === "quiz" ? '' : '<div class="feedback '+(ok ? 'correct' : 'incorrect')+'"><b>'+
-          (ok ? '잘했어요!' : '다음에 다시 도전해요.')+'</b><p>'+esc(raw.ex || raw.a)+'</p>'+
+          (ok ? '잘했어요!' : '다음에 다시 도전해요.')+'</b>'+(!ok && !options ? '<p class="ans">정답 · '+answerHtml(raw)+'</p>' : '')+'<p>'+esc(raw.ex || raw.a)+'</p>'+
           (listening ? '<p lang="en">'+esc(raw.say)+'</p>'+meaning(raw.ko) : '')+'</div>')+
           button(current+1 === pool.length ? "결과 보기" : "다음 문제","next","btn navy");
         $("#next",el).focus({preventScroll:true});
@@ -370,6 +390,36 @@
       }
       if (options) {
         $$(".opt",el).forEach((btn,i) => btn.onclick = () => answer(options[i], i===right));
+        return;
+      }
+      if (raw.t === "write") {
+        const input = $("#wr",el);
+        $("#check",el).onclick = () => { const mine = input.value.trim(); if (!mine) return input.focus(); answer(mine, writeOk(raw, mine)); };
+        input.onkeydown = e => { if (e.key === "Enter") $("#check",el).click(); };
+        return;
+      }
+      if (raw.t === "match") {
+        const n = raw.pairs.length, rightOrder = shuffle(raw.pairs.map((_,i)=>i));
+        const link = {}; let sel = null;
+        const color = i => 'm'+(Object.keys(link).map(Number).sort((a,b)=>a-b).indexOf(i) % 5);
+        function paint() {
+          $("#mL",el).innerHTML = raw.pairs.map((pr,i) => '<button type="button" class="btn ml'+(link[i] != null ? ' paired '+color(i) : '')+(sel === i ? ' sel' : '')+'" data-l="'+i+'"'+(/^[A-Za-z]/.test(pr[0]) ? ' lang="en"' : '')+'>'+esc(pr[0])+'</button>').join("");
+          const owner = {}; Object.keys(link).forEach(l => owner[link[l]] = Number(l));
+          $("#mR",el).innerHTML = rightOrder.map(j => '<button type="button" class="btn mr'+(owner[j] != null ? ' paired '+color(owner[j]) : '')+'" data-r="'+j+'"'+(/^[A-Za-z]/.test(raw.pairs[j][1]) ? ' lang="en"' : '')+'>'+esc(raw.pairs[j][1])+'</button>').join("");
+          $("#check",el).disabled = Object.keys(link).length !== n;
+        }
+        $("#mL",el).onclick = e => { const b = e.target.closest("[data-l]"); if (!b || b.disabled) return; const i = Number(b.dataset.l);
+          if (link[i] != null) { delete link[i]; sel = null; } else sel = sel === i ? null : i; paint(); };
+        $("#mR",el).onclick = e => { const b = e.target.closest("[data-r]"); if (!b || b.disabled) return; const j = Number(b.dataset.r);
+          const l = Object.keys(link).find(k => link[k] === j);
+          if (l != null) { delete link[l]; paint(); return; }
+          if (sel == null) return toast("왼쪽을 먼저 눌러요."); link[sel] = j; sel = null; paint(); };
+        $("#check",el).onclick = () => {
+          const ok = raw.pairs.every((_,i) => link[i] === i);
+          answer(raw.pairs.map((pr,i) => pr[0]+" → "+raw.pairs[link[i]][1]).join(" / "), ok);
+          $$("#mL button",el).forEach(b => { const i = Number(b.dataset.l); b.classList.add(link[i] === i ? "correct" : "incorrect"); });
+        };
+        paint();
         return;
       }
       function place() {
@@ -389,8 +439,8 @@
         place();
       };
       $("#check",el).onclick = () => {
-        const mine = picked.map(i=>tokens[i]).join(" ");
-        answer(mine,mine===raw.a);
+        const mine = picked.map(i=>tokens[i]).join(sorting ? " → " : " ");
+        answer(mine, sorting ? picked.every((v,i)=>v===i) : mine===raw.a);
       };
       place();
     }
@@ -407,19 +457,24 @@
         save();
         status = '<p class="stars">'+('★'.repeat(stars(score))+'☆'.repeat(3-stars(score)))+'</p><p>'+
           (score>=PASS ? '통과했어요!' : '8개 이상 맞히면 통과해요.')+' · 최고 '+best+'/10</p>';
+      } else if (mode === "skill") {
+        const prev = P.skill[unit.id];
+        P.skill[unit.id] = {best:Math.max(score, prev?.best || 0), last:score, n:pool.length, tries:(prev?.tries || 0)+1, at:new Date().toISOString()};
+        save();
+        status = '<p>'+(score === pool.length ? '모두 맞혔어요! 퀴즈에 도전해요.' : '틀린 문제는 오답노트에서 다시 풀 수 있어요.')+'</p>';
       }
       const misses = result.filter(r=>!r.ok);
       el.innerHTML = '<section class="card center"><h2>'+labels[mode]+' 결과 · '+score+' / '+pool.length+'</h2>'+status+
-        '<div class="row-btns center-b">'+(mode === "practice" ? button("퀴즈 풀기","toQuiz","btn navy") : '')+
+        '<div class="row-btns center-b">'+(quiz ? button(mode === "practice" && unit.skill.length ? "실력 다지기" : "퀴즈 풀기","toQuiz","btn navy") : '')+
         (again ? button("다시 풀기","again") : '')+
         '<a class="btn" href="#/">학습 지도</a><a class="btn" href="#/note">오답노트</a></div></section>'+
         (misses.length ? '<section class="card"><h2>틀린 문항 해설</h2>'+misses.map(({raw,mine}) =>
-          '<article class="correction"><h3>'+esc(raw.k)+'</h3><p class="eng">'+english(raw.q || raw.say || raw.ko)+'</p>'+
-          (raw.q || raw.say ? meaning(raw.ko) : '')+'<p>내 답 · '+esc(mine)+'</p><p><b>정답 · '+esc(raw.o?.[0] || raw.a)+
+          '<article class="correction"><h3>'+esc(raw.k)+'</h3><p class="eng">'+english(raw.q || raw.say || raw.ko || "")+'</p>'+
+          (raw.ko && (raw.q || raw.say) ? meaning(raw.ko) : '')+'<p>내 답 · '+esc(mine)+'</p><p><b>정답 · '+answerHtml(raw)+
           '</b></p><p>'+esc(raw.ex || raw.a)+'</p></article>').join("")+'</section>' : "");
       header();
       if (again) $("#again",el).onclick = again;
-      if (mode === "practice") $("#toQuiz",el).onclick = quiz;
+      if (quiz) $("#toQuiz",el).onclick = quiz;
       el.scrollIntoView({block:"start"});
     }
     draw();
@@ -493,9 +548,9 @@
       const {email,name,d} = list[Number(b.dataset.student)];
       const detail = $("#studentDetail");
       detail.innerHTML = '<section class="card"><h2>'+esc(name || email)+'</h2><p>오답 '+Object.keys(d.wrong).length+'문항</p>'+
-        table(["주제","최고","최근","시도","통과"],units.map(u=>{
-          const p = d.units[u.id] || {};
-          return [u.id+'. '+esc(u.title),p.best ?? "—",p.last ?? "—",p.tries || 0,p.passed ? "통과" : "—"];
+        table(["주제","실력 다지기","퀴즈 최고","최근","시도","통과"],units.map(u=>{
+          const p = d.units[u.id] || {}, k = (d.skill || {})[u.id];
+          return [u.id+'. '+esc(u.title),k ? k.best+"/"+k.n : "—",p.best ?? "—",p.last ?? "—",p.tries || 0,p.passed ? "통과" : "—"];
         }))+'</section>';
       detail.scrollIntoView({block:"start"});
     });
