@@ -26,6 +26,7 @@
     ["reading2/app/", "🌍", "MY Knowledge Passport", "지식 글 읽고 퀴즈"],
     ["metro/", "🚇", "MY Reading Metro", "교과서 본문 읽기"],
     ["grammar/", "✏️", "MY Grammar", "문법 배우고 풀기"],
+    ["grammar2/", "🏠", "MY Grammar 2.0", "중고등 문법의 집"],
     ["xray/", "🩻", "MY Sentence X-ray", "품사·문장성분·절"],
     ["writing1/", "📝", "MY Writing Tutor", "한국어를 영어로 쓰기"],
     ["speaking/", "🎤", "MY Speaking", "대화문 듣고 말하기"],

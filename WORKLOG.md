@@ -19,6 +19,8 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-07 · Claude (+ Codex 초안, Gemini 검토) · grammar2 (새 앱), assets/my-apps.js(v=9, 모든 페이지), myeverse(카드·stats·count-content), teacher(hub.js v=26), me, privacy.html, TEAM.md · (선생님 요청) MY Grammar 2.0 중고등 문법의 집: 20개 주제 × 4층(중1~고등) 135단원(설명·자주 틀리는 것·시험 포인트·암기법·직접 해 보기·1분 정리·3단계 문제 2,970문항) + 문법 레벨 테스트(#test, 적응형 30문항, 문항 537개). 단원 내용은 data/u/단원.json으로 나눠 열 때 내려받음. 표 g2_progress·g2_settings(SQL은 선생님이 실행), 교사 화면 #teacher. 기존 grammar/ 는 그대로 · 이 커밋
+
 - 2026-12-06 · Claude · xray · (선생님 요청) 관사 설명 보강: 1-1·1-9 카드에 "8품사로는 a·an·the가 형용사" 설명과 팁, 1-9 퀴즈 OX 1문항 교체, units-1·2.js?v=2 · 이 커밋
 
 - 2026-12-06 · Claude + Codex · xray (새 앱), assets/my-apps.js(v=8, 모든 페이지), myeverse, teacher(hub.js v=25), me, privacy.html, TEAM.md · (선생님 요청) MY Sentence X-ray 품사·문장성분·절: 5층 36단원(품사 10, 문장성분·문장 형식 11, 구 4, 절 6, 고등 준비 5), 단원마다 개념 카드·연습 6·퀴즈 12(꼬리표 붙이기·괄호 치기·분류하기 등 648문항). Codex 초안 9개(추론 xhigh) → Claude 정답 검수·연결, 표 sx_progress·sx_settings(SQL은 선생님이 실행) · 이 커밋
