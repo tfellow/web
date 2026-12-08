@@ -218,3 +218,39 @@ progress { flex: 1; height: 12px; accent-color: var(--primary); }
 .gate-msg { color: #b3261e !important; font-weight: 600; }
 .gate-btn { min-height: 44px; }
 @media (max-width: 520px) { .who-name { display: none; } }
+
+/* ---------- 결과 저장 · 교사 화면 (Claude) ---------- */
+.save-status { margin-top: 12px; font-size: .92rem; color: #1f7a4d; font-weight: 600; }
+.save-status.save-error, .save-error { color: #b3261e; }
+.save-retry { margin-left: 6px; min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1px solid currentColor; background: #fff; color: inherit; font: inherit; cursor: pointer; }
+.who-teacher { padding: 6px 12px; border-radius: 999px; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; }
+#teacher:empty { display: none; }
+.tc { display: grid; gap: 14px; }
+.tc-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tc-head h2 { color: var(--deep); }
+.tc-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--deep); font: inherit; text-decoration: none; cursor: pointer; }
+.tc-btn:hover { border-color: var(--primary); }
+.tc-sum { color: var(--muted); }
+.tc-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tc-tools input[type=search], .tc-tools select { min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: #fff; }
+.tc-tools input[type=search] { flex: 1 1 200px; }
+.tc-check { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+.tc-dist { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.tc-type { display: grid; gap: 2px; padding: 8px 4px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: inherit; cursor: pointer; }
+.tc-type span { color: var(--muted); font-size: .85rem; }
+.tc-type.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.tc-type.on span { color: #e9e5ff; }
+.tc-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+.tc-table { width: 100%; border-collapse: collapse; font-size: .92rem; background: #fff; }
+.tc-table th, .tc-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tc-table th { background: #f3f0ff; color: var(--deep); position: sticky; top: 0; }
+.tc-nick { color: var(--muted); font-size: .85rem; }
+.tc-ax { display: inline-block; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.tc-del { min-height: 34px; padding: 4px 10px; border: 1px solid #f0c9c6; border-radius: 999px; background: #fff; color: #b3261e; font: inherit; cursor: pointer; }
+.tc-empty { text-align: center !important; color: var(--muted); padding: 24px !important; }
+.tc-note { color: var(--muted); font-size: .85rem; }
+@media (max-width: 640px) { .tc-dist { grid-template-columns: repeat(4, 1fr); } }
+@media print { #teacher { display: none !important; } }
+.guide-link { margin-left: auto; color: var(--deep); font-size: .9rem; text-decoration: none; padding: 6px 10px; border-radius: 999px; }
+.guide-link:hover { background: #ece8ff; }
+.guide-link + .who { margin-left: 0; }

@@ -44,6 +44,7 @@ const APPS = [
   { id: "warcade", name: "Word Arcade", icon: "🕹️", src: "sb", url: "../wordarcade/" },
   { id: "sgym", name: "문장 체육관", icon: "🏋️", src: "sb", url: "../sentence/" },
   { id: "today", name: "오늘의 영어", icon: "📅", src: "sb", url: "../today/" },
+  { id: "mtf", name: "성격유형", icon: "🧩", src: "sb", url: "../mbti/" },
   { id: "kahoot", name: "Kahoot", icon: "⚡", src: "fk", url: "../kahoot/" },
   { id: "c123", name: "MY Class", icon: "⭐", src: "fk", url: "../class123/", cumulative: true },
 ];
@@ -245,7 +246,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "history", "myarcade", "wordrush", "warcade", "sgym", "today"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "history", "myarcade", "wordrush", "warcade", "sgym", "today", "mtf"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -476,6 +477,11 @@ async function sbLoad() {
     rows.forEach(r => addEvent({ e: r.email, a: "today", t: toMs(r.created_at), k: "game", title: "오늘의 영어 · " + r.day + " 퀴즈",
       s: num(r.ok), n: num(r.n) || null, p: num(r.n) ? pct(r.ok, r.n) : null }));
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || ""))) warn("오늘의 영어", e); }
+
+  try { // MY Type Finder (성격유형 탐험) — 검사 1번 = 이벤트 1개, 표가 아직 없으면 조용히 넘어가요
+    const rows = await sbAll(() => c.from("mtf_results").select("id,email,lang,type,created_at").order("id"));
+    rows.forEach(r => addEvent({ e: r.email, a: "mtf", t: toMs(r.created_at), k: "test", title: "성격유형 탐험" + (r.lang === "en" ? " (영어판)" : ""), type: r.type }));
+  } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/mtf_results/.test(e.message || "")) warn("성격유형", e); }
 
   try { // Quiz Queens (구글 시트) — Supabase 로그인 토큰으로 선생님임을 확인해요
     const { data } = await c.auth.getSession();
@@ -792,6 +798,12 @@ function cell(id, email, x) {
       const sub = id === "history" ? `퍼즐 ${sum("puzzles")} · 카드 ${sum("mastered")}` : `${sum("n")}문제${sum("xp") ? " · " + sum("xp") + " XP" : ""}`;
       return { main: plays, on, html: `<span class="m">${head}${a != null ? " · " + Math.round(a) + "%" : ""}</span><span class="sub">${sub}</span>`, csv: `${head} / ${a != null ? Math.round(a) + "%" : ""} / ${sub}` };
     }
+    case "mtf": { // 성격유형도 기간과 상관없이 가장 최근 결과
+      const all = evsOf(email).filter(e => e.a === "mtf");
+      if (!all.length) return none;
+      const l = all.slice().sort((a, b) => b.t - a.t)[0];
+      return { main: all.length, on, html: `<span class="m">🧩 ${esc(l.type)}</span><span class="sub">${all.length}회 · ${fmtWhen(l.t)}</span>`, csv: `${l.type} / ${all.length}회` };
+    }
     case "level": { // 레벨은 기간과 상관없이 가장 최근 결과를 보여 줘요
       const all = evsOf(email).filter(e => e.a === "level");
       if (!all.length) return none;
@@ -995,6 +1007,7 @@ function studentSummary(p, Mall, Mweek) {
     apps[id] = { n: id === "wordrush" ? sum("plays") : it.length, q: sum("n"), avg: ps.length ? Math.round(avg(ps)) : null, xp: sum("xp"), last: last(id) };
     if (id === "history") Object.assign(apps[id], { puzzles: sum("puzzles"), mastered: sum("mastered") });
   }
+  const tf = items("mtf").slice().sort((a, b) => b.t - a.t); if (tf.length) apps.mtf = { n: tf.length, type: tf[0].type, last: tf[0].t };
   const lt = items("level").slice().sort((a, b) => b.t - a.t); if (lt.length) apps.level = { n: lt.length, cefr: lt[0].cefr, sub: lt[0].sub, lex: lt[0].lex, ar: lt[0].ar, vsize: lt[0].vsize, last: lt[0].t };
   const bt = items("basic").slice().sort((a, b) => b.t - a.t); if (bt.length) apps.basic = { n: bt.length, level: bt[0].lvl, label: bt[0].label, lex: bt[0].lex, ar: bt[0].ar, last: bt[0].t };
   const bs = state.snap.steps.get(p.email), bsi = items("steps"); if (bs) apps.steps = { passed: bs.passed, tests: bs.tests, start: bs.start, wrong: bs.wrong, tries: bsi.length, avg: bsi.length ? Math.round(avg(bsi.map(e => num(e.p)))) : null, last: bs.last };
@@ -1077,7 +1090,7 @@ function renderConn() {
   });
   box.querySelectorAll("[data-out]").forEach(b => b.onclick = async () => {
     const id = b.dataset.out;
-    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "history", "myarcade", "wordrush", "warcade", "sgym", "today"]); renderConn(); render(); }
+    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "history", "myarcade", "wordrush", "warcade", "sgym", "today", "mtf"]); renderConn(); render(); }
     else fbSignOut(id);
   });
 }
@@ -1214,6 +1227,7 @@ function evValue(ev) {
   if (ev.a === "sentence2") return `📝 ${ev.s}/${ev.n}`;
   if (ev.a === "history") return ev.n ? `🏛️ ${ev.s}/${ev.n}` : "🏛️ 관람";
   if (ev.a === "brainup") return `🧠 ${ev.s}/${ev.n} · +${ev.pts}점`;
+  if (ev.a === "mtf") return `🧩 ${esc(ev.type || "")}`;
   if (ev.a === "level") return `🧭 ${lvTxt(ev)} · ${lexTxt(ev.lex)}`;
   if (ev.a === "basic") return `🌱 ${ev.label || ""} · ${lexTxt(ev.lex)}`;
   if (ev.a === "boost") return `🌿 ${ev.s}/10${ev.s >= 8 ? " 통과" : ""}`;

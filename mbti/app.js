@@ -348,6 +348,37 @@
       app.prepend(toolbar);
     }
     card.querySelector("h2").focus();
+    saveResult(card, code, scores);
+  }
+
+  /* 결과 저장 (Claude): auth.js 의 window.MTF_SAVE 가 Supabase 에 넣어요.
+   * 같은 답을 두 번 저장하지 않도록 마지막으로 저장한 답을 기억해요. */
+  function saveResult(card, code, scores) {
+    if (typeof window.MTF_SAVE !== "function") return;
+    const status = el("p", "", "save-status");
+    status.setAttribute("role", "status");
+    card.append(status);
+    const said = {
+      ko: ["결과를 저장하는 중…", "✓ 결과가 저장되었어요. 선생님이 볼 수 있어요.", "결과를 저장하지 못했어요. 인터넷을 확인하고 다시 해 주세요."],
+      en: ["Saving your result…", "✓ Your result is saved. Your teacher can see it.", "Could not save your result. Check the internet and try again."]
+    }[lang];
+    const savedKey = `mtf:v1:${email}:${lang}:saved`;
+    const signature = JSON.stringify(answers);
+    if (read(savedKey) === signature) { status.textContent = said[1]; return; }
+    const counts = Object.fromEntries("EISNTFJP".split("").map(pole => [pole, 0]));
+    answers.forEach(pole => { counts[pole]++; });
+    status.textContent = said[0];
+    Promise.resolve(window.MTF_SAVE({ lang, type: code, counts, answers: answers.slice() }))
+      .then(() => { write(savedKey, signature); status.textContent = said[1]; })
+      .catch(error => {
+        console.warn(error);
+        status.textContent = said[2];
+        status.classList.add("save-error");
+        const retry = el("button", lang === "en" ? "Try again" : "다시 저장하기", "save-retry");
+        retry.type = "button";
+        retry.addEventListener("click", () => { status.remove(); saveResult(card, code, scores); });
+        status.append(" ", retry);
+      });
   }
 
   document.addEventListener("keydown", event => {

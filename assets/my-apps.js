@@ -22,6 +22,7 @@
     ["basic/", "🌱", "MY Basic Test", "기초 레벨 테스트"],
     ["steps/", "🪜", "MY Basic Steps", "기초 영어 단계 학습"],
     ["boost/", "🌿", "MY Basic Boost", "기초학력 다지기"],
+    ["mbti/", "🧩", "MY Type Finder", "나의 성격유형 탐험"],
     ["app/", "📖", "MY Reading Passport", "세계문학 읽고 퀴즈"],
     ["reading2/app/", "🌍", "MY Knowledge Passport", "지식 글 읽고 퀴즈"],
     ["metro/", "🚇", "MY Reading Metro", "교과서 본문 읽기"],

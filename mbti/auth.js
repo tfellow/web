@@ -1,8 +1,8 @@
 /* MY Type Finder · 로그인 문 (Claude)
  * 다른 MYeVerse 앱과 같은 로그인: 같은 Supabase 프로젝트 + 같은 Google client ID.
  * 로그인해야 검사를 볼 수 있어요. 학교 계정(@smy.ms.kr)과 관리자만 들어올 수 있어요.
- * 검사 결과는 서버에 저장하지 않아요 (기기 localStorage에 진행 상황만).
- * 로그인되면 app.js의 window.MTF.start({ email, name }) 를 불러요.
+ * 진행 상황은 기기 localStorage, 끝낸 결과는 Supabase mtf_results 표에 저장해요 (supabase_mbti.sql).
+ * 로그인되면 app.js의 window.MTF.start({ email, name }) 를 불러요. 관리자는 #/teacher 에서 결과를 봐요.
  */
 (function () {
 "use strict";
@@ -22,7 +22,7 @@ function gate(html) {
   if (app) app.hidden = true;
   g.hidden = false;
   g.innerHTML = `<div class="gate-card">
-    <div class="gate-emoji" aria-hidden="true">🧭</div>
+    <div class="gate-emoji" aria-hidden="true">🧩</div>
     <h2>MY Type Finder</h2>
     <p lang="ko">나의 성격유형 탐험 · 로그인한 학생만 할 수 있어요.</p>
     ${html}
@@ -81,7 +81,29 @@ async function check() {
   $("#gate").hidden = true;
   $("#gate").innerHTML = "";
   whoBar(email, name);
-  window.MTF.start({ email, name, admin });
+  if (admin) {
+    const a = document.createElement("a");
+    a.href = "#/teacher"; a.className = "who-teacher"; a.textContent = "교사";
+    $("#who").prepend(a);
+  }
+  // 결과 저장: app.js 가 검사를 끝낼 때 불러요
+  window.MTF_SAVE = async r => {
+    const res = await client().from("mtf_results").insert({
+      email, name: String(name || "").slice(0, 80), lang: r.lang, type: r.type, counts: r.counts, answers: r.answers
+    });
+    if (res.error) throw res.error;
+  };
+  let started = false;
+  const route = () => {
+    const teacher = admin && location.hash === "#/teacher";
+    $("#teacher").hidden = !teacher;
+    $("#app").hidden = teacher;
+    if (teacher) return window.MTF_TEACHER.render(client());
+    $("#teacher").innerHTML = "";
+    if (!started) { started = true; window.MTF.start({ email, name, admin }); }
+  };
+  window.addEventListener("hashchange", route);
+  route();
 }
 
 function boot() {
