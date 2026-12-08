@@ -83,3 +83,4 @@
 - 2026-11-22 · Claude · (저장소 전체) · 여러 AI 작업 규칙(`AGENTS.md`), 담당표(`TEAM.md`), 이 기록 파일, Gemini용 `GEMINI.md`를 만듦 · 이 커밋
 
 - 2026-11-22 Claude: class123 header + login 🌱 icon → MYeVerse logo (bae7731), at Rainbow's request.
+- 2026-12-08 · ChatGPT(초안)+Claude(점검) · myeverse · (선생님 요청) 최근에 연 앱 줄, NEW 배지(data-added, 21일)·새로 나온 앱 줄, 휴대폰 가로형 카드·분야 버튼 고정·맨 위로 버튼(extras.js), 카드 설명 37개 다시 씀 · 이 커밋

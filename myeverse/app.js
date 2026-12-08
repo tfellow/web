@@ -60,8 +60,10 @@ subjectButtons.forEach(button => button.addEventListener('click',()=>{
 filters.forEach(button => button.addEventListener('click',()=>{category = button.dataset.filter; filterApps();}));
 document.querySelectorAll('[data-jump-topic]').forEach(button => button.addEventListener('click',()=>{
   audience = 'student'; subject = 'english'; category = button.dataset.jumpTopic; search.value = ''; filterApps();
-  document.querySelector(`[data-filter="${category}"]`).focus({preventScroll:true});
-  document.querySelector('.discovery-controls').scrollIntoView({block:'start',behavior:'instant'});
+  document.getElementById('explore').scrollIntoView({block:'start',behavior:'instant'});
+  const filter = document.querySelector(`[data-filter="${category}"]`);
+  filter.focus({preventScroll:true});
+  filter.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
 }));
 search.addEventListener('input',filterApps);
 document.getElementById('reset-search').addEventListener('click',()=>{
