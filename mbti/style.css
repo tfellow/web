@@ -254,3 +254,21 @@ progress { flex: 1; height: 12px; accent-color: var(--primary); }
 .guide-link { margin-left: auto; color: var(--deep); font-size: .9rem; text-decoration: none; padding: 6px 10px; border-radius: 999px; }
 .guide-link:hover { background: #ece8ff; }
 .guide-link + .who { margin-left: 0; }
+
+/* ---------- 교사 화면: 학년·반 통계 (Claude) ---------- */
+.tc-mute { color: var(--muted); font-weight: 400; }
+.tc-h3, .tc-stats h3 { font-size: 1.05rem; color: var(--deep); }
+.tc-stats { display: grid; gap: 10px; }
+.tc-stat td, .tc-stat th { vertical-align: middle; }
+.tc-stat th[scope=row] { text-align: left; background: #faf9ff; position: static; }
+.tc-total th, .tc-total td { background: #f3f0ff !important; font-weight: 700; }
+.tc-mini { position: relative; height: 8px; min-width: 90px; border-radius: 999px; background: #e6e0ff; overflow: hidden; }
+.tc-mini i { position: absolute; inset: 0 auto 0 0; background: var(--primary); border-radius: 999px; }
+.tc-mini.big { height: 12px; flex: 1; }
+.tc-mini-t { display: block; font-size: .78rem; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.tc-top b { color: var(--deep); }
+.tc-axsum { display: grid; gap: 8px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #faf9ff; }
+.tc-axrow { display: flex; align-items: center; gap: 10px; font-size: .9rem; }
+.tc-axrow span { flex: 0 0 auto; min-width: 7.5em; font-variant-numeric: tabular-nums; }
+.tc-axrow span:last-child { text-align: right; }
+.tc-tools select:disabled { opacity: .5; }

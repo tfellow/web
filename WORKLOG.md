@@ -19,6 +19,8 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-08 · Claude · mbti · (선생님 요청) 교사 화면에 학년·반별 통계: 학년·반 고르기(독서 여권 roster 명단, 없으면 학교 이메일 9자리), 반별 표(검사한 학생/명단 인원, E·I/S·N/T·F/J·P 비율, 많은 유형, 학년 전체·전체 줄, 통계 CSV), 반을 고르면 유형 분포와 선호 막대, 결과 목록에 학년·반·번호 칸과 번호순 정렬, CSV에 학년·반·번호, teacher.js v=2 · 이 커밋
+
 - 2026-12-08 · Claude · mbti · (선생님 요청) 사용 안내(guide.html)에서 "기록" 단락 뺌 · 이 커밋
 
 - 2026-12-08 · Claude · mbti, myeverse(카드·그림 type-finder.jpg), assets/my-apps.js(v=10, 모든 페이지), teacher(hub.js v=27), me, privacy.html, TEAM.md · (선생님 요청) MY Type Finder 결과 저장 + 첫 페이지 공개: 표 mtf_results(끝낼 때마다 1행, 서버가 유형·고른 수 확인, 학생은 자기 것만·관리자는 전체, `mbti/supabase_mbti.sql` 실행 필요), 교사 화면 #/teacher(유형 분포·검색·최근 결과만·CSV·지우기), 사용 안내 guide.html, Teacher Hub 성격유형 칸, MY English Journey 카드, 개인정보처리방침 항목 · 이 커밋
