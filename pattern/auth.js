@@ -1,6 +1,6 @@
 /* MY Pattern Writing — 로그인 · 기록 저장 · AI 첨삭 연결 · 교사 화면 (Claude)
  * - 구글 로그인(학교 계정 @smy.ms.kr) → Supabase. 다른 MYeVerse 앱과 같은 프로젝트·같은 교사(is_admin)·같은 명단(roster)을 써요.
- * - 학생 1명 = pw_progress 1행. data = {kv:{"st.ID": [0|1|2 ×4], "w.ID": {t:{a,ok,fb,fix,at}, w:{...}}}, log:[{t,f,s,ok}]}
+ * - 학생 1명 = pw_progress 1행. data = {kv:{"st.ID": [0|1|2 ×4], "sx.ID": [맞힌 문제 번호 비트 ×4], "w.ID": {t:{a,ok,fb,fix,at,n}, w:{...}}, "drill.h": [...]}, log:[{t,f,s,ok,n?,d?}]}
  * - app.js 는 window.PW_STORE 로 기록을 읽고 써요. 기록은 이 기기에도 두었다가 서버에 다시 저장해요.
  * - AI 첨삭: MY Writing Tutor 와 같은 Supabase Edge Function(writing1-grade)을 써요. Gemini 키는 서버에만 있어요.
  * - 교사 화면: #/teacher
@@ -198,7 +198,8 @@
       if (m && v && typeof v === "object") { wr[m[1]] = v; writings += Object.keys(v).length; }
     }
     const ids = Object.keys(fr), done = ids.filter(id => fr[id].every(x => x > 0)).length;
-    return {fr, wr, ids, done, steps, first, writings, rate: steps ? Math.round(first / steps * 100) : null};
+    const extra = d.log.filter(e => e && (e.n || e.d)).length, drills = Array.isArray(d.kv["drill.h"]) ? d.kv["drill.h"].length : 0;
+    return {fr, wr, ids, done, steps, first, writings, extra, drills, rate: steps ? Math.round(first / steps * 100) : null};
   }
   async function allRows(make) {
     const all = [];
@@ -227,8 +228,8 @@
     const IDX = window.PW_INDEX, all = IDX.frames.concat(IDX.comm), meta = new Map(all.map(x => [x.id, x]));
     const names = new Map(roster.map(r => [String(r.email).toLowerCase(), r.name]));
     const S = rows.map(r => ({email: String(r.email).toLowerCase(), name: names.get(String(r.email).toLowerCase()) || "", at: r.updated_at, s: summary(r.data)}));
-    const cols = ["이메일", "이름", "시작한 틀", "4단계 끝낸 틀", "푼 단계", "한 번에 맞힌 비율", "쓴 영작", "최근 학습일"];
-    const vals = S.map(x => [x.email, x.name, x.s.ids.length, x.s.done, x.s.steps, x.s.rate == null ? "—" : x.s.rate + "%", x.s.writings, fmt(x.at)]);
+    const cols = ["이메일", "이름", "시작한 틀", "4단계 끝낸 틀", "푼 단계", "한 번에 맞힌 비율", "추가·연습 문제", "단계별 연습", "쓴 영작", "최근 학습일"];
+    const vals = S.map(x => [x.email, x.name, x.s.ids.length, x.s.done, x.s.steps, x.s.rate == null ? "—" : x.s.rate + "%", x.s.extra, x.s.drills, x.s.writings, fmt(x.at)]);
     const groups = [["중1", "P1"], ["중2", "P2"], ["중3", "P3"], ["고등", "P4"], ["의사소통 중1", "C1"], ["의사소통 중2", "C2"], ["의사소통 중3", "C3"], ["의사소통 고등", "C4"]];
     const gRows = groups.map(([label, pre]) => {
       const ids = all.filter(x => x.id.startsWith(pre)).map(x => x.id);
@@ -243,8 +244,8 @@
     }).filter(f => f.n >= 2 && f.steps >= 4).sort((a, b) => a.rate - b.rate).slice(0, 15);
     host.innerHTML = `<div class="wrap">
       <section class="pw-t"><div class="between"><h2>학생 학습 현황 · ${S.length}명</h2><span><input type="search" id="pw-q" placeholder="이메일·이름 찾기" aria-label="학생 찾기"> <button class="btn ghost" id="pw-csv">CSV 내려받기</button></span></div>
-      <p class="note">틀 하나 = 4단계(배열·빈칸·한→영·조건 영작). '한 번에 맞힌 비율'은 푼 단계 가운데 처음 시도에 맞힌 비율이에요. 이름을 누르면 단계별 기록과 학생이 쓴 영작·AI 첨삭을 볼 수 있어요.</p>
-      ${table(cols, vals.map((v, i) => [`<button class="link" data-st="${i}">${esc(v[0])}</button>`, ...v.slice(1).map(esc)]), ["", "", "num", "num", "num", "num", "num", ""])}
+      <p class="note">틀 하나 = 4단계(배열·빈칸·한→영·조건 영작). '한 번에 맞힌 비율'은 푼 단계 가운데 처음 시도에 맞힌 비율이에요. '추가·연습 문제'는 단계마다 더 푼 추가 문제와 단계별 연습에서 푼 문제 수예요. 이름을 누르면 단계별 기록과 학생이 쓴 영작·AI 첨삭을 볼 수 있어요.</p>
+      ${table(cols, vals.map((v, i) => [`<button class="link" data-st="${i}">${esc(v[0])}</button>`, ...v.slice(1).map(esc)]), ["", "", "num", "num", "num", "num", "num", "num", "num", ""])}
       ${S.length ? "" : `<p class="note">아직 학생 기록이 없어요.</p>`}</section>
       <div id="pw-detail"></div>
       <section class="pw-t"><h2>학년별 현황</h2>${table(["묶음", "틀 수", "시작한 학생", "학생 1명당 끝낸 틀"], gRows.map(r => r.map(esc)), ["", "num", "num", "num"])}</section>
@@ -257,7 +258,7 @@
     host.querySelectorAll("[data-st]").forEach(b => b.onclick = () => {
       const x = S[+b.dataset.st], d = $("#pw-detail");
       const order = all.map(a => a.id).filter(id => x.s.fr[id] || x.s.wr[id]);
-      const wcell = w => w ? `<div class="wr">${esc(w.a)}</div><div class="fb">${w.ok === true ? "✓ " : w.ok === false ? "✗ " : ""}${esc(w.fb || "")}${w.fix && w.ok === false ? ` → <span class="wr">${esc(w.fix)}</span>` : ""}</div>` : "—";
+      const wcell = w => w ? `${w.n ? `<small class="note">추가 문제 ${w.n + 1}</small>` : ""}<div class="wr">${esc(w.a)}</div><div class="fb">${w.ok === true ? "✓ " : w.ok === false ? "✗ " : ""}${esc(w.fb || "")}${w.fix && w.ok === false ? ` → <span class="wr">${esc(w.fix)}</span>` : ""}</div>` : "—";
       const rr = order.map(id => { const m = meta.get(id) || {frame: ""}, v = x.s.fr[id] || [0, 0, 0, 0], w = x.s.wr[id] || {};
         return [`<a href="#/f/${id}">${id}</a>`, esc(m.frame), v.map(a => MARK[a] || "—").join(" "), wcell(w.t), wcell(w.w)]; });
       d.innerHTML = `<section class="pw-t"><h2 tabindex="-1">${esc(x.name || x.email)}</h2><p class="note">단계 표시: ★ 한 번에 맞힘 · ✓ 완료 · — 안 함 (배열 빈칸 한→영 조건영작 순서)</p>

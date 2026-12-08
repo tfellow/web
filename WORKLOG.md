@@ -19,6 +19,8 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-09 · Claude + Codex · pattern · (선생님 요청) ① 문제 더 풀기: 틀마다 예문 10개(예문 더 보기), 의사소통 대화 4개 더(대화 더 보기), 단계마다 문제 5개(기본 1+추가 4, 다른 문제 더 풀기, 한 문제만 맞혀도 단계 완료). 중1 틀 65개·의사소통 중1·중2 먼저, 나머지 학년은 검수 끝나는 대로 추가. Codex 초안 → Claude 검수(practice_fixes.json, codex/reviewed.txt에 적힌 묶음만 배포). ② 단계별 연습 #/drill: 단계 하나·범위(학년/의사소통/YBM 과/끝낸 틀/시작한 틀)·10/20문제, 틀린 문제 다시 풀기, 최근 연습 기록(kv drill.h). 기록 sx.ID 비트·로그 n/d 추가, 교사 화면에 추가·연습 문제 열, guide.html, ?v=2 · 이 커밋
+
 - 2026-12-09 · Claude + Codex + Gemini · pattern (새 앱), myeverse(카드·그림 pattern-writing.jpg, stats.js v=6, count-content), assets/my-apps.js(v=12, 모든 페이지), teacher(hub.js v=29), me, privacy.html, TEAM.md · (선생님 요청) MY Pattern Writing 패턴 작문: 학년별 문장 틀 208·의사소통 표현 100·YBM 중1·2 과별 연결, 틀마다 예문 4개·흔한 오류·Grammar 2.0 단원 링크, ① 배열 ② 빈칸 ③ 한→영 ④ 조건 영작 4단계(1,232문항), 한→영·조건 영작은 AI 첨삭(writing1-grade Edge Function 재사용). 자료는 Codex 초안 → Gemini·Claude 검수, `★Claude★/패턴 작문/app_build/pw_data.py`가 data/ 생성. 기록 pw_progress·설정 pw_settings(SQL 실행됨), 교사 화면 #/teacher(학생별 단계·쓴 영작·AI 첨삭, 어려워한 틀, CSV, AI 첨삭 켜기/끄기), 설명서 guide.html · 이 커밋
 
 - 2026-12-08 · Claude · myeverse · (선생님 요청) 태블릿·컴퓨터·전자칠판에서도 앱 카드를 가로형으로(641px 이상 2열, 1025px 이상 3열, 그림 76~84px), styles.css v=7 · 이 커밋
