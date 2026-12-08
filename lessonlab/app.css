@@ -646,3 +646,10 @@ main { width: min(100% - 40px, 1120px); margin: 28px auto 70px; }
   .section-heading h2 { font-size: 19px; }
   .set-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* 보기 눌러 채우기 · 끌어 놓기 (2026-12-08) */
+.blank-tap { cursor: pointer; caret-color: transparent; }
+.blank-tap.blank-active { outline: 3px solid #5644cb; outline-offset: 1px; background: #f1edff; }
+.word-bank .button-tile { touch-action: none; }
+.drag-ghost { position: fixed; z-index: 1000; pointer-events: none; transform: translate(-50%, -130%); opacity: .92; box-shadow: 0 6px 18px rgba(40, 30, 110, .25); }
+.bank-help, .fix-help { font-size: .9em; margin: .5em 0 0; }

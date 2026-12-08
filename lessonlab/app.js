@@ -755,7 +755,7 @@
     body.append(tray, pool);
     return {
       check: () => order.length === item.tokens.length
-        && accepts(order.map(i => item.tokens[i]).join(" ").replace(/\s+([,.!?;:])/g, "$1"), [item.a]),
+        && accepts(order.map(i => item.tokens[i]).join(" ").replace(/\s+([,.!?;:])/g, "$1"), [item.a, ...(item.alts || [])]),
       solution: item.a
     };
   }
@@ -778,17 +778,11 @@
     }, /^[^\p{L}\p{N}]/u.test(word[0]) ? "punctuation" : "tile"));
     controls.forEach(node => press(node, false));
     line.append(...controls);
-    const field = inputField("고칠 말");
-    field.className = "answer-field correction-field";
-    // 정답 목록에 ""가 있으면 '그 말을 지우는 것'도 정답이에요 (예: 목적격 관계대명사 생략, 필요 없는 it 삭제)
-    const canDelete = item.a.some(answer => !String(answer).trim());
-    field.placeholder = canDelete ? "고칠 말을 써요 (지워야 하면 '삭제')" : "고칠 말을 써요";
-    body.append(line, field);
-    const deleted = value => /^\s*(삭제|없애기|지우기|생략|x|-|—)?\s*$/i.test(value);
+    // 틀린 부분을 누르기만 하면 채점돼요. 바르게 고친 말은 채점 뒤에 보여 줘요.
+    body.append(line);
     return {
       check: () => start >= 0
-        && spaced(item.text.slice(words[start].index, words[end].index + words[end][0].length)) === spaced(item.wrong)
-        && (accepts(field.value, item.a.filter(answer => String(answer).trim())) || (canDelete && deleted(field.value))),
+        && spaced(item.text.slice(words[start].index, words[end].index + words[end][0].length)) === spaced(item.wrong),
       solution: `${item.wrong} → ${item.a.map(answer => String(answer).trim() ? answer : "(삭제)").join(" / ")}`
     };
   }
@@ -1075,20 +1069,68 @@
       const bank = element("div", "word-bank");
       const chips = element("div", "chips");
       bank.append(element("strong", "bank-label", "보기"), chips);
+      // 타이핑 없이: 빈칸을 누르고 보기 단어를 누르거나, 보기 단어를 빈칸으로 끌어 놓아요.
+      const fill = (field, word) => {
+        if (!field || field.readOnly === false) return;
+        field.value = word;
+        const next = fields.find(other => !other.value) || field;
+        pick(next);
+      };
+      const pick = field => {
+        activeField = field;
+        fields.forEach(other => other.classList.toggle("blank-active", other === field));
+      };
+      for (const field of fields) {
+        field.readOnly = true;
+        field.setAttribute("inputmode", "none");
+        field.classList.add("blank-tap");
+        field.addEventListener("click", () => {
+          if (activeField === field && field.value) field.value = "";
+          pick(field);
+        });
+      }
+      if (fields.length) pick(fields[0]);
+      let dragged = false;
       for (const word of block.bank) {
         const control = button(word, () => {
-          const field = activeField || fields[0];
-          if (!field) return;
-          const start = field.selectionStart;
-          const end = field.selectionEnd;
-          field.setRangeText(word, start, end, "end");
-          field.focus({ preventScroll: true });
+          if (dragged) { dragged = false; return; }
+          fill(activeField || fields.find(other => !other.value) || fields[0], word);
         }, "tile");
         control.disabled = fields.length === 0;
         control.addEventListener("mousedown", event => event.preventDefault());
+        control.addEventListener("pointerdown", down => {
+          if (control.disabled || down.button > 0) return;
+          let ghost = null;
+          const move = event => {
+            if (!ghost && Math.hypot(event.clientX - down.clientX, event.clientY - down.clientY) < 8) return;
+            if (!ghost) {
+              ghost = element("span", "button button-tile drag-ghost", word);
+              document.body.append(ghost);
+              try { control.setPointerCapture(down.pointerId); } catch {}
+            }
+            ghost.style.left = `${event.clientX}px`;
+            ghost.style.top = `${event.clientY}px`;
+            event.preventDefault();
+          };
+          const up = event => {
+            control.removeEventListener("pointermove", move);
+            control.removeEventListener("pointerup", up);
+            control.removeEventListener("pointercancel", up);
+            if (!ghost) return;
+            ghost.remove();
+            dragged = true;
+            setTimeout(() => { dragged = false; }, 400);
+            const target = document.elementFromPoint(event.clientX, event.clientY)?.closest?.(".blank-tap");
+            if (target && fields.includes(target) && event.type === "pointerup") fill(target, word);
+          };
+          control.addEventListener("pointermove", move);
+          control.addEventListener("pointerup", up);
+          control.addEventListener("pointercancel", up);
+        });
         bankButtons.push(control);
         chips.append(control);
       }
+      bank.append(element("p", "muted bank-help", "빈칸을 누르고 보기 단어를 누르거나, 단어를 빈칸으로 끌어 놓아요. 채운 빈칸을 한 번 더 누르면 지워져요."));
       group.append(bank);
     }
     group.append(list);
