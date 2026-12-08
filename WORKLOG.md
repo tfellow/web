@@ -19,6 +19,8 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-09 · Claude + Codex · pattern · 문제 더 풀기 고등 완성(전 학년 끝): 고등 틀 42개 예문 10개·단계마다 문제 5개, 고등 의사소통 C4-01~15 대화 4개 더·문제 5개. Codex 초안 → Claude 검수(practice_fixes.json 121곳), PW_VER 5 · 이 커밋
+
 - 2026-12-09 · Claude + Codex · pattern · 문제 더 풀기 중3 완성: 중3 틀 48개 모두 예문 10개·단계마다 문제 5개, 의사소통 C3-08~14 추가(중3 의사소통 전부). Codex 초안 → Claude 검수(practice_fixes.json 105곳), PW_VER 4 · 이 커밋
 
 - 2026-12-09 · Claude + Codex · pattern · 문제 더 풀기 중2 추가: 중2 틀 53개 예문 10개·단계마다 문제 5개, 중3 일부(P3-01~08, 의사소통 C3-01~07·C3-15~25)도 검수 끝난 것부터. Codex 초안 → Claude 검수(practice_fixes.json 93곳), PW_VER 3 · 이 커밋
