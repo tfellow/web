@@ -18,7 +18,7 @@ ChatGPT·Codex, Antigravity·Gemini, Claude 등 이 저장소에서 작업하는
 
 ## 새 앱을 만들 때: 아래가 모두 끝나야 완성이에요
 
-1. **첫 페이지 등록**: `myeverse/index.html`에 앱 카드를 넣고, 앱 서랍 `assets/my-apps.js`의 `APPS` 목록에도 넣어요. `my-apps.js`를 바꾸면 이 파일을 불러오는 모든 페이지의 `?v=` 숫자를 올려요.
+1. **첫 페이지 등록**: `myeverse/index.html`에 앱 카드를 넣고, 앱 서랍 `assets/my-apps.js`의 `APPS` 목록에도 넣어요. `my-apps.js`를 바꾸면 이 파일을 불러오는 모든 페이지의 `?v=` 숫자를 올려요. 새 앱 카드에는 `data-added="YYYY-MM-DD"`(공개한 날)를 붙여요. 21일 동안 NEW 배지와 ‘새로 나온 앱’ 줄에 저절로 나와요.
 2. **같은 로그인**: 다른 앱과 같은 Supabase 프로젝트와 같은 Google 로그인(Google Identity Services, 같은 client ID)을 써요. 한 앱에서 로그인하면 다른 앱도 이어서 열려요.
 3. **관리자**: SQL에서는 `public.is_admin()`(admins 표)으로 확인하고, JS의 관리자 목록은 기존 앱(예: `teacher/hub.js`)과 똑같이 맞춰요.
 4. **학생 로그인**: 기본은 학교 계정(@smy.ms.kr)만이에요. 다른 이메일을 허용하는 설정은 만들되, **처음에는 꺼 둬요.**
