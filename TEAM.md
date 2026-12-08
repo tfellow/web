@@ -39,6 +39,7 @@
 | `boost/` | MY Basic Boost (기초학력 다지기) | Codex 초안 + Claude | Claude (문항·화면 수정은 Codex에 맡길 수 있음) |
 | `xray/` | MY Sentence X-ray (품사·문장성분·절) | Codex 초안 + Claude | Claude (문항·화면 수정은 Codex에 맡길 수 있음) |
 | `grammar2/` | MY Grammar 2.0 (중고등 문법의 집, 문법 레벨 테스트) | Codex 초안 + Gemini 검토 + Claude | Claude (원본 작업 폴더 `★Claude★/영문법2`, `work/deploy.js`로 옮김. 기존 `grammar/`와 따로) |
+| `mbti/` | MY Type Finder (나의 성격유형 탐험, 한국어·A2 영어, 첫 페이지 비노출·로그인 필수) | Codex 초안 + Claude | Claude (문항·결과 글은 모두 새로 씀. 시판 검사 문항을 넣지 않아요) |
 
 처음 만든 AI가 확실하지 않은 앱은 선생님이 알려 주시면 고쳐요.
 

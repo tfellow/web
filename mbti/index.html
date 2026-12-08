@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5644cb">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MY Type Finder · 나의 성격유형 탐험</title>
+  <link rel="icon" href="../assets/myeverse/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <header class="site-header">
+    <img src="../assets/myeverse/logo.svg" alt="" width="44" height="44">
+    <div class="brand-titles">
+      <h1 lang="en">MY Type Finder</h1>
+      <p class="sub" lang="ko">나의 성격유형 탐험</p>
+    </div>
+    <div id="who" class="who" lang="ko"></div>
+  </header>
+  <main>
+    <div id="gate"></div>
+    <div id="app" hidden></div>
+  </main>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
+  <script src="data-ko.js?v=1"></script>
+  <script src="data-en.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+  <script src="auth.js?v=1" defer></script>
+  <script src="../assets/myeverse-brand.js?v=3" defer></script>
+</body>
+</html>

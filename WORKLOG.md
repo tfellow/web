@@ -19,6 +19,8 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-08 · Claude + Codex · mbti (새 앱), TEAM.md · (선생님 요청) MY Type Finder 나의 성격유형 탐험: 4가지 선호(E/I·S/N·T/F·J/P) 44문항 + 16유형 결과(강점·조심할 점·공부 팁·친구·활동·성장 한마디), 한국어판과 쉬운 영어(A2)판, 영어판은 🇰🇷 한국어 번역 버튼(질문·결과 전체). 문항·설명은 모두 새로 씀(선생님이 준 PDF는 시판 검사라 쓰지 않음). 로그인 필수(학교 계정·관리자), 첫 페이지·앱 서랍·Hub에는 넣지 않음, 결과는 서버에 저장하지 않음(SQL 없음) · 이 커밋
+
 - 2026-12-08 · Claude · grammar2 · (선생님 요청) SEN-1-6·SEN-2-1에 부정의문문 vs 부가의문문 구별 팁, SEN-1-6 대답 팁 문구 고침, STR-2-3·STR-4-2에 원형부정사 용어 소개, MG2_VER=2 · 이 커밋
 
 - 2026-12-07 · Claude (+ Codex 초안, Gemini 검토) · grammar2 (새 앱), assets/my-apps.js(v=9, 모든 페이지), myeverse(카드·stats·count-content), teacher(hub.js v=26), me, privacy.html, TEAM.md · (선생님 요청) MY Grammar 2.0 중고등 문법의 집: 20개 주제 × 4층(중1~고등) 135단원(설명·자주 틀리는 것·시험 포인트·암기법·직접 해 보기·1분 정리·3단계 문제 2,970문항) + 문법 레벨 테스트(#test, 적응형 30문항, 문항 537개). 단원 내용은 data/u/단원.json으로 나눠 열 때 내려받음. 표 g2_progress·g2_settings(SQL은 선생님이 실행), 교사 화면 #teacher. 기존 grammar/ 는 그대로 · 이 커밋
