@@ -19,6 +19,10 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-08 · Claude · myeverse · (선생님 요청) 태블릿·컴퓨터·전자칠판에서도 앱 카드를 가로형으로(641px 이상 2열, 1025px 이상 3열, 그림 76~84px), styles.css v=7 · 이 커밋
+
+- 2026-12-08 · ChatGPT(초안)+Claude(점검) · myeverse · (선생님 요청) 최근에 연 앱 줄, NEW 배지(data-added, 21일)·새로 나온 앱 줄, 휴대폰 가로형 카드·분야 버튼 고정·맨 위로 버튼(extras.js), 카드 설명 37개 다시 씀 · 6d5f6bd
+
 - 2026-12-08 · Claude + Codex + Antigravity · lessonlab · (선생님 요청) 새 앱 MY Lesson Lab(교과서 단원 워크북): YBM 중1·2 지도서 워크시트 405장 → 399세트·약 5,000문항(단어·듣기·문법·읽기, 보충/기본/심화). Antigravity·Codex가 hwpx 글자를 JSON으로 변환, Codex가 화면 초안, Claude가 검수(원본 정답 대조, 정답표 오타 수정)·로그인·DB(ll_lessons/ll_progress/ll_settings)·교사 화면(#/teacher, 단원 데이터 올리기). 문제 자료는 출판사 자료라 저장소에 넣지 않음. 첫 화면 카드, my-apps.js(v=11), Teacher Hub(lessonlab), me/, privacy.html · 이 커밋
 
 - 2026-12-08 · Claude + Codex · mbti · (선생님 요청) 결과 자세히 보기: more.js + data-more-ko.js·data-more-en.js(영어는 글마다 {en,ko}) — 한눈에 보기(장점 4·조심할 점 3, 더 보기로 설명), 나의 학습 유형(방법·함정·환경), 더 발전하려면 4, 영어 공부 팁, 모둠 역할·다른 성향 친구, 스트레스와 회복, 닮았다고 자주 이야기되는 인물 5(실존 3·이야기 속 2, 추정임을 밝힘), 어울릴 수 있는 직업 6. Codex 4묶음 초안 → Claude 검수(어린이에게 안 맞는 인물 교체, 실존 인물 영어 과거형), 16유형 창에도 적용, guide.html, app.js v=3·style.css v=4 · 이 커밋
@@ -83,4 +87,3 @@
 - 2026-11-22 · Claude · (저장소 전체) · 여러 AI 작업 규칙(`AGENTS.md`), 담당표(`TEAM.md`), 이 기록 파일, Gemini용 `GEMINI.md`를 만듦 · 이 커밋
 
 - 2026-11-22 Claude: class123 header + login 🌱 icon → MYeVerse logo (bae7731), at Rainbow's request.
-- 2026-12-08 · ChatGPT(초안)+Claude(점검) · myeverse · (선생님 요청) 최근에 연 앱 줄, NEW 배지(data-added, 21일)·새로 나온 앱 줄, 휴대폰 가로형 카드·분야 버튼 고정·맨 위로 버튼(extras.js), 카드 설명 37개 다시 씀 · 이 커밋

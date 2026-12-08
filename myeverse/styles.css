@@ -234,15 +234,38 @@ main {
   }
 }
 
-@media (min-width: 641px) and (max-width: 1024px) {
-  .app-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* 태블릿·컴퓨터·전자칠판도 가로형 카드 (선생님 요청 2026-12-08) */
+@media (min-width: 641px) {
+  .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .app-card {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr auto auto;
+    grid-template-areas:
+      'art title'
+      'art subtitle'
+      'art tag'
+      'description description'
+      'stats stats'
+      'actions actions';
+    column-gap: 16px;
+    min-height: 0;
+    padding: 18px 20px 8px;
   }
-
-  .app-card .app-art {
-    width: 96px;
-    height: 96px;
-  }
+  .app-card .card-top { display: contents; }
+  .app-card .app-art { grid-area: art; width: 76px; height: 76px; max-height: none; aspect-ratio: auto; border-radius: 16px; object-fit: contain; }
+  .app-card h5 { grid-area: title; font-size: 18px; align-self: end; overflow-wrap: anywhere; }
+  .app-card .app-subtitle { grid-area: subtitle; margin-top: 1px; }
+  .app-card .card-tag { grid-area: tag; display: block; text-align: left; padding: 0; margin-top: 3px; font-size: 12px; }
+  .app-card .app-description { grid-area: description; margin-top: 10px; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+  .app-card .app-stats { grid-area: stats; margin-top: 6px; }
+  .app-card .card-bottom { grid-area: actions; min-height: 44px; margin-top: 8px; padding-top: 0; }
+  .app-card .card-bottom a { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; margin: 0; }
+}
+@media (min-width: 1025px) {
+  .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .app-card { grid-template-columns: 84px minmax(0, 1fr); }
+  .app-card .app-art { width: 84px; height: 84px; }
 }
 
 @media (max-width: 640px) {
