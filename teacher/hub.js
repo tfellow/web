@@ -38,6 +38,7 @@ const APPS = [
   { id: "boost", name: "기초학력", icon: "🌿", src: "sb", url: "../boost/" },
   { id: "xray", name: "문장 구조", icon: "🩻", src: "sb", url: "../xray/" },
   { id: "grammar2", name: "문법 2.0", icon: "🏠", src: "sb", url: "../grammar2/" },
+  { id: "lessonlab", name: "단원 워크북", icon: "🧪", src: "sb", url: "../lessonlab/" },
   { id: "history", name: "역사 박물관", icon: "🏛️", src: "sb", url: "../history/" },
   { id: "myarcade", name: "English Arcade", icon: "🎮", src: "sb", url: "../my-english-arcade/" },
   { id: "wordrush", name: "Word Rush", icon: "🏁", src: "sb", url: "../wordrush/" },
@@ -246,7 +247,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "history", "myarcade", "wordrush", "warcade", "sgym", "today", "mtf"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "lessonlab", "history", "myarcade", "wordrush", "warcade", "sgym", "today", "mtf"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -366,6 +367,21 @@ async function sbLoad() {
       tests.forEach(x => addEvent({ e: email, a: "grammar2", t: toMs(x.date), k: "test", title: "문법 레벨 테스트", label: x.label, s: num(x.right), n: num(x.n) }));
     });
   } catch (e) { if (!/g2_progress|schema cache|does not exist|42P01|PGRST205/i.test((e.message || "") + (e.code || ""))) warn("문법 2.0", e); }
+
+  try { // MY Lesson Lab (교과서 단원 워크북) — 학생 1명 = 1행. 세트 풀이(log) 1개 = 이벤트 1개
+    const CATK = { vocab: "어휘", words: "단어", wcomm: "의사소통 단어", wread: "본문 단어", dict: "받아쓰기", listen: "듣고 말하기", gpoint: "문법 개념", gprac: "문법 연습", gwrite: "문법 쓰기", read: "본문 이해", more: "더 읽기" };
+    const label = id => { const m = String(id || "").match(/^G(\d)-L(\d)-([a-z]+)/); return m ? `중${m[1]} L${m[2]} ${CATK[m[3]] || m[3]}` : String(id || ""); };
+    const rows = await sbAll(() => c.from("ll_progress").select("email,data,updated_at"));
+    rows.forEach(r => {
+      const d = r.data || {}, kv = d.kv || {}, email = low(r.email);
+      if (!person(email)) return;
+      const best = Object.entries(kv).filter(([k, v]) => k.startsWith("best.") && v && typeof v.s === "number").map(([, v]) => v);
+      const stars = best.reduce((t, v) => t + (num(v.stars) || 0), 0);
+      const wrong = Object.entries(kv).filter(([k, v]) => k.startsWith("wrong.") && Array.isArray(v)).reduce((t, [, v]) => t + v.length, 0);
+      state.snap.lessonlab.set(email, { sets: best.length, stars, wrong, last: toMs(r.updated_at) });
+      (d.log || []).filter(g => g.mode !== "deck").forEach(g => addEvent({ e: email, a: "lessonlab", t: num(g.t), k: "set", title: "단원 워크북 " + label(g.set) + (g.mode === "retry" ? " 오답 다시" : ""), unit: g.set, s: num(g.s), n: num(g.n), p: num(g.s) }));
+    });
+  } catch (e) { if (!/ll_progress|schema cache|does not exist|42P01|PGRST205/i.test((e.message || "") + (e.code || ""))) warn("단원 워크북", e); }
 
   try { // MY Brain Up (랜덤 상식 퀴즈) — 학생×날짜 합계 1줄 = 이벤트 1개 (그날 정오, 한국 시간)
     const rows = await sbAll(() => c.from("bu_daily").select("*"));
@@ -840,6 +856,12 @@ function cell(id, email, x) {
       const u = s ? s.items.filter(e => e.k === "unit") : [], a = u.length ? avg(u.map(e => num(e.p))) : null;
       return { main: g.passed, on, html: `<span class="m">🏠 ${g.passed}/135 단원</span><span class="sub">${u.length ? u.length + "번 풀이" + (a != null ? " · " + Math.round(a) + "점" : "") : fmtWhen(g.last)}${g.test ? " · " + esc(g.test) : ""}</span>`, csv: `70점 넘은 단원 ${g.passed}/135 / 푼 단원 ${g.units} / 풀이 ${u.length} / 평균 ${a != null ? Math.round(a) + "점" : ""} / 레벨 ${g.test}` };
     }
+    case "lessonlab": { // 푼 세트·별은 누적, 풀이·평균은 고른 기간
+      const g = state.snap.lessonlab.get(email);
+      if (!g) return none;
+      const u = s ? s.items : [], a = u.length ? avg(u.map(e => num(e.p))) : null;
+      return { main: g.sets, on, html: `<span class="m">🧪 ${g.sets}세트 · ⭐${g.stars}</span><span class="sub">${u.length ? u.length + "번 풀이" + (a != null ? " · " + Math.round(a) + "점" : "") : fmtWhen(g.last)}${g.wrong ? " · 오답 " + g.wrong : ""}</span>`, csv: `푼 세트 ${g.sets} / 별 ${g.stars} / 남은 오답 ${g.wrong} / 풀이 ${u.length} / 평균 ${a != null ? Math.round(a) + "점" : ""}` };
+    }
     case "c123": {
       const c = state.snap.c123.get(email); if (!c) return none;
       return { main: c.e, on: false, html: `<span class="m">⭐${c.e}</span><span class="sub">🌧️${c.m}</span>`, csv: `으쓱 ${c.e} / 머쓱 ${c.m}` };
@@ -1013,6 +1035,7 @@ function studentSummary(p, Mall, Mweek) {
   const bs = state.snap.steps.get(p.email), bsi = items("steps"); if (bs) apps.steps = { passed: bs.passed, tests: bs.tests, start: bs.start, wrong: bs.wrong, tries: bsi.length, avg: bsi.length ? Math.round(avg(bsi.map(e => num(e.p)))) : null, last: bs.last };
   const bb = state.snap.boost.get(p.email), bbi = items("boost"); if (bb) apps.boost = { passed: bb.passed, diag: bb.diag, wrong: bb.wrong, tries: bbi.length, avg: bbi.length ? Math.round(avg(bbi.map(e => num(e.p)))) : null, last: bb.last };
   const g2 = state.snap.grammar2.get(p.email), g2i = items("grammar2").filter(e => e.k === "unit"); if (g2) apps.grammar2 = { passed: g2.passed, units: g2.units, test: g2.test, tries: g2i.length, avg: g2i.length ? Math.round(avg(g2i.map(e => num(e.p)))) : null, last: g2.last };
+  const ll = state.snap.lessonlab.get(p.email), lli = items("lessonlab"); if (ll) apps.lessonlab = { sets: ll.sets, stars: ll.stars, wrong: ll.wrong, tries: lli.length, avg: lli.length ? Math.round(avg(lli.map(e => num(e.p)))) : null, last: ll.last };
   const sx = state.snap.xray.get(p.email), sxi = items("xray"); if (sx) apps.xray = { passed: sx.passed, place: sx.place, wrong: sx.wrong, tries: sxi.length, avg: sxi.length ? Math.round(avg(sxi.map(e => num(e.p)))) : null, last: sx.last };
   const kh = items("kahoot"); if (kh.length) { const k = kahootStats(kh); apps.kahoot = { live: k.live, hw: k.hw, acc: k.acc != null ? Math.round(k.acc) : null, top3: k.top3, top10: k.top10, best: k.best, last: last("kahoot") }; }
   const c = state.snap.c123.get(p.email); if (c) apps.c123 = { e: c.e, m: c.m };
@@ -1090,7 +1113,7 @@ function renderConn() {
   });
   box.querySelectorAll("[data-out]").forEach(b => b.onclick = async () => {
     const id = b.dataset.out;
-    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "history", "myarcade", "wordrush", "warcade", "sgym", "today", "mtf"]); renderConn(); render(); }
+    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "lessonlab", "history", "myarcade", "wordrush", "warcade", "sgym", "today", "mtf"]); renderConn(); render(); }
     else fbSignOut(id);
   });
 }
@@ -1232,6 +1255,7 @@ function evValue(ev) {
   if (ev.a === "basic") return `🌱 ${ev.label || ""} · ${lexTxt(ev.lex)}`;
   if (ev.a === "boost") return `🌿 ${ev.s}/10${ev.s >= 8 ? " 통과" : ""}`;
   if (ev.a === "grammar2") return ev.k === "test" ? `🏠 ${esc(ev.label || "")} · ${ev.s}/${ev.n}` : `🏠 ${ev.s}점${ev.s >= 70 ? " 통과" : ""}`;
+  if (ev.a === "lessonlab") return `🧪 ${ev.s}점${ev.n ? " · " + ev.n + "문항" : ""}`;
   if (ev.a === "xray") return `🩻 ${ev.s}/10${ev.s >= 8 ? " 통과" : ""}`;
   if (ev.a === "steps") return `🪜 ${ev.s}/10${ev.s >= 8 ? " 통과" : ""}`;
   if (ev.a === "writing") return `${ev.s}점${ev.cefr ? " · " + ev.cefr : ""}`;
