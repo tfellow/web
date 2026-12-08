@@ -1,7 +1,7 @@
 /* MY Type Finder · 교사 화면 #/teacher (Claude)
  * 관리자만: 학년·반별 통계, 학생 결과 목록, 유형 분포, 검색·필터, CSV 내려받기, 지우기.
- * 학년·반·번호·이름은 Teacher Hub와 같은 규칙으로 찾아요:
- *   1) 독서 여권 명단(roster 표, 안 되면 admin_extras RPC)  2) 학교 이메일 9자리(입학연도4+학년1+반2+번호2)
+ * 학년·반·번호는 로그인한 학교 이메일 9자리(입학연도4+학년1+반2+번호2)를 먼저 따르고 (선생님 지시 2026-12-08),
+ *   이메일로 알 수 없을 때만 독서 여권 명단(roster 표, 안 되면 admin_extras RPC)을 써요. 명단은 반 인원 수(분모)에도 써요.
  * auth.js 가 window.MTF_TEACHER.render(client) 를 불러요.
  */
 (function () {
@@ -32,7 +32,8 @@ function fromEmail(email) {
 const num = v => (v == null || v === "" || isNaN(+v)) ? null : +v;
 function who(email) {
   const r = T.roster.get(low(email)) || {}, e = fromEmail(email);
-  return { name: r.name || "", grade: num(r.grade) ?? e.grade ?? null, cls: num(r.cls) ?? e.cls ?? null, no: num(r.no) ?? e.no ?? null };
+  if (e.grade) return { name: r.name || "", grade: e.grade, cls: e.cls, no: e.no };   // 로그인 이메일이 먼저
+  return { name: r.name || "", grade: num(r.grade), cls: num(r.cls), no: num(r.no) };
 }
 const clsLabel = (g, c) => g ? (c ? `${g}학년 ${c}반` : `${g}학년`) : "학년·반 모름";
 
@@ -145,7 +146,7 @@ function statsTable() {
       <thead><tr><th>학년·반</th><th>검사한 학생</th><th>E · I</th><th>S · N</th><th>T · F</th><th>J · P</th><th>많은 유형</th></tr></thead>
       <tbody>${body || `<tr><td colspan="7" class="tc-empty">아직 결과가 없어요.</td></tr>`}</tbody>
     </table></div>
-    <p class="tc-note">학생마다 가장 최근 결과 1개로 세요. "검사한 학생"의 분모는 독서 여권 명단 인원이에요${T.roster.size ? "" : " (명단을 불러오지 못해 학교 이메일로 학년·반을 정했어요)"}.</p>
+    <p class="tc-note">학생마다 가장 최근 결과 1개로 세요. 학년·반은 로그인한 학교 이메일로 정하고, "검사한 학생"의 분모는 독서 여권 명단 인원이에요${T.roster.size ? "" : " (명단을 불러오지 못해 분모는 빠졌어요)"}.</p>
   </section>`;
 }
 function statsCsv() {
