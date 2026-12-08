@@ -311,7 +311,8 @@
     const controls = el("div", undefined, "dialog-controls");
     if (lang === "en") controls.append(translationToggle());
     controls.append(close);
-    dialog.append(controls, card, details(code));
+    const extra = window.MTF_MORE && window.MTF_MORE.render(code, lang);
+    dialog.append(controls, card, extra || details(code));
     dialog.addEventListener("close", () => dialog.remove());
     app.append(dialog);
     dialog.showModal();
@@ -341,7 +342,9 @@
       uiButton("print", () => window.print()),
       uiButton("change", () => startScreen(lang))
     );
-    app.replaceChildren(card, preferenceBars(scores), details(code), explorer, controls, disclaimer());
+    // 자세한 결과(more.js)가 있으면 그것을, 없으면 예전 결과 카드를 보여 줘요
+    const extra = window.MTF_MORE && window.MTF_MORE.render(code, lang);
+    app.replaceChildren(card, preferenceBars(scores), extra || details(code), explorer, controls, disclaimer());
     if (lang === "en") {
       const toolbar = el("div", undefined, "result-toolbar");
       toolbar.append(translationToggle());

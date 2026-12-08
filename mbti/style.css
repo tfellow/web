@@ -272,3 +272,44 @@ progress { flex: 1; height: 12px; accent-color: var(--primary); }
 .tc-axrow span { flex: 0 0 auto; min-width: 7.5em; font-variant-numeric: tabular-nums; }
 .tc-axrow span:last-child { text-align: right; }
 .tc-tools select:disabled { opacity: .5; }
+
+/* ---------- 결과 자세히 보기 (Claude, more.js) ---------- */
+.more { display: grid; gap: 14px; }
+.more-card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: 0 8px 26px #3420750c; display: grid; gap: 8px; }
+.more-card h3 { font-size: 1.12rem; color: var(--deep); }
+.more-card h4 { font-size: .95rem; color: var(--deep); margin: 6px 0 2px; }
+.more-card ul { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 4px; }
+.more-list { list-style: none; padding-inline-start: 0 !important; gap: 8px !important; }
+.more-list li { padding: 8px 12px; border-radius: 12px; background: #f6f4fc; }
+.more-list.pros li { background: #eef8f2; }
+.more-list.cons li { background: #fff4e8; }
+.more-list.grow li { background: #f1eeff; }
+.more-d { margin-top: 4px; color: var(--ink); font-size: .94rem; }
+.glance-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.more-btn { justify-self: start; min-height: 40px; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--primary); background: #fff; color: var(--primary); font: inherit; font-weight: 700; cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; margin-top: 6px; }
+.more-btn:hover { background: #f1eeff; }
+.more-btn .translation { font-size: .75em; }
+.more-body { display: grid; gap: 6px; padding-top: 4px; }
+ul.check { list-style: "✓  "; }
+ul.warn { list-style: "⚠  "; }
+.learn-name { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+.role { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.role-label { font-size: .85rem; color: var(--muted); }
+.role strong { font-size: 1.05rem; color: var(--deep); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 2px 4px; padding: 6px 12px; border-radius: 999px; background: #f1eeff; border: 1px solid var(--line); }
+.chip.char { background: #fff4e8; }
+.chip.job { background: #eaf3ff; }
+.chip small { color: var(--muted); }
+.chip .translation { flex-basis: 100%; }
+.people-notes, .job-notes { list-style: none; padding-inline-start: 0 !important; gap: 8px !important; }
+.people-notes p, .job-notes p { margin-top: 2px; font-size: .94rem; }
+.kind { font-size: .8rem; color: var(--muted); }
+.kind .translation { display: inline; margin-left: 4px; }
+.note { font-size: .82rem; color: var(--muted); }
+@media (max-width: 640px) { .glance-cols { grid-template-columns: 1fr; } .more-card { padding: 14px 16px; } }
+@media print {
+  .more-btn { display: none !important; }
+  .more-body[hidden], .more-d[hidden] { display: block !important; }
+  .more-card { box-shadow: none; break-inside: avoid; padding: 10px 14px; }
+}
