@@ -31,6 +31,7 @@ const APPS = [
   { id: "vocab", name: "단어숲", icon: "🌳", src: "sb", url: "../danuhsup/" },
   { id: "cloze", name: "Cloze", icon: "🧩", src: "sb", url: "../cloze/" },
   { id: "writing", name: "영작문", icon: "✍️", src: "sb", url: "../writing1/" },
+  { id: "pattern", name: "패턴 작문", icon: "🧱", src: "sb", url: "../pattern/" },
   { id: "speaking", name: "말하기", icon: "🎤", src: "sb", url: "../speaking/" },
   { id: "level", name: "레벨 테스트", icon: "🧭", src: "sb", url: "../level/" },
   { id: "basic", name: "기초 테스트", icon: "🌱", src: "sb", url: "../basic/" },
@@ -51,7 +52,7 @@ const APPS = [
 ];
 const APP = Object.fromEntries(APPS.map(a => [a.id, a]));
 const SOURCES = {
-  sb: { name: "Supabase", desc: "독서 여권 · 지식 여권 · 리딩 메트로 · 문법 · 문법 2.0 · 단어숲 · Cloze · 영작문 · Quiz Queens · Brain Up · 말하기 · 레벨 테스트 · 기초 테스트 · 기초 학습 · 역사 박물관 · English Arcade · Word Rush · Word Arcade · 문장 체육관 · 오늘의 영어 · 학생 명단" },
+  sb: { name: "Supabase", desc: "독서 여권 · 지식 여권 · 리딩 메트로 · 문법 · 문법 2.0 · 단어숲 · Cloze · 영작문 · 패턴 작문 · Quiz Queens · Brain Up · 말하기 · 레벨 테스트 · 기초 테스트 · 기초 학습 · 역사 박물관 · English Arcade · Word Rush · Word Arcade · 문장 체육관 · 오늘의 영어 · 학생 명단" },
   fk: { name: "Firebase (Kahoot)", desc: "Kahoot · MY Class · 보상" },
 };
 
@@ -247,7 +248,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "lessonlab", "history", "myarcade", "wordrush", "warcade", "sgym", "today", "mtf"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "history", "myarcade", "wordrush", "warcade", "sgym", "today", "mtf"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -367,6 +368,19 @@ async function sbLoad() {
       tests.forEach(x => addEvent({ e: email, a: "grammar2", t: toMs(x.date), k: "test", title: "문법 레벨 테스트", label: x.label, s: num(x.right), n: num(x.n) }));
     });
   } catch (e) { if (!/g2_progress|schema cache|does not exist|42P01|PGRST205/i.test((e.message || "") + (e.code || ""))) warn("문법 2.0", e); }
+
+  try { // MY Pattern Writing (패턴 작문) — 학생 1명 = 1행. 단계 풀이(log) 1개 = 이벤트 1개 (p: 한 번에 맞히면 100, 아니면 0)
+    const STEPK = ["배열", "빈칸", "한→영", "조건 영작"];
+    const rows = await sbAll(() => c.from("pw_progress").select("email,data,updated_at"));
+    rows.forEach(r => {
+      const d = r.data || {}, kv = d.kv || {}, email = low(r.email);
+      if (!person(email)) return;
+      const st = Object.entries(kv).filter(([k, v]) => k.startsWith("st.") && Array.isArray(v)).map(([, v]) => v);
+      const writings = Object.entries(kv).filter(([k, v]) => k.startsWith("w.") && v && typeof v === "object").reduce((t, [, v]) => t + Object.keys(v).length, 0);
+      state.snap.pattern.set(email, { started: st.length, done: st.filter(v => v.every(x => x > 0)).length, writings, last: toMs(r.updated_at) });
+      (d.log || []).forEach(g => addEvent({ e: email, a: "pattern", t: num(g.t), k: "step", title: "패턴 작문 " + g.f + " " + (STEPK[g.s] || ""), unit: g.f, s: num(g.ok), n: 1, p: num(g.ok) === 2 ? 100 : 0 }));
+    });
+  } catch (e) { if (!/pw_progress|schema cache|does not exist|42P01|PGRST205/i.test((e.message || "") + (e.code || ""))) warn("패턴 작문", e); }
 
   try { // MY Lesson Lab (교과서 단원 워크북) — 학생 1명 = 1행. 세트 풀이(log) 1개 = 이벤트 1개
     const CATK = { vocab: "어휘", words: "단어", wcomm: "의사소통 단어", wread: "본문 단어", dict: "받아쓰기", listen: "듣고 말하기", gpoint: "문법 개념", gprac: "문법 연습", gwrite: "문법 쓰기", read: "본문 이해", more: "더 읽기" };
@@ -856,6 +870,12 @@ function cell(id, email, x) {
       const u = s ? s.items.filter(e => e.k === "unit") : [], a = u.length ? avg(u.map(e => num(e.p))) : null;
       return { main: g.passed, on, html: `<span class="m">🏠 ${g.passed}/135 단원</span><span class="sub">${u.length ? u.length + "번 풀이" + (a != null ? " · " + Math.round(a) + "점" : "") : fmtWhen(g.last)}${g.test ? " · " + esc(g.test) : ""}</span>`, csv: `70점 넘은 단원 ${g.passed}/135 / 푼 단원 ${g.units} / 풀이 ${u.length} / 평균 ${a != null ? Math.round(a) + "점" : ""} / 레벨 ${g.test}` };
     }
+    case "pattern": { // 끝낸 틀·쓴 영작은 누적, 단계 풀이·한 번에 맞힌 비율은 고른 기간
+      const g = state.snap.pattern.get(email);
+      if (!g) return none;
+      const u = s ? s.items : [], a = u.length ? avg(u.map(e => num(e.p))) : null;
+      return { main: g.done, on, html: `<span class="m">🧱 ${g.done}틀 완료</span><span class="sub">${u.length ? u.length + "단계" + (a != null ? " · 한 번에 " + Math.round(a) + "%" : "") : fmtWhen(g.last)}${g.writings ? " · 영작 " + g.writings : ""}</span>`, csv: `끝낸 틀 ${g.done} / 시작한 틀 ${g.started} / 쓴 영작 ${g.writings} / 단계 풀이 ${u.length} / 한 번에 맞힌 비율 ${a != null ? Math.round(a) + "%" : ""}` };
+    }
     case "lessonlab": { // 푼 세트·별은 누적, 풀이·평균은 고른 기간
       const g = state.snap.lessonlab.get(email);
       if (!g) return none;
@@ -1035,6 +1055,7 @@ function studentSummary(p, Mall, Mweek) {
   const bs = state.snap.steps.get(p.email), bsi = items("steps"); if (bs) apps.steps = { passed: bs.passed, tests: bs.tests, start: bs.start, wrong: bs.wrong, tries: bsi.length, avg: bsi.length ? Math.round(avg(bsi.map(e => num(e.p)))) : null, last: bs.last };
   const bb = state.snap.boost.get(p.email), bbi = items("boost"); if (bb) apps.boost = { passed: bb.passed, diag: bb.diag, wrong: bb.wrong, tries: bbi.length, avg: bbi.length ? Math.round(avg(bbi.map(e => num(e.p)))) : null, last: bb.last };
   const g2 = state.snap.grammar2.get(p.email), g2i = items("grammar2").filter(e => e.k === "unit"); if (g2) apps.grammar2 = { passed: g2.passed, units: g2.units, test: g2.test, tries: g2i.length, avg: g2i.length ? Math.round(avg(g2i.map(e => num(e.p)))) : null, last: g2.last };
+  const pw = state.snap.pattern.get(p.email), pwi = items("pattern"); if (pw) apps.pattern = { done: pw.done, started: pw.started, writings: pw.writings, tries: pwi.length, rate: pwi.length ? Math.round(avg(pwi.map(e => num(e.p)))) : null, last: pw.last };
   const ll = state.snap.lessonlab.get(p.email), lli = items("lessonlab"); if (ll) apps.lessonlab = { sets: ll.sets, stars: ll.stars, wrong: ll.wrong, tries: lli.length, avg: lli.length ? Math.round(avg(lli.map(e => num(e.p)))) : null, last: ll.last };
   const sx = state.snap.xray.get(p.email), sxi = items("xray"); if (sx) apps.xray = { passed: sx.passed, place: sx.place, wrong: sx.wrong, tries: sxi.length, avg: sxi.length ? Math.round(avg(sxi.map(e => num(e.p)))) : null, last: sx.last };
   const kh = items("kahoot"); if (kh.length) { const k = kahootStats(kh); apps.kahoot = { live: k.live, hw: k.hw, acc: k.acc != null ? Math.round(k.acc) : null, top3: k.top3, top10: k.top10, best: k.best, last: last("kahoot") }; }
@@ -1113,7 +1134,7 @@ function renderConn() {
   });
   box.querySelectorAll("[data-out]").forEach(b => b.onclick = async () => {
     const id = b.dataset.out;
-    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "lessonlab", "history", "myarcade", "wordrush", "warcade", "sgym", "today", "mtf"]); renderConn(); render(); }
+    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "history", "myarcade", "wordrush", "warcade", "sgym", "today", "mtf"]); renderConn(); render(); }
     else fbSignOut(id);
   });
 }
@@ -1255,6 +1276,7 @@ function evValue(ev) {
   if (ev.a === "basic") return `🌱 ${ev.label || ""} · ${lexTxt(ev.lex)}`;
   if (ev.a === "boost") return `🌿 ${ev.s}/10${ev.s >= 8 ? " 통과" : ""}`;
   if (ev.a === "grammar2") return ev.k === "test" ? `🏠 ${esc(ev.label || "")} · ${ev.s}/${ev.n}` : `🏠 ${ev.s}점${ev.s >= 70 ? " 통과" : ""}`;
+  if (ev.a === "pattern") return `🧱 ${ev.s === 2 ? "한 번에" : "완료"}`;
   if (ev.a === "lessonlab") return `🧪 ${ev.s}점${ev.n ? " · " + ev.n + "문항" : ""}`;
   if (ev.a === "xray") return `🩻 ${ev.s}/10${ev.s >= 8 ? " 통과" : ""}`;
   if (ev.a === "steps") return `🪜 ${ev.s}/10${ev.s >= 8 ? " 통과" : ""}`;

@@ -1,0 +1,102 @@
+/* MY Pattern Writing · 패턴 작문
+   VOICE friendly writing coach: short steps, praise, then the fix
+   IDEA a sentence frame is a mould; students pour their own words into it, step by step (배열 → 빈칸 → 한→영 → 조건 영작)
+   COLOUR MYeVerse purple #5644cb field, lavender support, lime #c2ec91 accent; red/green only for right/wrong
+   TYPE Noto Sans KR, Outfit for English sentences */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15122b);--ink:light-dark(#1d1640,#efeaff);--soft:light-dark(#5d5780,#b9b2dd);--line:light-dark(#e4e0f5,#2e2950);--card:light-dark(#f7f5ff,#1e1a3a);--brand:#5644cb;--lav:light-dark(#d8d0ff,#3a3270);--lime:#c2ec91;--ok:light-dark(#1f8a3b,#6fdc8c);--okbg:light-dark(#e6f6ea,#173a24);--no:light-dark(#c92a2a,#ff8787);--nobg:light-dark(#fdecec,#3d1a1f);--mark:light-dark(#efe9ff,#2f2860)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+.en{font-family:Outfit,"Noto Sans KR",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,4vw)}
+.note{color:var(--soft);font-size:14px}
+a{color:var(--brand)}
+:root .top a{color:#fff}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:10px 14px;padding:10px max(16px,4vw);background:var(--brand);color:#fff;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand-text{display:flex;flex-direction:column;line-height:1.2}.brand-text b{font-size:17px}.brand-text small{font-size:12px;opacity:.85}
+.tl{display:flex;gap:4px;flex-wrap:wrap}
+.tl a{color:#fff;text-decoration:none;padding:6px 12px;border-radius:99px;font-size:15px;min-height:36px;display:inline-flex;align-items:center}
+.tl a:hover{background:rgba(255,255,255,.16)}.tl a.on{background:var(--lime);color:#1d1640;font-weight:700}
+
+/* hero */
+.hero{background:var(--brand);color:#fff;padding:14px 0 26px}
+.hero h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:6px 0;letter-spacing:-.01em;text-wrap:balance}
+.hero p{margin:4px 0;opacity:.92}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.16);font-size:14px;white-space:nowrap;color:#fff;text-decoration:none}
+.chip.lime{background:var(--lime);color:#1d1640;font-weight:700}
+a.chip:hover{background:rgba(255,255,255,.3)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tabs a{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;border-radius:12px;padding:8px 16px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.tabs a.on{background:#fff;color:var(--brand)}
+
+/* frame list */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.bar h2{margin:0;font-size:22px}
+.meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden;width:min(260px,60vw)}.meter i{display:block;height:100%;background:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:40px}
+.fc{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:120px}
+.fc:hover{border-color:var(--brand)}
+.fc .code{font-size:12px;color:var(--soft);font-weight:700}
+.fc b{font-family:Outfit,"Noto Sans KR",sans-serif;font-weight:600;line-height:1.35}
+.fc small{color:var(--soft);font-size:13px;line-height:1.4}
+.fc.done{background:var(--okbg);border-color:transparent}
+.dots{display:flex;gap:4px;margin-top:auto;padding-top:6px}.dots i{width:22px;height:6px;border-radius:9px;background:var(--line)}.dots i.d1{background:var(--lav)}.dots i.d2{background:var(--ok)}
+.filter{display:flex;gap:8px;align-items:center;font-size:15px}
+.lesson{margin:20px 0}.lesson h3{margin:0 0 8px;font-size:18px}.lesson .pt{color:var(--soft);font-size:14px;margin:8px 0 6px}
+
+/* frame page */
+.sec{margin:22px 0}.sec h2{font-size:20px;margin:0 0 10px}
+.exs{display:grid;gap:8px}
+.ex{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.ex .lv{font-size:12px;font-weight:700;color:var(--brand);background:var(--mark);border-radius:99px;padding:2px 8px;white-space:nowrap;margin-top:3px}
+.ex .en{font-size:18px;line-height:1.45}.ex .ko{grid-column:2;color:var(--soft);font-size:14px}
+.say{border:0;background:var(--mark);border-radius:99px;width:40px;height:40px;cursor:pointer;font-size:18px}
+.dl{display:grid;gap:2px}.dl span{display:block}
+.errbox{background:var(--nobg);border-radius:14px;padding:10px 14px;color:var(--no)}
+.errbox b{display:block;color:var(--ink);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.steps button{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 4px;cursor:pointer;font-weight:700;min-height:56px;line-height:1.25}
+.steps button small{display:block;font-weight:400;font-size:12px;color:var(--soft)}
+.steps button.on{border-color:var(--brand);background:var(--mark)}
+.steps button.s1 small,.steps button.s2 small{color:var(--ok);font-weight:700}
+.panel{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card)}
+.q{font-size:18px;font-weight:700;margin:0 0 4px}
+.sub{color:var(--soft);margin:0 0 12px}
+.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:8px;border-radius:14px;border:2px dashed var(--line);background:var(--bg);margin:8px 0}
+.tray.ans{border-color:var(--lav)}
+.tile{font-family:Outfit,"Noto Sans KR",sans-serif;font-size:18px;border:0;border-radius:12px;padding:8px 14px;background:var(--brand);color:#fff;cursor:pointer;min-height:44px;touch-action:manipulation}
+.tray.ans .tile{background:var(--lav);color:var(--ink)}
+.sent{font-family:Outfit,"Noto Sans KR",sans-serif;font-size:19px;line-height:2.3}
+.sent input{font-family:inherit;font-size:18px;border:0;border-bottom:2px solid var(--brand);background:var(--bg);border-radius:8px 8px 0 0;padding:2px 8px;margin:0 2px;min-width:5ch;text-align:center}
+.sent input.ok{border-color:var(--ok);background:var(--okbg)}.sent input.no{border-color:var(--no);background:var(--nobg)}
+textarea{width:100%;min-height:96px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-family:Outfit,"Noto Sans KR",sans-serif;font-size:18px;background:var(--bg);resize:vertical}
+textarea:focus,.sent input:focus{outline:3px solid var(--lav);outline-offset:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn{border:0;border-radius:12px;padding:10px 18px;font-weight:700;background:var(--brand);color:#fff;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:var(--bg);color:var(--brand);border:2px solid var(--lav)}
+.btn.lime{background:var(--lime);color:#1d1640}
+.btn:disabled{opacity:.5;cursor:default}
+.hintbox{background:var(--mark);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:15px}
+.res{border-radius:14px;padding:12px 14px;margin-top:12px}
+.res.ok{background:var(--okbg)}.res.no{background:var(--nobg)}.res.info{background:var(--mark)}
+.res b.t{display:block;font-size:17px}.res.ok b.t{color:var(--ok)}.res.no b.t{color:var(--no)}
+.res .en{font-size:17px}
+.res .lab{font-size:13px;color:var(--soft);display:block;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.done-all{text-align:center;padding:14px;border-radius:16px;background:var(--okbg);margin-top:14px;font-weight:700}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:26px 0 50px;flex-wrap:wrap}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:560px){
+  .top{position:static}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ex{grid-template-columns:minmax(0,1fr) auto}.ex .lv{grid-column:1/-1;justify-self:start}.ex .ko{grid-column:1}
+  .brand-text small{display:none}
+}

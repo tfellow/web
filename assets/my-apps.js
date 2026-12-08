@@ -31,6 +31,7 @@
     ["grammar2/", "🏠", "MY Grammar 2.0", "중고등 문법의 집"],
     ["xray/", "🩻", "MY Sentence X-ray", "품사·문장성분·절"],
     ["writing1/", "📝", "MY Writing Tutor", "한국어를 영어로 쓰기"],
+    ["pattern/", "🧱", "MY Pattern Writing", "문장 틀로 영작하기"],
     ["speaking/", "🎤", "MY Speaking", "대화문 듣고 말하기"],
     ["danuhsup/", "🌳", "MY Word Forest", "단어숲 · 단어 외우기"],
     ["my-english-arcade/", "🎮", "MY English Arcade", "교과서 어휘 게임 12종"],

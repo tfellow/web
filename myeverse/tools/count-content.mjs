@@ -70,6 +70,11 @@ const COUNTERS = {
     // 단원 목록(data/index.js) + 단원별 기본·응용·도전 문제 (data/u/단원ID.json)
     const units = run(r('grammar2/data/index.js'), 'MG2_UNITS');
     return { units: units.length, questions: sum(units, u => { const q = JSON.parse(r(`grammar2/data/u/${u.id}.json`)).questions || {}; return sum(Object.values(q), a => a.length); }) };
+  },
+  'pattern': r => {
+    // 문장 틀 + 의사소통 표현 (data/index.js), 하나마다 배열·빈칸·한→영·조건 영작 4문항
+    const idx = run(r('pattern/data/index.js'), 'PW_INDEX');
+    return { frames: idx.frames.length, expressions: idx.comm.length, questions: (idx.frames.length + idx.comm.length) * 4 };
   }
 };
 

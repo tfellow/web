@@ -19,7 +19,8 @@
     'quiz-queens': [['기본 문제', '개', ['questions']]],
     'basic-steps': [['유닛', '개', ['units']], q],
     'xray': [['단원', '개', ['units']], q],
-    'grammar2': [['단원', '개', ['units']], q]
+    'grammar2': [['단원', '개', ['units']], q],
+    'pattern': [['틀·표현', '개', ['frames', 'expressions']], q]
   };
   const DAYS = 7;
   const total = (data, keys) => {

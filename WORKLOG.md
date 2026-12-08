@@ -19,6 +19,8 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-09 · Claude + Codex + Gemini · pattern (새 앱), myeverse(카드·그림 pattern-writing.jpg, stats.js v=6, count-content), assets/my-apps.js(v=12, 모든 페이지), teacher(hub.js v=29), me, privacy.html, TEAM.md · (선생님 요청) MY Pattern Writing 패턴 작문: 학년별 문장 틀 208·의사소통 표현 100·YBM 중1·2 과별 연결, 틀마다 예문 4개·흔한 오류·Grammar 2.0 단원 링크, ① 배열 ② 빈칸 ③ 한→영 ④ 조건 영작 4단계(1,232문항), 한→영·조건 영작은 AI 첨삭(writing1-grade Edge Function 재사용). 자료는 Codex 초안 → Gemini·Claude 검수, `★Claude★/패턴 작문/app_build/pw_data.py`가 data/ 생성. 기록 pw_progress·설정 pw_settings(SQL 실행됨), 교사 화면 #/teacher(학생별 단계·쓴 영작·AI 첨삭, 어려워한 틀, CSV, AI 첨삭 켜기/끄기), 설명서 guide.html · 이 커밋
+
 - 2026-12-08 · Claude · myeverse · (선생님 요청) 태블릿·컴퓨터·전자칠판에서도 앱 카드를 가로형으로(641px 이상 2열, 1025px 이상 3열, 그림 76~84px), styles.css v=7 · 이 커밋
 
 - 2026-12-08 · ChatGPT(초안)+Claude(점검) · myeverse · (선생님 요청) 최근에 연 앱 줄, NEW 배지(data-added, 21일)·새로 나온 앱 줄, 휴대폰 가로형 카드·분야 버튼 고정·맨 위로 버튼(extras.js), 카드 설명 37개 다시 씀 · 6d5f6bd
