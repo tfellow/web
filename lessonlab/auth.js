@@ -199,8 +199,22 @@
     const wrong = Object.entries(d.kv).filter(([k]) => k.startsWith("wrong.")).reduce((t, [, v]) => t + (Array.isArray(v) ? v.length : 0), 0);
     const byLesson = {};
     for (const id of ids) { const m = id.match(/^G(\d)-L(\d)-/); if (m) { const k = `${m[1]}-${m[2]}`; byLesson[k] = (byLesson[k] || 0) + 1; } }
-    return {best, ids, stars, wrong, byLesson, tries: d.log.length, avg: scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null, log: d.log};
+    const triesBySet = {}, wrongBySet = {};
+    for (const l of d.log) if (l && l.set) triesBySet[l.set] = (triesBySet[l.set] || 0) + 1;
+    for (const [k, v] of Object.entries(d.kv)) { const m = k.match(/^wrong\.(.+)$/); if (m && Array.isArray(v)) wrongBySet[m[1]] = v; }
+    return {best, ids, stars, wrong, byLesson, triesBySet, wrongBySet, tries: d.log.length, avg: scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null, log: d.log};
   }
+  // 교사용 문항 한 줄 보기(정답을 [ ]로)
+  function qText(it) {
+    const t = it.t === "choice" ? String(it.text).replace(/\[\[([^\]]+)\]\]/g, (m, i) => "[" + (i.split("|").find(x => x[0] === "*") || "*").slice(1) + "]")
+      : it.t === "blank" ? String(it.text).replace(/\{\{([^}]+)\}\}/g, (m, i) => "[" + i.split("|")[0] + "]")
+      : it.t === "mc" ? `${it.q} → ${it.opts[it.a]}` : it.t === "ox" ? `${it.q} → ${it.a ? "O" : "X"}`
+      : it.t === "order" ? `${it.ko || ""} → ${it.a}` : it.t === "fix" ? `${it.text} (${it.wrong} → ${(it.a || []).map(x => String(x).trim() || "삭제").join(" / ")})`
+      : it.t === "match" ? "짝 맞추기" : it.t === "wordsearch" ? "낱말 퍼즐" : (it.q || it.text || "");
+    const s = String(t).replace(/\s+/g, " ").trim();
+    return s.length > 170 ? s.slice(0, 170) + "…" : s;
+  }
+  const mean = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
   async function allRows(make) {
     const all = [];
     for (let from = 0; ; from += 1000) {
@@ -241,7 +255,9 @@
     for (const g of [1, 2]) for (let n = 1; n <= 8; n++) {
       const k = `${g}-${n}`, tried = S.filter(x => x.s.byLesson[k]).length;
       const up = lessons.find(l => l.grade === g && l.lesson === n);
-      lessonRows.push([`중${g} L${n}`, up ? fmt(up.updated_at) : "없음", tried, tried ? (S.reduce((t, x) => t + (x.s.byLesson[k] || 0), 0) / tried).toFixed(1) : "—"]);
+      const pre = `G${g}-L${n}-`, sc = [], tries = S.reduce((t, x) => t + Object.entries(x.s.triesBySet).filter(([id]) => id.startsWith(pre)).reduce((a, [, c]) => a + c, 0), 0);
+      for (const x of S) for (const id of x.s.ids) if (id.startsWith(pre)) sc.push(x.s.best[id].s);
+      lessonRows.push({g, n, cells: [`중${g} L${n}`, up ? fmt(up.updated_at) : "없음", tried, tried ? (S.reduce((t, x) => t + (x.s.byLesson[k] || 0), 0) / tried).toFixed(1) : "—", mean(sc) ?? "—", tries], ready: !!up});
     }
     host.innerHTML = `<div class="ll-t">
       <div class="card"><div class="between"><h2>학생 학습 현황 · ${S.length}명</h2><span><input type="search" id="ll-q" placeholder="이메일·이름 찾기" aria-label="학생 찾기"> <button class="btn ghost" id="ll-csv">CSV 내려받기</button></span></div>
@@ -249,7 +265,9 @@
       ${table(cols, vals.map((v, i) => [`<button class="link" data-st="${i}">${esc(v[0])}</button>`, ...v.slice(1).map(esc)]), ["", "", "num", "num", "num", "num", "num", ""])}
       ${S.length ? "" : `<p class="note">아직 학생 기록이 없어요.</p>`}</div>
       <div id="ll-detail"></div>
-      <div class="card"><h2>단원별 현황</h2>${table(["단원", "데이터 올린 날", "푼 학생", "학생 1명당 푼 세트"], lessonRows.map(r => r.map(esc)), ["", "", "num", "num"])}</div>
+      <div class="card"><h2>단원별 현황</h2><p class="note">평균 점수는 그 단원 세트들의 학생별 최고 점수 평균이에요. ‘세트별 통계’를 누르면 세트마다 푼 학생·평균 점수·많이 틀린 문항을 볼 수 있어요.</p>
+        ${table(["단원", "데이터 올린 날", "푼 학생", "학생 1명당 푼 세트", "평균 점수", "풀이 횟수", ""], lessonRows.map(r => [...r.cells.map(esc), r.ready ? `<button class="link" data-ls="${r.g}-${r.n}">세트별 통계</button>` : ""]), ["", "", "num", "num", "num", "num", ""])}</div>
+      <div id="ll-sets"></div>
       <div class="card"><h2>단원 데이터 올리기</h2><p class="note">작업 폴더의 <b>data/G1/L1.json</b> 같은 파일을 여러 개 한꺼번에 고르세요. 같은 학년·단원은 새 파일로 바뀌어요. 학생 기록은 그대로예요.</p>
         <input type="file" id="ll-up" accept=".json,application/json" multiple> <span id="ll-upmsg" class="note"></span></div>
       <div class="card"><h2>설정</h2><label><input type="checkbox" id="ll-ext"${external() ? " checked" : ""}> 학교 밖 구글 계정도 이용 허용 (기본은 꺼짐)</label></div></div>`;
@@ -262,6 +280,50 @@
         <h3>세트별 최고 점수 (${br.length}개)</h3>${br.length ? table(["세트", "점수", "맞힌 수", "별", "날짜"], br, ["", "num", "num", "", ""]) : `<p class="note">아직 푼 세트가 없어요.</p>`}
         <h3>최근 풀이 30회</h3>${lr.length ? table(["날짜", "세트", "종류", "점수"], lr, ["", "", "", "num"]) : `<p class="note">기록이 없어요.</p>`}</div>`;
       $("h2", d).focus(); d.scrollIntoView({behavior: "smooth"});
+    });
+    // 단원 → 세트별 통계 → 세트 하나 자세히(학생별 점수, 많이 틀린 문항)
+    host.querySelectorAll("[data-ls]").forEach(b => b.onclick = async () => {
+      const [g, n] = b.dataset.ls.split("-").map(Number), box = $("#ll-sets");
+      box.innerHTML = `<div class="card"><p class="note">중${g} L${n} 세트를 불러오는 중…</p></div>`;
+      let lesson;
+      try { lesson = await window.LL_LOAD(g, n); } catch (e) { box.innerHTML = `<div class="card"><p class="note">단원 데이터를 불러오지 못했어요. ${esc(e.message || e)}</p></div>`; return; }
+      const sets = lesson.sets || [];
+      const info = sets.map(set => {
+        const items = []; (set.blocks || []).forEach((bl, bi) => (bl.items || []).forEach((it, ii) => items.push({key: `${bi}.${ii}`, it})));
+        const done = S.filter(x => x.s.best[set.id]), sc = done.map(x => x.s.best[set.id].s);
+        const tries = S.reduce((t, x) => t + (x.s.triesBySet[set.id] || 0), 0);
+        const wrongStudents = S.filter(x => (x.s.wrongBySet[set.id] || []).length).length;
+        return {set, items, done, avg: mean(sc), high: sc.filter(v => v >= 90).length, tries, wrongStudents};
+      });
+      const label = set => `${CATK[set.cat] || set.cat}${set.level ? " · " + (LVK[set.level] || set.level) : ""}`;
+      const rowsH = info.map((x, i) => [`<button class="link" data-set="${i}">${esc(x.set.title || x.set.id)}</button>`, esc(label(x.set)), esc(x.items.length), esc(x.done.length), esc(x.avg ?? "—"), esc(x.done.length ? `${x.high}명` : "—"), esc(x.tries), esc(x.wrongStudents ? `${x.wrongStudents}명` : "—")]);
+      box.innerHTML = `<div class="card"><div class="between"><h2 tabindex="-1">중${g} L${n} ${esc(lesson.title || "")} · 세트별 통계</h2><button class="btn ghost" id="ll-setcsv">CSV 내려받기</button></div>
+        <p class="note">세트 이름을 누르면 학생별 점수와 많이 틀린 문항을 볼 수 있어요. ‘오답 남은 학생’은 오답 다시 풀기를 아직 끝내지 않은 학생 수예요.</p>
+        ${table(["세트", "영역·수준", "문항 수", "푼 학생", "평균 점수", "90점 이상", "풀이 횟수", "오답 남은 학생"], rowsH, ["", "", "num", "num", "num", "num", "num", "num"])}
+        <div id="ll-set1"></div></div>`;
+      $("h2", box).focus(); box.scrollIntoView({behavior: "smooth"});
+      $("#ll-setcsv").onclick = () => {
+        const head = ["세트", "영역·수준", "문항 수", "푼 학생", "평균 점수", "90점 이상", "풀이 횟수", "오답 남은 학생"];
+        const data = info.map(x => [x.set.title || x.set.id, label(x.set), x.items.length, x.done.length, x.avg ?? "", x.high, x.tries, x.wrongStudents]);
+        const cell = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+        const blob = new Blob(["﻿" + [head, ...data].map(r => r.map(cell).join(",")).join("\n")], {type: "text/csv"});
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `lessonlab_중${g}_L${n}_세트별_${fmt(Date.now())}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      };
+      box.querySelectorAll("[data-set]").forEach(sb => sb.onclick = () => {
+        const x = info[+sb.dataset.set], one = $("#ll-set1");
+        const studs = x.done.map(st => ({st, v: st.s.best[x.set.id]})).sort((a, b) => a.v.s - b.v.s);
+        const sr = studs.map(({st, v}) => [esc(st.name || st.email), esc(v.s), esc(`${v.ok ?? "—"}/${v.n ?? "—"}`), esc("★".repeat(v.stars || 0)), esc(st.s.triesBySet[x.set.id] || 0), esc((st.s.wrongBySet[x.set.id] || []).length), esc(fmt(v.at))]);
+        const cnt = new Map();
+        for (const st of S) for (const k of st.s.wrongBySet[x.set.id] || []) cnt.set(k, (cnt.get(k) || 0) + 1);
+        const byKey = new Map(x.items.map(o => [o.key, o.it]));
+        const hard = [...cnt].filter(([k]) => byKey.has(k)).sort((a, b) => b[1] - a[1]).slice(0, 10)
+          .map(([k, c]) => { const [bi, ii] = k.split(".").map(Number); return [esc(`${ii + 1}번 (${bi + 1}묶음)`), esc(qText(byKey.get(k))), esc(`${c}명`)]; });
+        one.innerHTML = `<h3 tabindex="-1" style="margin-top:18px">${esc(x.set.title || x.set.id)} · ${esc(label(x.set))}</h3>
+          <p class="note">푼 학생 ${x.done.length}명 · 평균 ${x.avg ?? "—"}점 · 문항 ${x.items.length}개</p>
+          <h3>많이 틀린 문항</h3>${hard.length ? table(["문항", "문제 (정답은 [ ])", "틀린 채 남은 학생"], hard, ["", "", "num"]) : `<p class="note">아직 틀린 채 남은 문항이 없어요.</p>`}
+          <h3>학생별 점수 (낮은 순)</h3>${sr.length ? table(["학생", "최고 점수", "맞힌 수", "별", "풀이 횟수", "남은 오답", "날짜"], sr, ["", "num", "num", "", "num", "num", ""]) : `<p class="note">아직 이 세트를 푼 학생이 없어요.</p>`}`;
+        $("h3", one).focus(); one.scrollIntoView({behavior: "smooth"});
+      });
     });
     $("#ll-csv").onclick = () => {
       const cell = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
