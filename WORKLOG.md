@@ -19,6 +19,8 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-08 · Claude · mbti · (선생님 요청) 사용 안내(guide.html)에서 "기록" 단락 뺌 · 이 커밋
+
 - 2026-12-08 · Claude · mbti, myeverse(카드·그림 type-finder.jpg), assets/my-apps.js(v=10, 모든 페이지), teacher(hub.js v=27), me, privacy.html, TEAM.md · (선생님 요청) MY Type Finder 결과 저장 + 첫 페이지 공개: 표 mtf_results(끝낼 때마다 1행, 서버가 유형·고른 수 확인, 학생은 자기 것만·관리자는 전체, `mbti/supabase_mbti.sql` 실행 필요), 교사 화면 #/teacher(유형 분포·검색·최근 결과만·CSV·지우기), 사용 안내 guide.html, Teacher Hub 성격유형 칸, MY English Journey 카드, 개인정보처리방침 항목 · 이 커밋
 
 - 2026-12-08 · Claude + Codex · mbti (새 앱), TEAM.md · (선생님 요청) MY Type Finder 나의 성격유형 탐험: 4가지 선호(E/I·S/N·T/F·J/P) 44문항 + 16유형 결과(강점·조심할 점·공부 팁·친구·활동·성장 한마디), 한국어판과 쉬운 영어(A2)판, 영어판은 🇰🇷 한국어 번역 버튼(질문·결과 전체). 문항·설명은 모두 새로 씀(선생님이 준 PDF는 시판 검사라 쓰지 않음). 로그인 필수(학교 계정·관리자), 첫 페이지·앱 서랍·Hub에는 넣지 않음, 결과는 서버에 저장하지 않음(SQL 없음) · 이 커밋
