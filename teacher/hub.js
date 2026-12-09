@@ -524,7 +524,7 @@ async function sbLoad() {
       short_answer: "단답형 퀴즈", fact_or_fake: "진짜일까 가짜일까", ordering: "순서대로", pun: "말장난",
       pair_match: "짝 찾기", same_picture: "같은 그림 찾기", spot_difference: "다른 그림 찾기", hidden_object: "숨은 그림 찾기", visual_scanning: "빠르게 훑기", shadow_match: "그림자 찾기", memory: "기억력" };
     const rows = await sbAll(() => c.from("pz_plays").select("id,email,type,level,mode,correct,hints,created_at").order("id"));
-    rows.forEach(r => addEvent({ e: r.email, a: "puzzle", t: toMs(r.created_at), k: "game", title: "두뇌 퍼즐 · " + (PZN[r.type] || r.type) + " ★" + r.level + (r.mode === "daily" ? " (오늘의 퍼즐)" : ""),
+    rows.forEach(r => addEvent({ e: r.email, a: "puzzle", t: toMs(r.created_at), k: "game", title: "두뇌 퍼즐 · " + (PZN[r.type] || r.type) + " ★" + r.level + (r.mode === "daily" ? " (오늘의 퍼즐)" : r.mode === "escape" ? " (탈출 미션)" : ""),
       s: r.correct ? 1 : 0, n: 1, p: r.correct ? 100 : 0, hints: num(r.hints) }));
     const prog = await sbAll(() => c.from("pz_progress").select("email,data,updated_at"));
     prog.forEach(r => {

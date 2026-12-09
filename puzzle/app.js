@@ -4,7 +4,8 @@
  * 푼 기록: PZ_SERVER.savePlay (Supabase pz_plays). 서버가 없으면(로컬 미리보기) 기기에만 저장해요.
  *
  * 진행 데이터 모양: { v:1, types: { <typeId>: { open: 1..5, stars: {"1":3,"2":1} } },
- *                    solved: 정답 수, played: 푼 수, days: ["2026-12-09", ...최근 60일], daily: { "2026-12-09": 4 } }
+ *                    solved: 정답 수, played: 푼 수, days: ["2026-12-09", ...최근 60일], daily: { "2026-12-09": 4 },
+ *                    escape: { "lab:easy": { stars, best(초), n } } }   ← 탈출 미션 (escape.js)
  */
 (function () {
 "use strict";
@@ -20,7 +21,7 @@ const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)
 
 /* ---------- 진행 상황 ---------- */
 const LKEY = () => "pz_prog@" + (me.email || "guest");
-function blank() { return { v: 1, types: {}, solved: 0, played: 0, days: [], daily: {} }; }
+function blank() { return { v: 1, types: {}, solved: 0, played: 0, days: [], daily: {}, escape: {} }; }
 function tp(id) { return prog.types[id] || (prog.types[id] = { open: 1, stars: {} }); }
 function saveLocal() { try { localStorage.setItem(LKEY(), JSON.stringify(prog)); } catch (e) {} }
 let saveTimer = null;
@@ -42,6 +43,10 @@ function merge(a, b) {          // 두 기기 기록 합치기: 더 많이 연 �
     m.played = Math.max(m.played, src.played || 0);
     m.days = PZ.uniq(m.days.concat(src.days || [])).sort().slice(-60);
     for (const d in src.daily || {}) m.daily[d] = Math.max(m.daily[d] || 0, src.daily[d]);
+    for (const k in src.escape || {}) {   // 탈출 미션: 별은 큰 값, 기록(초)은 작은 값, 횟수는 큰 값
+      const s = src.escape[k], e = m.escape[k];
+      m.escape[k] = e ? { stars: Math.max(e.stars, s.stars || 0), best: Math.min(e.best, s.best || 1e9), n: Math.max(e.n, s.n || 0) } : { stars: s.stars || 0, best: s.best || 0, n: s.n || 0 };
+    }
   }
   return m;
 }
@@ -120,7 +125,16 @@ function home() {
       h("span", { class: "pz-zone-star", text: `⭐ ${s.got} / ${s.max}` })
     ]);
   }));
-  el.append(hero, daily, zones);
+  const es = window.PZ_ESCAPE ? window.PZ_ESCAPE.stats() : null;
+  const escape = es && h("a", { class: "pz-daily pz-escape-card", href: "#/escape" }, [
+    h("span", { class: "pz-daily-ico", text: "🚪" }),
+    h("span", { class: "pz-daily-txt" }, [
+      h("strong", { text: "탈출 미션" }),
+      h("small", { text: es.rooms ? `탈출한 방 ${es.rooms} / ${es.total} · 자물쇠 5개를 열고 영어 암호로 탈출해요` : "잠긴 방에서 퍼즐 5개를 풀고 영어 암호로 탈출해요" })
+    ]),
+    h("span", { class: "pz-go", text: "도전" })
+  ]);
+  el.append(hero, daily, escape || "", zones);
 }
 function stat(ico, num, label) { return h("span", { class: "pz-stat" }, [h("b", { text: `${ico} ${num}` }), h("small", { text: label })]); }
 function totalStars() { let n = 0; for (const id in prog.types) for (const k in prog.types[id].stars) n += prog.types[id].stars[k]; return n; }
@@ -185,15 +199,19 @@ function showQ() {
   catch (e) { console.error(e); host.textContent = "문제를 만들지 못했어요. 다음 문제로 넘어가요."; r.res.push({ correct: false, skipped: true }); return nextBtn(host); }
   PZ.mount(host, p, { onResult(res) {
     r.res.push(res);
-    prog.played++; if (res.correct) prog.solved++;
-    if (!prog.days.includes(today())) prog.days = prog.days.concat(today()).slice(-60);
-    persist();
-    if (window.PZ_SERVER) window.PZ_SERVER.savePlay({ type: it.type, level: it.level, seed: String(it.seed), mode: r.mode, correct: res.correct, ms: Math.min(res.ms, 3600e3), hints: res.hints })
-      .catch(e => console.warn("save", e));
+    recordPlay(it, res, r.mode);
     nextBtn(host);
   } });
   window.scrollTo({ top: 0 });
   void t;
+}
+// 한 문제를 푼 기록: 진행 데이터(맞힌 수·푼 날) + 서버 pz_plays.  mode: practice | daily | escape
+function recordPlay(it, res, mode) {
+  prog.played++; if (res.correct) prog.solved++;
+  if (!prog.days.includes(today())) prog.days = prog.days.concat(today()).slice(-60);
+  persist();
+  if (window.PZ_SERVER) window.PZ_SERVER.savePlay({ type: it.type, level: it.level, seed: String(it.seed), mode, correct: res.correct, ms: Math.min(res.ms, 3600e3), hints: res.hints })
+    .catch(e => console.warn("save", e));
 }
 function nextBtn(host) {
   const last = round.i >= round.list.length - 1;
@@ -255,6 +273,7 @@ function route() {
     return startRound(Array.from({ length: ROUND }, (_, i) => ({ type: id, level: lv, seed: base + "-" + i })), "practice", "#/type/" + id);
   }
   if (hs === "#/daily") return startRound(dailySet(today()), "daily", "#/");
+  if (hs.startsWith("#/escape") && window.PZ_ESCAPE) return window.PZ_ESCAPE.route(hs);
   home();
 }
 
@@ -268,6 +287,7 @@ window.PZ_APP = {
       try { const remote = await window.PZ_SERVER.loadProgress(); if (remote) prog = merge(prog, remote); } catch (e) { console.warn("load", e); }
     }
     saveLocal();
+    if (window.PZ_ESCAPE) window.PZ_ESCAPE.init({ get prog() { return prog; }, get me() { return me; }, persist, recordPlay, typesIn, crumb, go });
     window.addEventListener("hashchange", route);
     route();
   },

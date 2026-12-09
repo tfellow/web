@@ -20,7 +20,7 @@ create table if not exists public.pz_plays (
   type       text not null check (type ~ '^[a-z][a-z0-9_]{1,30}$'),
   level      smallint not null check (level between 1 and 5),
   seed       text not null check (length(seed) <= 40),
-  mode       text not null default 'practice' check (mode in ('practice','daily')),
+  mode       text not null default 'practice' check (mode in ('practice','daily','escape')),
   correct    boolean not null,
   ms         integer not null default 0 check (ms between 0 and 3600000),
   hints      smallint not null default 0 check (hints between 0 and 3),

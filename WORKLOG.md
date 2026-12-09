@@ -19,6 +19,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-10 · Claude · puzzle · 🚪 탈출 미션 모드(escape.js·escape.css): 방 6곳 × 쉬움·보통·어려움, 자물쇠 5개(연구소마다 퍼즐 1개) → 영어 글자 카드 → 영어 암호 낱말로 탈출. 기록 pz_plays mode 'escape'(제약 조건 SQL 실행함), 방 기록은 진행 데이터 escape. 교사 화면 🚪 탈출 칸, Hub에 (탈출 미션) 표시(hub v=33) · 이 커밋
 - 2026-12-10 · Claude + Codex · puzzle (3단계) · 👀 눈 연구소 새로 열기: 짝 찾기·같은 그림 찾기·다른 그림 찾기·숨은 그림 찾기·빠르게 훑기·그림자 찾기·기억력 7종(모두 44종). 그림 32종은 eye-art.js에서 SVG로 직접 그려요(그림 파일 없음). Teacher Hub 퍼즐 이름 7개(hub v=32). 새 SQL 없음 · 이 커밋
 - 2026-12-10 · Claude + Codex + Antigravity · puzzle (2단계) · 영어 상식 연구소(상식 퀴즈·O/X·짝짓기·5단계 힌트 추리·단답형·진짜일까 가짜일까·순서대로)와 재치 연구소(수수께끼·관용어·속담·말장난) 새로 열고, 영어 낱말 연구소에 6종(다른 단어 찾기·분류하기·단어 조각·끝말잇기·짝 단어·숨은 단어) 더해 모두 37종. 문항 1,579개(Antigravity 초안 → Codex 사실 확인 → Claude 검수, data/quiz.js·wit.js·wordbank.js는 Quiz Books/work/bank/build_bank.py가 만들어요). Teacher Hub 퍼즐 이름 17개 추가(hub v=31), 첫 페이지 카드에 문항 수. 새 SQL 없음 · 이 커밋
 - 2026-12-10 · Claude · teacher(layout.js 새 파일, hub.css v=4, supabase_layouts.sql, README), myeverse(layout.js 새 파일, app.js v=6 분야 버튼을 그때그때 찾게) · (선생님 요청) Teacher Hub 앱 바로가기 **✏️ 배치 편집**: 카테고리 만들기·이름 고치기·순서·지우기, 카드 끌어서 옮기기(마우스·터치), Teacher Hub와 첫 페이지를 따로 편집. 저장은 Supabase `mv_layouts`(hub/front, 읽기는 누구나·쓰기는 is_admin, SQL 실행함). 첫 페이지는 저장된 배치가 있을 때만 카드 자리·칸 이름·설명·분야 버튼을 바꾸고 카드 HTML은 그대로라, 새 앱 카드는 지금처럼 `myeverse/index.html`에 넣으면 돼요 · 이 커밋

@@ -53,7 +53,7 @@ function students() {
   const map = new Map();
   const get = (email, name) => {
     const k = low(email);
-    if (!map.has(k)) { const w = who(k); map.set(k, { email: k, name: w.name || name || k.split("@")[0], grade: w.grade, cls: w.cls, no: w.no, n: 0, ok: 0, hints: 0, ms: 0, last: "", zones: {}, stars: 0, opened: 0 }); }
+    if (!map.has(k)) { const w = who(k); map.set(k, { email: k, name: w.name || name || k.split("@")[0], grade: w.grade, cls: w.cls, no: w.no, n: 0, ok: 0, hints: 0, ms: 0, last: "", zones: {}, stars: 0, opened: 0, esc: 0, escStars: 0 }); }
     return map.get(k);
   };
   T.plays.forEach(r => {
@@ -65,6 +65,7 @@ function students() {
   T.progress.forEach(p => {
     const s = get(p.email, p.name), d = p.data || {};
     for (const id in d.types || {}) { const t = d.types[id]; for (const k in t.stars || {}) s.stars += t.stars[k]; s.opened += Math.max(0, (t.open || 1) - 1); }
+    for (const k in d.escape || {}) { s.esc++; s.escStars += d.escape[k].stars || 0; }   // 탈출 미션: 탈출한 방·난이도 수
   });
   let list = Array.from(map.values());
   if (T.grade) list = list.filter(s => String(s.grade) === T.grade);
@@ -143,10 +144,10 @@ function draw() {
 
 function studentTable(list) {
   const zones = window.PZ.ZONES.filter(z => window.PZ.order.some(id => window.PZ.types[id].zone === z.id));
-  return `<table class="tc-table"><thead><tr><th>학년·반·번호</th><th>이름</th><th>푼 문제</th><th>정답률</th>${zones.map(z => `<th>${z.icon} ${esc(z.ko.replace(" 연구소", ""))}</th>`).join("")}<th>별</th><th>힌트</th><th>최근</th></tr></thead><tbody>
+  return `<table class="tc-table"><thead><tr><th>학년·반·번호</th><th>이름</th><th>푼 문제</th><th>정답률</th>${zones.map(z => `<th>${z.icon} ${esc(z.ko.replace(" 연구소", ""))}</th>`).join("")}<th>별</th><th title="탈출한 방·난이도 수 (별)">🚪 탈출</th><th>힌트</th><th>최근</th></tr></thead><tbody>
   ${list.map(s => `<tr><td>${s.grade ? `${s.grade}-${s.cls}-${s.no}` : "<span class='tc-mute'>-</span>"}</td><td title="${esc(s.email)}">${esc(s.name)}</td><td>${s.n}</td><td>${pct(s.ok, s.n)}</td>
     ${zones.map(z => { const x = s.zones[z.id]; return `<td>${x ? `${x.ok}/${x.n}` : "<span class='tc-mute'>-</span>"}</td>`; }).join("")}
-    <td>⭐ ${s.stars}</td><td>${s.hints}</td><td>${s.last ? when(s.last) : "-"}</td></tr>`).join("") || `<tr><td colspan="${7 + zones.length}" class="tc-mute">아직 기록이 없어요.</td></tr>`}
+    <td>⭐ ${s.stars}</td><td>${s.esc ? `${s.esc} (★${s.escStars})` : "<span class='tc-mute'>-</span>"}</td><td>${s.hints}</td><td>${s.last ? when(s.last) : "-"}</td></tr>`).join("") || `<tr><td colspan="${8 + zones.length}" class="tc-mute">아직 기록이 없어요.</td></tr>`}
   </tbody></table>`;
 }
 

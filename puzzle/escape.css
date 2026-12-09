@@ -1,0 +1,81 @@
+/* MY Puzzle Lab · 탈출 미션 (Claude) — escape.js */
+.pz-escape-card { margin-top: 12px; background: #2f2466; border-color: #5644cb; color: #fff; }
+.pz-escape-card small { color: #ddd6ff; }
+.pz-escape-card .pz-go { background: #ffd56b; color: #3a2a00; }
+
+/* 방 목록 */
+.pz-esc-rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+@media (max-width: 620px) { .pz-esc-rooms { grid-template-columns: 1fr; } }
+.pz-esc-room { display: grid; gap: 8px; padding: 16px; border-radius: 20px; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 20px #3420750c; }
+.pz-esc-room-head { display: flex; align-items: center; gap: 12px; }
+.pz-esc-room-head > div { display: grid; }
+.pz-esc-room-head strong { font-size: 1.12rem; color: var(--deep); }
+.pz-esc-room-ico { font-size: 2.1rem; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 16px; background: var(--pz-soft); }
+.pz-esc-room-story { color: var(--muted); font-size: .93rem; }
+.pz-esc-room-zones { font-size: 1.1rem; letter-spacing: 4px; }
+.pz-esc-diffs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pz-esc-diff { display: grid; justify-items: center; gap: 0; min-height: 56px; padding: 8px 4px; border-radius: 14px; border: 1px solid var(--line); background: var(--pz-soft); color: var(--ink); text-decoration: none; text-align: center; }
+.pz-esc-diff b { font-size: .95rem; }
+.pz-esc-diff small { color: var(--muted); font-size: .8rem; }
+.pz-esc-diff.is-done { background: #eef9e0; border-color: #a9d872; }
+.pz-esc-diff.is-done small { color: #b46a00; }
+.pz-esc-diff:hover { border-color: var(--primary); }
+
+/* 이야기 */
+.pz-esc-intro { display: grid; justify-items: center; gap: 12px; padding: 26px 18px; border-radius: 22px; background: #fff; border: 1px solid var(--line); text-align: center; }
+.pz-esc-big { font-size: 3rem; line-height: 1.1; }
+.pz-esc-story { max-width: 34em; font-size: 1.02rem; }
+.pz-esc-note { margin: 0; max-width: 30em; padding: 14px 18px; border-radius: 6px 18px 6px 18px; background: #fff7dc; border: 1px dashed #e0b84a; transform: rotate(-1deg); }
+.pz-esc-note p { font-size: 1.12rem; font-weight: 700; color: #4a3600; }
+.pz-esc-note figcaption { margin-top: 4px; font-size: .85rem; color: #8a6d1d; }
+.pz-esc-rules { display: grid; gap: 4px; max-width: 34em; margin: 0; padding-left: 1.2em; text-align: left; color: var(--muted); font-size: .93rem; }
+.pz-esc-diffline { font-weight: 700; color: var(--deep); }
+.pz-esc-start { min-width: 200px; font-size: 1.05rem; }
+
+/* 방 화면 */
+.pz-esc-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.pz-esc-head strong { flex: 1; text-align: center; color: var(--deep); }
+.pz-esc-timer { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.pz-esc-status { margin: 0 0 12px; padding: 10px 14px; border-radius: 14px; background: #2f2466; color: #fff; font-weight: 600; }
+.pz-esc-cards { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
+.pz-esc-card { display: grid; justify-items: center; width: 52px; padding: 4px 0 6px; border-radius: 12px; border: 2px dashed var(--line); background: #fff; color: #b9b2cf; }
+.pz-esc-card i { font-style: normal; font-size: .9rem; line-height: 1.2; }
+.pz-esc-card b { min-height: 1.4em; font-size: 1.6rem; line-height: 1.2; }
+.pz-esc-card.is-got { border: 2px solid #e0b84a; background: #fff7dc; color: #4a3600; }
+.pz-esc-card.is-got i { color: var(--primary); }
+.pz-esc-card.is-new { animation: pz-esc-pop .6s ease-out; margin: 6px auto 0; }
+@keyframes pz-esc-pop { 0% { transform: scale(.4) rotate(-12deg); opacity: 0; } 70% { transform: scale(1.15) rotate(3deg); opacity: 1; } 100% { transform: none; } }
+.pz-esc-locks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.pz-esc-lock { display: grid; justify-items: center; gap: 2px; min-height: 120px; padding: 12px 8px; border-radius: 18px; border: 2px solid var(--line); background: #fff; color: var(--ink); font: inherit; cursor: pointer; text-align: center; box-shadow: 0 4px 14px #3420750c; }
+.pz-esc-lock:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-2px); }
+.pz-esc-lock:disabled { cursor: default; background: #eef9e0; border-color: #a9d872; }
+.pz-esc-lock-ico { font-size: 1.8rem; }
+.pz-esc-lock strong { font-size: .98rem; }
+.pz-esc-lock small { color: var(--muted); font-size: .8rem; }
+.pz-esc-lock-state { margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: var(--pz-soft); font-size: .8rem; font-weight: 700; color: var(--deep); }
+.pz-esc-lock.is-open .pz-esc-lock-state { background: #fff7dc; color: #4a3600; }
+@media (max-width: 400px) { .pz-esc-locks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pz-esc-card { width: 48px; } }
+
+/* 마지막 문 */
+.pz-esc-door { display: grid; justify-items: center; gap: 8px; margin-top: 16px; padding: 18px; border-radius: 22px 22px 8px 8px; border: 3px solid #b9b2cf; background: linear-gradient(#f4f1fb, #e8e3f6); text-align: center; }
+.pz-esc-door.is-ready { border-color: #e0b84a; background: linear-gradient(#fffaf0, #fff1c9); }
+.pz-esc-door-ico { font-size: 2.4rem; line-height: 1.1; }
+.pz-esc-door small { color: var(--muted); }
+.pz-esc-door-code { display: flex; gap: 10px; font-size: 1.5rem; color: var(--primary); }
+.pz-esc-door-code span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
+.pz-esc-door-wait { color: var(--muted); font-size: .9rem; }
+.pz-esc-door .pz-input-row { width: min(100%, 360px); }
+.pz-esc-door-msg { min-height: 1.4em; font-weight: 700; color: var(--deep); }
+.pz-esc-door.is-shake { animation: pz-esc-shake .45s; }
+@keyframes pz-esc-shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+
+/* 자물쇠 결과 */
+.pz-esc-got { display: grid; justify-items: center; gap: 4px; padding: 14px; border-radius: 16px; background: #fff7dc; border: 1px solid #e0b84a; font-weight: 700; color: #4a3600; text-align: center; }
+.pz-esc-miss { padding: 10px 14px; border-radius: 14px; background: #fdeeee; color: var(--pz-no); font-weight: 700; }
+
+/* 탈출 성공 */
+.pz-esc-word { font-size: 1.2rem; }
+.pz-esc-word b { font-size: 1.6rem; letter-spacing: 4px; color: var(--deep); }
+@media (prefers-reduced-motion: reduce) { .pz-esc-card.is-new, .pz-esc-door.is-shake { animation: none; } .pz-esc-lock:hover:not(:disabled) { transform: none; } }
+.pz-esc-notehelp { display: grid; justify-items: center; gap: 6px; }
+.pz-escape-card { margin-top: -4px; }
