@@ -1,6 +1,7 @@
 'use strict';
 const cards = [...document.querySelectorAll('.app-card')];
-const filters = [...document.querySelectorAll('[data-filter]')];
+// 분야 버튼은 layout.js(선생님이 바꾼 배치)가 다시 만들 수 있어서 그때그때 찾아요
+const filterButtons = () => [...document.querySelectorAll('[data-filter]')];
 const audienceButtons = [...document.querySelectorAll('[data-audience]')];
 const subjectButtons = [...document.querySelectorAll('[data-subject]')];
 const sections = [...document.querySelectorAll('[data-domain-section]')];
@@ -11,6 +12,7 @@ let category = 'all';
 let lastStudentSubject = 'all';
 const domainNames = { english:'영어 학습', subjects:'다른 교과', knowledge:'상식·퀴즈', all:'전체 영역', teacher:'수업·관리 도구' };
 function filterApps() {
+  if (category !== 'all' && !filterButtons().some(button => button.dataset.filter === category)) category = 'all';
   const words = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const inScope = card => card.dataset.role === audience && (audience === 'teacher' || subject === 'all' || card.dataset.domain === subject);
   let count = 0;
@@ -36,7 +38,7 @@ function filterApps() {
     const active = button.dataset.subject === subject;
     button.classList.toggle('active',active); button.setAttribute('aria-pressed',String(active));
   });
-  filters.forEach(button => {
+  filterButtons().forEach(button => {
     const topic = button.dataset.filter;
     button.hidden = topic !== 'all' && !cards.some(card => inScope(card) && card.dataset.topic === topic);
     const active = topic === category;
@@ -57,11 +59,12 @@ audienceButtons.forEach(button => button.addEventListener('click',()=>{
 subjectButtons.forEach(button => button.addEventListener('click',()=>{
   subject = button.dataset.subject; category = 'all'; filterApps();
 }));
-filters.forEach(button => button.addEventListener('click',()=>{category = button.dataset.filter; filterApps();}));
+document.querySelector('.filter-bar').addEventListener('click',event=>{const button = event.target.closest('[data-filter]'); if(!button) return; category = button.dataset.filter; filterApps();});
 document.querySelectorAll('[data-jump-topic]').forEach(button => button.addEventListener('click',()=>{
   audience = 'student'; subject = 'english'; category = button.dataset.jumpTopic; search.value = ''; filterApps();
   document.getElementById('explore').scrollIntoView({block:'start',behavior:'instant'});
-  const filter = document.querySelector(`[data-filter="${category}"]`);
+  const filter = filterButtons().find(button => button.dataset.filter === category);
+  if (!filter) return;
   filter.focus({preventScroll:true});
   filter.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
 }));
@@ -69,6 +72,7 @@ search.addEventListener('input',filterApps);
 document.getElementById('reset-search').addEventListener('click',()=>{
   search.value = ''; category = 'all'; subject = audience === 'teacher' ? 'teacher' : 'all'; filterApps(); search.focus();
 });
+window.mvFilterApps = filterApps;
 filterApps();
 
 const dialog = document.getElementById('account-dialog');
