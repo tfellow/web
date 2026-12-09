@@ -521,7 +521,8 @@ async function sbLoad() {
       crossword: "크로스워드", word_search: "단어 찾기", anagram: "철자 바꾸기", missing_letters: "빠진 글자", word_ladder: "단어 사다리",
       quiz_choice: "상식 퀴즈", quiz_ox: "O/X 퀴즈", quiz_match: "짝짓기", clue_ladder: "5단계 힌트 추리", riddle: "수수께끼", idiom: "영어 관용어", proverb: "영어 속담",
       odd_word_out: "다른 단어 찾기", categories: "분류하기", word_jigsaw: "단어 조각", word_chain: "끝말잇기", word_pairs: "짝 단어", hidden_word: "숨은 단어",
-      short_answer: "단답형 퀴즈", fact_or_fake: "진짜일까 가짜일까", ordering: "순서대로", pun: "말장난" };
+      short_answer: "단답형 퀴즈", fact_or_fake: "진짜일까 가짜일까", ordering: "순서대로", pun: "말장난",
+      pair_match: "짝 찾기", same_picture: "같은 그림 찾기", spot_difference: "다른 그림 찾기", hidden_object: "숨은 그림 찾기", visual_scanning: "빠르게 훑기", shadow_match: "그림자 찾기", memory: "기억력" };
     const rows = await sbAll(() => c.from("pz_plays").select("id,email,type,level,mode,correct,hints,created_at").order("id"));
     rows.forEach(r => addEvent({ e: r.email, a: "puzzle", t: toMs(r.created_at), k: "game", title: "두뇌 퍼즐 · " + (PZN[r.type] || r.type) + " ★" + r.level + (r.mode === "daily" ? " (오늘의 퍼즐)" : ""),
       s: r.correct ? 1 : 0, n: 1, p: r.correct ? 100 : 0, hints: num(r.hints) }));

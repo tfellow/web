@@ -1,0 +1,277 @@
+/* eye art */
+.pz-board, .pz-area, .pz-eye-preview {
+  --pz-e1: #eb5360;
+  --pz-e2: #f68b37;
+  --pz-e3: #ffe268;
+  --pz-e4: #399455;
+  --pz-e5: #8bdef3;
+  --pz-e6: #306ad0;
+  --pz-e7: #8a51b9;
+  --pz-e8: #f3a7d3;
+  --pz-eye-picked-fill: color-mix(in srgb, var(--pz-accent) 14%, white);
+  --pz-eye-ok-fill: color-mix(in srgb, var(--pz-ok) 16%, white);
+  --pz-eye-no-fill: color-mix(in srgb, var(--pz-no) 14%, white);
+}
+
+.pz-eye-icon {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.pz-eye-outline { stroke-width: 4.6; }
+.pz-eye-shadow { stroke: none; }
+
+.pz-eye-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--pz-eye-cols), minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+}
+
+.pz-eye-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-height: 44px;
+  min-width: 0;
+  padding: 2px;
+  border: 2px solid var(--pz-line);
+  border-radius: 10px;
+  background: var(--pz-soft);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pz-eye-tile > svg { pointer-events: none; }
+.pz-eye-tile:disabled { cursor: default; }
+.pz-eye-tile:focus-visible, .pz-spot_difference-slot:focus-visible {
+  outline: 2px solid var(--pz-accent);
+  outline-offset: -2px;
+}
+
+.pz-eye-tile.pz-eye-picked {
+  border-color: var(--pz-accent);
+  background: var(--pz-eye-picked-fill);
+}
+
+.pz-eye-tile.pz-eye-correct, .pz-memory-card.pz-eye-correct {
+  border-color: var(--pz-ok);
+  background: var(--pz-eye-ok-fill);
+}
+
+.pz-eye-tile.pz-eye-incorrect {
+  border-color: var(--pz-no);
+  background: var(--pz-eye-no-fill);
+}
+
+.pz-eye-tile.pz-eye-missed { border-style: dashed; }
+.pz-eye-counter { text-align: center; font-variant-numeric: tabular-nums; }
+.pz-eye-hit { fill: transparent; pointer-events: all; }
+.pz-eye-mark {
+  fill: none;
+  stroke: none;
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+.pz-eye-picked > .pz-eye-mark { fill: var(--pz-eye-picked-fill); stroke: var(--pz-accent); }
+.pz-eye-correct > .pz-eye-mark { fill: var(--pz-eye-ok-fill); stroke: var(--pz-ok); }
+.pz-eye-incorrect > .pz-eye-mark { fill: var(--pz-eye-no-fill); stroke: var(--pz-no); }
+.pz-eye-missed > .pz-eye-mark { stroke-dasharray: 6 3; }
+
+/* pair_match */
+.pz-board[data-type="pair_match"] .pz-eye-grid { max-width: 470px; margin-inline: auto; }
+
+/* same_picture */
+.pz-same_picture-target {
+  max-width: 224px;
+  margin-inline: auto;
+  touch-action: auto;
+}
+
+.pz-same_picture-frame { fill: var(--pz-fill); stroke: var(--pz-line); stroke-width: 4; }
+.pz-same_picture-slot { fill: var(--pz-soft); stroke: var(--pz-line); stroke-width: 2; }
+
+.pz-same_picture-options > .pz-choice,
+.pz-shadow_match-options > .pz-choice,
+.pz-memory-options > .pz-choice {
+  min-width: 0;
+  min-height: 44px;
+  padding: 17px 4px 4px;
+  touch-action: manipulation;
+}
+
+.pz-same_picture-options > .pz-choice > .pz-choice-no,
+.pz-shadow_match-options > .pz-choice > .pz-choice-no,
+.pz-memory-options > .pz-choice > .pz-choice-no { inset: 1px auto auto 7px; }
+
+.pz-same_picture-options > .pz-choice > .pz-same_picture-choice { max-width: 155px; }
+
+/* spot_difference */
+.pz-spot_difference-scenes { display: grid; gap: 7px; }
+.pz-spot_difference-board { touch-action: pan-y pinch-zoom; }
+.pz-spot_difference-frame { stroke: var(--pz-line); stroke-width: 2; }
+.pz-spot_difference-room { fill: var(--pz-soft); }
+.pz-spot_difference-garden { fill: color-mix(in srgb, var(--pz-accent2) 21%, white); }
+.pz-spot_difference-decor { fill: none; stroke: var(--pz-line); stroke-width: 1.5; }
+.pz-spot_difference-slot[role="button"] { cursor: pointer; }
+.pz-spot_difference-slot[aria-disabled="true"] { cursor: default; }
+.pz-spot_difference-row-hint, .pz-hidden_object-region {
+  display: none;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--pz-accent);
+  stroke-width: 3px;
+  stroke-dasharray: 8 4;
+}
+
+.pz-spot_difference-row-hint.pz-eye-visible, .pz-hidden_object-region.pz-eye-visible { display: block; }
+
+/* memory */
+.pz-memory-grid {
+  width: min(100%, 300px);
+  margin-inline: auto;
+  gap: 5px;
+}
+
+.pz-memory-card {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 4px;
+  border: 2px solid var(--pz-line);
+  border-radius: 11px;
+  background: var(--pz-soft);
+}
+
+.pz-memory-card > * { grid-area: 1 / 1; }
+.pz-memory-face { max-width: 93px; touch-action: auto; }
+.pz-memory-back {
+  display: none;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--pz-line);
+  border-radius: 7px;
+  color: var(--pz-accent);
+  background: var(--pz-fill);
+  font-size: 1.9rem;
+}
+
+.pz-memory-covered > .pz-memory-face { visibility: hidden; }
+.pz-memory-covered > .pz-memory-back { display: grid; }
+.pz-memory-progress {
+  width: min(100%, 300px);
+  height: 7px;
+  margin: 10px auto 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--pz-fill);
+}
+
+.pz-memory-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--pz-accent);
+  transform-origin: left;
+  animation: pz-memory-study var(--pz-memory-duration) linear both;
+}
+
+.pz-memory-ready {
+  color: white;
+  background: var(--pz-accent);
+  animation: pz-memory-pulse 1.05s var(--pz-memory-duration) ease-out 2;
+}
+
+@keyframes pz-memory-study {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes pz-memory-pulse {
+  from, to { box-shadow: 0 0 0 0 transparent; }
+  40% { box-shadow: 0 0 0 5px var(--pz-fill); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-memory-ready { animation: none; }
+}
+
+.pz-memory-question { font-weight: 700; }
+.pz-memory-options > .pz-choice > .pz-memory-option { max-width: 4.5rem; }
+.pz-memory-word { font-size: 1.18rem; overflow-wrap: anywhere; }
+
+/* visual_scanning */
+.pz-visual_scanning-layout {
+  display: grid;
+  gap: 9px;
+  width: min(100%, 465px);
+  margin-inline: auto;
+}
+
+.pz-visual_scanning-target, .pz-shadow_match-target, .pz-hidden_object-target {
+  justify-self: center;
+  margin-inline: auto;
+  border: 2px solid var(--pz-line);
+  border-radius: 14px;
+  background: var(--pz-soft);
+  touch-action: auto;
+}
+
+.pz-visual_scanning-target { width: 86px; }
+.pz-visual_scanning-glyph { fill: var(--pz-ink); font-weight: 800; }
+.pz-visual_scanning-arrow { fill: var(--pz-ink); stroke-linejoin: round; }
+.pz-visual_scanning-dim:not(.pz-eye-incorrect):not(.pz-eye-picked) { opacity: 0.4; }
+
+/* shadow_match */
+.pz-shadow_match-target { width: min(100%, 165px); }
+.pz-shadow_match-options > .pz-choice > .pz-shadow_match-choice { max-width: 112px; }
+.pz-shadow_match-block { stroke: var(--pz-ink); stroke-width: 2.5; }
+.pz-shadow_match-block-shadow { stroke: none; }
+
+/* hidden_object */
+.pz-hidden_object-target {
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 8px;
+  padding: 4px 10px;
+  text-align: center;
+}
+
+.pz-hidden_object-target > svg { width: 63px; display: block; height: auto; margin-inline: auto; touch-action: auto; }
+.pz-hidden_object-name { font-weight: 700; }
+.pz-hidden_object-board { touch-action: pan-y pinch-zoom; cursor: pointer; }
+.pz-hidden_object-frame { fill: var(--pz-soft); stroke: var(--pz-line); stroke-width: 2; }
+.pz-hidden_object-region { fill: var(--pz-eye-picked-fill); }
+.pz-hidden_object-board .pz-eye-mark { fill-opacity: 0.5; }
+
+/* eye preview */
+.pz-eye-preview {
+  --pz-ink: #231d3d;
+  --pz-line: #cfc8e6;
+  --pz-soft: #f6f4fc;
+  font: 16px/1.45 system-ui, sans-serif;
+  color: var(--pz-ink);
+  background: var(--pz-soft);
+  margin: 0;
+}
+
+.pz-eye-preview-main { max-width: 920px; margin: auto; padding: 16px; }
+.pz-eye-preview-grid { display: grid; gap: 14px; }
+.pz-eye-preview-row { padding: 12px; border: 1px solid var(--pz-line); border-radius: 14px; background: white; }
+.pz-eye-preview-heading { margin: 0 0 6px; font-size: 1.05rem; }
+.pz-eye-preview-colors { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.pz-eye-preview-sample { display: grid; justify-items: center; gap: 2px; margin: 0; font-size: 0.88rem; }
+.pz-eye-preview-sample > svg { display: block; width: min(100%, 70px); height: auto; }
+
+@media (max-width: 540px) {
+  .pz-eye-preview-colors { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* spot_difference: 넓은 화면(태블릿 가로·PC)에서는 두 그림을 나란히 놓아 한눈에 비교해요 */
+@media (min-width: 560px) {
+  .pz-spot_difference-scenes { grid-template-columns: 1fr 1fr; align-items: start; }
+  .pz-spot_difference-scenes > :nth-child(n+3) { grid-column: 1 / -1; }
+}

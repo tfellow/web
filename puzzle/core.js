@@ -14,6 +14,7 @@ PZ.ZONES = [
   { id: "number", icon: "🔢", en: "Number Lab", ko: "수리 연구소", desc: "숫자 규칙과 계산 퍼즐" },
   { id: "logic", icon: "🧩", en: "Logic Lab", ko: "논리·암호 연구소", desc: "추리하고 암호를 풀어요" },
   { id: "figure", icon: "📐", en: "Shape Lab", ko: "도형·공간 연구소", desc: "도형 규칙과 공간 감각" },
+  { id: "eye", icon: "👀", en: "Eye Lab", ko: "눈 연구소", desc: "눈으로 찾고 기억하는 그림 퍼즐" },
   { id: "word", icon: "🔤", en: "Word Lab", ko: "영어 낱말 연구소", desc: "영어 단어 퍼즐" },
   { id: "quiz", icon: "🌍", en: "Quiz Lab", ko: "영어 상식 연구소", desc: "영어로 푸는 상식 퀴즈" },
   { id: "wit", icon: "😄", en: "Wit Lab", ko: "재치 연구소", desc: "수수께끼·관용어·속담·말장난" }

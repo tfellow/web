@@ -77,7 +77,8 @@ const SHOW_ORDER = ["number_sequence", "number_grid", "symbol_math", "balance_sc
   "figure_sequence", "figure_matrix", "odd_figure", "mirror_rotate", "maze_path", "cube_net", "matchstick",
   "crossword", "word_search", "anagram", "missing_letters", "word_ladder", "odd_word_out", "categories", "word_jigsaw", "word_chain", "word_pairs", "hidden_word",
   "quiz_choice", "quiz_ox", "quiz_match", "clue_ladder", "short_answer", "fact_or_fake", "ordering",
-  "riddle", "idiom", "proverb", "pun"];
+  "riddle", "idiom", "proverb", "pun",
+  "pair_match", "same_picture", "spot_difference", "hidden_object", "visual_scanning", "shadow_match", "memory"];
 const rank = id => { const i = SHOW_ORDER.indexOf(id); return i < 0 ? 99 : i; };
 // 문항 은행 유형(Quiz·Wit)은 은행이 비어 있으면 숨겨요
 function usable(id) { const t = PZ.types[id]; try { return !t.bankSize || t.bankSize(1, PZ.ctx()) > 0; } catch (e) { return false; } }
