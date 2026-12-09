@@ -107,6 +107,12 @@ async function check() {
       if (res.error) throw res.error;
       return res.data ? res.data.data : null;
     },
+    // 반 대항 배틀: 반별 합계만 (p_week 0 = 이번 주, 1 = 지난주)
+    async classLeague(week) {
+      const res = await client().rpc("pz_class_league", { p_week: week | 0 });
+      if (res.error) throw res.error;
+      return res.data;
+    },
     async saveProgress(d) {
       const res = await client().from("pz_progress").upsert({ user_id: s.user.id, email, name, data: d }, { onConflict: "user_id" });
       if (res.error) throw res.error;

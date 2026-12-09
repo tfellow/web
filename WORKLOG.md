@@ -19,6 +19,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-10 · Claude · puzzle · ⚔️ 반 대항 배틀(battle.js·battle.css): 같은 학년 반끼리 이번 주(월~일 KST) 점수 경쟁, 반 점수 = 합계 ÷ 명단 인원, 1인 하루 200점 상한, 우리 반 순위·따라잡기 문제 수·지난주 우승. 서버 함수 pz_class_league(p_week) 만들어 실행함(반별 합계만, security definer) · 이 커밋
 - 2026-12-10 · Claude · puzzle · 🚪 탈출 미션 모드(escape.js·escape.css): 방 6곳 × 쉬움·보통·어려움, 자물쇠 5개(연구소마다 퍼즐 1개) → 영어 글자 카드 → 영어 암호 낱말로 탈출. 기록 pz_plays mode 'escape'(제약 조건 SQL 실행함), 방 기록은 진행 데이터 escape. 교사 화면 🚪 탈출 칸, Hub에 (탈출 미션) 표시(hub v=33) · 이 커밋
 - 2026-12-10 · Claude + Codex · puzzle (3단계) · 👀 눈 연구소 새로 열기: 짝 찾기·같은 그림 찾기·다른 그림 찾기·숨은 그림 찾기·빠르게 훑기·그림자 찾기·기억력 7종(모두 44종). 그림 32종은 eye-art.js에서 SVG로 직접 그려요(그림 파일 없음). Teacher Hub 퍼즐 이름 7개(hub v=32). 새 SQL 없음 · 이 커밋
 - 2026-12-10 · Claude + Codex + Antigravity · puzzle (2단계) · 영어 상식 연구소(상식 퀴즈·O/X·짝짓기·5단계 힌트 추리·단답형·진짜일까 가짜일까·순서대로)와 재치 연구소(수수께끼·관용어·속담·말장난) 새로 열고, 영어 낱말 연구소에 6종(다른 단어 찾기·분류하기·단어 조각·끝말잇기·짝 단어·숨은 단어) 더해 모두 37종. 문항 1,579개(Antigravity 초안 → Codex 사실 확인 → Claude 검수, data/quiz.js·wit.js·wordbank.js는 Quiz Books/work/bank/build_bank.py가 만들어요). Teacher Hub 퍼즐 이름 17개 추가(hub v=31), 첫 페이지 카드에 문항 수. 새 SQL 없음 · 이 커밋

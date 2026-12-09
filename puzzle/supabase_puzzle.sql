@@ -115,3 +115,40 @@ grant execute on function public.pz_can_write() to authenticated;
 select 'pz_plays' as ready, count(*) as rows from public.pz_plays
 union all select 'pz_progress', count(*) from public.pz_progress
 union all select 'pz_settings', count(*) from public.pz_settings;
+
+-- ── 반 대항 배틀 (2026-12-10) ─────────────────────────────────────────────
+-- 같은 학년의 반끼리 이번 주(월~일, 한국 시간) 퍼즐 점수로 겨뤄요. 반별 합계만 돌려줘요(다른 학생 이름·기록은 안 보내요).
+-- 점수: 맞힌 문제 = greatest(4, 10 - 3 * hints), 한 사람 하루 200점까지. 반 점수 = 합계 ÷ 명단의 반 인원.
+-- p_week: 0 이번 주, 1 지난주 (최대 8주 전)
+create or replace function public.pz_class_league(p_week int default 0) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare
+  ws date := date_trunc('week', (now() at time zone 'Asia/Seoul'))::date - 7 * greatest(0, least(coalesce(p_week, 0), 8));
+  we date := ws + 7;
+  v_me text := lower(coalesce(auth.jwt() ->> 'email', ''));
+  res jsonb;
+begin
+  if auth.uid() is null then raise exception 'PZ_DENIED'; end if;
+  with r as (select lower(email) email, grade, class_no from public.roster where grade is not null and class_no is not null),
+       sz as (select grade, class_no, count(*) n from r group by 1, 2),
+       d as (select lower(p.email) email, (p.created_at at time zone 'Asia/Seoul')::date dd,
+                    least(200, sum(case when p.correct then greatest(4, 10 - 3 * p.hints) else 0 end)) pts,
+                    count(*) n, count(*) filter (where p.correct) ok
+             from public.pz_plays p
+             where p.created_at >= (ws::timestamp at time zone 'Asia/Seoul') and p.created_at < (we::timestamp at time zone 'Asia/Seoul')
+             group by 1, 2),
+       w as (select email, sum(pts) pts, sum(n) n, sum(ok) ok from d group by 1),
+       c as (select r.grade, r.class_no, coalesce(sum(w.pts), 0) pts, coalesce(sum(w.n), 0) n, coalesce(sum(w.ok), 0) ok,
+                    count(w.email) players from r left join w on w.email = r.email group by 1, 2)
+  select jsonb_build_object(
+    'week', ws, 'end', we - 1,
+    'me', (select jsonb_build_object('grade', r.grade, 'class_no', r.class_no, 'pts', coalesce(w.pts, 0), 'n', coalesce(w.n, 0))
+           from r left join w on w.email = r.email where r.email = v_me limit 1),
+    'classes', coalesce((select jsonb_agg(to_jsonb(z) order by z.grade, z.rank, z.class_no) from (
+        select rank() over (partition by c.grade order by round(c.pts::numeric / sz.n, 1) desc) as rank,
+               c.grade, c.class_no, sz.n as size, c.players, c.pts, c.n, c.ok, round(c.pts::numeric / sz.n, 1) as avg_pts
+        from c join sz using (grade, class_no)) z), '[]'::jsonb)) into res;
+  return res;
+end $$;
+revoke all on function public.pz_class_league(int) from public, anon;
+grant execute on function public.pz_class_league(int) to authenticated;

@@ -134,7 +134,15 @@ function home() {
     ]),
     h("span", { class: "pz-go", text: "도전" })
   ]);
-  el.append(hero, daily, escape || "", zones);
+  const battle = window.PZ_BATTLE && h("a", { class: "pz-daily pz-battle-card", href: "#/battle" }, [
+    h("span", { class: "pz-daily-ico", text: "⚔️" }),
+    h("span", { class: "pz-daily-txt" }, [
+      h("strong", { text: "반 대항 배틀" }),
+      h("small", { text: "맞힌 퍼즐이 모두 우리 반 점수가 돼요 · 이번 주 순위 보기" })
+    ]),
+    h("span", { class: "pz-go", text: "순위" })
+  ]);
+  el.append(hero, daily, escape || "", battle || "", zones);
 }
 function stat(ico, num, label) { return h("span", { class: "pz-stat" }, [h("b", { text: `${ico} ${num}` }), h("small", { text: label })]); }
 function totalStars() { let n = 0; for (const id in prog.types) for (const k in prog.types[id].stars) n += prog.types[id].stars[k]; return n; }
@@ -274,6 +282,7 @@ function route() {
   }
   if (hs === "#/daily") return startRound(dailySet(today()), "daily", "#/");
   if (hs.startsWith("#/escape") && window.PZ_ESCAPE) return window.PZ_ESCAPE.route(hs);
+  if (hs === "#/battle" && window.PZ_BATTLE) return window.PZ_BATTLE.route();
   home();
 }
 
@@ -287,6 +296,7 @@ window.PZ_APP = {
       try { const remote = await window.PZ_SERVER.loadProgress(); if (remote) prog = merge(prog, remote); } catch (e) { console.warn("load", e); }
     }
     saveLocal();
+    if (window.PZ_BATTLE) window.PZ_BATTLE.init({ crumb, go });
     if (window.PZ_ESCAPE) window.PZ_ESCAPE.init({ get prog() { return prog; }, get me() { return me; }, persist, recordPlay, typesIn, crumb, go });
     window.addEventListener("hashchange", route);
     route();
