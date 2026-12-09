@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5644cb">
+  <title>MY Puzzle Lab · 두뇌 퍼즐 연구소</title>
+  <link rel="icon" href="../assets/myeverse/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="types/zone-number-logic.css?v=1">
+  <link rel="stylesheet" href="types/zone-figure.css?v=1">
+  <link rel="stylesheet" href="types/zone-word.css?v=1">
+</head>
+<body>
+  <header class="site-header">
+    <img src="../assets/myeverse/logo.svg" alt="" width="44" height="44">
+    <div class="brand-titles">
+      <h1 lang="en"><a href="#/">MY Puzzle Lab</a></h1>
+      <p class="sub" lang="ko">두뇌 퍼즐 연구소</p>
+    </div>
+    <a class="guide-link" href="guide.html" lang="ko">사용 안내</a>
+    <div id="who" class="who" lang="ko"></div>
+  </header>
+  <main>
+    <div id="gate"></div>
+    <div id="app" hidden></div>
+    <div id="teacher" hidden></div>
+  </main>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
+  <script src="core.js?v=2"></script>
+  <script src="data/words.js?v=1"></script>
+  <!--TYPES-->
+  <script src="types/anagram.js?v=3"></script>
+  <script src="types/balance_scale.js?v=3"></script>
+  <script src="types/cipher_code.js?v=3"></script>
+  <script src="types/crossword.js?v=3"></script>
+  <script src="types/cube_net.js?v=3"></script>
+  <script src="types/figure_matrix.js?v=3"></script>
+  <script src="types/figure_sequence.js?v=3"></script>
+  <script src="types/logic_grid.js?v=3"></script>
+  <script src="types/magic_square.js?v=3"></script>
+  <script src="types/matchstick.js?v=3"></script>
+  <script src="types/maze_path.js?v=3"></script>
+  <script src="types/mirror_rotate.js?v=3"></script>
+  <script src="types/missing_letters.js?v=3"></script>
+  <script src="types/number_grid.js?v=3"></script>
+  <script src="types/number_sequence.js?v=3"></script>
+  <script src="types/odd_figure.js?v=3"></script>
+  <script src="types/symbol_math.js?v=3"></script>
+  <script src="types/truth_liar.js?v=3"></script>
+  <script src="types/word_ladder.js?v=3"></script>
+  <script src="types/word_search.js?v=3"></script>
+  <!--/TYPES-->
+  <script src="ui.js?v=1"></script>
+  <script src="app.js?v=2"></script>
+  <script src="teacher.js?v=1"></script>
+  <script src="auth.js?v=1" defer></script>
+  <script src="../assets/my-apps.js?v=13" defer></script>
+  <script src="../assets/myeverse-brand.js?v=3" defer></script>
+</body>
+</html>

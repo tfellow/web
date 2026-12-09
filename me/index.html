@@ -97,6 +97,7 @@ const APPS = [
   { id: "grammar", name: "MY Grammar", icon: "✏️", url: "../grammar/" },
   { id: "quiz", name: "Quiz Queens", icon: "👑", url: "../quiz/" },
   { id: "brainup", name: "MY Brain Up", icon: "🧠", url: "../brainup/" },
+  { id: "puzzle", name: "MY Puzzle Lab", icon: "🔬", url: "../puzzle/" },
   { id: "vocab", name: "MY Word Forest", icon: "🌳", url: "../danuhsup/" },
   { id: "cloze", name: "MY Cloze", icon: "🧩", url: "../cloze/" },
   { id: "writing", name: "MY Writing Tutor", icon: "✍️", url: "../writing1/" },
@@ -213,6 +214,7 @@ function show(d, email, updated) {
     appCard("grammar2", A.grammar2 ? `🏠 70점 넘은 단원 ${A.grammar2.passed}개` : "", [A.grammar2 && A.grammar2.test ? `레벨 테스트 ${A.grammar2.test}` : "", A.grammar2 && A.grammar2.tries ? `문제 ${A.grammar2.tries}번${A.grammar2.avg != null ? " · 평균 " + A.grammar2.avg + "점" : ""}` : "", A.grammar2 && A.grammar2.units ? `푼 단원 ${A.grammar2.units}개` : ""]),
     appCard("lessonlab", A.lessonlab ? `🧪 푼 세트 ${A.lessonlab.sets}개 · ⭐${A.lessonlab.stars}` : "", [A.lessonlab && A.lessonlab.tries ? `풀이 ${A.lessonlab.tries}번${A.lessonlab.avg != null ? " · 평균 " + A.lessonlab.avg + "점" : ""}` : "", A.lessonlab && A.lessonlab.wrong ? `📒 남은 오답 ${A.lessonlab.wrong}문항` : ""]),
     appCard("history", A.history ? `🏛️ ${A.history.n}실` : "", [A.history && A.history.avg != null ? `퀴즈 평균 ${A.history.avg}%` : "", A.history && (A.history.puzzles || A.history.mastered) ? `퍼즐 ${A.history.puzzles}개 · 카드 ${A.history.mastered}장 익힘` : ""]),
+    appCard("puzzle", A.puzzle ? `⭐ 별 ${A.puzzle.stars}개` : "", [A.puzzle && A.puzzle.solved ? `맞힌 퍼즐 ${A.puzzle.solved}개` : "", A.puzzle && A.puzzle.n ? `퍼즐 ${A.puzzle.n}문제 · 정답률 ${A.puzzle.acc}%` : ""]),
     appCard("mtf", A.mtf ? `🧩 ${A.mtf.type}` : "", [A.mtf && A.mtf.n > 1 ? `성격유형 탐험 ${A.mtf.n}번` : ""]),
     (() => { const g = A.today; return appCard("today", g ? `퀴즈 ${g.n}일${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : ""]); })(),
     ...["myarcade", "wordrush", "warcade", "sgym"].map(id => { const g = A[id]; return appCard(id, g ? `${g.n}판${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : "", g && g.xp ? `+${g.xp} XP` : ""]); }),
@@ -225,7 +227,7 @@ function show(d, email, updated) {
     <div class="card hero"><h2>${esc(d.name || email.split("@")[0])} 님의 영어 여정 ✨</h2>
       <div class="sub">${d.grade ? `${d.grade}학년 ${d.cls}반 ${d.no}번 · ` : ""}${weekN ? `이번 주에 ${weekN}개 앱에서 공부했어요!` : "이번 주에도 한 걸음 걸어 볼까요?"}</div>
       <div class="hero-stats"><div><b>${weekN}</b><span>이번 주 공부한 앱</span></div><div><b>⭐ ${eussuk}</b><span>받은 으쓱</span></div><div><b>${p?.medals ?? 0}</b><span>메달 받은 책</span></div></div></div>
-    <div class="card"><h2>📅 이번 주 활동</h2><div class="week">${APPS.filter(a => a.id !== "c123").map(a => `<a href="${a.url}" class="${W[a.id] ? "on" : ""}"><span class="i">${a.icon}</span><span class="n">${a.name}</span><div class="c">${W[a.id] ? (a.id === "grammar" || a.id === "brainup" ? W[a.id] + "문제" : W[a.id] + "번") : "-"}</div></a>`).join("")}<a href="#" onclick="return false" class="${weekN >= 3 ? "on" : ""}"><span class="i">🏅</span><span class="n">3개 앱 도전</span><div class="c">${Math.min(weekN, 3)}/3</div></a></div></div>
+    <div class="card"><h2>📅 이번 주 활동</h2><div class="week">${APPS.filter(a => a.id !== "c123").map(a => `<a href="${a.url}" class="${W[a.id] ? "on" : ""}"><span class="i">${a.icon}</span><span class="n">${a.name}</span><div class="c">${W[a.id] ? (a.id === "grammar" || a.id === "brainup" || a.id === "puzzle" ? W[a.id] + "문제" : W[a.id] + "번") : "-"}</div></a>`).join("")}<a href="#" onclick="return false" class="${weekN >= 3 ? "on" : ""}"><span class="i">🏅</span><span class="n">3개 앱 도전</span><div class="c">${Math.min(weekN, 3)}/3</div></a></div></div>
     ${goals ? `<div class="card"><h2>🎯 다음 으쓱까지</h2><p class="small muted" style="margin-top:-6px">조건을 채우면 선생님이 MY Class 으쓱을 줘요.</p>${goals}</div>` : ""}
     <div class="card"><h2>📚 앱별 기록</h2><div class="apps">${cards}</div></div>
     ${rewards ? `<div class="card"><h2>🎁 앱으로 받은 으쓱 <span class="small muted">${totalRewards}개</span></h2><ul class="tl">${rewards}</ul></div>` : ""}
@@ -246,7 +248,7 @@ function demoData() {
 }
 start();
 </script>
-<script src="../assets/my-apps.js?v=12" defer></script>
+<script src="../assets/my-apps.js?v=13" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

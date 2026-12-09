@@ -1,0 +1,306 @@
+/* number_sequence */
+.pz-number_sequence-board {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(5px, 1.5vw, 10px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pz-number_sequence-term {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 56px;
+  padding: 5px clamp(4px, 1vw, 12px);
+  border: 1px solid var(--pz-line);
+  border-radius: 14px;
+  background: var(--pz-soft);
+  color: var(--pz-ink);
+  font-size: clamp(1rem, 3.6vw, 1.5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.pz-number_sequence-missing {
+  border: 2px solid var(--pz-accent);
+  background: var(--pz-fill);
+  color: var(--pz-accent);
+}
+
+/* number_grid */
+.pz-number_grid-board {
+  width: min(100%, 352px);
+  margin: 0 auto;
+  table-layout: fixed;
+  border-spacing: 6px;
+  text-align: center;
+  font-size: clamp(1.125rem, 4vw, 1.65rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.pz-number_grid-board td {
+  height: clamp(48px, 12vw, 68px);
+  border: 1px solid var(--pz-line);
+  border-radius: 12px;
+  background: var(--pz-soft);
+  color: var(--pz-ink);
+  white-space: nowrap;
+}
+.pz-number_grid-board .pz-number_grid-missing {
+  border: 2px solid var(--pz-accent);
+  background: var(--pz-fill);
+  color: var(--pz-accent);
+}
+
+/* symbol_math */
+.pz-symbol_math-equations {
+  display: grid;
+  gap: 6px;
+  margin: 0 auto;
+  padding: 0;
+  width: min(100%, 390px);
+  list-style: none;
+  text-align: center;
+  color: var(--pz-ink);
+  font-size: clamp(1.15rem, 4.2vw, 1.7rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pz-symbol_math-equations li {
+  padding: 6px 8px;
+  border: 1px solid var(--pz-line);
+  border-radius: 12px;
+  background: var(--pz-soft);
+}
+.pz-symbol_math-question {
+  width: min(100%, 390px);
+  margin: 10px auto 0;
+  padding: 10px 8px;
+  border: 2px solid var(--pz-accent);
+  border-radius: 14px;
+  background: var(--pz-fill);
+  color: var(--pz-accent);
+  text-align: center;
+  font-size: clamp(1.15rem, 4.2vw, 1.7rem);
+  font-weight: 750;
+}
+
+/* balance_scale */
+.pz-balance_scale-board {
+  max-width: 440px;
+  margin: 0 auto;
+  touch-action: auto;
+}
+.pz-balance_scale-stand {
+  fill: var(--pz-fill);
+  stroke: var(--pz-ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.pz-balance_scale-beam {
+  stroke: var(--pz-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.pz-balance_scale-cord {
+  fill: none;
+  stroke: var(--pz-line);
+  stroke-width: 1.5;
+}
+.pz-balance_scale-pan {
+  fill: var(--pz-fill);
+  stroke: var(--pz-ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.pz-balance_scale-pin, .pz-balance_scale-token, .pz-balance_scale-unknown {
+  fill: var(--pz-accent);
+}
+.pz-balance_scale-unknown {
+  font-weight: 800;
+}
+
+/* magic_square */
+.pz-magic_square-board {
+  width: min(100%, 340px);
+  margin: 0 auto;
+  table-layout: fixed;
+  border-spacing: 5px;
+  text-align: center;
+  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.pz-magic_square-total {
+  padding-bottom: 4px;
+  color: var(--pz-accent);
+  font-size: 1rem;
+}
+.pz-magic_square-board td {
+  height: clamp(44px, 12vw, 64px);
+  border: 1px solid var(--pz-line);
+  border-radius: 10px;
+  background: var(--pz-soft);
+  color: var(--pz-ink);
+}
+.pz-magic_square-board .pz-magic_square-blank {
+  border-style: dashed;
+  background: transparent;
+}
+.pz-magic_square-board .pz-magic_square-question {
+  border: 2px solid var(--pz-accent);
+  background: var(--pz-fill);
+  color: var(--pz-accent);
+}
+
+/* cipher_code */
+.pz-cipher_code-message {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.pz-cipher_code-message li {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 44px;
+  padding: 3px 8px;
+  border: 1px solid var(--pz-accent);
+  border-radius: 9px;
+  background: var(--pz-fill);
+  color: var(--pz-ink);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: clamp(1rem, 3.5vw, 1.35rem);
+  font-weight: 750;
+  white-space: nowrap;
+}
+.pz-cipher_code-figure {
+  margin: 0 auto;
+  padding: 8px;
+  border: 1px solid var(--pz-line);
+  border-radius: 13px;
+  background: var(--pz-soft);
+}
+.pz-cipher_code-caption {
+  margin-bottom: 6px;
+  color: var(--pz-ink);
+  text-align: center;
+  font-size: .9rem;
+}
+.pz-cipher_code-key {
+  display: grid;
+  grid-template-columns: repeat(var(--pz-cipher_code-columns, 6), minmax(0, 1fr));
+  gap: 4px;
+  max-width: 470px;
+  margin: 0 auto;
+  text-align: center;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: clamp(.75rem, 2vw, .95rem);
+  line-height: 1.35;
+}
+.pz-cipher_code-key div {
+  padding: 3px 1px;
+  border: 1px solid var(--pz-line);
+  border-radius: 6px;
+}
+.pz-cipher_code-key dt {
+  color: var(--pz-ink);
+  font-weight: 750;
+}
+.pz-cipher_code-key dd {
+  margin: 0;
+  color: var(--pz-accent);
+  white-space: nowrap;
+}
+@media (max-width: 380px) {
+  .pz-cipher_code-key { column-gap: 2px; }
+}
+
+/* logic_grid */
+.pz-logic_grid-groups {
+  display: grid;
+  gap: 5px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--pz-line);
+  border-radius: 12px;
+  background: var(--pz-soft);
+  color: var(--pz-ink);
+  font-size: .95rem;
+}
+.pz-logic_grid-groups div {
+  display: grid;
+  grid-template-columns: minmax(80px, max-content) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.pz-logic_grid-groups dt {
+  color: var(--pz-accent);
+  font-weight: 750;
+}
+.pz-logic_grid-groups dd { margin: 0; }
+.pz-logic_grid-clues {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 6px 8px 6px 2rem;
+  color: var(--pz-ink);
+}
+.pz-logic_grid-clues li::marker {
+  color: var(--pz-accent);
+  font-weight: 750;
+}
+
+/* truth_liar */
+.pz-truth_liar-board {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pz-truth_liar-speaker {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+}
+.pz-truth_liar-name {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  border: 1px solid var(--pz-line);
+  border-radius: 50%;
+  background: var(--pz-fill);
+  color: var(--pz-accent);
+  font-weight: 750;
+  white-space: nowrap;
+}
+.pz-truth_liar-bubble {
+  position: relative;
+  min-height: 42px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--pz-line);
+  border-radius: 12px;
+  background: var(--pz-soft);
+  color: var(--pz-ink);
+}
+.pz-truth_liar-bubble::before {
+  position: absolute;
+  top: 14px;
+  left: -5px;
+  width: 8px;
+  height: 8px;
+  border-left: 1px solid var(--pz-line);
+  border-bottom: 1px solid var(--pz-line);
+  background: var(--pz-soft);
+  transform: rotate(45deg);
+  content: "";
+}

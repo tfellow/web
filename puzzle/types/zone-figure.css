@@ -1,0 +1,307 @@
+/* figure_sequence */
+.pz-figure_sequence-board {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pz-figure_sequence-tile {
+  fill: var(--pz-soft);
+  stroke: var(--pz-line);
+  stroke-width: 2;
+}
+
+.pz-figure_sequence-missing {
+  fill: var(--pz-soft);
+  stroke: var(--pz-accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 4 4;
+}
+
+.pz-figure_sequence-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.pz-figure_sequence-options:has(> :nth-child(5)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pz-figure_sequence-options > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.25rem;
+}
+
+.pz-figure_sequence-choice {
+  display: block;
+  width: 100%;
+  max-width: 5.5rem;
+  height: auto;
+}
+
+/* figure_matrix */
+.pz-figure_matrix-board {
+  display: block;
+  width: 100%;
+  max-width: 19rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+.pz-figure_matrix-tile {
+  fill: var(--pz-soft);
+  stroke: var(--pz-line);
+  stroke-width: 2;
+}
+
+.pz-figure_matrix-missing {
+  fill: var(--pz-soft);
+  stroke: var(--pz-accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 4 4;
+}
+
+.pz-figure_matrix-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.pz-figure_matrix-options:has(> :nth-child(5)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pz-figure_matrix-options > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.25rem;
+}
+
+.pz-figure_matrix-choice {
+  display: block;
+  width: 100%;
+  max-width: 5.5rem;
+  height: auto;
+}
+
+/* odd_figure */
+.pz-odd_figure-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.pz-odd_figure-options:has(> :nth-child(5)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pz-odd_figure-options > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.25rem;
+}
+
+.pz-odd_figure-choice {
+  display: block;
+  width: 100%;
+  max-width: 6.25rem;
+  height: auto;
+}
+
+/* maze_path */
+.pz-maze_path-board {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--pz-soft);
+  touch-action: none;
+  user-select: none;
+}
+
+.pz-maze_path-walls {
+  fill: none;
+  stroke: var(--pz-ink);
+  stroke-width: 2.75;
+  stroke-linecap: square;
+}
+
+.pz-maze_path-trail,
+.pz-maze_path-solution {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pz-maze_path-trail { stroke: var(--pz-accent); }
+.pz-maze_path-trail-muted { opacity: 0.28; }
+.pz-maze_path-solution { stroke: var(--pz-ok); }
+.pz-maze_path-start > rect { fill: var(--pz-accent2); }
+.pz-maze_path-exit > rect { fill: var(--pz-c2); }
+.pz-maze_path-star > rect { fill: var(--pz-warn); }
+
+.pz-maze_path-start > text,
+.pz-maze_path-exit > text,
+.pz-maze_path-star > text {
+  fill: var(--pz-ink);
+  font-weight: 700;
+}
+
+/* mirror_rotate */
+.pz-mirror_rotate-board {
+  display: block;
+  width: 100%;
+  max-width: 11rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+.pz-mirror_rotate-empty {
+  stroke: var(--pz-line);
+  stroke-width: 0.9;
+}
+
+.pz-mirror_rotate-filled {
+  stroke: var(--pz-ink);
+  stroke-width: 0.9;
+}
+
+.pz-mirror_rotate-mark {
+  stroke: var(--pz-ink);
+  stroke-width: 0.9;
+}
+
+.pz-mirror_rotate-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.pz-mirror_rotate-options:has(> :nth-child(5)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pz-mirror_rotate-options > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.25rem;
+}
+
+.pz-mirror_rotate-choice {
+  display: block;
+  width: 100%;
+  max-width: 5.25rem;
+  height: auto;
+}
+
+/* cube_net */
+.pz-cube_net-board {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.pz-cube_net-square,
+.pz-cube_net-face-0,
+.pz-cube_net-face-1,
+.pz-cube_net-face-2 {
+  fill: var(--pz-soft);
+  stroke: var(--pz-ink);
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+}
+
+.pz-cube_net-face-1 { fill: var(--pz-c1); }
+.pz-cube_net-face-2 { fill: var(--pz-c2); }
+.pz-cube_net-symbol { fill: var(--pz-ink); font-weight: 700; }
+
+.pz-cube_net-arrow {
+  fill: none;
+  stroke: var(--pz-ink);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pz-cube_net-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.pz-cube_net-options:has(> :nth-child(5)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pz-cube_net-options > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.25rem;
+}
+
+.pz-cube_net-choice {
+  display: block;
+  width: 100%;
+  max-width: 7rem;
+  height: auto;
+}
+
+/* matchstick */
+.pz-matchstick-board {
+  display: block;
+  width: 100%;
+  max-width: 25rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+.pz-matchstick-wood {
+  stroke: var(--pz-warn);
+  stroke-width: 4.3;
+  stroke-linecap: round;
+}
+
+.pz-matchstick-tip {
+  fill: var(--pz-no);
+}
+
+.pz-matchstick-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.pz-matchstick-options > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.25rem;
+}
+
+.pz-matchstick-choice {
+  display: block;
+  width: 100%;
+  max-width: 9.5rem;
+  height: auto;
+}

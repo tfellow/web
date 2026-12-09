@@ -65,7 +65,8 @@ const COUNTERS = {
     for (let i = 1; i <= 8; i++) { try { vm.runInContext(r(`xray/units-${i}.js`), ctx); } catch (e) { /* 아직 없는 파일 */ } }
     const units = w.SX_UNITS || [];
     return { units: units.length, questions: sum(units, u => (u.practice || []).length + (u.quiz || []).length) };
-  },
+  }
+,
   'grammar2': r => {
     // 단원 목록(data/index.js) + 단원별 기본·응용·도전 문제 (data/u/단원ID.json)
     const units = run(r('grammar2/data/index.js'), 'MG2_UNITS');
@@ -75,6 +76,11 @@ const COUNTERS = {
     // 문장 틀 + 의사소통 표현 (data/index.js), 하나마다 배열·빈칸·한→영·조건 영작 4문항
     const idx = run(r('pattern/data/index.js'), 'PW_INDEX');
     return { frames: idx.frames.length, expressions: idx.comm.length, questions: (idx.frames.length + idx.comm.length) * 4 };
+  },
+  'puzzle-lab': r => {
+    // 문제는 그때그때 만들어요. 퍼즐 종류(index.html의 types/*.js) + 영어 낱말 퍼즐 단어장(data/words.js)
+    const types = (r('puzzle/index.html').match(/src="types\/[a-z_]+\.js/g) || []).length;
+    return { types, words: run('var PZ = {}; ' + r('puzzle/data/words.js'), 'PZ.words').length };
   }
 };
 

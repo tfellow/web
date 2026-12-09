@@ -42,6 +42,7 @@
 | `mbti/` | MY Type Finder (나의 성격유형 탐험, 한국어·A2 영어, 로그인 필수, 결과 mtf_results) | Codex 초안 + Claude | Claude (문항·결과 글은 모두 새로 씀. 시판 검사 문항을 넣지 않아요) |
 | `lessonlab/` | MY Lesson Lab (교과서 단원 워크북, YBM 중1·2 지도서 워크시트 풀이, 결과 ll_progress) | Codex 화면 초안 + Antigravity·Codex 자료 변환 + Claude | Claude (원본 작업 폴더 `★Claude★/중1 워크북`, `work/deploy.js`로 옮김. 문제 자료는 저장소에 두지 않고 Supabase ll_lessons에만) |
 | `pattern/` | MY Pattern Writing (패턴 작문: 문장 틀 208·의사소통 표현 100, 4단계 쓰기 + AI 첨삭, 결과 pw_progress) | Codex 자료 초안 + Gemini 검토 + Claude | Claude (원본 작업 폴더 `★Claude★/패턴 작문`, `app_build/pw_data.py`가 `pattern/data/`를 만들어요. data 파일은 손으로 고치지 않아요) |
+| `puzzle/` | MY Puzzle Lab (두뇌 퍼즐 연구소: 수리·논리·도형·영어 낱말 퍼즐 20종, 레벨 5단계, 문제는 그때그때 생성, 결과 pz_plays·pz_progress) | Codex 퍼즐 엔진(types/) + Antigravity 책 분석·단어장 + Claude | Claude (원본 작업 폴더 `★Claude★/Quiz Books/site/puzzle`, 검사 `node test/run.js`. `data/words.js`는 `Quiz Books/work/build_words.py`가 만들어요. 퍼즐 책의 문제·그림은 넣지 않아요) |
 
 처음 만든 AI가 확실하지 않은 앱은 선생님이 알려 주시면 고쳐요.
 

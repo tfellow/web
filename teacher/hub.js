@@ -28,6 +28,7 @@ const APPS = [
   { id: "grammar", name: "문법", icon: "✏️", src: "sb", url: "../grammar/" },
   { id: "quiz", name: "Quiz Queens", icon: "👑", src: "sb", url: "../quiz/", cumulative: true },
   { id: "brainup", name: "Brain Up", icon: "🧠", src: "sb", url: "../brainup/" },
+  { id: "puzzle", name: "두뇌 퍼즐", icon: "🔬", src: "sb", url: "../puzzle/" },
   { id: "vocab", name: "단어숲", icon: "🌳", src: "sb", url: "../danuhsup/" },
   { id: "cloze", name: "Cloze", icon: "🧩", src: "sb", url: "../cloze/" },
   { id: "writing", name: "영작문", icon: "✍️", src: "sb", url: "../writing1/" },
@@ -52,7 +53,7 @@ const APPS = [
 ];
 const APP = Object.fromEntries(APPS.map(a => [a.id, a]));
 const SOURCES = {
-  sb: { name: "Supabase", desc: "독서 여권 · 지식 여권 · 리딩 메트로 · 문법 · 문법 2.0 · 단어숲 · Cloze · 영작문 · 패턴 작문 · Quiz Queens · Brain Up · 말하기 · 레벨 테스트 · 기초 테스트 · 기초 학습 · 역사 박물관 · English Arcade · Word Rush · Word Arcade · 문장 체육관 · 오늘의 영어 · 학생 명단" },
+  sb: { name: "Supabase", desc: "독서 여권 · 지식 여권 · 리딩 메트로 · 문법 · 문법 2.0 · 단어숲 · Cloze · 영작문 · 패턴 작문 · Quiz Queens · Brain Up · 두뇌 퍼즐 · 말하기 · 레벨 테스트 · 기초 테스트 · 기초 학습 · 역사 박물관 · English Arcade · Word Rush · Word Arcade · 문장 체육관 · 오늘의 영어 · 학생 명단" },
   fk: { name: "Firebase (Kahoot)", desc: "Kahoot · MY Class · 보상" },
 };
 
@@ -248,7 +249,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "history", "myarcade", "wordrush", "warcade", "sgym", "today", "mtf"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "history", "myarcade", "wordrush", "warcade", "sgym", "today", "mtf", "puzzle"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -512,6 +513,22 @@ async function sbLoad() {
     const rows = await sbAll(() => c.from("mtf_results").select("id,email,lang,type,created_at").order("id"));
     rows.forEach(r => addEvent({ e: r.email, a: "mtf", t: toMs(r.created_at), k: "test", title: "성격유형 탐험" + (r.lang === "en" ? " (영어판)" : ""), type: r.type }));
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/mtf_results/.test(e.message || "")) warn("성격유형", e); }
+
+  try { // MY Puzzle Lab (두뇌 퍼즐 연구소) — 문제 1개 = 이벤트 1개, 별·맞힌 수는 pz_progress (표가 아직 없으면 조용히 넘어가요)
+    const PZN = { number_sequence: "수열", number_grid: "숫자 격자", symbol_math: "기호 계산", balance_scale: "저울", magic_square: "마방진",
+      cipher_code: "암호 해독", logic_grid: "논리 추리", truth_liar: "참말·거짓말", figure_sequence: "도형 수열", figure_matrix: "도형 행렬",
+      odd_figure: "다른 하나 찾기", mirror_rotate: "거울·회전", maze_path: "미로", cube_net: "전개도", matchstick: "성냥개비",
+      crossword: "크로스워드", word_search: "단어 찾기", anagram: "철자 바꾸기", missing_letters: "빠진 글자", word_ladder: "단어 사다리" };
+    const rows = await sbAll(() => c.from("pz_plays").select("id,email,type,level,mode,correct,hints,created_at").order("id"));
+    rows.forEach(r => addEvent({ e: r.email, a: "puzzle", t: toMs(r.created_at), k: "game", title: "두뇌 퍼즐 · " + (PZN[r.type] || r.type) + " ★" + r.level + (r.mode === "daily" ? " (오늘의 퍼즐)" : ""),
+      s: r.correct ? 1 : 0, n: 1, p: r.correct ? 100 : 0, hints: num(r.hints) }));
+    const prog = await sbAll(() => c.from("pz_progress").select("email,data,updated_at"));
+    prog.forEach(r => {
+      const d = r.data || {}, email = low(r.email); if (!person(email)) return;
+      let stars = 0; for (const t of Object.values(d.types || {})) for (const v of Object.values(t.stars || {})) stars += num(v);
+      state.snap.puzzle.set(email, { stars, solved: num(d.solved), played: num(d.played), last: toMs(r.updated_at) });
+    });
+  } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/pz_plays|pz_progress/.test(e.message || "")) warn("두뇌 퍼즐", e); }
 
   try { // Quiz Queens (구글 시트) — Supabase 로그인 토큰으로 선생님임을 확인해요
     const { data } = await c.auth.getSession();
@@ -828,6 +845,13 @@ function cell(id, email, x) {
       const sub = id === "history" ? `퍼즐 ${sum("puzzles")} · 카드 ${sum("mastered")}` : `${sum("n")}문제${sum("xp") ? " · " + sum("xp") + " XP" : ""}`;
       return { main: plays, on, html: `<span class="m">${head}${a != null ? " · " + Math.round(a) + "%" : ""}</span><span class="sub">${sub}</span>`, csv: `${head} / ${a != null ? Math.round(a) + "%" : ""} / ${sub}` };
     }
+    case "puzzle": { // 푼 문제·정답률은 고른 기간, 별·맞힌 퍼즐은 누적
+      const g = state.snap.puzzle.get(email), u = s ? s.items : [];
+      if (!u.length && !g) return none;
+      const ok = u.reduce((t, e) => t + num(e.s), 0);
+      return { main: u.length, on, html: `<span class="m">🔬 ${u.length}문제${u.length ? " · " + pct(ok, u.length) + "%" : ""}</span><span class="sub">${g ? "⭐" + g.stars + " · 맞힘 " + g.solved : ""}${!u.length && g ? " · " + fmtWhen(g.last) : ""}</span>`,
+        csv: `${u.length}문제 / 정답률 ${u.length ? pct(ok, u.length) + "%" : ""} / 별 ${g ? g.stars : 0} / 누적 맞힌 퍼즐 ${g ? g.solved : 0}` };
+    }
     case "mtf": { // 성격유형도 기간과 상관없이 가장 최근 결과
       const all = evsOf(email).filter(e => e.a === "mtf");
       if (!all.length) return none;
@@ -1049,6 +1073,8 @@ function studentSummary(p, Mall, Mweek) {
     apps[id] = { n: id === "wordrush" ? sum("plays") : it.length, q: sum("n"), avg: ps.length ? Math.round(avg(ps)) : null, xp: sum("xp"), last: last(id) };
     if (id === "history") Object.assign(apps[id], { puzzles: sum("puzzles"), mastered: sum("mastered") });
   }
+  const pz = state.snap.puzzle.get(p.email), pzi = items("puzzle");
+  if (pz || pzi.length) apps.puzzle = { n: pzi.length, acc: pzi.length ? pct(pzi.reduce((t, e) => t + num(e.s), 0), pzi.length) : null, stars: pz ? pz.stars : 0, solved: pz ? pz.solved : pzi.filter(e => e.s).length, last: Math.max(pz ? pz.last : 0, last("puzzle")) };
   const tf = items("mtf").slice().sort((a, b) => b.t - a.t); if (tf.length) apps.mtf = { n: tf.length, type: tf[0].type, last: tf[0].t };
   const lt = items("level").slice().sort((a, b) => b.t - a.t); if (lt.length) apps.level = { n: lt.length, cefr: lt[0].cefr, sub: lt[0].sub, lex: lt[0].lex, ar: lt[0].ar, vsize: lt[0].vsize, last: lt[0].t };
   const bt = items("basic").slice().sort((a, b) => b.t - a.t); if (bt.length) apps.basic = { n: bt.length, level: bt[0].lvl, label: bt[0].label, lex: bt[0].lex, ar: bt[0].ar, last: bt[0].t };
@@ -1134,7 +1160,7 @@ function renderConn() {
   });
   box.querySelectorAll("[data-out]").forEach(b => b.onclick = async () => {
     const id = b.dataset.out;
-    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "history", "myarcade", "wordrush", "warcade", "sgym", "today", "mtf"]); renderConn(); render(); }
+    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "history", "myarcade", "wordrush", "warcade", "sgym", "today", "mtf", "puzzle"]); renderConn(); render(); }
     else fbSignOut(id);
   });
 }
@@ -1271,6 +1297,7 @@ function evValue(ev) {
   if (ev.a === "sentence2") return `📝 ${ev.s}/${ev.n}`;
   if (ev.a === "history") return ev.n ? `🏛️ ${ev.s}/${ev.n}` : "🏛️ 관람";
   if (ev.a === "brainup") return `🧠 ${ev.s}/${ev.n} · +${ev.pts}점`;
+  if (ev.a === "puzzle") return ev.s ? "🔬 정답" : "🔬 오답";
   if (ev.a === "mtf") return `🧩 ${esc(ev.type || "")}`;
   if (ev.a === "level") return `🧭 ${lvTxt(ev)} · ${lexTxt(ev.lex)}`;
   if (ev.a === "basic") return `🌱 ${ev.label || ""} · ${lexTxt(ev.lex)}`;
