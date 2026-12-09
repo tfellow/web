@@ -19,6 +19,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-09 · Claude · puzzle · (선생님 요청) 크로스워드·철자 바꾸기의 우리말 뜻은 첫 힌트에서만 보이게, 힌트 하나마다 −3점(맞히면 10점, 최소 4점)·별은 점수로(45/35/25), 답을 낸 뒤 Enter로 다음 문제, 교사 화면은 문제가 있는 연구소만 열로, guide.html · 이 커밋
 - 2026-12-09 · Claude + Codex + Antigravity · puzzle (새 앱), myeverse(카드·그림 puzzle-lab.jpg, stats.js v=7, count-content), assets/my-apps.js(v=13, 모든 페이지), teacher(hub.js v=30), me, privacy.html, TEAM.md · (선생님 요청) MY Puzzle Lab 두뇌 퍼즐 연구소: 퍼즐 책 31권을 Antigravity가 분석해 유형만 참고(문제·그림은 옮기지 않음), Codex(xhigh)가 퍼즐 엔진 20종(수리 5·논리 3·도형 7·영어 낱말 5, 답이 하나인지 검사하는 생성기), Antigravity가 A1~B2 단어장 1,499개, Claude가 화면·로그인·DB(pz_plays·pz_progress·pz_settings)·교사 화면 #/teacher·검수(조사, 숫자 범위, 폰 화면). 레벨 5단계, 4/5 맞히면 다음 레벨, 오늘의 퍼즐 5, 힌트, 설명서 guide.html · 이 커밋
 
 - 2026-12-09 · Claude + Codex · pattern · 문제 더 풀기 고등 완성(전 학년 끝): 고등 틀 42개 예문 10개·단계마다 문제 5개, 고등 의사소통 C4-01~15 대화 4개 더·문제 5개. Codex 초안 → Claude 검수(practice_fixes.json 121곳), PW_VER 5 · 이 커밋

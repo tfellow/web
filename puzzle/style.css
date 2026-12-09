@@ -86,6 +86,7 @@ button { font: inherit; }
 .pz-zone-star { font-size: .85rem; color: var(--muted); }
 .zone-number { border-top: 5px solid #5644cb; } .zone-logic { border-top: 5px solid #1f9e8f; }
 .zone-figure { border-top: 5px solid #e0573d; } .zone-word { border-top: 5px solid #f0b429; }
+.zone-quiz { border-top: 5px solid #2f7fd6; } .zone-wit { border-top: 5px solid #d64f9a; }
 @media (max-width: 560px) { .pz-zones { grid-template-columns: 1fr; } }
 
 /* 연구소 · 유형 */
@@ -194,3 +195,9 @@ button { font: inherit; }
 .tc-settings { padding: 16px; display: grid; gap: 6px; }
 .tc-switch { display: flex; gap: 10px; align-items: center; font-weight: 700; }
 .tc-switch input { width: 22px; height: 22px; }
+
+/* Quiz·Wit 연구소: 우리말 풀이 */
+.pz-ko-help { margin: 10px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--pz-soft, #f3f0ff); color: #3a3355; font-size: .98rem; line-height: 1.55; }
+.pz-ko-btn { background: #fff; }
+
+.pz-finish-sub { color: var(--muted); font-size: .95rem; margin-top: -4px; }

@@ -142,11 +142,11 @@ function draw() {
 }
 
 function studentTable(list) {
-  const zones = window.PZ.ZONES;
+  const zones = window.PZ.ZONES.filter(z => window.PZ.order.some(id => window.PZ.types[id].zone === z.id));
   return `<table class="tc-table"><thead><tr><th>학년·반·번호</th><th>이름</th><th>푼 문제</th><th>정답률</th>${zones.map(z => `<th>${z.icon} ${esc(z.ko.replace(" 연구소", ""))}</th>`).join("")}<th>별</th><th>힌트</th><th>최근</th></tr></thead><tbody>
   ${list.map(s => `<tr><td>${s.grade ? `${s.grade}-${s.cls}-${s.no}` : "<span class='tc-mute'>-</span>"}</td><td title="${esc(s.email)}">${esc(s.name)}</td><td>${s.n}</td><td>${pct(s.ok, s.n)}</td>
     ${zones.map(z => { const x = s.zones[z.id]; return `<td>${x ? `${x.ok}/${x.n}` : "<span class='tc-mute'>-</span>"}</td>`; }).join("")}
-    <td>⭐ ${s.stars}</td><td>${s.hints}</td><td>${s.last ? when(s.last) : "-"}</td></tr>`).join("") || `<tr><td colspan="10" class="tc-mute">아직 기록이 없어요.</td></tr>`}
+    <td>⭐ ${s.stars}</td><td>${s.hints}</td><td>${s.last ? when(s.last) : "-"}</td></tr>`).join("") || `<tr><td colspan="${7 + zones.length}" class="tc-mute">아직 기록이 없어요.</td></tr>`}
   </tbody></table>`;
 }
 

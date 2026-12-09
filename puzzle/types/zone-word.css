@@ -113,6 +113,8 @@
   background: var(--pz-soft);
 }
 
+.pz-crossword-meaning { display: none; }
+.pz-crossword-show-ko .pz-crossword-meaning, .pz-locked .pz-crossword-meaning { display: inline; }
 .pz-crossword-meaning {
   color: color-mix(in srgb, var(--pz-ink) 72%, var(--pz-fill));
   filter: grayscale(1);

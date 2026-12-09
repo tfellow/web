@@ -153,10 +153,9 @@ PZ.register({
     if (tiles.join("") === entry.w) tiles.push(tiles.shift());
     return {
       prompt: "글자를 순서대로 누르거나 입력해 영어 단어를 만들어요.",
-      answer: entry.w, tiles, clue: entry.clue, meaning: level <= 2 ? entry.ko : "",
+      answer: entry.w, tiles, clue: entry.clue, meaning: "",   // 우리말 뜻은 힌트 1에서만 보여요
       explain: `글자를 바르게 배열한 단어: ${entry.w} (뜻: ${entry.ko})`,
-      hints: level <= 2 ? [`첫 글자는 ${PZ.josa(entry.w[0], "이에요/예요")}.`] :
-        [`${PZ.josa("‘" + entry.ko + "’", "이라는/라는")} 뜻이에요.`, `첫 글자는 ${PZ.josa(entry.w[0], "이에요/예요")}.`]
+      hints: [`${PZ.josa("‘" + entry.ko + "’", "이라는/라는")} 뜻이에요.`, `첫 글자는 ${PZ.josa(entry.w[0], "이에요/예요")}.`]
     };
   },
 

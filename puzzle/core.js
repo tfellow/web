@@ -14,7 +14,9 @@ PZ.ZONES = [
   { id: "number", icon: "🔢", en: "Number Lab", ko: "수리 연구소", desc: "숫자 규칙과 계산 퍼즐" },
   { id: "logic", icon: "🧩", en: "Logic Lab", ko: "논리·암호 연구소", desc: "추리하고 암호를 풀어요" },
   { id: "figure", icon: "📐", en: "Shape Lab", ko: "도형·공간 연구소", desc: "도형 규칙과 공간 감각" },
-  { id: "word", icon: "🔤", en: "Word Lab", ko: "영어 낱말 연구소", desc: "영어 단어 퍼즐" }
+  { id: "word", icon: "🔤", en: "Word Lab", ko: "영어 낱말 연구소", desc: "영어 단어 퍼즐" },
+  { id: "quiz", icon: "🌍", en: "Quiz Lab", ko: "영어 상식 연구소", desc: "영어로 푸는 상식 퀴즈" },
+  { id: "wit", icon: "😄", en: "Wit Lab", ko: "재치 연구소", desc: "수수께끼·관용어·속담" }
 ];
 
 /* ---------- 시드 난수 (mulberry32) ---------- */
@@ -61,11 +63,28 @@ PZ.make = function (typeId, level, seed, ctx) {
   const t = PZ.types[typeId];
   if (!t) throw new Error("unknown type " + typeId);
   const lv = Math.max(1, Math.min(t.levels, level | 0));
-  const p = t.generate(PZ.rng(typeId + ":" + lv + ":" + seed), lv, ctx || PZ.ctx());
+  const c = Object.assign({}, ctx || PZ.ctx(), { seed: String(seed), typeId, level: lv });
+  const p = t.generate(PZ.rng(typeId + ":" + lv + ":" + seed), lv, c);
   p.type = typeId; p.level = lv; p.seed = String(seed);
   return p;
 };
-PZ.ctx = function () { return { words: PZ.words || [] }; };
+/* 점수: 맞히면 10점, 힌트 하나마다 −3점 (맞히면 최소 4점), 틀리면 0점. 한 판 5문제 = 50점 만점 */
+PZ.HINT_COST = 3;
+PZ.points = (correct, hints) => correct ? Math.max(4, 10 - PZ.HINT_COST * (hints | 0)) : 0;
+
+PZ.ctx = function () { return { words: PZ.words || [], bank: PZ.bank || {} }; };
+
+/* 문항 은행에서 하나 고르기 (Quiz·Wit 연구소).  시드가 "기준-번호" 꼴이면(한 판 = 기준이 같은 시드 5개)
+ * 기준마다 은행을 한 번 섞고 번호 순서대로 골라서, 한 판 안에서는 같은 문항이 다시 나오지 않아요. */
+PZ.bankPick = function (list, ctx) {
+  if (!list || !list.length) throw new Error("empty bank for " + ctx.typeId + " L" + ctx.level);
+  const s = String(ctx.seed), m = /^(.*)-(\d+)$/.exec(s), salt = "bank:" + ctx.typeId + ":" + ctx.level + ":";
+  if (m) {
+    const order = PZ.rng(salt + m[1]).shuffle(list.map((_, i) => i));
+    return list[order[Number(m[2]) % list.length]];
+  }
+  return list[PZ.hashSeed(salt + s) % list.length];
+};
 
 /* 공통 도구 */
 PZ.uniq = arr => Array.from(new Set(arr));

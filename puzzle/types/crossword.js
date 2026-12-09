@@ -194,11 +194,11 @@ PZ.register({
         answer[key] = letter;
         return key;
       });
-      return { no: numbers.get(start), dir, cells, clue: entry.clue, meaning: level <= 2 ? entry.ko : "" };
+      return { no: numbers.get(start), dir, cells, clue: entry.clue, meaning: entry.ko };
     });
     const example = placed[0], side = example.dir === ACROSS ? "가로" : "세로";
-    const hint = level <= 2 ? "가로와 세로가 만나는 칸에는 같은 글자가 들어가요." :
-      `${side} 1번은 ${PZ.josa("‘" + example.entry.ko + "’", "이라는/라는")} 뜻이에요.`;
+    // 힌트 1을 누르면 모든 단서 옆에 우리말 뜻이 나타나요 (render 의 ui.onHint).
+    const hint = "단서마다 우리말 뜻을 보여 줄게요. 가로와 세로가 만나는 칸에는 같은 글자가 들어가요.";
     // Each white square, including blank squares in a submission, has a zero-based "row,col" key.
     return {
       prompt: "가로와 세로 단서를 읽고 칸을 눌러 영어 글자를 써요.",
@@ -313,6 +313,9 @@ PZ.register({
     }
     const content = h("div", { class: "pz-crossword-content" }, [scroller, keyboard, sections]);
     el.appendChild(content);
+    const showKo = () => el.classList.add("pz-crossword-show-ko");
+    if (ui.onHint) ui.onHint(i => { if (i === 0) showKo(); });
+    ui.onReveal(showKo);
 
     function backspace() {
       const i = selected.cells.indexOf(current);

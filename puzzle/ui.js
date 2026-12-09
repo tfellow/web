@@ -12,7 +12,8 @@ PZ.mount = function (host, p, opt) {
   host.innerHTML = "";
   const t0 = Date.now();
   let hintsUsed = 0, done = false;
-  const revealers = [];
+  const revealers = [], hintFns = [];
+  const hintLabel = left => left > 0 ? `💡 힌트 (${left}) · −${PZ.HINT_COST}점` : "💡 힌트 없음";
 
   const head = h("div", { class: "pz-q" }, [
     h("span", { class: "pz-q-tag", text: `${t.icon} ${t.ko} · ${"★".repeat(p.level)}` }),
@@ -23,11 +24,13 @@ PZ.mount = function (host, p, opt) {
   const actions = h("div", { class: "pz-actions" });
   const hintBox = h("ol", { class: "pz-hints" });
   const result = h("div", { class: "pz-result", role: "status", "aria-live": "polite" });
-  const hintBtn = h("button", { type: "button", class: "pz-btn pz-hint-btn", text: `💡 힌트 (${p.hints.length})`, onclick: () => {
+  const hintBtn = h("button", { type: "button", class: "pz-btn pz-hint-btn", text: hintLabel(p.hints.length), onclick: () => {
     if (done || hintsUsed >= p.hints.length) return;
-    hintBox.appendChild(h("li", { text: p.hints[hintsUsed++] }));
-    hintBtn.textContent = hintsUsed >= p.hints.length ? "💡 힌트 없음" : `💡 힌트 (${p.hints.length - hintsUsed})`;
+    const k = hintsUsed++;
+    hintBox.appendChild(h("li", { text: p.hints[k] }));
+    hintBtn.textContent = hintLabel(p.hints.length - hintsUsed);
     hintBtn.disabled = hintsUsed >= p.hints.length;
+    hintFns.forEach(fn => { try { fn(k); } catch (e) { console.warn(e); } });
   } });
   actions.appendChild(hintBtn);
   host.append(head, board, area, actions, hintBox, result);
@@ -46,8 +49,9 @@ PZ.mount = function (host, p, opt) {
       const ms = Date.now() - t0;
       result.className = "pz-result " + (correct ? "ok" : "no");
       result.innerHTML = "";
+      const pts = PZ.points(correct, hintsUsed);
       result.append(
-        h("strong", { text: correct ? "정답이에요! 🎉" : "아쉬워요. 다시 생각해 봐요." }),
+        h("strong", { text: correct ? `정답이에요! 🎉 +${pts}점` + (hintsUsed ? ` (힌트 ${hintsUsed}개 −${10 - pts}점)` : "") : "아쉬워요. 다시 생각해 봐요." }),
         h("p", { class: "pz-explain", text: p.explain })
       );
       if (!correct) revealers.forEach(fn => { try { fn(p.answer); } catch (e) { console.warn(e); } });
@@ -89,7 +93,18 @@ PZ.mount = function (host, p, opt) {
       actions.insertBefore(b, hintBtn);
       return b;
     },
-    onReveal(fn) { revealers.push(fn); }
+    onReveal(fn) { revealers.push(fn); },
+    onHint(fn) { hintFns.push(fn); },   // fn(k): 힌트 k(0부터)를 연 직후
+    // 영어 문제의 우리말 풀이를 접었다 폈다 하는 버튼 (Quiz·Wit 연구소). 답을 낸 뒤에도 눌러 볼 수 있어요.
+    koHelp(text) {
+      if (!text) return null;
+      const box = h("p", { class: "pz-ko-help", lang: "ko", text }); box.hidden = true;
+      const label = () => box.hidden ? "🇰🇷 우리말 보기" : "🇰🇷 우리말 숨기기";
+      const b = h("button", { type: "button", class: "pz-btn pz-ko-btn pz-keep", text: "🇰🇷 우리말 보기", onclick: () => { box.hidden = !box.hidden; b.textContent = label(); } });
+      board.insertAdjacentElement("afterend", box);
+      actions.insertBefore(b, hintBtn);
+      return b;
+    }
   };
 
   try { t.render(board, p, ui); }

@@ -56,10 +56,10 @@ function streak() {
 /* ---------- 오늘의 퍼즐: 날짜로 정하는 5문제 (모두 같은 문제) ---------- */
 function dailySet(day) {
   const r = PZ.rng("daily:" + day);
-  const zones = PZ.ZONES.map(z => z.id).filter(z => PZ.order.some(id => PZ.types[id].zone === z));
+  const zones = PZ.ZONES.map(z => z.id).filter(z => typesIn(z).length);
   const picks = [];
-  zones.forEach(z => picks.push(r.pick(PZ.order.filter(id => PZ.types[id].zone === z))));
-  const rest = PZ.order.filter(id => !picks.includes(id));
+  zones.forEach(z => picks.push(r.pick(typesIn(z))));
+  const rest = PZ.order.filter(id => usable(id) && !picks.includes(id));
   while (picks.length < ROUND && rest.length) picks.push(rest.splice(r.int(0, rest.length - 1), 1)[0]);
   const levels = [2, 2, 3, 3, 4];
   return r.shuffle(picks).slice(0, ROUND).map((id, i) => ({ type: id, level: levels[i], seed: "d" + day + "-" + i }));
@@ -75,9 +75,13 @@ function zoneOf(id) { return PZ.ZONES.find(z => z.id === id); }
 const SHOW_ORDER = ["number_sequence", "number_grid", "symbol_math", "balance_scale", "magic_square",
   "cipher_code", "logic_grid", "truth_liar",
   "figure_sequence", "figure_matrix", "odd_figure", "mirror_rotate", "maze_path", "cube_net", "matchstick",
-  "crossword", "word_search", "anagram", "missing_letters", "word_ladder"];
+  "crossword", "word_search", "anagram", "missing_letters", "word_ladder",
+  "quiz_choice", "quiz_ox", "quiz_match", "clue_ladder",
+  "riddle", "idiom", "proverb"];
 const rank = id => { const i = SHOW_ORDER.indexOf(id); return i < 0 ? 99 : i; };
-function typesIn(zone) { return PZ.order.filter(id => PZ.types[id].zone === zone).sort((a, b) => rank(a) - rank(b)); }
+// 문항 은행 유형(Quiz·Wit)은 은행이 비어 있으면 숨겨요
+function usable(id) { const t = PZ.types[id]; try { return !t.bankSize || t.bankSize(1, PZ.ctx()) > 0; } catch (e) { return false; } }
+function typesIn(zone) { return PZ.order.filter(id => PZ.types[id].zone === zone && usable(id)).sort((a, b) => rank(a) - rank(b)); }
 function zoneStats(zone) {
   const ids = typesIn(zone); let got = 0;
   ids.forEach(id => { const t = prog.types[id]; if (t) for (const k in t.stars) got += t.stars[k]; });
@@ -198,10 +202,16 @@ function nextBtn(host) {
   } });
   host.appendChild(b);
   b.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  // 답을 낸 뒤 Enter(또는 스페이스)를 한 번 더 누르면 다음 문제로 넘어가요: 버튼에 포커스를 줘요.
+  // 답을 낸 그 Enter 는 이미 끝난 뒤라 바로 넘어가지 않아요.
+  setTimeout(() => { if (b.isConnected) b.focus({ preventScroll: true }); }, 0);
 }
 function finish() {
   const r = round, ok = r.res.filter(x => x.correct).length, el = $app(); el.innerHTML = "";
-  let msg = "", stars = ok >= 5 ? 3 : ok >= 4 ? 2 : ok >= 3 ? 1 : 0;
+  // 점수 = 문제마다 PZ.points (힌트를 쓰면 깎여요). 별은 점수로, 다음 레벨은 맞힌 수(4문제)로 정해요.
+  const score = r.res.reduce((t, x) => t + PZ.points(x.correct, x.hints), 0), max = r.list.length * 10;
+  const hintsN = r.res.reduce((t, x) => t + (x.hints | 0), 0);
+  let msg = "", stars = score >= 45 ? 3 : score >= 35 ? 2 : score >= 25 ? 1 : 0;
   if (r.mode === "daily") {
     const d = today(); prog.daily[d] = Math.max(prog.daily[d] || 0, ok);
     msg = ok === ROUND ? "오늘의 퍼즐을 모두 맞혔어요! 내일 또 만나요." : "내일은 새로운 퍼즐이 나와요.";
@@ -212,10 +222,12 @@ function finish() {
     else if (ok >= PASS) msg = "아주 잘했어요!";
     else msg = `${PASS}문제 이상 맞히면 다음 레벨이 열려요. 다시 도전해 봐요!`;
   }
+  if (r.mode !== "daily" && stars < 3 && hintsN && ok >= PASS) msg += " 힌트를 덜 쓰면 별을 더 받아요. ⭐";
   persist();
   const again = r.mode === "daily" ? "#/daily" : `#/play/${r.list[0].type}/${r.list[0].level}`;
   el.append(h("section", { class: "pz-finish" }, [
-    h("p", { class: "pz-finish-big", text: `${ok} / ${r.list.length}` }),
+    h("p", { class: "pz-finish-big", text: `${score}점` }),
+    h("p", { class: "pz-finish-sub", text: `${r.list.length}문제 중 ${ok}문제 맞힘` + (hintsN ? ` · 힌트 ${hintsN}개 사용` : " · 힌트 없이") + ` · ${max}점 만점` }),
     h("p", { class: "pz-finish-stars", "aria-label": `별 ${stars}개`, text: r.mode === "daily" ? "📅" : starStr(stars) }),
     h("p", { text: msg }),
     h("div", { class: "pz-finish-btns" }, [
@@ -239,7 +251,7 @@ function route() {
     const id = m[1], lv = +m[2], t = PZ.types[id];
     if (!t || (lv > tp(id).open && !me.admin)) return go("#/type/" + id);
     const base = Date.now().toString(36);
-    return startRound(Array.from({ length: ROUND }, (_, i) => ({ type: id, level: lv, seed: base + i })), "practice", "#/type/" + id);
+    return startRound(Array.from({ length: ROUND }, (_, i) => ({ type: id, level: lv, seed: base + "-" + i })), "practice", "#/type/" + id);
   }
   if (hs === "#/daily") return startRound(dailySet(today()), "daily", "#/");
   home();
