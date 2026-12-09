@@ -19,6 +19,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-10 · Claude + Codex + Antigravity · puzzle (2단계) · 영어 상식 연구소(상식 퀴즈·O/X·짝짓기·5단계 힌트 추리·단답형·진짜일까 가짜일까·순서대로)와 재치 연구소(수수께끼·관용어·속담·말장난) 새로 열고, 영어 낱말 연구소에 6종(다른 단어 찾기·분류하기·단어 조각·끝말잇기·짝 단어·숨은 단어) 더해 모두 37종. 문항 1,579개(Antigravity 초안 → Codex 사실 확인 → Claude 검수, data/quiz.js·wit.js·wordbank.js는 Quiz Books/work/bank/build_bank.py가 만들어요). Teacher Hub 퍼즐 이름 17개 추가(hub v=31), 첫 페이지 카드에 문항 수. 새 SQL 없음 · 이 커밋
 - 2026-12-10 · Claude · teacher(layout.js 새 파일, hub.css v=4, supabase_layouts.sql, README), myeverse(layout.js 새 파일, app.js v=6 분야 버튼을 그때그때 찾게) · (선생님 요청) Teacher Hub 앱 바로가기 **✏️ 배치 편집**: 카테고리 만들기·이름 고치기·순서·지우기, 카드 끌어서 옮기기(마우스·터치), Teacher Hub와 첫 페이지를 따로 편집. 저장은 Supabase `mv_layouts`(hub/front, 읽기는 누구나·쓰기는 is_admin, SQL 실행함). 첫 페이지는 저장된 배치가 있을 때만 카드 자리·칸 이름·설명·분야 버튼을 바꾸고 카드 HTML은 그대로라, 새 앱 카드는 지금처럼 `myeverse/index.html`에 넣으면 돼요 · 이 커밋
 
 - 2026-12-09 · Claude · puzzle · (선생님 요청) 크로스워드·철자 바꾸기의 우리말 뜻은 첫 힌트에서만 보이게, 힌트 하나마다 −3점(맞히면 10점, 최소 4점)·별은 점수로(45/35/25), 답을 낸 뒤 Enter로 다음 문제, 교사 화면은 문제가 있는 연구소만 열로, guide.html · 이 커밋

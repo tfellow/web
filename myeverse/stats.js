@@ -21,7 +21,7 @@
     'xray': [['단원', '개', ['units']], q],
     'grammar2': [['단원', '개', ['units']], q],
     'pattern': [['틀·표현', '개', ['frames', 'expressions']], q],
-    'puzzle-lab': [['퍼즐', '종', ['types']], ['단어', '개', ['words']]]
+    'puzzle-lab': [['퍼즐', '종', ['types']], ['문항', '개', ['items']], ['단어', '개', ['words']]]
   };
   const DAYS = 7;
   const total = (data, keys) => {

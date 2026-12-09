@@ -1,0 +1,136 @@
+/* quiz_choice */
+.pz-quiz_choice-question,
+.pz-quiz_ox-question,
+.pz-quiz_match-question,
+.pz-clue_ladder-question,
+.pz-riddle-question,
+.pz-idiom-question,
+.pz-proverb-question {
+  padding: clamp(14px, 4vw, 22px);
+  border: 1px solid var(--pz-line);
+  border-radius: 16px;
+  background: var(--pz-soft);
+  color: var(--pz-ink);
+  font-size: clamp(1.15rem, 3.6vw, 1.35rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.pz-quiz_choice-option,
+.pz-quiz_ox-option,
+.pz-clue_ladder-option,
+.pz-riddle-option,
+.pz-idiom-option,
+.pz-proverb-option {
+  min-width: 0;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .pz-quiz_choice-long { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* quiz_ox */
+.pz-quiz_ox-option { line-height: 1.4; }
+
+/* quiz_match */
+.pz-quiz_match-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 3vw, 14px);
+  margin-top: 10px;
+}
+
+.pz-quiz_match-column {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.pz-quiz_match-card {
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 7px clamp(6px, 2vw, 12px);
+  border: 2px solid var(--pz-quiz_match-link, var(--pz-line));
+  border-radius: 12px;
+  background: var(--pz-soft);
+  color: var(--pz-ink);
+  font-size: 1.15rem;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+}
+
+.pz-quiz_match-card:disabled { cursor: default; opacity: 1; }
+.pz-quiz_match-card.pz-quiz_match-selected { border-style: dashed; border-color: var(--pz-accent); background: var(--pz-fill); }
+.pz-quiz_match-card[data-link="1"] { --pz-quiz_match-link: var(--pz-c1); }
+.pz-quiz_match-card[data-link="2"] { --pz-quiz_match-link: var(--pz-c2); }
+.pz-quiz_match-card[data-link="3"] { --pz-quiz_match-link: var(--pz-c3); }
+.pz-quiz_match-card[data-link="4"] { --pz-quiz_match-link: var(--pz-c4); }
+.pz-quiz_match-card[data-result="ok"] { --pz-quiz_match-link: var(--pz-ok); }
+.pz-quiz_match-card[data-result="no"] { --pz-quiz_match-link: var(--pz-no); }
+
+.pz-quiz_match-text { min-width: 0; overflow-wrap: anywhere; }
+.pz-quiz_match-badge {
+  flex: none;
+  min-width: 1.55em;
+  padding: 0 3px;
+  border: 2px solid var(--pz-quiz_match-link);
+  border-radius: 1em;
+  font-size: .8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pz-quiz_match-reveal {
+  margin-top: 12px;
+  padding: 10px;
+  border: 2px solid var(--pz-ok);
+  border-radius: 12px;
+  background: var(--pz-soft);
+}
+
+.pz-quiz_match-reveal-title { color: var(--pz-ok); font-weight: 700; }
+.pz-quiz_match-pairs { margin: 6px 0 0; padding: 0; list-style: none; }
+.pz-quiz_match-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 6px;
+  padding: 4px 0;
+  color: var(--pz-ink);
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+.pz-quiz_match-pair > [aria-hidden] { color: var(--pz-ok); }
+
+/* clue_ladder */
+.pz-clue_ladder-kind { font-weight: 700; }
+.pz-clue_ladder-list { margin: 8px 0 0; padding-inline-start: 1.5em; }
+.pz-clue_ladder-clue + .pz-clue_ladder-clue { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--pz-line); }
+.pz-clue_ladder-clue::marker { color: var(--pz-accent); font-weight: 700; }
+.pz-clue_ladder-korean { margin-top: 4px; font-size: 1rem; }
+
+/* riddle */
+.pz-riddle-question { font-weight: 650; }
+
+/* idiom */
+.pz-idiom-expression { font-size: 1.35rem; font-weight: 750; }
+.pz-idiom-example { margin-top: 8px; }
+.pz-idiom-highlight {
+  padding: 0 .12em;
+  background: var(--pz-accent2);
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .14em;
+  box-decoration-break: clone;
+}
+
+/* proverb */
+.pz-proverb-question { font-weight: 650; }

@@ -80,7 +80,9 @@ const COUNTERS = {
   'puzzle-lab': r => {
     // 문제는 그때그때 만들어요. 퍼즐 종류(index.html의 types/*.js) + 영어 낱말 퍼즐 단어장(data/words.js)
     const types = (r('puzzle/index.html').match(/src="types\/[a-z_]+\.js/g) || []).length;
-    return { types, words: run('var PZ = {}; ' + r('puzzle/data/words.js'), 'PZ.words').length };
+    const bank = run('var PZ = {}; ' + ['quiz', 'wit', 'wordbank'].map(f => r('puzzle/data/' + f + '.js')).join(';'), 'PZ.bank');
+    const items = Object.values(bank).reduce((n, list) => n + list.length, 0);
+    return { types, words: run('var PZ = {}; ' + r('puzzle/data/words.js'), 'PZ.words').length, items };
   }
 };
 
