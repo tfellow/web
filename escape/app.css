@@ -641,4 +641,5 @@ aside.text-panel { max-height: 75vh; display: flex; flex-direction: column; }
 .rank-list li.me { background: #ece6ff; font-weight: 700; }
 .rank-list .rank-d { color: var(--plum); font-size: 0.85rem; }
 .rank-card .note, .score-card .note { color: #5d6283; font-size: 0.88rem; margin-top: 8px; }
-.ko-note { margin: 6px 0 2px; color: #3d3f6b; background: #f1f3ff; }
+.ko-note { display: flex; gap: 8px; align-items: baseline; margin: 6px 0 12px; color: #3d3f6b; font-size: 1rem; line-height: 1.5; }
+.ko-tag { flex: none; padding: 1px 8px; border-radius: 999px; background: #eef0ff; color: #4b47a8; font-size: 0.78rem; font-weight: 700; }
