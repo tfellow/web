@@ -497,11 +497,11 @@
     });
     if (cards.length === 5 && run.rooms.lab.open) {
       const clue = element("span", "letter-tile clue", symbol("💡"));
-      clue.title = run.d === 3 && !run.final.hints ? "마지막 문의 단서 카드" : "암호의 뜻 · " + code.ko;
+      clue.title = run.final.hints ? "암호의 뜻 · " + code.ko : "마지막 문의 단서 카드";
       clue.setAttribute("aria-label", clue.title);
       tiles.push(clue);
     }
-    const meaning = cards.length === 5 && run.rooms.lab.open && (run.d < 3 || run.final.hints);
+    const meaning = run.final.hints > 0;
     return element("section", "surface inventory",
       element("div", "", element("h2", "", "모은 글자"),
         element("p", "", meaning ? "💡 암호의 뜻 · " + code.ko : "마지막 문에 사용할 글자 카드예요.")),
@@ -795,7 +795,11 @@
     }
 
     if (q.type === "choice" || q.type === "blank") {
-      if (item.ko && q.type === "blank" && q.cat !== "dict") body.append(element("p", "prompt-note", item.ko));
+      // 보기만 있고 문장이 없는 고르기 문제(예: 우리말 뜻 → 영어 단어)는 우리말 뜻을 문제로 보여 줘요.
+      const bareChoice = q.type === "choice" && !/[A-Za-z가-힣]/.test(String(item.text || "").replace(/\[\[[^\]]*\]\]/g, ""));
+      if (item.ko && ((q.type === "blank" && q.cat !== "dict") || bareChoice)) body.append(element("p", "prompt-note", item.ko));
+      // 뜻도 문장도 없이 철자만 다른 보기(예: message / messege …)는 무엇을 고르는지 알려 줘요.
+      else if (bareChoice && !["dict", "listen", "more", "read"].includes(q.cat)) body.append(element("p", "prompt-note", "철자가 바른 단어를 골라 봅시다."));
       body.append(element("div", "question-stem gap-stem", fillGaps(q, (i, gap) => {
         if (done && current.answer.correct) return element("strong", "gap-correct", current.draft[i]);
         const value = current.draft[i] || "빈칸 " + (i + 1);
@@ -961,7 +965,7 @@
       const reward = earned.length ? earned.map(card => letterTile(card, run.d === 1))
         : code.w.length === 5 && room.id === "lab" ? element("span", "letter-tile clue", symbol("💡")) : null;
       if (reward) feedback.append(element("div", "reward", reward,
-        element("span", "", earned.length ? "글자 카드를 얻었어요." : run.d < 3 ? "암호의 뜻 · " + code.ko : "마지막 문의 단서 카드를 얻었어요.")));
+        element("span", "", earned.length ? "글자 카드를 얻었어요." : "마지막 문의 단서 카드를 얻었어요.")));
     }
     keys.next = button(unlocked ? "탈출 지도로" : "다음 문제", "btn primary feedback-next", () => {
       state.current = null;
@@ -1229,11 +1233,10 @@
     }, { disabled: final.selected.length !== cards.length });
 
     const details = element("div", "code-details");
-    if (run.d === 2 || (run.d === 1 && cards.length === 5) || final.hints >= 1) {
-      details.append(element("p", "hint-box", symbol("💡"), " 뜻 · ", code.ko || "등록된 뜻이 없어요."));
-    }
+    // 뜻·첫 글자는 처음부터 보여 주지 않고, 힌트 버튼을 눌러야 나와요(모든 난이도). 쉬움은 무료 힌트 3번 안에서 세지 않아요.
+    if (final.hints >= 1) details.append(element("p", "hint-box", symbol("💡"), " 뜻 · ", code.ko || "등록된 뜻이 없어요."));
     if (final.hints >= 2) details.append(element("p", "hint-box", symbol("💡"), " 첫 글자 · ", code.w[0]));
-    if (run.d === 3) {
+    {
       details.setAttribute("aria-live", "polite");
       if (final.hints < 2) details.append(button([symbol("💡"), final.hints ? " 첫 글자 보기" : " 뜻 보기"],
         "btn hint-btn compact", () => {
