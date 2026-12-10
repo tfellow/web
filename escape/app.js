@@ -133,7 +133,7 @@
     const bonus = acc >= 0.8 ? Math.round(100 * Math.max(0, 1 - sec / limit)) : 0;
     const score = Math.max(0, (run.pts || 0) - run.hints * HINT_COST + bonus);
     return { stars: run.miss + run.hints <= 2 ? 3 : run.miss + run.hints <= 6 ? 2 : 1,
-      sec, miss: run.miss, hints: run.hints, score, bonus, acc: Math.round(acc * 100), fast: run.fast || 0,
+      sec, miss: run.miss, hints: run.hints, ko: run.koViews || 0, score, bonus, acc: Math.round(acc * 100), fast: run.fast || 0,
       at: new Date().toISOString() };
   }
 
@@ -488,6 +488,7 @@
         element("li", "", "문제를 읽지 않고 ", element("strong", "", "너무 빨리 고르면"), " 맞아도 점수를 받지 못해요. 찍은 횟수는 선생님께 보여요."),
         element("li", "", "틀리면 점수가 깎여요 (정답 점수의 절반). 찍을수록 점수가 내려가요."),
         element("li", "", "한 방에서 ", element("strong", "", "3번 연속 틀리면 20초"), " 동안 쉬어요."),
+        element("li", "", "영어 질문이 어려우면 ‘가 우리말로 보기’를 눌러요. 힌트처럼 1번에 3점이 깎여요 (쉬움은 처음 3번 무료)."),
         element("li", "", "힌트는 1번에 3점이 깎여요. 시간 보너스는 정답률 80% 이상일 때만 받아요.")));
   }
 
@@ -820,6 +821,7 @@
 
     if (q.type === "mc" || q.type === "ox") {
       body.append(element("div", "question-stem", richText(item.q)));
+      if (item.qko && current.ko) body.append(element("p", "prompt-note ko-note", symbol("가"), " " + item.qko));
       if (item.quote) body.append(element("blockquote", "quote", richText(item.quote, true)));
       const options = optionOrder(q, run, q.options.length).flatMap((index, display) => {
           if (index === current.hidden) return [];
@@ -1206,6 +1208,15 @@
     }
     const gated = q.cat === "dict" && lines.length && !current.heard;
     const coolLeft = !current.answer && state.coolUntil ? Math.ceil((state.coolUntil - Date.now()) / 1000) : 0;
+    // 우리말로 보기 (2026-12-10): 영어 질문의 우리말 번역(qko)을 보여 줘요. 힌트처럼 −3점 (쉬움은 무료 힌트 3번 안에서는 무료)
+    if (q.item.qko && !current.answer) tools.append(button([symbol("가"), current.ko ? " 우리말 질문" : " 우리말로 보기 (−" + HINT_COST + "점)"],
+      "btn secondary compact", () => {
+        if (current.ko) return;
+        current.ko = true;
+        run.koViews = (run.koViews || 0) + 1;
+        useHint(run);
+        void renderRoute(false);
+      }, { disabled: Boolean(current.ko) }));
     const hint = button([symbol("💡"), " 힌트"], "btn hint-btn compact", () => {
       questionHint(q, current, run);
     }, { disabled: gated || current.hinted || Boolean(current.answer) });

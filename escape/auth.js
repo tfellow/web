@@ -285,10 +285,10 @@
     $("#esc-q").oninput = e => { const q = e.target.value.trim().toLowerCase(); host.querySelectorAll("[data-st]").forEach(b => { const x = S[+b.dataset.st]; b.closest("tr").hidden = !!q && !(x.email + " " + x.name).toLowerCase().includes(q); }); };
     host.querySelectorAll("[data-st]").forEach(b => b.onclick = () => {
       const x = S[+b.dataset.st], d = $("#esc-detail");
-      const br = x.s.keys.sort((a, b2) => a.localeCompare(b2, undefined, {numeric: true})).map(k => { const v = x.s.best[k], [g, n, df] = k.split("-"); return [esc(`중${g} L${n}`), esc(DIFF[df]), esc(v.score ?? "—"), esc(v.acc != null ? v.acc + "%" : "—"), esc(v.fast ?? "—"), esc("★".repeat(v.stars || 0)), esc(mmss(v.sec)), esc(v.miss ?? "—"), esc(v.hints ?? "—"), esc(fmt(v.at))]; });
+      const br = x.s.keys.sort((a, b2) => a.localeCompare(b2, undefined, {numeric: true})).map(k => { const v = x.s.best[k], [g, n, df] = k.split("-"); return [esc(`중${g} L${n}`), esc(DIFF[df]), esc(v.score ?? "—"), esc(v.acc != null ? v.acc + "%" : "—"), esc(v.fast ?? "—"), esc(v.ko ?? "—"), esc("★".repeat(v.stars || 0)), esc(mmss(v.sec)), esc(v.miss ?? "—"), esc(v.hints ?? "—"), esc(fmt(v.at))]; });
       const lr = x.s.log.slice(-40).reverse().map(l => [esc(fmt(l.t)), esc(`중${l.g} L${l.n}`), esc(DIFF[l.d] || "—"), esc(l.kind === "escape" ? "🏁 탈출" : `${ROOMS[l.room] || l.room} 방`), esc(l.kind === "escape" ? "★".repeat(l.stars || 0) + ` · ${mmss(l.sec)}` + (l.score != null ? ` · ${l.score}점 · 정답률 ${l.acc}%` + (l.fast ? ` · 빠른 답 ${l.fast}번` : "") : "") : `${l.ok ?? "—"}/${l.n ?? "—"}`)]);
       d.innerHTML = `<div class="card"><h2 tabindex="-1">${esc(x.name || x.email)}</h2>
-        <h3>단원·난이도별 최고 기록 (${br.length}개)</h3>${br.length ? table(["단원", "난이도", "점수", "정답률", "빠른 답", "별", "시간", "실수", "힌트", "날짜"], br, ["", "", "num", "num", "num", "", "num", "num", "num", ""]) : `<p class="note">아직 탈출한 단원이 없어요.</p>`}
+        <h3>단원·난이도별 최고 기록 (${br.length}개)</h3>${br.length ? table(["단원", "난이도", "점수", "정답률", "빠른 답", "우리말 보기", "별", "시간", "실수", "힌트", "날짜"], br, ["", "", "num", "num", "num", "num", "", "num", "num", "num", ""]) : `<p class="note">아직 탈출한 단원이 없어요.</p>`}
         <h3>최근 기록 40개</h3>${lr.length ? table(["날짜", "단원", "난이도", "내용", "결과"], lr, ["", "", "", "", ""]) : `<p class="note">기록이 없어요.</p>`}</div>`;
       $("h2", d).focus(); d.scrollIntoView({behavior: "smooth"});
     });
