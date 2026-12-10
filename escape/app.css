@@ -645,3 +645,9 @@ aside.text-panel { max-height: 75vh; display: flex; flex-direction: column; }
 .ko-tag { flex: none; padding: 1px 8px; border-radius: 999px; background: #eef0ff; color: #4b47a8; font-size: 0.78rem; font-weight: 700; }
 .lock-icon { width: 20px; height: 20px; flex: none; color: #5b5f6e; }
 .lock-icon.is-open { color: #ffc400; filter: drop-shadow(0 0 0.6px #8a5a00) drop-shadow(0 0 0.6px #8a5a00); }
+.word-card { text-align: center; padding: 18px 16px; margin-bottom: 16px; border: 2px solid #ffd76a; background: linear-gradient(180deg, #fffaf0, #fff); }
+.word-card .kicker { margin: 0 0 6px; }
+.word-card-main { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+.word-card-word { font: 800 clamp(1.9rem, 7vw, 2.6rem)/1.1 var(--display-font); letter-spacing: 0.08em; color: #2b2a6b; }
+.word-card-ko { margin: 8px 0 2px; font-size: 1.25rem; font-weight: 750; color: #5a3e00; }
+.word-card-next { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }

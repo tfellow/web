@@ -668,7 +668,7 @@
     const code = codeFor(data, g, n, d);
     if (run.result) {
       if (page !== "result") go(hash(g, n, d, "result"));
-      else resultPage(run, lesson, pools, focus);
+      else resultPage(run, lesson, pools, focus, code);
     } else if (page === "final" && ROOMS.every(room => run.rooms[room.id].open)) {
       finalPage(run, lesson, code, focus);
     } else {
@@ -1429,7 +1429,20 @@
     return box;
   }
 
-  function resultPage(run, lesson, pools, focus) {
+  // 암호 단어 카드 (2026-12-10): 탈출하면 완성한 단어의 뜻과 발음을 보여 줘요. 암호는 다음 단원 단어예요 (중2 8과만 7과 단어).
+  function wordCard(run, code) {
+    if (!code?.w) return null;
+    const where = run.g === 2 && run.n === 8 ? "중2 7과에 나온 단어예요."
+      : run.n === 8 ? "중" + (run.g + 1) + " 1과에서 다시 만나요!" : "다음 단원(" + (run.n + 1) + "과)에서 다시 만나요!";
+    const say = button([symbol("🔊"), " 발음 듣기"], "btn secondary compact", () => speak([{ sp: "word", text: code.w.toLowerCase() }]));
+    return element("section", "surface word-card",
+      element("p", "kicker", "오늘 완성한 암호 단어"),
+      element("div", "word-card-main", element("strong", "word-card-word", code.w), say),
+      element("p", "word-card-ko", code.ko || ""),
+      element("p", "word-card-next", where));
+  }
+
+  function resultPage(run, lesson, pools, focus, code) {
     const celebrate = ui.celebrate;
     ui.celebrate = false;
     const details = ROOMS.map(room => {
@@ -1449,7 +1462,7 @@
       element("section", "result-hero", celebrate && confetti(),
         element("span", "result-icon", symbol("🗝️")), element("p", "kicker", lessonLabel(lesson) + " · " + DIFFICULTIES[run.d].ko),
         element("h1", "", "탈출 성공!"), starsView(run.result.stars)),
-      statsBar(run), scoreCard(run), rankCard(run), element("section", "surface accuracy", element("h2", "", "방별 정답률"),
+      wordCard(run, code), statsBar(run), scoreCard(run), rankCard(run), element("section", "surface accuracy", element("h2", "", "방별 정답률"),
         element("ul", "", details)), actions), focus);
   }
 
