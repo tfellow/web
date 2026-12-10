@@ -19,6 +19,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-10 · Claude + Codex · escape (새 앱) · (선생님 요청) MY Lesson Escape 교과서 방탈출: 중1·중2 YBM 16개 단원 × 방 6개(본문·대화 이해 문제 + MY Lesson Lab 어휘·듣기·문법·독해) × 쉬움·보통·어려움, 글자 카드 → 마지막 문 암호. 화면·이해 문제 864개 초안 Codex, 문제 검토 Codex + Claude, 로그인(auth.js)·esc_ SQL·#/teacher·등록 Claude. 등록: 첫 화면 카드(lesson-escape.jpg)·my-apps.js(모든 페이지 ?v=14)·teacher/index.html·hub.js v=34(esc_progress)·me/index.html·privacy.html·TEAM.md. 본문·문제는 저장소에 없고 Supabase esc_banks 에만 · (이 커밋)
 - 2026-12-10 · Claude · textbook · 1-6과 본문을 선생님이 고친 대로 맞춤(선생님 요청, 담당 ChatGPT): 사진 속 글 4문장(Yumin’s World, Is she sleeping?, Wake up!, Look at her hair!) 삭제, 조언을 Student 1~6 장으로 나누고 speaker 추가, 문장 34~43 → 30~39로 번호 당김(ids·irregulars 함께 이관, 교사 편집 저장분은 1-6과에 없음 확인), 삭제 문장에 기댄 문법 카드 1장 삭제·1장 설명 수정, catalog count 43→39 · 이 커밋
 - 2026-12-10 · Claude · puzzle · ⚔️ 반 대항 배틀(battle.js·battle.css): 같은 학년 반끼리 이번 주(월~일 KST) 점수 경쟁, 반 점수 = 합계 ÷ 명단 인원, 1인 하루 200점 상한, 우리 반 순위·따라잡기 문제 수·지난주 우승. 서버 함수 pz_class_league(p_week) 만들어 실행함(반별 합계만, security definer) · 이 커밋
 - 2026-12-10 · Claude · puzzle · 🚪 탈출 미션 모드(escape.js·escape.css): 방 6곳 × 쉬움·보통·어려움, 자물쇠 5개(연구소마다 퍼즐 1개) → 영어 글자 카드 → 영어 암호 낱말로 탈출. 기록 pz_plays mode 'escape'(제약 조건 SQL 실행함), 방 기록은 진행 데이터 escape. 교사 화면 🚪 탈출 칸, Hub에 (탈출 미션) 표시(hub v=33) · 이 커밋

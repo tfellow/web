@@ -41,6 +41,7 @@
 | `grammar2/` | MY Grammar 2.0 (중고등 문법의 집, 문법 레벨 테스트) | Codex 초안 + Gemini 검토 + Claude | Claude (원본 작업 폴더 `★Claude★/영문법2`, `work/deploy.js`로 옮김. 기존 `grammar/`와 따로) |
 | `mbti/` | MY Type Finder (나의 성격유형 탐험, 한국어·A2 영어, 로그인 필수, 결과 mtf_results) | Codex 초안 + Claude | Claude (문항·결과 글은 모두 새로 씀. 시판 검사 문항을 넣지 않아요) |
 | `lessonlab/` | MY Lesson Lab (교과서 단원 워크북, YBM 중1·2 지도서 워크시트 풀이, 결과 ll_progress) | Codex 화면 초안 + Antigravity·Codex 자료 변환 + Claude | Claude (원본 작업 폴더 `★Claude★/중1 워크북`, `work/deploy.js`로 옮김. 문제 자료는 저장소에 두지 않고 Supabase ll_lessons에만) |
+| `escape/` | MY Lesson Escape (교과서 방탈출: 단원마다 본문·대화·어휘·듣기·문법·독해 방 6개, 쉬움·보통·어려움, 결과 esc_progress) | Codex 화면·이해 문제 초안 + Claude | Claude (원본 작업 폴더 `★Claude★/교과서 방탈출`. 본문·이해 문제는 저장소에 두지 않고 Supabase esc_banks 에만, 어휘~독해 방은 ll_lessons 를 읽어요) |
 | `pattern/` | MY Pattern Writing (패턴 작문: 문장 틀 208·의사소통 표현 100, 4단계 쓰기 + AI 첨삭, 결과 pw_progress) | Codex 자료 초안 + Gemini 검토 + Claude | Claude (원본 작업 폴더 `★Claude★/패턴 작문`, `app_build/pw_data.py`가 `pattern/data/`를 만들어요. data 파일은 손으로 고치지 않아요) |
 | `puzzle/` | MY Puzzle Lab (두뇌 퍼즐 연구소: 수리·논리·도형·영어 낱말 퍼즐 20종, 레벨 5단계, 문제는 그때그때 생성, 결과 pz_plays·pz_progress) | Codex 퍼즐 엔진(types/) + Antigravity 책 분석·단어장 + Claude | Claude (원본 작업 폴더 `★Claude★/Quiz Books/site/puzzle`, 검사 `node test/run.js`. `data/words.js`는 `Quiz Books/work/build_words.py`가 만들어요. 퍼즐 책의 문제·그림은 넣지 않아요) |
 

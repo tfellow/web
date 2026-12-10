@@ -110,6 +110,7 @@ const APPS = [
   { id: "xray", name: "MY Sentence X-ray", icon: "🩻", url: "../xray/" },
   { id: "grammar2", name: "MY Grammar 2.0", icon: "🏠", url: "../grammar2/" },
   { id: "lessonlab", name: "MY Lesson Lab", icon: "🧪", url: "../lessonlab/" },
+  { id: "escape", name: "MY Lesson Escape", icon: "🗝️", url: "../escape/" },
   { id: "history", name: "MY History Museum", icon: "🏛️", url: "../history/" },
   { id: "myarcade", name: "MY English Arcade", icon: "🎮", url: "../my-english-arcade/" },
   { id: "wordrush", name: "MY Word Rush", icon: "🏁", url: "../wordrush/" },
@@ -213,6 +214,7 @@ function show(d, email, updated) {
     appCard("xray", A.xray ? `🩻 ${A.xray.passed}개 단원 통과` : "", [A.xray && A.xray.place ? `레벨 찾기 추천 ${A.xray.place}층` : "", A.xray && A.xray.tries ? `퀴즈 ${A.xray.tries}번${A.xray.avg != null ? " · 평균 " + A.xray.avg + "%" : ""}` : "", A.xray && A.xray.wrong ? `📒 오답노트 ${A.xray.wrong}문제` : ""]),
     appCard("grammar2", A.grammar2 ? `🏠 70점 넘은 단원 ${A.grammar2.passed}개` : "", [A.grammar2 && A.grammar2.test ? `레벨 테스트 ${A.grammar2.test}` : "", A.grammar2 && A.grammar2.tries ? `문제 ${A.grammar2.tries}번${A.grammar2.avg != null ? " · 평균 " + A.grammar2.avg + "점" : ""}` : "", A.grammar2 && A.grammar2.units ? `푼 단원 ${A.grammar2.units}개` : ""]),
     appCard("lessonlab", A.lessonlab ? `🧪 푼 세트 ${A.lessonlab.sets}개 · ⭐${A.lessonlab.stars}` : "", [A.lessonlab && A.lessonlab.tries ? `풀이 ${A.lessonlab.tries}번${A.lessonlab.avg != null ? " · 평균 " + A.lessonlab.avg + "점" : ""}` : "", A.lessonlab && A.lessonlab.wrong ? `📒 남은 오답 ${A.lessonlab.wrong}문항` : ""]),
+    appCard("escape", A.escape ? `🗝️ 탈출한 단원·난이도 ${A.escape.done}개 · ⭐${A.escape.stars}` : "", [A.escape && A.escape.tries ? `이번 기간 탈출 ${A.escape.tries}번` : "", A.escape && A.escape.acc != null ? `방 문제 정답률 ${A.escape.acc}%` : ""]),
     appCard("history", A.history ? `🏛️ ${A.history.n}실` : "", [A.history && A.history.avg != null ? `퀴즈 평균 ${A.history.avg}%` : "", A.history && (A.history.puzzles || A.history.mastered) ? `퍼즐 ${A.history.puzzles}개 · 카드 ${A.history.mastered}장 익힘` : ""]),
     appCard("puzzle", A.puzzle ? `⭐ 별 ${A.puzzle.stars}개` : "", [A.puzzle && A.puzzle.solved ? `맞힌 퍼즐 ${A.puzzle.solved}개` : "", A.puzzle && A.puzzle.n ? `퍼즐 ${A.puzzle.n}문제 · 정답률 ${A.puzzle.acc}%` : ""]),
     appCard("mtf", A.mtf ? `🧩 ${A.mtf.type}` : "", [A.mtf && A.mtf.n > 1 ? `성격유형 탐험 ${A.mtf.n}번` : ""]),
@@ -248,7 +250,7 @@ function demoData() {
 }
 start();
 </script>
-<script src="../assets/my-apps.js?v=13" defer></script>
+<script src="../assets/my-apps.js?v=14" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

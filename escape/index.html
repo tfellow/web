@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121d3b">
+  <title>교과서 방탈출 · MYeVerse</title>
+  <link rel="icon" href="../assets/myeverse/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css?v=1">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
+  <script src="auth.js?v=1" defer></script>
+  <script src="catalog.js?v=1" defer></script>
+  <script src="app.js?v=1" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="#/"><img src="../assets/myeverse/logo.svg" alt="" width="32" height="32"><span>MYeVerse</span></a>
+      <nav class="site-nav" aria-label="도움말">
+        <a href="guide.html">이용 안내</a>
+        <button id="sound" type="button" class="sound-toggle" aria-label="효과음" aria-pressed="false" title="효과음">🔈</button>
+      </nav>
+    </div>
+  </header>
+  <main id="app"></main>
+  <script src="../assets/my-apps.js?v=14" data-hide-hash="^#/teacher$" defer></script>
+  <script src="../assets/myeverse-brand.js?v=3" defer></script>
+</body>
+</html>
