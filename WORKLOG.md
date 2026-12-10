@@ -19,6 +19,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-10 · Claude · textbook · 1-6과 본문을 선생님이 고친 대로 맞춤(선생님 요청, 담당 ChatGPT): 사진 속 글 4문장(Yumin’s World, Is she sleeping?, Wake up!, Look at her hair!) 삭제, 조언을 Student 1~6 장으로 나누고 speaker 추가, 문장 34~43 → 30~39로 번호 당김(ids·irregulars 함께 이관, 교사 편집 저장분은 1-6과에 없음 확인), 삭제 문장에 기댄 문법 카드 1장 삭제·1장 설명 수정, catalog count 43→39 · 이 커밋
 - 2026-12-10 · Claude · puzzle · ⚔️ 반 대항 배틀(battle.js·battle.css): 같은 학년 반끼리 이번 주(월~일 KST) 점수 경쟁, 반 점수 = 합계 ÷ 명단 인원, 1인 하루 200점 상한, 우리 반 순위·따라잡기 문제 수·지난주 우승. 서버 함수 pz_class_league(p_week) 만들어 실행함(반별 합계만, security definer) · 이 커밋
 - 2026-12-10 · Claude · puzzle · 🚪 탈출 미션 모드(escape.js·escape.css): 방 6곳 × 쉬움·보통·어려움, 자물쇠 5개(연구소마다 퍼즐 1개) → 영어 글자 카드 → 영어 암호 낱말로 탈출. 기록 pz_plays mode 'escape'(제약 조건 SQL 실행함), 방 기록은 진행 데이터 escape. 교사 화면 🚪 탈출 칸, Hub에 (탈출 미션) 표시(hub v=33) · 이 커밋
 - 2026-12-10 · Claude + Codex · puzzle (3단계) · 👀 눈 연구소 새로 열기: 짝 찾기·같은 그림 찾기·다른 그림 찾기·숨은 그림 찾기·빠르게 훑기·그림자 찾기·기억력 7종(모두 44종). 그림 32종은 eye-art.js에서 SVG로 직접 그려요(그림 파일 없음). Teacher Hub 퍼즐 이름 7개(hub v=32). 새 SQL 없음 · 이 커밋
