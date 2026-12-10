@@ -152,6 +152,13 @@
     })();
     try { await inFlight; } finally { inFlight = null; }
   }
+  /* 단원 등수: 기록을 먼저 저장한 뒤 서버 함수 esc_rank 로 받아요 (학생은 상위 10명 이름 일부 가림, 관리자는 전체) */
+  window.ESC_RANK = async function (g, n) {
+    await push();
+    const r = await client().rpc("esc_rank", {p_g: g, p_n: n});
+    if (r.error) throw r.error;
+    return r.data;
+  };
   window.addEventListener("pagehide", () => { if (state.email && at !== synced) push(); });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && state.email && at !== synced) push(); });
 
@@ -197,7 +204,7 @@
   /* ---------- 교사 화면 (#/teacher) ---------- */
   const DIFF = {1: "쉬움", 2: "보통", 3: "어려움"};
   const ROOMS = {reading: "본문", context: "대화", words: "어휘", listen: "듣기", grammar: "문법", lab: "독해"};
-  const TYPES = {topic: "주제", title: "제목", main_idea: "요지", purpose: "목적", theme: "교훈", detail: "세부 내용", true: "일치", not_true: "불일치", reference: "지시어", vocab_context: "문맥 어휘", inference: "추론", cause_effect: "원인·결과", sequence: "순서", feeling: "심정", summary_blank: "요약 빈칸", situation: "상황", relationship: "관계", next_line: "이어질 말"};
+  const TYPES = {topic: "주제", title: "제목", main_idea: "요지", purpose: "목적", theme: "교훈", detail: "세부 내용", true: "일치", not_true: "불일치", reference: "지시어", vocab_context: "문맥 어휘", inference: "추론", cause_effect: "원인·결과", sequence: "순서", feeling: "심정", summary_blank: "요약 빈칸", situation: "상황", relationship: "관계", next_line: "이어질 말", referent: "지칭", meaning: "말의 뜻", feeling_change: "심경 변화", cause: "원인·결과", next: "이어질 일", character: "인물"};
   function summary(data) {
     const d = norm(data), best = {};
     for (const [k, v] of Object.entries(d.kv)) {
@@ -270,7 +277,7 @@
       ${S.length ? "" : `<p class="note">아직 학생 기록이 없어요.</p>`}</div>
       <div id="esc-detail"></div>
       <div class="card"><h2>단원별 현황</h2><p class="note">난이도 칸 = 탈출한 학생 수 · 평균 최고 기록 시간. 방별 정답률은 모든 난이도를 합친 값이에요. ‘문제 보기’로 본문·대화 이해 문제와 정답을 확인할 수 있어요.</p>
-        ${table(["단원", "본문·문제 올린 날", "쉬움", "보통", "어려움", "방별 정답률", ""], lessonRows.map(r => [...r.cells.map(esc), r.ready ? `<button class="link" data-qv="${r.g}-${r.n}">문제 보기</button>` : ""]), ["", "", "", "", "", "", ""])}</div>
+        ${table(["단원", "본문·문제 올린 날", "쉬움", "보통", "어려움", "방별 정답률", ""], lessonRows.map(r => [...r.cells.map(esc), (r.ready ? `<button class="link" data-qv="${r.g}-${r.n}">문제 보기</button> · ` : "") + `<button class="link" data-rk="${r.g}-${r.n}">등수</button>`]), ["", "", "", "", "", "", ""])}</div>
       <div id="esc-qbox"></div>
       <div class="card"><h2>본문·이해 문제 올리기</h2><p class="note">작업 폴더 <b>교과서 방탈출/work/upload</b>의 <b>G1_L1.json</b> 같은 파일을 여러 개 한꺼번에 고르세요. 같은 학년·단원은 새 파일로 바뀌어요. 학생 기록은 그대로예요. 어휘·듣기·문법·독해 방 문제는 MY Lesson Lab 데이터를 그대로 써요.</p>
         <input type="file" id="esc-up" accept=".json,application/json" multiple> <span id="esc-upmsg" class="note"></span></div>
@@ -278,12 +285,23 @@
     $("#esc-q").oninput = e => { const q = e.target.value.trim().toLowerCase(); host.querySelectorAll("[data-st]").forEach(b => { const x = S[+b.dataset.st]; b.closest("tr").hidden = !!q && !(x.email + " " + x.name).toLowerCase().includes(q); }); };
     host.querySelectorAll("[data-st]").forEach(b => b.onclick = () => {
       const x = S[+b.dataset.st], d = $("#esc-detail");
-      const br = x.s.keys.sort((a, b2) => a.localeCompare(b2, undefined, {numeric: true})).map(k => { const v = x.s.best[k], [g, n, df] = k.split("-"); return [esc(`중${g} L${n}`), esc(DIFF[df]), esc("★".repeat(v.stars || 0)), esc(mmss(v.sec)), esc(v.miss ?? "—"), esc(v.hints ?? "—"), esc(fmt(v.at))]; });
-      const lr = x.s.log.slice(-40).reverse().map(l => [esc(fmt(l.t)), esc(`중${l.g} L${l.n}`), esc(DIFF[l.d] || "—"), esc(l.kind === "escape" ? "🏁 탈출" : `${ROOMS[l.room] || l.room} 방`), esc(l.kind === "escape" ? "★".repeat(l.stars || 0) + ` · ${mmss(l.sec)}` : `${l.ok ?? "—"}/${l.n ?? "—"}`)]);
+      const br = x.s.keys.sort((a, b2) => a.localeCompare(b2, undefined, {numeric: true})).map(k => { const v = x.s.best[k], [g, n, df] = k.split("-"); return [esc(`중${g} L${n}`), esc(DIFF[df]), esc(v.score ?? "—"), esc(v.acc != null ? v.acc + "%" : "—"), esc(v.fast ?? "—"), esc("★".repeat(v.stars || 0)), esc(mmss(v.sec)), esc(v.miss ?? "—"), esc(v.hints ?? "—"), esc(fmt(v.at))]; });
+      const lr = x.s.log.slice(-40).reverse().map(l => [esc(fmt(l.t)), esc(`중${l.g} L${l.n}`), esc(DIFF[l.d] || "—"), esc(l.kind === "escape" ? "🏁 탈출" : `${ROOMS[l.room] || l.room} 방`), esc(l.kind === "escape" ? "★".repeat(l.stars || 0) + ` · ${mmss(l.sec)}` + (l.score != null ? ` · ${l.score}점 · 정답률 ${l.acc}%` + (l.fast ? ` · 빠른 답 ${l.fast}번` : "") : "") : `${l.ok ?? "—"}/${l.n ?? "—"}`)]);
       d.innerHTML = `<div class="card"><h2 tabindex="-1">${esc(x.name || x.email)}</h2>
-        <h3>단원·난이도별 최고 기록 (${br.length}개)</h3>${br.length ? table(["단원", "난이도", "별", "시간", "실수", "힌트", "날짜"], br, ["", "", "", "num", "num", "num", ""]) : `<p class="note">아직 탈출한 단원이 없어요.</p>`}
+        <h3>단원·난이도별 최고 기록 (${br.length}개)</h3>${br.length ? table(["단원", "난이도", "점수", "정답률", "빠른 답", "별", "시간", "실수", "힌트", "날짜"], br, ["", "", "num", "num", "num", "", "num", "num", "num", ""]) : `<p class="note">아직 탈출한 단원이 없어요.</p>`}
         <h3>최근 기록 40개</h3>${lr.length ? table(["날짜", "단원", "난이도", "내용", "결과"], lr, ["", "", "", "", ""]) : `<p class="note">기록이 없어요.</p>`}</div>`;
       $("h2", d).focus(); d.scrollIntoView({behavior: "smooth"});
+    });
+    host.querySelectorAll("[data-rk]").forEach(b => b.onclick = async () => {
+      const [g, n] = b.dataset.rk.split("-").map(Number), box = $("#esc-qbox");
+      box.innerHTML = `<div class="card"><p class="note">중${g} L${n} 등수를 불러오는 중…</p></div>`;
+      let d;
+      try { d = await window.ESC_RANK(g, n); } catch (e) { box.innerHTML = `<div class="card"><p class="note">불러오지 못했어요. ${esc(e.message || e)}</p></div>`; return; }
+      const rows = (d && d.top || []).map(t => [esc(t.rank), esc(t.class_no ? t.class_no + "반" : "—"), esc(t.name || t.email || "—"), esc(DIFF[t.d] || "—"), esc(t.score), esc(t.acc != null ? t.acc + "%" : "—"), esc(t.fast ?? "—"), esc(mmss(t.sec))]);
+      box.innerHTML = `<div class="card"><h2 tabindex="-1">중${g} L${n} 등수 · ${esc(d && d.n || 0)}명</h2>
+        <p class="note">학생마다 세 난이도 중 가장 높은 점수. 빠른 답이 많으면 찍었을 수 있어요. 학생 화면에는 상위 10명만 이름 일부를 가려서 보여요.</p>
+        ${rows.length ? table(["등수", "반", "이름", "난이도", "점수", "정답률", "빠른 답", "시간"], rows, ["num", "", "", "", "num", "num", "num", "num"]) : `<p class="note">아직 점수 기록이 없어요.</p>`}</div>`;
+      $("h2", box).focus(); box.scrollIntoView({behavior: "smooth"});
     });
     host.querySelectorAll("[data-qv]").forEach(b => b.onclick = async () => {
       const [g, n] = b.dataset.qv.split("-").map(Number), box = $("#esc-qbox");

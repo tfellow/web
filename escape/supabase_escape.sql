@@ -67,3 +67,43 @@ create policy esc_prog_delete on public.esc_progress for delete to authenticated
 revoke all on public.esc_banks, public.esc_progress from anon;
 grant select, insert, update, delete on public.esc_banks    to authenticated;
 grant select, insert, update, delete on public.esc_progress to authenticated;
+
+-- 3) 단원 등수 (2026-12-10): 학생마다 세 난이도 중 가장 높은 점수(kv."best.<g>-<n>-<d>".score)로 순위.
+--    학생: 상위 10명(이름 일부 가림) + 내 등수. 관리자: 전체 이름·이메일.
+create or replace function public.esc_rank(p_g int, p_n int) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare
+  v_me text := lower(coalesce(auth.jwt() ->> 'email', ''));
+  v_admin boolean := public.is_admin();
+  res jsonb;
+begin
+  if auth.uid() is null then raise exception 'ESC_DENIED'; end if;
+  with b as (
+    select lower(p.email) email, d, p.data -> 'kv' -> ('best.' || p_g || '-' || p_n || '-' || d) v
+    from public.esc_progress p cross join generate_series(1, 3) d
+  ), s as (
+    select distinct on (email) email, d, (v ->> 'score')::int score, (v ->> 'acc')::int acc,
+           coalesce((v ->> 'fast')::int, 0) fast, coalesce((v ->> 'sec')::int, 0) sec
+    from b where v ? 'score'
+    order by email, (v ->> 'score')::int desc, coalesce((v ->> 'sec')::int, 0)
+  ), r as (
+    select s.*, rank() over (order by s.score desc, s.sec) rk, ro.name, ro.class_no
+    from s left join lateral (select name, class_no from public.roster x where lower(x.email) = s.email limit 1) ro on true
+  )
+  select jsonb_build_object(
+    'n', (select count(*) from r),
+    'me', (select jsonb_build_object('rank', rk, 'score', score, 'd', d) from r where email = v_me),
+    'top', coalesce((select jsonb_agg(jsonb_build_object(
+        'rank', rk, 'class_no', class_no, 'score', score, 'd', d, 'me', email = v_me,
+        'name', case when v_admin then coalesce(name, email)
+                     when name is null or length(name) < 2 then '학생'
+                     when length(name) = 2 then left(name, 1) || '*'
+                     else left(name, 1) || repeat('*', length(name) - 2) || right(name, 1) end,
+        'email', case when v_admin then email end,
+        'acc', case when v_admin then acc end, 'fast', case when v_admin then fast end, 'sec', case when v_admin then sec end)
+        order by rk, sec)
+      from (select * from r order by rk, sec limit case when v_admin then 500 else 10 end) t), '[]'::jsonb)) into res;
+  return res;
+end $$;
+revoke all on function public.esc_rank(int, int) from public, anon;
+grant execute on function public.esc_rank(int, int) to authenticated;

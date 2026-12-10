@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="app.css?v=1">
+  <link rel="stylesheet" href="app.css?v=4">
 </head>
 <body>
   <header class="site-header">
@@ -34,7 +34,7 @@
         <li>학년, 단원, 난이도를 고르고 <strong>탈출 시작</strong>을 눌러요.</li>
         <li>지도에서 원하는 방을 골라 문제를 풀어요. 틀리면 해설을 읽고 새 문제에 도전해요. <strong>준비 중</strong>인 방은 열린 방으로 처리돼요.</li>
         <li>괄호 속 단어, 밑줄 친 말, 표·그림 내용은 문제 위에 <strong>제시어</strong>로 나와요. 우리말과 같게 쓰는 문제는 우리말 문장도 함께 나와요.</li>
-        <li>여섯 방이 열리면 <strong>마지막 문</strong>에서 글자 카드를 눌러 영어 단어를 완성해요. 고른 글자를 다시 누르면 뺄 수 있어요.</li>
+        <li>여섯 방이 열리면 <strong>마지막 문</strong>에서 글자 카드를 눌러 영어 단어를 완성해요. 암호는 <strong>다음 단원</strong>에 나오는 단어예요(중2 8과는 7과 단어). 모르면 💡 힌트로 뜻과 첫 글자를 볼 수 있어요. 고른 글자를 다시 누르면 뺄 수 있어요.</li>
         <li><strong>열기</strong>를 누르면 암호를 확인해요. 같은 탭에서 새로 고치거나 로비로 돌아갔다 와도 이어 할 수 있어요.</li>
       </ol>
     </section>
@@ -42,7 +42,7 @@
     <section class="surface guide-section">
       <h2>여섯 개의 방</h2>
       <dl class="guide-rooms">
-        <div><dt>📖 본문 방 <span>Reading Room</span></dt><dd>교과서 본문을 읽고 내용과 표현을 확인해요. 문제는 쉬움은 우리말, 보통은 쉬운 영어(A2), 어려움은 영어(B1)로 나와요. 영어 문제는 답을 고른 뒤 우리말 문제도 보여 줘요.</dd></div>
+        <div><dt>📖 본문 방 <span>Reading Room</span></dt><dd>교과서 본문을 읽고 내용과 표현을 확인해요. 문제는 쉬움은 우리말, 보통은 쉬운 영어(A2), 어려움은 영어(B1)로 나와요. 보통·어려움은 제목·주제·요지·추론 등을 묻는 4지선다 10문항씩이고, 답을 고르면 우리말 해설이 나와요.</dd></div>
         <div><dt>💬 대화 방 <span>Dialogue Room</span></dt><dd>교과서 대화를 읽고 누가 무슨 말을 했는지 살펴봐요. 문제는 본문 방처럼 쉬움은 우리말, 보통은 쉬운 영어(A2), 어려움은 영어(B1)로 나와요.</dd></div>
         <div><dt>🔤 어휘 방 <span>Word Room</span></dt><dd>단어의 뜻을 고르고 문장에 알맞은 표현을 찾아요.</dd></div>
         <div><dt>🎧 듣기 방 <span>Listening Room</span></dt><dd>듣기 버튼을 눌러 영어 음성을 듣고 답을 골라요.</dd></div>
@@ -63,13 +63,26 @@
     </section>
 
     <section class="surface guide-section">
+      <h2>점수와 등수</h2>
+      <ul class="guide-stars">
+        <li><strong>정답</strong><span>쉬움 10점 · 보통 15점 · 어려움 20점. 마지막 문을 열면 정답 점수의 2배를 더 받아요.</span></li>
+        <li><strong>오답</strong><span>정답 점수의 절반이 깎여요 (쉬움 −5 · 보통 −8 · 어려움 −10). 찍을수록 점수가 내려가요.</span></li>
+        <li><strong>힌트</strong><span>기록된 힌트 1번에 −3점이에요.</span></li>
+        <li><strong>시간 보너스</strong><span>정답률이 80% 이상일 때만 빨리 탈출할수록 최대 +100점을 받아요.</span></li>
+        <li><strong>⚡ 너무 빠른 답</strong><span>문제를 읽을 틈도 없이 고르면(본문·대화·문법·독해 2초, 어휘·듣기 1초 안) 맞아도 0점이에요. 횟수는 선생님 화면에 나와요.</span></li>
+        <li><strong>⏸ 쉬는 시간</strong><span>한 방에서 3번 연속 틀리면 20초 동안 쉬어요. 그동안 본문이나 대화를 다시 읽어요.</span></li>
+      </ul>
+      <p>단원마다 세 난이도 중 가장 높은 점수로 등수를 매겨요. 탈출하면 결과 화면에서 내 등수와 상위 10명(이름 일부 가림)을 볼 수 있어요.</p>
+    </section>
+
+    <section class="surface guide-section">
       <h2>별은 어떻게 받나요?</h2>
       <ul class="guide-stars">
         <li><strong>★★★</strong><span>실수와 기록된 힌트의 합이 2회 이하예요.</span></li>
         <li><strong>★★☆</strong><span>실수와 기록된 힌트의 합이 3~6회예요.</span></li>
         <li><strong>★☆☆</strong><span>실수와 기록된 힌트의 합이 7회 이상이에요.</span></li>
       </ul>
-      <p>시간은 위로 올라가며 기록돼요. 별 개수는 실수와 힌트로 정해져요. 별이 같으면 더 빠른 탈출이 최고 기록으로 남아요.</p>
+      <p>시간은 위로 올라가며 기록돼요. 별 개수는 실수와 힌트로 정해져요. 최고 기록은 점수가 가장 높은 탈출로 남아요. 점수가 같으면 더 빠른 탈출이 남아요.</p>
     </section>
 
     <div class="result-actions">

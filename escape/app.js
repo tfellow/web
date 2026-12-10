@@ -16,6 +16,12 @@
     { ko: "보통", en: "Normal", level: "b", goal: 4, hint: "힌트를 쓸 때마다 기록해요." },
     { ko: "어려움", en: "Hard", level: "a", goal: 5, hint: "뜻과 첫 글자도 힌트로 볼 수 있어요." }
   ];
+  // 점수 (2026-12-10): 정답 +ok, 오답 −miss(정답 점수의 절반 → 찍으면 손해), 힌트 −3, 마지막 문 정답 +ok×2
+  const SCORE = [null, { ok: 10, miss: 5 }, { ok: 15, miss: 8 }, { ok: 20, miss: 10 }];
+  const HINT_COST = 3;
+  // 너무 빠른 답: 이 시간(초)보다 빨리 고르면 맞아도 0점 · 찍기 의심으로 세요
+  const FAST_SEC = { reading: 2, context: 2, lab: 2, grammar: 2, words: 1, listen: 1 };
+  const COOL_STREAK = 3, COOL_SEC = 20;  // 한 방에서 3번 연속 틀리면 20초 쉬기
   const NUMBERS = ["①", "②", "③", "④", "⑤"];
   const app = document.querySelector("#app");
   const lessonCache = new Map();
@@ -118,8 +124,21 @@
   }
 
   function stats(run) {
+    const sec = elapsed(run);
+    const states = Object.values(run.rooms);
+    const tried = states.reduce((t, st) => t + (st.tried || 0), 0), ok = states.reduce((t, st) => t + (st.ok || 0), 0);
+    const acc = tried ? ok / tried : 0;
+    // 시간 보너스는 정확도 80% 이상일 때만, 최대 100점
+    const limit = DIFFICULTIES[run.d].goal * ROOMS.length * 40;
+    const bonus = acc >= 0.8 ? Math.round(100 * Math.max(0, 1 - sec / limit)) : 0;
+    const score = Math.max(0, (run.pts || 0) - run.hints * HINT_COST + bonus);
     return { stars: run.miss + run.hints <= 2 ? 3 : run.miss + run.hints <= 6 ? 2 : 1,
-      sec: elapsed(run), miss: run.miss, hints: run.hints, at: new Date().toISOString() };
+      sec, miss: run.miss, hints: run.hints, score, bonus, acc: Math.round(acc * 100), fast: run.fast || 0,
+      at: new Date().toISOString() };
+  }
+
+  function liveScore(run) {
+    return (run.pts || 0) - run.hints * HINT_COST;  // 진행 중에는 마이너스도 그대로 보여 줘요
   }
 
   function elapsed(run) {
@@ -180,7 +199,7 @@
   }
 
   function createRun(g, n, d, pools) {
-    const run = { g, n, d, seed: Date.now() + "-" + Math.random(), start: Date.now(), miss: 0,
+    const run = { g, n, d, seed: Date.now() + "-" + Math.random(), start: Date.now(), miss: 0, pts: 0, fast: 0,
       hints: 0, freeHints: 0, rooms: {}, final: { selected: [], hints: 0 }, result: null };
     for (const room of ROOMS) {
       const unavailable = !pools[room.id].some(tier => tier.length);
@@ -358,7 +377,7 @@
     const choice = shuffle(candidates, run.seed + ":" + room.id + ":" + state.used.length)[0];
     if (!choice) return null;
     state.used.push(choice.id);
-    state.current = { id: choice.id, draft: [], active: 0, hidden: null, hinted: false, heard: false, answer: null };
+    state.current = { id: choice.id, draft: [], active: 0, hidden: null, hinted: false, heard: false, answer: null, shown: Date.now() };
     saveRun(run);
     return choice;
   }
@@ -437,7 +456,7 @@
       difficulty.replaceChildren(...DIFFICULTIES.slice(1).map((level, i) =>
         button(element("span", "difficulty-copy", element("strong", "", level.ko),
           element("span", "difficulty-en", level.en),
-          element("span", "", "방마다 " + level.goal + "문제"),
+          element("span", "", "방마다 " + level.goal + "문제 · 정답 " + SCORE[i + 1].ok + "점"),
           element("span", "", level.hint)), "difficulty", () => {
           d = i + 1;
           updateDifficulty();
@@ -460,7 +479,16 @@
         element("strong", "", room.ko), element("span", "", room.en))));
     show(element("div", "layout", topLink("단원 목록", "#/"), pageHeading(lessonLabel(lesson), title),
       storyCard, element("section", "lobby-section", element("h2", "", "여섯 개의 방"), preview),
-      element("section", "lobby-section", element("h2", "", "난이도 선택"), difficulty, controls)), focus);
+      element("section", "lobby-section", element("h2", "", "난이도 선택"), difficulty, rulesNote(), controls)), focus);
+  }
+
+  function rulesNote() {
+    return element("aside", "rules-note", element("h3", "", symbol("⚠️"), " 시작 전에 꼭 읽어요"),
+      element("ul", "",
+        element("li", "", "문제를 읽지 않고 ", element("strong", "", "너무 빨리 고르면"), " 맞아도 점수를 받지 못해요. 찍은 횟수는 선생님께 보여요."),
+        element("li", "", "틀리면 점수가 깎여요 (정답 점수의 절반). 찍을수록 점수가 내려가요."),
+        element("li", "", "한 방에서 ", element("strong", "", "3번 연속 틀리면 20초"), " 동안 쉬어요."),
+        element("li", "", "힌트는 1번에 3점이 깎여요. 시간 보너스는 정답률 80% 이상일 때만 받아요.")));
   }
 
   function statsBar(run) {
@@ -469,7 +497,8 @@
     return element("div", "stats-bar",
       element("div", "", element("span", "", symbol("◷"), " 기록 시간"), clock),
       element("div", "", element("span", "", "실수"), element("strong", "", String(run.miss))),
-      element("div", "", element("span", "", "힌트"), element("strong", "", String(run.hints))));
+      element("div", "", element("span", "", "힌트"), element("strong", "", String(run.hints))),
+      element("div", "", element("span", "", "점수"), element("strong", "", String(run.result ? run.result.score ?? liveScore(run) : liveScore(run)))));
   }
 
   function startClock(run) {
@@ -511,7 +540,7 @@
   function roomDoor(room, state, run, cards) {
     const label = state.unavailable ? "준비 중" : state.open ? "열림" : "잠김";
     const inside = [
-      element("div", "door-top", element("span", "door-symbol", symbol(room.icon)), element("span", "door-status", label)),
+      element("div", "door-top", element("span", "door-symbol", symbol(room.icon)), element("span", "door-status" + (state.open ? " is-open" : ""), state.unavailable ? null : symbol(state.open ? "🔓" : "🔒"), label)),
       element("div", "mini-door", element("span", "", symbol(state.open ? "◆" : "✦")), element("i", "")),
       element("div", "door-copy", element("strong", "", room.ko), element("span", "", room.en))
     ];
@@ -699,15 +728,28 @@
     const current = state.current;
     if (current.answer) return;
     const correct = judge(q, current.draft);
+    // 듣기 문제는 듣기를 누른 뒤부터 시간을 재요
+    const since = Date.now() - (current.heardAt || current.shown || 0);
+    const quick = since < (FAST_SEC[room.id] || 2) * 1000;
+    if (quick) run.fast = (run.fast || 0) + 1;
     state.tried++;
-    if (correct) state.ok++;
-    else {
+    if (correct) {
+      state.ok++;
+      state.streak = 0;
+      if (!quick) run.pts = (run.pts || 0) + SCORE[run.d].ok;
+    } else {
       run.miss++;
+      run.pts = (run.pts || 0) - SCORE[run.d].miss;
+      state.streak = (state.streak || 0) + 1;
+      if (state.streak >= COOL_STREAK) {
+        state.streak = 0;
+        state.coolUntil = Date.now() + COOL_SEC * 1000;
+      }
       ui.shake = true;
     }
     const unlocked = state.ok >= DIFFICULTIES[run.d].goal;
     if (unlocked) state.open = true;
-    current.answer = { correct, unlocked };
+    current.answer = { correct, unlocked, quick: quick && correct };
     saveRun(run);
     if (unlocked) {
       void logEntry({ kind: "room", g: run.g, lesson: run.n, d: run.d, room: room.id, ok: state.ok,
@@ -957,6 +999,7 @@
     feedback.setAttribute("aria-live", "polite");
     const summary = unlocked ? "방이 열렸어요!" : correct ? "정답이에요!" : "아쉬워요. 정답을 확인해 봐요.";
     feedback.append(element("h2", "", symbol(unlocked ? "🔓" : correct ? "✓" : "✦"), " " + summary));
+    if (state.current.answer.quick) feedback.append(element("p", "fast-note", symbol("⚡"), " 너무 빨리 골라서 이번 정답은 점수에 들어가지 않아요. 문제를 읽고 골라 주세요."));
     if (!correct) feedback.append(element("p", "correct-answer", correctAnswer(q)));
     if (q.item.ex) feedback.append(element("p", "", richText(q.item.ex)));
     if (q.item.ko) feedback.append(element("p", "translation", q.item.ko));
@@ -1140,6 +1183,7 @@
       const play = button([symbol("▶"), " ", current.heard ? "다시 듣기" : "듣기"], "btn secondary compact", () => {
         if (!current.heard) {
           current.heard = true;
+          current.heardAt = Date.now();
           saveRun(run);
           void renderRoute(false).then(() => app.querySelector(".play-audio")?.focus({ preventScroll: true }));
         }
@@ -1161,6 +1205,7 @@
       tools.append(toggle);
     }
     const gated = q.cat === "dict" && lines.length && !current.heard;
+    const coolLeft = !current.answer && state.coolUntil ? Math.ceil((state.coolUntil - Date.now()) / 1000) : 0;
     const hint = button([symbol("💡"), " 힌트"], "btn hint-btn compact", () => {
       questionHint(q, current, run);
     }, { disabled: gated || current.hinted || Boolean(current.answer) });
@@ -1180,7 +1225,22 @@
       tip.setAttribute("role", "status");
       question.append(tip);
     }
-    if (gated) question.append(element("p", "audio-intro", "듣기를 누르면 문장과 보기가 나와요."));
+    if (coolLeft > 0) {
+      const left = element("strong", "", coolLeft + "초");
+      question.append(element("div", "cool-box", element("p", "", symbol("⏸"), " 3번 연속 틀렸어요. ", left,
+        " 동안 쉬어요."), element("p", "", room.id === "reading" || room.id === "context"
+          ? "위의 ‘" + (room.id === "context" ? "대화" : "본문") + " 보기’를 눌러 다시 읽어 보세요." : "앞에서 본 문제와 정답을 떠올려 보세요.")));
+      const tick = setInterval(() => {
+        const rest = Math.ceil((state.coolUntil - Date.now()) / 1000);
+        if (!left.isConnected) return clearInterval(tick);
+        if (rest > 0) { left.textContent = rest + "초"; return; }
+        clearInterval(tick);
+        state.coolUntil = 0;
+        current.shown = Date.now();
+        saveRun(run);
+        void renderRoute(false);
+      }, 500);
+    } else if (gated) question.append(element("p", "audio-intro", "듣기를 누르면 문장과 보기가 나와요."));
     else question.append(questionControls(run, room, state, q));
     if (current.answer) question.append(questionFeedback(run, room, state, q, data, code));
 
@@ -1226,6 +1286,7 @@
       const guess = final.selected.map(index => cards[index].letter).join("");
       if (guess !== code.w) {
         run.miss++;
+        run.pts = (run.pts || 0) - SCORE[run.d].miss;
         ui.shake = true;
         ui.finalWrong = true;
         saveRun(run);
@@ -1269,19 +1330,21 @@
 
   function finishEscape(run) {
     if (run.result) return;
+    run.pts = (run.pts || 0) + SCORE[run.d].ok * 2;
     run.result = stats(run);
     saveRun(run);
-    const { stars, sec, miss, hints } = run.result;
+    const { stars, sec, miss, hints, score, acc, fast } = run.result;
     const id = "best." + run.g + "-" + run.n + "-" + run.d;
     const best = window.ESC_STORE.get(id, null);
-    if (!best || stars > best.stars || (stars === best.stars && sec < best.sec)) {
+    // 최고 기록은 점수로 골라요 (점수가 없던 예전 기록은 새 기록으로 바꿔요)
+    if (!best || best.score == null || score > best.score || (score === best.score && sec < best.sec)) {
       void Promise.resolve().then(() => window.ESC_STORE.set(id, run.result)).catch(() => {});
     }
     const rooms = Object.fromEntries(ROOMS.map(room => {
       const { ok, tried } = run.rooms[room.id];
       return [room.id, { ok, n: tried }];
     }));
-    void logEntry({ kind: "escape", g: run.g, n: run.n, d: run.d, stars, sec, miss, hints, rooms });
+    void logEntry({ kind: "escape", g: run.g, n: run.n, d: run.d, stars, sec, miss, hints, score, acc, fast, rooms });
     playSound("unlock");
     ui.celebrate = true;
     go(hash(run.g, run.n, run.d, "result"));
@@ -1296,6 +1359,32 @@
       pieces.append(piece);
     }
     return pieces;
+  }
+
+  function scoreCard(run) {
+    const r = run.result;
+    if (r.score == null) return null;
+    const rows = [["정답 점수와 오답 감점", (r.score - r.bonus + r.hints * HINT_COST) + "점"], ["힌트 " + r.hints + "번", "−" + r.hints * HINT_COST + "점"],
+      ["시간 보너스" + (r.acc >= 80 ? "" : " (정답률 80% 미만)"), "+" + r.bonus + "점"], ["정답률", r.acc + "%"]];
+    if (r.fast) rows.push(["너무 빠른 답", r.fast + "번"]);
+    return element("section", "surface score-card", element("h2", "", "점수 ", element("strong", "", r.score + "점")),
+      element("ul", "", rows.map(([k, v]) => element("li", "", element("span", "", k), element("strong", "", v)))));
+  }
+
+  function rankCard(run) {
+    if (!window.ESC_RANK) return null;
+    const box = element("section", "surface rank-card", element("h2", "", "이 단원 등수"), element("p", "note", "등수를 불러오는 중…"));
+    window.ESC_RANK(run.g, run.n).then(data => {
+      const top = data?.top || [];
+      const me = data?.me;
+      box.replaceChildren(element("h2", "", "이 단원 등수"),
+        element("p", "", me ? "내 등수 · " + me.rank + "등 / " + data.n + "명 (" + me.score + "점, " + DIFFICULTIES[me.d].ko + ")" : "아직 기록이 없어요."),
+        top.length ? element("ol", "rank-list", top.map(t => element("li", t.me ? "me" : "",
+          element("span", "rank-no", t.rank + "등"), element("span", "", (t.class_no ? t.class_no + "반 " : "") + (t.name || "학생")),
+          element("span", "rank-d", DIFFICULTIES[t.d]?.ko || ""), element("strong", "", t.score + "점")))) : null,
+        element("p", "note", "학생마다 세 난이도 중 가장 높은 점수로 순위를 매겨요."));
+    }).catch(() => box.replaceChildren(element("h2", "", "이 단원 등수"), element("p", "note", "등수를 불러오지 못했어요.")));
+    return box;
   }
 
   function resultPage(run, lesson, pools, focus) {
@@ -1318,7 +1407,7 @@
       element("section", "result-hero", celebrate && confetti(),
         element("span", "result-icon", symbol("🗝️")), element("p", "kicker", lessonLabel(lesson) + " · " + DIFFICULTIES[run.d].ko),
         element("h1", "", "탈출 성공!"), starsView(run.result.stars)),
-      statsBar(run), element("section", "surface accuracy", element("h2", "", "방별 정답률"),
+      statsBar(run), scoreCard(run), rankCard(run), element("section", "surface accuracy", element("h2", "", "방별 정답률"),
         element("ul", "", details)), actions), focus);
   }
 
