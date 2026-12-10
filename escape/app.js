@@ -975,6 +975,18 @@
     return [];
   }
 
+  // 읽어 주기용 대본 (2026-12-10): "(2) …" 문제는 (2) 문장만 읽고, 줄 앞의 (1)·1.·①·(a) 같은 번호는 소리 내지 않아요. 대본 보기는 그대로예요.
+  const LINE_MARK = /^\s*(?:\(\s*\d+\s*\)|\d+[.)]|[①-⑳]|\([a-eA-E]\)|[a-eA-E][.)](?=\s))\s*/;
+  function spokenLines(q, lines) {
+    const num = /^\s*\(\s*(\d+)\s*\)/.exec(String(q.item.q || ""));
+    let pick = lines;
+    if (num) {
+      const own = lines.filter(line => new RegExp("^\\s*\\(\\s*" + num[1] + "\\s*\\)").test(String(line.text || "")));
+      if (own.length) pick = own;
+    }
+    return pick.map(line => ({ ...line, text: String(line.text || "").replace(LINE_MARK, "") }));
+  }
+
   function stopSpeech() {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   }
@@ -1208,7 +1220,7 @@
           saveRun(run);
           void renderRoute(false).then(() => app.querySelector(".play-audio")?.focus({ preventScroll: true }));
         }
-        speak(lines);
+        speak(spokenLines(q, lines));
       });
       play.classList.add("play-audio");
       tools.append(play, live);
