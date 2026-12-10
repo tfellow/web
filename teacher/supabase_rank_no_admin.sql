@@ -50,3 +50,13 @@ select p.proname, pg_get_functiondef(p.oid) like '%is_admin_email%' as no_admin
 from pg_proc p where p.pronamespace = 'public'::regnamespace
   and p.proname in ('leaderboard','r2_leaderboard','book_hall_of_fame','r2_book_hall_of_fame','my_hall_of_fame','r2_my_hall_of_fame','bu_board','pz_class_league','esc_rank')
 order by 1;
+
+-- 추가 (2026-12-10): MY Word Rush 순위표 (wr_get_leaderboard). wordrush/supabase_wr.sql 은 Antigravity 파일이라 여기에만 기록해요.
+do $do$
+declare def text; pat text := $p$where\s+public\.wr_can_use\(\)$p$; rep text := $r$where public.wr_can_use() and not public.is_admin_email(l.email)$r$;
+begin
+  select pg_get_functiondef('public.wr_get_leaderboard(text,int)'::regprocedure) into def;
+  if position(rep in def) > 0 then return; end if;
+  if regexp_count(def, pat) <> 1 then raise exception 'PATTERN: % matches', regexp_count(def, pat); end if;
+  execute regexp_replace(def, pat, rep);
+end $do$;
