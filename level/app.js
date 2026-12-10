@@ -63,6 +63,14 @@
       return client().from("lt_settings").select("key,value").then(function (r) {
         if (r.error) throw r.error;
         var s = JSON.parse(JSON.stringify(DEF_SET)); (r.data || []).forEach(function (x) { s[x.key] = x.value; }); return s;
+      }).then(function (s) {
+        // 재응시 허용 명단(unlock)은 관리자만 읽어요. 학생은 자기 허용 시각만 서버에 물어봐요 (2026-12-10)
+        if (state.admin || !state.email) return s;
+        return client().rpc("lt_my_unlock").then(function (r) {
+          s.unlock = {};
+          if (!r.error && r.data) s.unlock[String(state.email).toLowerCase()] = r.data;
+          return s;
+        }, function () { return s; });
       });
     },
     setSetting: function (k, v) { return client().from("lt_settings").upsert({ key: k, value: v }).then(function (r) { if (r.error) throw r.error; }); },
