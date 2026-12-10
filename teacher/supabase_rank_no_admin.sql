@@ -60,3 +60,34 @@ begin
   if regexp_count(def, pat) <> 1 then raise exception 'PATTERN: % matches', regexp_count(def, pat); end if;
   execute regexp_replace(def, pat, rep);
 end $do$;
+
+-- 추가 (2026-12-10): Word Rush 순위표 이름 가리기. 관리자는 실명 그대로, 학생에게는 '1-1 이*안'(학번 없음). 위 do 블록을 대신하는 최종 정의예요.
+create or replace function public.wr_mask_name(p text) returns text
+language sql immutable set search_path = public as $$
+  with x as (
+    select coalesce(substring(coalesce(p, '') from '^\s*(\d+-\d+)\s'), '') pre,
+           btrim(regexp_replace(regexp_replace(coalesce(p, ''), '^\s*\d+-\d+\s+', ''), '^\d+\s*', '')) nm)
+  select btrim(pre || ' ' || case when char_length(nm) < 2 then '학생'
+                                  when char_length(nm) = 2 then left(nm, 1) || '*'
+                                  else left(nm, 1) || repeat('*', char_length(nm) - 2) || right(nm, 1) end) from x
+$$;
+
+create or replace function public.wr_get_leaderboard(p_game_id text default 'all', p_limit int default 20)
+returns table (display_name text, grade int, best_score int, total_plays int, updated_at timestamptz)
+language sql stable security definer set search_path = public as $$
+  select case when public.is_admin() then t.display_name else public.wr_mask_name(t.display_name) end,
+         t.grade, t.best_score, t.total_plays, t.updated_at
+  from (
+    select l.display_name, l.grade,
+      case when p_game_id = 'all' then sum(l.best_score)::int else max(l.best_score)::int end as best_score,
+      sum(l.total_plays)::int as total_plays, max(l.updated_at) as updated_at
+    from public.wr_leaderboard l
+    where public.wr_can_use() and not public.is_admin_email(l.email)
+      and (p_game_id = 'all' or l.game_id = p_game_id)
+    group by l.email, l.display_name, l.grade
+    order by best_score desc, total_plays desc
+    limit least(greatest(p_limit, 1), 50)) t
+  order by t.best_score desc, t.total_plays desc;
+$$;
+revoke all on function public.wr_get_leaderboard(text, int) from anon;
+grant execute on function public.wr_get_leaderboard(text, int) to authenticated;

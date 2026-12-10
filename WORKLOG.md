@@ -19,6 +19,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-10 · Claude · teacher(공통 SQL) · Word Rush 순위표 이름: 학생에게는 '1-1 이*안'(학번 없이 가림), 관리자는 실명. wr_mask_name() + wr_get_leaderboard 재정의, Supabase 실행 완료 · (이 커밋)
 - 2026-12-10 · Claude · teacher(공통 SQL) · MY Word Rush 순위표(wr_get_leaderboard)도 관리자 제외, Supabase 실행 완료. 앞 줄의 'wr_get_leaderboard는 DB에 없음'은 잘못된 확인이었음(함수 있음) · (이 커밋)
 - 2026-12-10 · Claude · teacher(공통 SQL) · 순위표에서 관리자 계정 제외: is_admin_email() + leaderboard·r2_leaderboard·(r2_)book/my_hall_of_fame·bu_board·pz_class_league·esc_rank 조건 추가, Supabase에서 실행 완료 (teacher/supabase_rank_no_admin.sql). MY Grammar는 원래 제외. 주의: wr_get_leaderboard는 DB에 없음 · (이 커밋)
 - 2026-12-10 · Claude · escape · 본문·대화 방 쉬움도 영어(A1) 10문항씩(320문항, Codex escape-quiz 스킬), 모든 영어 질문에 우리말 번역 + ‘가 우리말로 보기(−3점)’ 버튼, 교사 화면 우리말 보기 횟수, 점수 칸 한 줄 · (이 커밋)
