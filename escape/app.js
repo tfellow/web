@@ -773,6 +773,8 @@
       node.dataset.slot = slot;
       return node;
     };
+    // Lesson Lab의 제시어(괄호 속 단어, 밑줄 친 말, 표·그림 내용)는 문제를 푸는 데 꼭 필요하니 늘 보여 줘요.
+    if (item.hint && !q.isBank) body.append(element("p", "prompt-note given-note", "제시어 · " + item.hint));
 
     if (q.type === "mc" || q.type === "ox") {
       body.append(element("div", "question-stem", richText(item.q)));
@@ -797,7 +799,9 @@
     if (q.type === "choice" || q.type === "blank") {
       // 보기만 있고 문장이 없는 고르기 문제(예: 우리말 뜻 → 영어 단어)는 우리말 뜻을 문제로 보여 줘요.
       const bareChoice = q.type === "choice" && !/[A-Za-z가-힣]/.test(String(item.text || "").replace(/\[\[[^\]]*\]\]/g, ""));
-      if (item.ko && ((q.type === "blank" && q.cat !== "dict") || bareChoice)) body.append(element("p", "prompt-note", item.ko));
+      // 지시문이 우리말·표·그림을 보라고 하면 우리말이 문제의 일부라서 먼저 보여 줘요.
+      const koPrompt = /우리말|표를 보고|표의 |표에 |표를 참고|주어진 표|그림|사진/.test(q.instr || "") || /^표 ·|[○✕]/.test(item.ko || "");
+      if (item.ko && ((q.type === "blank" && q.cat !== "dict") || bareChoice || koPrompt)) body.append(element("p", "prompt-note", item.ko));
       // 뜻도 문장도 없이 철자만 다른 보기(예: message / messege …)는 무엇을 고르는지 알려 줘요.
       else if (bareChoice && !["dict", "listen", "more", "read"].includes(q.cat)) body.append(element("p", "prompt-note", "철자가 바른 단어를 골라 봅시다."));
       body.append(element("div", "question-stem gap-stem", fillGaps(q, (i, gap) => {
