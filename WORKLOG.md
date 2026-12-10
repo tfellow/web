@@ -19,6 +19,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-10 · Claude + Codex · escape · (선생님 요청) 본문 방 문제를 난이도별 언어로: 쉬움 우리말, 보통 A2 영어, 어려움 B1 영어(16단원 384문항, Codex 초안 + Claude 검토, 답한 뒤 우리말 문제 표시). esc_banks 16개 다시 올림, guide 안내 · (이 커밋)
 - 2026-12-10 · Claude · escape · (선생님 요청) Lesson Lab 문제의 제시어(괄호 속 단어·밑줄 친 말·표 내용) 278문항을 늘 보여 주고, 우리말·표·그림 지시문 문제 167문항은 우리말을 먼저 보여 줌. app.js v=3, app.css v=2, guide · (이 커밋)
 - 2026-12-10 · Claude · escape · (선생님 요청) 마지막 문 암호의 우리말 뜻을 처음부터 보여 주지 않고 💡 뜻 보기 → 첫 글자 보기 힌트로만(모든 난이도, 쉬움은 무료 힌트 3번 안). 문장 없이 보기만 있는 고르기 문제(우리말 뜻 → 영어 단어 109문항)는 우리말 뜻을 문제로 보여 줌, 뜻도 없는 철자 고르기 6문항은 "철자가 바른 단어를 골라 봅시다." 안내. app.js v=2, guide · (이 커밋)
 - 2026-12-10 · Claude + Codex · escape (새 앱) · (선생님 요청) MY Lesson Escape 교과서 방탈출: 중1·중2 YBM 16개 단원 × 방 6개(본문·대화 이해 문제 + MY Lesson Lab 어휘·듣기·문법·독해) × 쉬움·보통·어려움, 글자 카드 → 마지막 문 암호. 화면·이해 문제 864개 초안 Codex, 문제 검토 Codex + Claude, 로그인(auth.js)·esc_ SQL·#/teacher·등록 Claude. 등록: 첫 화면 카드(lesson-escape.jpg)·my-apps.js(모든 페이지 ?v=14)·teacher/index.html·hub.js v=34(esc_progress)·me/index.html·privacy.html·TEAM.md. 본문·문제는 저장소에 없고 Supabase esc_banks 에만 · (이 커밋)
