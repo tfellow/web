@@ -28,3 +28,6 @@ revoke all on function public.bt_my_unlock() from public, anon;
 grant execute on function public.lt_my_unlock() to authenticated;
 grant execute on function public.bt_my_unlock() to authenticated;
 -- 4) 그다음 'unlock' 줄은 관리자만 읽게: 2) 의 정책에서 using 을 (key <> 'unlock' or public.is_admin()) 로
+-- 4) [실행함] 재응시 허용 명단은 관리자만 (학교 계정도 못 읽음). 2) 대신 이걸로 했어요.
+alter policy lt_set_read on public.lt_settings using (key <> 'unlock' or public.is_admin());
+alter policy bt_set_read on public.bt_settings using (key <> 'unlock' or public.is_admin());

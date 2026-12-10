@@ -19,6 +19,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-10 · Claude · level·basic · 재응시 허용 명단(lt/bt_settings 'unlock')은 관리자만 읽음(alter policy, 실행함). 학생은 lt_my_unlock()/bt_my_unlock()으로 자기 시각만 받음 (43433b2) · (이 커밋)
 - 2026-12-10 · Claude · teacher(공통 SQL) · 외부 계정 보안 점검: 모든 표 RLS 켜짐, Google 로그인만 켜짐, Firebase 규칙 적용 확인. mg_roster_lookup 바깥 실행 권한 뺌(실행함). lt/bt_settings unlock 읽기 제한은 확인 대기 (teacher/supabase_security_20261210.sql) · (이 커밋)
 - 2026-12-10 · Claude · teacher(공통 SQL) · Word Rush 순위표 이름: 학생에게는 '1-1 이*안'(학번 없이 가림), 관리자는 실명. wr_mask_name() + wr_get_leaderboard 재정의, Supabase 실행 완료 · (이 커밋)
 - 2026-12-10 · Claude · teacher(공통 SQL) · MY Word Rush 순위표(wr_get_leaderboard)도 관리자 제외, Supabase 실행 완료. 앞 줄의 'wr_get_leaderboard는 DB에 없음'은 잘못된 확인이었음(함수 있음) · (이 커밋)
