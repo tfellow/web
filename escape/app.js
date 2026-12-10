@@ -59,6 +59,25 @@
     return node;
   }
 
+  // 자물쇠 아이콘 (2026-12-10): 휴대폰 이모지 🔓는 🔒와 거의 같아 보여서 직접 그린 SVG를 써요.
+  function lockIcon(open) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", "lock-icon" + (open ? " is-open" : ""));
+    svg.setAttribute("aria-hidden", "true");
+    const shackle = document.createElementNS(ns, "path");
+    shackle.setAttribute("d", open ? "M17 11V7a4 4 0 0 0-7.6-1.7" : "M7 11V7a5 5 0 0 1 10 0v4");
+    shackle.setAttribute("fill", "none");
+    shackle.setAttribute("stroke", "currentColor");
+    shackle.setAttribute("stroke-width", "2.4");
+    shackle.setAttribute("stroke-linecap", "round");
+    const body = document.createElementNS(ns, "rect");
+    for (const [k, v] of Object.entries({ x: 4.5, y: 11, width: 15, height: 10.5, rx: 2.5, fill: "currentColor" })) body.setAttribute(k, v);
+    svg.append(shackle, body);
+    return svg;
+  }
+
   function symbol(value) {
     const node = element("span", "symbol", value);
     node.setAttribute("aria-hidden", "true");
@@ -541,7 +560,7 @@
   function roomDoor(room, state, run, cards) {
     const label = state.unavailable ? "준비 중" : state.open ? "열림" : "잠김";
     const inside = [
-      element("div", "door-top", element("span", "door-symbol", symbol(room.icon)), element("span", "door-status" + (state.open ? " is-open" : ""), state.unavailable ? null : symbol(state.open ? "🔓" : "🔒"), label)),
+      element("div", "door-top", element("span", "door-symbol", symbol(room.icon)), element("span", "door-status" + (state.open ? " is-open" : ""), state.unavailable ? null : lockIcon(state.open), label)),
       element("div", "mini-door", element("span", "", symbol(state.open ? "◆" : "✦")), element("i", "")),
       element("div", "door-copy", element("strong", "", room.ko), element("span", "", room.en))
     ];
