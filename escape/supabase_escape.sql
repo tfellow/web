@@ -80,7 +80,7 @@ begin
   if auth.uid() is null then raise exception 'ESC_DENIED'; end if;
   with b as (
     select lower(p.email) email, d, p.data -> 'kv' -> ('best.' || p_g || '-' || p_n || '-' || d) v
-    from public.esc_progress p cross join generate_series(1, 3) d
+    from public.esc_progress p cross join generate_series(1, 3) d where not public.is_admin_email(p.email)  -- 관리자 제외 (2026-12-10, teacher/supabase_rank_no_admin.sql)
   ), s as (
     select distinct on (email) email, d, (v ->> 'score')::int score, (v ->> 'acc')::int acc,
            coalesce((v ->> 'fast')::int, 0) fast, coalesce((v ->> 'sec')::int, 0) sec

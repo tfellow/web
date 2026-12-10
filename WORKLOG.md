@@ -19,6 +19,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-10 · Claude · teacher(공통 SQL) · 순위표에서 관리자 계정 제외: is_admin_email() + leaderboard·r2_leaderboard·(r2_)book/my_hall_of_fame·bu_board·pz_class_league·esc_rank 조건 추가, Supabase에서 실행 완료 (teacher/supabase_rank_no_admin.sql). MY Grammar는 원래 제외. 주의: wr_get_leaderboard는 DB에 없음 · (이 커밋)
 - 2026-12-10 · Claude · escape · 본문·대화 방 쉬움도 영어(A1) 10문항씩(320문항, Codex escape-quiz 스킬), 모든 영어 질문에 우리말 번역 + ‘가 우리말로 보기(−3점)’ 버튼, 교사 화면 우리말 보기 횟수, 점수 칸 한 줄 · (이 커밋)
 - 2026-12-10 · Claude · escape · 본문·대화 방 보통·어려움을 퀴즈 스킬 규칙의 영어 4지선다 10문항씩으로 교체(16단원 640문항, 은행 업로드), 마지막 문 암호를 다음 단원 단어로, 방 카드 자물쇠 아이콘, 점수·등수(난이도별 점수, 오답 감점, 너무 빠른 답 0점, 3연속 오답 20초 쉬기, 시작 전 경고, esc_rank RPC), 교사 화면 점수·정답률·빠른 답·등수 · (이 커밋)
 - 2026-12-10 · Claude + Codex · escape · (선생님 요청) 대화 방 문제도 난이도별 언어로: 쉬움 우리말, 보통 A2 영어, 어려움 B1 영어(16단원 192문항 질문을 영어로, 보기는 원래 영어). esc_banks 16개 다시 올림, guide 안내 · (이 커밋)
