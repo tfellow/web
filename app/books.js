@@ -9225,5 +9225,37 @@ window.BOOKS = [
   "places": [
    "United Kingdom"
   ]
+ },
+ {
+  "id": "our-family-camping-day",
+  "title": "Our Family Camping Day",
+  "titleKo": "우리 가족 캠핑 날",
+  "author": "Rainbow Tales",
+  "authorKo": "무지개 이야기",
+  "country": "South Korea",
+  "emoji": "⛺",
+  "color": "#3f8f5a",
+  "cefr": "A1",
+  "lexile": "약 440L",
+  "words": 158,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "strange-true",
+  "title": "Strange? True!",
+  "titleKo": "이상하다고? 진짜야!",
+  "author": "Rainbow Tales",
+  "authorKo": "무지개 이야기",
+  "country": "South Korea",
+  "emoji": "🦒",
+  "color": "#c98a2b",
+  "cefr": "A1",
+  "lexile": "약 480L",
+  "words": 175,
+  "places": [
+   "South Korea"
+  ]
  }
 ];

@@ -601,5 +601,7 @@ window.BOOK_THEMES = {
   "a-hunger-artist": "dream,wisdom|short",
   "dream-of-the-red-chamber": "family,love,growth|classic",
   "oedipus-the-king": "myth,wisdom,justice|play",
-  "silas-marner": "family,growth,honesty|classic"
+  "silas-marner": "family,growth,honesty|classic",
+  "our-family-camping-day": "family,nature|tale",
+  "strange-true": "nature,wisdom|true"
 };
