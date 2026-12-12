@@ -7,6 +7,31 @@
   const appKey = ({ app, role }) => `${app}:${role}`;
   const apps = new Map();
 
+  // CSS로 멈출 수 없는 전자책 GIF도 동작 줄이기 설정을 따라요.
+  // 같은 출처의 표지만 첫 프레임으로 표시하고 원본 src와 링크는 유지해요.
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const covers = 'img:is(.app-art,.app-chip-art)[src$=".gif"]';
+  function updateCover(image) {
+    if (!reducedMotion.matches) {
+      image.style.removeProperty('content');
+      return;
+    }
+    if (!image.naturalWidth || new URL(image.src).origin !== location.origin) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    canvas.getContext('2d').drawImage(image, 0, 0);
+    image.style.content = `url("${canvas.toDataURL()}")`;
+  }
+  function updateCovers() {
+    document.querySelectorAll(covers).forEach(updateCover);
+  }
+  document.addEventListener('load', event => {
+    if (event.target.matches?.(covers)) updateCover(event.target);
+  }, true);
+  reducedMotion.addEventListener('change', updateCovers);
+  updateCovers();
+
   for (const card of document.querySelectorAll('.app-card[data-app][data-role]')) {
     const link = card.querySelector('h5 a[href]');
     if (link) apps.set(appKey(card.dataset), { card, link });
