@@ -46,6 +46,7 @@ const APPS = [
   { id: "myarcade", name: "English Arcade", icon: "🎮", src: "sb", url: "../my-english-arcade/" },
   { id: "wordrush", name: "Word Rush", icon: "🏁", src: "sb", url: "../wordrush/" },
   { id: "warcade", name: "Word Arcade", icon: "🕹️", src: "sb", url: "../wordarcade/" },
+  { id: "wquest", name: "단어 퀘스트", icon: "🔤", src: "sb", url: "../wordquest/" },
   { id: "sgym", name: "문장 체육관", icon: "🏋️", src: "sb", url: "../sentence/" },
   { id: "today", name: "오늘의 영어", icon: "📅", src: "sb", url: "../today/" },
   { id: "mtf", name: "성격유형", icon: "🧩", src: "sb", url: "../mbti/" },
@@ -250,7 +251,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "history", "myarcade", "wordrush", "warcade", "sgym", "today", "mtf", "puzzle"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "history", "myarcade", "wordrush", "warcade", "wquest", "sgym", "today", "mtf", "puzzle"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -509,6 +510,13 @@ async function sbLoad() {
     rows.forEach(r => addEvent({ e: r.email, a: "warcade", t: toMs(r.created_at), k: "game", title: "Word Arcade · " + (GAME[r.game] || r.game),
       s: num(r.ok), n: num(r.n) || null, p: num(r.n) ? pct(r.ok, r.n) : null, xp: num(r.score) }));
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || ""))) warn("Word Arcade", e); }
+
+  try { // MY Word Quest (단어 퀘스트) — 한 판 = 이벤트 1개 (wq_sessions, 중간에 그만둔 판 partial 포함)
+    const MODE = { quick: "퀵 퀘스트", stage: "스테이지", focus: "집중 연습", challenge: "도전 모드", survival: "서바이벌", boss: "보스전", daily: "오늘의 도전", quiz: "오늘의 문제", review: "복습 퀘스트", partial: "그만둔 판" };
+    const rows = await sbAll(() => c.from("wq_sessions").select("id,email,mode,stage,n,correct,hints,score,created_at").order("created_at"));
+    rows.forEach(r => addEvent({ e: r.email, a: "wquest", t: toMs(r.created_at), k: "game", title: "단어 퀘스트 · " + (MODE[r.mode] || r.mode) + (r.stage ? " " + r.stage : ""),
+      s: num(r.correct), n: num(r.n) || null, p: num(r.n) ? pct(r.correct, r.n) : null, xp: num(r.score), hints: num(r.hints) }));
+  } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/wq_sessions/.test(e.message || "")) warn("단어 퀘스트", e); }
 
   try { // MY Sentence Gym — 게임 1판 = 이벤트 1개 (s = 처음에 맞힌 문장 수)
     const GAME = { assemble: "문장 조립", blanks: "빈칸 4단계", choice: "어법 고르기", spot: "틀린 곳 찾기", form: "형태 바꾸기", dictation: "받아쓰기", next: "대화 이어가기", order: "순서 맞추기", match: "스피드 매칭" };
@@ -855,7 +863,7 @@ function cell(id, email, x) {
       const ok = s.items.reduce((t, e) => t + num(e.s), 0), n = s.items.reduce((t, e) => t + num(e.n), 0), xp = s.items.reduce((t, e) => t + num(e.xp), 0);
       return { main: n, on, html: `<span class="m">${n}문항 · ${pct(ok, n)}%</span><span class="sub">${s.items.length}일 · +${xp} XP</span>`, csv: `${n}문항 / 정답률 ${pct(ok, n)}% / ${s.items.length}일 / XP ${xp}` };
     }
-    case "history": case "myarcade": case "wordrush": case "warcade": case "sgym": case "today": {
+    case "history": case "myarcade": case "wordrush": case "warcade": case "wquest": case "sgym": case "today": {
       if (!s) return x?.lastApp[id] ? { ...none, html: `<span class="sub">${fmtWhen(x.lastApp[id])}</span>`, main: 0 } : none;
       const a = avg(s.ps), sum = k => s.items.reduce((t, e) => t + num(e[k]), 0);
       const plays = id === "wordrush" ? sum("plays") : s.n;
@@ -1091,7 +1099,7 @@ function studentSummary(p, Mall, Mweek) {
   const bq = state.snap.brainup.get(p.email); if (bq && apps.brainup) { apps.brainup.tiers = bq.tiers; apps.brainup.queen = bq.queen; }
   const spk = items("speaking"); if (spk.length) apps.speaking = { n: spk.length, avg: Math.round(avg(spk.map(e => num(e.s)))), lines: new Set(spk.map(e => e.set + ":" + e.line)).size, last: last("speaking") };
   const s2 = items("sentence2"); if (s2.length) { const ok = s2.reduce((t, e) => t + num(e.s), 0), n = s2.reduce((t, e) => t + num(e.n), 0); apps.sentence2 = { n, acc: pct(ok, n), days: s2.length, xp: s2.reduce((t, e) => t + num(e.xp), 0), last: last("sentence2") }; }
-  for (const id of ["history", "myarcade", "wordrush", "warcade", "sgym", "today"]) {
+  for (const id of ["history", "myarcade", "wordrush", "warcade", "wquest", "sgym", "today"]) {
     const it = items(id); if (!it.length) continue;
     const ps = it.map(e => e.p).filter(v => v != null), sum = k => it.reduce((t, e) => t + num(e[k]), 0);
     apps[id] = { n: id === "wordrush" ? sum("plays") : it.length, q: sum("n"), avg: ps.length ? Math.round(avg(ps)) : null, xp: sum("xp"), last: last(id) };
@@ -1185,7 +1193,7 @@ function renderConn() {
   });
   box.querySelectorAll("[data-out]").forEach(b => b.onclick = async () => {
     const id = b.dataset.out;
-    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "history", "myarcade", "wordrush", "warcade", "sgym", "today", "mtf", "puzzle"]); renderConn(); render(); }
+    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "history", "myarcade", "wordrush", "warcade", "wquest", "sgym", "today", "mtf", "puzzle"]); renderConn(); render(); }
     else fbSignOut(id);
   });
 }

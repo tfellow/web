@@ -115,6 +115,7 @@ const APPS = [
   { id: "myarcade", name: "MY English Arcade", icon: "🎮", url: "../my-english-arcade/" },
   { id: "wordrush", name: "MY Word Rush", icon: "🏁", url: "../wordrush/" },
   { id: "warcade", name: "MY Word Arcade", icon: "🕹️", url: "../wordarcade/" },
+  { id: "wquest", name: "MY Word Quest", icon: "🔤", url: "../wordquest/" },
   { id: "sgym", name: "MY Sentence Gym", icon: "🏋️", url: "../sentence/" },
   { id: "today", name: "MY Today", icon: "📅", url: "../today/" },
   { id: "mtf", name: "MY Type Finder", icon: "🧩", url: "../mbti/" },
@@ -219,7 +220,7 @@ function show(d, email, updated) {
     appCard("puzzle", A.puzzle ? `⭐ 별 ${A.puzzle.stars}개` : "", [A.puzzle && A.puzzle.solved ? `맞힌 퍼즐 ${A.puzzle.solved}개` : "", A.puzzle && A.puzzle.n ? `퍼즐 ${A.puzzle.n}문제 · 정답률 ${A.puzzle.acc}%` : ""]),
     appCard("mtf", A.mtf ? `🧩 ${A.mtf.type}` : "", [A.mtf && A.mtf.n > 1 ? `성격유형 탐험 ${A.mtf.n}번` : ""]),
     (() => { const g = A.today; return appCard("today", g ? `퀴즈 ${g.n}일${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : ""]); })(),
-    ...["myarcade", "wordrush", "warcade", "sgym"].map(id => { const g = A[id]; return appCard(id, g ? `${g.n}판${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : "", g && g.xp ? `+${g.xp} XP` : ""]); }),
+    ...["myarcade", "wordrush", "warcade", "wquest", "sgym"].map(id => { const g = A[id]; return appCard(id, g ? `${g.n}판${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : "", g && g.xp ? `+${g.xp} XP` : ""]); }),
     appCard("kahoot", k ? `${k.live}판 · ${k.acc ?? "-"}%` : "", [k && `🏆 3등 안 ${k.top3}번 · 10등 안 ${k.top10}번`, k && k.hw ? `과제 ${k.hw}개` : "", k && k.best ? `최고 ${k.best}등` : ""]),
   ].join("");
   const goals = (d.next || []).map(n => `<div class="goal"><div class="t"><span>${APP[n.app]?.icon || "🎯"} ${esc(n.label)}</span><span class="muted">${n.have}/${n.need} → ⭐${n.give}</span></div><div class="bar"><i style="width:${Math.round(n.have / n.need * 100)}%"></i></div></div>`).join("");
@@ -250,7 +251,7 @@ function demoData() {
 }
 start();
 </script>
-<script src="../assets/my-apps.js?v=14" defer></script>
+<script src="../assets/my-apps.js?v=15" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

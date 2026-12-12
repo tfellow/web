@@ -1,0 +1,60 @@
+.game{perspective:900px}
+
+.game .top{gap:8px}
+.top small,.dim{display:block;color:var(--dim)}
+.dim{color:#605986;font-size:14px}
+.progress{margin:14px 0;font-size:15px}
+.low,.hearts{color:#ff9da7}
+.game-label{margin:14px 2px 10px}
+.quiz{text-align:center;padding:24px 16px;margin-bottom:22px;animation:flip .32s ease-out;transform-style:preserve-3d}
+.quiz h3{color:#5b4bc6;font-size:15px}
+.question{font-size:26px;font-weight:900;line-height:1.24;margin:18px 0 6px}
+.g0 .question{font-size:34px}
+.definition,.gap{font-size:21px;line-height:1.4;font-weight:bold;word-break:normal;margin-top:12px}
+.gap span{border-bottom:3px solid #6846ed;background:#e6e1ff;border-radius:6px}
+.gap+small{display:block;margin-top:10px;color:#635b8d;font-size:14px}
+.listen{color:#4932be;margin-top:14px;background:#e4dcff;min-height:74px;width:80%;border-radius:25px}
+.match,.options,.match>div{display:grid;gap:13px}
+.match{grid-template-columns:1fr 1fr;gap:10px}
+.option{border:1px solid #aca6ff99;background:linear-gradient(170deg,#685dd3,#4936a7);min-height:65px;box-shadow:inset 0 2px #fff3,0 5px #281c79,0 7px 12px #06022966;transform-style:preserve-3d;justify-content:flex-start;gap:13px;text-align:left;font-size:18px}
+.option:active:not(:disabled){transform:rotateX(-10deg) translateY(4px);box-shadow:0 1px #281c79}
+.option i{font:800 15px Arial;border-radius:11px;padding:8px 10px;background:#34268399;color:#fff1a1}
+.option:disabled{visibility:hidden}
+.match .option{width:100%;font-size:16px;justify-content:center;text-align:center;padding:8px}
+.match i{display:none}
+.option.selected{color:var(--ink);background:#ffdc68;border-color:white}
+.tools{margin-top:24px;font-size:15px}
+.tools button:first-child{color:#ffdf74;padding:10px 18px}
+#clue:not(:empty){color:#ffefae;padding:10px 12px;background:#25196b;border-radius:14px;margin:8px 0 14px;text-align:center;white-space:pre-wrap;font-weight:bold}
+#write input{font-size:22px;min-height:64px;text-align:center;border-radius:18px}
+#write button,.board+button{margin-top:14px;min-height:56px;font-size:18px}
+.g4 .quiz,.g7 .quiz,.g1 .quiz{padding:12px;margin-bottom:9px}
+.g4 .question,.g7 .question{margin:6px 0 0;font-size:22px}
+.trail{justify-content:center;font-size:22px;letter-spacing:3px;margin-bottom:7px}
+.trail .round{margin-left:auto}
+.trail b{padding-left:16px}
+.board{width:min(100%,364px);aspect-ratio:1;margin:auto;position:relative;touch-action:none;user-select:none;background:linear-gradient(145deg,#fff,#eceaff);box-shadow:inset 1px 2px white,0 5px #adacef,0 10px 30px #100a5c77}
+.search{display:grid;grid-template-columns:repeat(6,minmax(48px,1fr));grid-template-rows:repeat(6,1fr);padding:7px;border-radius:24px}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cell{padding:0;font-size:22px;color:var(--ink);font-family:Arial,sans-serif;font-weight:800;border-radius:50%;touch-action:none}
+.cell.start{outline:3px dashed #fc8920;outline-offset:-5px}
+.wheel{border-radius:50%;width:min(100%,320px);background:radial-gradient(#e4dcff,#fdfbff);border:3px solid #fff}
+.wheel .cell{position:absolute;translate:-50% -50%;background:linear-gradient(#ae72ff,#7136d5);color:white;box-shadow:inset 0 2px #deb4ff,0 4px #4a1797,0 7px 12px #280a7866}
+.wheel .chosen{background:linear-gradient(#ffdf71,#ffa219);box-shadow:0 4px #e47100;color:var(--ink)}
+.hub{position:absolute;inset:40%;color:#9470d7;font-size:38px;text-align:center;pointer-events:none}
+.result h1{font-size:43px;letter-spacing:-1px;margin:15px auto 22px}
+.result .card{margin:22px 0}
+.result .stars svg{width:40px;height:40px}
+.feedback .card{margin:20px auto}
+.right .quiz{animation:correct .55s both}
+@keyframes flip{from{transform:rotateX(25deg) translateY(9px);opacity:.4}}
+@keyframes correct{45%,100%{background:#ddffce;transform:translateZ(12px);box-shadow:0 4px #82da57,0 0 38px #80ff8da1}}
+@media(max-height:780px){
+ main>.game{padding-top:6px}
+ .game .progress,.game-label{margin:6px 0}
+ .quiz{padding:15px 12px}
+ .option{min-height:57px}
+ .tools{margin:14px 0}
+ .search{max-width:308px}
+ .wheel{max-width:286px}
+}

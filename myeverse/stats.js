@@ -9,7 +9,7 @@
     'reading-passport': [['책', '권', ['books']], q],
     'knowledge-passport': [['글', '편', ['texts']], q],
     'reading-metro': [['역', '개', ['stations']], q],
-    'word-forest': words, 'word-arcade': words, 'word-rush': words, 'english-arcade': words,
+    'word-forest': words, 'word-arcade': words, 'word-quest': words, 'word-rush': words, 'english-arcade': words,
     'grammar': [['문제', '개', ['questions']]],
     'speaking': [['대화', '개', ['dialogs']], ['문장', '개', ['sentences']]],
     'sentence-gym': [['문장', '개', ['sentences']]],

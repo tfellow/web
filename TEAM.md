@@ -26,6 +26,7 @@
 |---|---|---|---|
 | `myeverse/` | MYeVerse 첫 페이지 | ChatGPT | ChatGPT (새 앱 카드 추가만 Claude) |
 | `my-english-arcade/` | MY English Arcade | Codex | Codex (로그인 기록: `AUTH-HANDOFF.md`) |
+| `wordquest/` | MY Word Quest | Codex (게임·화면·문제 엔진) | Codex · 로그인/DB(`js/api.js`, `supabase_wq.sql`)는 Claude |
 | `textbook/` | 교과서 수업실 | ChatGPT | ChatGPT |
 | `wordrush/` | MY Word Rush | Antigravity | Antigravity |
 | `writing1/` | MY Writing Tutor (영작문) | Antigravity | Antigravity |
