@@ -1,7 +1,7 @@
-const cacheName='wq_shell_v3'
-const files=['./','./index.html','./guide.html','./data/words.json?v=1',
+const cacheName='wq_shell_v4'
+const files=['./','./index.html','./guide.html','./data/words.json?v=2',
  ...['app','game','teacher'].map(x=>'./css/'+x+'.css'+(x==='teacher'?'?v=1':'?v=2')),
- ...['app','api','inflect','level','questions','score','ui','game','teacher','scene','upload'].map(x=>'./js/'+x+'.js'+(x==='app'?'?v=2':''))]
+ ...['app','api','inflect','level','questions','score','ui','game','teacher','scene','upload'].map(x=>'./js/'+x+'.js'+(x==='app'?'?v=3':''))]
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(c=>c.addAll(files)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith('wq_shell_')&&k!==cacheName)await caches.delete(k)

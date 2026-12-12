@@ -128,7 +128,7 @@ export async function saveSetting(key, value) {
 /* ---------- 단어 ---------- */
 let source, custom
 export async function loadWords() {
-  if (!source) source = await fetch(new URL('../data/words.json?v=1', import.meta.url)).then(r => r.json())
+  if (!source) source = await fetch(new URL('../data/words.json?v=2', import.meta.url)).then(r => r.json())
   if (!custom) {
     try { custom = (await allRows(async () => (await client()).from('wq_books').select('id,data').order('id'))).flatMap(b => Array.isArray(b.data?.rows) ? b.data.rows : []) }
     catch (e) { console.warn(e); custom = get('books_cache', []) ; return [...source, ...custom] }

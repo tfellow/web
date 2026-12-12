@@ -2,7 +2,7 @@ import * as api from './api.js'
 import {detect,locate,normalize} from './inflect.js'
 import {estimate} from './level.js'
 import {today} from './score.js'
-import {$,get,set,esc,toast} from './ui.js'
+import {$,get,set,esc,toast,bookName} from './ui.js'
 const header=['grade','lesson','no.','words','한글뜻','영영풀이','예문','예문해석','level','빈칸정답']
 const clean=x=>String(x??'').replace(/[\s()]/g,'').replace('선택','').replace('형태','').toLowerCase()
 export function parseRows(matrix,words,name){
@@ -19,7 +19,7 @@ export function parseRows(matrix,words,name){
    if(!word||!ko||!Number.isInteger(+grade)||+grade<1||!lesson||!no||ids.has(id)||lv&&!/^[1-6]$/.test(lv))throw Error(`${first+i+2}행의 필수 값, 중복 번호 또는 레벨을 확인해 주세요.`)
    ids.add(id)
    const answer=detect(word,ex,manual)
-   return [{id,grade:+grade,bookId,lesson,no,word,pos,ko,en,ex,exKo,lv:+lv||estimate(word,pos,words),cefr:'',...answer}]
+   return [{id,grade:+grade,bookId,bookTitle:name+' ('+grade+'학년)',lesson,no,word,pos,ko,en,ex,exKo,lv:+lv||estimate(word,pos,words),cefr:'',...answer}]
  })
 }
 async function readSheet(file){
@@ -29,8 +29,8 @@ async function readSheet(file){
 }
 export function manage(words,reload){
  const books=[...new Set(words.map(w=>w.bookId))],off=get('disabled',[]),pick=get('pick',{})
- $('#manage').innerHTML=`<h2>단어장 관리</h2><div class="books">${books.map(b=>`<label><input type="checkbox" value="${esc(b)}" ${off.includes(b)?'':'checked'}>${esc(b)} · ${words.filter(x=>x.bookId===b).length}개</label>`).join('')}</div>
- <label>오늘의 단어<select id="pick"><option value="">날짜에 따라 자동 선택</option>${words.filter(w=>!off.includes(w.bookId)).map(w=>`<option value="${esc(w.id)}" ${pick[today()]===w.id?'selected':''}>${esc(w.word)} · ${esc(w.ko)} (${esc(w.bookId)})</option>`).join('')}</select></label>
+ $('#manage').innerHTML=`<h2>단어장 관리</h2><div class="books">${books.map(b=>`<label><input type="checkbox" value="${esc(b)}" ${off.includes(b)?'':'checked'}>${esc(bookName(words,b))} · ${words.filter(x=>x.bookId===b).length}개</label>`).join('')}</div>
+ <label>오늘의 단어<select id="pick"><option value="">날짜에 따라 자동 선택</option>${words.filter(w=>!off.includes(w.bookId)).map(w=>`<option value="${esc(w.id)}" ${pick[today()]===w.id?'selected':''}>${esc(w.word)} · ${esc(w.ko)} (${esc(bookName(words,w.bookId))})</option>`).join('')}</select></label>
  <h2>이용 범위</h2><label class="row"><input type="checkbox" id="external" ${api.getSetting?.('allow_external')===true?'checked':''}> 학교 밖 구글 계정도 이용 허용 (기본: 학교 계정 @smy.ms.kr만)</label>
  <h2>단어 업로드</h2><a class="download" href="data/MY_Word_Quest_단어_템플릿.xlsx" download>엑셀 템플릿 내려받기</a><p>첫 시트를 읽습니다. 파일명과 학년이 같은 단어장에서는 단원과 번호가 같은 항목을 갱신합니다.</p>
  <input type="file" id="file" accept=".xlsx"><div id="preview"></div>`

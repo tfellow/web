@@ -2,7 +2,7 @@ import * as api from './api.js'
 import {games} from './questions.js'
 import {locate} from './inflect.js'
 import {level,badges,due,openStage,openWorld,starTotal} from './score.js'
-import {$,esc,get,set,root,icon,btn,round,bar,starRow,logo,settings,modal,toast,speak,sentence,modes,fmt,scene} from './ui.js'
+import {bookName,uniqWords,$,esc,get,set,root,icon,btn,round,bar,starRow,logo,settings,modal,toast,speak,sentence,modes,fmt,scene} from './ui.js'
 import {play,gameAction,stop} from './game.js'
 import {decorate,dispose} from './scene.js'
 
@@ -84,7 +84,7 @@ async function render(){
 }
 function focus(){
  const books=[...new Set(words.map(w=>w.bookId))]
- modal('집중 연습',`<label>단어장<select id="book">${options(books.map(b=>[b,b]))}</select></label><label>단원<select id="lesson"></select></label><label>게임 유형<select id="game">${options(games.map(([ko,en],g)=>[g,`T${1+Math.floor(g/2)} · ${ko} · ${en}`]))}</select></label><p>20문제 · 단어가 부족하면 반복해요.</p>${btn('practice','연습 시작','gold wide')}`)
+ modal('집중 연습',`<label>단어장<select id="book">${options(books.map(b=>[b,bookName(words,b)]))}</select></label><label>단원<select id="lesson"></select></label><label>게임 유형<select id="game">${options(games.map(([ko,en],g)=>[g,`T${1+Math.floor(g/2)} · ${ko} · ${en}`]))}</select></label><p>20문제 · 단어가 부족하면 반복해요.</p>${btn('practice','연습 시작','gold wide')}`)
  const update=()=>$('#lesson').innerHTML=options([['','전체 단원'],...[...new Set(words.filter(w=>w.bookId===$('#book').value).map(w=>w.lesson))].map(n=>[n,n+'단원'])])
  $('#book').onchange=update;update()
 }
@@ -124,7 +124,7 @@ document.addEventListener('click',async e=>{
    if(mode==='daily'&&played('daily')){scope='daily';location.hash='/rank';return}
    if(mode==='review'&&!review.length)return modal('복습 퀘스트','<p>오늘 복습할 단어를 모두 마쳤어요. 틀린 단어는 다음 날 여기에 나타나요.</p>'+btn('close','확인','purple wide'))
    const pool=mode==='focus'?words.filter(w=>w.bookId===$('#book').value&&(!$('#lesson').value||w.lesson==$('#lesson').value)):
-    ['stage','boss'].includes(mode)?words.filter(w=>w.lv===world):mode==='review'?review:words
+    ['stage','boss'].includes(mode)?uniqWords(words.filter(w=>w.lv===world)):mode==='review'?review:uniqWords(words)
    const game=mode==='focus'?+$('#game').value:null
    $('#modal').close()
    return play({mode,pool,words,world,t:+v,game,p,daily})

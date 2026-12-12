@@ -1,7 +1,7 @@
 import * as api from './api.js'
 import {today,day} from './score.js'
 import {games} from './questions.js'
-import {$,esc,root,logo,btn,modal,fmt,toast} from './ui.js'
+import {$,esc,root,logo,btn,modal,fmt,toast,bookName} from './ui.js'
 import {manage} from './upload.js'
 const setOf=a=>[...new Set(a)]
 const sum=(a,k)=>a.reduce((n,x)=>n+Number(x[k]||0),0)
@@ -82,7 +82,7 @@ function wordTable(){
  const search=$('#findWord').value.toLowerCase().trim()
  $('#analysis').innerHTML=`<thead><tr><th>단어</th><th>단원</th><th>오답률</th><th>오답 / 전체</th><th>게임별 오답 횟수</th><th>문장 완성 원형 오류율</th></tr></thead><tbody>${wordRows.filter(x=>byId.get(x.wordId).word.toLowerCase().includes(search)).map(x=>{
  const w=byId.get(x.wordId)
- return `<tr><td><strong>${esc(w.word)}</strong></td><td>${esc(w.bookId)} · ${esc(w.lesson)}</td><td>${pct(x.wrong,x.count)}%</td><td>${x.wrong} / ${x.count}</td><td>${Object.entries(x.byGame).map(([g,n])=>games[g][0]+' '+n).join(' · ')||'—'}</td><td>${x.writes?pct(x.errors,x.writes)+'% ('+x.errors+'/'+x.writes+')':'—'}</td></tr>`
+ return `<tr><td><strong>${esc(w.word)}</strong></td><td>${esc(bookName(words,w.bookId))} · ${esc(w.lesson)}</td><td>${pct(x.wrong,x.count)}%</td><td>${x.wrong} / ${x.count}</td><td>${Object.entries(x.byGame).map(([g,n])=>games[g][0]+' '+n).join(' · ')||'—'}</td><td>${x.writes?pct(x.errors,x.writes)+'% ('+x.errors+'/'+x.writes+')':'—'}</td></tr>`
  }).join('')}</tbody>`
 }
 let wordRows
@@ -116,7 +116,7 @@ export async function dashboard(){
  <h1>학습 대시보드</h1>
  <form id="filters">${select('grade','학년',values(roster,'grade'))}${select('classNo','반',values(roster,'classNo'))}
  <label>시작일<input type="date" name="from" value="${ago(13)}"></label><label>종료일<input type="date" name="to" value="${today()}"></label>
- ${select('bookId','단어장',values(words,'bookId'))}${select('lesson','단원',values(words,'lesson'))}${select('game','게임 유형',games.map(([t],i)=>[i,t]))}</form>
+ ${select('bookId','단어장',values(words,'bookId').map(([v])=>[v,bookName(words,v)]))}${select('lesson','단원',values(words,'lesson'))}${select('game','게임 유형',games.map(([t],i)=>[i,t]))}</form>
  <p>모든 지표는 선택한 범위의 기록 기준입니다. XP와 단계는 해당 문제가 포함된 판 전체를 집계합니다.</p>
  <section id="report"></section><article id="manage"></article></div>`
  $('#filters').onchange=update

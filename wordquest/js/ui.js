@@ -3,6 +3,10 @@ export const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;')
 export const get=(k,d)=>JSON.parse(localStorage.getItem('wq_'+k)??'null')??d
 export const set=(k,v)=>localStorage.setItem('wq_'+k,JSON.stringify(v))
 export const root=$('#app')
+// 단어장 이름 (Claude): 단어에 bookTitle 이 있으면 그것을, 없으면 id 를 보여 줘요
+export const bookName=(words,id)=>words.find(w=>w.bookId===id)?.bookTitle||id
+// 같은 단어·뜻이 여러 단어장에 있으면 한 번만 (고난도 ⊂ 고난도 P)
+export const uniqWords=list=>{const seen=new Set();return list.filter(w=>{const k=w.word.toLowerCase()+'|'+w.ko;if(seen.has(k))return false;seen.add(k);return true})}
 const paths={
  home:'M3 10 12 3l9 7v10h-6v-7H9v7H3z',
  map:'M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2z M9 3v15M15 6v15',
