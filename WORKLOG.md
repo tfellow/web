@@ -19,6 +19,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-13 · Claude · danuhsup · (선생님 요청) 학생 학습 화면에 중2(박)만 보이고 다른 학년 단어장을 못 고르던 문제 수정: 11-21 Supabase로 옮길 때 ds_books data 안의 id가 빠져 단어장 5권·_settings가 하나로 겹쳤음. SQL로 data에 id 채움(실행함, 지운 것 없음) + listBooks가 행 id를 쓰도록(store/supabase.js) → app.js·sw.js 다시 빌드 · (이 커밋)
 - 2026-12-13 · Codex + Claude · myeverse · (선생님 요청) 첫 페이지 디자인 개선: Codex(gpt-6.3-astra, high)가 사본에서 작업 — 우주 히어로(별자리·언덕·천문대 SVG, 위성 칩 궤도 움직임, 로고 모양 그대로), 오늘의 첫걸음·MY Today·새 앱 정리, 탐색 칸 정돈(태블릿 이상 상단 고정), 분야별 색·아이콘 머리글, 카드 정돈, 동작 줄이기 시 GIF 정지(extras.js). 카드 41개·data-*·스크립트 계약 그대로(대조 0건), styles.css v=8, extras.js v=2. Claude 검토(375/820/1440, 콘솔 오류 없음) · fb22b1f
 - 2026-12-13 · Claude · wordquest · 단어숲 Word Master 4권(BASIC 800·실력 1,200·고난도 900·고난도 P 2,115) 추가 → 5,689단어, 레벨 재계산(빈도+Codex 난이도), 예문 빈칸 정답 검사, 단어장 이름 표시·겹치는 단어 한 번만 · 02cfea0
 - 2026-12-13 · Claude · wordquest (+myeverse, assets/my-apps.js v15, teacher, me, privacy) · MY Word Quest 공개: Codex(gpt-6.3-astra) 제작 게임에 로그인·저장(js/api.js), wq_ SQL 실행 완료(wq_settings/books/progress/sessions, wq_me/wq_rank/wq_can/wq_admin_emails), Teacher Hub(wquest)·학생 페이지·첫 페이지 카드·서랍·개인정보 연결 · (이 커밋)

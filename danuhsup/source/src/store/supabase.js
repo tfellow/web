@@ -241,7 +241,8 @@ export const supabaseStore = {
   // 교사가 올린 단어장: 인터넷이 없으면 지난번에 받아 둔 사본을 써요
   async listBooks() {
     try {
-      const list = (await all(() => sb.from('ds_books').select('id,data'))).map(x => x.data);
+      // 단어장 번호는 행의 id 를 씀 (옮겨 온 단어장은 data 안에 id 가 없어서 모든 단어장이 하나로 겹쳐 보였음)
+      const list = (await all(() => sb.from('ds_books').select('id,data'))).map(x => ({ ...x.data, id: x.id }));
       LS.set('ds.books', list);
       return list;
     } catch (e) {
