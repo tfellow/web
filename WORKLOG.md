@@ -13,12 +13,12 @@
 담당이 아닌 부분을 바꿔야 할 때 여기에 적어요. 해결되면 줄을 지우고 아래 기록에 남겨요.
 형식: `- 날짜 · 누가 → 누구에게 · 폴더/파일 · 부탁 내용`
 
-- 2026-11-22 · Claude → 선생님 · `my-english-arcade/app.js`, `wordrush/css/style.css`, `wordrush/js/games/word-puzzle.js` · 2026-11-21 22:47에 고친 뒤 커밋하지 않은 변경이 있어요. 듣기 게임 자동 재생, Word Puzzle 자판의 ⌫·확인 버튼 위치를 바꾼 내용이에요. 어느 AI가 고쳤는지 확인하고, 그 AI가 확인한 뒤 커밋해 주세요. 다른 AI는 이 파일들을 건드리지 않아요.
 
 ## 기록 (최신이 위)
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-13 · Claude · my-english-arcade, wordrush · (선생님 요청) 11-21 22:47부터 커밋 안 된 채 남아 있던 수정 확인 후 올림: English Arcade 리스닝 랩 문제마다 단어 소리 자동 재생(한 번만, 듣기 버튼으로 다시 듣기)·입력 칸 커서, WordRush Word Puzzle 자판 ⌫ 왼쪽·확인 오른쪽, 빈칸 입력 줄 확인 버튼 오른쪽 끝. 로컬에서 동작 확인(데스크톱·375px), style.css·word-puzzle.js v=4 · (이 커밋)
 - 2026-12-13 · Claude · danuhsup · (선생님 요청) 학생 학습 화면에 중2(박)만 보이고 다른 학년 단어장을 못 고르던 문제 수정: 11-21 Supabase로 옮길 때 ds_books data 안의 id가 빠져 단어장 5권·_settings가 하나로 겹쳤음. SQL로 data에 id 채움(실행함, 지운 것 없음) + listBooks가 행 id를 쓰도록(store/supabase.js) → app.js·sw.js 다시 빌드 · (이 커밋)
 - 2026-12-13 · Codex + Claude · myeverse · (선생님 요청) 첫 페이지 디자인 개선: Codex(gpt-6.3-astra, high)가 사본에서 작업 — 우주 히어로(별자리·언덕·천문대 SVG, 위성 칩 궤도 움직임, 로고 모양 그대로), 오늘의 첫걸음·MY Today·새 앱 정리, 탐색 칸 정돈(태블릿 이상 상단 고정), 분야별 색·아이콘 머리글, 카드 정돈, 동작 줄이기 시 GIF 정지(extras.js). 카드 41개·data-*·스크립트 계약 그대로(대조 0건), styles.css v=8, extras.js v=2. Claude 검토(375/820/1440, 콘솔 오류 없음) · fb22b1f
 - 2026-12-13 · Claude · wordquest · 단어숲 Word Master 4권(BASIC 800·실력 1,200·고난도 900·고난도 P 2,115) 추가 → 5,689단어, 레벨 재계산(빈도+Codex 난이도), 예문 빈칸 정답 검사, 단어장 이름 표시·겹치는 단어 한 번만 · 02cfea0

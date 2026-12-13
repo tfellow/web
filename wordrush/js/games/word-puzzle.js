@@ -235,12 +235,12 @@
                   ${KBD_ROWS.map(
                     (row, rIdx) => `
                     <div class="kbd-row">
-                      ${rIdx === 2 ? `<button class="kbd-key wide" id="w-enter">확인</button>` : ""}
+                      ${rIdx === 2 ? `<button class="kbd-key wide" id="w-bs">⌫</button>` : ""}
                       ${row
                         .split("")
                         .map((ch) => `<button class="kbd-key ${keyState[ch] || ""}" data-wkey="${ch}">${ch}</button>`)
                         .join("")}
-                      ${rIdx === 2 ? `<button class="kbd-key wide" id="w-bs">⌫</button>` : ""}
+                      ${rIdx === 2 ? `<button class="kbd-key wide" id="w-enter">확인</button>` : ""}
                     </div>
                   `
                   ).join("")}
