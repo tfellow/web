@@ -338,7 +338,8 @@
         <span class="row" style="margin:0"><button class="btn sm ghost" id="t-csv">CSV 내려받기</button>${took.length ? `<button class="btn sm ghost" id="t-unlock-all">${TS.cls ? "이 반" : "모두"} 지금 재응시 허용</button>` : ""}</span></div>
       <div class="dist">${["준비", "중1", "중2", "중3", "고등"].map((nm, f) => `<span><b>${dist[f]}</b>${f ? f + "층 " : ""}${nm}</span>`).join("")}</div>
       <p class="note">최근 결과 기준이에요. 재응시 간격: <b>${esc(daysTxt(state.settings.retake_days))}</b> (설정 탭에서 바꿔요).</p>
-      <div class="scroll"><table><thead><tr><th>학번</th><th>이름</th><th>최근 결과</th><th class="num">맞힌 수</th><th class="num">θ</th><th class="num">응시</th><th>최근 응시</th><th>다음 응시</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>학번</th><th>이름</th><th>최근 결과</th><th class="num">맞힌 수</th><th class="num" title="실력 점수(θ): 문제 난이도까지 따져 계산한 점수">실력 점수</th><th class="num">응시</th><th>최근 응시</th><th>다음 응시</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="note">실력 점수(θ)는 맞힌 개수가 아니라 문제 난이도까지 따져 계산한 점수예요. 0이 중3 시작 무렵이고, 높을수록 잘해요. 층 기준: −2.2 이상 1층 · −1.05 이상 2층 · 0 이상 3층 · 1.0 이상 4층 · 2.1 이상 고등 완성.</p>
       ${ps.length ? "" : `<p class="note">${TS.att.length ? "찾는 학생이 없어요." : "아직 응시한 학생이 없어요."}</p>`}</section>`;
   }
   function tTopics() {
@@ -397,7 +398,7 @@
     const ps = people(), x = ps.find(p => p.email === email) || {email, name: "", list: TS.att.filter(a => low(a.email) === email)};
     const box = $("#t-detail");
     box.innerHTML = `<section class="card"><h2 tabindex="-1">${esc(x.name || x.email)} <span class="note">${esc(x.sid || "")} ${esc(x.email)}</span></h2>
-      ${x.list.length ? `<div class="scroll"><table><thead><tr><th>날짜</th><th>시작 학년</th><th>결과</th><th class="num">맞힌 수</th><th class="num">θ</th><th class="num">걸린 시간</th><th></th></tr></thead><tbody>
+      ${x.list.length ? `<div class="scroll"><table><thead><tr><th>날짜</th><th>시작 학년</th><th>결과</th><th class="num">맞힌 수</th><th class="num" title="실력 점수(θ): 문제 난이도까지 따져 계산한 점수">실력 점수</th><th class="num">걸린 시간</th><th></th></tr></thead><tbody>
       ${x.list.map(a => `<tr><td>${esc(day(a.finished_at))}</td><td>${esc(a.grade_pick || "")}</td><td><b>${esc(a.label)}</b></td><td class="num">${a.n_right}/${a.n_items}</td><td class="num">${a.theta}</td><td class="num">${a.duration_sec ? Math.round(a.duration_sec / 60) + "분" : ""}</td>
         <td><button class="btn sm ghost" data-view="${a.id}">결과 보기</button> <button class="btn sm ghost" data-del="${a.id}">지우기</button></td></tr>`).join("")}</tbody></table></div>` : `<p class="note">아직 보지 않았어요.</p>`}
       <div id="t-one"></div></section>`;
@@ -419,7 +420,7 @@
   }
   function csv() {
     const ps = people(), cell = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
-    const head = ["학번", "이름", "이메일", "최근 결과", "맞힌 수", "문항 수", "θ", "시작 학년", "응시 횟수", "최근 응시"];
+    const head = ["학번", "이름", "이메일", "최근 결과", "맞힌 수", "문항 수", "실력 점수(θ)", "시작 학년", "응시 횟수", "최근 응시"];
     const lines = ps.map(x => [x.sid, x.name, x.email, x.last ? x.last.label : "미응시", x.last ? x.last.n_right : "", x.last ? x.last.n_items : "", x.last ? x.last.theta : "", x.last ? x.last.grade_pick : "", x.list.length, x.last ? day(x.last.finished_at) : ""]);
     const blob = new Blob(["﻿" + [head, ...lines].map(r => r.map(cell).join(",")).join("\n")], {type: "text/csv"});
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `grammar_test_${day(Date.now()).replace(/\./g, "")}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);

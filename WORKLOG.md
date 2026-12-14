@@ -7,7 +7,8 @@
 작업을 시작할 때 한 줄 적고, 끝나면 지워요. 다른 AI가 같은 폴더를 작업 중이면 끝날 때까지 기다리거나 선생님께 물어봐요.
 형식: `- 폴더 · AI · 시작 시각 · 하는 일`
 
-- 2026-12-14 · Claude · vocab · 교사 결과 표에 응시 기록 1건 **지우기** 버튼 (확인 창, api.teacher.remove → vt_results delete, 기존 RLS vt_res_delete 관리자만, SQL 변경 없음), app.css v2 · (이 커밋)
+- 2026-12-14 · Claude · grammartest · (선생님 요청) 교사 표의 θ 칸 이름을 "실력 점수"로, 표 아래·설명서에 뜻과 층 기준 설명, CSV 머리글 "실력 점수(θ)", app.js v2 · (이 커밋)
+- 2026-12-14 · Claude · vocab · 교사 결과 표에 응시 기록 1건 **지우기** 버튼 (확인 창, api.teacher.remove → vt_results delete, 기존 RLS vt_res_delete 관리자만, SQL 변경 없음), app.css v2 · cb01fa4
 
 ## 요청 (다른 담당에게 부탁할 일)
 
