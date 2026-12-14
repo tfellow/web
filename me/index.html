@@ -121,7 +121,7 @@ const APPS = [
   { id: "sgym", name: "MY Sentence Gym", icon: "🏋️", url: "../sentence/" },
   { id: "today", name: "MY Today", icon: "📅", url: "../today/" },
   { id: "mtf", name: "MY Type Finder", icon: "🧩", url: "../mbti/" },
-  { id: "kahoot", name: "MY Kahoot", icon: "⚡", url: "../kahoot/student.html" },
+  { id: "kahoot", name: "옛 MY Kahoot 기록", icon: "⚡", url: "" },
   { id: "qbattle", name: "MY Quiz Battle", icon: "⚔️", url: "../quizbattle/" },
   { id: "c123", name: "MY Class 으쓱", icon: "⭐", url: "" },
 ];
@@ -141,7 +141,7 @@ const client = () => sb || (sb = window.supabase.createClient(SB_URL, SB_KEY, { 
 function showLogin(msg) {
   $("#main").innerHTML = `<div class="card center">
     <h2>내 영어 기록을 한눈에 👀</h2>
-    <p class="muted">MY Reading Passport, MY Reading Metro, MY History Museum, MY Grammar, MY Word Forest, 영어 게임, MY Writing Tutor, MY Kahoot, MY Class 으쓱까지<br>여러 앱에서 쌓은 기록을 한곳에서 볼 수 있어요.</p>
+    <p class="muted">MY Reading Passport, MY Reading Metro, MY History Museum, MY Grammar, MY Word Forest, 영어 게임, MY Writing Tutor, MY Quiz Battle, MY Class 으쓱까지<br>여러 앱에서 쌓은 기록을 한곳에서 볼 수 있어요.</p>
     ${msg ? `<p class="err">${esc(msg)}</p>` : ""}
     <div id="gsi" style="display:flex;justify-content:center;margin-top:12px"></div>
     <p class="small muted" style="margin-top:14px">학교 구글 계정(@smy.ms.kr)으로 로그인하세요.</p></div>`;
@@ -227,7 +227,7 @@ function show(d, email, updated) {
     (() => { const g = A.today; return appCard("today", g ? `퀴즈 ${g.n}일${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : ""]); })(),
     ...["myarcade", "wordrush", "warcade", "wquest", "sgym"].map(id => { const g = A[id]; return appCard(id, g ? `${g.n}판${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : "", g && g.xp ? `+${g.xp} XP` : ""]); }),
     (() => { const q = A.qbattle; return appCard("qbattle", q ? `${q.live}판 · ${q.acc ?? "-"}%` : "", [q && `🏆 3등 안 ${q.top3}번 · 10등 안 ${q.top10}번`, q && q.hw ? `과제 ${q.hw}개` : "", q && q.best ? `최고 ${q.best}등` : ""]); })(),
-    appCard("kahoot", k ? `${k.live}판 · ${k.acc ?? "-"}%` : "", [k && `🏆 3등 안 ${k.top3}번 · 10등 안 ${k.top10}번`, k && k.hw ? `과제 ${k.hw}개` : "", k && k.best ? `최고 ${k.best}등` : ""]),
+    k && appCard("kahoot", k ? `${k.live}판 · ${k.acc ?? "-"}%` : "", [k && `🏆 3등 안 ${k.top3}번 · 10등 안 ${k.top10}번`, k && k.hw ? `과제 ${k.hw}개` : "", k && k.best ? `최고 ${k.best}등` : ""]),
   ].join("");
   const goals = (d.next || []).map(n => `<div class="goal"><div class="t"><span>${APP[n.app]?.icon || "🎯"} ${esc(n.label)}</span><span class="muted">${n.have}/${n.need} → ⭐${n.give}</span></div><div class="bar"><i style="width:${Math.round(n.have / n.need * 100)}%"></i></div></div>`).join("");
   const recent = (d.recent || []).map(r => `<li><span class="d">${when(r.t)}</span><span class="ic">${APP[r.a]?.icon || ""}</span><span>${esc(r.title)}</span><span class="v">${esc(r.v)}</span></li>`).join("");
