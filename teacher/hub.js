@@ -36,6 +36,7 @@ const APPS = [
   { id: "speaking", name: "말하기", icon: "🎤", src: "sb", url: "../speaking/" },
   { id: "level", name: "레벨 테스트", icon: "🧭", src: "sb", url: "../level/" },
   { id: "vtest", name: "어휘 테스트", icon: "🔠", src: "sb", url: "../vocab/" },
+  { id: "gtest", name: "문법 테스트", icon: "📐", src: "sb", url: "../grammartest/" },
   { id: "basic", name: "기초 테스트", icon: "🌱", src: "sb", url: "../basic/" },
   { id: "steps", name: "기초 학습", icon: "🪜", src: "sb", url: "../steps/" },
   { id: "boost", name: "기초학력", icon: "🌿", src: "sb", url: "../boost/" },
@@ -252,7 +253,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "history", "myarcade", "wordrush", "warcade", "wquest", "sgym", "today", "mtf", "puzzle"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "history", "myarcade", "wordrush", "warcade", "wquest", "sgym", "today", "mtf", "puzzle"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -323,6 +324,11 @@ async function sbLoad() {
     const rows = await sbAll(() => c.from("vt_results").select("email,size,cefr,created_at"));
     rows.forEach(a => addEvent({ e: a.email, a: "vtest", t: toMs(a.created_at), k: "test", title: "어휘 레벨 테스트", vsize: a.size, cefr: a.cefr }));
   } catch (e) { if (!/vt_results|schema cache|does not exist|42P01|PGRST205/i.test((e.message || "") + (e.code || ""))) warn("어휘 테스트", e); }
+
+  try { // MY Grammar Test (문법 레벨 테스트) — 표가 아직 없으면 조용히 넘어가요
+    const rows = await sbAll(() => c.from("gt_attempts").select("email,finished_at,label,floor,theta,n_right,n_items"));
+    rows.forEach(a => addEvent({ e: a.email, a: "gtest", t: toMs(a.finished_at), k: "test", title: "문법 레벨 테스트", label: a.label, floor: a.floor, theta: a.theta, s: num(a.n_right), n: num(a.n_items) }));
+  } catch (e) { if (!/gt_attempts|schema cache|does not exist|42P01|PGRST205/i.test((e.message || "") + (e.code || ""))) warn("문법 테스트", e); }
 
   try { // MY Basic Test (기초 레벨 테스트) — 표가 아직 없으면 조용히 넘어가요
     const rows = await sbAll(() => c.from("bt_attempts").select("email,finished_at,level,lexile,ar,result"));
@@ -902,6 +908,12 @@ function cell(id, email, x) {
       const l = all.slice().sort((a, b) => b.t - a.t)[0];
       return { main: l.vsize ?? 0, on, html: `<span class="m">🔠 ${num(l.vsize).toLocaleString()}단어</span><span class="sub">${esc(l.cefr || "")}${all.length > 1 ? " · " + all.length + "회" : ""} · ${fmtWhen(l.t)}</span>`, csv: `${l.vsize ?? ""}단어 / ${l.cefr || ""} / ${all.length}회` };
     }
+    case "gtest": { // 문법 테스트도 기간과 상관없이 가장 최근 결과
+      const all = evsOf(email).filter(e => e.a === "gtest");
+      if (!all.length) return none;
+      const l = all.slice().sort((a, b) => b.t - a.t)[0];
+      return { main: num(l.theta) + 10, on, html: `<span class="m">📐 ${esc(l.label || "")}</span><span class="sub">${l.s}/${l.n}${all.length > 1 ? " · " + all.length + "회" : ""} · ${fmtWhen(l.t)}</span>`, csv: `${l.label || ""} / ${l.s}/${l.n} / ${all.length}회` };
+    }
     case "basic": { // 기초 테스트도 기간과 상관없이 가장 최근 결과를 보여 줘요
       const all = evsOf(email).filter(e => e.a === "basic");
       if (!all.length) return none;
@@ -1122,6 +1134,7 @@ function studentSummary(p, Mall, Mweek) {
   const tf = items("mtf").slice().sort((a, b) => b.t - a.t); if (tf.length) apps.mtf = { n: tf.length, type: tf[0].type, last: tf[0].t };
   const lt = items("level").slice().sort((a, b) => b.t - a.t); if (lt.length) apps.level = { n: lt.length, cefr: lt[0].cefr, sub: lt[0].sub, lex: lt[0].lex, ar: lt[0].ar, vsize: lt[0].vsize, last: lt[0].t };
   const vtx = items("vtest").slice().sort((a, b) => b.t - a.t); if (vtx.length) apps.vtest = { n: vtx.length, size: vtx[0].vsize, cefr: vtx[0].cefr, last: vtx[0].t };
+  const gtx = items("gtest").slice().sort((a, b) => b.t - a.t); if (gtx.length) apps.gtest = { n: gtx.length, label: gtx[0].label, s: gtx[0].s, items: gtx[0].n, last: gtx[0].t };
   const bt = items("basic").slice().sort((a, b) => b.t - a.t); if (bt.length) apps.basic = { n: bt.length, level: bt[0].lvl, label: bt[0].label, lex: bt[0].lex, ar: bt[0].ar, last: bt[0].t };
   const bs = state.snap.steps.get(p.email), bsi = items("steps"); if (bs) apps.steps = { passed: bs.passed, tests: bs.tests, start: bs.start, wrong: bs.wrong, tries: bsi.length, avg: bsi.length ? Math.round(avg(bsi.map(e => num(e.p)))) : null, last: bs.last };
   const bb = state.snap.boost.get(p.email), bbi = items("boost"); if (bb) apps.boost = { passed: bb.passed, diag: bb.diag, wrong: bb.wrong, tries: bbi.length, avg: bbi.length ? Math.round(avg(bbi.map(e => num(e.p)))) : null, last: bb.last };
@@ -1206,7 +1219,7 @@ function renderConn() {
   });
   box.querySelectorAll("[data-out]").forEach(b => b.onclick = async () => {
     const id = b.dataset.out;
-    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "history", "myarcade", "wordrush", "warcade", "wquest", "sgym", "today", "mtf", "puzzle"]); renderConn(); render(); }
+    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "history", "myarcade", "wordrush", "warcade", "wquest", "sgym", "today", "mtf", "puzzle"]); renderConn(); render(); }
     else fbSignOut(id);
   });
 }
@@ -1348,6 +1361,7 @@ function evValue(ev) {
   if (ev.a === "mtf") return `🧩 ${esc(ev.type || "")}`;
   if (ev.a === "level") return `🧭 ${lvTxt(ev)} · ${lexTxt(ev.lex)}`;
   if (ev.a === "vtest") return `🔠 ${num(ev.vsize).toLocaleString()}단어 · ${esc(ev.cefr || "")}`;
+  if (ev.a === "gtest") return `📐 ${esc(ev.label || "")} · ${ev.s}/${ev.n}`;
   if (ev.a === "basic") return `🌱 ${ev.label || ""} · ${lexTxt(ev.lex)}`;
   if (ev.a === "boost") return `🌿 ${ev.s}/10${ev.s >= 8 ? " 통과" : ""}`;
   if (ev.a === "grammar2") return ev.k === "test" ? `🏠 ${esc(ev.label || "")} · ${ev.s}/${ev.n}` : `🏠 ${ev.s}점${ev.s >= 70 ? " 통과" : ""}`;

@@ -10,6 +10,7 @@
     'knowledge-passport': [['글', '편', ['texts']], q],
     'reading-metro': [['역', '개', ['stations']], q],
     'vocab-test': [['문항', '개', ['items']]],
+    'grammar-test': [['문항', '개', ['items']]],
     'word-forest': words, 'word-arcade': words, 'word-quest': words, 'word-rush': words, 'english-arcade': words,
     'grammar': [['문제', '개', ['questions']]],
     'speaking': [['대화', '개', ['dialogs']], ['문장', '개', ['sentences']]],

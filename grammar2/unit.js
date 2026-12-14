@@ -24,6 +24,8 @@ const store = window.MG2_STORE || {
   log() {}
 };
 const LIVE = !!window.MG2_LIVE;
+/* 웹에서는 문법 레벨 테스트가 따로 된 앱(MY Grammar Test)으로 옮겨 갔어요 (2026-12-14). 미리보기는 #test 그대로 */
+const TEST_URL = LIVE ? "../grammartest/" : "#test";
 /* 채점용 정규화: 대소문자·끝 문장부호·쉼표·공백·축약형 */
 const CONTR = [[/\bcan't\b/g, "cannot"], [/\bcan not\b/g, "cannot"], [/\bwon't\b/g, "will not"], [/\bshan't\b/g, "shall not"], [/n't\b/g, " not"], [/'m\b/g, " am"], [/'re\b/g, " are"], [/'ve\b/g, " have"], [/'ll\b/g, " will"]];
 function norm(s) {
@@ -258,7 +260,7 @@ function pager(u) {
 }
 function home(view, fl) {
   CUR = null; document.title = "MY Grammar 2.0";
-  const tabs = `<div class="vt"><a href="#course-${fl || 1}" class="${view === "course" ? "on" : ""}">학년 코스</a><a href="#map" class="${view === "map" ? "on" : ""}">문법 지도</a><a href="#test">레벨 테스트</a></div>`;
+  const tabs = `<div class="vt"><a href="#course-${fl || 1}" class="${view === "course" ? "on" : ""}">학년 코스</a><a href="#map" class="${view === "map" ? "on" : ""}">문법 지도</a><a href="${TEST_URL}">레벨 테스트</a></div>`;
   let body = "";
   if (view === "course") {
     const list = units.filter(u => u.floor === fl);
@@ -287,6 +289,7 @@ function route() {
   }
   if (h === "teacher" && window.MG2_TEACHER) { CUR = null; document.title = "교사 · MY Grammar 2.0"; window.MG2_TEACHER($("#app")); return window.scrollTo(0, 0); }
   if (h === "map") return home("map"), window.scrollTo(0, 0);
+  if (h === "test" && LIVE) { location.replace(TEST_URL); return; }
   if (h === "test" && window.MG2_TEST) { CUR = null; document.title = "문법 레벨 테스트 · MY Grammar 2.0"; window.MG2_TEST.render($("#app")); return window.scrollTo(0, 0); }
   const m = h.match(/^course-([1-4])$/);
   home("course", m ? +m[1] : 1); window.scrollTo(0, 0);

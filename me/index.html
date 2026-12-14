@@ -105,6 +105,7 @@ const APPS = [
   { id: "speaking", name: "MY Speaking", icon: "🎤", url: "../speaking/" },
   { id: "level", name: "MY Level Test", icon: "🧭", url: "../level/" },
   { id: "vtest", name: "MY Vocab Test", icon: "🔠", url: "../vocab/" },
+  { id: "gtest", name: "MY Grammar Test", icon: "📐", url: "../grammartest/" },
   { id: "basic", name: "MY Basic Test", icon: "🌱", url: "../basic/" },
   { id: "steps", name: "MY Basic Steps", icon: "🪜", url: "../steps/" },
   { id: "boost", name: "MY Basic Boost", icon: "🌿", url: "../boost/" },
@@ -210,6 +211,7 @@ function show(d, email, updated) {
     appCard("pattern", A.pattern ? `🧱 4단계 끝낸 틀 ${A.pattern.done}개` : "", [A.pattern && A.pattern.tries ? `단계 ${A.pattern.tries}번${A.pattern.rate != null ? " · 한 번에 맞힘 " + A.pattern.rate + "%" : ""}` : "", A.pattern && A.pattern.writings ? `내가 쓴 영작 ${A.pattern.writings}개` : ""]),
     appCard("speaking", A.speaking ? `${A.speaking.lines}줄 · 평균 ${A.speaking.avg}점` : "", [A.speaking && `말하기 ${A.speaking.n}번`]),
     appCard("vtest", A.vtest ? `${Number(A.vtest.size || 0).toLocaleString()}단어` : "", [A.vtest && A.vtest.cefr ? `CEFR ${A.vtest.cefr}` : "", A.vtest && A.vtest.n > 1 ? `${A.vtest.n}번 응시` : ""]),
+    appCard("gtest", A.gtest ? `📐 ${A.gtest.label || ""}` : "", [A.gtest && A.gtest.items ? `${A.gtest.s}/${A.gtest.items} 맞힘` : "", A.gtest && A.gtest.n > 1 ? `${A.gtest.n}번 응시` : ""]),
     appCard("level", A.level ? `${A.level.cefr === "A0" ? "Pre-A1" : A.level.cefr} ${A.level.sub || ""}` : "", [A.level && `Lexile ${A.level.lex < 0 ? "BR" + Math.abs(A.level.lex) : A.level.lex}L · AR ${A.level.ar}`, A.level && `어휘 약 ${Number(A.level.vsize || 0).toLocaleString()}단어`]),
     appCard("basic", A.basic ? `🌱 ${A.basic.label || ""}` : "", [A.basic && A.basic.lex != null ? `Lexile ${A.basic.lex < 0 ? "BR" + Math.abs(A.basic.lex) : A.basic.lex}L${A.basic.ar != null ? " · AR " + A.basic.ar : ""}` : "", A.basic && A.basic.n > 1 ? `테스트 ${A.basic.n}번` : ""]),
     appCard("steps", A.steps ? `🪜 ${A.steps.passed}유닛 통과` : "", [A.steps && A.steps.start ? `시작 유닛 ${A.steps.start}` : "", A.steps && A.steps.tests ? `🏁 마무리 테스트 ${A.steps.tests}단계 통과` : "", A.steps && A.steps.tries ? `퀴즈 ${A.steps.tries}번${A.steps.avg != null ? " · 평균 " + A.steps.avg + "%" : ""}` : "", A.steps && A.steps.wrong ? `📒 오답노트 ${A.steps.wrong}문제` : ""]),
@@ -253,7 +255,7 @@ function demoData() {
 }
 start();
 </script>
-<script src="../assets/my-apps.js?v=16" defer></script>
+<script src="../assets/my-apps.js?v=17" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>
