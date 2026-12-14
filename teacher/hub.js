@@ -706,9 +706,15 @@ async function readC123() {
   // 배열이든 객체든 원래 위치(키)를 기억해 둬요 (지급할 때 그 위치에 써요)
   state.c123Raw = v ? Object.entries(v).filter(([, c]) => c).map(([k, c]) => ({ ...c, _k: k })) : [];
 }
+// 지급 대기함에서 MY Class 학생을 못 찾은 까닭 (반이 없는지, 반은 있는데 이름·번호가 다른지)
+function c123Why(p) {
+  if (!state.c123Raw) return "MY Class 자료를 못 불러옴";
+  if (!(state.c123Classes || []).some(c => c.g === num(p.grade) && c.cl === num(p.cls))) return `MY Class에 ${p.grade || "?"}학년 ${p.cls || "?"}반 없음`;
+  return "반은 있지만 이름·번호가 달라요";
+}
 // MY Class 학생은 이메일이 없어서 반 이름(예: "2학년 3반")과 이름(또는 번호)으로 명단과 맞춰요
 function matchC123() {
-  state.snap.c123 = new Map(); state.c123Map = new Map(); state.c123Unmatched = [];
+  state.snap.c123 = new Map(); state.c123Map = new Map(); state.c123Unmatched = []; state.c123Classes = [];
   const raw = state.c123Raw; if (!raw) return;
   const byKey = new Map(), byName = new Map();
   for (const p of state.people.values()) {
@@ -721,6 +727,7 @@ function matchC123() {
     const cn = nm.trim().replace(/^\d{4}\s*(?:년\s*)?[-./_\s]?\s*/, "");
     const g = num(c.grade) || num((cn.match(/(\d)\s*학년/) || [])[1]) || num((cn.match(/^(\d)\s*-\s*\d+/) || [])[1]);
     const cl = num((cn.match(/(\d+)\s*반/) || [])[1]) || num((cn.match(/^\d\s*-\s*(\d+)/) || [])[1]);
+    state.c123Classes.push({ nm, g, cl, n: toList(c.students).length });
     toList(c.students).forEach(s => {
       const p = byName.get(`${g}-${cl}-${String(s.name || "").trim()}`) || byKey.get(`${g}-${cl}-${num(s.number)}`);
       if (!p) { state.c123Unmatched.push(`${nm} ${s.number}번 ${s.name}`); return; }
@@ -1421,10 +1428,10 @@ function viewReward(pend, M) {
   show.forEach(it => (byStu.get(it.p.email) || byStu.set(it.p.email, []).get(it.p.email)).push(it));
   const pendRows = sortPeople([...byStu.keys()].map(e => state.people.get(e))).map(p => byStu.get(p.email).map((it, i) => `
     <tr><td><input type="checkbox" class="pk" data-i="${pend.indexOf(it)}" ${it.target ? "checked" : ""}></td>
-      <td class="name">${i ? "" : `<button data-who="${esc(p.email)}">${esc(p.name || p.email)}</button> <span class="small muted">${p.grade ? `${p.grade}-${p.cls}-${p.no}` : ""}</span>`}</td>
+      <td class="name">${i ? `<span class="muted">${esc(p.name || p.email)}</span>` : `<button data-who="${esc(p.email)}">${esc(p.name || p.email)}</button>`} <span class="small muted">${p.grade ? `${p.grade}-${p.cls}-${p.no}` : ""}</span></td>
       <td>${esc(it.r.label || METRICS[it.r.metric].name)}<span class="sub small muted" style="display:block">${it.count}${METRICS[it.r.metric].unit} 달성 · 이미 ${it.got}개 받음</span></td>
       <td class="num"><b>⭐${it.n}</b></td>
-      <td class="small">${it.target ? esc(it.target.cname) : `<span class="err-msg">MY Class에서 못 찾음</span>`}</td></tr>`).join("")).join("");
+      <td class="small">${it.target ? esc(it.target.cname) : `<span class="err-msg">${c123Why(p)}</span>`}</td></tr>`).join("")).join("");
   const logs = Object.values(state.hub.log || {}).sort((a, b) => b.t - a.t).slice(0, 60);
   return `<div class="card panel"><h2>🎁 보상 규칙</h2>
     <p class="note">켜진 규칙의 기준을 채운 학생이 아래 <b>지급 대기함</b>에 모여요. 선생님이 [지급]을 눌러야 MY Class에 으쓱이 들어가요(자동으로 들어가지 않아요).
@@ -1438,6 +1445,7 @@ function viewReward(pend, M) {
       <div class="tbl-wrap"><table><thead><tr><th></th><th>학생</th><th>규칙</th><th>으쓱</th><th>MY Class 반</th></tr></thead><tbody>${pendRows}</tbody></table></div>`
       : `<div class="empty">${Object.values(state.hub.rules).some(r => r.on) ? "지금은 받을 학생이 없어요." : "켜진 규칙이 없어요. 위에서 규칙을 켜 보세요."}</div>`}
     ${state.c123Unmatched?.length ? `<details class="note"><summary>MY Class 학생 중 명단과 못 맞춘 ${state.c123Unmatched.length}명</summary>${state.c123Unmatched.map(esc).join(", ")}<br>MY Class의 반 이름을 "2026-1-3"이나 "1학년 3반"처럼, 학생 이름을 명단과 똑같이 맞추면 연결돼요.</details>` : ""}
+    ${state.c123Classes?.length ? `<details class="note"><summary>MY Class 반 ${state.c123Classes.length}개를 이렇게 읽었어요</summary>${state.c123Classes.map(c => `${esc(c.nm || "(이름 없음)")} → ${c.g && c.cl ? `${c.g}학년 ${c.cl}반` : "<b>학년·반 못 읽음</b>"} (${c.n}명)`).join("<br>")}</details>` : (state.c123Raw ? `<p class="note err-msg">MY Class에 반이 하나도 없어요.</p>` : `<p class="note err-msg">MY Class 자료를 아직 못 불러왔어요. 위 🔌 연결에서 Firebase(Kahoot)를 연결해 주세요.</p>`)}
   </div>
   ${Object.keys(state.hub.hidden || {}).length ? `<div class="card panel"><h2>🙈 숨긴 계정 <span class="small muted">${Object.keys(state.hub.hidden).length}개</span></h2>
     <p class="note">테스트 계정처럼 숨긴 계정은 표, 보상, 학생 페이지에서 빠져요.</p><ul class="feed">${Object.values(state.hub.hidden).map(e => { const p = state.people.get(e); return `<li><span class="t"></span><span class="ic">🙈</span><span><b>${esc(p?.name || "")}</b> ${esc(e)}</span><span><button class="btn sm" data-unhide="${esc(e)}">다시 보이기</button></span></li>`; }).join("")}</ul></div>` : ""}

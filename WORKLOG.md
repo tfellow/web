@@ -7,7 +7,8 @@
 작업을 시작할 때 한 줄 적고, 끝나면 지워요. 다른 AI가 같은 폴더를 작업 중이면 끝날 때까지 기다리거나 선생님께 물어봐요.
 형식: `- 폴더 · AI · 시작 시각 · 하는 일`
 
-- 2026-12-14 · Claude · grammartest, teacher(hub.js v38), me · (선생님 요청) θ 대신 **문법 지수**(500+100θ, 10 단위, 100G~900G)와 **CEFR 참고 수준**(층·하중상 → Pre-A1~B2, engine.js gIndex·cefrOf, hub.js gtScore 같은 계산)을 학생 결과·나의 결과·교사 표·상세·CSV(θ도 남김)·Teacher Hub·MY English Journey에 표시, 설명서 고침, engine v2·app v3·css v2 · (이 커밋)
+- 2026-12-14 · Claude · teacher (hub.js v39) · (선생님 요청) 지급 대기함: 같은 학생의 두 번째 줄부터도 이름·학번을 흐리게 표시. MY Class를 못 찾은 줄에 까닭 표시(반 없음 / 이름·번호 다름 / 자료 못 불러옴), "MY Class 반을 이렇게 읽었어요" 목록 추가 · (이 커밋)
+- 2026-12-14 · Claude · grammartest, teacher(hub.js v38), me · (선생님 요청) θ 대신 **문법 지수**(500+100θ, 10 단위, 100G~900G)와 **CEFR 참고 수준**(층·하중상 → Pre-A1~B2, engine.js gIndex·cefrOf, hub.js gtScore 같은 계산)을 학생 결과·나의 결과·교사 표·상세·CSV(θ도 남김)·Teacher Hub·MY English Journey에 표시, 설명서 고침, engine v2·app v3·css v2 · cf39fd9
 - 2026-12-14 · Claude · grammartest · (선생님 요청) 교사 표의 θ 칸 이름을 "실력 점수"로, 표 아래·설명서에 뜻과 층 기준 설명, CSV 머리글 "실력 점수(θ)", app.js v2 · 3fbc35c
 - 2026-12-14 · Claude · vocab · 교사 결과 표에 응시 기록 1건 **지우기** 버튼 (확인 창, api.teacher.remove → vt_results delete, 기존 RLS vt_res_delete 관리자만, SQL 변경 없음), app.css v2 · cb01fa4
 
