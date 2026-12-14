@@ -534,8 +534,9 @@ async function sbLoad() {
   try { // MY Quiz Battle (퀴즈 배틀) — 라이브 게임 1판 = 학생마다 이벤트 1개, 과제 = 학생·과제마다 이벤트 1개 (Kahoot과 같은 모양)
     const reps = await sbAll(() => c.from("qb_reports").select("game_id,title,played_at,report").order("played_at"));
     reps.forEach(r => { const pl = r.report?.players || [], n = (r.report?.questions || []).length;
-      pl.forEach(x => addEvent({ e: x.email, a: "qbattle", t: toMs(r.played_at), k: "live", title: "퀴즈 배틀 · " + (r.title || "퀴즈"),
-        s: num(x.correct), n: n || null, p: n ? pct(x.correct, n) : null, rank: num(x.rank) || null, of: pl.length })); });
+      const arc = String(r.report?.mode || "").startsWith("arcade-"); // 게임 모드: 각자 푼 문제 수(answered)가 기준
+      pl.forEach(x => { const m = arc ? num(x.answered) : n; addEvent({ e: x.email, a: "qbattle", t: toMs(r.played_at), k: "live", title: (arc ? "퀴즈 배틀 게임 · " : "퀴즈 배틀 · ") + (r.title || "퀴즈"),
+        s: num(x.correct), n: m || null, p: m ? pct(x.correct, m) : null, rank: num(x.rank) || null, of: pl.length }); }); });
     const hws = Object.fromEntries((await sbAll(() => c.from("qb_homework").select("id,title"))).map(h => [h.id, h.title]));
     const best = new Map();
     (await sbAll(() => c.from("qb_hw_attempts").select("hw_id,email,score,correct,total,created_at").order("created_at"))).forEach(r => {

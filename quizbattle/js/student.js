@@ -3,14 +3,16 @@ import * as audio from './audio/engine.js'
 import {avatars} from './data.js'
 import {app,$,$$,esc,login,logout,logo,brand,connect,on,each,fmt,pop,toast,count,confetti,button,tick,sim} from './ui/shared.js'
 import {ask} from './ui/question.js'
+import {arcadeStudent} from './ui/arcade-student.js'
 const {player}=api
 const me=await login(false)
 let avatar=sessionStorage.qb_avatar||avatars[(me?.studentNum||1)-1],game,off,team,last,clock,poll,sfx=sessionStorage.qb_fx==='1',current
 audio.configure({music:false,sfx})
-let joining,asked
+let joining,asked,session
 const pin=new URLSearchParams(location.search).get('pin')||sessionStorage.qb_pin
 if(me){history.replaceState({},'',location.pathname);if(pin)await join(pin);else home()}
 function home(){
+ session?.close();session=null
  clearInterval(clock);clearInterval(poll);off?.();game=team=last=null;sessionStorage.removeItem('qb_pin')
  app.innerHTML=`<section class="home stack"><header>${logo}${connect()}${button('fx',sfx?'🔊':'🔇','flat')}</header>
  <section class="card profile spread"><button id="avatar" aria-label="아바타 바꾸기">${avatar}</button><div class="grow"><h2>${esc(me.name)}</h2><p>${me.grade}학년 ${me.classNum}반 ${me.studentNum}번</p></div>${button('out','나가기','flat')}</section>
@@ -44,6 +46,7 @@ async function join(pin){
  joining=true
  try{
    game=await player.join(pin,{avatar});sessionStorage.qb_pin=pin;clearInterval(poll)
+   if(game.mode?.startsWith('arcade-'))session=arcadeStudent({game,me,avatar,personal,home})
    receive(game.state)
    off=await player.subscribe(game.gameId,receive)
  }catch(e){home();toast(e.message)}
@@ -56,6 +59,7 @@ function stage(html,theme=''){
 function hearts(){return last?.hearts!=null?(last.hearts?'❤️'.repeat(last.hearts):'관전'):''}
 function receive(m){
  if(!m)return
+ if(session)return session.receive(m)
  if(m.type==='assignment'){team=m.team;return}
  clearInterval(clock);current=m
  if(m.team)team=m.team

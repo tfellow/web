@@ -1,0 +1,33 @@
+/* 게임판과 내 화면에 같은 풍경과 보상을 쓴다. */
+.arcade-rocket{--glow:#6cfff2;--night:#071635;--team:#34cef9;background:radial-gradient(ellipse at 15% 55%,#184b89,transparent 58%),linear-gradient(160deg,#030d29 15%,#151747 56%,#42319a);color:white}
+.arcade-treasure{--glow:#ffdb69;--night:#291422;background:radial-gradient(ellipse at 50% 10%,#077573,#123242 56%,#190f23 96%);color:#fff7e3}
+.arcade-tower{--glow:#fff3ae;--night:#173662;--team:#7257ee;background:linear-gradient(#49b7f6,#99e9fc 55%,#fff1bf 86%);color:#103562}
+.scenery{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.scenery>svg{position:absolute;width:100%;height:38%;left:0}
+.cosmos{background:radial-gradient(white 1px,transparent 1.6px) 20px 0/97px 129px,radial-gradient(#80c7ff 1px,transparent 1.6px) 0 18px/59px 73px,radial-gradient(#c0acff80 .7px,transparent 1.5px) 0 0/33px 41px}
+.cosmos i{position:absolute;width:22vmin;aspect-ratio:1;border-radius:100%;left:6%;top:15%;transform:rotate(-23deg);background:radial-gradient(ellipse at 27% 10%,#ffdab6,#ea6d93 30%,#9241b2 57%,#241b65 77%);box-shadow:inset 0 0 12px #ffc9de,0 0 44px #ff8bcb44}
+.cosmos i:first-child:after{content:"";position:absolute;inset:37% -33%;border:1.4vmin solid #ffc079aa;border-top-color:transparent;border-radius:100%}
+.cosmos i:nth-child(2){width:60%;top:86%;left:31%;background:linear-gradient(#1dd3ed,#252ba8 5%,#080c3b 12%);box-shadow:0 -5px 40px #63ffff}
+.cosmos i:last-child{width:9vmin;left:70%;top:40%;background:radial-gradient(circle at 25% 10%,#bdfaff,#4d91fb,#251a75);box-shadow:0 0 27px #70abff55}
+.cavern>svg{top:0;height:85%}.cavern i{position:absolute;bottom:-2%;left:var(--x);height:var(--h);width:5%;transform:rotate(var(--angle));clip-path:polygon(40% 0,100% 32%,75% 100%,5% 100%,0 25%);background:conic-gradient(at 45% 26%,#9affef,#238f95 25%,#164966 26% 49%,#18717c 50% 74%,#46dcd6 75%)}
+.sky svg{bottom:0}.sky i{position:absolute;left:5%;top:29%;width:19vmin;height:4vmin;border-radius:6vmin;background:#fff;opacity:.77;animation:drift 16s ease-in-out infinite alternate}
+.sky i:after,.sky i:before{content:"";position:absolute;bottom:0;left:17%;width:43%;aspect-ratio:1;border-radius:100%;background:inherit}.sky i:after{left:49%;width:32%}
+.sky i:nth-child(2){left:58%;top:47%;scale:.8}.sky i:nth-child(3){left:77%;top:19%;scale:1.4}.sky i:nth-child(4){left:24%;top:62%;scale:1.5}
+@keyframes drift{to{translate:10vw}}
+.ship{position:relative;width:1em;height:1.25em;isolation:isolate;flex:none}
+.ship svg,.ship span{position:absolute;inset:0;width:100%;height:100%}
+.ship span{display:grid;place-content:center;font-size:.35em;line-height:1;translate:0 -3%}
+.jet{z-index:-1;position:absolute;top:84%;left:34%;width:32%;height:45%;background:linear-gradient(white,#59ffff 42%,#3495ff00);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;animation:burn .2s infinite alternate}
+.first .jet,.boost .jet{width:58%;left:21%;height:85%;background:linear-gradient(white,#fff376 28%,#ff7815 62%,transparent)}
+.boost .jet{height:112%}.pilot.first .jet{height:65%}.pilot.boost .jet{height:86%}.first .ship,.boost .ship{filter:drop-shadow(0 2px 8px orange)}
+@keyframes burn{to{transform:scaleY(.8)}}
+.chest{width:1.25em;overflow:visible;filter:drop-shadow(0 3px 1px #28132b66)}
+.lid{transform-origin:50% 15%}
+.rare .lid,.loot .lid{animation:openLid .68s ease-out}
+@keyframes openLid{15%{transform:rotate(8deg)}25%{transform:rotate(-8deg)}45%,88%{transform:translateY(-25%) rotate(-9deg);filter:drop-shadow(0 8px 5px #ffcf28)}}
+.brickwork{display:flex;align-items:stretch;flex-direction:column-reverse;width:1.3em;height:1.1em;position:relative}
+.brickwork i{flex:1;position:relative;background:linear-gradient(90deg,#ffffff4d,transparent 30% 78%,#11134038 78%),var(--team);border-radius:4px;box-shadow:inset 0 -2px #12194342,inset 0 2px #ffffff77,inset 2px 0 #ffffff5c}
+.brickwork i:nth-child(even){filter:brightness(1.16)}
+.brickwork i:last-child:before{content:"";position:absolute;left:0;top:-.12em;width:100%;height:.15em;clip-path:polygon(15% 0,84% 0,100% 100%,0 100%);background:color-mix(in srgb,var(--team),white 50%)}
+.drop .brickwork i:last-child{animation:build .44s ease-in}
+@keyframes build{from{transform:translateY(-18vh);opacity:.1}75%{transform:translateY(0)}88%{transform:translateY(-8px)}}

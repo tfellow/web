@@ -1,4 +1,7 @@
-import {host,isMock,getSet} from '../api.js'
+import {rules,fresh,timeLeft} from '../game/arcade.js'
+import {standings,arcadeReport} from '../game/arcade-report.js'
+import {mountBoard,art} from './arcade-board.js'
+import {arcade,host,isMock,getSet} from '../api.js'
 import {shuffle,colors,modes,types} from '../data.js'
 import {round} from '../game/round.js'
 import {track} from '../game/modes/rocket.js'
@@ -10,14 +13,16 @@ import {defaults,settings,persist} from './settings.js'
 import {qr} from './qr.js'
 import {podium} from './podium.js'
 let g,page,off,clock,nextTimer,busy=false,lobbyTimer,queue=Promise.resolve()
-const icons=['⚡','🤝','🚀','🪢','❤️']
+const isGame=()=>!!rules[g.mode]
+let redraw,teamTimer
+const teamList=()=>g.teams.map(t=>({...t,members:g.players.filter(p=>p.team===t.id).map(p=>p.email)}))
 const save=()=>sessionStorage.setItem('qb_host',JSON.stringify(g))
 const name=p=>esc(g.settings.mask&&p.email?p.name[0]+'*'+p.name.slice(2):p.name)
 const teamOf=p=>g.teams.find(t=>t.id===p.team)
 const broadcast=msg=>host.broadcast(g.gameId,msg)
 const visible=()=>g.teams.length?g.teams:g.mode==='survival'?g.players.filter(p=>p.hearts):g.players
 const top=n=>visible().slice(0,n).map(p=>({name:name(p),avatar:p.avatar,score:Math.round(p.score),rank:p.rank}))
-const clear=()=>{clearInterval(clock);clearTimeout(nextTimer);clearTimeout(lobbyTimer)}
+const clear=()=>{clearInterval(clock);clearTimeout(nextTimer);clearTimeout(lobbyTimer);clearTimeout(teamTimer);teamTimer=null}
 const last=()=>g.i+1>=g.questions.length||g.winner!=null
 async function guard(fn){
  if(busy)return
@@ -29,27 +34,41 @@ export async function start(id,navigate=page){
  const set=await getSet(id)
  if(!set?.questions.length)return toast('먼저 문항을 추가하세요.')
  const s=defaults()
- const desc=['정확하고 빠르게 개인 점수를 모아요.','팀원 평균 점수로 겨뤄요.','점수를 모아 결승선까지 날아가요.','정답률과 속도로 밧줄을 당겨요.','하트 세 개로 끝까지 살아남아요.']
- const d=pop(`<h2>게임 모드 선택</h2><p>${esc(set.title)} · ${set.questions.length}문항</p>
- <div class="modegrid">${Object.entries(modes).map(([k,v],i)=>`<button data-mode="${k}"><span>${icons[i]}</span><h3>${v}</h3><p>${desc[i]}</p></button>`).join('')}</div>
- <div class="row"><label>팀 수 <select id="teams">${[2,3,4,5,6].map(n=>`<option ${n===s.teamCount?'selected':''}>${n}</option>`).join('')}</select></label>
- <label><input id="rteam" type="checkbox" ${s.rocketTeam?'checked':''}> 로켓 팀전</label><p>줄다리기는 두 팀으로 진행해요.</p></div>`,'wide')
- each('[data-mode]',b=>guard(async()=>{
-   b.classList.add('selected')
+ const options=(list,current)=>list.map(n=>`<option ${n===current?'selected':''}>${n}</option>`).join('')
+ const d=pop(`<h2>${esc(set.title)} · ${set.questions.length}문항</h2>
+ <header><h3>실시간 퀴즈 · 선생님이 한 문제씩 진행</h3><div>팀 수 <select id="teams">${options([2,3,4,5,6],s.teamCount)}</select></div></header>
+ <div class="modegrid liveModes"><button data-mode="classic"><span>⚡</span>클래식<p>정확하고 빠르게 개인 점수를 모아요.</p></button>
+ <button data-mode="team"><span>🤝</span>팀 대결<p>팀원 평균 점수로 겨뤄요.</p></button></div>
+ <h3>게임 모드 · 학생이 각자 풀어요</h3>
+ <div class="modegrid games">${Object.keys(rules).map(k=>`<button class="${k}" data-mode="${k}">${art(k)}<h3>${modes[k]}</h3><p>${rules[k]}</p></button>`).join('')}</div>
+ <div id="gameOptions" hidden>시간 <select id="minutes">${options([3,5,7,10,15,20],7)}</select> 분　
+ <span id="towerCount">팀 수 <select id="towerTeams">${options([2,3,4,5,6],s.teamCount)}</select></span>
+ ${btn('createGame','대기실 열기 →','primary')}</div>`,'wide choose')
+ each('[data-mode]',b=>{
    const mode=b.dataset.mode
-   s.teamCount=+$('#teams').value;s.rocketTeam=$('#rteam').checked
-   const size=mode==='tug'?2:mode==='team'||mode==='rocket'&&s.rocketTeam?s.teamCount:0
+   if(!rules[mode])return guard(()=>create(mode,set.questions))
+   const qs=set.questions.filter(q=>q.type!=='poll')
+   if(!qs.length)return toast('게임에 쓸 문제가 없어요')
+   $$('.modegrid button').forEach(el=>el.classList.toggle('selected',el===b))
+   $('#gameOptions').hidden=false;$('#towerCount').hidden=mode!=='arcade-tower'
+   on('#createGame',()=>guard(()=>create(mode,qs)))
+ })
+ async function create(mode,questions){
+   s.teamCount=+(mode==='arcade-tower'?$('#towerTeams'):$('#teams')).value
+   const size=mode==='team'||mode==='arcade-tower'?s.teamCount:0
    const teams=Array.from({length:size},(_,id)=>({id,name:['보라별','파도','체리','햇살','숲속','은하'][id],avatar:['🦄','🐳','🦊','🐥','🐸','🐧'][id],color:colors[id],score:0}))
-   const room=await host.create({setId:id,mode,settings:s,questions:set.questions})
-   g={...room,mode,settings:s,questions:set.questions,title:set.title,setId:id,teams,players:[],rope:0,phase:'lobby',i:-1,answers:{}}
+   if(rules[mode]){s.minutes=+$('#minutes').value;s.late=false}
+   const room=rules[mode]?await arcade.create({setId:id,game:mode,minutes:s.minutes,settings:s,questions}):await host.create({setId:id,mode,settings:s,questions})
+   g={...room,mode,settings:s,questions,title:set.title,setId:id,teams,players:[],rope:0,phase:'lobby',i:-1,answers:{}}
    d.close();await attach()
- }))
+ }
 }
 export async function resume(navigate){
  page=navigate
  const active=await host.resume(),snapshot=JSON.parse(sessionStorage.getItem('qb_host')||'null')
  if(!active||snapshot?.gameId!==active.gameId)return false
  g=snapshot
+ if(isGame()&&active.state?.type==='arcade-play'){g.phase='playing';g.endsAt=active.state.endsAt}
  if(active.players){
    const seen=new Set(active.players.map(p=>p.email))
    g.players=g.players.filter(p=>g.phase!=='lobby'||seen.has(p.email))
@@ -78,20 +97,27 @@ function keys(){
 }
 async function attach(){
  keys();document.body.classList.add('playing');audio.configure(g.settings);save()
- off=await host.subscribe(g.gameId,{onJoin(p){
+ off=await (isGame()?arcade:host).subscribe(g.gameId,{onJoin(p){
    let row=g.players.find(v=>v.email===p.email)
    if(row){Object.assign(row,p);save();return}
    const smallest=g.teams.slice().sort((a,b)=>size(a)-size(b))[0]
-   g.players.push({...p,team:smallest?.id,score:0,streak:0,maxStreak:0,hearts:g.mode==='survival'?3:undefined,perQuestion:Array(Math.max(0,g.i+(g.phase==='reveal'||g.phase==='leaderboard'?1:0))).fill(null)})
+   g.players.push({...p,...(isGame()?{progress:fresh()}:{}),team:smallest?.id,score:0,streak:0,maxStreak:0,hearts:g.mode==='survival'?3:undefined,perQuestion:Array(Math.max(0,g.i+(g.phase==='reveal'||g.phase==='leaderboard'?1:0))).fill(null)})
    audio.sound('join');save()
    if(g.phase==='lobby')lobbyUpdate(g.players.at(-1));else{updateCount();if(smallest)host.sendTo(g.gameId,p.email,{type:'assignment',team:smallest})}
  },onLeave(email){
    if(g.phase==='lobby'){g.players=g.players.filter(p=>p.email!==email);lobbyUpdate();save()}
+ },onProgress({email,progress}){
+   const p=g.players.find(p=>p.email===email)
+   if(!p||g.phase!=='playing')return
+   p.progress=progress;save();redraw?.(p)
+   if(g.teams.length&&!teamTimer)teamTimer=setTimeout(syncHeights,1000)
  },onAnswer(a){
    if(g.i!==a.qIndex||g.answers[a.email]||!['question','paused'].includes(g.phase))return
    g.answers[a.email]=a;save();updateCount()
  }})
  if(g.phase==='lobby')lobby()
+ else if(g.phase==='playing')playGame()
+ else if(g.phase==='timeup')timeUp()
  else if(g.phase==='countdown')countdown(false)
  else if(g.phase==='discuss')open()
  else if(['question','paused'].includes(g.phase))questionScreen()
@@ -117,7 +143,7 @@ function lobbyUpdate(newPlayer){
 }
 function syncLobby(){
  if(g.phase!=='lobby')return
- const msg={type:'lobby',players:g.players.map(({email,name,avatar,team})=>({email,name,avatar,team})),teams:g.teams,settings:g.settings}
+ const msg={...(isGame()?{type:'arcade-lobby',game:g.mode,minutes:g.settings.minutes}:{type:'lobby'}),players:g.players.map(({email,name,avatar,team})=>({email,name,avatar,team})),teams:g.teams,settings:g.settings}
  queue=queue.catch(()=>{}).then(()=>broadcast(msg));return queue
 }
 function lobby(){
@@ -125,11 +151,11 @@ function lobby(){
  const url=new URL('index.html',new URL(g.joinUrl,location.href))
  url.searchParams.set('pin',g.pin)
  g.joinUrl=url.href
- frame('대기실',`<div class="lobby"><aside class="card join"><p>게임 PIN</p><h1>${g.pin}</h1>${qr(g.joinUrl)}
+ frame(isGame()?g.settings.minutes+'분 · '+rules[g.mode]:'대기실',`<div class="lobby"><aside class="card join"><p>게임 PIN</p><h1>${g.pin}</h1>${qr(g.joinUrl)}
  <a href="${esc(g.joinUrl)}" target="_blank" rel="noopener">${esc(url.host+url.pathname+url.search)}</a>
  ${btn('copy','참여 링크 복사')}</aside>
  <div class="card entrants"><header><h2>참여 학생 <em id="counter"></em></h2>${g.teams.length?'<div class="row">'+btn('shuffle','자동 섞기')+btn('sort','반·번호순')+'</div>':'<p>이름을 누르면 내보낼 수 있어요.</p>'}</header><div id="names"></div></div></div>`,
- `${isMock?'<input type="number" aria-label="가짜 학생 수" id="amount" min="1" max="35" value="12">'+btn('fake','가짜 학생 입장')+'<label><input id="bots" type="checkbox" '+(g.settings.bots?'checked':'')+'> 자동 답하기</label>':''}${btn('prefs','게임 설정')}${btn('go','게임 시작 →','primary big')}`)
+ `${isMock?'<input type="number" aria-label="가짜 학생 수" id="amount" min="1" max="35" value="12">'+btn('fake','가짜 학생 입장')+'<label><input id="bots" type="checkbox" '+(g.settings.bots?'checked':'')+'> 자동 답하기</label>':''}${isGame()?'':btn('prefs','게임 설정')}${btn('go','게임 시작 →','primary big')}`)
  on('#copy',async()=>{try{await navigator.clipboard.writeText(g.joinUrl);toast('참여 링크를 복사했어요.')}catch{prompt('참여 링크',g.joinUrl)}})
  on('#fake',()=>sim({action:'join',n:+$('#amount').value}));on('#bots',e=>{g.settings.bots=e.target.checked;save()})
  on('#prefs',()=>settings(g.settings,()=>{save();lobby()}))
@@ -140,6 +166,7 @@ function lobby(){
    if(!g.players.length)return toast('먼저 학생이 참여해야 해요.')
    if(g.teams.some(t=>!size(t)))return toast('각 팀에 한 명 이상 참여해야 해요.')
    clearTimeout(lobbyTimer);await syncLobby()
+   if(isGame()){g.playedAt=new Date().toISOString();countdown();return}
    if(g.settings.random)g.questions=shuffle(g.questions)
    if(g.settings.mix)g.questions.forEach(q=>{if(['quiz','poll'].includes(q.type))q.options=shuffle(q.options)})
    g.playedAt=new Date().toISOString();countdown()
@@ -166,13 +193,14 @@ function paintNames(newPlayer){
 function info(){const q=g.questions[g.i];return `${g.i+1} / ${g.questions.length}　${types[q.type]} ${q.points==='double'?' · 2배':q.points==='none'?' · 점수 없음':''}`}
 function countdown(advance=true){
  clear();audio.play(null)
- if(advance){g.i++;g.answers={};const q=g.questions[g.i];g.public=publicQuestion(q,q.items&&shuffle(q.items))}
+ if(!isGame()&&advance){g.i++;g.answers={};const q=g.questions[g.i];g.public=publicQuestion(q,q.items&&shuffle(q.items))}
  g.phase='countdown';save()
- broadcast({type:'countdown',qIndex:g.i,total:g.questions.length})
- frame(info(),'<div class="ready"><h1>'+info()+'</h1><strong id="digit"></strong></div>')
+ if(!isGame())broadcast({type:'countdown',qIndex:g.i,total:g.questions.length})
+ const title=isGame()?modes[g.mode]:info()
+ frame(title,'<div class="ready"><h1>'+title+'</h1><strong id="digit"></strong></div>')
  let n=3
  const step=()=>{
-   if(n===0){clearInterval(clock);open();return}
+   if(n===0){clearInterval(clock);if(isGame())guard(beginGame);else open();return}
    $('#digit').innerHTML='<span>'+n--+'</span>';audio.sound('tick')
  }
  step();clock=setInterval(step,1000)
@@ -285,19 +313,76 @@ async function board(){
  frame(info(),`<div class="board"><h1>${heading[g.mode]}</h1>${html}</div>`,btn('next',last()?'시상식 →':'다음 문제 →','primary big'))
  advance(proceed)
 }
+async function beginGame(){
+ try{
+   Object.assign(g,await arcade.start(g.gameId,{minutes:g.settings.minutes,teams:teamList()}))
+   g.phase='playing';save();playGame()
+ }catch(e){g.phase='lobby';save();lobby();toast(e.message)}
+}
+function syncHeights(){
+ teamTimer=null
+ if(g.phase!=='playing')return
+ const {teams}=standings(g.players,g.teams)
+ // 진행 시각 변경과 독립적인 팀 상태 알림
+ const floors=Object.fromEntries(teams.map(t=>[t.id,t.score]))
+ return broadcast({type:'arcade-time',floors})
+}
+function playGame(){
+ clear();audio.play(g.mode)
+ redraw=mountBoard(g,name)
+ const s=g.settings
+ on('#music',e=>{s.music=!s.music;e.target.textContent=s.music?'♫ 음악 켬':'♫ 음악 끔';persist(s);save()})
+ on('#volume',e=>{s.volume=+e.target.value;persist(s);save()},'input')
+ on('#extend',()=>guard(async()=>{
+   const {endsAt}=await arcade.extend(g.gameId,60)
+   g.endsAt=endsAt;save();tickGame()
+ }))
+ on('#finishNow',()=>{if(confirm('지금 게임을 끝내고 순위를 집계할까요?'))guard(stopGame)})
+ if(g.teams.length)syncHeights()
+ if(isMock&&s.bots)sim({action:'arcade'})
+ function tickGame(){
+   const left=g.endsAt-Date.now(),el=$('#remaining')
+   if(!el)return
+   const text=timeLeft(g.endsAt)
+   if(el.textContent!==text)el.textContent=text
+   el.classList.toggle('urgent',left<=30000);audio.tension(left<=30000)
+   if(left<=0)guard(stopGame)
+ }
+ clock=setInterval(tickGame,200);tickGame()
+}
+async function stopGame(){
+ const {players,log}=await arcade.stop(g.gameId)
+ clear();redraw=null;audio.play(null);audio.sound('gong')
+ const results=new Map(players.map(p=>[p.email,p]))
+ const rows=g.players.map(p=>{
+   const row=results.get(p.email)
+   return {...p,progress:row?.progress||p.progress}
+ })
+ Object.assign(g,standings(rows,g.teams))
+ g.report=arcadeReport(g,log);g.phase='timeup';save();timeUp()
+}
+function timeUp(){
+ frame(modes[g.mode],'<div class="ready"><h1>시간 끝!</h1><h2>'+g.players.length+'명 · 총 '+fmt(g.players.reduce((n,p)=>n+p.progress.correct+p.progress.wrong,0))+'문제 도전</h2></div>',btn('next','순위 보기 →','primary big'))
+ $('#stop').remove()
+ on('#next',()=>guard(awards))
+}
 async function awards(){
  clear();g.phase='podium';save();podiumAt=Date.now()
+ if(isGame())await Promise.all(g.players.map(p=>host.sendTo(g.gameId,p.email,{
+   type:'result',rank:p.rank,teamRank:teamOf(p)?.rank,total:p.score,correctCount:p.progress.correct
+ })))
  await broadcast({type:'podium',top10:top(10)})
  podium({g,rows:visible(),frame,name,finish:()=>guard(()=>end())})
+ if(isGame())$('#stop').remove()
 }
 async function end(){
  clear();audio.play(null)
  const completed=Math.max(0,g.i+(['reveal','leaderboard','podium'].includes(g.phase)?1:0))
- const report=buildReport({...g,playedAt:g.playedAt||new Date().toISOString(),questions:g.questions.slice(0,Math.max(0,completed))})
+ const report=g.report||buildReport({...g,playedAt:g.playedAt||new Date().toISOString(),questions:g.questions.slice(0,Math.max(0,completed))})
  await broadcast({type:'end'})
  await host.finish(g.gameId,report);off?.();sessionStorage.removeItem('qb_host')
- if(!completed)return page()
- frame('게임 종료',`<div class="ready stack"><h1>함께해 주셔서 고마워요!</h1><h2>${g.players.length}명 참여 · 평균 정답률 ${report.avgAccuracy}%</h2><div class="row">${btn('report','보고서 보기','primary big')}${btn('again','같은 퀴즈 다시','accent big')}${btn('library','라이브러리로','big')}</div></div>`)
+ if(!completed&&!g.report)return page()
+ frame('게임 종료',`<div class="ready stack"><h1>함께해 주셔서 고마워요!</h1><h2>${g.players.length}명 참여 · 평균 정답률 ${Math.round(report.avgAccuracy)}%</h2><div class="row">${btn('report','보고서 보기','primary big')}${btn('again','같은 퀴즈 다시','accent big')}${btn('library','라이브러리로','big')}</div></div>`)
  $('#stop').remove()
  on('#report',()=>page('reports',g.gameId));on('#again',()=>start(g.setId));on('#library',()=>page())
 }

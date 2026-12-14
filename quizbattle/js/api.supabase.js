@@ -248,6 +248,7 @@ export const host = {
     await send(id, {msg})
   },
   async broadcast(id, msg) {
+    if (msg.type === 'arcade-time' && msg.endsAt == null) return send(id, {msg})   // 탑 높이 알림은 저장 없이 바로 보내요 (자주 와요)
     const saved = await rpc('qb_set_state', {p_game: id, p_msg: msg})
     await send(id, {msg: saved})
   },
@@ -309,6 +310,55 @@ export const player = {
 }
 
 /* ---------- 보고서 ---------- */
+/* ---------- 게임 모드 (학생 자율: 로켓 레이스·보물 캐기·탑 쌓기) ----------
+   채점·보상은 서버(qb_arcade_answer)가 해요. 규칙은 js/game/arcade.js(모의 서버)와 같아요. */
+export const arcade = {
+  async create({setId, game, minutes, settings, questions}) {
+    const qs = (questions || []).filter(q => q.type !== 'poll')
+    return host.create({setId, mode: game, settings: {...(settings || {}), minutes, late: true}, questions: qs})
+  },
+  async subscribe(id, {onJoin, onLeave, onProgress} = {}) {
+    const c = await client()
+    const pg = c.channel('qb-arc-' + id + '-' + uid())
+      .on('postgres_changes', {event: 'UPDATE', schema: 'public', table: 'qb_players', filter: 'game_id=eq.' + id}, ({new: p, old: o}) => {
+        if (JSON.stringify(p.progress || {}) !== JSON.stringify(o?.progress || {}) && Object.keys(p.progress || {}).length) onProgress?.({email: low(p.email), progress: p.progress})
+      })
+    const replay = async () => ok(await c.from('qb_players').select('email,progress').eq('game_id', id).eq('kicked', false))
+      .forEach(p => { if (Object.keys(p.progress || {}).length) onProgress?.({email: low(p.email), progress: p.progress}) })
+    watch(pg, () => replay().catch(e => console.warn(e)))
+    const offHost = await host.subscribe(id, {onJoin, onLeave})
+    for (let i = 0; i < 100 && pg.state !== 'joined'; i++) await new Promise(r => setTimeout(r, 50))
+    await replay()
+    return () => { c.removeChannel(pg).catch(() => {}); offHost() }
+  },
+  async start(id, {minutes, teams} = {}) {
+    const t = localTimes(await rpc('qb_arcade_start', {p_game: id, p_minutes: minutes}))
+    const g = ok(await (await client()).from('qb_games').select('mode').eq('id', id).single())
+    await host.broadcast(id, {type: 'arcade-play', game: g.mode, startedAt: t.startedAt + offset, endsAt: t.endsAt + offset, ...(teams ? {teams} : {})})
+    return t
+  },
+  async extend(id, seconds) {
+    const r = await rpc('qb_arcade_extend', {p_game: id, p_sec: seconds})
+    await host.broadcast(id, {type: 'arcade-time', endsAt: r.endsAt})          // 서버 ms 그대로 (학생 쪽에서 기기 시각으로 바꿔요)
+    return localTimes(r)
+  },
+  async stop(id) {
+    await rpc('qb_arcade_stop', {p_game: id})
+    await host.broadcast(id, {type: 'arcade-end'})
+    const c = await client()
+    const players = ok(await c.from('qb_players').select('*').eq('game_id', id).eq('kicked', false))
+      .map(p => ({...toPlayer(p), team: p.team?.id ?? p.team ?? null, progress: p.progress || {}}))
+    const log = (await allRows(() => c.from('qb_play_log').select('email,qid,correct,ms,at').eq('game_id', id).order('id')))
+      .map(r => ({email: low(r.email), qid: r.qid, correct: r.correct, ms: r.ms, at: Date.parse(r.at)}))
+    return {players, log}
+  },
+  async questions(id) { return rpc('qb_arcade_questions', {p_game: id}) },
+  async answer(id, qid, answer, ms) {
+    return rpc('qb_arcade_answer', {p_game: id, p_qid: String(qid), p_answer: answer ?? null, p_ms: Math.max(0, Math.round(ms || 0))})
+  },
+  async mine(id) { return localTimes(await rpc('qb_arcade_mine', {p_game: id})) },
+}
+
 export const reports = {
   async list({setId, classKey, from, to} = {}) {
     const c = await client()

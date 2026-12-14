@@ -22,6 +22,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-15 · Claude(+Codex) · quizbattle, teacher/hub.js · 학생 자율 게임 모드 3종(🚀 로켓 레이스·💎 보물 캐기·🏰 탑 쌓기 팀전): 교사는 세트·게임·시간만 정하고 학생은 각자 무작위 문제를 풂(틀린 문제는 3문제 뒤 다시). 화면·게임은 Codex, 서버 채점(qb_arcade_* RPC, qb_play_log, supabase_qb_arcade.sql 실행함)·api·Hub 정답률은 Claude. 실시간 모드는 클래식·팀 대결만 남김 · (이 커밋)
 - 2026-12-15 · Claude · quizbattle · (선생님 요청) 방향키·프리젠터로 건너뛰기도 (문제가 나온 뒤 2초부터) · 이번 커밋
 - 2026-12-15 · Claude · quizbattle · (선생님 요청) "옛 MY Kahoot 퀴즈 가져오기" 버튼·js/import-old.js 뺌 (가져오기 끝남) · 이번 커밋
 - 2026-12-15 · Claude · myeverse, teacher(hub.js v41), me, privacy.html · (선생님 요청) 옛 MY Kahoot 숨김 → MY Quiz Battle로 교체: 첫 화면 카드 2장·Hub 바로가기 뺌, Hub 기록 열은 "옛 Kahoot"으로 남김, 학생 페이지는 옛 기록 있는 학생만 카드(링크 없음). /kahoot/ 폴더·Firebase 데이터는 그대로 · 이번 커밋

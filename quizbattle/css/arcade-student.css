@@ -1,0 +1,59 @@
+body:has(.mission,.arcadeStage){background:var(--night)}
+.arcadeStage,.mission{isolation:isolate;position:relative;overflow:hidden;max-width:none;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:clamp(12px,3vmin,32px);gap:1.5dvh}
+.arcadeStage{display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+.arcadeStage section{display:grid;gap:1.8vh;justify-items:center;font-size:clamp(18px,3.5vmin,34px)}
+.arcadeStage p,.arcadeStage footer{color:inherit}.arcadeStage h1{font-size:2em}
+.arcadeStage .preview{font-size:min(22vmin,14vh);animation:float 2s infinite alternate}
+.myTeam{background:var(--team);color:white;border-radius:24px;padding:.25em 1em;text-shadow:0 1px 4px #000}
+.arcadeStage #exit{background:var(--night);color:white}
+.mission header,.arcadeStage header{background:var(--night);padding:.45em .75em;border-radius:18px;color:white;font-size:clamp(15px,3.7vmin,32px);font-weight:900;line-height:1.25;gap:6px}
+.mission header{display:grid;grid-template-columns:1fr auto 1fr;min-height:60px;flex:none}
+.mission #remaining{font:1000 1.8em/1 system-ui;font-variant-numeric:tabular-nums;color:var(--glow)}
+.mission #remaining.urgent{color:#ff7f85}
+.myPrize{display:grid;text-align:right}.myPrize strong{color:var(--glow);font-size:1.15em}.myPrize b{font-size:.86em}
+.cockpit{display:flex;align-items:center;justify-content:center;gap:6vmin;height:clamp(78px,20dvh,28vw);font-size:min(12dvh,18vw);margin:1.5dvh 0 0}
+.combo{display:grid;gap:.45em;font-size:clamp(14px,3.6vmin,30px);font-weight:800;text-shadow:0 1px 5px #000}
+.combo strong,.combo .level{font-size:1.65em;color:var(--glow)}
+.combo small{font-size:1em;color:inherit}
+.fuelBar{width:40vmin;height:1.35em;border:2px solid var(--glow);border-radius:6px;padding:3px;background:#071635}
+.fuelBar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#6bfff0 0 calc(4vmin - 3px),transparent calc(4vmin - 3px) 4vmin);transition:width .28s}
+.missionLabel{font-size:clamp(14px,2.9vmin,26px);font-weight:800;text-align:center;color:var(--glow)}
+.mission .prompt{font-size:clamp(23px,5.9vmin,54px);flex:auto;min-height:0;flex-basis:0}
+.mission .tiles{flex:1.65;gap:clamp(10px,2vmin,20px)}
+.mission .tiles button{justify-content:center;text-align:center;font-size:clamp(22px,5vmin,42px);min-height:56px;padding:8px}
+.mission .tile span{max-height:100%}
+.mission.arcade-rocket .prompt{text-shadow:0 3px 6px #04142c}
+.mission.arcade-rocket .tiles button{background:linear-gradient(135deg,color-mix(in srgb,var(--a) 23%,#05163c),#0a1839);border:2px solid var(--a);color:white;box-shadow:inset 0 -5px color-mix(in srgb,var(--a) 38%,transparent),0 0 14px #75faff21;border-radius:9px 24px}
+.mission.arcade-treasure .prompt{background:linear-gradient(115deg,#ffe3a0,#fff5cf,#ffdf94);color:#502410;border:4px double #b55e21;border-radius:10px 30px;padding:1.4vmin;box-shadow:0 4px #67371c}
+.mission.arcade-treasure .tiles{grid-template-columns:1fr}
+.mission.arcade-treasure .tiles button{color:#fff7d1;background:linear-gradient(#9c4d2c,#68271d);border:2px solid #ffcd67;border-radius:12px;box-shadow:inset 0 3px #ffffff29,inset 0 -4px #491724}
+.mission.arcade-tower .combo,.mission.arcade-tower .level,.arcade-tower .missionLabel{color:#11335b;text-shadow:none}
+.mission.arcade-tower .combo small{background:var(--team);color:white;padding:.15em .6em;border-radius:20px;width:fit-content;text-shadow:0 1px 4px #000}
+.arcade-tower .cockpit .brickwork{align-self:end;border-bottom:.12em solid #276f67;max-height:80%}
+.mission.arcade-tower .tiles button{background:linear-gradient(90deg,#ffffff3b,transparent 20% 88%,#0c18521c 88%),linear-gradient(var(--a),var(--b));box-shadow:inset 0 4px #ffffff9c,inset 0 -8px #11347747,0 4px 5px #1a517133;border-radius:11px;border:2px solid #173862}
+.mission.arcade-tower .slider strong{color:var(--night)}
+.mission .slider input{accent-color:var(--glow)}.mission.arcade-tower .slider input{accent-color:var(--night)}
+.arcade-tower #typed{color:white}.mission.arcade-rocket .cosmos i:last-child{top:26%;left:83%;opacity:.65}
+.mission.kind-puzzle .cockpit .combo{line-height:1.1}
+.mission .slider,.mission #typed{margin-bottom:0}
+.mission.kind-puzzle .cockpit{height:11dvh;font-size:8dvh}
+.mission .puzzle{grid-auto-rows:minmax(60px,1fr);min-height:270px;gap:8px}
+.mission .puzzle .tile{padding:2px 6px}.mission .puzzle .arrows button{width:56px}
+.payoff{position:absolute;inset:0;display:grid;place-items:center;background:#04112a91;z-index:5;text-align:center;backdrop-filter:blur(3px)}
+.payoff>div{display:grid;justify-items:center;gap:1vh;padding:4vh 7vw;max-width:94vw;background:var(--night);color:white;box-shadow:0 0 45px #ffde6966;border:3px solid var(--glow);border-radius:32px;animation:pop .16s;font-size:clamp(21px,5vmin,42px)}
+.payoff :is(.ship,.chest,.brickwork){font-size:min(28vw,18vh);margin-bottom:4vh}
+.payoff strong{color:var(--glow);font:1000 2.6em/1 system-ui}
+.payoff.incorrect>div{animation:shake .28s;background:#621f39;border-color:#ff9299}
+.incorrect p{color:white;font-size:.86em}.incorrect h2{color:#ffeab5}
+@keyframes shake{25%,75%{translate:8px}50%{translate:-8px}}
+.liftOff .ship,.boost .ship{animation:launchShip .64s ease-in}
+@keyframes launchShip{to{translate:0 -30%}}
+@media(max-height:720px),(orientation:landscape){
+ .mission{padding:10px;gap:8px}.mission header{font-size:16px}
+ .mission .cockpit{height:13dvh;font-size:9dvh;margin-top:3px}.combo{font-size:15px;gap:2px}
+ .mission.kind-puzzle .cockpit{height:10dvh;font-size:7dvh}
+ .mission .missionLabel{font-size:14px}
+ .mission.arcade-treasure .tiles{gap:8px}
+}
+@media(orientation:landscape){.mission.arcade-treasure .tiles{grid-template-columns:repeat(2,1fr)}.mission{padding:2vmin 6vw}.mission header{font-size:3vmin}.mission .combo,.mission .missionLabel{font-size:2.4vmin}.mission .prompt{font-size:5vmin}}
+@media(max-height:720px) and (orientation:portrait){.mission.arcade-treasure.kind-quiz .tiles{min-height:248px}.mission.kind-puzzle .combo{font-size:13px;gap:0}}

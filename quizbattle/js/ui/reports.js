@@ -3,15 +3,17 @@ import {mean,pct,classKey,modes} from '../data.js'
 import {download} from '../sheets.js'
 import {esc,date,fmt,on,each,button as b,options,$,pop} from './shared.js'
 const seconds=ms=>(ms/1000).toFixed(1)+'초'
-const percent=v=>v==null?'설문':v+'%'
+const percent=v=>v==null?'설문':Math.round(v)+'%'
 const bar=n=>`<b>${percent(n)}</b><span class="meter"><i style="width:${n||0}%"></i></span>`
 const table=(labels,rows,attr=()=>'',cls='')=>`<table class="${cls}"><thead><tr>${labels.map(v=>'<th>'+v+'</th>').join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr ${attr(i)}>${r.map(v=>'<td>'+v+'</td>').join('')}</tr>`).join('')}</tbody></table>`
 const pairs=q=>Object.entries(q.choiceCounts).map(([v,n])=>v+' '+n+'명').join(' · ')
 const graded=r=>r.questions.filter(q=>q.type!=='poll').length
-const acc=(p,r)=>graded(r)?pct(p.correct,graded(r)):null
+const acc=(p,r)=>r.mode.startsWith('arcade-')?pct(p.correct,p.answered):graded(r)?pct(p.correct,graded(r)):null
 const stats=data=>`<div class="stats">${Object.entries(data).map(([k,v])=>`<div class="card"><p>${k}</p><strong>${v}</strong></div>`).join('')}</div>`
 export async function render(panel,id,{page}){
  const [sets,roster,all]=await Promise.all([listSets(),listRoster(),reports.list({})])
+ const rosterByEmail=new Map(roster.map(p=>[p.email,p]))
+ const studentClass=p=>p.classNum!=null?classKey(p):rosterByEmail.has(p.email)?classKey(rosterByEmail.get(p.email)):'–'
  const setNames=Object.fromEntries([...all.map(r=>[r.setId,r.title]),...sets.map(s=>[s.id,s.title])])
  const classes=Object.fromEntries([...new Set([...roster.map(classKey),...all.flatMap(r=>r.classKeys)])].map(k=>[k,k+'반']))
  if(id)return detail(await reports.get(id))
@@ -35,13 +37,43 @@ export async function render(panel,id,{page}){
    const list=await Promise.all(all.filter(r=>r.setId===setId).map(r=>reports.get(r.gameId)))
    const groups=new Map()
    for(const r of list)for(const p of r.players){
-     const k=classKey(p)
+     const k=studentClass(p)
      if(!groups.has(k))groups.set(k,[])
      groups.get(k).push({id:r.gameId,a:acc(p,r),ms:p.avgMs})
    }
-   pop(`<h2>반별 결과 비교</h2><h3>${esc(setNames[setId])}</h3>${table(['반','게임 수','누적 인원','평균 정답률','응답 시간'],[...groups].map(([k,v])=>[k,new Set(v.map(x=>x.id)).size,v.length,bar(Math.round(mean(v.map(x=>x.a).filter(a=>a!=null)))),seconds(mean(v.map(x=>x.ms)))]))}`,'wide')
+   pop(`<h2>반별 결과 비교</h2><h3>${esc(setNames[setId])}</h3>${table(['반','게임 수','누적 인원','평균 정답률','응답 시간'],[...groups].map(([k,v])=>[k,new Set(v.map(x=>x.id)).size,v.length,bar(Math.round(mean(v.map(x=>x.a).filter(a=>a!=null)))),v.some(x=>x.ms!=null)?seconds(mean(v.map(x=>x.ms).filter(ms=>ms!=null))):'–']))}`,'wide')
+ }
+ function gameDetail(r){
+   const qs=r.questions,ps=r.players
+   const total=qs.reduce((n,q)=>n+q.attempts,0)
+   const summary={'참여 인원':ps.length+'명','전체 시도':fmt(total)+'회','평균 정답률':percent(r.avgAccuracy),'최고 연속':Math.max(0,...ps.map(p=>p.best))+'개'}
+   const ph=['순위','이름','반','번호','푼 문제','정답','오답','정답률','최대 연속','점수']
+   const qh=['번호','문제','정답','시도 수','정답률']
+   const student=p=>[p.rank,p.name,studentClass(p),rosterByEmail.get(p.email)?.studentNum??'–',p.answered,p.correct,p.wrong,p.answered?percent(acc(p,r)):'–',p.best,p.score]
+   const question=(q,i)=>[i+1,q.text,q.correctText,q.attempts,q.attempts?percent(q.accuracy):'–']
+   const th=['순위','팀','층수','MVP','팀원']
+   const teams=r.teams?.map(t=>[t.rank,t.name,t.score,t.mvp,ps.filter(p=>p.team===t.id).map(p=>p.name).join(', ')])||[]
+   panel.innerHTML=`<section class="report"><header class="toolbar"><div>${b('back','← 보고서 목록','flat')}<h1>${esc(r.title)}</h1>
+   <p>${date(r.playedAt)} · ${modes[r.mode]} · ${esc(r.classKeys.join(', '))}</p></div>
+   <div class="row">${b('compareOne','반 비교')}${b('excel','엑셀 내보내기','primary big')}</div></header>
+   ${stats(summary)}
+   ${teams.length?'<h2>팀 결과</h2>'+table(th,teams.map(row=>row.map(esc))):''}
+   <h2>문항별 결과</h2><p>같은 문제를 다시 풀면 시도 수에 포함돼요.</p>
+   ${table(qh,qs.map((q,i)=>{const row=question(q,i).map(esc);if(q.attempts)row[4]=bar(q.accuracy);return row}))}
+   <header><h2>학생별 결과</h2><select id="order">${options({rank:'순위순',name:'이름순',answered:'푼 문제순',correct:'정답 수순',accuracy:'정답률순',best:'최대 연속순',score:'점수순'})}</select></header>
+   <div id="people"></div></section>`
+   window.scrollTo(0,0)
+   function sort(){
+     const key=$('#order').value
+     const list=ps.slice().sort((a,b)=>key==='name'?a.name.localeCompare(b.name):key==='accuracy'?acc(b,r)-acc(a,r):key==='rank'?a.rank-b.rank:b[key]-a[key])
+     $('#people').innerHTML=table(ph,list.map(p=>{const row=student(p).map(esc);if(p.answered)row[7]=bar(acc(p,r));return row}),i=>'data-person="'+i+'"')
+   }
+   sort();on('#order',sort,'change')
+   on('#back',()=>page('reports'));on('#compareOne',()=>compare(r.setId))
+   on('#excel',()=>download(r.title+' 보고서',{요약:[['퀴즈','모드','날짜','반',...Object.keys(summary)],[r.title,modes[r.mode],date(r.playedAt),r.classKeys.join(', '),...Object.values(summary)]],학생별:[ph,...ps.map(student)],문항별:[qh,...qs.map(question)],...(teams.length?{팀별:[th,...teams]}:{})}))
  }
  function detail(r){
+   if(r.mode.startsWith('arcade-'))return gameDetail(r)
    const qs=r.questions,ps=r.players
    const summary={'참여 인원':ps.length+'명','평균 정답률':percent(r.avgAccuracy),'평균 응답 시간':seconds(mean(ps.flatMap(p=>p.perQuestion.filter(a=>a?.answer!=null).map(a=>a.ms)))),'끝까지 참여':pct(ps.filter(p=>p.perQuestion.at(-1)?.answer!=null).length,ps.length)+'%'}
    const hard=qs.map((q,i)=>({...q,i})).filter(q=>q.accuracy!=null).sort((a,b)=>a.accuracy-b.accuracy).slice(0,3)
