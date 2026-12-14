@@ -32,6 +32,7 @@ const COUNTERS = {
     const open = run(r('metro/catalog.js'), 'METRO').lines.filter(l => l.status === 'open');
     return { lines: open.length, stations: sum(open, l => l.stations.length), questions: sum(open, l => sum(l.stations, s => s.quizCount || 0)) };
   },
+  'vocab-test': r => ({ items: JSON.parse(r('vocab/data/bank.json')).words.length * 2 }),
   'word-forest': r => ({ words: JSON.parse(r('danuhsup/source/src/data/g2-park.json')).length }),
   'word-arcade': r => ({ words: sum([1, 2], g => JSON.parse(r(`wordarcade/data/g${g}.json`)).words.length) }),
   'word-quest': r => ({ words: JSON.parse(r('wordquest/data/words.json')).length }),

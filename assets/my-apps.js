@@ -19,6 +19,7 @@
   // [폴더, 아이콘, 이름, 한 줄 설명]
   var APPS = [
     ["level/", "🧭", "MY Level Test", "내 영어 레벨 알아보기"],
+    ["vocab/", "🔠", "MY Vocab Test", "어휘 레벨 테스트"],
     ["basic/", "🌱", "MY Basic Test", "기초 레벨 테스트"],
     ["steps/", "🪜", "MY Basic Steps", "기초 영어 단계 학습"],
     ["boost/", "🌿", "MY Basic Boost", "기초학력 다지기"],
