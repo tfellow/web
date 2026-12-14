@@ -53,6 +53,7 @@ const APPS = [
   { id: "today", name: "오늘의 영어", icon: "📅", src: "sb", url: "../today/" },
   { id: "mtf", name: "성격유형", icon: "🧩", src: "sb", url: "../mbti/" },
   { id: "kahoot", name: "Kahoot", icon: "⚡", src: "fk", url: "../kahoot/" },
+  { id: "qbattle", name: "퀴즈 배틀", icon: "⚔️", src: "sb", url: "../quizbattle/" },
   { id: "c123", name: "MY Class", icon: "⭐", src: "fk", url: "../class123/", cumulative: true },
 ];
 const APP = Object.fromEntries(APPS.map(a => [a.id, a]));
@@ -253,7 +254,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "history", "myarcade", "wordrush", "warcade", "wquest", "sgym", "today", "mtf", "puzzle"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "history", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -529,6 +530,20 @@ async function sbLoad() {
     rows.forEach(r => addEvent({ e: r.email, a: "wquest", t: toMs(r.created_at), k: "game", title: "단어 퀘스트 · " + (MODE[r.mode] || r.mode) + (r.stage ? " " + r.stage : ""),
       s: num(r.correct), n: num(r.n) || null, p: num(r.n) ? pct(r.correct, r.n) : null, xp: num(r.score), hints: num(r.hints) }));
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/wq_sessions/.test(e.message || "")) warn("단어 퀘스트", e); }
+
+  try { // MY Quiz Battle (퀴즈 배틀) — 라이브 게임 1판 = 학생마다 이벤트 1개, 과제 = 학생·과제마다 이벤트 1개 (Kahoot과 같은 모양)
+    const reps = await sbAll(() => c.from("qb_reports").select("game_id,title,played_at,report").order("played_at"));
+    reps.forEach(r => { const pl = r.report?.players || [], n = (r.report?.questions || []).length;
+      pl.forEach(x => addEvent({ e: x.email, a: "qbattle", t: toMs(r.played_at), k: "live", title: "퀴즈 배틀 · " + (r.title || "퀴즈"),
+        s: num(x.correct), n: n || null, p: n ? pct(x.correct, n) : null, rank: num(x.rank) || null, of: pl.length })); });
+    const hws = Object.fromEntries((await sbAll(() => c.from("qb_homework").select("id,title"))).map(h => [h.id, h.title]));
+    const best = new Map();
+    (await sbAll(() => c.from("qb_hw_attempts").select("hw_id,email,score,correct,total,created_at").order("created_at"))).forEach(r => {
+      const k = r.hw_id + "|" + String(r.email).toLowerCase(), o = best.get(k);
+      best.set(k, { ...r, tries: (o?.tries || 0) + 1, correct: Math.max(num(r.correct), num(o?.correct)) }); });
+    best.forEach(r => addEvent({ e: r.email, a: "qbattle", t: toMs(r.created_at), k: "hw", title: (hws[r.hw_id] || "퀴즈") + " (과제)",
+      s: num(r.correct), n: num(r.total) || null, p: num(r.total) ? pct(r.correct, r.total) : null, tries: r.tries }));
+  } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/qb_/.test(e.message || "")) warn("퀴즈 배틀", e); }
 
   try { // MY Sentence Gym — 게임 1판 = 이벤트 1개 (s = 처음에 맞힌 문장 수)
     const GAME = { assemble: "문장 조립", blanks: "빈칸 4단계", choice: "어법 고르기", spot: "틀린 곳 찾기", form: "형태 바꾸기", dictation: "받아쓰기", next: "대화 이어가기", order: "순서 맞추기", match: "스피드 매칭" };
@@ -861,7 +876,7 @@ function cell(id, email, x) {
       const extra = id === "cloze" ? `만점 ${s.items.filter(e => e.n && e.s === e.n).length}` : (s.items.map(e => e.cefr).filter(Boolean).pop() || "");
       return { main: s.n, on, html: `<span class="m">${s.n}${id === "cloze" ? "회" : "편"}${a != null ? " · " + Math.round(a) + (id === "cloze" ? "%" : "점") : ""}</span><span class="sub">${esc(extra)}</span>`, csv: `${s.n} / ${a != null ? Math.round(a) : ""}` };
     }
-    case "kahoot": {
+    case "kahoot": case "qbattle": {
       if (!s) return x?.lastApp[id] ? { ...none, html: `<span class="sub">${fmtWhen(x.lastApp[id])}</span>`, main: 0 } : none;
       const k = kahootStats(s.items);
       return { main: s.n, on, html: `<span class="m">${k.live}판${k.acc != null ? " · " + Math.round(k.acc) + "%" : ""}</span><span class="sub">🏆3위 안 ${k.top3} · 10위 안 ${k.top10} · 과제 ${k.hw}</span>`, csv: `수업 ${k.live} / 정답률 ${k.acc != null ? Math.round(k.acc) + "%" : ""} / 3위 안 ${k.top3} / 10위 안 ${k.top10} / 과제 ${k.hw}` };
@@ -1013,9 +1028,9 @@ function ruleCount(rule, email) {
     case "vocab_test": return evs.filter(e => e.a === "vocab" && e.t >= since && num(e.p) >= min).length;
     case "cloze_test": return evs.filter(e => e.a === "cloze" && e.t >= since && num(e.p) >= min).length;
     case "writing_submit": return evs.filter(e => e.a === "writing" && e.t >= since && num(e.s) >= min).length;
-    case "kahoot_top3": return evs.filter(e => e.a === "kahoot" && e.k === "live" && e.t >= since && e.rank <= 3).length;
-    case "kahoot_top10": return evs.filter(e => e.a === "kahoot" && e.k === "live" && e.t >= since && e.rank <= 10).length;
-    case "kahoot_hw": return evs.filter(e => e.a === "kahoot" && e.k === "hw" && e.t >= since && num(e.p) >= min).length;
+    case "kahoot_top3": return evs.filter(e => (e.a === "kahoot" || e.a === "qbattle") && e.k === "live" && e.t >= since && e.rank <= 3).length;
+    case "kahoot_top10": return evs.filter(e => (e.a === "kahoot" || e.a === "qbattle") && e.k === "live" && e.t >= since && e.rank <= 10).length;
+    case "kahoot_hw": return evs.filter(e => (e.a === "kahoot" || e.a === "qbattle") && e.k === "hw" && e.t >= since && num(e.p) >= min).length;
     case "brainup_correct": return evs.filter(e => e.a === "brainup" && e.t >= since).reduce((t, e) => t + num(e.s), 0);
     case "brainup_d10": return evs.filter(e => e.a === "brainup" && e.t >= since && e.d10 != null && e.d10 >= min).length;
     case "today_quiz": return evs.filter(e => e.a === "today" && e.t >= since && num(e.p) >= min).length;
@@ -1159,6 +1174,7 @@ function studentSummary(p, Mall, Mweek) {
   const ll = state.snap.lessonlab.get(p.email), lli = items("lessonlab"); if (ll) apps.lessonlab = { sets: ll.sets, stars: ll.stars, wrong: ll.wrong, tries: lli.length, avg: lli.length ? Math.round(avg(lli.map(e => num(e.p)))) : null, last: ll.last };
   const es = state.snap.escape.get(p.email), esi = items("escape"); if (es) apps.escape = { done: es.done, stars: es.stars, tries: esi.length, acc: es.n ? pct(es.ok, es.n) : null, last: es.last };
   const sx = state.snap.xray.get(p.email), sxi = items("xray"); if (sx) apps.xray = { passed: sx.passed, place: sx.place, wrong: sx.wrong, tries: sxi.length, avg: sxi.length ? Math.round(avg(sxi.map(e => num(e.p)))) : null, last: sx.last };
+  const qb = items("qbattle"); if (qb.length) { const k = kahootStats(qb); apps.qbattle = { live: k.live, hw: k.hw, acc: k.acc != null ? Math.round(k.acc) : null, top3: k.top3, top10: k.top10, best: k.best, last: last("qbattle") }; }
   const kh = items("kahoot"); if (kh.length) { const k = kahootStats(kh); apps.kahoot = { live: k.live, hw: k.hw, acc: k.acc != null ? Math.round(k.acc) : null, top3: k.top3, top10: k.top10, best: k.best, last: last("kahoot") }; }
   const c = state.snap.c123.get(p.email); if (c) apps.c123 = { e: c.e, m: c.m };
   const week = {}; APPS.forEach(a => { if (isActive(w, a.id)) week[a.id] = a.id === "grammar" ? (w.apps.grammar.attempts || w.apps.grammar.n) : a.id === "brainup" ? buStats(w.apps.brainup.items).n : a.id === "sentence2" ? w.apps.sentence2.items.reduce((t, e) => t + num(e.n), 0) : (w.apps[a.id].n || 1); });
@@ -1235,7 +1251,7 @@ function renderConn() {
   });
   box.querySelectorAll("[data-out]").forEach(b => b.onclick = async () => {
     const id = b.dataset.out;
-    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "history", "myarcade", "wordrush", "warcade", "wquest", "sgym", "today", "mtf", "puzzle"]); renderConn(); render(); }
+    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "history", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]); renderConn(); render(); }
     else fbSignOut(id);
   });
 }

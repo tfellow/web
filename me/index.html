@@ -122,6 +122,7 @@ const APPS = [
   { id: "today", name: "MY Today", icon: "📅", url: "../today/" },
   { id: "mtf", name: "MY Type Finder", icon: "🧩", url: "../mbti/" },
   { id: "kahoot", name: "MY Kahoot", icon: "⚡", url: "../kahoot/student.html" },
+  { id: "qbattle", name: "MY Quiz Battle", icon: "⚔️", url: "../quizbattle/" },
   { id: "c123", name: "MY Class 으쓱", icon: "⭐", url: "" },
 ];
 const APP = Object.fromEntries(APPS.map(a => [a.id, a]));
@@ -225,6 +226,7 @@ function show(d, email, updated) {
     appCard("mtf", A.mtf ? `🧩 ${A.mtf.type}` : "", [A.mtf && A.mtf.n > 1 ? `성격유형 탐험 ${A.mtf.n}번` : ""]),
     (() => { const g = A.today; return appCard("today", g ? `퀴즈 ${g.n}일${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : ""]); })(),
     ...["myarcade", "wordrush", "warcade", "wquest", "sgym"].map(id => { const g = A[id]; return appCard(id, g ? `${g.n}판${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : "", g && g.xp ? `+${g.xp} XP` : ""]); }),
+    (() => { const q = A.qbattle; return appCard("qbattle", q ? `${q.live}판 · ${q.acc ?? "-"}%` : "", [q && `🏆 3등 안 ${q.top3}번 · 10등 안 ${q.top10}번`, q && q.hw ? `과제 ${q.hw}개` : "", q && q.best ? `최고 ${q.best}등` : ""]); })(),
     appCard("kahoot", k ? `${k.live}판 · ${k.acc ?? "-"}%` : "", [k && `🏆 3등 안 ${k.top3}번 · 10등 안 ${k.top10}번`, k && k.hw ? `과제 ${k.hw}개` : "", k && k.best ? `최고 ${k.best}등` : ""]),
   ].join("");
   const goals = (d.next || []).map(n => `<div class="goal"><div class="t"><span>${APP[n.app]?.icon || "🎯"} ${esc(n.label)}</span><span class="muted">${n.have}/${n.need} → ⭐${n.give}</span></div><div class="bar"><i style="width:${Math.round(n.have / n.need * 100)}%"></i></div></div>`).join("");
@@ -255,7 +257,7 @@ function demoData() {
 }
 start();
 </script>
-<script src="../assets/my-apps.js?v=17" defer></script>
+<script src="../assets/my-apps.js?v=18" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

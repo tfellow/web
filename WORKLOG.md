@@ -7,7 +7,6 @@
 작업을 시작할 때 한 줄 적고, 끝나면 지워요. 다른 AI가 같은 폴더를 작업 중이면 끝날 때까지 기다리거나 선생님께 물어봐요.
 형식: `- 폴더 · AI · 시작 시각 · 하는 일`
 
-- quizbattle, myeverse, assets/my-apps.js, teacher, me, privacy.html · Claude · 2026-12-15 01:00 · (선생님 요청) MY Quiz Battle 새 앱 올리기·로그인 연결·사이트 등록
 - 2026-12-14 · Claude · teacher (hub.js v39) · (선생님 요청) 지급 대기함: 같은 학생의 두 번째 줄부터도 이름·학번을 흐리게 표시. MY Class를 못 찾은 줄에 까닭 표시(반 없음 / 이름·번호 다름 / 자료 못 불러옴), "MY Class 반을 이렇게 읽었어요" 목록 추가 · (이 커밋)
 - 2026-12-14 · Claude · grammartest, teacher(hub.js v38), me · (선생님 요청) θ 대신 **문법 지수**(500+100θ, 10 단위, 100G~900G)와 **CEFR 참고 수준**(층·하중상 → Pre-A1~B2, engine.js gIndex·cefrOf, hub.js gtScore 같은 계산)을 학생 결과·나의 결과·교사 표·상세·CSV(θ도 남김)·Teacher Hub·MY English Journey에 표시, 설명서 고침, engine v2·app v3·css v2 · cf39fd9
 - 2026-12-14 · Claude · grammartest · (선생님 요청) 교사 표의 θ 칸 이름을 "실력 점수"로, 표 아래·설명서에 뜻과 층 기준 설명, CSV 머리글 "실력 점수(θ)", app.js v2 · 3fbc35c
@@ -23,6 +22,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-15 · Claude · quizbattle (새 앱, Codex 화면·게임 + Claude 로그인·실시간·DB qb_), myeverse(카드 2장·quiz-battle.jpg), assets/my-apps.js(v18, 모든 페이지), teacher(hub.js v40: qbattle 기록·Kahoot 보상 규칙에 합산), me, privacy.html, TEAM.md · (선생님 요청) MY Quiz Battle 실시간 퀴즈 대결 앱 추가 — 옛 /kahoot/는 그대로 둠, qb_ SQL 실행함 · dfc6d1f + 이번 커밋
 - 2026-12-14 · Claude · grammartest (새 앱), grammar2, myeverse, assets/my-apps.js(v17, 모든 페이지), teacher(hub.js v37), me, privacy.html, TEAM.md · (선생님 요청) MY Grammar Test 문법 레벨 테스트를 따로 된 앱으로: Grammar 2.0 #test의 30문항 적응형 검사(문항 537개는 grammar2/data를 함께 씀)에 로그인·서버 저장(gt_attempts/gt_settings, supabase_gt.sql)·재응시 간격·이어 풀기·교사 화면 #/teacher(결과·반별·약한 주제·재응시 허용·설정·CSV)·설명서. Grammar 2.0의 레벨 테스트 메뉴는 새 앱으로 연결(unit.js v2, test.js·test_bank.js는 grammar2에서 안 불러옴). 첫 페이지에 '레벨 테스트' 칸(MY Level Test·Vocab Test·Grammar Test·Basic Test) 새로 만들고 기존 칸 이름은 '학습 기록', 저장 배치 mv_layouts('front')도 같게 고침, 자료 수 grammar-test(stats.js v9) · 0c83a9c
 - 2026-12-14 · Codex + Claude · vocab (새 앱) (+myeverse, assets/my-apps.js v16, teacher hub.js v36, me, privacy) · (선생님 요청) MY Vocab Test 어휘 레벨 테스트: Codex(gpt-6.3-astra, high)가 화면·적응형 엔진·문항 600개(빈도 1K~10K × 30단어, 뜻·빈칸) 제작, Claude가 문항 전체 검토(교육과정 표시 1개 수정)·로그인/저장(js/api.js)·vt_ SQL 실행(vt_settings/progress/results, vt_me, vt_can_start, 재응시 간격 서버 확인)·Teacher Hub(vtest)·학생 페이지·첫 페이지 카드(data-added 2026-12-14)·서랍·개인정보·자료 수 연결 · (이 커밋)
 - 2026-12-13 · Claude · my-english-arcade, wordrush · (선생님 요청) 11-21 22:47부터 커밋 안 된 채 남아 있던 수정 확인 후 올림: English Arcade 리스닝 랩 문제마다 단어 소리 자동 재생(한 번만, 듣기 버튼으로 다시 듣기)·입력 칸 커서, WordRush Word Puzzle 자판 ⌫ 왼쪽·확인 오른쪽, 빈칸 입력 줄 확인 버튼 오른쪽 끝. 로컬에서 동작 확인(데스크톱·375px), style.css·word-puzzle.js v=4 · (이 커밋)
