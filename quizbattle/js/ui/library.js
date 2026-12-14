@@ -11,7 +11,7 @@ export async function render(panel,id,{start,page}){
  const categoryId=names[filter]?filter:null
  if(id)return edit(panel,await api.getSet(id),names,refresh)
  panel.innerHTML=`<header class="toolbar"><div><h1>퀴즈 라이브러리</h1><p>퀴즈를 선택하고 우리 반 대결을 시작하세요.</p></div>
- <div class="row">${b('oldsets','옛 MY Kahoot 퀴즈 가져오기')}${b('template','양식 다운로드')}${b('import','엑셀 업로드')}<input type="file" hidden id="file" accept=".xlsx,.xls">${b('new','＋ 새 세트','primary big')}</div></header>
+ <div class="row">${b('template','양식 다운로드')}${b('import','엑셀 업로드')}<input type="file" hidden id="file" accept=".xlsx,.xls">${b('new','＋ 새 세트','primary big')}</div></header>
  <section class="library"><aside class="card stack"><header><h3>카테고리</h3>${b('addCat','＋','flat')}</header>
  ${[{id:'all',name:'전체 세트'},...cats,{id:'none',name:'분류 없음'}].map(c=>`<div class="row category ${filter===c.id?'chosen':''}"><button class="grow flat" data-cat="${c.id}"><i style="background:${c.color||'#b8acd4'}"></i>${esc(c.name)}<small class="end">${sets.filter(s=>c.id==='all'||(s.categoryId||'none')===c.id).length}</small></button>${c.color?`<button class="flat" data-manage="${c.id}">···</button>`:''}</div>`).join('')}</aside>
  <div><header><input class="grow" type="search" id="query" placeholder="퀴즈 제목 검색" value="${esc(query)}"><select id="sort">${options({recent:'최근 수정순',title:'이름순',played:'많이 한 순'},sort)}</select></header>
@@ -56,7 +56,6 @@ export async function render(panel,id,{start,page}){
  each('[data-cat]',el=>{filter=el.dataset.cat;refresh()})
  each('[data-manage]',el=>category(cats.find(c=>c.id===el.dataset.manage)))
  on('#addCat',()=>category());on('#new',()=>edit(panel,{title:'',categoryId,color:colors[0],description:'',questions:[]},names,refresh))
- on('#oldsets',async e=>{if(!confirm('옛 MY Kahoot에 저장된 퀴즈 세트를 가져올까요?\n구글 로그인 창이 뜨면 선생님 계정을 고르세요. 이미 가져온 세트는 건너뛰어요.'))return;e.target.disabled=true;try{const {importOldQuizSets}=await import('../import-old.js');const r=await importOldQuizSets();toast(r.total?`${r.added}개 가져왔어요${r.skipped?` (이미 있는 ${r.skipped}개는 건너뜀)`:''}.`:'가져올 퀴즈가 없어요.');refresh()}catch(err){toast('가져오지 못했어요. '+(err.message||err))}finally{e.target.disabled=false}})
  on('#template',()=>download('퀴즈 배틀 양식',{문항:template}));on('#import',()=>$('#file').click())
  on('#file',async e=>{
    const file=e.target.files[0];if(!file)return
