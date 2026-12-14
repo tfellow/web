@@ -62,17 +62,17 @@ export async function resume(navigate){
  }
  await attach();return true
 }
-// 방향키·프리젠터(→ ↓ PageDown 스페이스 Enter)로 게임 시작·다음·게임 마치기 버튼 누르기.
-// 문제 푸는 중에는 넘어가지 않고, 시상식은 1~3위가 다 올라온 뒤(5초)부터 마칠 수 있어요.
-let keysOn=false,podiumAt=0
+// 방향키·프리젠터(→ ↓ PageDown 스페이스 Enter)로 게임 시작·다음·건너뛰기·게임 마치기 버튼 누르기.
+// 문제가 나온 뒤 2초 동안은 건너뛰지 않고(앞 화면에서 겹쳐 누른 것 막기), 시상식은 1~3위가 다 올라온 뒤(5초)부터 마칠 수 있어요.
+let keysOn=false,podiumAt=0,questionAt=0
 function keys(){
  if(keysOn)return;keysOn=true
  addEventListener('keydown',e=>{
    if(!g||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
    if(!['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key))return
    if(document.querySelector('dialog[open]')||e.target.closest?.('input,select,textarea'))return
-   const b=$('#next')||$('#go')||$('#end');if(!b)return
-   if(b.id==='end'&&Date.now()-podiumAt<5000)return
+   const b=$('#next')||$('#go')||$('#end')||$('#skip');if(!b)return
+   if(b.id==='end'&&Date.now()-podiumAt<5000||b.id==='skip'&&Date.now()-questionAt<2000)return
    e.preventDefault();b.click()
  })
 }
@@ -182,7 +182,7 @@ async function open(){
  if(!g.settings.show){q.text='';q.image=null}
  if(g.settings.mixEach)q.mixEach=true
  await host.startQuestion(g.gameId,g.i,q,q.timeLimit)
- g.phase='question';g.endsAt=Date.now()+q.timeLimit*1000;save();questionScreen()
+ g.phase='question';g.endsAt=Date.now()+q.timeLimit*1000;questionAt=Date.now();save();questionScreen()
 }
 function questionFrame(label,actions){
  const q=g.public

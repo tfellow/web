@@ -22,6 +22,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-15 · Claude · quizbattle · (선생님 요청) 방향키·프리젠터로 건너뛰기도 (문제가 나온 뒤 2초부터) · 이번 커밋
 - 2026-12-15 · Claude · quizbattle · (선생님 요청) "옛 MY Kahoot 퀴즈 가져오기" 버튼·js/import-old.js 뺌 (가져오기 끝남) · 이번 커밋
 - 2026-12-15 · Claude · myeverse, teacher(hub.js v41), me, privacy.html · (선생님 요청) 옛 MY Kahoot 숨김 → MY Quiz Battle로 교체: 첫 화면 카드 2장·Hub 바로가기 뺌, Hub 기록 열은 "옛 Kahoot"으로 남김, 학생 페이지는 옛 기록 있는 학생만 카드(링크 없음). /kahoot/ 폴더·Firebase 데이터는 그대로 · 이번 커밋
 - 2026-12-15 · Claude · quizbattle · (선생님 요청) 객관식 보기 번호(1~4) 없앰 — 칠판 문제·정답 공개·학생 화면 (순서 맞추기 자리 번호는 둠) · 이번 커밋
