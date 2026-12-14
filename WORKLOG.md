@@ -22,6 +22,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-15 · Claude · quizbattle · (선생님 요청) 객관식 보기 번호(1~4) 없앰 — 칠판 문제·정답 공개·학생 화면 (순서 맞추기 자리 번호는 둠) · 이번 커밋
 - 2026-12-15 · Claude · quizbattle · (선생님 요청) 방향키·프리젠터로 게임 시작·게임 마치기도 (시상식은 5초 뒤부터) · 이번 커밋
 - 2026-12-15 · Claude · quizbattle · (선생님 요청) 방향키·프리젠터(→↓ PageDown Space Enter)로 다음, 팀 상의 시간 없앰, 전체 순위 팝업 큰 글씨 3열, 순서 맞추기 조작 다시 만듦(끌기·▲▼·두 번 누르기, 같은 문제 두 번 와도 다시 안 그림), 학생마다 보기 순서 다르게(설정 mixEach 기본 켬) · 이번 커밋
 - 2026-12-15 · Claude · quizbattle (새 앱, Codex 화면·게임 + Claude 로그인·실시간·DB qb_), myeverse(카드 2장·quiz-battle.jpg), assets/my-apps.js(v18, 모든 페이지), teacher(hub.js v40: qbattle 기록·Kahoot 보상 규칙에 합산), me, privacy.html, TEAM.md · (선생님 요청) MY Quiz Battle 실시간 퀴즈 대결 앱 추가 — 옛 /kahoot/는 그대로 둠, qb_ SQL 실행함 · dfc6d1f + 이번 커밋

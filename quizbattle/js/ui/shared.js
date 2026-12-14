@@ -73,7 +73,7 @@ export async function login(teacher){
 }
 export async function logout(){await api.signOut();location.href=location.pathname}
 export function tiles(q,show=false){
- return q.options?.map((o,i)=>`<button class="tile c${i} ${show?(o.correct?'correct':'muted'):''}" data-answer="${i}"><b>${i+1}</b><span>${esc(o.text)}</span></button>`).join('')||''
+ return q.options?.map((o,i)=>`<button class="tile c${i} ${show?(o.correct?'correct':'muted'):''}" data-answer="${i}"><span>${esc(o.text)}</span></button>`).join('')||''
 }
 export const picture=q=>q.image?`<img class="photo" src="${esc(q.image)}" alt="문제 그림">`:''
 export const timer=(id='timer')=>`<strong id="${id}" class="timer"></strong>`

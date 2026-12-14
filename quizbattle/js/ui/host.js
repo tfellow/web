@@ -244,7 +244,7 @@ async function reveal(calculate=true){
    const state=q.type==='poll'?'':correct?'correct':'wrong'
    return `<div class="c${i} ${state}">
      <div class="column"><div class="bar${n?'':' empty'}" style="--h:${100*n/peak}%;--min:${n?6:0}vh"><b>${n}명</b></div></div>
-     <div class="tile ${state}">${q.options?'<b>'+(i+1)+'</b>':''}<span>${esc(label)}</span>${state==='correct'?'<strong aria-label="정답">✓</strong>':''}</div>
+     <div class="tile ${state}"><span>${esc(label)}</span>${state==='correct'?'<strong aria-label="정답">✓</strong>':''}</div>
    </div>`
  }).join('')}</div>
  <h2 class="fit">${esc(q.explanation)||esc(q.text)}</h2></div>`,btn('next',next+' →','primary big'))
