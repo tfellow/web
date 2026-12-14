@@ -38,7 +38,7 @@ function distribution(rows){
 export async function dashboard(){
   if(!(await api.getUser())?.isAdmin)return
   let tab=0,filters={},sort='finishedAt',dir=-1,rows=[],request=0
-  const all=(await api.teacher.results({})).filter(u=>!u.isAdmin)
+  let all=(await api.teacher.results({})).filter(u=>!u.isAdmin)
   async function render(){
     request++
     show(`<div class="spread"><h1>교사 대시보드</h1><a href="#/">처음으로</a></div>
@@ -73,14 +73,27 @@ export async function dashboard(){
     if(tab===1){$('#report').innerHTML=summary+distribution(rows);return}
     $('#report').innerHTML=summary+(rows.length?`<div class="sheet"><table><thead><tr>
       ${Object.entries(columns).map(([k,title])=>'<th><button data-sort="'+k+'">'+title+(k===sort?(dir===1?' ↑':' ↓'):'')+'</button></th>').join('')}
-      </tr></thead><tbody>${rows.map((r,i)=>`<tr data-row="${i}"><td>${studentNo(r)}</td><td><button>${esc(r.name)}</button></td><td>${date(r.finishedAt)}</td><td><b>${num(r.size)}</b></td><td>${r.cefr} · ${r.cefrSub}</td>
+      <th>관리</th></tr></thead><tbody>${rows.map((r,i)=>`<tr data-row="${i}"><td>${studentNo(r)}</td><td><button>${esc(r.name)}</button></td><td>${date(r.finishedAt)}</td><td><b>${num(r.size)}</b></td><td>${r.cefr} · ${r.cefrSub}</td>
       <td><div class="mini">${Object.entries(stages).map(([k,title])=>'<span title="'+title+'">'+title[0]+' '+bar(r.cur[k])+pct(r.cur[k])+'</span>').join('')}</div></td>
-      <td>${duration(r.secs)}</td><td class="${r.rapid>3?'warn':''}">${warning(r)}</td></tr>`).join('')}</tbody></table></div>
+      <td>${duration(r.secs)}</td><td class="${r.rapid>3?'warn':''}">${warning(r)}</td><td><button class="del" data-del="${i}" aria-label="${esc(r.name)} ${date(r.finishedAt)} 기록 지우기">지우기</button></td></tr>`).join('')}</tbody></table></div>
       <p class="note">교육과정 막대는 초등 권장, 중·고 공통, 고등 선택 순서입니다. 교육과정 정렬 기준은 중·고 공통입니다.</p>`:empty)
     document.querySelectorAll('[data-sort]').forEach(btn=>btn.onclick=()=>{
       dir=sort===btn.dataset.sort?-dir:1
       sort=btn.dataset.sort
       draw()
+    })
+    // 응시 기록 1건 지우기: 줄을 눌러 결과를 여는 동작과 겹치지 않게 stopPropagation
+    document.querySelectorAll('[data-del]').forEach(btn=>btn.onclick=async e=>{
+      e.stopPropagation()
+      const r=rows[btn.dataset.del]
+      if(!confirm(`${r.name}(${studentNo(r)}) 학생의 ${date(r.finishedAt)} 기록(${num(r.size)}단어)을 지울까요?\n지운 기록은 되돌릴 수 없어요. 가장 최근 기록이면 재응시 대기도 함께 풀려요.`))return
+      btn.disabled=true
+      try{
+        await api.teacher.remove(r.id)
+        all=all.filter(x=>x.id!==r.id)
+        toast(r.name+' 학생의 기록을 지웠어요.')
+        await refresh()
+      }catch(err){btn.disabled=false;error(err)}
     })
     document.querySelectorAll('[data-row]').forEach(tr=>tr.onclick=async()=>{
       try{

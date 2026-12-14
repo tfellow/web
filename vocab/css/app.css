@@ -103,7 +103,8 @@ table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;fon
 td,th{border-bottom:1px solid var(--line);padding:8px 14px}
 th{background:#2b3059;position:sticky;top:0;z-index:1;color:#e9e6ff;height:56px}
 table button{background:none;border:0;padding:0;font-weight:inherit;min-width:48px}
-td button,td b,.warn{color:var(--gold)}[data-row]{cursor:pointer}
+td button,td b,.warn{color:var(--gold)}
+td button.del{color:#ffb4b4;border:1px solid #ffb4b466;border-radius:10px;padding:6px 12px;min-height:36px}td button.del:hover{background:#ff6b6b22}td button.del:disabled{opacity:.5}[data-row]{cursor:pointer}
 tbody tr:hover{background:#ffffff0c}.mini{display:flex;gap:15px}
 .mini span{display:flex;align-items:center;gap:5px;font-size:.8rem}
 .mini .track{width:40px;height:6px}.mini span:nth-child(2) i{background:#81dcca}.mini span:last-child i{background:#f8d293}
@@ -111,7 +112,7 @@ tbody tr:hover{background:#ffffff0c}.mini{display:flex;gap:15px}
 .graphs .card{padding:26px;margin:16px 0;min-width:0}.graph{display:grid;align-items:center;gap:10px;grid-template-columns:54px 1fr 130px;margin:19px 0;font-size:.92rem}.graph span:last-child{text-align:right}
 .config label{display:flex;align-items:center;gap:12px;margin:16px 0;min-height:48px;font-size:1rem}
 .config input{width:24px;height:24px;accent-color:#ffc768}.config select{flex:1;width:100%}.empty{padding:50px;text-align:center}
-@media print{
+@media print{.del{display:none!important}
  :root{color-scheme:light;--soft:#333;--gold:#362875;--ink:#111;--line:#ccc}
  body,.glass,.sheet,th,.celebration{background:white!important;box-shadow:none;color:#111}
  main,.teacher,.result{width:100%;padding:0;max-width:none}

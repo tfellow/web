@@ -1,7 +1,7 @@
 /* MY Vocab Test — 로그인 · 저장 · 교사 조회 (Claude, 2026-12-14)
  * 다른 MYeVerse 앱과 같은 Supabase 프로젝트·같은 Google 로그인(GIS → signInWithIdToken)·같은 교사(is_admin)·같은 명단(roster).
  * 화면 코드(Codex)는 이 파일의 내보내기만 써요: getUser signIn signOut loadBank getSettings saveSettings canStart
- *   saveProgress loadProgress saveResult myResults teacher.{results,itemStats,unlock}
+ *   saveProgress loadProgress saveResult myResults teacher.{results,itemStats,remove,unlock}
  * 표(supabase_vt.sql): vt_settings(교사 설정) · vt_progress(푸는 중인 시험, 학생 1명 = 1행) · vt_results(끝낸 시험 1번 = 1행)
  */
 import {pool} from './engine.js'
@@ -265,6 +265,13 @@ export const teacher = {
       return {...s, rate: s.ok / (s.n || 1), idkRate: s.idk / (s.n || 1), meanTheta: s.theta / (s.n || 1), meanMs: s.ms / (s.n || 1),
         flag: !!(lo[0] >= 10 && hi[0] >= 10 && hi[1] / hi[0] < lo[1] / lo[0])}
     })
+  },
+  // 응시 기록 1건 지우기 (관리자만, RLS vt_res_delete). 마지막 기록을 지우면 재응시 대기도 그만큼 풀려요
+  async remove(id) {
+    if (!me?.isAdmin) throw Error('교사 계정이 필요해요.')
+    const r = await (await client()).from('vt_results').delete().eq('id', id).select('id')
+    if (r.error) throw r.error
+    if (!r.data?.length) throw Error('기록을 지우지 못했어요. 이미 지워졌는지 확인해 주세요.')
   },
   // 학생 이메일 또는 '학년-반' (예: 1-2) → 그 학생(들)이 지금 한 번 더 응시할 수 있어요
   async unlock(who) {
