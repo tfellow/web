@@ -22,6 +22,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-15 · Claude · quizbattle · (선생님 요청) 방향키·프리젠터로 게임 시작·게임 마치기도 (시상식은 5초 뒤부터) · 이번 커밋
 - 2026-12-15 · Claude · quizbattle · (선생님 요청) 방향키·프리젠터(→↓ PageDown Space Enter)로 다음, 팀 상의 시간 없앰, 전체 순위 팝업 큰 글씨 3열, 순서 맞추기 조작 다시 만듦(끌기·▲▼·두 번 누르기, 같은 문제 두 번 와도 다시 안 그림), 학생마다 보기 순서 다르게(설정 mixEach 기본 켬) · 이번 커밋
 - 2026-12-15 · Claude · quizbattle (새 앱, Codex 화면·게임 + Claude 로그인·실시간·DB qb_), myeverse(카드 2장·quiz-battle.jpg), assets/my-apps.js(v18, 모든 페이지), teacher(hub.js v40: qbattle 기록·Kahoot 보상 규칙에 합산), me, privacy.html, TEAM.md · (선생님 요청) MY Quiz Battle 실시간 퀴즈 대결 앱 추가 — 옛 /kahoot/는 그대로 둠, qb_ SQL 실행함 · dfc6d1f + 이번 커밋
 - 2026-12-14 · Claude · grammartest (새 앱), grammar2, myeverse, assets/my-apps.js(v17, 모든 페이지), teacher(hub.js v37), me, privacy.html, TEAM.md · (선생님 요청) MY Grammar Test 문법 레벨 테스트를 따로 된 앱으로: Grammar 2.0 #test의 30문항 적응형 검사(문항 537개는 grammar2/data를 함께 씀)에 로그인·서버 저장(gt_attempts/gt_settings, supabase_gt.sql)·재응시 간격·이어 풀기·교사 화면 #/teacher(결과·반별·약한 주제·재응시 허용·설정·CSV)·설명서. Grammar 2.0의 레벨 테스트 메뉴는 새 앱으로 연결(unit.js v2, test.js·test_bank.js는 grammar2에서 안 불러옴). 첫 페이지에 '레벨 테스트' 칸(MY Level Test·Vocab Test·Grammar Test·Basic Test) 새로 만들고 기존 칸 이름은 '학습 기록', 저장 배치 mv_layouts('front')도 같게 고침, 자료 수 grammar-test(stats.js v9) · 0c83a9c

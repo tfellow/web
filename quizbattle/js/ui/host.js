@@ -62,15 +62,17 @@ export async function resume(navigate){
  }
  await attach();return true
 }
-// 방향키·프리젠터(→ ↓ PageDown 스페이스 Enter)로 '다음' 버튼 누르기. 문제 푸는 중·시상식에서는 눌러도 넘어가지 않아요.
-let keysOn=false
+// 방향키·프리젠터(→ ↓ PageDown 스페이스 Enter)로 게임 시작·다음·게임 마치기 버튼 누르기.
+// 문제 푸는 중에는 넘어가지 않고, 시상식은 1~3위가 다 올라온 뒤(5초)부터 마칠 수 있어요.
+let keysOn=false,podiumAt=0
 function keys(){
  if(keysOn)return;keysOn=true
  addEventListener('keydown',e=>{
    if(!g||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
    if(!['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key))return
    if(document.querySelector('dialog[open]')||e.target.closest?.('input,select,textarea'))return
-   const b=$('#next');if(!b)return
+   const b=$('#next')||$('#go')||$('#end');if(!b)return
+   if(b.id==='end'&&Date.now()-podiumAt<5000)return
    e.preventDefault();b.click()
  })
 }
@@ -284,7 +286,7 @@ async function board(){
  advance(proceed)
 }
 async function awards(){
- clear();g.phase='podium';save()
+ clear();g.phase='podium';save();podiumAt=Date.now()
  await broadcast({type:'podium',top10:top(10)})
  podium({g,rows:visible(),frame,name,finish:()=>guard(()=>end())})
 }
