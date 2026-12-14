@@ -179,7 +179,7 @@
         <li>모르는 문제는 찍지 말고 <b>모르겠어요</b>를 눌러요. 그래야 결과가 정확해요.</li>
         <li>끝나면 <b>문법 레벨</b>, <b>주제별 집 그림</b>(어느 층까지 익혔는지), <b>먼저 복습할 단원</b>을 알려 줘요. 단원은 MY Grammar 2.0에서 바로 공부할 수 있어요.</li></ul>
         ${startBox}</section>
-      ${state.mine.length ? `<section class="card"><h2>나의 결과</h2><div class="hist">${state.mine.map((a, i) => `<button class="hrow" data-past="${i}"><span>${esc(day(a.finished_at))}</span><b>${esc(a.label)}</b><span class="note">${a.n_right}/${a.n_items} · ${esc(a.grade_pick || "")}에서 시작</span></button>`).join("")}</div></section>` : ""}
+      ${state.mine.length ? `<section class="card"><h2>나의 결과</h2><div class="hist">${state.mine.map((a, i) => `<button class="hrow" data-past="${i}"><span>${esc(day(a.finished_at))}</span><b>${esc(a.label)}</b><span class="note">${gi(a)} · ${cf(a)} · ${a.n_right}/${a.n_items} · ${esc(a.grade_pick || "")}에서 시작</span></button>`).join("")}</div></section>` : ""}
       <section class="card others"><h2>다른 레벨 테스트도 해 봐요</h2><div class="olinks">
         <a href="../level/"><b>MY Level Test</b><span>읽기·종합 레벨 (CEFR·Lexile)</span></a>
         <a href="../vocab/"><b>MY Vocab Test</b><span>어휘 레벨 (어휘량)</span></a>
@@ -228,13 +228,17 @@
   }
 
   /* ---------- 결과 화면 (방금 본 시험·지난 시험·교사 화면 공통) ---------- */
+  const gi = a => a && a.theta != null && a.theta !== "" ? G.gIndex(+a.theta) + "G" : "";
+  const cf = a => a && a.theta != null && a.theta !== "" ? G.cefrOf(+a.theta) : "";
   function resultHTML(a, opt = {}) {
     const lv = G.levelOf(+a.theta), rows = G.houseRows(a.result), recIds = (a.result && a.result.rec) || [];
     const resp = Array.isArray(a.responses) ? a.responses : [], wrong = resp.filter(r => !r.u && G.itemById.has(r.id));
     const cell = c => `<td class="${c.st}">${G.FLOORS[c.f]}</td>`;
     return `<section class="card res"><div class="note">${opt.who ? esc(opt.who) + " · " : ""}${esc(day(a.finished_at))} · ${esc(a.grade_pick || "")}에서 시작</div>
         <div class="note">나의 문법 레벨</div><div class="big">${esc(a.label || lv.label)}</div>${lv.sub ? `<div>${esc(lv.sub)}</div>` : ""}
+        <div class="gscore"><span><small>문법 지수</small><b>${gi(a)}</b></span><span><small>CEFR</small><b>${cf(a)}</b></span></div>
         <p>${a.n_items}문항 중 <b>${a.n_right}개</b> 맞혔어요. 문제마다 난이도가 달라서 맞힌 개수보다 <b>어떤 난이도까지 맞혔는지</b>로 레벨을 정해요. 30문항 검사라 앞뒤 한 단계(예: 중2 중~중2 상) 정도 차이는 있을 수 있어요.</p>
+        <p class="note">문법 지수는 100G~900G 점수예요. 500G가 중3 시작 무렵이고, 높을수록 잘해요. CEFR은 내 층이 다루는 문법 범위를 국제 기준(A1~C2)에 맞춘 참고 수준이에요.</p>
         ${opt.note ? `<p class="box">${esc(opt.note)}</p>` : ""}${opt.actions || ""}</section>
       <section class="card"><h2>주제별 집 그림</h2><p class="note">칸 하나가 그 주제의 한 층(학년)이에요. 주제마다 1~2문항으로 본 추정이라 참고용이에요.</p>
         <div class="legend"><span><i class="ok"></i>익혔어요</span><span><i class="mid"></i>거의 다 왔어요</span><span><i class="no"></i>아직이에요</span></div>
@@ -331,15 +335,15 @@
       const n = x.last && nextAllowedAt(x.email, x.last.finished_at);
       return `<tr><td>${esc(x.sid)}</td><td><button class="link" data-st="${esc(x.email)}">${esc(x.name || x.email)}</button></td>
         <td>${x.last ? `<b>${esc(x.last.label)}</b>` : '<span class="note">미응시</span>'}</td><td class="num">${x.last ? `${x.last.n_right}/${x.last.n_items}` : ""}</td>
-        <td class="num">${x.last ? x.last.theta : ""}</td><td class="num">${x.list.length || ""}</td><td>${x.last ? esc(day(x.last.finished_at)) : ""}</td>
+        <td class="num">${x.last ? gi(x.last) : ""}</td><td>${x.last ? cf(x.last) : ""}</td><td class="num">${x.list.length || ""}</td><td>${x.last ? esc(day(x.last.finished_at)) : ""}</td>
         <td>${x.last ? (n ? `${esc(day(n))} <button class="btn sm ghost" data-unlock="${esc(x.email)}">지금 허용</button>` : "가능") : ""}</td></tr>`;
     }).join("");
     return `<section class="card"><div class="between"><h2>${TS.cls ? TS.cls.replace("-", "학년 ") + "반" : "전체"} · 응시 ${took.length}명${TS.cls ? ` / ${ps.length}명` : ""}</h2>
         <span class="row" style="margin:0"><button class="btn sm ghost" id="t-csv">CSV 내려받기</button>${took.length ? `<button class="btn sm ghost" id="t-unlock-all">${TS.cls ? "이 반" : "모두"} 지금 재응시 허용</button>` : ""}</span></div>
       <div class="dist">${["준비", "중1", "중2", "중3", "고등"].map((nm, f) => `<span><b>${dist[f]}</b>${f ? f + "층 " : ""}${nm}</span>`).join("")}</div>
       <p class="note">최근 결과 기준이에요. 재응시 간격: <b>${esc(daysTxt(state.settings.retake_days))}</b> (설정 탭에서 바꿔요).</p>
-      <div class="scroll"><table><thead><tr><th>학번</th><th>이름</th><th>최근 결과</th><th class="num">맞힌 수</th><th class="num" title="실력 점수(θ): 문제 난이도까지 따져 계산한 점수">실력 점수</th><th class="num">응시</th><th>최근 응시</th><th>다음 응시</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="note">실력 점수(θ)는 맞힌 개수가 아니라 문제 난이도까지 따져 계산한 점수예요. 0이 중3 시작 무렵이고, 높을수록 잘해요. 층 기준: −2.2 이상 1층 · −1.05 이상 2층 · 0 이상 3층 · 1.0 이상 4층 · 2.1 이상 고등 완성.</p>
+      <div class="scroll"><table><thead><tr><th>학번</th><th>이름</th><th>최근 결과</th><th class="num">맞힌 수</th><th class="num" title="문제 난이도까지 따져 계산한 점수 (100G~900G)">문법 지수</th><th>CEFR</th><th class="num">응시</th><th>최근 응시</th><th>다음 응시</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="note"><b>문법 지수</b>는 맞힌 개수가 아니라 문제 난이도까지 따져 계산한 점수예요 (100G~900G, 500G가 중3 시작 무렵). 층 기준: 280G 1층 · 400G 2층 · 500G 3층 · 600G 4층 · 710G 고등 완성. <b>CEFR</b>은 층이 다루는 문법 범위로 맞춘 참고 수준이에요.</p>
       ${ps.length ? "" : `<p class="note">${TS.att.length ? "찾는 학생이 없어요." : "아직 응시한 학생이 없어요."}</p>`}</section>`;
   }
   function tTopics() {
@@ -398,8 +402,8 @@
     const ps = people(), x = ps.find(p => p.email === email) || {email, name: "", list: TS.att.filter(a => low(a.email) === email)};
     const box = $("#t-detail");
     box.innerHTML = `<section class="card"><h2 tabindex="-1">${esc(x.name || x.email)} <span class="note">${esc(x.sid || "")} ${esc(x.email)}</span></h2>
-      ${x.list.length ? `<div class="scroll"><table><thead><tr><th>날짜</th><th>시작 학년</th><th>결과</th><th class="num">맞힌 수</th><th class="num" title="실력 점수(θ): 문제 난이도까지 따져 계산한 점수">실력 점수</th><th class="num">걸린 시간</th><th></th></tr></thead><tbody>
-      ${x.list.map(a => `<tr><td>${esc(day(a.finished_at))}</td><td>${esc(a.grade_pick || "")}</td><td><b>${esc(a.label)}</b></td><td class="num">${a.n_right}/${a.n_items}</td><td class="num">${a.theta}</td><td class="num">${a.duration_sec ? Math.round(a.duration_sec / 60) + "분" : ""}</td>
+      ${x.list.length ? `<div class="scroll"><table><thead><tr><th>날짜</th><th>시작 학년</th><th>결과</th><th class="num">맞힌 수</th><th class="num" title="문제 난이도까지 따져 계산한 점수 (100G~900G)">문법 지수</th><th>CEFR</th><th class="num">걸린 시간</th><th></th></tr></thead><tbody>
+      ${x.list.map(a => `<tr><td>${esc(day(a.finished_at))}</td><td>${esc(a.grade_pick || "")}</td><td><b>${esc(a.label)}</b></td><td class="num">${a.n_right}/${a.n_items}</td><td class="num">${gi(a)}</td><td>${cf(a)}</td><td class="num">${a.duration_sec ? Math.round(a.duration_sec / 60) + "분" : ""}</td>
         <td><button class="btn sm ghost" data-view="${a.id}">결과 보기</button> <button class="btn sm ghost" data-del="${a.id}">지우기</button></td></tr>`).join("")}</tbody></table></div>` : `<p class="note">아직 보지 않았어요.</p>`}
       <div id="t-one"></div></section>`;
     $("h2", box).focus(); box.scrollIntoView({behavior: "smooth"});
@@ -420,8 +424,8 @@
   }
   function csv() {
     const ps = people(), cell = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
-    const head = ["학번", "이름", "이메일", "최근 결과", "맞힌 수", "문항 수", "실력 점수(θ)", "시작 학년", "응시 횟수", "최근 응시"];
-    const lines = ps.map(x => [x.sid, x.name, x.email, x.last ? x.last.label : "미응시", x.last ? x.last.n_right : "", x.last ? x.last.n_items : "", x.last ? x.last.theta : "", x.last ? x.last.grade_pick : "", x.list.length, x.last ? day(x.last.finished_at) : ""]);
+    const head = ["학번", "이름", "이메일", "최근 결과", "맞힌 수", "문항 수", "문법 지수", "CEFR", "θ", "시작 학년", "응시 횟수", "최근 응시"];
+    const lines = ps.map(x => [x.sid, x.name, x.email, x.last ? x.last.label : "미응시", x.last ? x.last.n_right : "", x.last ? x.last.n_items : "", gi(x.last), cf(x.last), x.last ? x.last.theta : "", x.last ? x.last.grade_pick : "", x.list.length, x.last ? day(x.last.finished_at) : ""]);
     const blob = new Blob(["﻿" + [head, ...lines].map(r => r.map(cell).join(",")).join("\n")], {type: "text/csv"});
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `grammar_test_${day(Date.now()).replace(/\./g, "")}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }

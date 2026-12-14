@@ -45,6 +45,7 @@ button,input,select{font:inherit;color:inherit}
 .opt.sel{border-color:var(--brand);background:var(--mark)}
 /* 결과 */
 .res .big{font-size:34px;font-weight:700;color:var(--brand);line-height:1.2}
+.gscore{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}.gscore span{display:flex;align-items:baseline;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:14px}.gscore small{font-size:13px;opacity:.75}.gscore b{font-size:22px}
 :root[data-theme=dark] .res .big{color:var(--lime)}
 .scroll-x{overflow-x:auto}
 .house{width:100%;border-collapse:separate;border-spacing:4px}.house th{text-align:left;font-weight:500;font-size:14px;white-space:nowrap;padding-right:6px}

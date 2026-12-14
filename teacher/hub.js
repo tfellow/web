@@ -912,7 +912,7 @@ function cell(id, email, x) {
       const all = evsOf(email).filter(e => e.a === "gtest");
       if (!all.length) return none;
       const l = all.slice().sort((a, b) => b.t - a.t)[0];
-      return { main: num(l.theta) + 10, on, html: `<span class="m">📐 ${esc(l.label || "")}</span><span class="sub">${l.s}/${l.n}${all.length > 1 ? " · " + all.length + "회" : ""} · ${fmtWhen(l.t)}</span>`, csv: `${l.label || ""} / ${l.s}/${l.n} / ${all.length}회` };
+      return { main: num(l.theta) + 10, on, html: `<span class="m">📐 ${esc(l.label || "")}</span><span class="sub">${gtScore(l.theta)} · ${l.s}/${l.n}${all.length > 1 ? " · " + all.length + "회" : ""} · ${fmtWhen(l.t)}</span>`, csv: `${l.label || ""} / ${gtScore(l.theta)} / ${l.s}/${l.n} / ${all.length}회` };
     }
     case "basic": { // 기초 테스트도 기간과 상관없이 가장 최근 결과를 보여 줘요
       const all = evsOf(email).filter(e => e.a === "basic");
@@ -1103,6 +1103,15 @@ function maybePublish(force) {
   if (!force && state.pub.at && Date.now() - state.pub.at < 10 * 60e3) return;
   clearTimeout(pubT); pubT = setTimeout(publishSummaries, 1500);
 }
+// MY Grammar Test 문법 지수·CEFR (grammartest/engine.js의 gIndex·cefrOf와 같은 계산)
+function gtScore(th) {
+  if (th == null || th === "" || isNaN(+th)) return "";
+  th = +th; const C = [-2.2, -1.05, 0, 1.0, 2.1];
+  const g = Math.max(100, Math.min(900, Math.round((500 + 100 * th) / 10) * 10)) + "G";
+  if (th < C[0]) return g + " · Pre-A1"; if (th >= C[4]) return g + " · B2";
+  const f = th < C[1] ? 1 : th < C[2] ? 2 : th < C[3] ? 3 : 4, k = Math.min(2, Math.floor((th - C[f - 1]) / ((C[f] - C[f - 1]) / 3)));
+  return g + " · " + [null, ["A1", "A1", "A1"], ["A1+", "A2", "A2"], ["A2", "A2", "A2+"], ["B1", "B1", "B1+"]][f][k];
+}
 function studentSummary(p, Mall, Mweek) {
   const x = Mall.get(p.email), w = Mweek.get(p.email), apps = {};
   const items = id => x?.apps[id]?.items || [];
@@ -1134,7 +1143,7 @@ function studentSummary(p, Mall, Mweek) {
   const tf = items("mtf").slice().sort((a, b) => b.t - a.t); if (tf.length) apps.mtf = { n: tf.length, type: tf[0].type, last: tf[0].t };
   const lt = items("level").slice().sort((a, b) => b.t - a.t); if (lt.length) apps.level = { n: lt.length, cefr: lt[0].cefr, sub: lt[0].sub, lex: lt[0].lex, ar: lt[0].ar, vsize: lt[0].vsize, last: lt[0].t };
   const vtx = items("vtest").slice().sort((a, b) => b.t - a.t); if (vtx.length) apps.vtest = { n: vtx.length, size: vtx[0].vsize, cefr: vtx[0].cefr, last: vtx[0].t };
-  const gtx = items("gtest").slice().sort((a, b) => b.t - a.t); if (gtx.length) apps.gtest = { n: gtx.length, label: gtx[0].label, s: gtx[0].s, items: gtx[0].n, last: gtx[0].t };
+  const gtx = items("gtest").slice().sort((a, b) => b.t - a.t); if (gtx.length) apps.gtest = { n: gtx.length, label: gtx[0].label, score: gtScore(gtx[0].theta), s: gtx[0].s, items: gtx[0].n, last: gtx[0].t };
   const bt = items("basic").slice().sort((a, b) => b.t - a.t); if (bt.length) apps.basic = { n: bt.length, level: bt[0].lvl, label: bt[0].label, lex: bt[0].lex, ar: bt[0].ar, last: bt[0].t };
   const bs = state.snap.steps.get(p.email), bsi = items("steps"); if (bs) apps.steps = { passed: bs.passed, tests: bs.tests, start: bs.start, wrong: bs.wrong, tries: bsi.length, avg: bsi.length ? Math.round(avg(bsi.map(e => num(e.p)))) : null, last: bs.last };
   const bb = state.snap.boost.get(p.email), bbi = items("boost"); if (bb) apps.boost = { passed: bb.passed, diag: bb.diag, wrong: bb.wrong, tries: bbi.length, avg: bbi.length ? Math.round(avg(bbi.map(e => num(e.p)))) : null, last: bb.last };
@@ -1361,7 +1370,7 @@ function evValue(ev) {
   if (ev.a === "mtf") return `🧩 ${esc(ev.type || "")}`;
   if (ev.a === "level") return `🧭 ${lvTxt(ev)} · ${lexTxt(ev.lex)}`;
   if (ev.a === "vtest") return `🔠 ${num(ev.vsize).toLocaleString()}단어 · ${esc(ev.cefr || "")}`;
-  if (ev.a === "gtest") return `📐 ${esc(ev.label || "")} · ${ev.s}/${ev.n}`;
+  if (ev.a === "gtest") return `📐 ${esc(ev.label || "")} · ${gtScore(ev.theta)} · ${ev.s}/${ev.n}`;
   if (ev.a === "basic") return `🌱 ${ev.label || ""} · ${lexTxt(ev.lex)}`;
   if (ev.a === "boost") return `🌿 ${ev.s}/10${ev.s >= 8 ? " 통과" : ""}`;
   if (ev.a === "grammar2") return ev.k === "test" ? `🏠 ${esc(ev.label || "")} · ${ev.s}/${ev.n}` : `🏠 ${ev.s}점${ev.s >= 70 ? " 통과" : ""}`;

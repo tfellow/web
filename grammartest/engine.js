@@ -33,6 +33,16 @@
     const k = Math.min(2, Math.floor((th - lo) / ((hi - lo) / 3)));
     return {floor: f, label: `${f}층 ${FLOORS[f]} ${["하", "중", "상"][k]}`, sub: ""};
   }
+  // 문법 지수: θ를 100G~900G로 옮긴 점수 (500G = 중3 시작 무렵, 층 경계 280·400·500·600·710G)
+  const gIndex = th => Math.max(100, Math.min(900, Math.round((500 + 100 * th) / 10) * 10));
+  // CEFR 참고 수준: 층(중1~고등)이 다루는 문법 범위를 English Grammar Profile 레벨에 맞춘 것
+  function cefrOf(th) {
+    if (th < CUTS[0]) return "Pre-A1";
+    if (th >= CUTS[4]) return "B2";
+    const f = th < CUTS[1] ? 1 : th < CUTS[2] ? 2 : th < CUTS[3] ? 3 : 4, lo = CUTS[f - 1], hi = CUTS[f];
+    const k = Math.min(2, Math.floor((th - lo) / ((hi - lo) / 3)));
+    return [null, ["A1", "A1", "A1"], ["A1+", "A2", "A2"], ["A2", "A2", "A2+"], ["B1", "B1", "B1+"]][f][k];
+  }
   const status = (tt, f) => tt >= FB[f] + 0.31 ? "ok" : tt >= FB[f] - 0.3 ? "mid" : "no";
 
   /* 단원·문항 */
@@ -118,5 +128,5 @@
   }
 
   window.GT = {N_ITEMS, FAST_MS, GRADES, FLOORS, TOPICS, units, unitById, bank, itemById,
-    newRun, next, answer, finish, estimate, levelOf, houseRows, status, _sim: {P, eap, FB}};
+    newRun, next, answer, finish, estimate, levelOf, gIndex, cefrOf, houseRows, status, _sim: {P, eap, FB}};
 })();
