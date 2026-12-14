@@ -7,7 +7,7 @@ const {player}=api
 const me=await login(false)
 let avatar=sessionStorage.qb_avatar||avatars[(me?.studentNum||1)-1],game,off,team,last,clock,poll,sfx=sessionStorage.qb_fx==='1',current
 audio.configure({music:false,sfx})
-let joining
+let joining,asked
 const pin=new URLSearchParams(location.search).get('pin')||sessionStorage.qb_pin
 if(me){history.replaceState({},'',location.pathname);if(pin)await join(pin);else home()}
 function home(){
@@ -71,12 +71,17 @@ function receive(m){
    stage(`<div class="portrait">${team?.avatar||avatar}</div><h2>${m.qIndex+1} / ${m.total}</h2><h1>${m.type==='discuss'?'팀과 상의해요':'준비하세요!'}</h1><p>${hearts()}</p>`);break
  case 'question':{
    if(m.submitted){waiting();break}
-   ask(m.q,`${m.qIndex+1}번 ${hearts()}`,async answer=>{
-     const r=await player.answer(game.gameId,m.qIndex,answer)
-     if(current!==m)return
+   const key=game.gameId+':'+m.qIndex
+   if(asked!==key||!$('.answering')){
+    asked=key
+    const view=personal(m.q,m.qIndex)
+    ask(view.q,`${m.qIndex+1}번 ${hearts()}`,async answer=>{
+     const r=await player.answer(game.gameId,m.qIndex,view.back(answer))
+     if(current?.type!=='question'||current.qIndex!==m.qIndex)return
      if(r.late)stage('<h1>시간이 끝났어요</h1>')
      else{audio.sound('submit');waiting()}
-   })
+    })
+   }
    const update=()=>{const el=$('#timer');if(!el)return
      if(!tick(el,m.endsAt-Date.now(),m.q.timeLimit)){clearInterval(clock);stage('<h1>채점 중이에요</h1>')}
    }
@@ -90,6 +95,17 @@ function receive(m){
  case 'end':finish(true);break
  case 'kicked':home();toast('대기실에서 나왔어요.');break
  }
+}
+// 옆 친구 화면을 보고 따라 하지 못하게: 학생마다(이름·게임·문제로 정해지는) 다른 순서로 보기를 보여 주고, 답은 원래 번호로 바꿔 보내요.
+function personal(q,i){
+ const same={q,back:a=>a}
+ if(!q.mixEach)return same
+ let h=2166136261
+ for(const c of me.email+'|'+game.gameId+'|'+i){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}
+ const rnd=()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}
+ const mix=list=>{for(let k=list.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[list[k],list[j]]=[list[j],list[k]]}return list}
+ if(q.options&&q.type!=='truefalse'){const order=mix(q.options.map((_,k)=>k));return {q:{...q,options:order.map(k=>q.options[k])},back:a=>Number.isInteger(a)?order[a]:a}}
+ return same
 }
 function waiting(){clearInterval(clock);stage(`<div class="portrait">${avatar}</div><h1>답했어요!</h1><h2>다른 친구를 기다려요</h2>`)}
 function result(r,silent=false){

@@ -22,27 +22,38 @@ export function ask(q,label,send,solo=false){
  },'submit')
  if(s)on('input',e=>$('#value').textContent=e.target.value,'input')
  if(items){
+   // 순서 맞추기: 손가락(마우스)으로 끌면 카드가 따라오고, 놓은 자리로 들어가요. 두 카드를 차례로 눌러 바꾸거나 ▲▼로 옮겨도 돼요.
+   const box=$('.puzzle'),color=v=>q.items.indexOf(v)
    let selected=-1
    function draw(){
-     $('.puzzle').innerHTML=items.map((v,i)=>`<button type="button" class="tile c${i} ${selected===i?'selected':''}" data-idx="${i}"><b>${i+1}</b><span>${esc(v)}</span><small>☰</small></button>`).join('')
-     each('[data-idx]',(el,i,e)=>{
-       el.setPointerCapture(e.pointerId);el.classList.add('drag')
-       el.onpointermove=ev=>{
-         const over=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-idx]')
-         $$('[data-idx]').forEach(b=>b.classList.toggle('over',over===b))
-       }
-       el.onpointerup=ev=>{
-         const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-idx]')
-         if(target&&+target.dataset.idx!==i)move(i,+target.dataset.idx)
-         else pick(i)
-       }
-       el.onpointercancel=draw
-     },'pointerdown')
-     each('[data-idx]',(_,i,e)=>{if(!e.detail)pick(i)})
+     box.innerHTML=items.map((v,i)=>`<div class="tile c${color(v)} ${selected===i?'selected':''}" data-idx="${i}"><b>${i+1}</b><span>${esc(v)}</span><span class="arrows"><button type="button" data-step="-1" aria-label="위로" ${i?'':'disabled'}>▲</button><button type="button" data-step="1" aria-label="아래로" ${i<items.length-1?'':'disabled'}>▼</button></span></div>`).join('')
      fit()
    }
-   function move(i,j){items.splice(j,0,items.splice(i,1)[0]);selected=-1;draw()}
-   function pick(i){if(selected<0){selected=i;draw()}else move(selected,i)}
+   function move(i,j){if(i!==j)items.splice(j,0,items.splice(i,1)[0]);selected=-1;draw()}
+   function pick(i){if(selected<0||selected===i){selected=selected===i?-1:i;draw()}else move(selected,i)}
+   box.onclick=e=>{const b=e.target.closest('[data-step]');if(!b)return;const i=+b.closest('[data-idx]').dataset.idx;move(i,Math.max(0,Math.min(items.length-1,i+ +b.dataset.step)))}
+   box.onpointerdown=e=>{
+     const el=e.target.closest('[data-idx]')
+     if(!el||e.target.closest('button')||e.button>0)return
+     e.preventDefault()
+     const from=+el.dataset.idx,rows=[...box.children],tops=rows.map(r=>r.getBoundingClientRect().top),pitch=rows.length>1?tops[1]-tops[0]:1,y0=e.clientY
+     let to=from,moved=false
+     try{el.setPointerCapture(e.pointerId)}catch{}
+     el.classList.add('drag')
+     el.onpointermove=ev=>{
+       const dy=ev.clientY-y0
+       if(Math.abs(dy)>8)moved=true
+       if(!moved)return
+       el.style.transform=`translateY(${dy}px)`
+       to=Math.max(0,Math.min(rows.length-1,from+Math.round(dy/pitch)))
+       rows.forEach((r,k)=>{if(k===from)return;r.style.transform=from<to&&k>from&&k<=to?`translateY(${-pitch}px)`:from>to&&k>=to&&k<from?`translateY(${pitch}px)`:''})
+     }
+     el.onpointerup=el.onpointercancel=ev=>{
+       el.onpointermove=el.onpointerup=el.onpointercancel=null
+       if(!moved)return pick(from)
+       if(ev.type==='pointerup')move(from,to);else draw()
+     }
+   }
    draw()
  }
  fit()

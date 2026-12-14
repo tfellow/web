@@ -9,7 +9,7 @@ export function podium({g,rows,frame,name,finish}){
  <section class="honors">${rows.slice(3,10).map(item).join('')}</section></div>`,
  button('all','전체 순위 보기')+button('end','게임 마치기','primary big'))
  const root=$('.ceremony')
- on('#all',()=>pop('<h2>전체 순위</h2><div class="stack">'+rows.map(item).join('')+(g.teams.length?'<h2>개인 순위</h2>'+g.players.map(item).join(''):'')+'</div>','wide'))
+ on('#all',()=>pop('<h2>전체 순위</h2><div class="ranklist">'+rows.map(item).join('')+'</div>'+(g.teams.length?'<h2>개인 순위</h2><div class="ranklist">'+g.players.map(item).join('')+'</div>':''),'ranking'))
  on('#end',finish)
  rows.slice(0,3).reverse().forEach((p,i)=>{
    setTimeout(()=>{if(root.isConnected)sound('roll')},i*1650)

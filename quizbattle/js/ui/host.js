@@ -62,8 +62,20 @@ export async function resume(navigate){
  }
  await attach();return true
 }
+// 방향키·프리젠터(→ ↓ PageDown 스페이스 Enter)로 '다음' 버튼 누르기. 문제 푸는 중·시상식에서는 눌러도 넘어가지 않아요.
+let keysOn=false
+function keys(){
+ if(keysOn)return;keysOn=true
+ addEventListener('keydown',e=>{
+   if(!g||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
+   if(!['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key))return
+   if(document.querySelector('dialog[open]')||e.target.closest?.('input,select,textarea'))return
+   const b=$('#next');if(!b)return
+   e.preventDefault();b.click()
+ })
+}
 async function attach(){
- document.body.classList.add('playing');audio.configure(g.settings);save()
+ keys();document.body.classList.add('playing');audio.configure(g.settings);save()
  off=await host.subscribe(g.gameId,{onJoin(p){
    let row=g.players.find(v=>v.email===p.email)
    if(row){Object.assign(row,p);save();return}
@@ -79,7 +91,7 @@ async function attach(){
  }})
  if(g.phase==='lobby')lobby()
  else if(g.phase==='countdown')countdown(false)
- else if(g.phase==='discuss')discuss()
+ else if(g.phase==='discuss')open()
  else if(['question','paused'].includes(g.phase))questionScreen()
  else if(g.phase==='reveal')reveal(false)
  else if(g.phase==='leaderboard')board()
@@ -158,21 +170,15 @@ function countdown(advance=true){
  frame(info(),'<div class="ready"><h1>'+info()+'</h1><strong id="digit"></strong></div>')
  let n=3
  const step=()=>{
-   if(n===0){clearInterval(clock);if(g.mode==='team'&&g.settings.discussion)discuss();else open();return}
+   if(n===0){clearInterval(clock);open();return}
    $('#digit').innerHTML='<span>'+n--+'</span>';audio.sound('tick')
  }
  step();clock=setInterval(step,1000)
 }
-function discuss(){
- clear();g.phase='discuss';save()
- broadcast({type:'discuss',qIndex:g.i,total:g.questions.length})
- questionFrame('팀 상의 시간','')
- let n=5;$('#timer').textContent=n
- clock=setInterval(()=>{if(--n)$('#timer').textContent=n;else{clearInterval(clock);open()}},1000)
-}
 async function open(){
  const q={...g.public}
  if(!g.settings.show){q.text='';q.image=null}
+ if(g.settings.mixEach)q.mixEach=true
  await host.startQuestion(g.gameId,g.i,q,q.timeLimit)
  g.phase='question';g.endsAt=Date.now()+q.timeLimit*1000;save();questionScreen()
 }
