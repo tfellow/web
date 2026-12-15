@@ -253,6 +253,30 @@ export const supabaseStore = {
   },
   async saveBook(b) { await q(sb.from('ds_books').upsert({ id: b.id, data: clean(b) })); },
   async deleteBook(id) { await q(sb.from('ds_books').delete().eq('id', id)); },
+  // ----- 영어 어휘 챌린지 (danuhsup/supabase_ds_challenge.sql) -----
+  // 학생은 함수(rpc)로만: 정답은 서버에만 있고, 시각·채점도 서버가 해요. 인터넷이 꼭 필요해서 기기에 쌓아 두지 않아요.
+  chList() { return q(sb.rpc('ds_ch_list')); },
+  chStart(id) { return q(sb.rpc('ds_ch_start', { p_id: id })); },
+  chSave(id, answers) { return q(sb.rpc('ds_ch_save', { p_id: id, p_answers: answers })); },
+  chSubmit(id, answers) { return q(sb.rpc('ds_ch_submit', { p_id: id, p_answers: answers })); },
+  chResult(id) { return q(sb.rpc('ds_ch_result', { p_id: id })); },
+  // 교사용
+  async chAll() {
+    const [list, ent] = await Promise.all([
+      all(() => sb.from('ds_challenges').select('id,title,grade,classes,config,start_at,end_at,status,created_at')),
+      all(() => sb.from('ds_ch_entries').select('id,challenge_id,submitted_at')),
+    ]);
+    return list.map(c => ({ ...c, entries: ent.filter(e => e.challenge_id === c.id).length, done: ent.filter(e => e.challenge_id === c.id && e.submitted_at).length }))
+      .sort((a, b) => Date.parse(b.start_at) - Date.parse(a.start_at));
+  },
+  chGet(id) { return q(sb.from('ds_challenges').select('*').eq('id', id).single()); },
+  async chPut(id, row) {
+    const r = id ? sb.from('ds_challenges').update(row).eq('id', id) : sb.from('ds_challenges').insert(row);
+    return (await q(r.select('id').single())).id;
+  },
+  async chRemove(id) { await q(sb.from('ds_challenges').delete().eq('id', id)); },
+  chAdminResult(id) { return q(sb.rpc('ds_ch_admin_result', { p_id: id })); },
+  async chResetEntry(entryId) { await q(sb.from('ds_ch_entries').delete().eq('id', entryId)); },
   async deleteStudent(uid) {
     // 구글 로그인 계정은 그대로 남아요. 학생이 다시 들어오면 정보 입력부터 다시 해요.
     await q(sb.from('ds_board').delete().eq('id', uid));

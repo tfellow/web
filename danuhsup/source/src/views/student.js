@@ -6,6 +6,7 @@ import { levelOf, todayOf, liveStreak, BADGES, isMastered, isSeen, isDue, BOX_LA
 import { esc, speak, dayKey, dayNum, dayNumToKey, pct, prefs, savePrefs, modal, toast, sample, shuffle, fmtDate, ls } from '../lib/util.js';
 import { startSession, startCards, startMatch, wordCardHTML, QTYPES } from './session.js';
 import { logout, refreshTop } from '../main.js';
+import { homeBanner } from './challenge.js';
 import { mascot, mascotSays } from '../lib/mascot.js';
 import { APP } from '../config.js';
 
@@ -61,6 +62,7 @@ export async function home(main, _, go) {
     ${mascotSays(`<p>${u.grade}학년 ${u.classNo}반 · Lv.${lv.lv} ${esc(lv.title)}</p><h1>${hi}, ${esc(u.name)}님!</h1>`, 'happy', 84)}
   </section>
   ${noticeCard(u)}
+  <div id="chBanner"></div>
   <section class="hero-row">
     <div class="panel streak-panel ${streak ? 'lit' : ''}">
       <div class="flame" aria-hidden="true">🔥</div>
@@ -94,6 +96,7 @@ export async function home(main, _, go) {
   ${recent.length ? `<section class="panel"><div class="sec-h"><b>최근 받은 배지</b><button class="link" id="allB">모두 보기</button></div><div class="badge-row">${recent.map(b => `<div class="bdg on"><span>${b.icon}</span><small>${b.name}</small></div>`).join('')}</div></section>` : ''}
   `;
   say(main);
+  homeBanner(main.querySelector('#chBanner'));
   main.querySelector('#goReview')?.addEventListener('click', () => startSession({ title: '오늘의 복습', words: sample(due, 20), pool: due.length >= 8 ? due : book.words, mode: 'smart', review: true, back: ['home'] }));
   main.querySelector('#goNext').onclick = () => go('lesson', { bookId, n: nextLesson.n });
   main.querySelector('#allB')?.addEventListener('click', () => go('me'));
@@ -151,8 +154,10 @@ export async function learn(main, _, go) {
       <button class="deck" data-deck="fav"><b>⭐ 즐겨찾기</b><span>${favs.length}단어</span></button>
       <button class="deck" data-deck="rand"><b>🎲 랜덤 20</b><span>전체 단원</span></button>
     </section>
+    <button class="cta ch-cta" id="goCh"><span class="cta-ic">🏆</span><span><b>영어 어휘 챌린지</b><small>단어장별 경시대회! 정확하고 빠르게 도전해요</small></span><span class="arr">›</span></button>
     <h3 class="h3">단원 숲길</h3>
     ${forestPath(book, map)}`;
+  main.querySelector('#goCh').onclick = () => go('challenge');
   main.querySelectorAll('[data-book]').forEach(b => b.onclick = () => { ls.set('vocab.book', b.dataset.book); go('learn'); });
   main.querySelectorAll('[data-n]').forEach(b => b.onclick = () => go('lesson', { bookId, n: +b.dataset.n }));
   main.querySelectorAll('[data-deck]').forEach(b => b.onclick = () => {

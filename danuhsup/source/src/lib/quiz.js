@@ -1,5 +1,6 @@
 // 문제 생성기
 import { shuffle, sample } from './util.js';
+import { sameMeaning } from './meaning.js';
 
 export const QTYPES = {
   ko: { name: '뜻 고르기', icon: '🇰🇷', desc: '영어 단어를 보고 알맞은 뜻 고르기' },
@@ -42,7 +43,13 @@ function distractors(w, pool, n, key) {
   const same = shuffle(pool.filter(x => x.id !== w.id && x.pos === w.pos));
   const rest = shuffle(pool.filter(x => x.id !== w.id && x.pos !== w.pos));
   const out = [];
-  for (const x of [...same, ...rest]) { const v = x[key].toLowerCase(); if (!seen.has(v)) { seen.add(v); out.push(x); } if (out.length >= n) break; }
+  // 뜻이 같거나 비슷한 단어(편안한: relaxed, comfortable)는 보기에 함께 넣지 않아요. 단어가 적어 모자랄 때만 글자가 다른 단어로 채워요.
+  for (const strict of [true, false]) for (const x of [...same, ...rest]) {
+    if (out.length >= n) return out;
+    const v = x[key].toLowerCase();
+    if (seen.has(v) || (strict && [w, ...out].some(y => sameMeaning(x, y)))) continue;
+    seen.add(v); out.push(x);
+  }
   return out;
 }
 

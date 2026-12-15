@@ -7,18 +7,20 @@ import { mascot } from './lib/mascot.js';
 import { renderLogin, renderProfileSetup } from './views/login.js';
 import * as student from './views/student.js';
 import * as teacher from './views/teacher.js';
+import { challenge } from './views/challenge.js';
+import { challenges } from './views/challenge-teacher.js';
 
 const root = document.getElementById('app');
 let current = null;
 
 // ---------- 라우터 ----------
 const ROUTES = {
-  home: student.home, learn: student.learn, lesson: student.lesson, rank: student.rank, me: student.me,
-  t_dash: teacher.dash, t_students: teacher.students, t_words: teacher.words, t_tests: teacher.tests, t_books: teacher.books,
+  home: student.home, learn: student.learn, lesson: student.lesson, rank: student.rank, me: student.me, challenge,
+  t_dash: teacher.dash, t_students: teacher.students, t_words: teacher.words, t_tests: teacher.tests, t_books: teacher.books, t_challenge: challenges,
 };
 const TABS = {
   student: [['home', '홈', 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z'], ['learn', '학습', 'M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h6z'], ['rank', '랭킹', 'M8 21V11H3v10zM15 21V4H9v17zM21 21v-7h-5v7z'], ['me', '내 기록', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0z']],
-  teacher: [['t_dash', '대시보드', 'M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z'], ['t_students', '학생별', 'M16 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zM8 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-3 0-7 1.5-7 4.5V20h7m8-7c-3.3 0-8 1.7-8 5v2h16v-2c0-3.3-4.7-5-8-5z'], ['t_words', '단어 분석', 'M4 6h16M4 12h10M4 18h7'], ['t_tests', '테스트', 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9'], ['t_books', '단어장', 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5']],
+  teacher: [['t_dash', '대시보드', 'M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z'], ['t_students', '학생별', 'M16 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zM8 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-3 0-7 1.5-7 4.5V20h7m8-7c-3.3 0-8 1.7-8 5v2h16v-2c0-3.3-4.7-5-8-5z'], ['t_words', '단어 분석', 'M4 6h16M4 12h10M4 18h7'], ['t_tests', '테스트', 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9'], ['t_challenge', '챌린지', 'M7 4h10v5a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 14v4M8 21h8'], ['t_books', '단어장', 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5']],
 };
 
 export function go(name, params = {}) {
@@ -57,7 +59,7 @@ function shell(kind, active) {
       <main id="main" class="main"></main>`;
     root.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
   }
-  root.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.go === active || (active === 'lesson' && b.dataset.go === 'learn')));
+  root.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.go === active || (['lesson', 'challenge'].includes(active) && b.dataset.go === 'learn')));
   refreshTop();
 }
 export function refreshTop() {

@@ -545,3 +545,42 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .row-inline.wrap { flex-wrap: wrap; }
 .file input { padding: 8px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- 영어 어휘 챌린지 ---------- */
+#chBanner:empty { display: none; }
+.cta.ch-cta { --b: var(--hl-d); background: var(--hl-soft); border-color: var(--hl); border-bottom-color: var(--hl-d); color: var(--ink); width: 100%; }
+.cta.ch-cta small, .cta.ch-cta .arr { color: var(--ink-2); }
+.ch-list { display: flex; flex-direction: column; gap: 14px; }
+.ch-card { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.ch-card.open { border-color: var(--leaf); } .ch-card .btn.big { margin-top: 4px; }
+.ch-mine { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; font-weight: 800; } .ch-mine b { font-size: 1.5rem; color: var(--leaf-d); }
+.ch-rules { margin: 12px 0 18px; padding-left: 20px; display: grid; gap: 8px; font-weight: 600; }
+.ch-run .timer { min-width: 4.6em; text-align: right; } .ch-run .q { flex: none; }
+.ch-run .big-word { overflow-wrap: anywhere; } .ch-hint { font-size: 1.2rem; color: var(--sky-d); letter-spacing: 0; }
+.ch-run #left { font-variant-numeric: tabular-nums; } .ch-run #left.crit { color: var(--crit); }
+.ch-nav { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 10px; margin-top: auto; } .ch-nav .btn { padding: 10px 6px; min-height: 52px; }
+/* 화면 자판: 손가락으로 쓰는 기기에서만 (휴대폰 자판의 추천 단어가 철자를 알려 주지 않게) */
+.ch-kb { display: none; flex-direction: column; gap: 7px; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+@media (pointer: coarse) { .ch-kb { display: flex; } }
+.ch-kb > div { display: flex; gap: 5px; justify-content: center; }
+.ch-kb button { flex: 1 1 0; max-width: 62px; min-width: 0; min-height: 48px; padding: 0; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 10px; background: var(--surface); color: var(--ink); font: 800 1.15rem var(--f-ui); touch-action: manipulation; }
+.ch-kb button:active { background: var(--sky-soft); } .ch-kb .wide { flex-grow: 1.4; max-width: 84px; } .ch-kb .space { max-width: 320px; font-size: .95rem; }
+.ch-kb.up button { text-transform: uppercase; } .ch-kb.up [data-k="shift"] { background: var(--sky-soft); border-color: var(--sky); }
+.res-stats.ch-res { grid-template-columns: repeat(3, 1fr); } .res-stats.ch-res b { font-size: 1.1rem; }
+.ch-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 8px; margin: 14px 0; }
+.ch-map button { min-height: 48px; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 800; color: var(--ink-3); cursor: pointer; }
+.ch-map .on { background: var(--leaf); border-color: var(--leaf-d); color: #fff; } .ch-map .cur { outline: 3px solid var(--sky); outline-offset: 1px; }
+.ch-review { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; } .ch-review li { padding: 10px 14px; border-radius: 14px; background: var(--good-soft); overflow-wrap: anywhere; } .ch-review li.bad { background: var(--crit-soft); }
+/* 교사: 챌린지 만들기 */
+.ch-form { display: flex; flex-direction: column; gap: 16px; } .ch-form .panel { display: flex; flex-direction: column; gap: 10px; } .ch-form .panel[hidden] { display: none; }
+.lbl2 { font-weight: 800; margin: 6px 0; } p.warn { color: var(--warn); font-weight: 800; } b.good { color: var(--good); }
+.ch-form label.ch-check { display: flex; flex-direction: row; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; } .ch-form .ch-check input { width: 24px; height: 24px; min-height: 0; flex: none; accent-color: var(--leaf); }
+#bks { display: grid; gap: 6px; } .ch-book { border: 2px solid var(--line); border-radius: 16px; padding: 4px 14px; } .ch-book:has(input:checked) { border-color: var(--leaf); background: var(--forest-soft); }
+.ch-les:not(:empty) { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0 10px; } .chip-btn.sm { min-height: 38px; min-width: 42px; padding: 3px 10px; font-size: .84rem; }
+.ch-num { display: grid; grid-template-columns: 1fr auto 70px; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 2px dashed var(--line); } .ch-num small { display: block; }
+.ch-num.over .ch-max { color: var(--crit); font-weight: 900; }
+.ch-step { display: flex; gap: 4px; } .ch-step button { width: 42px; height: 44px; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 1.2rem; font-weight: 900; color: var(--ink); cursor: pointer; } .ch-form .ch-step input { width: 62px; min-height: 44px; padding: 4px; text-align: center; font-weight: 900; }
+.ch-prev { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: q; display: grid; gap: 4px; } .ch-prev li { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); counter-increment: q; } .ch-prev li::before { content: counter(q); min-width: 1.6em; font-weight: 900; color: var(--ink-3); }
+.ch-prev li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; } .ch-prev li > .btn { flex: none; } .ch-prev code { letter-spacing: .12em; }
+.ch-save { justify-content: flex-end; }
+@media (max-width: 480px) { .ch-num { grid-template-columns: 1fr auto; } .ch-num .ch-max { grid-column: 2; text-align: center; margin-top: -6px; } .ch-kb { gap: 6px; margin: 0 -8px; } .ch-kb > div { gap: 4px; } .res-stats.ch-res { grid-template-columns: 1fr; } }
