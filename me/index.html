@@ -116,6 +116,7 @@ const APPS = [
   { id: "escape", name: "MY Lesson Escape", icon: "🗝️", url: "../escape/" },
   { id: "cexam", name: "MY Computer Exam", icon: "💻", url: "../computerexam/" },
   { id: "history", name: "MY History Museum", icon: "🏛️", url: "../history/" },
+  { id: "hexam", name: "MY History Exam", icon: "📜", url: "../historyexam/" },
   { id: "myarcade", name: "MY English Arcade", icon: "🎮", url: "../my-english-arcade/" },
   { id: "wordrush", name: "MY Word Rush", icon: "🏁", url: "../wordrush/" },
   { id: "warcade", name: "MY Word Arcade", icon: "🕹️", url: "../wordarcade/" },
@@ -225,6 +226,7 @@ function show(d, email, updated) {
     appCard("lessonlab", A.lessonlab ? `🧪 푼 세트 ${A.lessonlab.sets}개 · ⭐${A.lessonlab.stars}` : "", [A.lessonlab && A.lessonlab.tries ? `풀이 ${A.lessonlab.tries}번${A.lessonlab.avg != null ? " · 평균 " + A.lessonlab.avg + "점" : ""}` : "", A.lessonlab && A.lessonlab.wrong ? `📒 남은 오답 ${A.lessonlab.wrong}문항` : ""]),
     appCard("escape", A.escape ? `🗝️ 탈출한 단원·난이도 ${A.escape.done}개 · ⭐${A.escape.stars}` : "", [A.escape && A.escape.tries ? `이번 기간 탈출 ${A.escape.tries}번` : "", A.escape && A.escape.acc != null ? `방 문제 정답률 ${A.escape.acc}%` : ""]),
     appCard("cexam", A.cexam ? (A.cexam.exams ? `💻 모의고사 최고 ${A.cexam.best}점` : `💻 문제 풀이 ${A.cexam.n}번`) : "", [A.cexam && A.cexam.exams ? `모의고사 ${A.cexam.exams}번 · 합격선 넘음 ${A.cexam.pass}번` : "", A.cexam && A.cexam.q ? `푼 문제 ${A.cexam.q}개 · 정답률 ${A.cexam.acc}%` : ""]),
+    appCard("hexam", A.hexam ? `${A.hexam.n}문제` : "", [A.hexam ? `정답률 ${A.hexam.acc}%` : "", A.hexam && A.hexam.best != null ? `실전 최고 ${A.hexam.lv === "b" ? "기본" : "심화"} ${A.hexam.best}점${A.hexam.grade ? ` · ${A.hexam.grade}급` : ""}` : "", A.hexam && A.hexam.exams > 1 ? `실전 ${A.hexam.exams}번` : ""]),
     appCard("history", A.history ? `🏛️ ${A.history.n}실` : "", [A.history && A.history.avg != null ? `퀴즈 평균 ${A.history.avg}%` : "", A.history && (A.history.puzzles || A.history.mastered) ? `퍼즐 ${A.history.puzzles}개 · 카드 ${A.history.mastered}장 익힘` : ""]),
     appCard("puzzle", A.puzzle ? `⭐ 별 ${A.puzzle.stars}개` : "", [A.puzzle && A.puzzle.solved ? `맞힌 퍼즐 ${A.puzzle.solved}개` : "", A.puzzle && A.puzzle.n ? `퍼즐 ${A.puzzle.n}문제 · 정답률 ${A.puzzle.acc}%` : ""]),
     appCard("mtf", A.mtf ? `🧩 ${A.mtf.type}` : "", [A.mtf && A.mtf.n > 1 ? `성격유형 탐험 ${A.mtf.n}번` : ""]),
@@ -261,7 +263,7 @@ function demoData() {
 }
 start();
 </script>
-<script src="../assets/my-apps.js?v=20" defer></script>
+<script src="../assets/my-apps.js?v=21" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

@@ -49,7 +49,8 @@
     ["quiz/", "👑", "Quiz Queens", "룰렛 상식 퀴즈"],
     ["korvocab/", "🌲", "MY Korean Vocab Test", "말숲 · 한국어 어휘 테스트"],
     ["computerexam/", "💻", "MY Computer Exam", "컴활 2급 필기"],
-    ["history/", "🏛️", "MY History Museum", "역사 교과서 박물관"]
+    ["history/", "🏛️", "MY History Museum", "역사 교과서 박물관"],
+    ["historyexam/", "📜", "MY History Exam", "한국사능력검정 대비"]
   ];
 
   var hideRe = null;

@@ -1,0 +1,72 @@
+{
+  "year": 2027,
+  "officialUrl": "https://www.historyexam.go.kr/",
+  "siteRenewalNotice": {
+    "showUntil": "2027-01-10",
+    "closeDate": "2026-12-21",
+    "openDate": "2026-12-28",
+    "message": "국사편찬위원회 한국사능력검정시험 공식 누리집이 2026년 12월 21일 종료되고, 2026년 12월 28일 새 누리집으로 개통될 예정이에요."
+  },
+  "registrationHours": "접수 첫날 10:00 ~ 마지막 날 17:00",
+  "examTime": {
+    "orientation": "10:00 입실 및 오리엔테이션",
+    "start": "10:30 시험 시작",
+    "endAdvanced": "11:50 종료 (80분)",
+    "endBasic": "11:40 종료 (70분)"
+  },
+  "fees": {
+    "a": 27000,
+    "b": 22000
+  },
+  "supplies": {
+    "required": ["수험표", "규정 신분증"],
+    "note": "개인 필기구는 반입할 수 없어요. 컴퓨터용 수성 사인펜과 수정테이프는 시험장에서 제공해요."
+  },
+  "rounds": [
+    {
+      "round": 82,
+      "date": "2027-02-13",
+      "weekday": "토",
+      "levels": ["a"],
+      "levelLabel": "심화",
+      "regStart": "2027-01-12",
+      "regEnd": "2027-01-19"
+    },
+    {
+      "round": 83,
+      "date": "2027-05-23",
+      "weekday": "일",
+      "levels": ["a", "b"],
+      "levelLabel": "기본·심화",
+      "regStart": "2027-04-20",
+      "regEnd": "2027-04-27"
+    },
+    {
+      "round": 84,
+      "date": "2027-08-07",
+      "weekday": "토",
+      "levels": ["a", "b"],
+      "levelLabel": "기본·심화",
+      "regStart": "2027-07-06",
+      "regEnd": "2027-07-13"
+    },
+    {
+      "round": 85,
+      "date": "2027-10-16",
+      "weekday": "토",
+      "levels": ["a"],
+      "levelLabel": "심화",
+      "regStart": "2027-09-06",
+      "regEnd": "2027-09-13"
+    },
+    {
+      "round": 86,
+      "date": "2027-11-27",
+      "weekday": "토",
+      "levels": ["a"],
+      "levelLabel": "심화",
+      "regStart": "2027-11-02",
+      "regEnd": "2027-11-09"
+    }
+  ]
+}

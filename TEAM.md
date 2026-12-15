@@ -32,6 +32,7 @@
 | `vocab/` | MY Vocab Test | Codex (문항 은행·적응형 엔진·화면) | Codex · 로그인/DB(`js/api.js`, `supabase_vt.sql`)는 Claude |
 | `korvocab/` | MY Korean Vocab Test (말숲, 한국어 어휘 레벨 테스트) | Codex (문항 200개·채점 엔진·학생 화면·그림, 작업 폴더 `★ChatGPT★/영어 문장 게임/말숲`) | Codex · 로그인/DB/교사 화면·통계(`account.js`, `teacher.js`, `teacher.css`, `supabase_kv.sql`)는 Claude |
 | `computerexam/` | MY Computer Exam (컴활 2급 필기) | Claude (화면·로그인·DB `supabase_ce.sql`), 문항 초안은 Codex (작업 폴더 `★Claude★/컴퓨터활용능력/work`) | Claude |
+| `historyexam/` | MY History Exam (한국사능력검정 대비: 안내·핵심 정리·외우기·기출 풀이, 표 kh_*) | Antigravity (화면·학습 글·해설) + Claude (기출 자료·검수·로그인·DB `supabase_kh.sql`) | Claude · 기출문제 글·그림은 저작권 때문에 저장소에 올리지 않고 Supabase(비공개)에만 둬요. 작업 폴더 `★Claude★/한국사능력검정` |
 | `textbook/` | 교과서 수업실 | ChatGPT | ChatGPT |
 | `wordrush/` | MY Word Rush | Antigravity | Antigravity |
 | `writing1/` | MY Writing Tutor (영작문) | Antigravity | Antigravity |

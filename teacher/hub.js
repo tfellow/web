@@ -47,6 +47,7 @@ const APPS = [
   { id: "escape", name: "교과서 방탈출", icon: "🗝️", src: "sb", url: "../escape/" },
   { id: "cexam", name: "컴활 필기", icon: "💻", src: "sb", url: "../computerexam/" },
   { id: "history", name: "역사 박물관", icon: "🏛️", src: "sb", url: "../history/" },
+  { id: "hexam", name: "한국사 시험", icon: "📜", src: "sb", url: "../historyexam/" },
   { id: "myarcade", name: "English Arcade", icon: "🎮", src: "sb", url: "../my-english-arcade/" },
   { id: "wordrush", name: "Word Rush", icon: "🏁", src: "sb", url: "../wordrush/" },
   { id: "warcade", name: "Word Arcade", icon: "🕹️", src: "sb", url: "../wordarcade/" },
@@ -256,7 +257,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "cexam", "history", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -327,6 +328,11 @@ async function sbLoad() {
     const rows = await sbAll(() => c.from("vt_results").select("email,size,cefr,created_at"));
     rows.forEach(a => addEvent({ e: a.email, a: "vtest", t: toMs(a.created_at), k: "test", title: "어휘 레벨 테스트", vsize: a.size, cefr: a.cefr }));
   } catch (e) { if (!/vt_results|schema cache|does not exist|42P01|PGRST205/i.test((e.message || "") + (e.code || ""))) warn("어휘 테스트", e); }
+
+  try { // MY History Exam (한국사능력검정 대비) — 표가 아직 없으면 조용히 넘어가요
+    const rows = await sbAll(() => c.from("kh_attempts").select("email,created_at,mode,paper,level,score,grade,correct,total"));
+    rows.forEach(a => addEvent({ e: a.email, a: "hexam", t: toMs(a.created_at), k: a.mode, title: a.mode === "exam" ? `제${parseInt(a.paper)}회 ${a.level === "b" ? "기본" : "심화"} 실전` : "기출 연습", score: a.score, grade: a.grade, lv: a.level, s: num(a.correct), n: num(a.total), p: pct(num(a.correct), num(a.total)) }));
+  } catch (e) { if (!/kh_attempts|schema cache|does not exist|42P01|PGRST205/i.test((e.message || "") + (e.code || ""))) warn("한국사 시험", e); }
 
   try { // MY Grammar Test (문법 레벨 테스트) — 표가 아직 없으면 조용히 넘어가요
     const rows = await sbAll(() => c.from("gt_attempts").select("email,finished_at,label,floor,theta,n_right,n_items"));
@@ -944,6 +950,13 @@ function cell(id, email, x) {
       const l = all.slice().sort((a, b) => b.t - a.t)[0];
       return { main: l.lex ?? 0, on, html: `<span class="m">${lvTxt(l)}</span><span class="sub">${lexTxt(l.lex)} · 단어 ${num(l.vsize).toLocaleString()}${all.length > 1 ? " · " + all.length + "회" : ""}</span>`, csv: `${lvTxt(l)} / ${lexTxt(l.lex)} / AR ${l.ar ?? ""} / 단어 ${l.vsize ?? ""}` };
     }
+    case "hexam": { // 푼 문제·정답률은 고른 기간, 최고 점수는 누적
+      const all = evsOf(email).filter(e => e.a === "hexam");
+      if (!all.length) return none;
+      const b = heBest(all), u = s ? s.items : [], n = u.reduce((t, e) => t + e.n, 0), ok = u.reduce((t, e) => t + e.s, 0);
+      const best = b ? `${b.lv === "b" ? "기본" : "심화"} ${b.score}점${b.grade ? " · " + b.grade + "급" : ""}` : "";
+      return { main: n, on, html: `<span class="m">📜 ${n}문제${n ? " · " + pct(ok, n) + "%" : ""}</span><span class="sub">${best ? "최고 " + best : "실전 기록 없음"}</span>`, csv: `${n}문제 / 정답률 ${n ? pct(ok, n) + "%" : ""} / 최고 ${best}` };
+    }
     case "vtest": { // 어휘 테스트도 기간과 상관없이 가장 최근 결과
       const all = evsOf(email).filter(e => e.a === "vtest");
       if (!all.length) return none;
@@ -1157,6 +1170,8 @@ const ceSum = l => { const x = l.filter(e => e.mode === "exam"), q = l.reduce((t
 // MY Korean Vocab Test 레벨 이름 (korvocab/engine.js의 label과 같아요)
 const kvLabel = l => `Lv.${l} ${["씨앗", "새싹", "묘목", "나무", "숲"][Math.floor((l - 1) / 4)] || ""} ${["Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ"][(l - 1) % 4] || ""}`;
 // MY Grammar Test 문법 지수·CEFR (grammartest/engine.js의 gIndex·cefrOf와 같은 계산)
+// 한국사 시험: 실전 모드 최고 점수 (같으면 최근)
+const heBest = list => list.filter(e => e.k === "exam").sort((a, b) => num(b.score) - num(a.score) || b.t - a.t)[0] || null;
 function gtScore(th) {
   if (th == null || th === "" || isNaN(+th)) return "";
   th = +th; const C = [-2.2, -1.05, 0, 1.0, 2.1];
@@ -1195,6 +1210,7 @@ function studentSummary(p, Mall, Mweek) {
   if (pz || pzi.length) apps.puzzle = { n: pzi.length, acc: pzi.length ? pct(pzi.reduce((t, e) => t + num(e.s), 0), pzi.length) : null, stars: pz ? pz.stars : 0, solved: pz ? pz.solved : pzi.filter(e => e.s).length, last: Math.max(pz ? pz.last : 0, last("puzzle")) };
   const tf = items("mtf").slice().sort((a, b) => b.t - a.t); if (tf.length) apps.mtf = { n: tf.length, type: tf[0].type, last: tf[0].t };
   const lt = items("level").slice().sort((a, b) => b.t - a.t); if (lt.length) apps.level = { n: lt.length, cefr: lt[0].cefr, sub: lt[0].sub, lex: lt[0].lex, ar: lt[0].ar, vsize: lt[0].vsize, last: lt[0].t };
+  const hx = items("hexam"); if (hx.length) { const b = heBest(hx), n = hx.reduce((t, e) => t + e.n, 0); apps.hexam = { n, acc: pct(hx.reduce((t, e) => t + e.s, 0), n), exams: hx.filter(e => e.k === "exam").length, best: b ? b.score : null, grade: b ? b.grade : null, lv: b ? b.lv : null, last: last("hexam") }; }
   const vtx = items("vtest").slice().sort((a, b) => b.t - a.t); if (vtx.length) apps.vtest = { n: vtx.length, size: vtx[0].vsize, cefr: vtx[0].cefr, last: vtx[0].t };
   const gtx = items("gtest").slice().sort((a, b) => b.t - a.t); if (gtx.length) apps.gtest = { n: gtx.length, label: gtx[0].label, score: gtScore(gtx[0].theta), s: gtx[0].s, items: gtx[0].n, last: gtx[0].t };
   const kvx = items("kvtest").slice().sort((a, b) => b.t - a.t); if (kvx.length) apps.kvtest = { n: kvx.length, level: kvx[0].lvl, label: kvLabel(kvx[0].lvl), s: kvx[0].s, items: kvx[0].n, last: kvx[0].t };
@@ -1284,7 +1300,7 @@ function renderConn() {
   });
   box.querySelectorAll("[data-out]").forEach(b => b.onclick = async () => {
     const id = b.dataset.out;
-    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "cexam", "history", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]); renderConn(); render(); }
+    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]); renderConn(); render(); }
     else fbSignOut(id);
   });
 }
@@ -1426,6 +1442,7 @@ function evValue(ev) {
   if (ev.a === "puzzle") return ev.s ? "🔬 정답" : "🔬 오답";
   if (ev.a === "mtf") return `🧩 ${esc(ev.type || "")}`;
   if (ev.a === "level") return `🧭 ${lvTxt(ev)} · ${lexTxt(ev.lex)}`;
+  if (ev.a === "hexam") return ev.k === "exam" ? `📜 ${ev.score}점${ev.grade ? " · " + ev.grade + "급" : ""}` : `📜 ${ev.s}/${ev.n}`;
   if (ev.a === "vtest") return `🔠 ${num(ev.vsize).toLocaleString()}단어 · ${esc(ev.cefr || "")}`;
   if (ev.a === "gtest") return `📐 ${esc(ev.label || "")} · ${gtScore(ev.theta)} · ${ev.s}/${ev.n}`;
   if (ev.a === "kvtest") return `🌲 ${kvLabel(ev.lvl)} · ${ev.s}/${ev.n}`;

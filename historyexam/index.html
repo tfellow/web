@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-font="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MY History Exam · 한국사능력검정 대비</title>
+  <meta name="description" content="처음 공부하는 중학생과 어른을 위한 한국사능력검정시험 학습·기출풀이 웹앱 MY History Exam">
+  <link rel="icon" href="../assets/myeverse/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/app.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 바로 가기</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand-cluster">
+        <a class="brand-myeverse" href="../myeverse/" aria-label="MYeVerse 홈으로 이동">
+          <img src="../assets/myeverse/logo.svg" alt="MYeVerse" width="102" height="26" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+          <span class="brand-myeverse-fallback" hidden>MYeVerse</span>
+        </a>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <a class="brand-app" href="#/home">
+          <span class="brand-title">MY History Exam</span>
+          <span class="brand-sub">한국사능력검정 대비</span>
+        </a>
+      </div>
+
+      <nav class="top-nav" aria-label="주요 메뉴">
+        <a href="#/home" data-nav="home">홈</a>
+        <a href="#/info" data-nav="info">시험 안내</a>
+        <a href="#/learn" data-nav="learn">핵심 정리</a>
+        <a href="#/freq" data-nav="freq">자주 나오는 것</a>
+        <a href="#/memo" data-nav="memo">외우기</a>
+        <a href="#/exam" data-nav="exam">기출문제</a>
+        <a href="#/wrong" data-nav="wrong">오답 노트</a>
+        <a href="#/me" data-nav="me">나의 기록</a>
+        <a href="#/teacher" data-nav="teacher" id="nav-teacher-top" hidden>교사 화면</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="icon-pill" id="btn-font-toggle" aria-label="글자 크기 보통/크게 전환" title="글자 크기 조절">
+          <span class="font-badge">가</span>
+          <span class="ctrl-label" id="font-toggle-text">보통</span>
+        </button>
+        <button type="button" class="icon-pill" id="btn-theme-toggle" aria-label="밝은 화면/어두운 화면 전환" title="화면 밝기 전환">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span class="ctrl-label" id="theme-toggle-text">밝게</span>
+        </button>
+        <a class="icon-pill guide-link" href="guide.html" title="학생용 설명서" aria-label="학생용 설명서">
+          <span aria-hidden="true" class="font-badge">?</span><span class="ctrl-label">설명서</span>
+        </a>
+        <button type="button" class="user-pill" id="btn-account" aria-haspopup="dialog" aria-expanded="false">
+          <span class="user-avatar" id="user-avatar" aria-hidden="true">→</span>
+          <span class="user-name" id="user-name-label">로그인</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main" tabindex="-1" aria-live="polite"></main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>MY History Exam</strong> · 한국사능력검정 대비 · <span>MYeVerse</span>
+      </div>
+      <p class="footer-disclaimer">
+        기출문제 출처: 국사편찬위원회 한국사능력검정시험. 이 앱은 공식 앱이 아니에요.
+      </p>
+      <div class="footer-links">
+        <a href="guide.html">학생용 설명서</a>
+        <a href="#/info">시험 안내</a>
+        <a href="https://www.historyexam.go.kr/" target="_blank" rel="noopener noreferrer">공식 누리집 바로 가기</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 모바일·태블릿 세로 하단 내비게이션 -->
+  <nav class="bottom-nav" aria-label="빠른 메뉴">
+    <a href="#/home" data-nav="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      <span>홈</span>
+    </a>
+    <a href="#/learn" data-nav="learn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>
+      <span>핵심정리</span>
+    </a>
+    <a href="#/memo" data-nav="memo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 9h6M7 13h4M17 8h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-1"/></svg>
+      <span>외우기</span>
+    </a>
+    <a href="#/exam" data-nav="exam">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>기출</span>
+    </a>
+    <button type="button" class="bottom-more-btn" id="btn-more-drawer" aria-haspopup="dialog" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg>
+      <span>더보기</span>
+    </button>
+  </nav>
+
+  <!-- 더보기 시트 (모바일용 나머지 화면) -->
+  <div class="sheet-backdrop" id="more-drawer" hidden role="dialog" aria-modal="true" aria-label="전체 메뉴">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h2>전체 메뉴</h2>
+        <button type="button" class="btn-icon" id="btn-close-more" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <div class="sheet-grid">
+        <a href="#/info" data-nav="info" class="sheet-tile"><strong>시험 안내</strong><span>일정·급수·공략·계획</span></a>
+        <a href="#/freq" data-nav="freq" class="sheet-tile"><strong>자주 나오는 것</strong><span>단원·시대·빈출 주제</span></a>
+        <a href="#/wrong" data-nav="wrong" class="sheet-tile"><strong>오답 노트</strong><span>2회 연속 맞혀 졸업</span></a>
+        <a href="#/me" data-nav="me" class="sheet-tile"><strong>나의 기록</strong><span>점수 변화·연속일·배지</span></a>
+        <a href="#/teacher" data-nav="teacher" id="nav-teacher-drawer" class="sheet-tile" hidden><strong>교사 화면</strong><span>학생 현황·CSV·설정</span></a>
+        <a href="guide.html" class="sheet-tile"><strong>학생용 설명서</strong><span>앱 사용 방법 안내</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 계정 모달 -->
+  <div class="sheet-backdrop" id="account-modal" hidden role="dialog" aria-modal="true" aria-label="계정 설정">
+    <div class="sheet-panel account-panel">
+      <div class="sheet-head">
+        <h2>내 계정</h2>
+        <button type="button" class="btn-icon" id="btn-close-account" aria-label="계정 창 닫기">✕</button>
+      </div>
+      <div id="account-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 문제 이미지 크게 보기 라이트박스 (버튼 확대 + 핀치 줌) -->
+  <div class="lightbox" id="img-lightbox" hidden role="dialog" aria-modal="true" aria-label="문제 이미지 크게 보기">
+    <div class="lb-toolbar">
+      <p class="lb-caption"></p>
+      <div class="lb-actions">
+        <button type="button" class="lb-btn" data-lb="out" aria-label="축소">−</button>
+        <span class="lb-zoom-label" aria-live="polite">100%</span>
+        <button type="button" class="lb-btn" data-lb="in" aria-label="확대">+</button>
+        <button type="button" class="lb-btn" data-lb="reset">맞춤</button>
+        <button type="button" class="lb-btn lb-close" data-lb="close" aria-label="닫기">닫기 ✕</button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <img class="lb-img" src="" alt="">
+    </div>
+    <p class="lb-hint">두 손가락으로 벌려 확대하거나, 확대 후 화면을 끌어 이동할 수 있어요.</p>
+  </div>
+
+  <div id="toast-region" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
+  <script src="../assets/my-apps.js?v=21" data-hide-hash="^#/(exam|teacher)" defer></script>
+  <script src="../assets/myeverse-brand.js?v=3" defer></script>
+  <script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>

@@ -51,6 +51,7 @@ const COUNTERS = {
     return { sentences: n };
   },
   'computer-exam': r => ({ units: JSON.parse(r('computerexam/data/units.json')).length, questions: JSON.parse(r('computerexam/data/questions.json')).length }),
+  'history-exam': r => { const n = JSON.parse(r('historyexam/data/stats.json')).papers.length; return { papers: n, questions: n * 50 }; },
   'history': r => ({ rooms: sum(run(r('history/catalog.js'), 'MUSEUM').halls, h => h.rooms.filter(x => x.open).length) }),
   'quiz-show': r => {
     const m = r('quizshow/index.html').match(/const WORKS_DATA = (\[.*\]);?\s*$/m);
