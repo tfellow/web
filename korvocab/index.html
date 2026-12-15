@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9faf6">
+<meta name="description" content="30문항 적응형 테스트로 나의 한국어 어휘력을 20레벨로 알아봐요. 초등 기초 어휘부터 학술 어휘까지 다뤄요.">
+<title>MY Korean Vocab Test · 말숲</title>
+<link rel="icon" href="../assets/myeverse/logo.svg">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="teacher.css?v=1">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
+<script src="bank.js?v=1" defer></script>
+<script src="items.js?v=1" defer></script>
+<script src="reference.js?v=1" defer></script>
+<script src="art.js?v=1" defer></script>
+<script src="engine.js?v=1" defer></script>
+<script src="account.js?v=1" defer></script>
+<script src="teacher.js?v=1" defer></script>
+<script src="app.js?v=1" defer></script>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="marks"><a class="mv" href="../"><img src="../assets/myeverse/logo.svg" alt="MYeVerse 첫 페이지" width="34" height="34"></a>
+<button class="brand" data-do="home" aria-label="말숲 처음 화면"><svg aria-hidden="true" viewBox="0 0 52 48" width="44" height="42"><path d="M25 24Q9 24 10 6Q26 6 25 24" fill="#73b939"/><path d="M27 22Q24 2 46 2Q46 21 27 22" fill="#14915f"/><path d="M2 17Q18 18 24 28V45Q16 37 2 36Z" fill="#25a46c"/><path d="M50 17Q34 18 28 28V45Q36 37 50 36Z" fill="#08744f"/></svg><span>말숲<small>MY Korean Vocab Test</small></span></button></div>
+<nav></nav>
+</div></header>
+<main class="wrap" tabindex="-1" id="main"><p class="muted" style="padding:40px 0">불러오는 중…</p></main>
+<footer class="wrap">MY Korean Vocab Test · 말숲 한국어 어휘 레벨 테스트 · 레벨은 학습용 추정치예요. · <a href="guide.html">설명서</a></footer>
+<dialog aria-labelledby="modalTitle"></dialog>
+<template id="hero"><section class="hero">
+<svg class="landscape" viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x2=".22" y2="1"><stop stop-color="#e2f5ed"/><stop offset="1" stop-color="#f6f9db"/></linearGradient>
+ <linearGradient id="meadow" x2="0" y2="1"><stop stop-color="#cee890"/><stop offset="1" stop-color="#a1d875"/></linearGradient>
+ <linearGradient id="bird" x2="0.1" y2="1"><stop stop-color="#fffefa"/><stop offset=".67" stop-color="#fffdf3"/><stop offset="1" stop-color="#ffecc8"/></linearGradient>
+ <linearGradient id="fade"><stop stop-color="#e6f6eb"/><stop offset=".4" stop-color="#e6f6eb" stop-opacity=".87"/><stop offset=".58" stop-color="#e6f6eb" stop-opacity="0"/></linearGradient>
+ <pattern id="grain" width="137" height="137" patternUnits="userSpaceOnUse"><filter id="noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter><rect width="137" height="137" filter="url(#noise)" opacity=".095"/></pattern>
+ <g id="pine">
+ <path fill="currentColor" d="M-5 2Q-24 2-48-5Q-59-9-53-19L-30-57Q-52-53-44-68L-22-107Q-38-104-32-118L-6-176Q0-189 6-176L32-118Q38-104 22-107L44-68Q52-53 30-57L53-19Q59-9 48-5Q24 2-5 2Z"/>
+ <path d="M0 18V-148M0-88L-16-106M0-50L21-76M0-28L-32-58" stroke="#236f52" opacity=".35" stroke-width="5" stroke-linecap="round"/></g>
+ <g id="tree"><path fill="currentColor" d="M0 0C-122-1-55-184 0-184S122-1 0 0Z"/><path d="M0 44V-132M0-48L-30-77M0-76L26-104" stroke="#337955" stroke-width="6" stroke-linecap="round" opacity=".46"/></g>
+ <g id="shrub" fill="currentColor"><path d="M0 0C-41-7-70-37-55-49Q-40-59-16-29C-42-109 4-107 4-34C26-98 61-71 20-20Q72-55 65-28Q54-5 0 0"/></g>
+ <g id="flower" fill="#fffef4"><ellipse rx="6" ry="12"/><ellipse rx="6" ry="12" transform="rotate(60)"/><ellipse rx="6" ry="12" transform="rotate(-60)"/><circle r="4.6" fill="#ffbf36"/></g>
+ <path id="shine" d="M0-17Q3-3 14 0Q3 3 0 17Q-3 3-14 0Q-3-3 0-17" fill="#ffb929"/>
+ <path id="grass" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="m-9-8 6 7m5 0 5-12m1 14 8-5"/>
+ <path id="cloud" fill="#fffef5" d="M0 0Q-19-1-11-12Q-2-24 19-23C25-65 89-72 99-23Q127-24 132-9Q135 0 124 0"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h1000v400H0z"/>
+<circle cx="887" cy="85" r="50" fill="#ffe38a"/>
+<use href="#cloud" transform="translate(387 102) scale(.92 .77)"/>
+<use href="#cloud" transform="translate(797 106) scale(.83 .59)"/>
+<use href="#cloud" transform="translate(281 220) scale(.93 .75)"/>
+<path fill="#c0e7cd" d="M0 246Q189 303 375 215Q470 171 563 216Q710 271 800 180Q919 78 1000 138V400H0"/>
+<path fill="#a6dcbc" d="M0 273Q176 222 397 272Q498 296 621 226Q710 180 786 225Q872 271 1000 205V400H0"/>
+<use href="#pine" transform="translate(435 303) scale(.5)" color="#86c6a3"/>
+<use href="#pine" transform="translate(476 299) scale(.83)" color="#84c59a"/>
+<use href="#tree" transform="translate(520 286) scale(.44 .54)" color="#a4d58c"/>
+<use href="#pine" transform="translate(868 260) scale(.62)" color="#71bd91"/>
+<use href="#tree" transform="translate(978 251) scale(1.15 1.28)" color="#73bc8b"/>
+<use href="#pine" transform="translate(921 289) scale(1.01)" color="#409e76"/>
+<path d="M324 352C322 313 350 289 389 296C394 266 425 258 449 284C476 249 521 255 536 300L865 320Q863 249 920 266Q948 215 1000 224V400H320" fill="#72bf84"/>
+<path d="M0 378Q221 368 417 328Q671 252 1000 298V400H0" fill="url(#meadow)"/>
+<path d="M0 400Q158 375 421 378Q708 380 1000 319V400" fill="#91d477"/>
+<path fill="url(#fade)" d="M0 0h1000v400H0z"/>
+<use href="#shrub" transform="translate(995 307) rotate(-5) scale(1.3)" color="#278663"/>
+<use href="#shrub" transform="translate(933 306) rotate(-19) scale(.68 .78)" color="#50b36f"/>
+<use href="#shrub" transform="translate(545 323) rotate(-20) scale(.78)" color="#51b477"/>
+<ellipse cx="701" cy="350" rx="207" ry="19" fill="#528f46" opacity=".24"/>
+<!-- Books lying on the grass -->
+<g stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(504 321) rotate(-3 60 0)"><rect width="118" height="32" rx="7" fill="#4084b5"/><path d="M113 6H24Q15 16 24 26H113Q109 16 113 6" fill="#fff5d8"/><path stroke="#e6cea7" stroke-width="2" d="M36 16h72"/><path d="M8 5v22" stroke="#74bdd7" stroke-width="4"/></g>
+<g transform="translate(493 294) rotate(3 60 0)"><rect width="118" height="26" rx="6" fill="#f18c54"/><path fill="#ffefd0" d="M114 5H12Q6 14 12 21H114Q109 13 114 5"/><path fill="#d4553e" d="M31 13h15v20l-8-5-7 5"/></g>
+<g transform="translate(516 269) rotate(-3 54 0)"><rect width="105" height="29" rx="6" fill="#ffb63c"/><path d="M101 5H18Q11 15 18 24H101Q95 16 101 5" fill="#fff8dc"/><path stroke="#ead6b7" stroke-width="2" d="M26 13h71"/></g>
+<!-- The little reader -->
+<path d="M794 276Q878 237 881 259Q884 268 862 283Q891 286 868 300Q845 317 806 317" fill="#fff9de" stroke="#59432d" stroke-width="4"/>
+<path d="M714 123Q718 88 701 71" stroke="#336847" stroke-width="7"/>
+<path d="M711 92Q676 99 658 55Q703 48 711 92" fill="#7ac94c" stroke="#366e40" stroke-width="3.5"/>
+<path d="M715 93Q707 50 765 39Q768 88 715 93" fill="#43af65" stroke="#30643e" stroke-width="3.5"/>
+<path d="M718 89L744 60M708 89L680 66" stroke="#337a42" stroke-width="3"/>
+<path d="M585 246C579 182 610 101 701 100C790 96 840 161 839 248C854 325 795 351 712 350C633 350 579 320 585 246Z" fill="url(#bird)" stroke="#493d2f" stroke-width="4.5"/>
+<ellipse cx="618" cy="222" rx="20" ry="10.5" fill="#ffb595"/><ellipse cx="782" cy="221" rx="21" ry="11" fill="#ffb595"/>
+<path d="M612 219l-3 6m13-6-3 6m158-6-3 6m14-6-3 6" stroke="#fa8f77" stroke-width="3"/>
+<g fill="#fff" fill-opacity=".21" stroke="#423c32" stroke-width="5">
+<circle cx="648" cy="189" r="34"/><circle cx="750" cy="189" r="34"/><path d="M683 185Q699 175 716 185M785 186l19-6M613 186l-14-5"/></g>
+<g fill="#382e28"><ellipse cx="654" cy="193" rx="7.5" ry="11"/><ellipse cx="744" cy="193" rx="7.5" ry="11"/></g>
+<g fill="white"><circle cx="656" cy="189" r="2.4"/><circle cx="746" cy="189" r="2.4"/></g>
+<path fill="#ffb52d" stroke="#623b22" stroke-width="3.5" d="M685 209Q697 192 712 208Q701 229 685 209Z"/>
+<path fill="#ffad31" stroke="#633f25" stroke-width="4" d="M636 319C617 304 605 321 617 341Q632 366 659 348C675 338 661 306 648 315L645 320Q638 307 636 319ZM784 318C802 302 816 324 804 340Q786 365 761 347C749 338 759 309 774 316L777 321Q782 307 784 318Z"/>
+<!-- Open book -->
+<path d="M699 252Q673 223 602 222L615 297L699 334L789 299L804 220Q733 222 699 252Z" stroke="#6f5238" stroke-width="3.5" fill="#fff9dd"/>
+<path d="M611 231Q666 233 695 255M708 254Q738 231 793 229" stroke="#dac497" stroke-width="2.7"/>
+<path d="M699 259Q631 233 589 233L606 316Q660 319 698 344L713 344Q756 321 802 318L818 231Q766 233 711 259Z" fill="#19855f" stroke="#233d32" stroke-width="4.5"/>
+<path d="M698 261L699 341L712 341L710 261Z" fill="#146e52"/>
+<path d="M721 267Q767 249 807 246M701 269h7m-6 64h7M599 245Q642 248 685 267" stroke="#67c68a" stroke-width="3"/>
+<path d="M640 294Q636 285 629 279Q642 278 647 292Q644 276 664 275Q662 294 640 294" fill="#ffdc79"/>
+<path d="M592 253C568 257 572 296 602 306C617 312 638 289 622 272Q608 258 592 253ZM817 252C847 252 852 288 819 304C805 311 779 301 787 281Q795 264 817 252Z" fill="url(#bird)" stroke="#493d2f" stroke-width="4.5"/>
+</g>
+<!-- Sparks and floating letters -->
+<use href="#shine" transform="translate(589 104) scale(.93)"/><use href="#shine" transform="translate(828 141) scale(.78)"/><use href="#shine" transform="translate(563 191) scale(.57)"/>
+<g stroke-linejoin="round" stroke-linecap="round" stroke-width="8">
+<path d="M-14-12H13V15" stroke="#359b75" transform="translate(528 129) rotate(-13)"/>
+<path d="M-15-11H15M-5-21H5" stroke="#f29352" transform="translate(846 198) rotate(13)"/><circle cy="9" r="12" transform="translate(846 198) rotate(13)" stroke="#f29352"/>
+<path stroke="#729ec7" d="M-11-13H11V13H-11Z" transform="translate(559 54) rotate(12) scale(.74)"/>
+</g>
+<use href="#grass" transform="translate(455 345) scale(.86)" color="#65b465"/>
+<use href="#grass" transform="translate(882 337) scale(.76)" color="#58a658"/>
+<use href="#grass" transform="translate(585 378) scale(.54)" color="#fff3a5"/>
+<use href="#grass" transform="translate(762 385) scale(.8)" color="#60b065"/>
+<use href="#shrub" transform="translate(398 418) scale(1 .68)" color="#75c480"/>
+<use href="#shrub" transform="translate(473 415) rotate(-18) scale(.68)" color="#48ad6d"/>
+<use href="#shrub" transform="translate(977 415) scale(1.6 1.16)" color="#3fa96b"/>
+<use href="#shrub" transform="translate(900 424) rotate(-18) scale(.88)" color="#218260"/>
+<use href="#flower" transform="translate(931 329) rotate(7) scale(1.08)"/>
+<use href="#flower" transform="translate(957 312) scale(.72)"/>
+<use href="#flower" transform="translate(427 369) rotate(20) scale(.84)"/>
+<use href="#flower" transform="translate(839 359) scale(.74)"/>
+<path fill="url(#grain)" d="M0 0h1000v400H0z"/>
+</svg>
+
+<div class="pitch">
+<span class="kicker">초등 기초 어휘부터 학술 어휘까지</span>
+<h1>한국어 어휘력<br><em>레벨 테스트<svg viewBox="0 0 270 18" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffdc66" d="M4 10Q102-5 258 5Q270 6 266 10Q138 8 8 17Q0 17 4 10"/></svg></em></h1>
+<div class="meta"></div>
+<button class="primary start" data-do="start">테스트 시작하기</button>
+</div></section></template>
+<script src="../assets/my-apps.js?v=19" data-hide-hash="^#/teacher$" defer></script>
+<script src="../assets/myeverse-brand.js?v=3" defer></script>
+</body>
+</html>

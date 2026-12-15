@@ -30,6 +30,7 @@
 | `quizbattle/` | MY Quiz Battle (실시간 퀴즈, MY Kahoot 다음 버전) | Codex (게임·화면·음악·모드, 작업 폴더 `★ChatGPT★/영어 학습 게임/quizbattle`) | Codex · 로그인/실시간/DB(`js/api.js`, `js/api.supabase.js`, `supabase_qb.sql`, `supabase_qb_arcade.sql`)는 Claude |
 | `grammartest/` | MY Grammar Test | Claude (엔진·화면·로그인·DB `supabase_gt.sql`) | Claude · 문항·단원 목록은 `grammar2/data`를 함께 써요 |
 | `vocab/` | MY Vocab Test | Codex (문항 은행·적응형 엔진·화면) | Codex · 로그인/DB(`js/api.js`, `supabase_vt.sql`)는 Claude |
+| `korvocab/` | MY Korean Vocab Test (말숲, 한국어 어휘 레벨 테스트) | Codex (문항 200개·채점 엔진·학생 화면·그림, 작업 폴더 `★ChatGPT★/영어 문장 게임/말숲`) | Codex · 로그인/DB/교사 화면·통계(`account.js`, `teacher.js`, `teacher.css`, `supabase_kv.sql`)는 Claude |
 | `textbook/` | 교과서 수업실 | ChatGPT | ChatGPT |
 | `wordrush/` | MY Word Rush | Antigravity | Antigravity |
 | `writing1/` | MY Writing Tutor (영작문) | Antigravity | Antigravity |

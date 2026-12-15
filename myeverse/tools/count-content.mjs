@@ -34,6 +34,7 @@ const COUNTERS = {
   },
   'vocab-test': r => ({ items: JSON.parse(r('vocab/data/bank.json')).words.length * 2 }),
   'grammar-test': r => ({ items: run(r('grammar2/data/test_bank.js'), 'MG2_BANK').length }),
+  'korean-vocab-test': r => ({ items: run(`${r('korvocab/bank.js')}\n${r('korvocab/items.js')}`, 'pool').length }),
   'word-forest': r => ({ words: JSON.parse(r('danuhsup/source/src/data/g2-park.json')).length }),
   'word-arcade': r => ({ words: sum([1, 2], g => JSON.parse(r(`wordarcade/data/g${g}.json`)).words.length) }),
   'word-quest': r => ({ words: JSON.parse(r('wordquest/data/words.json')).length }),
