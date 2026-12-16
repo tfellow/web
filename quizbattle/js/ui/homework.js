@@ -3,6 +3,7 @@ import {classKey,shuffle} from '../data.js'
 import {publicQuestion,correctText,judge} from '../game/judge.js'
 import {answerLabel} from '../game/report.js'
 import {app,esc,on,each,$,$$,pop,toast,button as b,options,fmt} from './shared.js'
+import {worth} from '../game/hint.js'
 import {ask} from './question.js'
 import {sound} from '../audio/engine.js'
 const due=h=>h.dueAt?new Date(h.dueAt).toLocaleString('ko-KR'):'기한 없음'
@@ -50,13 +51,13 @@ function run(h,questions,home,practice=false){
  const perQuestion=[],missed=[]
  function next(){
    const q=questions[i]
-   ask(publicQuestion(q,q.items&&shuffle(q.items)),(practice?'오답 ':'과제 ')+(i+1)+' / '+questions.length,async answer=>{
-     const correct=judge(q,answer),points=correct&&q.points!=='none'?(q.points==='double'?2000:1000):0
+   ask(publicQuestion(q,q.items&&shuffle(q.items)),(practice?'오답 ':'과제 ')+(i+1)+' / '+questions.length,async (answer,clues)=>{
+     const correct=judge(q,answer),points=correct&&q.points!=='none'?(q.clues?worth(q,clues):1000)*(q.points==='double'?2:1):0
      perQuestion.push({answer,correct,points})
      if(correct===false)missed.push(q)
      sound(correct==null?'submit':correct?'right':'wrong')
      app.innerHTML=`<section class="stage ${correct==null?'':correct?'yes':'no'}"><header>${esc(h.title)}</header>
-     <section><h1>${correct==null?'응답 완료':correct?'정답이에요!':'다시 기억해요'}</h1><h2>${esc(q.text)}</h2><p>내 답 · ${esc(answerLabel(q,answer))}</p>
+     <section><h1>${correct==null?'응답 완료':correct?'정답이에요!':'다시 기억해요'}</h1><h2>${esc(q.text)}</h2>${q.clues&&correct?`<p>힌트 ${clues}개 보고 맞혔어요 · +${fmt(points)}점</p>`:''}<p>내 답 · ${esc(answerLabel(q,answer))}</p>
      ${correct==null?'':'<h2>정답 · '+esc(correctText(q))+'</h2>'}<p>${esc(q.explanation)}</p>
      ${b('next',i===questions.length-1?'결과 보기':'다음 문제','primary big')}</section><footer>${i+1} / ${questions.length}</footer></section>`
      on('#next',async e=>{

@@ -1,5 +1,6 @@
 import * as api from '../api.js'
 import * as audio from '../audio/engine.js'
+import {worth} from '../game/hint.js'
 export const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)],app=$('#app')
 export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 export const fmt=n=>Math.round(n||0).toLocaleString('ko-KR')
@@ -74,6 +75,17 @@ export async function login(teacher){
 export async function logout(){await api.signOut();location.href=location.pathname}
 export function tiles(q,show=false){
  return q.options?.map((o,i)=>`<button class="tile c${i} ${show?(o.correct?'correct':'muted'):''}" data-answer="${i}"><span>${esc(o.text)}</span></button>`).join('')||''
+}
+export const clueBox=q=>`<div class="clueBox"><p><b>${esc(q.text)}</b> <em class="worth"></em></p>${q.clues.some(Boolean)?`<ol class="${q.clues.some(c=>c.length>50)?'long':''}">${q.clues.map((_,i)=>`<li><i>${i+1}</i><span></span></li>`).join('')}</ol>`:'<h2>칠판의 힌트를 봐 주세요</h2>'}</div>`
+// 열린 힌트만 화면에 적고, 새로 열렸으면 true
+export function showClues(q,n){
+ const el=$('.clueBox')
+ if(!el||+el.dataset.n===n)return false
+ el.dataset.n=n
+ $('.worth',el).textContent=q.points==='none'?'점수 없음':'지금 '+fmt(worth(q,n)*(q.points==='double'?2:1))+'점'
+ $$('li',el).forEach((li,i)=>{li.className=i<n?(i===n-1?'open now':'open'):'';li.lastChild.textContent=i<n?q.clues[i]:''})
+ $('.now',el)?.scrollIntoView({block:'nearest'})
+ return true
 }
 export const picture=q=>q.image?`<img class="photo" src="${esc(q.image)}" alt="문제 그림">`:''
 export const timer=(id='timer')=>`<strong id="${id}" class="timer"></strong>`

@@ -7,8 +7,9 @@ import {round} from '../game/round.js'
 import {track} from '../game/modes/rocket.js'
 import {correctText,publicQuestion} from '../game/judge.js'
 import {buildReport,answerLabel} from '../game/report.js'
+import {asQuiz,opened,seen} from '../game/hint.js'
 import * as audio from '../audio/engine.js'
-import {app,$,$$,on,each,button as btn,esc,fmt,toast,pop,fit,connect,sim,timer,tick,tiles,picture,logo,count} from './shared.js'
+import {app,$,$$,on,each,button as btn,esc,fmt,toast,pop,fit,connect,sim,timer,tick,tiles,picture,logo,count,clueBox,showClues} from './shared.js'
 import {defaults,settings,persist} from './settings.js'
 import {qr} from './qr.js'
 import {podium} from './podium.js'
@@ -47,7 +48,7 @@ export async function start(id,navigate=page){
  each('[data-mode]',b=>{
    const mode=b.dataset.mode
    if(!rules[mode])return guard(()=>create(mode,set.questions))
-   const qs=set.questions.filter(q=>q.type!=='poll')
+   const qs=set.questions.filter(q=>q.type!=='poll').map(asQuiz)
    if(!qs.length)return toast('게임에 쓸 문제가 없어요')
    $$('.modegrid button').forEach(el=>el.classList.toggle('selected',el===b))
    $('#gameOptions').hidden=false;$('#towerCount').hidden=mode!=='arcade-tower'
@@ -168,7 +169,7 @@ function lobby(){
    clearTimeout(lobbyTimer);await syncLobby()
    if(isGame()){g.playedAt=new Date().toISOString();countdown();return}
    if(g.settings.random)g.questions=shuffle(g.questions)
-   if(g.settings.mix)g.questions.forEach(q=>{if(['quiz','poll'].includes(q.type))q.options=shuffle(q.options)})
+   if(g.settings.mix)g.questions.forEach(q=>{if(['quiz','hint','poll'].includes(q.type))q.options=shuffle(q.options)})
    g.playedAt=new Date().toISOString();countdown()
  }))
  paintNames();syncLobby()
@@ -207,7 +208,7 @@ function countdown(advance=true){
 }
 async function open(){
  const q={...g.public}
- if(!g.settings.show){q.text='';q.image=null}
+ if(!g.settings.show){q.text='';q.image=null;if(q.clues)q.clues=q.clues.map(()=>'')}
  if(g.settings.mixEach)q.mixEach=true
  await host.startQuestion(g.gameId,g.i,q,q.timeLimit)
  g.phase='question';g.endsAt=Date.now()+q.timeLimit*1000;questionAt=Date.now();save();questionScreen()
@@ -215,7 +216,7 @@ async function open(){
 function questionFrame(label,actions){
  const q=g.public
  const content=q.options?tiles(q):q.items?q.items.map((v,i)=>`<div class="tile c${i}"><b>${i+1}</b><span>${esc(v)}</span></div>`).join(''):`<h1>${q.slider? q.slider.min+' ━━━━━ '+q.slider.max:'정답을 입력하세요'}</h1>`
- frame(info(),`<section class="hostQ"><header>${timer()}<div class="fit">${esc(q.text)}</div>${picture(q)}<h2 id="answered">${label}</h2></header><div class="tiles ${!q.options&&!q.items?'single':''}">${content}</div></section>`,actions)
+ frame(info(),`<section class="hostQ ${q.clues?'hintQ':''}"><header>${timer()}${q.clues?clueBox(q):`<div class="fit">${esc(q.text)}</div>`}${picture(q)}<h2 id="answered">${label}</h2></header><div class="tiles ${!q.options&&!q.items?'single':''}">${content}</div></section>`,actions)
 }
 function updateCount(){
  const el=$('#answered')
@@ -242,10 +243,13 @@ function questionScreen(){
  }))
  on('#skip',()=>guard(()=>reveal()))
  const q=g.questions[g.i]
+ const clues=left=>q.clues&&showClues(q,opened(q,q.timeLimit*1000-left))
+ if(clues(paused?g.left:g.endsAt-Date.now()))fit()
  if(paused){tick($('#timer'),g.left,q.timeLimit);return}
  if(isMock&&g.settings.bots)sim({action:'answer',q,i:g.i})
  clock=setInterval(()=>{
    const left=g.endsAt-Date.now()
+   if(clues(left)){audio.sound('join');fit()}
    audio.tension(tick($('#timer'),left,q.timeLimit)<=5)
    const completed=$('#answered').dataset.completed
    if(left<=-1000||g.settings.early&&completed&&Date.now()-completed>=650)guard(()=>reveal())
@@ -267,6 +271,8 @@ async function reveal(calculate=true){
    [...counts].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([label,n])=>[label,n,g.players.find(p=>answerLabel(q,p.answer)===label)?.correct])
  const peak=Math.max(1,...bars.map(([,n])=>n))
  const next=g.winner!=null?'승리 팀 보기':g.settings.board?'순위 보기':last()?'시상식':'다음 문제'
+ // 힌트 퀴즈: 힌트 몇 개에서 맞혔는지 함께 보여 줘요
+ const found=q.clues?q.clues.map((_,i)=>[i+1,g.players.filter(p=>p.correct&&seen(q,p.ms)===i+1).length]).filter(([,n])=>n).map(([k,n])=>`힌트 ${k}개 만에 ${n}명`).join(' · '):''
  frame(info(),`<div class="reveal"><h1 class="fit">${q.type==='poll'?'설문 결과':'정답 · '+esc(correctText(q))}</h1>
  <div class="bars">${bars.map(([label,n,correct],i)=>{
    const state=q.type==='poll'?'':correct?'correct':'wrong'
@@ -275,7 +281,7 @@ async function reveal(calculate=true){
      <div class="tile ${state}"><span>${esc(label)}</span>${state==='correct'?'<strong aria-label="정답">✓</strong>':''}</div>
    </div>`
  }).join('')}</div>
- <h2 class="fit">${esc(q.explanation)||esc(q.text)}</h2></div>`,btn('next',next+' →','primary big'))
+ <h2 class="fit">${found?`<b class="found">🔎 ${found}</b><br>`:''}${esc(q.explanation)||esc(q.text)}</h2></div>`,btn('next',next+' →','primary big'))
  await Promise.all(g.players.map((p,i)=>host.sendTo(g.gameId,p.email,{
    type:'result',qIndex:g.i,correct:p.correct,points:p.points,total:p.score,rank:p.rank,streak:p.streak,hearts:p.hearts,correctText:correctText(q),
    correctCount:p.perQuestion.filter(r=>r?.correct).length,gap:i?Math.max(0,g.players[i-1].score-p.score):0,

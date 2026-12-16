@@ -1,7 +1,8 @@
 import * as api from './api.js'
 import * as audio from './audio/engine.js'
 import {avatars} from './data.js'
-import {app,$,$$,esc,login,logout,logo,brand,connect,on,each,fmt,pop,toast,count,confetti,button,tick,sim} from './ui/shared.js'
+import {app,$,$$,esc,login,logout,logo,brand,connect,on,each,fmt,pop,toast,count,confetti,button,tick,sim,showClues} from './ui/shared.js'
+import {opened} from './game/hint.js'
 import {ask} from './ui/question.js'
 import {arcadeStudent} from './ui/arcade-student.js'
 const {player}=api
@@ -87,6 +88,7 @@ function receive(m){
     })
    }
    const update=()=>{const el=$('#timer');if(!el)return
+     if(m.q.clues)showClues(m.q,opened(m.q,m.q.timeLimit*1000-(m.endsAt-Date.now())))
      if(!tick(el,m.endsAt-Date.now(),m.q.timeLimit)){clearInterval(clock);stage('<h1>채점 중이에요</h1>')}
    }
    clock=setInterval(update,130);update();break

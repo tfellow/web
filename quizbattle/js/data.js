@@ -1,6 +1,6 @@
 export const avatars = [...'🐳🐣🦊🐼🐸🐙🐰🐯🐧🦄🐝🐨🐥🐬🐢🦁🐱🦉🐹🦖']
 export const modes = {classic:'클래식',team:'팀 대결',rocket:'로켓 레이스',tug:'줄다리기',survival:'서바이벌','arcade-rocket':'로켓 레이스','arcade-treasure':'보물 캐기','arcade-tower':'탑 쌓기'}
-export const types = {quiz:'객관식',truefalse:'O / X',type:'단답형',puzzle:'순서 맞추기',poll:'설문',slider:'숫자 슬라이더'}
+export const types = {quiz:'객관식',truefalse:'O / X',type:'단답형',puzzle:'순서 맞추기',poll:'설문',slider:'숫자 슬라이더',hint:'힌트 퀴즈'}
 export const times = [5,10,20,30,45,60,90,120,240]
 export const colors = ['#8461ff','#078caa','#db537d','#c5711f','#328870','#5568db']
 export const shuffle = a => {
