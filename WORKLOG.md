@@ -22,6 +22,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-16 · Claude · myeverse · (선생님 요청) MY Quiz Battle 카드 2장 설명을 지금 있는 게임(로켓 레이스·보물 캐기·탑 쌓기)에 맞게 고침 · 이 커밋
 - 2026-12-16 · Claude · computerexam(v3) · (선생님 요청) 제목 줄의 장식 `fx`와 `A1`을 빼고, 왼쪽 칸은 단원 번호(20단원)·문제 번호(21/40)가 있을 때만 표시 · 이 커밋
 - 2026-12-16 · ChatGPT(Codex) 그림·화면 + Claude 검수 · computerexam(v2), myeverse/assets/computer-exam.jpg · (선생님 요청) 컴활 앱 그래픽 개선: 초록 셀 로봇 장면 그림 9장, 단원 아이콘 28장(img/, WebP 774KB), 홈·실력표·외우기(3D 카드)·모의고사 목록·결과(합격 기준선)·어두운 화면. 채점·저장·데이터는 그대로. js 모듈 import에 `?v=2`를 붙였으니 js를 고치면 모두 함께 올려요 · 이 커밋
 - 2026-12-16 · Antigravity(화면·학습 글·해설) + Codex(해설) + Claude(기출 자료·검수·로그인·DB·교사 화면) · historyexam (새 앱), myeverse(역사 칸 카드·history-exam.jpg·stats), assets/my-apps.js(v21, 모든 페이지), teacher(hub.js v45: hexam), me, privacy.html, TEAM.md · (선생님 요청) **MY History Exam · 한국사능력검정 대비**: 시험 안내, 24개 단원 핵심 정리, 왕·문화유산·비교 외우기, 자주 나온 주제, 제57~81회 기출 39회분 1,950문항(실전·연습)과 해설, 오답 노트. 기출 글·그림은 저작권 때문에 저장소에 넣지 않고 Supabase(비공개 kh_*, kh-exam)에만 둠. 기출 문제 검수 수정은 작업 폴더에서 하고 교사 계정으로 다시 올려요 · 이번 커밋
