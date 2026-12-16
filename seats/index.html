@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css https://fonts.googleapis.com/css2; font-src https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/ https://fonts.gstatic.com/s/jua/; img-src 'self'; frame-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="../assets/myeverse/logo.svg">
+  <link rel="stylesheet" href="app.css?v=1">
+  <meta name="description" content="학생 명단을 붙여넣으면 바로 쓰는 자리 바꾸기. 로그인이 필요 없고, 명단은 이 컴퓨터의 브라우저에만 저장돼요.">
+  <meta property="og:title" content="MY Seats · 자리 바꾸기">
+  <meta property="og:description" content="명단만 붙여넣으면 끝. 짝꿍 조건, 모둠 자리, 공개 화면, 인쇄까지 로그인 없이 써요.">
+  <meta property="og:image" content="https://tfellow.github.io/web/myeverse/assets/seats.jpg">
+  <meta property="og:url" content="https://tfellow.github.io/web/seats/">
+  <title>MY Seats · 자리 바꾸기</title>
+</head>
+<body>
+  <header>
+    <img src="../assets/myeverse/logo.svg" class="brand-mark" alt="MYeVerse">
+    <h1>MY Seats</h1><small>자리 바꾸기</small>
+    <select id="class-picker" aria-label="반 고르기"></select>
+    <button data-act="roster">명단</button>
+    <button data-act="sound"></button>
+    <button data-act="theme"></button>
+    <button data-act="settings" aria-label="전체 메뉴" title="전체 메뉴">
+      <svg class="seat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+    </button>
+  </header>
+  <div role="alert" id="storage-alert" hidden></div>
+  <main id="view-seats" class="active"></main>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <script src="seats-engine.js?v=1" defer></script>
+  <script src="roster.js?v=1" defer></script>
+  <script src="app.js?v=1" defer></script>
+  <script src="../assets/myeverse-brand.js?v=3" defer></script>
+</body>
+</html>
