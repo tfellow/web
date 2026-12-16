@@ -1,12 +1,12 @@
 // 교사 화면 #/teacher : 학생 · 문제 · 설정
-import * as api from './api.js?v=2'
-import {bar, esc, $, $$, state, unit, unitStat, unitGrid, legend, scoreBar, MODE, when, streak} from './ui.js?v=2'
+import * as api from './api.js?v=3'
+import {bar, esc, $, $$, state, unit, unitStat, unitGrid, legend, scoreBar, MODE, when, streak} from './ui.js?v=3'
 export const views = {}
 const T = [['', '학생'], ['items', '많이 틀린 문제'], ['set', '설정']]
 let sort = ['last', -1]
 views.teacher = async (el, tab, arg) => {
-  if (!state.me.isAdmin) { bar('A1', '교사 화면'); el.innerHTML = '<section class="empty"><h2>교사 계정으로 볼 수 있어요</h2><a class="btn main" href="#/home">홈으로</a></section>'; return }
-  bar('T1', '교사 화면')
+  if (!state.me.isAdmin) { bar('', '교사 화면'); el.innerHTML = '<section class="empty"><h2>교사 계정으로 볼 수 있어요</h2><a class="btn main" href="#/home">홈으로</a></section>'; return }
+  bar('', '교사 화면')
   const nav = `<p class="sub">${T.map(([k, t]) => `<a href="#/teacher${k ? '/' + k : ''}"${k === (tab === 's' ? '' : tab) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</p>`
   if (tab === 'set') return settings(el, nav)
   const [att, prog] = await Promise.all([api.teacher.attempts(), api.teacher.progress()])
@@ -39,7 +39,7 @@ views.teacher = async (el, tab, arg) => {
 }
 function one(el, nav, r, att) {
   if (!r) { el.innerHTML = nav + '<section class="empty"><h2>기록이 없어요</h2></section>'; return }
-  bar('T1', `${r.name} 학생`)
+  bar('', `${r.name} 학생`)
   el.innerHTML = `${nav}<section><p><a href="#/teacher">← 학생 목록</a></p><h2>단원별 실력표</h2>${legend}${unitGrid(r.p ? unitStat(r.p) : {}, r.p?.read || {})}</section>
   <section><h2>푼 기록</h2><div class="scroll"><table class="list"><thead><tr><th>날짜</th><th>종류</th><th>맞힌 수</th><th>컴퓨터 일반</th><th>스프레드시트</th><th>평균</th></tr></thead><tbody>${att.slice(0, 100).map(a => `<tr><td>${when(a.at)}</td><td>${MODE[a.mode] || ''}${a.paper ? ` ${+a.paper.slice(1)}회` : a.unit ? ` · ${esc(unit(a.unit)?.title)}` : ''}</td><td>${a.correct}/${a.total}</td><td>${a.mode === 'exam' ? scoreBar(a.s1, 40) : ''}</td><td>${a.mode === 'exam' ? scoreBar(a.s2, 40) : ''}</td><td>${a.mode === 'exam' ? scoreBar(a.score) : ''}</td></tr>`).join('') || '<tr><td colspan="6">아직 없어요.</td></tr>'}</tbody></table></div></section>`
 }

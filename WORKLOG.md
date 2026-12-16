@@ -22,6 +22,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-16 · Claude · computerexam(v3) · (선생님 요청) 제목 줄의 장식 `fx`와 `A1`을 빼고, 왼쪽 칸은 단원 번호(20단원)·문제 번호(21/40)가 있을 때만 표시 · 이 커밋
 - 2026-12-16 · ChatGPT(Codex) 그림·화면 + Claude 검수 · computerexam(v2), myeverse/assets/computer-exam.jpg · (선생님 요청) 컴활 앱 그래픽 개선: 초록 셀 로봇 장면 그림 9장, 단원 아이콘 28장(img/, WebP 774KB), 홈·실력표·외우기(3D 카드)·모의고사 목록·결과(합격 기준선)·어두운 화면. 채점·저장·데이터는 그대로. js 모듈 import에 `?v=2`를 붙였으니 js를 고치면 모두 함께 올려요 · 이 커밋
 - 2026-12-16 · Antigravity(화면·학습 글·해설) + Codex(해설) + Claude(기출 자료·검수·로그인·DB·교사 화면) · historyexam (새 앱), myeverse(역사 칸 카드·history-exam.jpg·stats), assets/my-apps.js(v21, 모든 페이지), teacher(hub.js v45: hexam), me, privacy.html, TEAM.md · (선생님 요청) **MY History Exam · 한국사능력검정 대비**: 시험 안내, 24개 단원 핵심 정리, 왕·문화유산·비교 외우기, 자주 나온 주제, 제57~81회 기출 39회분 1,950문항(실전·연습)과 해설, 오답 노트. 기출 글·그림은 저작권 때문에 저장소에 넣지 않고 Supabase(비공개 kh_*, kh-exam)에만 둠. 기출 문제 검수 수정은 작업 폴더에서 하고 교사 계정으로 다시 올려요 · 이번 커밋
 - 2026-12-16 · Claude(+Codex 문항 초안, Gemini 교차 풀이) · computerexam(신규), myeverse, teacher, me, assets, privacy · (선생님 요청) **MY Computer Exam · 컴활 2급 필기**: 2027~2029 출제기준, 28개 단원(정리·암기 카드·O/X·단축키), 새로 쓴 736문항(모의고사 10회×40 + 단원 336, 기출 없음), 오답 노트, 교사 화면. 표 `ce_*`(SQL 실행함), 로그인은 학교 계정만. 첫 화면 "자격증" 묶음, 서랍, Hub id `cexam`, 나의 페이지 등록. 실제 학생 로그인 저장은 아직 확인 전 · 이 커밋

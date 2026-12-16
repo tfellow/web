@@ -1,5 +1,5 @@
 // 함께 쓰는 도구: 글자 안전 처리, 학습 상태, 단원 색, 표·문제 그리기
-import * as api from './api.js?v=2'
+import * as api from './api.js?v=3'
 export const $ = (s, el = document) => el.querySelector(s)
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)]
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]))
@@ -31,8 +31,8 @@ const paths = {
   days: 'M12 2 4 14h7l-1 8 10-13h-8z'
 }
 export const icon = key => `<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[key]}"/></svg>`
-export function bar(cell, title, side = '') {            // 이름 상자 · 제목 · 오른쪽 표시
-  $('#namebox').textContent = cell; $('#title').textContent = title; $('#barside').innerHTML = side
+export function bar(cell, title, side = '') {            // 왼쪽 칸(단원·문제 번호가 있을 때만) · 제목 · 오른쪽 표시
+  $('#namebox').textContent = cell; $('#namebox').hidden = !cell; $('#title').textContent = title; $('#barside').innerHTML = side
   document.title = `${title} · MY Computer Exam`
 }
 

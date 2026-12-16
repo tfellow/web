@@ -1,6 +1,6 @@
 // 홈 · 핵심 정리 · 외우기 · 오답 노트 · 나의 기록 · 시험 안내
-import * as api from './api.js?v=2'
-import {art, icon, bar, esc, $, $$, state, SUBJ, day, addDays, daysTo, shuffle, unit, save, touch, streak, unitStat, unitGrid, legend, scoreBar, MODE, ago, when, say} from './ui.js?v=2'
+import * as api from './api.js?v=3'
+import {art, icon, bar, esc, $, $$, state, SUBJ, day, addDays, daysTo, shuffle, unit, save, touch, streak, unitStat, unitGrid, legend, scoreBar, MODE, ago, when, say} from './ui.js?v=3'
 export const views = {}
 const uno = id => +id.slice(1)
 const dueCards = () => Object.entries(state.p.srs).filter(([, c]) => c.due <= day()).map(([k]) => k)
@@ -8,7 +8,7 @@ const dueCards = () => Object.entries(state.p.srs).filter(([, c]) => c.due <= da
 /* ---------- 홈 ---------- */
 views.home = async el => {
   const p = state.p, me = state.me, left = p.date ? daysTo(p.date) : null
-  bar('A1', '오늘의 공부', left != null && left >= 0 ? `<b class="dday">${left ? 'D-' + left : 'D-DAY'}</b>` : '')
+  bar('', '오늘의 공부', left != null && left >= 0 ? `<b class="dday">${left ? 'D-' + left : 'D-DAY'}</b>` : '')
   const unread = state.units.filter(u => !p.read[u.id]), wrong = Object.keys(p.wrong).length, due = dueCards().length
   const per = p.date && left > 0 ? Math.max(1, Math.ceil(unread.length / Math.max(1, left - 3))) : 2
   const mocks = me ? (await api.myAttempts()).filter(a => a.mode === 'exam') : []
@@ -43,12 +43,12 @@ const kbd = k => esc(k).split(/(\s*(?:,|\/|또는|→)\s*)/).map((part, i) => i 
 views.learn = async (el, id) => {
   const p = state.p
   if (!unit(id)) {
-    bar('A1', '핵심 정리')
+    bar('', '핵심 정리')
     el.innerHTML = `<section><p class="lead">시험에 나오는 28개 단원이에요. 단원을 누르면 핵심 내용과 함정을 볼 수 있어요.</p>${unitGrid(unitStat(), p.read)}</section>`
     return
   }
   const u = unit(id), i = state.units.indexOf(u), prev = state.units[i - 1], next = state.units[i + 1]
-  bar(id.toUpperCase(), u.title)
+  bar(`${uno(id)}단원`, u.title)
   el.innerHTML = `<article class="unit">
     <header class="unithead">${art(u.id)}<div><p class="crumb"><a href="#/learn">핵심 정리</a> › ${u.subject}과목 ${SUBJ[u.subject]}</p>
     <p class="lead">${esc(u.oneLine)}</p></div></header>
@@ -78,7 +78,7 @@ views.memo = async (el, kind, arg) => {
   if (kind === 'ox') return ox(el)
   if (kind === 'key') return keys(el)
   const p = state.p, all = state.units.reduce((n, u) => n + u.keywords.length, 0), known = Object.values(p.srs).filter(c => c.box >= 3).length
-  bar('A1', '외우기')
+  bar('', '외우기')
   el.innerHTML = `<section class="trio">
     <a href="#/memo/card">${art('card')}<h2>낱말 카드</h2><p>뜻을 떠올려 보고 확인해요. 아는 카드는 1·3·7·14·30일 뒤에 다시 나와요.</p><span class="val">오늘 다시 볼 카드 ${dueCards().length}장<br>오래 기억한 카드 ${known}/${all}</span></a>
     <a href="#/memo/ox">${art('ox', true)}<h2>함정 OX</h2><p>헷갈리기 쉬운 문장 10개예요. 맞는 말인지 골라요.</p><span class="val">최고 ${p.oxBest || 0}/10</span></a>
@@ -91,7 +91,7 @@ function cards(el, uid) {
   const due = pool.filter(c => p.srs[c.key] && p.srs[c.key].due <= day()), fresh = pool.filter(c => !p.srs[c.key])
   const list = [...shuffle(due), ...(uid ? shuffle(fresh) : fresh.sort((a, b) => !!p.read[b.u.id] - !!p.read[a.u.id]))].slice(0, 15)
   const n = list.length; let at = 0, good = 0
-  bar('B1', uid ? `낱말 카드 · ${unit(uid).title}` : '낱말 카드')
+  bar('', uid ? `낱말 카드 · ${unit(uid).title}` : '낱말 카드')
   const draw = () => {
     if (at >= n) {
       el.innerHTML = `<section class="empty"><h2>${n ? `카드 ${n}장을 봤어요` : '오늘 볼 카드는 다 봤어요'}</h2><p>${n ? `${good}장은 바로 떠올렸어요.${good < n ? ' 나머지는 내일 다시 나와요.' : ''}` : '다른 단원을 고르거나 내일 다시 와요.'}</p><a class="btn main" href="#/memo">외우기 처음으로</a></section>`
@@ -133,7 +133,7 @@ function rounds(el, cell, title, items, best, again, show) {        // 10문제�
 }
 function ox(el) {
   const items = shuffle(state.units.flatMap(u => u.traps.map(t => ({...t, u})))).slice(0, 10).map(t => ({...t, truth: Math.random() < .5}))
-  rounds(el, 'C1', '함정 OX', items, 'oxBest', ox, (t, done) => {
+  rounds(el, '', '함정 OX', items, 'oxBest', ox, (t, done) => {
     el.innerHTML = `<section class="cardbox"><p class="muted">${esc(t.u.title)}</p><p class="big">${esc(t.truth ? t.right : t.wrong)}</p><div class="pair ox"><button class="btn" data-v="1">O 맞아요</button><button class="btn" data-v="0">X 틀려요</button></div><div id="why"></div><button class="btn main" id="next" hidden>다음</button></section>`
     $$('.ox button', el).forEach(b => { b.onclick = () => {
       const ok = (b.dataset.v === '1') === t.truth
@@ -145,7 +145,7 @@ function ox(el) {
 function keys(el) {
   const pool = state.units.flatMap(u => (u.keys || []).map(k => ({...k, s: u.subject, u})))
   const norm = k => k.replace(/\s/g, '').toLowerCase()
-  rounds(el, 'D1', '단축키 맞히기', shuffle(pool).slice(0, 10), 'keyBest', keys, (t, done) => {
+  rounds(el, '', '단축키 맞히기', shuffle(pool).slice(0, 10), 'keyBest', keys, (t, done) => {
     const others = [...new Map(shuffle(pool.filter(x => x.s === t.s && norm(x.k) !== norm(t.k) && x.d !== t.d)).map(x => [norm(x.k), x.k])).values()].slice(0, 3)
     el.innerHTML = `<section class="cardbox"><p class="muted">${SUBJ[t.s]} · ${esc(t.u.title)}</p><p class="big">${esc(t.d)}</p><div class="keyopts">${shuffle([t.k, ...others]).map(k => `<button class="btn" data-k="${esc(k)}">${kbd(k)}</button>`).join('')}</div><button class="btn main" id="next" hidden>다음</button></section>`
     $$('.keyopts button', el).forEach(b => { b.onclick = () => {
@@ -158,7 +158,7 @@ function keys(el) {
 const WHY = ['몰랐어요', '헷갈렸어요', '실수했어요']
 views.wrong = async el => {
   const p = state.p, Q = await api.loadQuestions(), ids = Object.keys(p.wrong).filter(id => Q.has(id)).sort()
-  bar('A1', '오답 노트', ids.length ? `<b>${ids.length}문제</b>` : '')
+  bar('', '오답 노트', ids.length ? `<b>${ids.length}문제</b>` : '')
   if (!ids.length) { el.innerHTML = `<section class="empty">${art('empty')}<h2>남은 오답이 없어요</h2><p>문제를 풀다 틀리면 여기에 모여요. 두 번 이어서 맞히면 저절로 빠져요.</p><a class="btn main" href="#/solve/quick">약한 단원 10문제 풀기</a></section>`; return }
   const by = {}
   ids.forEach(id => (by[id.slice(0, 3)] ||= []).push(id))
@@ -176,7 +176,7 @@ views.wrong = async el => {
 /* ---------- 나의 기록 ---------- */
 views.me = async el => {
   const p = state.p, me = state.me, all = await api.myAttempts(), ex = all.filter(a => a.mode === 'exam')
-  bar('A1', '나의 기록')
+  bar('', '나의 기록')
   el.innerHTML = `<section class="two"><div><h2>${esc(me.name)}</h2><p class="muted">${esc(me.email)}</p>
     <dl class="nums"><div><dt>푼 문제</dt><dd>${Object.keys(p.done).length}</dd></div><div><dt>모의고사</dt><dd>${ex.length}번</dd></div><div><dt>합격선 넘은 횟수</dt><dd>${ex.filter(a => a.pass).length}번</dd></div><div><dt>이어서 공부한 날</dt><dd>${streak()}일 <small>최고 ${p.streak.best || 0}일</small></dd></div></dl></div>
     <p class="right"><button class="btn" id="out">로그아웃</button></p></section>
@@ -188,7 +188,7 @@ views.me = async el => {
 
 /* ---------- 시험 안내 ---------- */
 views.info = async el => {
-  bar('A1', '시험 안내')
+  bar('', '시험 안내')
   const plans = [[7, '7일', '하루 6~7단원씩 나흘 동안 읽고, 남은 날은 모의고사와 오답 노트'], [14, '14일', '하루 2~3단원씩 읽고, 마지막 사흘은 모의고사와 오답 노트'], [28, '28일', '하루 1~2단원씩 천천히 읽고, 마지막 주에 모의고사 10회']]
   el.innerHTML = `<section class="info"><p class="lead">컴퓨터활용능력은 대한상공회의소가 시행하는 국가기술자격이에요. 필기에 합격해야 실기를 볼 수 있어요.</p>
   <div class="scroll"><table class="list plain"><tbody>

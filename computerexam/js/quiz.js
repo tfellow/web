@@ -1,6 +1,6 @@
 // 문제 풀기: 실전 모의고사(타이머·답안지) / 바로 채점하는 연습
-import * as api from './api.js?v=2'
-import {art, bar, esc, $, $$, state, SUBJ, shuffle, unit, save, mark, unitStat, stem, scoreBar, say} from './ui.js?v=2'
+import * as api from './api.js?v=3'
+import {art, bar, esc, $, $$, state, SUBJ, shuffle, unit, save, mark, unitStat, stem, scoreBar, say} from './ui.js?v=3'
 export const views = {}
 let S = null, tick, keyFn                                   // 지금 푸는 문제 묶음
 const N = '①②③④', LIMIT = 40 * 60e3
@@ -18,7 +18,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 /* ---------- 모의고사 목록 ---------- */
 views.mock = async el => {
   const [mocks, all] = await Promise.all([api.loadMocks(), api.myAttempts()]), p = state.p
-  bar('A1', '모의고사')
+  bar('', '모의고사')
   const header = `<header class="mockhead">${art('mock')}<p class="lead">실전은 40문제를 40분 안에 풀고 한꺼번에 채점해요. 연습은 시간 제한 없이 한 문제씩 바로 해설을 봐요.</p></header>`
   const table = papers => `<table class="list mocks"><thead><tr><th>회차</th><th>최고 점수</th><th>푼 횟수</th><th></th></tr></thead><tbody>${papers.map(m => {
     const a = all.filter(x => x.paper === m.id && x.mode === 'exam'), best = a.length ? Math.max(...a.map(x => x.score)) : null, going = p.exam?.paper === m.id
@@ -51,7 +51,7 @@ views.solve = async (el, kind, arg, alive) => {
   }
   if (!alive()) return
   const list = ids.map(id => Q.get(id)).filter(Boolean)
-  if (!list.length) { bar('A1', title); el.innerHTML = `<section class="empty"><h2>풀 문제가 없어요</h2><a class="btn main" href="${back}">돌아가기</a></section>`; return }
+  if (!list.length) { bar('', title); el.innerHTML = `<section class="empty"><h2>풀 문제가 없어요</h2><a class="btn main" href="${back}">돌아가기</a></section>`; return }
   const old = kind === 'mock' && p.exam?.paper === arg ? p.exam : null
   if (kind === 'mock' && !old && !await ask('40문제, 40분이에요. 중간에 나가도 푼 답과 남은 시간이 저장돼요.', '시작하기')) { if (alive()) location.hash = back; return }
   if (!alive()) return
@@ -135,7 +135,7 @@ function finish(s) {                                        // 연습 기록 저
 function practiceEnd() {
   const s = S, c = finish(s), miss = s.log.filter(x => !x[2]), Q = new Map(s.list.map(q => [q.id, q]))
   document.body.classList.remove('solving')
-  bar('A1', `${s.title} 결과`)
+  bar('', `${s.title} 결과`)
   s.el.innerHTML = `<section class="empty"><h2>${s.log.length}문제 가운데 ${c}문제 맞혔어요</h2><p>${miss.length ? '틀린 문제는 오답 노트에 넣어 두었어요.' : '모두 맞혔어요. 이 기세로 가요!'}</p><p><a class="btn main" href="${s.back}">돌아가기</a> ${miss.length ? '<a class="btn" href="#/wrong">오답 노트</a>' : ''}</p></section>${miss.length ? `<section><h2>틀린 문제</h2>${miss.map(([id, n]) => item(Q.get(id), n)).join('')}</section>` : ''}`
   scrollTo(0, 0)
 }
@@ -154,7 +154,7 @@ function grade() {
   const need = pass ? '이대로면 합격이에요. 다른 회차도 안정적으로 넘는지 확인해 봐요.' : low.length ? `${low.join(', ')} 점수가 40점보다 낮아요. 여기부터 다시 봐요.` : `평균 60점까지 ${24 - c1 - c2}문제 남았어요.`
   const us = {}; s.list.forEach((q, i) => { const u = us[q.unit] ||= {n: 0, c: 0}; u.n++; u.c += ans[i][2] })
   const weak = Object.entries(us).filter(([, x]) => x.c < x.n).sort((a, b) => (b[1].n - b[1].c) - (a[1].n - a[1].c)).slice(0, 6)
-  bar('A1', `${s.title} 결과`)
+  bar('', `${s.title} 결과`)
   s.el.innerHTML = `<section class="result ${pass ? 'pass' : ''}"><div class="verdict">
     ${art(pass ? 'pass' : 'retry')}<div><p class="score"><b>${score}</b>점</p><span class="stamp big ${pass ? 'ok' : ''}">${pass ? '합격선 넘음' : '합격선 아래'}</span></div></div>
     <div class="breakdown"><p>${need}</p>

@@ -63,7 +63,6 @@ svg{flex:none}
 .ribbon :focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
 .fbar{display:flex;align-items:center;min-height:46px;gap:12px}
 .namebox{font:600 .94rem/30px var(--mono);min-width:76px;text-align:center;background:var(--head);color:var(--link);border:1px solid var(--line);border-radius:5px}
-.fx{font:italic 600 1rem var(--mono);color:var(--mute);padding-right:12px;border-right:1px solid var(--line)}
 .fbar h1{flex:1;font-size:1.08rem;min-width:0;padding-block:6px}
 #barside{font:600 1rem var(--mono);color:var(--link)}
 #barside:empty{display:none}
@@ -436,7 +435,6 @@ body .ce-login-card button{border-radius:var(--radius);border:1px solid var(--li
   .who{max-width:5em}
   .fbar{gap:8px;min-height:42px}
   .namebox{min-width:54px;font-size:.85rem}
-  .fx{padding-right:8px;font-size:.9rem}
   .fbar h1{font-size:1rem}
   .tabs a{flex-direction:column;gap:1px;font-size:.81rem;min-height:54px;min-width:56px;padding:4px 10px;justify-content:center}
   .tabs a svg{width:18px;height:18px}
