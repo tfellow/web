@@ -6,7 +6,7 @@
 const GOOGLE_CLIENT_ID = '359186883636-p0v5hfmvii2b91a4d9cccn5099bbsl0c.apps.googleusercontent.com'
 const SB_URL = 'https://jkxdhyvnrvsiokbbbjtu.supabase.co'
 const SB_KEY = 'sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF'
-const DATA_VER = 1
+const DATA_VER = 2
 
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem('kh_' + k)) ?? d } catch { return d } }
 const put = (k, v) => { try { v == null ? localStorage.removeItem('kh_' + k) : localStorage.setItem('kh_' + k, JSON.stringify(v)) } catch {} }
@@ -288,6 +288,15 @@ async function roster() {
   const rows = await allRows(() => c.from('roster').select('email,name,grade,class_no,student_no').order('email')).catch(() => [])
   return rosterCache = new Map(rows.map(u => [String(u.email).toLowerCase(), u]))
 }
+// 교사 계정은 학생 현황·통계에서 빼요
+let adminCache
+async function notTeacher() {
+  if (!adminCache) {
+    const r = await (await client()).from('mg_admins').select('email')
+    adminCache = new Set([me.email, ...(r.data || []).map(x => String(x.email).toLowerCase())])
+  }
+  return x => !adminCache.has(String(x.email).toLowerCase())
+}
 const admin = () => { if (!me?.isAdmin) throw Error('교사 계정이 필요해요.') }
 const who = (people, email) => {
   const e = String(email).toLowerCase(), u = people.get(e) || {}
@@ -297,14 +306,14 @@ export const teacher = {
   async attempts() {
     admin()
     const c = await client()
-    const [people, rows] = await Promise.all([roster(), allRows(() => c.from('kh_attempts').select('*').order('created_at', {ascending: false}))])
-    return rows.map(x => ({...toAttempt(x), ...who(people, x.email)}))
+    const [people, ok, rows] = await Promise.all([roster(), notTeacher(), allRows(() => c.from('kh_attempts').select('*').order('created_at', {ascending: false}))])
+    return rows.filter(ok).map(x => ({...toAttempt(x), ...who(people, x.email)}))
   },
   async progress() {
     admin()
     const c = await client()
-    const [people, rows] = await Promise.all([roster(), allRows(() => c.from('kh_progress').select('email,data,updated_at').order('email'))])
-    return rows.map(x => { const p = full(x.data)
+    const [people, ok, rows] = await Promise.all([roster(), notTeacher(), allRows(() => c.from('kh_progress').select('email,data,updated_at').order('email'))])
+    return rows.filter(ok).map(x => { const p = full(x.data)
       return {...who(people, x.email), data: p, readCount: Object.values(p.readUnits).filter(Boolean).length, streak: p.streak.count || 0, lastActive: p.streak.lastDate || ''} })
   },
   async getSettings() {

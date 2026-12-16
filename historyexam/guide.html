@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="css/app.css?v=1">
+  <link rel="stylesheet" href="css/app.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#guide-main">설명서 본문으로 바로 가기</a>
@@ -162,7 +162,7 @@
   </footer>
 
   <script type="module">
-    import { initPrefs, getTheme, setTheme, getFontScale, setFontScale } from './js/prefs.js?v=1';
+    import { initPrefs, getTheme, setTheme, getFontScale, setFontScale } from './js/prefs.js?v=2';
     initPrefs();
     const sync = () => {
       document.getElementById('guide-theme-label').textContent = getTheme() === 'dark' ? '어둡게' : '밝게';

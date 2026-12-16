@@ -1,7 +1,7 @@
 // 공통 UI 유틸리티: 이스케이프, 날짜/D-day, 급수 판정, 진도 기록 도우미, 토스트, 이미지 확대 라이트박스
 
-import { ERAS, resolveEra } from './motifs.js?v=1';
-import { loadProgress, saveProgress } from './api.js?v=1';
+import { ERAS, resolveEra } from './motifs.js?v=2';
+import { loadProgress, saveProgress } from './api.js?v=2';
 
 export function esc(str) {
   if (str === null || str === undefined) return '';

@@ -1,18 +1,18 @@
 // MY History Exam — 앱 진입점 및 해시 라우터
 
-import { initPrefs, getTheme, setTheme, getFontScale, setFontScale } from './prefs.js?v=1';
-import { getUser, signIn, signOut, loadContent, restoreUser, deniedReason } from './api.js?v=1';
-import { esc, renderLoading, renderError, renderEmpty, initLightbox, toast } from './ui.js?v=1';
+import { initPrefs, getTheme, setTheme, getFontScale, setFontScale } from './prefs.js?v=2';
+import { getUser, signIn, signOut, loadContent, restoreUser, deniedReason } from './api.js?v=2';
+import { esc, renderLoading, renderError, renderEmpty, initLightbox, toast } from './ui.js?v=2';
 
-import { renderHome } from './views/home.js?v=1';
-import { renderInfo } from './views/info.js?v=1';
-import { renderLearn } from './views/learn.js?v=1';
-import { renderFreq } from './views/freq.js?v=1';
-import { renderMemo } from './views/memo.js?v=1';
-import { renderExam } from './views/exam.js?v=1';
-import { renderWrong } from './views/wrong.js?v=1';
-import { renderMe } from './views/me.js?v=1';
-import { renderTeacher } from './views/teacher.js?v=1';
+import { renderHome } from './views/home.js?v=2';
+import { renderInfo } from './views/info.js?v=2';
+import { renderLearn } from './views/learn.js?v=2';
+import { renderFreq } from './views/freq.js?v=2';
+import { renderMemo } from './views/memo.js?v=2';
+import { renderExam } from './views/exam.js?v=2';
+import { renderWrong } from './views/wrong.js?v=2';
+import { renderMe } from './views/me.js?v=2';
+import { renderTeacher } from './views/teacher.js?v=2';
 
 let currentCleanup = null;
 let renderSeq = 0;

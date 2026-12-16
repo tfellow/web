@@ -1,8 +1,8 @@
 // 2. 시험 안내 (#/info)
 // 시험 구조·급수·준비물·일정표·활용처, 공략(strategy), 학습 계획(plans→홈 미션 반영), FAQ, 공식 누리집 링크 및 기간 한정 개편 안내
 
-import { loadProgress, saveProgress } from '../api.js?v=1';
-import { esc, todayStr, formatKoreanDate, getNextExamStatus, toast } from '../ui.js?v=1';
+import { loadProgress, saveProgress } from '../api.js?v=2';
+import { esc, todayStr, formatKoreanDate, getNextExamStatus, toast } from '../ui.js?v=2';
 
 export async function renderInfo(container, { content, rerender }) {
   const prog = await loadProgress();

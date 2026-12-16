@@ -1,9 +1,9 @@
 // 3. 핵심 정리 (#/learn 및 #/learn/u01~u24)
 // 선사~현대 24개 단원 흐르는 연표 지도 + 단원 상세(한눈에·핵심·낱말·시험포인트·함정 뒤집기·외우는 방법·이 단원 기출 풀기)
 
-import { loadProgress, saveProgress } from '../api.js?v=1';
-import { ERAS, resolveEra, eraEmblemSvg, eraPatternBgSvg } from '../motifs.js?v=1';
-import { esc, recordStudyActivity, toast } from '../ui.js?v=1';
+import { loadProgress, saveProgress } from '../api.js?v=2';
+import { ERAS, resolveEra, eraEmblemSvg, eraPatternBgSvg } from '../motifs.js?v=2';
+import { esc, recordStudyActivity, toast } from '../ui.js?v=2';
 
 function eraStyleAttr(era) {
   return `style="--era-light:${era.color};--era-dark:${era.darkColor};--era-soft-light:${era.soft};--era-soft-dark:${era.darkSoft};"`;

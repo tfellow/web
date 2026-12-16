@@ -6,9 +6,9 @@
 // ⑤ 헷갈리는 짝 분류하기
 // ⑥ 왕·인물 / 문화유산 / 비교 자료 사전
 
-import { loadProgress, saveProgress } from '../api.js?v=1';
-import { ERAS, resolveEra, eraEmblemSvg } from '../motifs.js?v=1';
-import { esc, todayStr, recordStudyActivity, toast } from '../ui.js?v=1';
+import { loadProgress, saveProgress } from '../api.js?v=2';
+import { ERAS, resolveEra, eraEmblemSvg } from '../motifs.js?v=2';
+import { esc, todayStr, recordStudyActivity, toast } from '../ui.js?v=2';
 
 const SRS_INTERVALS = [1, 3, 7, 14, 30];
 

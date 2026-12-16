@@ -1,11 +1,11 @@
 // 7. 오답 노트 (#/wrong)
 // 틀린 문제를 시대별로 정리, 왜 틀렸는지 표시(몰랐음·헷갈림·실수), 다시 풀어 두 번 연속 맞히면 졸업!
 
-import { loadProgress, saveProgress, loadQuestions } from '../api.js?v=1';
-import { ERAS, resolveEra } from '../motifs.js?v=1';
+import { loadProgress, saveProgress, loadQuestions } from '../api.js?v=2';
+import { ERAS, resolveEra } from '../motifs.js?v=2';
 import {
   esc, circledNum, recordStudyActivity, renderEmpty, openLightbox, toast, paperName, scrollToQuestion, showCommentary,
-} from '../ui.js?v=1';
+} from '../ui.js?v=2';
 
 const REASONS = [
   { code: 'unknown', label: '몰랐음' },

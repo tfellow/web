@@ -1,12 +1,12 @@
 // 1. 홈 (#/home)
 // 다음 시험 D-day(접수 기간 안내), 나의 목표, 오늘의 미션 3개, 이어서 하기, 약한 시대
 
-import { loadProgress, saveProgress, myAttempts, loadPapers } from '../api.js?v=1';
-import { ERAS, eraEmblemSvg, eraPatternBgSvg } from '../motifs.js?v=1';
+import { loadProgress, saveProgress, myAttempts, loadPapers } from '../api.js?v=2';
+import { ERAS, eraEmblemSvg, eraPatternBgSvg } from '../motifs.js?v=2';
 import {
   esc, todayStr, getNextExamStatus, formatKoreanDate, goalCutoff,
   analyzeEraWeakness, levelName, toast,
-} from '../ui.js?v=1';
+} from '../ui.js?v=2';
 
 function countDueSrs(srsMap, today) {
   const entries = Object.values(srsMap || {});

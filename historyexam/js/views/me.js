@@ -1,12 +1,12 @@
 // 8. 나의 기록 (#/me)
 // 점수 변화 그래프, 시대별 실력, 연속 학습일(캘린더), 배지, 응시 이력
 
-import { myAttempts, loadProgress } from '../api.js?v=1';
-import { eraEmblemSvg } from '../motifs.js?v=1';
+import { myAttempts, loadProgress } from '../api.js?v=2';
+import { eraEmblemSvg } from '../motifs.js?v=2';
 import {
   esc, todayStr, formatKoreanDate, formatKoreanDuration,
   gradeLabel, levelName, analyzeEraWeakness, BADGE_DEFS, renderEmpty, paperName,
-} from '../ui.js?v=1';
+} from '../ui.js?v=2';
 
 function renderScoreChartSvg(attempts) {
   const ordered = attempts.slice().reverse().slice(-14); // 최근 14회 시간순

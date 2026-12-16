@@ -1,8 +1,8 @@
 // 4. 자주 나오는 것 (#/freq)
 // stats.json 데이터로만 표시: 단원별 출제 수 막대, 회차×시대 열지도, 많이 나온 주제 순위(클릭 시 해당 문제 풀기)
 
-import { ERAS, resolveEra } from '../motifs.js?v=1';
-import { esc, renderEmpty } from '../ui.js?v=1';
+import { ERAS, resolveEra } from '../motifs.js?v=2';
+import { esc, renderEmpty } from '../ui.js?v=2';
 
 export async function renderFreq(container, { content }) {
   const stats = content.stats || { papers: [], units: {}, eras: {}, topics: [], kinds: {} };

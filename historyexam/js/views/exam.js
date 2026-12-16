@@ -5,13 +5,13 @@
 
 import {
   loadPapers, loadPaper, loadQuestions, myAttempts, saveAttempt, loadProgress, saveProgress,
-} from '../api.js?v=1';
-import { ERAS, resolveEra, stampSvg } from '../motifs.js?v=1';
+} from '../api.js?v=2';
+import { ERAS, resolveEra, stampSvg } from '../motifs.js?v=2';
 import {
   esc, formatKoreanDate, formatDuration, formatKoreanDuration,
   calcGrade, levelName, circledNum, recordStudyActivity,
   renderEmpty, openLightbox, toast, paperName, scrollToQuestion, showCommentary,
-} from '../ui.js?v=1';
+} from '../ui.js?v=2';
 
 const KINDS = ['사료', '사진·유물', '지도', '연표·순서', '대화·삽화', '표·자료', '개념'];
 const YEARS = ['2026', '2025', '2024', '2023', '2022'];

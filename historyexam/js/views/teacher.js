@@ -2,8 +2,8 @@
 // 학생별 응시 횟수·최고 점수·급수·약한 시대·마지막 학습일 표(정렬·검색·CSV)
 // 설정(앱 열기/닫기, 학교 밖 계정 허용: 기본 꺼짐)
 
-import { getUser, teacher } from '../api.js?v=1';
-import { esc, todayStr, gradeLabel, renderEmpty, toast, analyzeEraWeakness } from '../ui.js?v=1';
+import { getUser, teacher } from '../api.js?v=2';
+import { esc, todayStr, gradeLabel, renderEmpty, toast, analyzeEraWeakness } from '../ui.js?v=2';
 
 function csvEscape(v) {
   const s = String(v ?? '');
