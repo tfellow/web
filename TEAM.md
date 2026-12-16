@@ -36,7 +36,7 @@
 | `textbook/` | 교과서 수업실 | ChatGPT | ChatGPT |
 | `wordrush/` | MY Word Rush | Antigravity | Antigravity |
 | `writing1/` | MY Writing Tutor (영작문) | Antigravity | Antigravity |
-| `class123/` | MY Class | Antigravity | Antigravity (학생 백업 파일은 절대 커밋 금지) |
+| `class123/` | MY Class | Antigravity (자리 화면 `seats*`는 Codex+Claude) | Antigravity, `seats*`는 Claude (학생 백업 파일은 절대 커밋 금지) |
 | `quiz/`, `quiz-queens/` | Quiz Queens | Antigravity | Antigravity |
 | `app/` | MY Reading Passport | 선생님 업로드 | Claude |
 | `cloze/`, `danuhsup/` | MY Cloze, MY Word Forest | Claude | Claude |

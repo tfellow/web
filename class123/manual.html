@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MY Class 동적 사용 설명서 & 버전/프롬프트 관리 시스템 (v2.3.0)</title>
+  <title>MY Class 동적 사용 설명서 & 버전/프롬프트 관리 시스템 (v2.4.0)</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
   <style>
@@ -533,7 +533,7 @@
       <div>
         <div style="display:flex; align-items:center; gap:8px;">
           <strong class="font-display" style="font-size:1.35rem;">MY Class 사용 설명서</strong>
-          <span class="version-pill">v2.3.0 최신</span>
+          <span class="version-pill">v2.4.0 최신</span>
         </div>
         <div style="font-size:0.78rem; color:var(--text-secondary);">동적 가이드 · 프롬프트 아카이브 · 버전 히스토리</div>
       </div>
@@ -573,7 +573,7 @@
 
       <div class="hero-stats">
         <div class="stat-card">
-          <div class="num">v2.3.0</div>
+          <div class="num">v2.4.0</div>
           <div class="label">현재 버전</div>
         </div>
         <div class="stat-card">
@@ -877,6 +877,51 @@
             </li>
           </ul>
         </article>
+
+        <!-- 가이드 9 -->
+        <article class="guide-card searchable-item">
+          <div class="guide-card-header">
+            <div class="guide-icon">🪑</div>
+            <div>
+              <h3>9. 자리 배치 & 자리 바꾸기</h3>
+              <span style="font-size:0.8rem; color:var(--text-secondary);">상단 [🪑 자리]</span>
+            </div>
+          </div>
+          <ul class="step-list">
+            <li>
+              <span class="step-badge">첫 자리표</span>
+              <div><strong>2·2·2 / 2·3·2 / 4명 모둠 / 3명 모둠</strong> 그림을 누르고 <strong><code>[번호순으로 앉히기]</code></strong>나 <strong><code>[섞어서 앉히기]</code></strong>를 누르면 돼요.</div>
+            </li>
+            <li>
+              <span class="step-badge">모양</span>
+              <div><strong><code>[자리 모양 바꾸기]</code></strong>에서 분단 수와 분단마다 앉는 수, 모둠 인원(2~6명), ㄷ자형을 정해요. 혼자 남는 학생은 혼자 앉거나 옆 짝과 3명이 앉게 고를 수 있어요.</div>
+            </li>
+            <li>
+              <span class="step-badge">자리 바꾸기</span>
+              <div>새 자리를 <strong>한 번에 · 한 명씩 · 분단(모둠)마다</strong> 공개해요. 프리젠터나 Space, → 키로 넘겨요. <strong><code>[이 자리로 정하기]</code></strong>를 눌러야 바뀌고, 그 전에는 지금 자리가 그대로예요.</div>
+            </li>
+            <li>
+              <span class="step-badge">점수 주기</span>
+              <div>자리를 누르면 그 학생에게, <strong>분단·모둠 이름표</strong>를 누르면 모두에게 으쓱·머쓱 카드를 줘요. 모둠 점수는 이 자리로 바꾼 뒤 / 오늘 / 전체 중에서 골라 봐요.</div>
+            </li>
+            <li>
+              <span class="step-badge">자리 옮기기</span>
+              <div>끌어다 놓거나 두 자리를 차례로 누르면 맞바꿔요. 자리를 고정하거나 책상을 끌 수도 있어요.</div>
+            </li>
+            <li>
+              <span class="step-badge">학생 조건</span>
+              <div><strong>짝궁으로 만들 학생, 짝궁이 되면 안 되는 학생, 앞자리가 필요한 학생</strong>을 정해요. 지난 짝은 저절로 피해요. 이 내용은 선생님만 보는 창에만 나오고 교실 화면과 인쇄물에는 나오지 않아요.</div>
+            </li>
+            <li>
+              <span class="step-badge">저장</span>
+              <div>평소 자리, 모둠 수업, 시험 대형을 이름 붙여 12개까지 저장하고 바꿔 써요. 지난 자리 10번도 다시 볼 수 있어요.</div>
+            </li>
+            <li>
+              <span class="step-badge">인쇄</span>
+              <div>학생용(칠판이 위), 교사용(교탁이 아래), 둘 다 중에서 골라요. 번호, 명렬표, 빈 확인 칸, 꾸밈 3가지, A4 가로·세로를 정할 수 있어요.</div>
+            </li>
+          </ul>
+        </article>
       </div>
     </section>
 
@@ -1137,11 +1182,27 @@
           </div>
         </div>
 
+        <!-- 30차 프롬프트 (v2.4.0) -->
+        <div class="timeline-item searchable-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:1.15rem; color:var(--blue);">[30차 프롬프트] 자리 배치 & 자리 바꾸기</strong>
+            <span class="version-pill">v2.4.0 최신</span>
+          </div>
+          <div class="prompt-quote">"자리 바꾸기 웹앱을 만들고 싶어. MY Class 앱의 일부로 들어가는 것도 좋을 거 같아. … 짝궁 만들 학생, 짝궁이 안 되야할 학생도 반영할 수 있게 해 줘"</div>
+          <div class="impl-tags">
+            <span class="impl-tag">🪑 분단형·모둠형·ㄷ자형, 남는 학생 처리 선택</span>
+            <span class="impl-tag">⭐ 자리·분단·모둠을 눌러 으쓱/머쓱 주기, 모둠 점수판</span>
+            <span class="impl-tag">🤝 짝궁 만들기·짝궁 금지·앞자리·지난 짝 피하기</span>
+            <span class="impl-tag">🎲 새 자리 공개 화면 (프리젠터 지원)</span>
+            <span class="impl-tag">🖨️ 학생용·교사용 배치도와 명렬표 인쇄, 꾸밈 3가지</span>
+          </div>
+        </div>
+
         <!-- 29차 프롬프트 (v2.3.0) -->
         <div class="timeline-item searchable-item">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <strong style="font-size:1.15rem; color:var(--blue);">[29차 프롬프트] 테마 9개 중에서 고르기</strong>
-            <span class="version-pill">v2.3.0 최신</span>
+            <span class="version-pill">v2.3.0</span>
           </div>
           <div class="prompt-quote">"class123의 테마를 여러 개 만들어서 선택할 수 있게 해 줘. 지금은 다크 테마와 밝은 테마만 있어"</div>
           <div class="impl-tags">
@@ -1320,7 +1381,17 @@
             </thead>
             <tbody>
               <tr>
-                <td style="padding:12px 14px; border-bottom:1px solid var(--border-color); font-weight:900; color:var(--green);">v2.3.0 (현재)</td>
+                <td style="padding:12px 14px; border-bottom:1px solid var(--border-color); font-weight:900; color:var(--green);">v2.4.0 (현재)</td>
+                <td style="padding:12px 14px; border-bottom:1px solid var(--border-color);">2026-12-17</td>
+                <td style="padding:12px 14px; border-bottom:1px solid var(--border-color);">
+                  • <strong>자리 배치</strong>: 상단 <code>[🪑 자리]</code> 탭 — 분단·모둠·ㄷ자 배치, 학생 조건(짝궁·짝궁 금지·앞자리·지난 짝), 공개 화면, 저장한 배치와 지난 자리<br/>
+                  • 자리·분단·모둠을 눌러 으쓱/머쓱 주기, 모둠 점수판<br/>
+                  • 학생용·교사용 배치도와 명렬표 인쇄 (꾸밈 3가지)
+                </td>
+                <td style="padding:12px 14px; border-bottom:1px solid var(--border-color);"><code>seats.js</code>, <code>seats-engine.js</code>, <code>seats.css</code>, <code>app.js</code>, <code>index.html</code>, <code>manual.html</code>, <code>CHANGELOG.md</code></td>
+              </tr>
+              <tr>
+                <td style="padding:12px 14px; border-bottom:1px solid var(--border-color); font-weight:900; color:var(--green);">v2.3.0</td>
                 <td style="padding:12px 14px; border-bottom:1px solid var(--border-color);">2026-11-17</td>
                 <td style="padding:12px 14px; border-bottom:1px solid var(--border-color);">
                   • <strong>테마 9개 중에서 고르기</strong>: 왼쪽 도구 <code>[🎨 테마]</code> 버튼으로 선택 창 열기 — 밝은 테마 6개, 어두운 테마 3개<br/>

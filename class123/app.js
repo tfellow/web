@@ -3,7 +3,7 @@
    현재 버전: v2.1.1 (다중 선택 플로팅 바 줄바꿈 방지 및 가변 너비 최적화)
    ========================================================================== */
 
-const APP_VERSION = 'v2.3.0';
+const APP_VERSION = 'v2.4.0';
 const STORAGE_KEY = 'CLASS123_PLUS_STATE_V1';
 
 // Firebase 기본 클라우드 설정 (my-kahoot-smy 프로젝트 자동 연결)
@@ -1042,6 +1042,7 @@ function renderClassSelector() {
 
 function handleClassChange(classId) {
   state.currentClassId = classId;
+  if (state.currentView === 'seats') window.Seats?.reset();
   selectedStudentIds.clear();
   lastPickedStudents = [];
   saveState();
@@ -1055,6 +1056,8 @@ function syncNavActiveState() {
 
   if (viewName === 'students') {
     document.getElementById('top-tab-students')?.classList.add('active');
+  } else if (viewName === 'seats') {
+    document.getElementById('top-tab-seats')?.classList.add('active');
   } else if (viewName === 'luckydraw') {
     if (state.drawMode === 'flip') {
       document.getElementById('top-tab-flip')?.classList.add('active');
@@ -1101,6 +1104,8 @@ function renderCurrentView() {
 
   if (state.currentView === 'students') {
     renderStudentsGrid();
+  } else if (state.currentView === 'seats') {
+    window.Seats?.render();
   } else if (state.currentView === 'thermometer') {
     renderThermometerView();
   } else if (state.currentView === 'luckydraw') {

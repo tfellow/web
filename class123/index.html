@@ -10,6 +10,7 @@
   <title>MY Class · 스마트 학급 경영 & 수업 도구</title>
 <link rel="icon" href="../app/icon-192.png" type="image/png">
   <link rel="stylesheet" href="styles.css?v=2.3.1" />
+  <link rel="stylesheet" href="seats.css?v=2.4.0" />
   <!-- Firebase SDK (v10 compat: 실시간 클라우드 동기화) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -40,6 +41,9 @@
     <nav class="main-nav-tabs">
       <button class="nav-tab active" id="top-tab-students" data-view="students" onclick="switchView('students')">
         <span>👥</span> 우리반
+      </button>
+      <button class="nav-tab" id="top-tab-seats" data-view="seats" onclick="switchView('seats')">
+        <span>🪑</span> 자리
       </button>
       <button class="nav-tab" id="top-tab-random" data-view="luckydraw-random" onclick="switchView('luckydraw', 'random')">
         <span>🎲</span> 뽑기
@@ -125,11 +129,12 @@
       </button>
 
       <!-- 설명서 아래 버전 표시 배지 -->
-      <div id="app-version-badge" class="sidebar-version-badge" onclick="window.open('manual.html', '_blank')" title="클래스123 버전 v2.3.0 (클릭 시 사용 설명서 열기)">v2.3.0</div>
+      <div id="app-version-badge" class="sidebar-version-badge" onclick="window.open('manual.html', '_blank')" title="클래스123 버전 v2.4.0 (클릭 시 사용 설명서 열기)">v2.4.0</div>
     </aside>
 
     <!-- 우측 메인 컨텐츠 영역 -->
     <main class="workspace-content">
+      <section id="view-seats" class="view-panel"></section>
 
       <!-- ====================================================================
            뷰 1: 우리반 학생 (번호 + 이름 카드 그리드)
@@ -1145,7 +1150,9 @@
     </div>
   </div>
 
-  <script src="app.js?v=2.3.1"></script>
+  <script src="app.js?v=2.4.0"></script>
+  <script src="seats-engine.js?v=2.4.0"></script>
+  <script src="seats.js?v=2.4.0"></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>
