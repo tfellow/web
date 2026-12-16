@@ -45,6 +45,7 @@ const APPS = [
   { id: "grammar2", name: "문법 2.0", icon: "🏠", src: "sb", url: "../grammar2/" },
   { id: "lessonlab", name: "단원 워크북", icon: "🧪", src: "sb", url: "../lessonlab/" },
   { id: "escape", name: "교과서 방탈출", icon: "🗝️", src: "sb", url: "../escape/" },
+  { id: "cexam", name: "컴활 필기", icon: "💻", src: "sb", url: "../computerexam/" },
   { id: "history", name: "역사 박물관", icon: "🏛️", src: "sb", url: "../history/" },
   { id: "myarcade", name: "English Arcade", icon: "🎮", src: "sb", url: "../my-english-arcade/" },
   { id: "wordrush", name: "Word Rush", icon: "🏁", src: "sb", url: "../wordrush/" },
@@ -59,7 +60,7 @@ const APPS = [
 ];
 const APP = Object.fromEntries(APPS.map(a => [a.id, a]));
 const SOURCES = {
-  sb: { name: "Supabase", desc: "독서 여권 · 지식 여권 · 리딩 메트로 · 문법 · 문법 2.0 · 단어숲 · Cloze · 영작문 · 패턴 작문 · Quiz Queens · Brain Up · 두뇌 퍼즐 · 말하기 · 레벨 테스트 · 한국어 어휘 · 기초 테스트 · 기초 학습 · 역사 박물관 · English Arcade · Word Rush · Word Arcade · 문장 체육관 · 오늘의 영어 · 학생 명단" },
+  sb: { name: "Supabase", desc: "독서 여권 · 지식 여권 · 리딩 메트로 · 문법 · 문법 2.0 · 단어숲 · Cloze · 영작문 · 패턴 작문 · Quiz Queens · Brain Up · 두뇌 퍼즐 · 말하기 · 레벨 테스트 · 한국어 어휘 · 기초 테스트 · 기초 학습 · 컴활 필기 · 역사 박물관 · English Arcade · Word Rush · Word Arcade · 문장 체육관 · 오늘의 영어 · 학생 명단" },
   fk: { name: "Firebase (Kahoot)", desc: "Kahoot · MY Class · 보상" },
 };
 
@@ -255,7 +256,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "history", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "cexam", "history", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -498,6 +499,13 @@ async function sbLoad() {
         s: qt ? num(r.quiz_best) : null, n: qt || null, p: qt ? pct(r.quiz_best, qt) : null, puzzles: num(r.puzzles), mastered: num(r.mastered) });
     });
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || ""))) warn("역사 박물관", e); }
+
+  try { // MY Computer Exam (컴활 2급 필기) — 한 번 푼 것 = 이벤트 1개. 표가 아직 없으면 조용히 넘어가요
+    const M = { exam: "실전 모의고사", practice: "모의고사 연습", unit: "단원 문제", review: "오답 다시 풀기", quick: "약한 단원 10문제" };
+    const rows = await sbAll(() => c.from("ce_attempts").select("email,created_at,mode,paper,score,pass,total,correct"));
+    rows.forEach(a => addEvent({ e: a.email, a: "cexam", t: toMs(a.created_at), k: a.mode === "exam" ? "test" : "quiz", title: M[a.mode] + (a.paper ? ` ${+a.paper.slice(1)}회` : ""),
+      mode: a.mode, score: a.score, pass: a.pass, s: num(a.correct), n: num(a.total), p: a.total ? pct(a.correct, a.total) : null }));
+  } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || ""))) warn("컴활 필기", e); }
 
   try { // MY English Arcade — 게임 1판 = 이벤트 1개 (payload 에서 필요한 칸만 읽어요)
     const MODE = { meaning: "뜻을 찾아라", reverse: "영단어 탐정", definition: "영영풀이 퀘스트", spelling: "스펠링 챌린지", cloze: "빈칸의 비밀", sentence: "문장 공작소", match: "단어 짝꿍", memory: "메모리 플립", listening: "리스닝 랩", anagram: "알파벳 믹서", truefalse: "트루 오어 폴스", crypto: "암호 문장 연구소" };
@@ -904,6 +912,11 @@ function cell(id, email, x) {
       const ok = s.items.reduce((t, e) => t + num(e.s), 0), n = s.items.reduce((t, e) => t + num(e.n), 0), xp = s.items.reduce((t, e) => t + num(e.xp), 0);
       return { main: n, on, html: `<span class="m">${n}문항 · ${pct(ok, n)}%</span><span class="sub">${s.items.length}일 · +${xp} XP</span>`, csv: `${n}문항 / 정답률 ${pct(ok, n)}% / ${s.items.length}일 / XP ${xp}` };
     }
+    case "cexam": { // 실전 모의고사 최고 점수와 고른 기간의 정답률
+      if (!s) return x?.lastApp[id] ? { ...none, html: `<span class="sub">${fmtWhen(x.lastApp[id])}</span>`, main: 0 } : none;
+      const c = ceSum(s.items);
+      return { main: c.exams ? 1000 + c.best : c.q, on, html: `<span class="m">💻 ${c.exams ? "최고 " + c.best + "점" : c.q + "문제"}</span><span class="sub">${c.exams ? "모의 " + c.exams + "회" + (c.pass ? " · 합격선 " + c.pass + "회" : "") : "정답률 " + c.acc + "%"}</span>`, csv: `모의고사 ${c.exams}회 / 최고 ${c.best ?? ""} / 합격선 ${c.pass}회 / ${c.q}문제 / 정답률 ${c.acc}%` };
+    }
     case "history": case "myarcade": case "wordrush": case "warcade": case "wquest": case "sgym": case "today": {
       if (!s) return x?.lastApp[id] ? { ...none, html: `<span class="sub">${fmtWhen(x.lastApp[id])}</span>`, main: 0 } : none;
       const a = avg(s.ps), sum = k => s.items.reduce((t, e) => t + num(e[k]), 0);
@@ -1138,6 +1151,9 @@ function maybePublish(force) {
   if (!force && state.pub.at && Date.now() - state.pub.at < 10 * 60e3) return;
   clearTimeout(pubT); pubT = setTimeout(publishSummaries, 1500);
 }
+// MY Computer Exam 요약: 실전 모의고사 횟수·최고 점수·합격선 넘은 횟수, 푼 문제와 정답률
+const ceSum = l => { const x = l.filter(e => e.mode === "exam"), q = l.reduce((t, e) => t + num(e.n), 0), ok = l.reduce((t, e) => t + num(e.s), 0);
+  return { n: l.length, exams: x.length, best: x.length ? Math.max(...x.map(e => num(e.score))) : null, pass: x.filter(e => e.pass).length, q, acc: q ? pct(ok, q) : 0 }; };
 // MY Korean Vocab Test 레벨 이름 (korvocab/engine.js의 label과 같아요)
 const kvLabel = l => `Lv.${l} ${["씨앗", "새싹", "묘목", "나무", "숲"][Math.floor((l - 1) / 4)] || ""} ${["Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ"][(l - 1) % 4] || ""}`;
 // MY Grammar Test 문법 지수·CEFR (grammartest/engine.js의 gIndex·cefrOf와 같은 계산)
@@ -1182,6 +1198,7 @@ function studentSummary(p, Mall, Mweek) {
   const vtx = items("vtest").slice().sort((a, b) => b.t - a.t); if (vtx.length) apps.vtest = { n: vtx.length, size: vtx[0].vsize, cefr: vtx[0].cefr, last: vtx[0].t };
   const gtx = items("gtest").slice().sort((a, b) => b.t - a.t); if (gtx.length) apps.gtest = { n: gtx.length, label: gtx[0].label, score: gtScore(gtx[0].theta), s: gtx[0].s, items: gtx[0].n, last: gtx[0].t };
   const kvx = items("kvtest").slice().sort((a, b) => b.t - a.t); if (kvx.length) apps.kvtest = { n: kvx.length, level: kvx[0].lvl, label: kvLabel(kvx[0].lvl), s: kvx[0].s, items: kvx[0].n, last: kvx[0].t };
+  const cex = items("cexam"); if (cex.length) apps.cexam = { ...ceSum(cex), last: Math.max(...cex.map(e => e.t)) };
   const bt = items("basic").slice().sort((a, b) => b.t - a.t); if (bt.length) apps.basic = { n: bt.length, level: bt[0].lvl, label: bt[0].label, lex: bt[0].lex, ar: bt[0].ar, last: bt[0].t };
   const bs = state.snap.steps.get(p.email), bsi = items("steps"); if (bs) apps.steps = { passed: bs.passed, tests: bs.tests, start: bs.start, wrong: bs.wrong, tries: bsi.length, avg: bsi.length ? Math.round(avg(bsi.map(e => num(e.p)))) : null, last: bs.last };
   const bb = state.snap.boost.get(p.email), bbi = items("boost"); if (bb) apps.boost = { passed: bb.passed, diag: bb.diag, wrong: bb.wrong, tries: bbi.length, avg: bbi.length ? Math.round(avg(bbi.map(e => num(e.p)))) : null, last: bb.last };
@@ -1267,7 +1284,7 @@ function renderConn() {
   });
   box.querySelectorAll("[data-out]").forEach(b => b.onclick = async () => {
     const id = b.dataset.out;
-    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "history", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]); renderConn(); render(); }
+    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "cexam", "history", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]); renderConn(); render(); }
     else fbSignOut(id);
   });
 }
@@ -1402,6 +1419,7 @@ function evValue(ev) {
   if (ev.a === "metro") return ev.k === "summary" ? "🧩 완성" : `🚇 ${ev.s}/${ev.n}`;
   if (ev.a === "today") return `📅 ${ev.s}/${ev.n}${ev.s === ev.n ? " ⭐" : ""}`;
   if (ev.a === "sentence2") return `📝 ${ev.s}/${ev.n}`;
+  if (ev.a === "cexam") return ev.mode === "exam" ? `💻 ${ev.score}점${ev.pass ? " 합격선 넘음" : ""}` : `💻 ${ev.s}/${ev.n}`;
   if (ev.a === "history") return ev.n ? `🏛️ ${ev.s}/${ev.n}` : "🏛️ 관람";
   if (ev.a === "brainup") return `🧠 ${ev.s}/${ev.n} · +${ev.pts}점`;
   if (ev.a === "escape") return `🗝️ ${"★".repeat(ev.s || 0) || "탈출"}`;

@@ -22,6 +22,7 @@
 
 형식: `- 날짜 · AI · 폴더 · 한 일 · 커밋`
 
+- 2026-12-16 · Claude(+Codex 문항 초안, Gemini 교차 풀이) · computerexam(신규), myeverse, teacher, me, assets, privacy · (선생님 요청) **MY Computer Exam · 컴활 2급 필기**: 2027~2029 출제기준, 28개 단원(정리·암기 카드·O/X·단축키), 새로 쓴 736문항(모의고사 10회×40 + 단원 336, 기출 없음), 오답 노트, 교사 화면. 표 `ce_*`(SQL 실행함), 로그인은 학교 계정만. 첫 화면 "자격증" 묶음, 서랍, Hub id `cexam`, 나의 페이지 등록. 실제 학생 로그인 저장은 아직 확인 전 · 이 커밋
 - 2026-12-16 · Claude(+Codex 유의어 묶음) · danuhsup · (선생님 요청) 🏆 영어 어휘 챌린지: 단어장별 경시대회. 교사 [챌린지] 탭에서 단어장·단원(여러 권), 유형 8종 문제 수, 시작·종료 시각을 정하면 문제 자동 생성(뜻이 같은 보기 제외, 문장 빈칸은 변화형까지 일치). 학생은 한 번 응시, 정답률→걸린 시간(0.1초) 순위, 종료 후 공개. 시간·채점은 서버(ds_challenges, ds_ch_entries, ds_ch_* 함수, supabase_ds_challenge.sql 실행함). 기존 퀴즈 보기도 같은 뜻 제외. 설명서 갱신 · 이번 커밋
 - 2026-12-15 · Codex + Claude · korvocab (새 앱), myeverse(국어·문학 칸 카드·korean-vocab-test.jpg), assets/my-apps.js(v19, 모든 페이지), teacher(hub.js v43: kvtest), me, privacy.html, TEAM.md · (선생님 요청) MY Korean Vocab Test · 말숲: Codex가 만든 한국어 어휘 레벨 테스트(200문항, 20레벨)에 Claude가 로그인·서버 저장·이어 풀기·재응시 간격(기본 2주)·교사 화면(결과 / 통계 / 어휘·문항 / 설정) 추가, 문항 7개의 보기·예문 손봄, supabase_kv.sql 실행 완료. 앞으로 원본은 이 폴더(★ChatGPT★ 쪽 말숲은 옛 사본). 실제 학생 계정 로그인 확인은 아직 · 이번 커밋
 - 2026-12-15 · Claude(+Codex) · quizbattle, teacher/hub.js · 학생 자율 게임 모드 3종(🚀 로켓 레이스·💎 보물 캐기·🏰 탑 쌓기 팀전): 교사는 세트·게임·시간만 정하고 학생은 각자 무작위 문제를 풂(틀린 문제는 3문제 뒤 다시). 화면·게임은 Codex, 서버 채점(qb_arcade_* RPC, qb_play_log, supabase_qb_arcade.sql 실행함)·api·Hub 정답률은 Claude. 실시간 모드는 클래식·팀 대결만 남김 · (이 커밋)
