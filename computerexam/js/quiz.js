@@ -1,6 +1,6 @@
 // 문제 풀기: 실전 모의고사(타이머·답안지) / 바로 채점하는 연습
-import * as api from './api.js'
-import {bar, esc, $, $$, state, SUBJ, shuffle, unit, save, mark, unitStat, stem, scoreBar, say} from './ui.js'
+import * as api from './api.js?v=2'
+import {art, bar, esc, $, $$, state, SUBJ, shuffle, unit, save, mark, unitStat, stem, scoreBar, say} from './ui.js?v=2'
 export const views = {}
 let S = null, tick, keyFn                                   // 지금 푸는 문제 묶음
 const N = '①②③④', LIMIT = 40 * 60e3
@@ -19,11 +19,13 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 views.mock = async el => {
   const [mocks, all] = await Promise.all([api.loadMocks(), api.myAttempts()]), p = state.p
   bar('A1', '모의고사')
-  el.innerHTML = `<section><p class="lead">실전은 40문제를 40분 안에 풀고 한꺼번에 채점해요. 연습은 시간 제한 없이 한 문제씩 바로 해설을 봐요.</p>
-  <div class="scroll"><table class="list mocks"><thead><tr><th>회차</th><th>최고 점수</th><th>푼 횟수</th><th></th></tr></thead><tbody>${mocks.map(m => {
+  const header = `<header class="mockhead">${art('mock')}<p class="lead">실전은 40문제를 40분 안에 풀고 한꺼번에 채점해요. 연습은 시간 제한 없이 한 문제씩 바로 해설을 봐요.</p></header>`
+  const table = papers => `<table class="list mocks"><thead><tr><th>회차</th><th>최고 점수</th><th>푼 횟수</th><th></th></tr></thead><tbody>${papers.map(m => {
     const a = all.filter(x => x.paper === m.id && x.mode === 'exam'), best = a.length ? Math.max(...a.map(x => x.score)) : null, going = p.exam?.paper === m.id
-    return `<tr><th scope="row">${+m.id.slice(1)}회</th><td>${scoreBar(best)}</td><td>${a.length}번</td><td class="act"><a class="btn main" href="#/solve/mock/${m.id}">${going ? '이어서 풀기' : '실전'}</a> <a class="btn" href="#/solve/practice/${m.id}">연습</a></td></tr>`
-  }).join('')}</tbody></table></div></section>`
+    const passed = a.some(x => x.pass)
+    return `<tr class="${going ? 'going' : passed ? 'passed' : a.length ? 'tried' : 'new'}"><th scope="row">${+m.id.slice(1)}회 <span>${going ? '푸는 중' : passed ? '합격선 넘음' : a.length ? '합격선 아래' : '안 푼 회차'}</span></th><td>${scoreBar(best)}</td><td>${a.length}번</td><td class="act"><a class="btn main" href="#/solve/mock/${m.id}">${going ? '이어서 풀기' : '실전'}</a> <a class="btn" href="#/solve/practice/${m.id}">연습</a></td></tr>`
+  }).join('')}</tbody></table>`
+  el.innerHTML = `<section>${header}<div class="mocklist">${table(mocks.slice(0, 5))}${table(mocks.slice(5))}</div></section>`
 }
 
 /* ---------- 문제 고르기 ---------- */
@@ -109,7 +111,7 @@ function choose(n) {
   if (s.picks[s.i]) return
   const ok = n === q.ans
   s.picks[s.i] = n; s.log.push([q.id, n, ok ? 1 : 0]); mark(q.id, ok); save(); draw()
-  say(ok ? '맞았어요' : `틀렸어요. 정답은 ${q.ans}번`); $('#next').focus({preventScroll: true}); $('.why').scrollIntoView({block: 'nearest', behavior: 'smooth'})
+  say(ok ? '맞았어요' : `틀렸어요. 정답은 ${q.ans}번`); $('#next').focus({preventScroll: true}); $('.why').scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'})
 }
 function move(d) {
   const s = S, j = s.i + d
@@ -138,6 +140,10 @@ function practiceEnd() {
   scrollTo(0, 0)
 }
 const item = (q, n, no, cls = '') => `<details class="rev ${cls}"><summary>${no ? `<span class="qno">${no}</span>` : ''}<span>${esc(q.stem)}</span></summary>${stem(q, true)}<ol class="opts still">${q.opts.map((o, i) => `<li class="${q.ans === i + 1 ? 'right' : n === i + 1 ? 'miss' : ''}"><span>${N[i]}</span><span class="ot">${esc(o)}</span></li>`).join('')}</ol>${explain(q, n)}</details>`
+function meter(name, value, cut, count = '') {
+  return `<div class="meter"><div><b>${name}</b> ${count}<strong>${value}점</strong></div>
+    <div class="track" style="--cut:${cut}%;--v:${value}%"><i class="${value < cut ? 'below' : ''}"></i><span>${cut}점</span></div></div>`
+}
 function grade() {
   const s = S; s.over = true; clearInterval(tick); document.body.classList.remove('solving')
   const ans = s.list.map((q, i) => [q.id, s.picks[i] || 0, s.picks[i] === q.ans ? 1 : 0]), sum = a => a.reduce((n, x) => n + x[2], 0)
@@ -149,8 +155,14 @@ function grade() {
   const us = {}; s.list.forEach((q, i) => { const u = us[q.unit] ||= {n: 0, c: 0}; u.n++; u.c += ans[i][2] })
   const weak = Object.entries(us).filter(([, x]) => x.c < x.n).sort((a, b) => (b[1].n - b[1].c) - (a[1].n - a[1].c)).slice(0, 6)
   bar('A1', `${s.title} 결과`)
-  s.el.innerHTML = `<section class="result ${pass ? 'pass' : ''}"><p class="score"><b>${score}</b>점</p><div><span class="stamp big ${pass ? 'ok' : ''}">${pass ? '합격선 넘음' : '합격선 아래'}</span><p>${need}</p>
-    <table class="list plain"><tbody><tr><th scope="row">${SUBJ[1]}</th><td>${scoreBar(s1, 40)}</td><td>${c1}/20</td></tr><tr><th scope="row">${SUBJ[2]}</th><td>${scoreBar(s2, 40)}</td><td>${c2}/20</td></tr><tr><th scope="row">걸린 시간</th><td colspan="2">${Math.floor(ms / 6e4)}분 ${Math.floor(ms % 6e4 / 1000)}초</td></tr></tbody></table></div></section>
+  s.el.innerHTML = `<section class="result ${pass ? 'pass' : ''}"><div class="verdict">
+    ${art(pass ? 'pass' : 'retry')}<div><p class="score"><b>${score}</b>점</p><span class="stamp big ${pass ? 'ok' : ''}">${pass ? '합격선 넘음' : '합격선 아래'}</span></div></div>
+    <div class="breakdown"><p>${need}</p>
+      ${meter(SUBJ[1], s1, 40, `${c1}/20`)}
+      ${meter(SUBJ[2], s2, 40, `${c2}/20`)}
+      ${meter('평균', score, 60)}
+      <div class="elapsed">걸린 시간 <b>${Math.floor(ms / 6e4)}분 ${Math.floor(ms % 6e4 / 1000)}초</b></div>
+    </div></section>
   ${weak.length ? `<section><h2>다시 볼 단원</h2><div class="chips">${weak.map(([u, x]) => `<a href="#/learn/${u}">${esc(unit(u).title)} ${x.c}/${x.n}</a>`).join('')}</div></section>` : ''}
   <section><h2>문항별 결과</h2><p class="muted">문제를 누르면 해설을 볼 수 있어요. <label class="ck"><input type="checkbox" id="miss" checked> 틀린 문제만</label></p><div id="items" class="only">${s.list.map((q, i) => item(q, s.picks[i], i + 1, ans[i][2] ? 'good' : 'bad')).join('')}</div><p><a class="btn" href="#/mock">모의고사 목록</a></p></section>`
   $('#miss').onchange = e => $('#items').classList.toggle('only', e.target.checked); scrollTo(0, 0)

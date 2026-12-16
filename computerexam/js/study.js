@@ -1,6 +1,6 @@
 // 홈 · 핵심 정리 · 외우기 · 오답 노트 · 나의 기록 · 시험 안내
-import * as api from './api.js'
-import {bar, esc, $, $$, state, SUBJ, day, addDays, daysTo, shuffle, unit, save, touch, streak, unitStat, unitGrid, legend, scoreBar, MODE, ago, when, say} from './ui.js'
+import * as api from './api.js?v=2'
+import {art, icon, bar, esc, $, $$, state, SUBJ, day, addDays, daysTo, shuffle, unit, save, touch, streak, unitStat, unitGrid, legend, scoreBar, MODE, ago, when, say} from './ui.js?v=2'
 export const views = {}
 const uno = id => +id.slice(1)
 const dueCards = () => Object.entries(state.p.srs).filter(([, c]) => c.due <= day()).map(([k]) => k)
@@ -21,15 +21,17 @@ views.home = async el => {
   if (me && (unread.length < 8 || left != null && left < 7)) jobs.push(['실전 모의고사', '40문제 · 40분', '#/mock'])
   const last = mocks[0]
   el.innerHTML = `
-  <section class="two">
-    <div><h2>${me ? `${esc(me.name)} 님, 오늘 할 일이에요` : '2027년 새 출제기준으로 준비해요'}</h2>
-      ${me ? '' : '<p>Windows 11과 AI 기초까지, 바뀐 시험 범위를 28개 단원으로 나눠 공부해요. 로그인하면 문제를 풀고 기록을 남길 수 있어요.</p><p><button class="btn main" data-login>로그인하고 시작하기</button> <a class="btn" href="#/learn">핵심 정리 먼저 보기</a></p>'}
-      <ol class="jobs">${jobs.slice(0, 6).map(([a, b, h]) => `<li><a href="${h}"><b>${esc(a)}</b><span>${esc(b)}</span></a></li>`).join('')}</ol></div>
-    ${me ? `<aside class="side"><dl>
-      <div><dt><label for="date">시험 보는 날</label></dt><dd><input type="date" id="date" value="${esc(p.date)}" min="${day()}"></dd></div>
-      <div><dt>읽은 단원</dt><dd><b>${28 - unread.length}</b> / 28</dd></div>
-      <div><dt>이어서 공부한 날</dt><dd><b>${streak()}</b>일</dd></div>
-      <div><dt>최근 모의고사</dt><dd>${last ? `<b>${last.score}</b>점 <span class="stamp ${last.pass ? 'ok' : ''}">${last.pass ? '합격선 넘음' : '합격선 아래'}</span>` : '아직 없어요'}</dd></div></dl></aside>` : ''}
+  <section class="today${me ? '' : ' guest'}">
+    <h2>${me ? `${esc(me.name)} 님, 오늘 할 일이에요` : '2027년 새 출제기준으로 준비해요'}</h2>
+    ${art('hero')}
+    ${me ? '' : '<div class="intro"><p>Windows 11과 AI 기초까지, 바뀐 시험 범위를 28개 단원으로 나눠 공부해요. 로그인하면 문제를 풀고 기록을 남길 수 있어요.</p><div><button class="btn main" data-login>로그인하고 시작하기</button> <a class="btn" href="#/learn">핵심 정리 먼저 보기</a></div></div>'}
+    <ol class="jobs">${jobs.slice(0, 6).map(([a, b, h]) => `<li><a href="${h}">${icon(h.startsWith('#/learn') ? 'learn' : h.startsWith('#/memo') ? 'memo' : h === '#/wrong' ? 'wrong' : 'mock')}<b>${esc(a)}</b><span>${esc(b)}</span></a></li>`).join('')}</ol>
+    ${me ? `<dl class="metrics">
+      <div><dt>${icon('date')}<label for="date">시험 보는 날</label></dt><dd><input type="date" id="date" value="${esc(p.date)}" min="${day()}"></dd></div>
+      <div><dt>${icon('learn')}읽은 단원</dt><dd><b>${28 - unread.length}</b> / 28 <progress value="${28 - unread.length}" max="28" aria-label="읽은 단원"></progress></dd></div>
+      <div><dt>${icon('days')}이어서 공부한 날</dt><dd><b>${streak()}</b>일</dd></div>
+      <div><dt>${icon('me')}최근 모의고사</dt><dd>${last ? `<b>${last.score}</b>점 <span class="stamp ${last.pass ? 'ok' : ''}">${last.pass ? '합격선 넘음' : '합격선 아래'}</span>` : '아직 없어요'}</dd></div>
+    </dl>` : ''}
   </section>
   <section><h2>단원별 실력표</h2>${legend}${unitGrid(unitStat(), p.read)}</section>`
   const d = $('#date', el)
@@ -48,8 +50,8 @@ views.learn = async (el, id) => {
   const u = unit(id), i = state.units.indexOf(u), prev = state.units[i - 1], next = state.units[i + 1]
   bar(id.toUpperCase(), u.title)
   el.innerHTML = `<article class="unit">
-    <p class="crumb"><a href="#/learn">핵심 정리</a> › ${u.subject}과목 ${SUBJ[u.subject]}</p>
-    <p class="lead">${esc(u.oneLine)}</p>
+    <header class="unithead">${art(u.id)}<div><p class="crumb"><a href="#/learn">핵심 정리</a> › ${u.subject}과목 ${SUBJ[u.subject]}</p>
+    <p class="lead">${esc(u.oneLine)}</p></div></header>
     <div class="unitcols"><div>
       ${u.core.map(c => `<section class="core"><h2>${esc(c.h)}</h2><ul>${c.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}
       ${u.keys?.length ? `<section><h2>꼭 외울 키</h2><table class="keys"><tbody>${u.keys.map(k => `<tr><th scope="row">${kbd(k.k)}</th><td>${esc(k.d)}</td></tr>`).join('')}</tbody></table></section>` : ''}
@@ -78,9 +80,9 @@ views.memo = async (el, kind, arg) => {
   const p = state.p, all = state.units.reduce((n, u) => n + u.keywords.length, 0), known = Object.values(p.srs).filter(c => c.box >= 3).length
   bar('A1', '외우기')
   el.innerHTML = `<section class="trio">
-    <a href="#/memo/card"><h2>낱말 카드</h2><p>뜻을 떠올려 보고 확인해요. 아는 카드는 1·3·7·14·30일 뒤에 다시 나와요.</p><span class="val">오늘 다시 볼 카드 ${dueCards().length}장<br>오래 기억한 카드 ${known}/${all}</span></a>
-    <a href="#/memo/ox"><h2>함정 OX</h2><p>헷갈리기 쉬운 문장 10개예요. 맞는 말인지 골라요.</p><span class="val">최고 ${p.oxBest || 0}/10</span></a>
-    <a href="#/memo/key"><h2>단축키 맞히기</h2><p>설명을 보고 알맞은 키를 10번 골라요.</p><span class="val">최고 ${p.keyBest || 0}/10</span></a></section>
+    <a href="#/memo/card">${art('card')}<h2>낱말 카드</h2><p>뜻을 떠올려 보고 확인해요. 아는 카드는 1·3·7·14·30일 뒤에 다시 나와요.</p><span class="val">오늘 다시 볼 카드 ${dueCards().length}장<br>오래 기억한 카드 ${known}/${all}</span></a>
+    <a href="#/memo/ox">${art('ox', true)}<h2>함정 OX</h2><p>헷갈리기 쉬운 문장 10개예요. 맞는 말인지 골라요.</p><span class="val">최고 ${p.oxBest || 0}/10</span></a>
+    <a href="#/memo/key">${art('key', true)}<h2>단축키 맞히기</h2><p>설명을 보고 알맞은 키를 10번 골라요.</p><span class="val">최고 ${p.keyBest || 0}/10</span></a></section>
   <section><h2>단원을 골라 카드 외우기</h2><div class="chips">${state.units.map(u => `<a href="#/memo/card/${u.id}">${uno(u.id)}. ${esc(u.title)}</a>`).join('')}</div></section>`
 }
 function cards(el, uid) {
@@ -96,8 +98,16 @@ function cards(el, uid) {
       return
     }
     const c = list[at]
-    el.innerHTML = `<section class="cardbox"><p class="muted">${at + 1} / ${n} · ${esc(c.u.title)}</p><button class="flash" id="flip"><b>${esc(c.w)}</b><span>눌러서 뜻 보기</span></button><div class="pair" id="ans" hidden><button class="btn" data-k="0">몰랐어요</button><button class="btn main" data-k="1">알았어요</button></div></section>`
-    $('#flip', el).onclick = () => { $('#flip', el).innerHTML = `<b>${esc(c.w)}</b><span class="mean">${esc(c.d)}</span>`; $('#ans', el).hidden = false; $('#ans .main', el).focus() }
+    el.innerHTML = `<section class="cardbox"><p class="muted">${at + 1} / ${n} · ${esc(c.u.title)}</p><button class="flash" id="flip">
+      <span class="face"><b>${esc(c.w)}</b><span>눌러서 뜻 보기</span></span>
+      <span class="face back" aria-hidden="true"><b>${esc(c.w)}</b><span class="mean">${esc(c.d)}</span></span>
+    </button><div class="actions"><div class="pair" id="ans" hidden><button class="btn" data-k="0">몰랐어요</button><button class="btn main" data-k="1">알았어요</button></div></div></section>`
+    $('#flip', el).onclick = () => {
+      $('#flip', el).classList.add('flipped')
+      $('.face', el).setAttribute('aria-hidden', 'true')
+      $('.back', el).removeAttribute('aria-hidden')
+      $('#ans', el).hidden = false; $('#ans .main', el).focus({preventScroll: true})
+    }
     $$('#ans button', el).forEach(b => { b.onclick = () => {
       const ok = b.dataset.k === '1', box = ok ? Math.min((p.srs[c.key]?.box || 0) + 1, 5) : 0
       p.srs[c.key] = {box, due: addDays(day(), ok ? GAP[box - 1] : 1)}; good += ok; at++; touch(); save(); draw()
@@ -149,11 +159,11 @@ const WHY = ['몰랐어요', '헷갈렸어요', '실수했어요']
 views.wrong = async el => {
   const p = state.p, Q = await api.loadQuestions(), ids = Object.keys(p.wrong).filter(id => Q.has(id)).sort()
   bar('A1', '오답 노트', ids.length ? `<b>${ids.length}문제</b>` : '')
-  if (!ids.length) { el.innerHTML = '<section class="empty"><h2>남은 오답이 없어요</h2><p>문제를 풀다 틀리면 여기에 모여요. 두 번 이어서 맞히면 저절로 빠져요.</p><a class="btn main" href="#/solve/quick">약한 단원 10문제 풀기</a></section>'; return }
+  if (!ids.length) { el.innerHTML = `<section class="empty">${art('empty')}<h2>남은 오답이 없어요</h2><p>문제를 풀다 틀리면 여기에 모여요. 두 번 이어서 맞히면 저절로 빠져요.</p><a class="btn main" href="#/solve/quick">약한 단원 10문제 풀기</a></section>`; return }
   const by = {}
   ids.forEach(id => (by[id.slice(0, 3)] ||= []).push(id))
   el.innerHTML = `<section><p class="lead">다시 풀어서 두 번 이어 맞히면 졸업이에요. 왜 틀렸는지 표시해 두면 복습하기 쉬워요.</p><p><a class="btn main" href="#/solve/review">오답 다시 풀기${ids.length > 20 ? ' (20문제)' : ''}</a></p>
-  ${Object.entries(by).map(([u, list]) => `<h2 class="uh">${esc(unit(u).title)} <a href="#/solve/review/${u}">이 단원만 풀기</a></h2><ul class="wrongs">${list.map(id => {
+  ${Object.entries(by).map(([u, list]) => `<h2 class="uh">${art(u, true)}${esc(unit(u).title)} <a href="#/solve/review/${u}">이 단원만 풀기</a></h2><ul class="wrongs">${list.map(id => {
     const q = Q.get(id), w = p.wrong[id]
     return `<li><span class="t">${esc(q.stem)}</span><span class="m">${w.n}번 틀림${w.ok ? ' · 한 번 더 맞히면 졸업' : ''} · ${ago(w.at)}</span><span class="r">${WHY.map((t, i) => `<button data-id="${id}" data-w="${i}" aria-pressed="${w.why === i}">${t}</button>`).join('')}</span></li>`
   }).join('')}</ul>`).join('')}</section>`

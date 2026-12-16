@@ -1,9 +1,9 @@
 // 화면 뼈대: 주소(#/…) → 화면, 시트 탭, 이름 상자·수식 입력줄
-import * as api from './api.js'
-import {bar, esc, $, state, loadState} from './ui.js'
-import * as study from './study.js'
-import * as quiz from './quiz.js'
-import * as teacher from './teacher.js'
+import * as api from './api.js?v=2'
+import {art, icon, bar, esc, $, state, loadState} from './ui.js?v=2'
+import * as study from './study.js?v=2'
+import * as quiz from './quiz.js?v=2'
+import * as teacher from './teacher.js?v=2'
 
 const TABS = [['home', '홈'], ['learn', '핵심 정리'], ['memo', '외우기'], ['mock', '모의고사'], ['wrong', '오답 노트'], ['me', '나의 기록'], ['info', '시험 안내'], ['teacher', '교사 화면']]
 const OPEN = new Set(['home', 'info', 'learn'])     // 로그인 없이 볼 수 있는 화면
@@ -17,11 +17,11 @@ async function route() {
   quiz.leave()
   document.body.classList.remove('solving')
   $('#tabs').innerHTML = TABS.filter(([k]) => k !== 'teacher' || state.me?.isAdmin).map(([k, t]) =>
-    `<a href="#/${k}"${k === key || (key === 'solve' && k === (arg === 'mock' ? 'mock' : '')) ? ' aria-current="page"' : ''}>${t}</a>`).join('')
+    `<a href="#/${k}"${k === key || (key === 'solve' && k === (arg === 'mock' ? 'mock' : '')) ? ' aria-current="page"' : ''}>${icon(k)}${t}</a>`).join('')
   $('#tabs [aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'})
   if (!OPEN.has(key) && !state.me) {
     bar('A1', TABS.find(t => t[0] === key)?.[1] || '로그인')
-    main.innerHTML = `<section class="empty"><h2>로그인하고 시작해요</h2><p>${esc(api.deniedReason() || '문제를 풀고 기록을 남기려면 학교 구글 계정으로 로그인해 주세요. 핵심 정리와 시험 안내는 로그인 없이도 볼 수 있어요.')}</p><button class="btn main" data-login>로그인</button></section>`
+    main.innerHTML = `<section class="empty">${art('login')}<h2>로그인하고 시작해요</h2><p>${esc(api.deniedReason() || '문제를 풀고 기록을 남기려면 학교 구글 계정으로 로그인해 주세요. 핵심 정리와 시험 안내는 로그인 없이도 볼 수 있어요.')}</p><button class="btn main" data-login>로그인</button></section>`
     return
   }
   main.innerHTML = '<p class="loading">불러오는 중이에요…</p>'

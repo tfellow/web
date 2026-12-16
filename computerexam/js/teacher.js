@@ -1,6 +1,6 @@
 // 교사 화면 #/teacher : 학생 · 문제 · 설정
-import * as api from './api.js'
-import {bar, esc, $, $$, state, unit, unitStat, unitGrid, legend, scoreBar, MODE, when, streak} from './ui.js'
+import * as api from './api.js?v=2'
+import {bar, esc, $, $$, state, unit, unitStat, unitGrid, legend, scoreBar, MODE, when, streak} from './ui.js?v=2'
 export const views = {}
 const T = [['', '학생'], ['items', '많이 틀린 문제'], ['set', '설정']]
 let sort = ['last', -1]
