@@ -213,7 +213,7 @@ function lockView(k) {
   try { p = PZ.make(l.type, l.level, seed); }
   catch (e) { console.error(e); host.textContent = "문제를 만들지 못했어요. 이 자물쇠는 그냥 열어 줄게요."; l.open = true; save(); return host.append(backBtn("방으로 돌아가기")); }
   PZ.mount(host, p, { onResult(res) {
-    l.tries++; l.hints += res.hints | 0;
+    l.tries++; l.hints += (res.asked == null ? res.hints : res.asked) | 0;   // 단서 열기는 실수·힌트로 세지 않아요
     K.recordPlay({ type: l.type, level: l.level, seed }, res, "escape");
     if (res.correct) {
       l.open = true; save();

@@ -237,7 +237,8 @@ function finish() {
   const r = round, ok = r.res.filter(x => x.correct).length, el = $app(); el.innerHTML = "";
   // 점수 = 문제마다 PZ.points (힌트를 쓰면 깎여요). 별은 점수로, 다음 레벨은 맞힌 수(4문제)로 정해요.
   const score = r.res.reduce((t, x) => t + PZ.points(x.correct, x.hints), 0), max = r.list.length * 10;
-  const hintsN = r.res.reduce((t, x) => t + (x.hints | 0), 0);
+  // hintsN = 💡 버튼으로 본 힌트 수, cut = 힌트나 단서를 봐서 점수가 깎인 적이 있는지
+  const hintsN = r.res.reduce((t, x) => t + ((x.asked == null ? x.hints : x.asked) | 0), 0), cut = r.res.some(x => x.hints > 0);
   let msg = "", stars = score >= 45 ? 3 : score >= 35 ? 2 : score >= 25 ? 1 : 0;
   if (r.mode === "daily") {
     const d = today(); prog.daily[d] = Math.max(prog.daily[d] || 0, ok);
@@ -245,16 +246,16 @@ function finish() {
   } else {
     const it = r.list[0], p = tp(it.type);
     p.stars[it.level] = Math.max(p.stars[it.level] || 0, stars);
-    if (ok >= PASS && it.level === p.open && p.open < PZ.types[it.type].levels) { p.open++; msg = `레벨 ${p.open}이 열렸어요! 🔓`; }
+    if (ok >= PASS && it.level === p.open && p.open < PZ.types[it.type].levels) { p.open++; msg = `레벨 ${PZ.josa(p.open, "이/가")} 열렸어요! 🔓`; }
     else if (ok >= PASS) msg = "아주 잘했어요!";
     else msg = `${PASS}문제 이상 맞히면 다음 레벨이 열려요. 다시 도전해 봐요!`;
   }
-  if (r.mode !== "daily" && stars < 3 && hintsN && ok >= PASS) msg += " 힌트를 덜 쓰면 별을 더 받아요. ⭐";
+  if (r.mode !== "daily" && stars < 3 && cut && ok >= PASS) msg += r.list[0].type === "clue_ladder" ? " 단서를 적게 보고 맞히면 별을 더 받아요. ⭐" : " 힌트를 덜 쓰면 별을 더 받아요. ⭐";
   persist();
   const again = r.mode === "daily" ? "#/daily" : `#/play/${r.list[0].type}/${r.list[0].level}`;
   el.append(h("section", { class: "pz-finish" }, [
     h("p", { class: "pz-finish-big", text: `${score}점` }),
-    h("p", { class: "pz-finish-sub", text: `${r.list.length}문제 중 ${ok}문제 맞힘` + (hintsN ? ` · 힌트 ${hintsN}개 사용` : " · 힌트 없이") + ` · ${max}점 만점` }),
+    h("p", { class: "pz-finish-sub", text: `${r.list.length}문제 중 ${ok}문제 맞힘` + (hintsN ? ` · 힌트 ${hintsN}개 사용` : cut ? "" : " · 힌트 없이") + ` · ${max}점 만점` }),
     h("p", { class: "pz-finish-stars", "aria-label": `별 ${stars}개`, text: r.mode === "daily" ? "📅" : starStr(stars) }),
     h("p", { text: msg }),
     h("div", { class: "pz-finish-btns" }, [

@@ -110,7 +110,8 @@
 .pz-quiz_match-pair > [aria-hidden] { color: var(--pz-ok); }
 
 /* clue_ladder */
-.pz-clue_ladder-kind { font-weight: 700; }
+.pz-clue_ladder-kind { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; font-weight: 700; }
+.pz-clue_ladder-worth { padding: 3px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--pz-line); color: var(--pz-accent); font-size: .92rem; }
 .pz-clue_ladder-list { margin: 8px 0 0; padding-inline-start: 1.5em; }
 .pz-clue_ladder-clue + .pz-clue_ladder-clue { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--pz-line); }
 .pz-clue_ladder-clue::marker { color: var(--pz-accent); font-weight: 700; }
