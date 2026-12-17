@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css https://fonts.googleapis.com/css2; font-src https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/ https://fonts.gstatic.com/s/jua/; img-src 'self' data: blob:; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../assets/myeverse/logo.svg?v=1">
+<link rel="stylesheet" href="app.css?v=1">
+<meta name="description" content="주소를 붙여넣고 Enter만 누르면 QR코드가 바로 나와요. 로그인이 필요 없고, 만든 목록은 이 기기의 브라우저에만 저장돼요.">
+<meta property="og:title" content="MY QR · QR코드 만들기">
+<meta property="og:description" content="꾸미기, 전자칠판 크게 보기, 인쇄판, 보물찾기까지 로그인 없이 써요.">
+<meta property="og:image" content="https://tfellow.github.io/web/myeverse/assets/qr.jpg">
+<meta property="og:url" content="https://tfellow.github.io/web/qr/">
+<title>MY QR · QR코드 만들기</title>
+</head>
+<body>
+<header>
+ <div class="identity"><img src="../assets/myeverse/logo.svg" class="brand-mark" alt="MYeVerse"><h1>MY QR</h1><small>QR코드 만들기</small></div>
+ <nav aria-label="주요 기능"></nav>
+ <div id="tools"></div>
+</header>
+<div id="warning" role="alert" hidden></div>
+<main id="main"></main>
+<div id="toast" role="status" hidden></div>
+<div id="paper"></div>
+<script type="module" src="app.js?v=1"></script>
+<script src="../assets/myeverse-brand.js?v=3" defer></script>
+</body></html>

@@ -38,6 +38,7 @@
 | `writing1/` | MY Writing Tutor (영작문) | Antigravity | Antigravity |
 | `class123/` | MY Class | Antigravity (자리 화면 `seats*`는 Codex+Claude) | Antigravity, `seats*`는 Claude (학생 백업 파일은 절대 커밋 금지) |
 | `seats/` | MY Seats (로그인 없는 자리 바꾸기, 자료는 브라우저에만) | Codex+Claude | Claude |
+| `qr/` | MY QR (로그인 없는 QR코드 만들기, 자료는 브라우저에만) | Codex+Claude | Claude |
 | `manito/` | MY Manito (비밀 친구 행사, 방 코드로 입장·학교 계정은 선택, 표 mn_*) | Codex (화면·그림, 작업 폴더 `★ChatGPT★/영어 학습 게임/manito`) | Codex · 서버(`js/api.js`, `supabase_mn.sql`)는 Claude. 공개 전에 마니또가 누구인지 학생 화면으로 절대 보내지 않아요 |
 | `quiz/`, `quiz-queens/` | Quiz Queens | Antigravity | Antigravity |
 | `app/` | MY Reading Passport | 선생님 업로드 | Claude |

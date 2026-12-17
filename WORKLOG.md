@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-18 · Codex(gpt-6.3-astra high) + Claude(지시서·검수·수정) · qr(새 앱), myeverse·teacher·privacy·TEAM 등록 · (선생님 요청) 로그인 없는 QR코드 만들기 앱 MY QR: 7가지 종류, 모양 10가지, 크게 보기, 엑셀 붙여넣기, A4 인쇄판, 보물찾기(view.html# 주소에 글을 담고 정답으로 잠금), QR 읽기(jsQR CDN). 저장은 localStorage my_qr_v1만(CSP connect-src none). 앱 목록은 qr/apps.js에 따로 있으니 앱이 늘면 함께 고쳐요 · 이 커밋
 - 2026-12-17 · Claude · assets/my-apps.js · (선생님 요청) 앱 서랍에 MY Manito 추가, 서랍을 쓰는 35개 페이지 ?v=22 · 이 커밋
 - 2026-12-17 · Claude · myeverse · (선생님 요청) 학생용 목록에 MY Manito 카드 추가: 상식·함께하는 퀴즈 영역에 새 칸 "학급 행사"(classevent) · 이 커밋
 - 2026-12-17 · Codex(화면·그림, gpt-6.3-astra) + Claude(지시서·서버·검수·수정) · manito(새 앱), myeverse·teacher·privacy·TEAM 등록 · (선생님 요청) 학급 마니또 행사 앱 MY Manito: 방 코드+개인 코드(QR)+비밀번호 4자리, 학교 계정 입장은 방마다 선택, 한 고리 뽑기, 미션·쪽지·답장·힌트·신고, 전자칠판 공개식, 감사·추억 카드. 표 mn_*는 모두 잠그고 함수 7개로만 드나들어요(supabase_mn.sql). 행사 끝난 뒤 30일에 자동 삭제. 학생 기록 앱이 아니라서 Hub 기록·me·서랍에는 넣지 않음 · 이 커밋
