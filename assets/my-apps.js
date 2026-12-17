@@ -42,6 +42,7 @@
     ["wordarcade/", "🕹️", "MY Word Arcade", "교과서 단어 게임"],
     ["wordquest/", "🔤", "MY Word Quest", "단계별 단어 퀘스트"],
     ["quizbattle/", "⚔️", "MY Quiz Battle", "실시간 퀴즈 대결 (수업)"],
+    ["manito/", "💌", "MY Manito", "비밀 친구 (학급 행사)"],
     ["sentence/", "🏋️", "MY Sentence Gym", "교과서 문장 게임 9종"],
     ["today/", "📅", "MY Today", "오늘의 명언·역사·단어"],
     ["brainup/", "💡", "MY Brain Up", "랜덤 상식 퀴즈"],
