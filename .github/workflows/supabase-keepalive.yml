@@ -19,3 +19,10 @@ jobs:
             -H "apikey: sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF" \
             -H "Content-Type: application/json" \
             -d '{}'
+      # MY Manito: 행사가 끝나고 30일이 지난 방을 지워요 (mn_check 가 시작할 때 청소도 함께 해요)
+      - name: Purge old MY Manito rooms
+        run: |
+          curl -fsS -X POST "https://jkxdhyvnrvsiokbbbjtu.supabase.co/rest/v1/rpc/mn_check" \
+            -H "apikey: sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF" \
+            -H "Content-Type: application/json" \
+            -d '{"p_room":"","p_code":""}'
