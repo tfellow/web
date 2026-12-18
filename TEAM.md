@@ -40,6 +40,7 @@
 | `seats/` | MY Seats (로그인 없는 자리 바꾸기, 자료는 브라우저에만) | Codex+Claude | Claude |
 | `qr/` | MY QR (로그인 없는 QR코드 만들기, 자료는 브라우저에만) | Codex+Claude | Claude |
 | `manito/` | MY Manito (비밀 친구 행사, 방 코드로 입장·학교 계정은 선택, 표 mn_*) | Codex (화면·그림, 작업 폴더 `★ChatGPT★/영어 학습 게임/manito`) | Codex · 서버(`js/api.js`, `supabase_mn.sql`)는 Claude. 공개 전에 마니또가 누구인지 학생 화면으로 절대 보내지 않아요 |
+| `vote/`, `ballot/` | MY Class Vote (학교 계정 선거), MY Ballot Box (로그인 없는 선거: 기기 한 대 `ballot/`, 각자 기기 `ballot/online/`) | Codex (화면·그림, 작업 폴더 `★ChatGPT★/영어 학습 게임/classvote`) | Codex · 서버(`vote/js/api.js`, `ballot/online/js/api.js`, `auth.js`, Edge Function `classvote`, 표 el_*)는 Claude. 누가 누구를 뽑았는지 이어 붙일 수 있는 자료는 절대 만들지 않아요 |
 | `quiz/`, `quiz-queens/` | Quiz Queens | Antigravity | Antigravity |
 | `app/` | MY Reading Passport | 선생님 업로드 | Claude |
 | `cloze/`, `danuhsup/` | MY Cloze, MY Word Forest | Claude | Claude |
