@@ -1,7 +1,6 @@
 import {avatar,icon,palette,options} from './art.js'
-export const local=document.body.dataset.local==='true',page=document.body.dataset.page
-export const online=document.body.dataset.online==='true',schoolApp=!local&&!online
-export const title=!schoolApp?'우리 반 투표소':'우리 반 선거',english=!schoolApp?'MY Ballot Box':'MY Class Vote'
+export const page=document.body.dataset.page
+export const title='우리 반 선거',english='MY Class Vote'
 export const main=document.querySelector('main'),$=s=>document.querySelector(s)
 export const delay=ms=>new Promise(ok=>setTimeout(ok,matchMedia('(prefers-reduced-motion: reduce)').matches?Math.min(ms,100):ms))
 export function el(tag,cls,...kids){
@@ -34,7 +33,6 @@ export function btn(label,fn,cls='',ic){
 }
 export const go=(label,fn,ic='arrow')=>btn(label,fn,'go',ic)
 export const input=(placeholder='',value='',type='text')=>Object.assign(el('input'),{type,placeholder,value,autocomplete:'off'})
-export const pin=(localPin=local)=>Object.assign(input(localPin?'숫자 4~6자리':'숫자 4자리','','password'),{inputMode:'numeric',maxLength:localPin?6:4,autocomplete:'new-password'})
 export const field=(label,control)=>el('label','field',label,control)
 export const checkbox=(label,checked=false)=>{
  const box=Object.assign(input('','','checkbox'),{checked})
@@ -46,7 +44,7 @@ export function select(items,value){
  if(value!=null)s.value=value
  return s
 }
-export const header=(...items)=>el('header','',row(Object.assign(el('img'),{src:(online?'../':'')+'../assets/myeverse/logo.svg',alt:'MYeVerse',width:36}),link(english,online?'../index.html':'index.html')),row(...items,link('사용법',online?'../guide.html#online':'guide.html','book')))
+export const header=(...items)=>el('header','',row(Object.assign(el('img'),{src:'../assets/myeverse/logo.svg',alt:'MYeVerse',width:36}),link(english,'index.html')),row(...items,link('사용법',page==='teacher'?'guide.html#teacher':'guide.html','book')))
 export function screen(cls,...items){
  document.body.className=cls
  main.replaceChildren(...items.filter(Boolean))

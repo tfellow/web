@@ -330,3 +330,34 @@ td,th{padding:6px;border:1px solid}
  .border{height:100%}
  .report table{font-size:9pt}
 }
+/* 2026-12-19 간단한 방식: 계정 줄, 명단 넣기, 누가 투표했는지 표, 칠판 QR */
+.account{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;background:#f5efff;border-radius:12px;padding:4px 12px}
+.account svg{width:18px;height:18px}
+.account button{margin-left:auto;font-size:.92rem}
+.centerScene .account{justify-content:center}
+.note{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:32px;font-size:.95rem}
+.warn{color:#932742;font-weight:750}
+textarea.short{height:130px}
+.panel>.row>select{width:auto;margin-left:auto}
+.savedItem:has(small){grid-template-columns:auto 1fr auto}
+.bigCount{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:950;letter-spacing:-.04em;color:var(--cherry)}
+.voters{display:grid;gap:12px}
+.voters button{min-height:44px;padding:8px 14px}
+.voterScroll{max-height:55vh;overflow:auto;border:1.5px solid var(--line);border-radius:12px;background:white}
+.voterScroll table{width:100%;border-collapse:collapse;font-size:1rem}
+.voterScroll th,.voterScroll td{border:0;border-bottom:1px solid #e3d8ea;padding:9px 12px;text-align:left}
+.voterScroll th{position:sticky;top:0;background:#f5efff;white-space:nowrap}
+.voterScroll td:last-child{white-space:nowrap;font-weight:750;color:#74667d}
+.voterScroll .did td:last-child{color:#17694f}
+.voterScroll .did{background:#effbf7}
+.memberList .row{justify-content:space-between;flex-wrap:nowrap}
+.memberList .who{padding:0}
+.memberList .who small{color:#614b70}
+.roundList{display:grid;gap:14px}
+.roundItem{display:grid;gap:10px;border-top:1px dashed #94789d;padding-top:14px}
+.roundItem:first-child{border:0;padding:0}
+.join{display:flex;align-items:center;justify-content:center;gap:24px;flex-basis:100%;font-size:clamp(1.05rem,1.7vw,2rem);margin-top:24px}
+.qr{background:white;border-radius:12px;padding:8px;width:clamp(120px,12vw,220px);flex:none}
+.qr svg{display:block;width:100%;height:auto}
+.editor .poster{width:100%;box-shadow:none;margin-top:14px}
+@media(max-width:600px){.voterScroll th,.voterScroll td{padding:8px 6px;font-size:.88rem}.join{flex-direction:column;gap:12px}}

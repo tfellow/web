@@ -19,34 +19,21 @@ const audioButton=()=>btn(sound?'소리 끄기':'소리 켜기',b=>{
 function stage(title,exit,...items){
  screen('stage',div('stageTop',h(title),row(audioButton(),btn('돌아가기',exit,'chalk','back'))),...items)
 }
-export function speeches(r,seconds,exit,student=false){
- let i=0,end,left=seconds,timer
- const view=div('speech'),clock=div('timer'),duration=select({60:'1분',120:'2분',180:'3분'},seconds)
- const start=btn('시작',()=>{if(!left)left=+duration.value;end=end?null:Date.now()+1000*left;update()},'go','play')
- function update(){
-  if(end){
-   left=Math.max(0,Math.ceil((end-Date.now())/1000))
-   if(!left){end=null;play([659,784,988])}
-  }
-  start.textContent=end?'일시 정지':left?'시작':'다시 시작'
-  clock.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')
-  clock.classList.toggle('soon',left<=30)
- }
- function reset(){end=null;left=+duration.value;update()}
+// 후보 포스터 넘겨 보기 (시간 재기 없음)
+export function posters(r,exit){
+ let i=0
+ const view=div('speech')
  function show(){
-  reset()
   view.replaceChildren(poster(r.candidates[i]),row(btn('이전 후보',()=>{i=(i+r.candidates.length-1)%r.candidates.length;show()},'chalk'),tag((i+1)+' / '+r.candidates.length),btn('다음 후보',()=>{i=(i+1)%r.candidates.length;show()},'chalk','arrow')))
  }
- duration.setAttribute('aria-label','발표 시간');duration.onchange=reset
- stage(r.position+(student?' · 공약 보기':' · 소견 발표'),()=>{clearInterval(timer);return exit()},view,!student&&row(clock,duration,start,btn('초기화',reset,'chalk')))
+ stage(r.position+' · 후보 소개',exit,view)
  show()
- if(!student)timer=setInterval(update,200)
 }
 export async function drawNumbers(r,exit){
  const candidates=draw(r.candidates)
  await teacher.updateRound(r.id,{candidates})
  const slots=div('capsules')
- stage(r.position+' · 기호 추첨',exit,div('center',tag('오늘의 발표 순서'),h('두근두근, 나의 기호는?'),slots))
+ stage(r.position+' · 기호 추첨',exit,div('center',h('두근두근, 나의 기호는?'),slots))
  for(const c of candidates){
   if(!slots.isConnected)break
   const ball=div('capsule',div('',avatar(c)),el('strong','',c.number+'번 '+c.name))
@@ -57,12 +44,13 @@ export async function drawNumbers(r,exit){
 export function progress(r){
  return div('live',div('box',box(r.voted)),div('',tag('비밀 투표 중'),h(r.position),div('huge',r.voted+' / '+r.voters+'명'),el('progress',''),p('투표율 '+Math.round(r.voted/r.voters*100)+'%')))
 }
-export function live(r,exit){
+export function live(r,exit,join){
  const view=progress(r)
  const meter=view.querySelector('progress');meter.max=r.voters;meter.value=r.voted
+ if(join)view.append(join)
  stage('우리 반 투표함',exit,view)
 }
-export function paper(r,submit,exit){
+export function paper(r,submit,top,bottom){
  let locked=false
  const approve=r.kind==='approve'
  const opts=approve?['yes','no']:r.candidates.map(c=>c.id)
@@ -86,7 +74,7 @@ export function paper(r,submit,exit){
   list.append(button)
  }
  const c=r.candidates[0]
- screen('voting',div('sheet',row(tag('비밀 투표'),exit&&btn('돌아가기',exit,'plain','back')),h(r.position+' 투표용지'),p('한 칸만 눌러 도장을 찍어 주세요.'),approve&&row(avatar(c),h(c.name),p(c.slogan)),list,div('tear','한 사람 한 표 · 내 선택은 비밀이에요')))
+ screen('voting',div('sheet',top,h(r.position+' 투표용지'),p('한 칸만 눌러 도장을 찍어 주세요.'),approve&&row(avatar(c),h(c.name),p(c.slogan)),list,bottom,div('tear','한 사람 한 표 · 내 선택은 비밀이에요')))
 }
 export async function deposit(done){
  document.querySelectorAll('dialog').forEach(d=>d.close())

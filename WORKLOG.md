@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-19 · Claude · vote(app.js·api.js 새로 씀, live.js 삭제), myeverse·teacher·privacy 문구, TEAM · (선생님 요청) MY Class Vote를 간단하게 바꿈: 투표할 학생 이메일과 후보만 입력, 학생은 학교 Google 로그인만 하면 바로 투표용지, 한 이메일에 한 표(서버가 확인), 교사는 누가 투표했는지 이메일로 확인(누구를 뽑았는지는 저장 안 함). 선거 코드·비밀번호·투표소·소견 발표 시간 없앰. Edge Function `classvote`에 mode 'class' 추가(옛 'vote' 방식은 없앰, ballot/online은 그대로). MY Ballot Box는 바꾸지 않음
 - 2026-12-19 · Claude · myeverse · (선생님 요청) 첫 화면을 앱으로 설치하면 MYeVerse 아이콘이 나오게 manifest.webmanifest와 아이콘 4개(로고 A로 만듦) 추가. scope는 "./"로 좁게 둠: "/web/"으로 넓히면 급식·독서 여권 같은 앱을 따로 설치할 때 겹칠 수 있음 · 이 커밋
 - 2026-12-19 · Codex(화면) + Claude(학교 선택·아이콘·검수) · lunch(새 앱), TEAM 등록 · (선생님 요청) 나이스 급식을 보여 주는 로그인 없는 앱. 학교 이름은 선생님 확인을 받고 그대로 둠. 나이스 인증키는 파일에 넣지 않음(⚙️ 설정 → 브라우저에만 저장). 첫 화면·서랍·QR 목록에는 아직 넣지 않음 · 이 커밋
 - 2026-12-19 · Codex(화면·그림, gpt-6.3-astra) + Claude(지시서·서버·검수·수정) · vote·ballot(새 앱 2개), myeverse·teacher·privacy·qr·서랍(my-apps.js v23)·TEAM 등록 · (선생님 요청) 학급 회장·부회장 선거 앱. MY Class Vote(vote/, 학교 계정·코드 카드·투표소) + MY Ballot Box(ballot/ 기기 한 대는 서버 없이 브라우저에만, ballot/online/ 각자 기기는 코드 카드). 기호 추첨, 소견 발표 타이머, 正 자 개표 방송, 결선·추첨, 당선증·기록지. 서버는 Edge Function `classvote`(Codex 엔진을 그대로 서버에서 돌림, 표 el_store·el_config, 선거 자료는 AES 암호문, 비밀 투표: 투표한 사람 명단과 표는 따로·섞어 저장). 개설 코드는 MY Manito와 같음, 관리자 계정은 없이 개설. 원본 서버 코드는 `★Claude★/MY Class Vote/server`(build.mjs로 만든 index.ts를 대시보드에 올림), 화면 작업 폴더 `★ChatGPT★/영어 학습 게임/classvote`. 학생 기록 앱이 아니라 Hub 기록·me에는 넣지 않음 · 이 커밋

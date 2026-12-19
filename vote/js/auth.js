@@ -25,13 +25,19 @@ export async function token() {
   try { return (await (await client()).auth.getSession()).data.session?.access_token || null } catch { return null }
 }
 
+// 지금 로그인한 이메일(화면 표시용 — 진짜 확인은 서버가 한다)
+export async function email() {
+  if (!await token()) return null
+  return (await sb.auth.getSession()).data.session?.user?.email?.toLowerCase() || null
+}
+
 // Google 버튼이 든 창을 띄우고, 로그인이 끝나면 돌아온다
-export function signIn() {
+export function signIn(heading = '학교 Google 계정으로 들어가요', hint = '학교에서 받은 계정을 골라 주세요.') {
   return new Promise((resolve, reject) => {
     const d = document.createElement('dialog')
     d.className = 'signin'
-    const h = document.createElement('h2'); h.textContent = '학교 Google 계정으로 들어가요'
-    const p = document.createElement('p'); p.textContent = '학교에서 받은 계정을 골라 주세요.'
+    const h = document.createElement('h2'); h.textContent = heading
+    const p = document.createElement('p'); p.textContent = hint
     const slot = document.createElement('div'); slot.style.cssText = 'min-height:44px;display:flex;justify-content:center;margin:16px 0'
     const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'plain'; cancel.textContent = '취소'
     d.append(h, p, slot, cancel)
