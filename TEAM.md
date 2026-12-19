@@ -42,6 +42,7 @@
 | `qr/` | MY QR (로그인 없는 QR코드 만들기, 자료는 브라우저에만) | Codex+Claude | Claude |
 | `manito/` | MY Manito (비밀 친구 행사, 방 코드로 입장·학교 계정은 선택, 표 mn_*) | Codex (화면·그림, 작업 폴더 `★ChatGPT★/영어 학습 게임/manito`) | Codex · 서버(`js/api.js`, `supabase_mn.sql`)는 Claude. 공개 전에 마니또가 누구인지 학생 화면으로 절대 보내지 않아요 |
 | `classtoday/` | MY Class Today (학급 알림판: 학생·교사·전자칠판, 학교 계정 로그인, 표 ct_*) | Codex (화면·그림, 작업 폴더 `★ChatGPT★/영어 학습 게임/classtoday`) | Codex · 서버(`js/api.js`, `js/auth.js`, Edge Function `classtoday`, `supabase_ct.sql`)는 Claude. 칠판·학생 응답에 다른 학생의 이름·이메일·확인 여부를 절대 넣지 않아요. 캘린더 비공개 주소는 저장소·로그·응답에 남기지 않아요 |
+| `rolling/` | MY Rolling Paper (학년말 롤링페이퍼: 학생·교사·전자칠판 공개식, 학교 계정 로그인, 표 rp_*) | Codex (화면·그림, 작업 폴더 `★ChatGPT★/영어 학습 게임/rolling`) | Codex · 서버(`js/api.js`, `js/auth.js`, `supabase_rp.sql`)는 Claude. 공개 전이나 확인 안 된 글, 다른 학생이 받은 글 수는 학생 화면으로 절대 보내지 않아요 |
 | `vote/`, `ballot/` | MY Class Vote (학교 계정 로그인만 쓰는 선거, 이메일 명단), MY Ballot Box (로그인 없는 선거: 기기 한 대 `ballot/`, 각자 기기 `ballot/online/`) | Codex (화면·그림, 작업 폴더 `★ChatGPT★/영어 학습 게임/classvote`), `vote/` 화면은 2026-12-19부터 Claude | Codex · `vote/` 화면(app.js)과 서버(`vote/js/api.js`, `ballot/online/js/api.js`, `auth.js`, Edge Function `classvote`, 표 el_*)는 Claude. 누가 누구를 뽑았는지 이어 붙일 수 있는 자료는 절대 만들지 않아요 |
 | `quiz/`, `quiz-queens/` | Quiz Queens | Antigravity | Antigravity |
 | `app/` | MY Reading Passport | 선생님 업로드 | Claude |
