@@ -325,6 +325,12 @@ export function post(p, ...actions) {
     ...actions,
   )
 }
+// 급식을 누르면 그날 급식 페이지가 열려요
+export const lunch = (d, cl, ...x) => {
+  const a = link('', '../lunch/?date=' + d, '', cl)
+  a.append(...x)
+  return a
+}
 export const dish = (x) =>
   h('span', 'dish', x.name, x.allergens?.length ? small(' ' + x.allergens.join('·')) : '')
 export function event(e) {

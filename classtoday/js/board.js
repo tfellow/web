@@ -25,6 +25,7 @@ import {
   kinds,
   link,
   toast,
+  lunch,
   relative,
 } from './ui.js'
 const modes = {
@@ -280,7 +281,9 @@ function render(force = false) {
   const events = d.events.map((e) => box('entry', txt('일정', 'tag'), e.title + ' ' + e.classNote))
   const birthdaysList = birthdays.map((n) => '생일 축하해요, ' + n + '!')
   const praises = praise.map((p) => box('entry', icon('heart'), p.text))
-  const meal = d.meal?.dishes.map((x) => box('entry', dish(x))) || [(d.date === today() ? '오늘은 ' : '') + '급식이 없어요.']
+  // 칠판은 그대로 두고 새 탭에서 급식 페이지를 연다
+  const toLunch = (...x) => Object.assign(lunch(d.date, 'entry mealLink', ...x), { target: '_blank' })
+  const meal = d.meal?.dishes.map((x) => toLunch(dish(x))) || [(d.date === today() ? '오늘은 ' : '') + '급식이 없어요.']
   const supplies = next.posts.filter((p) => p.kind === 'supply').map(postItem)
   const from = other ? today() : d.date
   const days = upcoming.filter((x) => x.date > d.date && x.date > from).map((x) =>
@@ -310,7 +313,7 @@ function render(force = false) {
           ...birthdaysList,
           ...praises,
           ...(other && d.meal
-            ? [box('entry', txt('급식', 'tag'), d.meal.dishes.map((x) => x.name).join(', '))]
+            ? [toLunch(txt('급식', 'tag'), d.meal.dishes.map((x) => x.name).join(', '))]
             : mode === 'all' ? meal : []),
           ...(mode === 'all' ? days : []),
         ]),
@@ -409,7 +412,7 @@ function render(force = false) {
     ]
     if (!lesson) details.push(quote, ...posts.filter((x) => x.kind === 'supply').map(postItem))
     if (lesson && lunchPreview && d.meal)
-      details.push('점심 · ' + d.meal?.dishes.map((x) => x.name).join(', '))
+      details.push(toLunch('점심 · ' + d.meal.dishes.map((x) => x.name).join(', ')))
     stage.append(
       info,
       col(art(poses[mode], d.date, air.sky), paper(lesson ? '다음 시간' : '수업 준비', 'book', details)),

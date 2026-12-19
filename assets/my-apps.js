@@ -44,6 +44,7 @@
     ["quizbattle/", "⚔️", "MY Quiz Battle", "실시간 퀴즈 대결 (수업)"],
     ["manito/", "💌", "MY Manito", "비밀 친구 (학급 행사)"],
     ["classtoday/", "🪟", "MY Class Today", "우리 반 오늘 (알림장·시간표·급식)"],
+    ["lunch/", "🍚", "오늘의 급식", "학교 급식 보기"],
     ["vote/", "🗳️", "MY Class Vote", "우리 반 선거 (학급 행사)"],
     ["sentence/", "🏋️", "MY Sentence Gym", "교과서 문장 게임 9종"],
     ["today/", "📅", "MY Today", "오늘의 명언·역사·단어"],

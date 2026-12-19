@@ -446,7 +446,7 @@ let choices = savedChoices();
 let key = readLocal('neisKey').trim();
 let school = schools.find(s=>s.id===readLocal('lunchSchool')) || schools[0];
 let view = 'day';
-let selected = today();
+let selected = linkedDay() || today();
 let active, shown, toastTimer;
 
 function toast(message) {
@@ -456,6 +456,14 @@ function toast(message) {
   toastTimer = setTimeout(()=>{ $('toast').hidden = true; },2600);
 }
 
+// 다른 앱에서 ?date=2026-12-21 로 열면 그날 급식부터 보여 줘요. 새로 고치면 다시 오늘이에요.
+function linkedDay() {
+  const text = new URLSearchParams(location.search).get('date');
+  if (!text) return null;
+  try { history.replaceState(null,'',location.pathname); } catch {}
+  const d = new Date(/^20\d\d-\d\d-\d\d$/.test(text) ? text+'T00:00:00Z' : NaN);
+  return !isNaN(d) && iso(d)===text ? d : null;
+}
 // Treat school dates as calendar days in Korea, independent of the device time zone.
 function today() {
   return new Date(new Date(Date.now()+9*3600000).toISOString().slice(0,10)+'T00:00:00Z');

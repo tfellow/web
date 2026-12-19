@@ -29,6 +29,7 @@ import {
   weather,
   english,
   toast,
+  lunch,
   relative,
   dayMove,
 } from './ui.js'
@@ -248,11 +249,16 @@ async function draw(i = tab, p = i === -1 ? pick : null) {
           table(day),
         ),
         panel(
-          title('급식', 'food'),
-          status({ ...day, errors: day.errors.filter((k) => k === 'meal') }),
-          day.meal
-            ? row(day.meal.dishes.map(dish), small(day.meal.kcal + ' kcal'))
-            : (tab ? '' : '오늘은 ') + '급식이 없어요.',
+          lunch(
+            day.date,
+            'mealLink',
+            title('급식', 'food'),
+            ...status({ ...day, errors: day.errors.filter((k) => k === 'meal') }),
+            day.meal
+              ? row(day.meal.dishes.map(dish), small(day.meal.kcal + ' kcal'))
+              : (tab ? '' : '오늘은 ') + '급식이 없어요.',
+            h('span', 'more', '급식 자세히 보기', icon('right')),
+          ),
         ),
         panel(
           en,
