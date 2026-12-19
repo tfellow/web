@@ -21,6 +21,7 @@
 ## 기록 (최신이 위)
 
 - 2026-12-20 · Codex(화면·그림, gpt-6.3-astra) + Claude(지시서·서버·검사·수정) · rolling(새 앱), myeverse·teacher·privacy·qr·서랍(my-apps.js v26)·TEAM 등록 · (선생님 요청) 학년말 롤링페이퍼 MY Rolling Paper. 테마·편지지 24가지, 스티커 68가지, 손그림, 편지 열기 장면, 벽·책·하나씩·두루마리 보기, 인쇄·그림·오프라인 책, 전자칠판 공개식. 선생님이 확인한 글만 공개 뒤에 보이고 90일 뒤 삭제. 서버는 함수 rp_call 하나(supabase_rp.sql 실행함) · 이 커밋
+- 2026-12-20 · Claude · classtoday(app.css, js/index·teacher·guide), privacy · (선생님 요청) 제출물 "했어요" 버튼: 글을 올릴 때 학생이 직접 체크를 켠 제출물에만(기본 꺼짐). 학생이 누른 것과 선생님이 받은 것을 따로 저장하고, 다른 학생만 보기·아직인 번호 복사. 학생은 자기 것만 바꾸고 취소할 수 있음. 칠판·다른 학생 응답에는 넣지 않음(서버 시험 추가). 새 표 없음, Edge Function 재배포 필요 · 이 커밋
 - 2026-12-20 · Claude(서버·검사) + ChatGPT(화면·그림) · classtoday(checkin.js·morning.js·mood 그림 새 파일, supabase_ct_checkin.sql), privacy · (선생님 요청) 아침 체크인: 학생 화면 맨 위 등교 완료(버튼 방식, 서버 시각)와 마음 날씨 그림 5개(선택, 한 번 누르면 저장). 선생님 아침 탭: 오늘, 학생 기록(흐름 그래프·평균·날씨별 날 수·달력·상담 메모·인쇄·CSV), 반 흐름(이름 없이 주별·요일별 평균). 등교 시각 고치기(고침 표시). 기록이 3번보다 적으면 평균을 보이지 않음. 처음에는 꺼져 있고 담임이 안내 확인 뒤 켬. 새 표 ct_checkins·ct_memos(마음·메모는 암호화), 학년도가 끝나면 자동 삭제, 명단에서 뺀 학생 기록도 삭제. 학생에게는 숫자와 평균을 보내지 않고, 칠판·다른 학생 응답에는 아무것도 넣지 않음(서버 시험 14개 추가). Teacher Hub·MY English Journey에는 일부러 넣지 않음 · 이 커밋
 - 2026-12-19 · Claude · classtoday · (선생님 요청) 학생 화면의 오늘의 영어 한 줄과 오늘의 10문제를 카드 두 개로 나눔 · 이 커밋
 - 2026-12-19 · Claude · myeverse·lunch·classtoday·서랍(my-apps.js v25)·qr·teacher·privacy · (선생님 요청) 첫 페이지에 오늘의 급식 카드(학생용·교사용), MY Class Today 학생 화면·전자칠판의 급식을 누르면 그날 급식 페이지(lunch/?date=YYYY-MM-DD) · 이 커밋

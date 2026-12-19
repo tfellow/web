@@ -62,6 +62,24 @@ function confirmAction(p, r) {
     }
   }, 'primary')
 }
+// 선생님이 '학생이 직접 체크'를 켠 제출물
+function didAction(p, r) {
+  if (p.kind !== 'submit' || !p.self) return
+  if (!r.mine.notSubmitted.includes(p.id)) return checked('선생님이 확인했어요')
+  const on = r.mine.did.includes(p.id)
+  const press = btn(on ? '취소' : '했어요', async () => {
+    press.disabled = true
+    try {
+      await student.did(p.id, !on)
+      toast(on ? '취소했어요' : '했어요를 남겼어요', icon('check'))
+      await draw()
+    } finally {
+      press.disabled = false
+    }
+  }, on ? 'undo' : 'primary')
+  if (on) press.setAttribute('aria-label', p.title + ' 했어요 취소')
+  return on ? box('didIt', checked('했어요'), press) : press
+}
 function packAction(p) {
   const key = p.updatedAt + p.id
   if (packed.has(key)) return checked('챙겼어요')
@@ -76,7 +94,8 @@ function notice(p, r) {
     p,
     confirmAction(p, r),
     p.kind === 'supply' && r.day.date >= today() && packAction(p),
-    p.kind === 'submit' &&
+    didAction(p, r),
+    p.kind === 'submit' && !p.self &&
       txt(r.mine.notSubmitted.includes(p.id) ? '아직 안 냈어요' : '제출했어요', 'muted'),
   )
 }
@@ -166,6 +185,8 @@ async function draw(i = tab, p = i === -1 ? pick : null) {
       const confirm = p.important && !x.mine.confirmed.includes(p.id)
       const submit = x.mine.notSubmitted.includes(p.id)
       const pack = p.kind === 'supply' && x === next && !packed.has(p.updatedAt + p.id)
+      const did = p.self && x.mine.did.includes(p.id)
+      if (did && !confirm && days < 0) continue   // 했다고 남긴 지난 제출물은 더 챙기지 않아요
       if (!(confirm || submit || pack || p.kind === 'homework' || p.kind === 'exam')) continue
       const due = days < 0 ? '내는 날이 지났어요' : days ? 'D-' + days : 'D-day'
       const item = box(
@@ -175,16 +196,16 @@ async function draw(i = tab, p = i === -1 ? pick : null) {
           'stack tight',
           h('b', '', p.title),
           p.body && txt(p.body),
-          small([deadline && due, label(p.date), submit && days >= 0 && '아직 안 냈어요']
+          small([deadline && due, label(p.date), submit && days >= 0 && (did ? '선생님 확인 전' : p.self ? '아직이에요' : '아직 안 냈어요')]
             .filter(Boolean).join(' · ')),
         ),
-        pack && !confirm ? packAction(p) : confirmAction(p, x),
+        pack && !confirm ? packAction(p) : confirm || !submit || !p.self ? confirmAction(p, x) : didAction(p, x),
       )
-      pending.set(p.id, { days, item })
+      pending.set(p.id, { days, item, did: did && !confirm })
     }
   }
   const tasks = [...pending.values()]
-    .sort((a, b) => Math.abs(a.days) - Math.abs(b.days))
+    .sort((a, b) => a.did - b.did || Math.abs(a.days) - Math.abs(b.days))
     .map(({ item }) => item)
   const outside = box('row'),
     en = link('', '../today/', '', 'english'),
@@ -229,7 +250,7 @@ async function draw(i = tab, p = i === -1 ? pick : null) {
           !p && panel(
             !r.day.schoolDay && title('지금 챙길 것', 'check'),
             tasks.length
-              ? tasks
+              ? [[...pending.values()].every((x) => x.did) && title('다 챙겼어요!', 'check'), tasks]
               : box('done', title('다 챙겼어요!', 'check'), '가벼운 마음으로 하루를 보내요.'),
           ),
         ),

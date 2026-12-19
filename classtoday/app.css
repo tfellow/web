@@ -846,3 +846,16 @@ dialog:has(.myDays) > .between { position: sticky; top: -24px; background: var(-
   .record .weatherTable { font-size: 8pt }
   .record .weatherTable td:first-child { white-space: nowrap }
 }
+
+/* 제출물 했어요 */
+.didIt { display: flex; align-items: center; gap: 8px; flex: none }
+.task > .didIt { margin-left: auto }
+.didIt .undo, .task .didIt .undo { border: none; background: transparent; color: var(--dim); padding: 6px; margin: 0; font-size: .9rem }
+.selfCount { display: flex; gap: 8px }
+.numbers button:has(small) { flex-direction: column; gap: 2px }
+.numbers button small { color: inherit; font-size: .78rem; font-weight: 500 }
+.numbers .didOnly { border: 2px dashed var(--green); background: color-mix(in srgb, var(--tint) 55%, var(--paper)) }
+@media (max-width: 740px) {
+  .task > .didIt { grid-area: 1/2/3/3; flex-direction: column; gap: 0 }
+  .task .didIt .checked, .task .didIt .undo { margin: 0; padding-block: 4px }
+}

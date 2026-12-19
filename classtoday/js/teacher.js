@@ -175,7 +175,8 @@ async function quick(old = {}) {
     until = input('date', old.until || ''),
     start = input('datetime-local', old.showFrom?.slice(0, 16) || '')
   const important = check('중요 · 확인 받기', old.important),
-    split = check('한 줄씩 나눠 올리기', !old.id)
+    split = check('한 줄씩 나눠 올리기', !old.id),
+    self = check('학생이 직접 체크 · 학생 화면에 ‘했어요’ 버튼이 생겨요', old.self)
   const chips = box('row kinds'),
     dates = row(),
     dueHint = small('올린 때부터 내는 날까지 계속 보여요'),
@@ -210,6 +211,7 @@ async function quick(old = {}) {
         date: date.value,
         until: until.value || date.value,
         important: important.i.checked,
+        self: kind === 'submit' && self.i.checked,
         showFrom: start.value ? start.value + ':00+09:00' : '',
       }))
   }
@@ -225,7 +227,7 @@ async function quick(old = {}) {
         : items.map((p) =>
             target
               ? box('mockPost', tag(p), h('b', '', p.title), p.body)
-              : post(p, p.important && txt('확인하기', 'tag')),
+              : post(p, p.important && txt('확인하기', 'tag'), p.self && txt('했어요', 'tag')),
           )),
     )
     preview.classList.toggle('onBoard', !!target)
@@ -246,6 +248,7 @@ async function quick(old = {}) {
     )
     const names = { notice: '보이는 날', supply: '챙겨 오는 날', exam: '시험 보는 날' }
     dueHint.hidden = !!names[kind]
+    self.el.hidden = kind !== 'submit'
     dates.replaceChildren(
       h('b', '', names[kind] || '내는 날'),
       ...[
@@ -356,7 +359,7 @@ async function quick(old = {}) {
   }
   text.setAttribute('aria-label', '내용')
   date.setAttribute('aria-label', '직접 날짜')
-  for (const x of [text, subject, important.i, split.i, date]) x.oninput = refresh
+  for (const x of [text, subject, important.i, self.i, split.i, date]) x.oninput = refresh
   date.onchange = choices
   if (old.until === old.date) until.value = ''
   send.title = 'Ctrl + Enter'
@@ -385,6 +388,7 @@ async function quick(old = {}) {
       chips,
       row(field('과목', subject), important.el),
       box('row dateChoices', dates, dueHint),
+      self.el,
       options,
       box('publish', retry, send, small('반 전체에 보여요. 개인 정보는 적지 마세요.')),
     ),
@@ -402,13 +406,15 @@ async function summary(d = today()) {
   const items = await Promise.all(
     list.map(async (p) => {
       const lines = []
-      for (const [on, fn, s, k] of [
-        [p.important, 'confirms', '미확인', 'at'],
-        [p.kind === 'submit', 'submits', '미제출', 'done'],
+      for (const [on, fn, s, pickOut] of [
+        [p.important, 'confirms', '미확인', (x) => !x?.at],
+        [p.kind === 'submit' && !p.self, 'submits', '미제출', (x) => !x?.done],
+        [p.self, 'submits', '아직', (x) => !x?.done && !x?.did],
+        [p.self, 'submits', '했어요만 누름', (x) => !x?.done && x?.did],
       ]) {
         if (on) {
           const a = await api[fn](p.id),
-            left = people.filter((m) => !a.find((x) => x.memberId === m.id)?.[k])
+            left = people.filter((m) => pickOut(a.find((x) => x.memberId === m.id)))
           lines.push(
             box('stack tight',
               small(s + ' ' + left.length + '명'),
@@ -461,6 +467,7 @@ async function summary(d = today()) {
 async function calendarPage() {
   return calendarView(id, (d) => go(0, { date: d, kind: 'exam' }))
 }
+let onlyDiff = false // 학생 체크와 받음이 다른 학생만 보기
 async function submits(pid) {
   const list = (await api.posts(id, { from: '0001-01-01', to: '9999-12-31' })).filter(
     (p) => p.kind === 'submit',
@@ -477,7 +484,8 @@ async function submits(pid) {
   s.onchange = () => go(4, s.value)
   const people = await members(),
     states = await api.submits(s.value)
-  const left = people.filter((m) => !states.find((x) => x.memberId === m.id).done)
+  const left = people.filter((m) => !states.find((x) => x.memberId === m.id)?.done)
+  if (list.find((p) => p.id === s.value).self) return selfChecked(s, people, states)
   return panel(
     title('제출물 · ' + left.length + '명 남았어요', 'submit'),
     s,
@@ -507,6 +515,58 @@ async function submits(pid) {
         )
       }),
     ),
+  )
+}
+// 학생이 직접 체크하는 제출물: 학생이 누른 '했어요'와 선생님이 받은 것을 따로 보여 준다
+function selfChecked(s, people, states) {
+  const again = () => go(4, s.value),
+    all = people.map((m) => ({ ...m, ...states.find((x) => x.memberId === m.id), id: m.id })),
+    did = all.filter((m) => m.did),
+    got = all.filter((m) => m.done),
+    yet = all.filter((m) => !m.did && !m.done),
+    differ = all.filter((m) => !!m.did !== !!m.done),
+    only = check('했어요와 받음이 다른 학생만 보기 · ' + differ.length + '명', onlyDiff),
+    shownList = onlyDiff ? differ : all
+  only.i.onchange = () => {
+    onlyDiff = only.i.checked
+    return again()
+  }
+  return panel(
+    title('제출물 · ' + yet.length + '명 아직이에요', 'submit'),
+    s,
+    box('selfCount', txt('했어요 ' + did.length + '명', 'tag'), txt('받음 ' + got.length + '명', 'tag')),
+    txt(yet.length ? '아직인 번호 ' + yet.map((m) => m.number).join(', ') : '모두 했어요를 누르거나 냈어요.'),
+    row(
+      btn('아직인 번호 복사', async () => {
+        if (!yet.length) return toast('아직인 학생이 없어요')
+        await navigator.clipboard.writeText(yet.map((m) => m.number).join(', '))
+        toast('번호를 복사했어요')
+      }),
+      btn('전체 받음', async () => {
+        await api.setAllSubmit(s.value, true)
+        await again()
+      }),
+      btn('인쇄', () => window.print()),
+    ),
+    only.el,
+    small('이름을 누르면 선생님이 받은 것으로 표시해요. 학생이 누른 했어요는 바뀌지 않아요.'),
+    box(
+      'numbers',
+      shownList.map((m) => {
+        const b = btn(
+          m.number + ' ' + m.name,
+          async () => {
+            await api.setSubmit(s.value, m.id, !m.done)
+            await again()
+          },
+          m.done ? 'primary' : m.did ? 'didOnly' : '',
+        )
+        b.append(small(m.done ? (m.did ? '했어요 · 받음' : '받음') : m.did ? '했어요' : '아직'))
+        b.setAttribute('aria-pressed', String(!!m.done))
+        return b
+      }),
+    ),
+    !shownList.length && '다른 학생이 없어요.',
   )
 }
 async function praise() {
