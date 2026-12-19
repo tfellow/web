@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-19 · Claude · classtoday · (선생님 요청) 학생 화면의 오늘의 영어 한 줄과 오늘의 10문제를 카드 두 개로 나눔 · 이 커밋
 - 2026-12-19 · Claude · myeverse·lunch·classtoday·서랍(my-apps.js v25)·qr·teacher·privacy · (선생님 요청) 첫 페이지에 오늘의 급식 카드(학생용·교사용), MY Class Today 학생 화면·전자칠판의 급식을 누르면 그날 급식 페이지(lunch/?date=YYYY-MM-DD) · 이 커밋
 - 2026-12-19 · Claude · classtoday · (선생님 요청) 학생 화면 오늘의 영어 한 줄 아래에 MY Brain Up 오늘의 10문제 도전하기 버튼(brainup/#/daily). 사용 안내 갱신 · 이 커밋
 - 2026-12-19 · Claude · classtoday · (선생님 요청) 전날·다음 날 버튼: 학생 화면, 전자칠판(위쪽 날짜 옆 화살표, 10분 뒤 오늘로), 선생님 오늘 한눈에·인쇄. 사용 안내 갱신 · 이 커밋

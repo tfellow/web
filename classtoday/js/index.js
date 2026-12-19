@@ -183,7 +183,7 @@ async function draw(i = tab, p = i === -1 ? pick : null) {
     .sort((a, b) => Math.abs(a.days) - Math.abs(b.days))
     .map(({ item }) => item)
   const outside = box('row'),
-    en = link('오늘의 영어 한 줄', '../today/', 'book', 'english'),
+    en = link('', '../today/', '', 'english'),
     view = p
       ? art(day.schoolDay ? 0 : 4, p)
       : art({ lesson: 1, break: 5, lunch: 2, close: 3, rest: 4 }[scene(r.day, time())] || 0)
@@ -191,6 +191,7 @@ async function draw(i = tab, p = i === -1 ? pick : null) {
     outside.replaceChildren(txt('지금 ' + w.text), txt(w.air))
     if (w.sky) view.classList.add(w.sky)
   })
+  en.append(title('오늘의 영어 한 줄', 'book'))
   english(p || d).then((x) => en.append(h('b', '', x[0]), small(x[1])))
   const events = box('stack', day.events.map(event)),
     all = check('다른 학년도 보기')
@@ -260,13 +261,11 @@ async function draw(i = tab, p = i === -1 ? pick : null) {
             h('span', 'more', '급식 자세히 보기', icon('right')),
           ),
         ),
+        panel(en),
         panel(
-          en,
-          box(
-            'brainUp',
-            link('오늘의 10문제 도전하기', '../brainup/#/daily', 'exam', 'primary'),
-            small('MY Brain Up · 전교생이 함께 푸는 상식 퀴즈'),
-          ),
+          title('오늘의 10문제', 'exam'),
+          small('MY Brain Up · 전교생이 함께 푸는 상식 퀴즈'),
+          link('도전하기', '../brainup/#/daily', '', 'primary'),
         ),
         link('홈 화면에 추가하는 방법', 'guide.html#student', 'plus'),
       ),
