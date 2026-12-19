@@ -29,6 +29,8 @@ import {
   table,
   status,
   tag,
+  relative,
+  dayMove,
 } from './ui.js'
 import { calendarView } from './calendar.js'
 let id,
@@ -381,9 +383,7 @@ async function quick(old = {}) {
 }
 async function summary(d = today()) {
   const list = await api.posts(id, { from: d, to: d }),
-    people = await members(),
-    date = input('date', d)
-  date.onchange = () => date.value && go(1, date.value)
+    people = await members()
   const items = await Promise.all(
     list.map(async (p) => {
       const lines = []
@@ -432,12 +432,12 @@ async function summary(d = today()) {
     }),
   )
   return panel(
-    title('오늘 한눈에', 'grid'),
+    title(d === today() ? '오늘 한눈에' : label(d) + ' · ' + relative(d), 'grid'),
     row(
+      dayMove(d, (x) => go(1, x)),
       btn('오늘', () => go(1)),
       btn('내일', () => go(1, add(today(), 1))),
       btn('다음 등교일', () => go(1, day.nextSchoolDay)),
-      date,
       btn('새로고침', () => go(1, d)),
     ),
     items.length ? items : '올라온 글이 없어요.',
@@ -880,8 +880,6 @@ async function settings() {
   )
 }
 async function printPage(d = today()) {
-  const date = input('date', d)
-  date.onchange = () => date.value && go(7, date.value)
   const posts = await api.posts(id, { from: d, to: d }),
     ds = await days(d),
     daily = await api.day(id, d)
@@ -905,7 +903,7 @@ async function printPage(d = today()) {
   return panel(
     box(
       'row noPrint',
-      date,
+      dayMove(d, (x) => go(7, x)),
       btn('하루 알림장', () => show(false)),
       btn('주간표', () => show(true)),
       primary('인쇄', () => window.print()),

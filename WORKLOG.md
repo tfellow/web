@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-19 · Claude · classtoday · (선생님 요청) 전날·다음 날 버튼: 학생 화면, 전자칠판(위쪽 날짜 옆 화살표, 10분 뒤 오늘로), 선생님 오늘 한눈에·인쇄. 사용 안내 갱신 · 이 커밋
 - 2026-12-19 · Codex(화면·그림, gpt-6.3-astra) + Claude(지시서·서버·검수·수정) · classtoday(새 앱), myeverse·teacher·privacy·qr·서랍(my-apps.js v24)·TEAM 등록 · (선생님 요청) 학급 알림판 MY Class Today(우리 반 오늘). 교사가 한 번 올리면 학생 화면과 전자칠판에 함께 보임. 시간표·학교 일정·급식은 나이스 오픈 API, 행사는 Google 캘린더 비공개 iCal(암호화 보관), 날씨·미세먼지는 Open-Meteo. 서버는 Edge Function `classtoday`(표 ct_*, 브라우저 역할은 직접 못 읽음). 원본 서버 코드와 시험은 `★Claude★/MY Class Today/server` · 이 커밋
 - 2026-12-19 · Claude · vote(app.js v4, art.js v2, style.css v3) · (선생님 요청) 학생 화면에서 선거별 목록 칸을 빼고 한 칸만 남김, 투표를 마치면 빨간 "투표완료" 도장 표시
 - 2026-12-19 · Claude · vote(app.js v3) · (선생님 요청) 학생 화면에서 지난 투표 결과와 축하 카드 버튼을 뺌. 결과는 선생님 화면과 개표 방송에서만 보임

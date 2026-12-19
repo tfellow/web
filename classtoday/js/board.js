@@ -25,6 +25,7 @@ import {
   kinds,
   link,
   toast,
+  relative,
 } from './ui.js'
 const modes = {
   morning: '아침',
@@ -45,6 +46,8 @@ let id,
   manual = '',
   pinned = false,
   expires = 0,
+  viewDate = '', // 오늘이 아닌 날을 보는 중이면 그 날짜
+  viewedOn = '',
   paused = false,
   size = 0,
   page = 0,
@@ -60,18 +63,48 @@ const bar = box('controls'),
   top = box('boardTop')
 const frame = box('frame', banner, top, stage, bar)
 let sheets = []
+const wanted = () => viewDate || today()
 function select(k) {
+  const back = viewDate
+  viewDate = ''
   manual = k
   pinned = false
   expires = Date.now() + 600000
   page = 0
   render(true)
+  if (back) refresh()
+}
+// 다른 날은 장면 대신 그날 전체를 보여 준다. 10분 뒤 오늘로 돌아온다.
+function openDay(d) {
+  viewDate = d === today() ? '' : d
+  viewedOn = today()
+  manual = ''
+  pinned = false
+  expires = Date.now() + 600000
+  page = 0
+  dayBar()
+  return refresh()
 }
 function control(name, k, action, active = false) {
   const b = btn('', action, active ? 'active' : '', k)
   b.title = name
   b.setAttribute('aria-label', name)
   return b
+}
+const dateText = h('b', 'dateText', ''),
+  backToday = btn('오늘로', () => openDay(today())),
+  mover = box(
+    'dayMove',
+    control('전날', 'left', () => openDay(add(wanted(), -1))),
+    dateText,
+    control('다음 날', 'right', () => openDay(add(wanted(), 1))),
+    backToday,
+  )
+function dayBar() {
+  const d = offline ? data.day.date : wanted()
+  dateText.textContent = label(d)
+  backToday.hidden = !viewDate
+  stage.classList.toggle('loading', !offline && d !== data.day.date)
 }
 function controls(mode) {
   const buttons = Object.keys(modes)
@@ -80,12 +113,12 @@ function controls(mode) {
   bar.replaceChildren(
     clock,
     ...buttons,
-    btn('자동', () => select(''), !manual ? 'active' : ''),
+    btn('자동', () => select(''), !manual && !viewDate ? 'active' : ''),
     control(
       '장면 고정',
       'pin',
       () => {
-        if (!manual) manual = mode
+        if (!manual && !viewDate) manual = mode
         pinned = !pinned
         expires = Date.now() + 600000
         render(true)
@@ -202,13 +235,14 @@ function render(force = false) {
   if (!data) return
   const { day: d, class: c, posts, birthdays, praise } = data,
     t = time(),
-    mode = manual || scene(d, t)
+    other = d.date !== today() && d.date === viewDate,
+    mode = other ? (d.schoolDay ? 'all' : 'rest') : manual || scene(d, t)
   const urgent = data.urgent?.until > now() ? data.urgent.text : ''
   if (clock.textContent !== t) clock.textContent = t
   const changing = frame.dataset.mode && frame.dataset.mode !== mode
   const minute = mode === 'lesson' || mode === 'break' || mode === 'lunch' ? t : ''
   const signature = JSON.stringify(
-    [mode, data, next, upcoming, air, line, minute, urgent, offline],
+    [mode, data, next, upcoming, air, line, minute, urgent, offline, other],
     function (key, value) {
       return key === 'asOf' && !this.errors?.length ? undefined : value
     },
@@ -225,17 +259,16 @@ function render(force = false) {
   theme(c)
   banner.replaceChildren(icon('urgent'), urgent)
   banner.hidden = !urgent
+  dayBar()
   top.replaceChildren(
     row(
       Object.assign(h('img', 'mark'), { src: '../assets/myeverse/logo.svg', alt: 'MYeVerse' }),
       h('b', '', c.name),
-      txt(label(d.date)),
+      mover,
     ),
     row(
       offline ? '마지막 화면이에요' : '',
-      icon(air.sky || 'sun'),
-      txt(air.text || '오늘의 날씨'),
-      txt(air.air || ''),
+      ...(other ? [] : [icon(air.sky || 'sun'), txt(air.text || '오늘의 날씨'), txt(air.air || '')]),
     ),
   )
   controls(mode)
@@ -247,10 +280,11 @@ function render(force = false) {
   const events = d.events.map((e) => box('entry', txt('일정', 'tag'), e.title + ' ' + e.classNote))
   const birthdaysList = birthdays.map((n) => '생일 축하해요, ' + n + '!')
   const praises = praise.map((p) => box('entry', icon('heart'), p.text))
-  const meal = d.meal?.dishes.map((x) => box('entry', dish(x))) || ['오늘은 급식이 없어요.']
+  const meal = d.meal?.dishes.map((x) => box('entry', dish(x))) || [(d.date === today() ? '오늘은 ' : '') + '급식이 없어요.']
   const supplies = next.posts.filter((p) => p.kind === 'supply').map(postItem)
-  const days = upcoming.filter((x) => x.date > d.date).map((x) =>
-    box('entry', txt('D-' + diff(x.date, d.date), 'tag'),
+  const from = other ? today() : d.date
+  const days = upcoming.filter((x) => x.date > d.date && x.date > from).map((x) =>
+    box('entry', txt('D-' + diff(x.date, from), 'tag'),
       x.kind ? kinds[x.kind] + ' · ' + x.title : x.title),
   )
   const quote = link('', '../today/', '', 'english')
@@ -266,19 +300,22 @@ function render(force = false) {
       col(
         hero(
           mode,
-          mode === 'all' ? '우리 반 오늘' : '좋은 아침!',
-          c.motto.length > 20 ? '함께 시작해요' : c.motto,
+          other ? relative(d.date) : mode === 'all' ? '우리 반 오늘' : '좋은 아침!',
+          other ? label(d.date) : c.motto.length > 20 ? '함께 시작해요' : c.motto,
         ),
-        paper(mode === 'all' ? '오늘의 알림장' : '오늘 꼭 할 일', 'check', [
+        paper(other ? '알림장' : mode === 'all' ? '오늘의 알림장' : '오늘 꼭 할 일', 'check', [
           ...notes,
           ...tasks,
           ...events,
           ...birthdaysList,
           ...praises,
-          ...(mode === 'all' ? [...meal, ...days] : []),
+          ...(other && d.meal
+            ? [box('entry', txt('급식', 'tag'), d.meal.dishes.map((x) => x.name).join(', '))]
+            : mode === 'all' ? meal : []),
+          ...(mode === 'all' ? days : []),
         ]),
       ),
-      schedule(d, '오늘 시간표'),
+      schedule(d, other ? '시간표' : '오늘 시간표'),
     )
   } else if (mode === 'close') {
     stage.append(
@@ -301,11 +338,11 @@ function render(force = false) {
   } else if (mode === 'rest') {
     stage.append(
       col(
-        hero(mode, '오늘은 쉬는 날', d.holidayName),
+        hero(mode, other ? '쉬는 날' : '오늘은 쉬는 날', (other ? relative(d.date) + ' · ' : '') + d.holidayName),
         box(
           'restDay',
-          txt('다음 등교일까지'),
-          h('b', '', 'D-' + diff(d.nextSchoolDay, d.date)),
+          txt(other ? '다음 등교일' : '다음 등교일까지'),
+          h('b', '', other ? relative(d.nextSchoolDay) : 'D-' + diff(d.nextSchoolDay, d.date)),
           label(d.nextSchoolDay),
         ),
       ),
@@ -396,7 +433,7 @@ async function refresh() {
   if (fetching) return
   fetching = true
   try {
-    const d = today(),
+    const d = wanted(),
       r = await board.day(id, d)
     const [n, cal] = await Promise.allSettled([
       board.day(id, r.day.nextSchoolDay),
@@ -441,10 +478,15 @@ async function refresh() {
       return
     }
     if (!data) toast('연결을 기다려요.')
+    else if (viewDate && viewDate !== data.day.date) {
+      viewDate = data.day.date === today() ? '' : data.day.date
+      toast('연결되지 않아 날짜를 넘기지 못했어요.')
+    }
   } finally {
     fetching = false
   }
   render()
+  if (!offline && data && data.day.date !== wanted()) return refresh()
 }
 async function wake() {
   try {
@@ -469,8 +511,9 @@ enter('teacher', async (cid) => {
   wake()
   setInterval(refresh, 45000)
   setInterval(() => {
-    if (data && today() !== data.day.date && !offline) refresh()
-    if (manual && !pinned && Date.now() >= expires) select('')
+    if (viewDate && viewedOn !== today()) select('')
+    if (data && wanted() !== data.day.date && !offline) refresh()
+    if ((manual || viewDate) && !pinned && Date.now() >= expires) select('')
     render()
     if (!paused && Date.now() - pageAt > 12000) turn()
   }, 1000)

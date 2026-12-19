@@ -554,3 +554,53 @@
   justify-content: center;
   min-height: 44px;
 }
+
+.dayMove {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dayMove button:nth-of-type(2) {
+  flex-direction: row-reverse;
+}
+.moveSlot .dayMove {
+  justify-content: center;
+  margin: -8px 0 18px;
+}
+@media (max-width: 480px) {
+  .dayMove {
+    width: 100%;
+  }
+  .dayMove input {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 10px;
+  }
+  .dayMove button {
+    flex: none;
+    padding-inline: 11px;
+  }
+}
+.boardTop .dayMove {
+  gap: 0.2em;
+  width: auto;
+}
+.boardTop .dayMove button {
+  min-width: 44px;
+  min-height: max(44px, 1.9em);
+  padding: 0.15em 0.5em;
+  font-size: 1em;
+  background: var(--paper);
+  border-radius: 0.6em;
+}
+.boardTop .dayMove svg {
+  color: inherit;
+}
+.boardTop .dateText {
+  font-size: 1.12em;
+  min-width: 7.6em;
+  text-align: center;
+}
+.stage.loading {
+  opacity: 0.45;
+}

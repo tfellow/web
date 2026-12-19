@@ -29,12 +29,17 @@ import {
   weather,
   english,
   toast,
+  relative,
+  dayMove,
 } from './ui.js'
 let id,
   tab,
+  pick = null, // 오늘과 다음 등교일이 아닌 다른 날을 보는 중이면 그 날짜
+  upcoming, // 다음 등교일
   serial = 0
 const packed = new Set()
 const nav = h('nav', 'studentNav'),
+  mover = box('moveSlot'),
   content = box('studentContent')
 const panel = (...x) => box('panel', ...x)
 const get = (d, all = false) => student.day(id, d, { all })
@@ -116,12 +121,17 @@ async function history() {
     results,
   )
 }
-async function draw(i = tab) {
+// 날짜로 열기. 오늘과 다음 등교일은 위쪽 탭과 같은 화면을 쓴다.
+const goDay = (x) => (x === today() ? draw(0) : x === upcoming ? draw(1) : draw(-1, x))
+async function draw(i = tab, p = i === -1 ? pick : null) {
   const v = ++serial,
-    d = today(),
-    r = await get(d),
+    d = today()
+  tab = i
+  pick = p
+  const [r, picked] = await Promise.all([get(d), p && get(p)]),
     n = r.day.nextSchoolDay
   if (v !== serial) return
+  upcoming = n
   tab = i ?? (time() >= r.day.bell.closing ? 1 : 0)
   const tomorrow = n === add(d, 1) ? '내일' : label(n).split(' ').at(-1)
   theme(r.class)
@@ -130,17 +140,19 @@ async function draw(i = tab) {
       btn(s, () => draw(j), tab === j ? 'active' : ''),
     ),
   )
+  mover.replaceChildren(...(tab < 2 ? [dayMove(p || (tab ? n : d), goDay)] : []))
   if (tab >= 2) {
     const el = await (tab === 2 ? calendarView(id) : history())
     if (v === serial) content.replaceChildren(el)
     return
   }
-  const [next, todo] = await Promise.all([get(n), student.todo(id)])
+  const [next, todo] = p ? [] : await Promise.all([get(n), student.todo(id)])
   if (v !== serial) return
-  const chosen = tab ? next : r,
+  const chosen = picked || (tab ? next : r),
+    when = p ? '' : (tab ? tomorrow : '오늘') + ' ',
     day = chosen.day,
     pending = new Map()
-  for (const x of [todo, r, next]) {
+  for (const x of p ? [] : [todo, r, next]) {
     for (const p of x.posts) {
       const days = diff(p.date, d)
       const deadline = ['homework', 'exam', 'submit'].includes(p.kind)
@@ -171,12 +183,14 @@ async function draw(i = tab) {
     .map(({ item }) => item)
   const outside = box('row'),
     en = link('오늘의 영어 한 줄', '../today/', 'book', 'english'),
-    view = art({ lesson: 1, break: 5, lunch: 2, close: 3, rest: 4 }[scene(r.day, time())] || 0)
-  weather(r.class).then((w) => {
+    view = p
+      ? art(day.schoolDay ? 0 : 4, p)
+      : art({ lesson: 1, break: 5, lunch: 2, close: 3, rest: 4 }[scene(r.day, time())] || 0)
+  if (!p) weather(r.class).then((w) => {
     outside.replaceChildren(txt('지금 ' + w.text), txt(w.air))
     if (w.sky) view.classList.add(w.sky)
   })
-  english(d).then((x) => en.append(h('b', '', x[0]), small(x[1])))
+  english(p || d).then((x) => en.append(h('b', '', x[0]), small(x[1])))
   const events = box('stack', day.events.map(event)),
     all = check('다른 학년도 보기')
   all.i.onchange = async () =>
@@ -190,7 +204,14 @@ async function draw(i = tab) {
           'dashboard',
           box(
             'intro',
-            box(
+            p
+              ? box(
+                  '',
+                  small(r.class.name + ' · ' + relative(p)),
+                  h('h1', '', label(p)),
+                  !day.schoolDay && h('b', '', '쉬는 날 · ' + day.holidayName),
+                )
+              : box(
               '',
               small(r.class.name + ' · ' + label(r.day.schoolDay ? day.date : today())),
               h('h1', '', !r.day.schoolDay ? '오늘은 쉬는 날' : '지금 챙길 것'),
@@ -199,7 +220,7 @@ async function draw(i = tab) {
             ),
             view,
           ),
-          panel(
+          !p && panel(
             !r.day.schoolDay && title('지금 챙길 것', 'check'),
             tasks.length
               ? tasks
@@ -207,22 +228,22 @@ async function draw(i = tab) {
           ),
         ),
         panel(
-          title(tab ? tomorrow + ' 알림' : '오늘 알림', 'notice'),
+          title(when + '알림', 'notice'),
           status({ ...day, errors: day.errors.filter((k) => !['meal', 'timetable'].includes(k)) }),
           chosen.posts.length ? chosen.posts.map((p) => notice(p, chosen)) : '새 알림이 없어요.',
-          r.praise.map((p) => row(txt('칭찬', 'tag'), p.text)),
+          (picked || r).praise.map((p) => row(txt('칭찬', 'tag'), p.text)),
         ),
         panel(
           title('학교 일정', 'calendar'),
           all.el,
           events,
-          small('달력에서 다른 날짜도 볼 수 있어요.'),
+          small('한 달 일정은 달력에서 볼 수 있어요.'),
         ),
       ),
       box(
         'stack',
         panel(
-          title((tab ? tomorrow : '오늘') + ' 시간표', 'clock'),
+          title(when + '시간표', 'clock'),
           status({ ...day, errors: day.errors.filter((k) => k === 'timetable') }),
           table(day),
         ),
@@ -231,7 +252,7 @@ async function draw(i = tab) {
           status({ ...day, errors: day.errors.filter((k) => k === 'meal') }),
           day.meal
             ? row(day.meal.dishes.map(dish), small(day.meal.kcal + ' kcal'))
-            : '오늘은 급식이 없어요.',
+            : (tab ? '' : '오늘은 ') + '급식이 없어요.',
         ),
         panel(en),
         link('홈 화면에 추가하는 방법', 'guide.html#student', 'plus'),
@@ -241,7 +262,7 @@ async function draw(i = tab) {
 }
 enter('student', async (cid) => {
   id = cid
-  main.append(nav, content)
+  main.append(nav, mover, content)
   await draw()
   let last = today()
   function sync() {

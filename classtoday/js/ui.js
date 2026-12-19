@@ -1,5 +1,5 @@
 import * as api from './api.js'
-import { seoul, dust, label } from './engine.js'
+import { add, diff, seoul, dust, label } from './engine.js'
 export const main = document.querySelector('main')
 export const now = () => (api.MOCK ? api.now() : seoul(Date.now())),
   today = () => now().slice(0, 10),
@@ -104,6 +104,27 @@ export function rich(s = '') {
 }
 export const input = (type, value = '', placeholder = '') =>
   Object.assign(h('input', ''), { type, value, placeholder })
+// 오늘에서 얼마나 떨어진 날인지
+export const relative = (d) => {
+  const n = diff(d, today())
+  return { '-1': '어제', 0: '오늘', 1: '내일' }[n] || Math.abs(n) + (n > 0 ? '일 뒤' : '일 전')
+}
+// 전날 · 날짜 · 다음 날. 빠르게 여러 번 눌러도 누른 만큼 넘어간다.
+export function dayMove(d, go) {
+  const date = input('date', d)
+  date.setAttribute('aria-label', '날짜 고르기')
+  const move = (n) => {
+    date.value = add(date.value || d, n)
+    return go(date.value)
+  }
+  date.onchange = () => date.value && go(date.value)
+  return box(
+    'dayMove',
+    btn('전날', () => move(-1), '', 'left'),
+    date,
+    btn('다음 날', () => move(1), '', 'right'),
+  )
+}
 export const area = (value = '', placeholder = '') =>
   Object.assign(h('textarea', ''), { value, placeholder })
 export const field = (s, x) => h('label', 'field', s, x)
