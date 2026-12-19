@@ -1,5 +1,5 @@
 import {el,div,row,h,p,bold,btn,go,field,input,save,modal,screen,tag,name,office} from './ui.js'
-import {avatar,svg} from './art.js'
+import {avatar,svg} from './art.js?v=2'
 const methods={plurality:'최다 득표',majority:'과반',runoff:'결선',lottery:'추첨',approval:'찬반'}
 function preview(title,items,exit,wide=false){
  const style=el('style','','@page {size:A4 '+(wide?'landscape':'portrait')+';margin:10mm}')

@@ -353,11 +353,12 @@ textarea.short{height:130px}
 .memberList .row{justify-content:space-between;flex-wrap:nowrap}
 .memberList .who{padding:0}
 .memberList .who small{color:#614b70}
-.roundList{display:grid;gap:14px}
-.roundItem{display:grid;gap:10px;border-top:1px dashed #94789d;padding-top:14px}
-.roundItem:first-child{border:0;padding:0}
 .join{display:flex;align-items:center;justify-content:center;gap:24px;flex-basis:100%;font-size:clamp(1.05rem,1.7vw,2rem);margin-top:24px}
 .qr{background:white;border-radius:12px;padding:8px;width:clamp(120px,12vw,220px);flex:none}
 .qr svg{display:block;width:100%;height:auto}
 .editor .poster{width:100%;box-shadow:none;margin-top:14px}
 @media(max-width:600px){.voterScroll th,.voterScroll td{padding:8px 6px;font-size:.88rem}.join{flex-direction:column;gap:12px}}
+/* 투표완료 도장 */
+.doneStamp{display:block;width:clamp(170px,44vw,230px);height:auto;margin:14px auto 6px;transform:rotate(-12deg);opacity:.94;animation:stampDown .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stampDown{from{transform:rotate(-12deg) scale(1.9);opacity:0}}
+@media(prefers-reduced-motion:reduce){.doneStamp{animation:none}}

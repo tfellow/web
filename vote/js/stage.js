@@ -1,6 +1,6 @@
 import {teacher} from './api.js'
 import {draw} from './engine.js'
-import {avatar,box,palette,tally,stamp} from './art.js'
+import {avatar,box,palette,tally,stamp} from './art.js?v=2'
 import {el,div,row,h,tag,p,btn,go,screen,delay,img,poster,name,checkbox,select,office,modal} from './ui.js'
 let audio,sound=false
 function play(notes){

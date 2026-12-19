@@ -4,7 +4,7 @@
  */
 import {teacher as T,student as S,loggedIn,email,signIn,signOut} from './api.js'
 import {check,runoff} from './engine.js'
-import {avatar,icon} from './art.js'
+import {avatar,icon,doneStamp} from './art.js?v=2'
 import {el,div,row,p,h,bold,img,btn,go,tag,panel,input,field,checkbox,select,edit,header,screen,link,confirmDo,save,modal,error,page,title,english,main,name,poster,$} from './ui.js'
 import {posters,drawNumbers,live,broadcast,celebrate,lot,paper,deposit} from './stage.js'
 import {records,awards} from './print.js'
@@ -63,12 +63,13 @@ async function vote(e,r,choice){
 function statusPage(){
  view='wait'
  const list=state.elections
- const voted=list.some(e=>e.rounds.some(r=>r.iVoted&&r.status==='open'))
+ // 가장 최근에 시작한 투표를 했으면 다음 투표가 시작될 때까지 완료 도장을 보여 준다(마감·개표 뒤에도)
+ const voted=list.some(e=>!e.finished&&e.rounds.filter(r=>!['draft','void'].includes(r.status)).at(-1)?.iVoted)
  if(!list.length)return screen('centerScene',panel(img(),h('투표 명단에 없는 계정이에요'),account(state.email),p('다른 계정으로 로그인했는지 확인해 주세요.\n내 학교 계정이 맞으면 이 화면을 선생님께 보여 주세요.')))
  const waiting=list.some(e=>!e.finished&&e.rounds.some(r=>r.status==='draft'))
  screen('',header(),div('wizard',panel(div('center',img(voted?'crown':'kong'),h(voted?'투표 완료! 비밀은 지켜져요':waiting?'곧 투표가 시작돼요':'지금 열린 투표가 없어요'),
-   waiting&&p(voted?'다음 투표가 시작되면 이 화면에 투표용지가 나와요.':'선생님이 시작하면 이 화면에 투표용지가 나와요.')),account(state.email)),
-  list.map(e=>panel(h(e.title),div('roundList',e.rounds.map(r=>div('roundItem',row(bold(r.position),tag(r.status==='draft'?'준비 중':r.iVoted?'투표했어요':r.status==='open'?'투표 중':'투표 안 함')))))))))
+   voted&&doneStamp(),
+   waiting&&p(voted?'다음 투표가 시작되면 이 화면에 투표용지가 나와요.':'선생님이 시작하면 이 화면에 투표용지가 나와요.')),account(state.email))))
 }
 
 /* ───────── 선생님 ───────── */

@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-19 · Claude · vote(app.js v4, art.js v2, style.css v3) · (선생님 요청) 학생 화면에서 선거별 목록 칸을 빼고 한 칸만 남김, 투표를 마치면 빨간 "투표완료" 도장 표시
 - 2026-12-19 · Claude · vote(app.js v3) · (선생님 요청) 학생 화면에서 지난 투표 결과와 축하 카드 버튼을 뺌. 결과는 선생님 화면과 개표 방송에서만 보임
 - 2026-12-19 · Claude · vote(app.js·api.js 새로 씀, live.js 삭제), myeverse·teacher·privacy 문구, TEAM · (선생님 요청) MY Class Vote를 간단하게 바꿈: 투표할 학생 이메일과 후보만 입력, 학생은 학교 Google 로그인만 하면 바로 투표용지, 한 이메일에 한 표(서버가 확인), 교사는 누가 투표했는지 이메일로 확인(누구를 뽑았는지는 저장 안 함). 선거 코드·비밀번호·투표소·소견 발표 시간 없앰. Edge Function `classvote`에 mode 'class' 추가(옛 'vote' 방식은 없앰, ballot/online은 그대로). MY Ballot Box는 바꾸지 않음
 - 2026-12-19 · Claude · myeverse · (선생님 요청) 첫 화면을 앱으로 설치하면 MYeVerse 아이콘이 나오게 manifest.webmanifest와 아이콘 4개(로고 A로 만듦) 추가. scope는 "./"로 좁게 둠: "/web/"으로 넓히면 급식·독서 여권 같은 앱을 따로 설치할 때 겹칠 수 있음 · 이 커밋

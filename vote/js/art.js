@@ -21,6 +21,13 @@ export function icon(key){
 export function stamp(){
  return svg('<g stroke="#d72b49" stroke-width="5" fill="none" stroke-linecap="round"><circle cx="32" cy="32" r="28"/><path d="M28 5v54m1-34 17 11"/></g>','0 0 64 64')
 }
+// 투표를 마친 학생 화면의 "투표완료" 도장
+export function doneStamp(){
+ const star=(x,y)=>'<path transform="translate('+x+' '+y+')" d="M0-9l2.6 5.6 6.1.7-4.5 4.2 1.2 6L0 3.5l-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="#d72b49"/>'
+ const s=svg('<g fill="none" stroke="#d72b49"><circle cx="100" cy="100" r="92" stroke-width="8"/><circle cx="100" cy="100" r="80" stroke-width="2.5"/></g>'+star(100,40)+star(80,45)+star(120,45)+'<text x="100" y="119" text-anchor="middle" font-size="39" font-weight="900" letter-spacing="-2" fill="#d72b49">투표완료</text><path d="M62 136h76" stroke="#d72b49" stroke-width="3" stroke-linecap="round"/>'+star(100,155),'0 0 200 200')
+ s.setAttribute('class','doneStamp')
+ return s
+}
 export function avatar(c){
  const a=c.avatar||{},get=k=>Math.abs(Number(a[k])||0)%(options[k].length-1)|0
  const ink='#3b253e',h=hair[get('dye')],s=skin[get('skin')],m=get('hair'),f=get('face'),i=get('item'),color=palette[Math.abs(c.color||0)%8]||palette[0]

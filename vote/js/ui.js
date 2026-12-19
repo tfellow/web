@@ -1,4 +1,4 @@
-import {avatar,icon,palette,options} from './art.js'
+import {avatar,icon,palette,options} from './art.js?v=2'
 export const page=document.body.dataset.page
 export const title='우리 반 선거',english='MY Class Vote'
 export const main=document.querySelector('main'),$=s=>document.querySelector(s)
