@@ -59,6 +59,7 @@ async function vote(e,r,choice){
  view='done'
  await deposit(studentPage)
 }
+// 결과는 여기 보이지 않는다: 선생님 화면과 전자칠판 개표 방송에서만 본다(선생님 요청 2026-12-19)
 function statusPage(){
  view='wait'
  const list=state.elections
@@ -67,9 +68,7 @@ function statusPage(){
  const waiting=list.some(e=>!e.finished&&e.rounds.some(r=>r.status==='draft'))
  screen('',header(),div('wizard',panel(div('center',img(voted?'crown':'kong'),h(voted?'투표 완료! 비밀은 지켜져요':waiting?'곧 투표가 시작돼요':'지금 열린 투표가 없어요'),
    waiting&&p(voted?'다음 투표가 시작되면 이 화면에 투표용지가 나와요.':'선생님이 시작하면 이 화면에 투표용지가 나와요.')),account(state.email)),
-  list.map(e=>panel(h(e.title),div('roundList',e.rounds.map(r=>div('roundItem',row(bold(r.position),tag(r.status==='draft'?'준비 중':r.iVoted?'투표했어요':r.status==='open'?'투표 중':'투표 안 함')),
-   r.result?resultBlock(r):r.status==='closed'&&p('개표를 기다리고 있어요.'),
-   r.result?.winners.length>0&&btn('축하 카드 보기',()=>{view='show';celebrate(r,studentPage)},'','star'))))))))
+  list.map(e=>panel(h(e.title),div('roundList',e.rounds.map(r=>div('roundItem',row(bold(r.position),tag(r.status==='draft'?'준비 중':r.iVoted?'투표했어요':r.status==='open'?'투표 중':'투표 안 함')))))))))
 }
 
 /* ───────── 선생님 ───────── */
@@ -150,7 +149,7 @@ const show=fn=>async()=>{view='show';try{await fn()}catch(e){view='dash';throw e
 
 function settings(){
  const t=input('',state.election.title),reveal=select({all:'모든 득표수',winner:'당선자만'},state.election.reveal)
- modal('선거 설정',[field('선거 이름',t),field('결과를 어디까지 보여 줄까요?',reveal)],'저장',run(()=>T.update({title:t.value.trim(),reveal:reveal.value})))
+ modal('선거 설정',[field('선거 이름',t),field('개표 방송에서 무엇을 보여 줄까요?',reveal)],'저장',run(()=>T.update({title:t.value.trim(),reveal:reveal.value})))
 }
 function manageVoters(){
  const {voters,rounds}=state,box=voterBox(),done=new Set(rounds.flatMap(r=>r.votedEmails))
@@ -187,7 +186,7 @@ const run2=fn=>async x=>{await fn(x);await dashboard()}
 function resultBlock(r){
  const a=r.result
  return div('results',r.candidates.filter(c=>a.winners.includes(c.id)).map(c=>row(avatar(c),h('당선 · '+c.name))),!a.winners.length&&p('아직 당선자가 정해지지 않았어요.'),
-  a.counts&&(isStudent||state.election.reveal==='all')&&div('names',Object.entries(a.counts).map(([id,n])=>tag(name(r,id)+' '+n+'표'))))
+  a.counts&&state.election.reveal==='all'&&div('names',Object.entries(a.counts).map(([id,n])=>tag(name(r,id)+' '+n+'표'))))
 }
 // 누가 투표했는지 (누구를 뽑았는지는 서버도 이어 볼 수 없음)
 function voterTable(r){
@@ -274,7 +273,7 @@ function guide(teacher=location.hash==='#teacher'){
   ['로그인','"학교 Google 계정으로 투표하기"를 누르고 내 학교 계정을 골라요. 코드나 비밀번호는 따로 없어요.'],
   ['투표','로그인하면 바로 투표용지가 나와요. 위에 적힌 이메일이 내 것인지 먼저 확인해요. 한 칸을 눌러 도장을 찍고 "투표지 넣기"를 눌러요.'],
   ['한 사람 한 표','넣은 표는 바꿀 수 없고, 한 사람이 한 번만 투표할 수 있어요. 선생님은 내가 투표했는지만 알 수 있고, 누구를 뽑았는지는 볼 수 없어요.'],
-  ['기다리기','아직 시작하지 않았으면 화면을 그대로 두세요. 선생님이 시작하면 투표용지가 저절로 나와요.'],
+  ['기다리기','아직 시작하지 않았으면 화면을 그대로 두세요. 선생님이 시작하면 투표용지가 저절로 나와요. 결과는 선생님이 교실에서 알려 주세요.'],
   ['함께 쓰는 기기','투표를 마치면 "다른 계정으로"를 눌러 다음 친구가 자기 계정으로 들어가게 해 주세요.']]
  screen('',header(),div('wizard',panel(row(img(),h(title+' 사용법')),row(btn('학생용',()=>guide(false),teacher?'':'go'),btn('선생님용',()=>guide(true),teacher?'go':'')),steps.map(([k,t],i)=>div('',h((i+1)+'. '+k),p(t))),link('시작하기',teacher?'teacher.html':'index.html','arrow'))))
 }
