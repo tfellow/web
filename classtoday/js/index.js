@@ -254,7 +254,14 @@ async function draw(i = tab, p = i === -1 ? pick : null) {
             ? row(day.meal.dishes.map(dish), small(day.meal.kcal + ' kcal'))
             : (tab ? '' : '오늘은 ') + '급식이 없어요.',
         ),
-        panel(en),
+        panel(
+          en,
+          box(
+            'brainUp',
+            link('오늘의 10문제 도전하기', '../brainup/#/daily', 'exam', 'primary'),
+            small('MY Brain Up · 전교생이 함께 푸는 상식 퀴즈'),
+          ),
+        ),
         link('홈 화면에 추가하는 방법', 'guide.html#student', 'plus'),
       ),
     ),
