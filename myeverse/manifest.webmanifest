@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "MYeVerse · 나만의 배움 세계",
+  "short_name": "MYeVerse",
+  "description": "읽고, 놀고, 표현하며 넓혀 가는 나만의 배움 세계",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#5644cb",
+  "theme_color": "#5644cb",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
