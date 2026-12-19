@@ -620,3 +620,229 @@ a.mealLink {
   color: var(--green);
   font-weight: 700;
 }
+
+/* 아침 체크인 */
+.checkin { margin-bottom: 18px }
+.checkin.off, .printOnly { display: none }
+.morningCard {
+  background: linear-gradient(115deg, color-mix(in srgb, var(--tint) 48%, var(--paper)), var(--paper) 55%);
+  padding: 14px 24px;
+  gap: 10px;
+}
+.tori { width: 40px; aspect-ratio: 1; object-fit: contain; display: block }
+.greeting { display: grid; align-items: center; grid-template-columns: 1fr minmax(220px, 30%) 1fr; gap: 18px }
+.welcome, .arrivalDone, .myDay, .myWeather { display: flex; align-items: center; gap: 10px }
+.welcome, .question { font-size: 1.25rem }
+.welcome .tori { width: 78px }
+.arrivalDone { color: var(--green); font-size: 1.1rem }
+.arrivalDone .tori { width: 50px }
+.hop { position: relative; animation: ciHop .56s ease-out }
+.hop::before, .hop::after { content: '✦'; color: #cc8116; position: absolute; animation: ciSpark .8s both }
+.hop::before { left: -7px }
+.hop::after { right: -6px; top: 8px }
+@keyframes ciHop { 45% { transform: translateY(-10px) rotate(-9deg) } 80% { transform: rotate(6deg) } }
+@keyframes ciSpark { to { transform: translateY(-15px); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) {
+  .hop::before, .hop::after { content: none }
+}
+.greeting .between { justify-content: flex-end }
+button.arrive { font-size: 1.25rem; min-height: 58px; padding: 12px 26px }
+.ciLink, .rollRow button { border: none; background: transparent; color: var(--green); padding: 6px }
+.ciLink { font-size: .92rem }
+.ciLink:hover, .rollRow button:hover { background: var(--tint) }
+.moodGrid, .sampleSky, .checkMonth { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px }
+.moodPick {
+  flex-direction: column;
+  padding: 12px 2px;
+  gap: 4px;
+  justify-content: start;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--sky) 14%, var(--paper));
+  font-size: 1.08rem;
+}
+.moodPick:nth-child(1) { --sky: #ffcb45 }
+.moodPick:nth-child(2) { --sky: #a1dbbc }
+.moodPick:nth-child(3) { --sky: #a8b6c9 }
+.moodPick:nth-child(4) { --sky: #61bbde }
+.moodPick:nth-child(5) { --sky: #bca0eb }
+.moodPick:hover, .moodPick[aria-pressed=true] { border-color: var(--green); background: var(--tint) }
+.moodPick[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--green) }
+.moodPick small { font-weight: 500; color: var(--ink) }
+.moodPick:focus-visible { outline-offset: -3px }
+.moodPick .tori, .sampleSky .tori { width: min(100%, 138px); margin-inline: auto }
+.myDay, .memo { display: grid; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--line) }
+.myDay { grid-template-columns: 1fr 42% }
+.myWeather .tori { width: 54px }
+.cover, .veil { display: grid; justify-items: center; text-align: center; gap: 16px; padding: 36px 12px }
+.cover .tori { width: 144px }
+.veiled > :not(.veil) { display: none !important }
+.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px }
+.morning button:disabled, button.primary:disabled { opacity: .5; cursor: default }
+.morning, .daily { gap: 12px }
+.amTabs, .periods, .dateNav { display: flex; gap: 5px }
+.amTabs button { padding-inline: 21px }
+.amTabs button.active { background: var(--green); color: var(--paper) }
+.amGroups, .recordGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start }
+.amGroups { align-items: stretch }
+.amGroup, .distribution {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 12px 16px;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+.amGroup h2 { font-size: 1.05rem }
+.amGroup small { font-size: .83rem }
+.amGroup .row { gap: 5px }
+.amGroup button { min-height: 36px; padding: 5px 9px; font-size: .9rem }
+.amGroup:last-child { background: color-mix(in srgb, #a8bfe7 12%, var(--paper)) }
+.roll { display: grid; grid-template-columns: repeat(auto-fit, minmax(218px, 1fr)); gap: 5px 10px }
+.rollRow {
+  display: grid;
+  grid-template-columns: 1fr 75px 40px;
+  align-items: center;
+  border-radius: 13px;
+  background: var(--paper);
+  padding: 2px 9px;
+}
+.rollRow .who { justify-content: start; color: var(--ink); font-size: .95rem }
+.rollRow .time { font-variant-numeric: tabular-nums; flex-direction: column; gap: 0; padding: 0 }
+.rollRow small { font-size: .72rem }
+.periods button { font-size: .92em; padding-inline: 10px }
+.flowGrid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(246px, 1fr); gap: 22px; align-items: start }
+.graph { --mean: #996122; display: grid; gap: 12px }
+[data-theme='밤'] .graph { --mean: #ffcf76 }
+.legend { display: flex; gap: 14px; font-size: .84rem; color: var(--green) }
+.legend span + span { color: var(--mean) }
+.chart { display: grid; grid-template-columns: 110px 1fr; gap: 8px }
+.axisLabel { height: 40px; display: flex; align-items: center; gap: 4px; font-size: 13px }
+.axisLabel .tori { width: 34px }
+.axisLabel b { margin-left: auto }
+.plotScroll { overflow-x: auto }
+.plotArea { padding-inline: 16px }
+.plot { display: block; width: 100%; height: 200px; overflow: visible; stroke: var(--green) }
+.guideLine { stroke: var(--line); stroke-width: 1 }
+.point { fill: var(--green); stroke: var(--paper); stroke-width: 1 }
+.weekMean { stroke-width: 4; stroke: var(--mean); stroke-dasharray: 7 5 }
+.ticks { height: 24px; position: relative; font-size: 12px; color: var(--dim) }
+.ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap }
+.distribution { gap: 12px; background: color-mix(in srgb, var(--paper) 80%, var(--tint)) }
+.freq { display: grid; grid-template-columns: 32px 80px 1fr auto; gap: 6px; align-items: center; font-size: .86rem }
+.freq .tori { width: 32px }
+.track, .fill { height: 9px; border-radius: 5px; background: var(--line) }
+.fill { background: var(--green) }
+.buckets { display: grid; grid-template-columns: repeat(auto-fit, minmax(102px, 1fr)); gap: 6px }
+.buckets:has(> :nth-child(10)) { max-height: 260px; overflow-y: auto }
+.bucket { display: grid; align-content: start; gap: 3px; padding: 10px; font-size: .9rem; border-radius: 12px; background: color-mix(in srgb, var(--paper) 77%, var(--tint)) }
+.weatherTable { width: 100%; text-align: left; border-collapse: collapse; font-size: .88em }
+.weatherTable :is(th, td) { border-bottom: 1px solid var(--line); padding: 5px }
+.checkMonth { text-align: center; gap: 4px }
+.checkMonth button { display: grid; padding: 4px; border-radius: 10px; min-height: 66px; font-size: .9rem; gap: 2px; justify-content: stretch }
+.checkMonth .between { gap: 1px }
+.checkMonth .tori { width: 32px }
+.checkMonth .muted { font-weight: 500 }
+@media (max-width: 960px) {
+  .greeting { grid-template-columns: 1fr 1fr; gap: 6px }
+  .greeting .between { grid-column: 1 / -1; justify-content: space-between }
+  .recordGrid { grid-template-columns: 1fr }
+  .record .panel:first-child > .between { align-items: start }
+}
+@media (max-width: 740px) {
+  .flowGrid, .amGroups { grid-template-columns: 1fr }
+  .amTabs, .periods { width: 100% }
+  .amTabs button, .periods button { flex: auto; padding-inline: 4px }
+  .periods button { font-size: 13px }
+  .dateNav button, .dateNav input, .daily > .between button { font-size: 13px; padding-inline: 6px }
+  .amTabs + small { font-size: 13px }
+  .morning .panel { padding: 14px }
+  .chart { grid-template-columns: 102px 1fr; gap: 3px }
+  .axisLabel { font-size: 12px; gap: 2px }
+  .axisLabel .tori { width: 29px }
+  .folded { gap: 0 }
+  .folded > .row { order: 3; width: 100%; justify-content: space-between }
+  .greeting { display: flex; flex-direction: column; align-items: stretch }
+  .welcome { justify-content: center; font-size: 1.1rem }
+  .welcome .tori { width: 52px }
+  .morningCard { padding: 10px; gap: 8px }
+  .moodGrid { gap: 4px; margin: 2px -5px 0 }
+  .moodPick { font-size: clamp(11px, 3.45vw, 16px); padding: 10px 0; border-radius: 14px; gap: 6px }
+  .moodPick small { text-wrap: balance; line-height: 1.4; font-size: .94em; margin-block: auto }
+  .question { font-size: 1rem }
+  .question + small, .morningCard > small { font-size: .8rem }
+  .arrivalDone { font-size: .96rem }
+  .ciLink { font-size: .86rem }
+  .myWeather .tori { width: 42px }
+  .myWeather { font-size: .87rem; gap: 5px }
+}
+@media (max-width: 600px) {
+  .side button { flex-basis: 30% }
+  .workspace:has(.morning, .cover, .sampleSky) .side button {
+    flex-direction: row;
+    justify-content: center;
+    padding: 4px 0;
+    gap: 4px;
+    border: 0;
+  }
+}
+@media (max-width: 480px) {
+  .panel .dayMove button svg { display: none }
+}
+@media print {
+  @page { size: A4; margin: 12mm }
+  .teacher:has(.morning) main { padding: 0 }
+  .morning, .morning .record, .record .panel, .printOnly { display: block; padding: 0; border: none }
+  .record .flowGrid { grid-template-columns: 2fr 1fr; margin: 10px 0; break-inside: avoid }
+  .record .longPeriod { display: block }
+  .record .months { break-inside: avoid; margin-top: 12px }
+  .record .buckets { max-height: none; overflow: visible }
+  .record .longPeriod > .graph { display: none }
+  .record .longPeriod .freq { grid-template-columns: 32px 82px 1fr 52px }
+  .record .printOnly .graph { break-inside: avoid; margin-top: 14px }
+  .record .plotArea { min-width: 0 !important }
+  .record .plotScroll { overflow: visible }
+  .record .graph { --mean: #624611 }
+  .record .distribution { padding: 8px; gap: 6px }
+  .record .freq { grid-template-columns: 28px 76px 1fr auto; font-size: 12px }
+  .record .freq .tori { width: 26px }
+  .record .fill { print-color-adjust: exact }
+  .record .checkMonth { display: none }
+  .record .weatherTable { font-size: 9pt; margin-top: 12px }
+  .record .weatherTable :is(th, td) { padding: 3px }
+  .record tr, .record .memo { break-inside: avoid }
+  .record .graph { gap: 6px }
+  .record .weatherTable { line-height: 1.3 }
+  .record .point { r: 2.5px }
+}
+
+@media screen {
+  body:has(.morning, .cover, .sampleSky, .checkin, .veil) { min-height: 100vh }
+}
+dialog:has(.field input[type=time], .field input[type=date]) .field { flex: none }
+dialog:has(.myDays) > .between { position: sticky; top: -24px; background: var(--paper); padding-block: 8px }
+@media (max-width: 480px) {
+  dialog:has(.field input[type=time]) { padding: 18px; gap: 12px }
+  dialog:has(.field input[type=time]) h2 { font-size: 1.08rem }
+  .checkMonth .tori { width: 28px }
+  .moodPick small { letter-spacing: -.04em }
+  .amGroup button { min-height: 40px }
+}
+@media print {
+  .teacher .morning {
+    --paper: white;
+    --dim: #333;
+    --green: #222;
+    --ink: #111;
+    --line: #ccc;
+    --tint: #fff;
+  }
+  .teacher .record .graph { --mean: #624611 }
+  .teacher:has(.record) dialog { display: none !important }
+}
+@media print and (max-width: 600px) {
+  .record .flowGrid { grid-template-columns: 1fr }
+  .record .ticks span:not(:first-child, :last-child) { display: none }
+  .record .weatherTable { font-size: 8pt }
+  .record .weatherTable td:first-child { white-space: nowrap }
+}

@@ -1,6 +1,7 @@
 import { student } from './api.js'
 import { label, add, diff, scene } from './engine.js'
 import { calendarView } from './calendar.js'
+import { checkinCard } from './checkin.js'
 import {
   h,
   icon,
@@ -37,7 +38,8 @@ let id,
   tab,
   pick = null, // 오늘과 다음 등교일이 아닌 다른 날을 보는 중이면 그 날짜
   upcoming, // 다음 등교일
-  serial = 0
+  serial = 0,
+  checkin // 맨 위 아침 카드. 날씨를 고르는 동안에도 초점이 유지되게 아래 화면과 따로 그린다
 const packed = new Set()
 const nav = h('nav', 'studentNav'),
   mover = box('moveSlot'),
@@ -142,6 +144,8 @@ async function draw(i = tab, p = i === -1 ? pick : null) {
     ),
   )
   mover.replaceChildren(...(tab < 2 ? [dayMove(p || (tab ? n : d), goDay)] : []))
+  checkin.show(tab === 0)
+  if (tab === 0) checkin.load()
   if (tab >= 2) {
     const el = await (tab === 2 ? calendarView(id) : history())
     if (v === serial) content.replaceChildren(el)
@@ -274,7 +278,8 @@ async function draw(i = tab, p = i === -1 ? pick : null) {
 }
 enter('student', async (cid) => {
   id = cid
-  main.append(nav, mover, content)
+  checkin = checkinCard(id)
+  main.append(nav, checkin.root, mover, content)
   await draw()
   let last = today()
   function sync() {

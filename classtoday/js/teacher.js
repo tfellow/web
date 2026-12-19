@@ -33,6 +33,7 @@ import {
   dayMove,
 } from './ui.js'
 import { calendarView } from './calendar.js'
+import { morning, idleCheck } from './morning.js'
 let id,
   me,
   c,
@@ -40,6 +41,7 @@ let id,
   tab,
   view,
   nav,
+  shown, // 지금 탭에 넘긴 값
   version = 0
 const tabs = [
   ['빠른 올리기', 'send', quick],
@@ -50,7 +52,9 @@ const tabs = [
   ['칭찬', 'heart', praise],
   ['반 설정', 'settings', settings],
   ['인쇄', 'homework', printPage],
+  ['아침', 'sun', (arg) => morning(c, arg, { go: (x) => go(8, x), owner: c.owner === me.email })],
 ]
+const order = [0, 8, 1, 2, 3, 4, 5, 6, 7] // 메뉴에 보이는 차례
 const panel = (...x) => box('panel', ...x)
 const primary = (s, f, k) => btn(s, f, 'primary', k)
 const openClass = (x) => (location.search = '?class=' + x.id)
@@ -83,10 +87,16 @@ async function load() {
 async function go(i = 0, arg) {
   const v = ++version
   tab = i
-  nav.replaceChildren(...tabs.map(([s, k], j) => btn(s, () => go(j), i === j ? 'active' : '', k)))
+  shown = arg
+  nav.replaceChildren(
+    ...order.map((j) => btn(tabs[j][0], () => go(j), i === j ? 'active' : '', tabs[j][1])),
+  )
   await load()
   const content = await tabs[i][2](arg)
-  if (v === version) view.replaceChildren(content)
+  if (v !== version) return
+  if (i === 8 && arg?.open && idleCheck(view)) return
+  view.classList.remove('veiled')
+  view.replaceChildren(content)
 }
 enter('teacher', async (cid, u) => {
   id = cid
@@ -113,6 +123,11 @@ enter('teacher', async (cid, u) => {
   await go()
   let timer
   function sync() {
+    if (tab === 8) {
+      if (!shown?.open || idleCheck(view)) return
+      if (!shown.tab && !document.querySelector('dialog') && !view.contains(document.activeElement)) go(8, shown)
+      return
+    }
     if (
       [1, 4].includes(tab) &&
       !document.querySelector('dialog') &&
@@ -749,7 +764,7 @@ async function settings() {
         ? primary('다시 입력하기', () => { dialog.close(); a.focus() })
         : primary('명단 저장', async () => {
             if (removed.length && !confirm(removed.map((m) => m.name).join(', ') +
-              ' 학생을 명단에서 빼고 저장할까요?')) return
+              ' 학생을 명단에서 빼고 저장할까요? 이 학생의 등교·마음·상담 기록도 함께 지워지고 되돌릴 수 없어요.')) return
             await api.setMembers(id, rows)
             dialog.close()
             await go(6)

@@ -39,6 +39,7 @@ export const paths = {
   close: 'M5 5l14 14M19 5L5 19',
   send: 'M2 11l19-8-7 19-4-8zM10 14L21 3',
   book: 'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+  cloud: 'M7 19a5 5 0 0 1 0-10 6.5 6.5 0 0 1 12 2 4 4 0 0 1-1 8Z',
   food: 'M2 10h20q-1 10-10 10T2 10M8 3v3M13 2v4M18 3v3',
 }
 export function icon(k) {

@@ -64,7 +64,7 @@ export const student = remote('student'),
   admin = remote('admin')
 // 같은 컴퓨터의 다른 탭(칠판)이 바로 새로 읽게 신호를 남긴다
 const base = remote('teacher')
-const READ = /^(classes|members|schoolRoster|day|posts|confirms|submits|phrases|praises)$/
+const READ = /^(classes|members|schoolRoster|day|posts|confirms|submits|phrases|praises|morning|record|classMood)$/
 export const teacher = new Proxy({}, {
   get: (_, fn) => async (...args) => {
     const r = await base[fn](...args)
