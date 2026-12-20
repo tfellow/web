@@ -1,5 +1,5 @@
 import {call} from './api.js'
-import {e,box,row,h,p,btn,ib,ask,popup,toast,show,input,select,choose,label,icon,until,failure,main} from './ui.js'
+import {e,box,row,h,p,btn,ib,ask,popup,toast,show,input,select,choose,label,icon,until,failure,main,date} from './ui.js'
 import {themeOf,sticker,paper,clean} from './art.js'
 import {friends} from './editor.js'
 import {reader,ceremony} from './reader.js'
@@ -15,6 +15,15 @@ export function settings({home,user,data,reload}){
  const title=input('제목',r.title||''),teacherName=input('선생님 이름',data?.members.find(m=>m.role==='teacher').name||'담임 선생님')
  title.maxLength=40;teacherName.maxLength=20
  const due=input('마감',r.due?new Date(+new Date(r.due)+32400000).toISOString().slice(0,16):'','datetime-local')
+ // 달력에서 날짜를 고르면 지금 시각이 함께 들어가서 만들자마자 닫힐 수 있다. 남은 시간을 바로 알려 준다.
+ const first=due.value,dueHint=box('hint'),noDue=btn('마감 비우기',()=>{due.value='';dueLeft()})
+ const dueLeft=()=>{
+ const ms=due.value?new Date(due.value+'+09:00')-Date.now():null,m=Math.ceil(ms/60000)
+ noDue.hidden=ms===null
+ dueHint.textContent=ms===null?"비워 두면 선생님이 '쓰기 마감'을 누를 때까지 쓸 수 있어요.":ms<=0?'이미 지난 시간이에요. 학생이 편지를 쓸 수 없어요.':'마감까지 '+(m<60?m+'분':m<2880?Math.floor(m/60)+'시간':Math.floor(m/1440)+'일')+' 남았어요.'
+ return ms
+ }
+ due.oninput=dueLeft;dueLeft()
  const grade=input('학년',2,'number'),klass=input('반',1,'number')
  const paste=e('textarea'),preview=box('roster'),error=box('hint'),checks={},theme=btn('',()=>choose(t,v=>{t=v;draw()}))
  let t=themeOf(r.theme),members=[]
@@ -49,11 +58,14 @@ export function settings({home,user,data,reload}){
  const el=checks[k]=input(v,'','checkbox');el.checked=r[k]??true;return e('label','row',el,v)
  })
  const field=(x,v)=>e('label','field',x,v)
- const base=box('panel stack',field('제목',title),field('선생님 이름',teacherName),field('마감 · 선택 사항 (한국 시간)',due),theme,...options)
+ const base=box('panel stack',field('제목',title),field('선생님 이름',teacherName),field('마감 · 선택 사항 (한국 시간)',due),row(dueHint,noDue),theme,...options)
  const roster=box('panel stack',h('학생 명단'),box('grade',grade,'학년',klass,'반',load),field('번호 · 이름 · 이메일 순서는 자유예요.',paste),error,preview)
  async function save(){
  if(!title.value.trim()){title.focus();return toast('제목을 써 주세요.')}
  if(!parse()){paste.focus();return}
+ const ms=dueLeft()
+ if(ms!==null&&ms<=0&&(!edit||due.value!==first)){due.focus();return toast('마감이 이미 지난 시간이에요. 날짜와 시간을 다시 골라 주세요.')}
+ if(ms>0&&ms<3600000&&due.value!==first&&!await ask('마감까지 1시간이 안 남았어요',p(date(new Date(due.value+'+09:00').toISOString(),true)+'에 편지 쓰기가 닫혀요. 이대로 할까요?'),'이대로 저장'))return
  const opts={room,title:title.value,teacherName:teacherName.value,due:due.value?new Date(due.value+'+09:00').toISOString():null,theme:t.id,...Object.fromEntries(Object.entries(checks).map(([k,v])=>[k,v.checked]))}
  if(!edit)return manage(await api('create',{...opts,members}),home,user)
  const changed=members.length!==old.length||members.some(m=>!old.some(x=>x.email===m.email&&x.number===m.number&&x.name===m.name))
@@ -189,7 +201,8 @@ export async function manage(id,home,user,tab='진행 상황',state={filter:0,fr
  const d=popup('우리 반 롤링페이퍼',box('center qr',qr(url),h(url)));d.className='wide'
  }),btn('새로고침',reload)))
  const hero=box('panel between teacherHero',row(sticker(theme.pet,74),box('',h(r.title),row(...steps.map((k,i)=>e('span',r.state===k?'current':'',i+1+' '+['쓰기','확인','공개'][i]))))),row(r.state!=='write'&&btn('다시 쓰기',()=>change('write')),r.state==='open'&&btn('공개 멈추기',()=>change('closed')),next))
+ const late=r.state==='closed'&&r.due&&new Date(r.due)<=Date.now()&&box('panel late',p('마감 시간('+date(r.due,true)+')이 지나 편지 쓰기가 닫혔어요. 학생이 더 써야 하면 다시 쓰기를 눌러 주세요. 마감은 저절로 비워져요.'))
  const menu=box('row menu',tabs.map(x=>btn(x+(x==='확인하기'?' '+waiting.length:''),()=>x==='설정'?settings({home,user,data,reload:()=>reload('진행 상황')}):x==='받은 글'?reader(make(boss)):reload(x),x===tab?'active':'')))
- show(toolbar,hero,menu,tab===tabs[1]?review({data,people,reload,state}):tab===tabs[2]?friends(teacherCtx):tab===tabs[4]?prints():progress(),r.state==='open'?until(r):'')
+ show(toolbar,hero,late,menu,tab===tabs[1]?review({data,people,reload,state}):tab===tabs[2]?friends(teacherCtx):tab===tabs[4]?prints():progress(),r.state==='open'?until(r):'')
  if(tab==='확인하기')main.querySelector('.queue').scrollIntoView({block:'start'})
 }

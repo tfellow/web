@@ -6,7 +6,7 @@ import {reader,opening} from './reader.js'
 import {manage,settings} from './teacher.js'
 const page=document.body.dataset.page,teacher=page==='teacher',nav=document.querySelector('nav')
 let user
-const names={write:'쓰는 중',closed:'확인 중',open:'공개 완료'},action={write:'편지 쓰기',closed:'기다리는 동안',open:'열어 보기'}
+const names={write:'쓰는 중',closed:teacher?'확인 중':'쓰기 마감',open:'공개 완료'},action={write:'편지 쓰기',closed:'기다리는 동안',open:'열어 보기'}
 const heading=(top,title,desc)=>box('hero',box('intro',row(sticker(37,33),e('b','',top)),e('h1','',title),p(desc)),family())
 function header(){
  const guide=label(link([icon('guide'),e('span','','사용 안내')],'guide.html','bare'),'사용 안내')
@@ -77,7 +77,7 @@ async function student(id){
  if(!storage.read('opened:'+room.id+me.id))opening(ctx,()=>reader(ctx))
  else reader(ctx)
  }else if(room.state==='closed'){
- show(bar,heading('공개를 기다려요',room.title,'선생님이 편지를 살펴보고 있어요. 공개하면 열어 봐요.'),sent(ctx))
+ show(bar,heading('공개를 기다려요',room.title,(room.due&&new Date(room.due)<=Date.now()?'마감 시간('+date(room.due,true)+')이 지나 편지 쓰기가 끝났어요. ':'편지 쓰기가 끝났어요. ')+'선생님이 편지를 확인하고 공개하면 여기에서 열어 봐요.'),sent(ctx))
  const watch=setInterval(async()=>{
  if(!bar.isConnected)return clearInterval(watch)
  try{const u=await call('student.room',{room:id});if(bar.isConnected&&u.room.state!=='closed'){clearInterval(watch);await refresh()}}catch{clearInterval(watch)}
@@ -90,7 +90,7 @@ function guide(){
  p('200자, 열 줄 안에서 써요. 자동 꾸미기를 누르거나 직접 편지지와 글씨를 골라요. 스티커를 붙인 뒤 끌어서 옮기고 버튼으로 돌려요. 손그림은 편지 위에 그려요. 멋진 점 배지도 두 개까지 붙일 수 있어요.'),
  p('저장하고 다음 친구를 누르면 선생님께 보내져요. 임시 글은 지금 기기에만 남고 로그아웃하면 사라져요. 돌려받은 편지는 이유를 보고 다시 써 주세요. 확인된 편지도 수정하면 다시 확인을 받아요.'),
  h('열어 보기와 간직하기'),p('공개하면 봉투를 눌러 열어요. 책은 옆으로 밀거나 방향키로 넘겨요. 받은 편지의 마음 보내기로 작은 하트를 전할 수 있어요. 공개 뒤 90일이 지나면 지워져요. 표시된 날짜 전에 간직하기에서 그림, 인쇄용 PDF, 인터넷 없이 열리는 책을 내 기기에 저장해요.'),
- h('선생님을 위한 순서'),p('① 새로 만들기에서 학년·반으로 명단을 불러오거나 번호와 이름, 이메일을 붙여 넣어요. 설정을 확인하고 학생 링크를 공유해요.'),
+ h('선생님을 위한 순서'),p('① 새로 만들기에서 학년·반으로 명단을 불러오거나 번호와 이름, 이메일을 붙여 넣어요. 마감은 비워 두어도 돼요. 마감 시간이 지나면 편지 쓰기가 저절로 닫히고, 다시 쓰기를 누르면 열려요. 설정을 확인하고 학생 링크를 공유해요.'),
  p('② 진행 상황에서 쓴 글과 확인된 편지를 살펴보고 마음이 더 필요한 친구에게 한마디를 남겨요. 확인하기에서 글과 그림을 함께 읽어요. 살펴볼 글은 자동으로 찾은 힌트예요. 돌려보낸 글은 쓰는 동안만 고칠 수 있어요.'),
  p('③ 마감하고 공개하기를 눌러 마지막 점검을 해요. 확인하지 않은 글은 공개되지 않아요. 교사용 화면에는 개인 정보가 있으니 전자칠판 공유는 공개식을 연 뒤 시작하고 마치기 전에 꺼 주세요.'),
  row(link('학생 화면','./'),link('선생님 화면','teacher.html'))))

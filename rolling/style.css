@@ -327,3 +327,7 @@ body:has(#printout)>:not(#printout){display:none!important}
 .printnote{display:grid;place-items:center;break-inside:avoid}
 .printnote .paper{width:100%;height:119mm;max-width:none;object-fit:contain;filter:none}
 }
+.toolbar+.hero{margin-top:28px}
+.toolbar+.hero+*{margin-top:28px}
+.late{margin:14px 0;background:#fff3d6}
+[hidden]{display:none!important}
