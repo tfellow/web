@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="peach" x2=".6" y2=".9"><stop stop-color="#ffddc9"/><stop offset="1" stop-color="#ffebe1"/></linearGradient>
+ <linearGradient id="milk" x2=".4" y2="1"><stop stop-color="#fff9f5"/><stop offset="1" stop-color="#fff0f1"/></linearGradient>
+</defs>
+<path fill="url(#milk)" d="M0 0h1440v960H0z"/>
+<path fill="#f5e5ff" d="M1440 0H820c283 44 311 355 620 359Z"/>
+<path fill="url(#peach)" d="M0 57c399 23 190 461 654 522L0 767Z"/>
+<path fill="#def7ee" d="M1440 472c-235 53-244 284-631 283v205h631Z"/>
+<path fill="#f0e8ff" d="M0 677c255-140 381 90 644 89v194H0Z"/>
+</svg>

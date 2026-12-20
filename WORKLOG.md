@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-21 · Codex(디자인 CSS·그림, gpt-6.3-astra) + Claude(고르기·저장·검사·수정) · app v67(새 design.js, designs/, supabase_design.sql, guide.html 화면 디자인 장), teacher/supabase_layouts.sql · (선생님 요청) 화면 디자인 6가지(글라스·벤토 미니멀·팝 스티커·말랑 클레이·여행 다이어리·미드나이트)를 테마로 추가. 겉모습 CSS만 바꾸고 기본은 지금 디자인 그대로. 학생은 🎨 디자인(기기에 저장), 교사는 설정 → 기본 화면 디자인(mv_layouts "passport-theme", SQL 실행 완료). 새 화면 요소를 만들면 7가지 디자인에서 모두 확인 · 이 커밋
 - 2026-12-20 · Claude · app·basic·boost·brainup·grammar·history·level·me·metro·quiz·reading2/app·sentence·speaking·steps·teacher·wordarcade(index.html), puzzle(build.js·dist 새로), AGENTS·TEAM · (선생님 요청) 느린 인터넷에서 앱 화면이 늦게 뜨던 것 개선: 스크립트에 defer, 글꼴이 화면을 막지 않게, 퍼즐 파일 묶기. 앱 내용·로그인 코드는 그대로 · 이 커밋
 - 2026-12-20 · Claude · rolling(teacher.js, app.js v4) · 선생님 화면 제목 아래에 "false" 글자가 보이던 것 고침 · 이 커밋
 - 2026-12-20 · Claude · rolling(app.js v3, editor.js, art.js) · (선생님 요청) 한 사람이 받는 편지가 모두 같은 편지지이던 것 고침: 처음 편지지를 쓰는 사람과 받는 사람 번호로 정해 골고루 다르게, 편지지 오른쪽 위 장식은 보는 사람의 테마가 아니라 편지지를 따름. 사용 안내 갱신 · 이 커밋

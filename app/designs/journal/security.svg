@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" preserveAspectRatio="none">
+<defs>
+ <g id="rose" stroke-width=".73">
+ <ellipse rx="143" ry="84" transform="rotate(0)"/>
+ <ellipse rx="143" ry="84" transform="rotate(4)"/>
+ <ellipse rx="143" ry="84" transform="rotate(8)"/>
+ <ellipse rx="143" ry="84" transform="rotate(12)"/>
+ <ellipse rx="143" ry="84" transform="rotate(16)"/>
+ <ellipse rx="143" ry="84" transform="rotate(20)"/>
+ <ellipse rx="143" ry="84" transform="rotate(24)"/>
+ <ellipse rx="143" ry="84" transform="rotate(28)"/>
+ <ellipse rx="143" ry="84" transform="rotate(32)"/>
+ <ellipse rx="143" ry="84" transform="rotate(36)"/>
+ <ellipse rx="143" ry="84" transform="rotate(40)"/>
+ <ellipse rx="143" ry="84" transform="rotate(44)"/>
+ <ellipse rx="143" ry="84" transform="rotate(48)"/>
+ <ellipse rx="143" ry="84" transform="rotate(52)"/>
+ <ellipse rx="143" ry="84" transform="rotate(56)"/>
+ <ellipse rx="143" ry="84" transform="rotate(60)"/>
+ <ellipse rx="143" ry="84" transform="rotate(64)"/>
+ <ellipse rx="143" ry="84" transform="rotate(68)"/>
+ <ellipse rx="143" ry="84" transform="rotate(72)"/>
+ <ellipse rx="143" ry="84" transform="rotate(76)"/>
+ <ellipse rx="143" ry="84" transform="rotate(80)"/>
+ <ellipse rx="143" ry="84" transform="rotate(84)"/>
+ <ellipse rx="143" ry="84" transform="rotate(88)"/>
+ <ellipse rx="143" ry="84" transform="rotate(92)"/>
+ <ellipse rx="143" ry="84" transform="rotate(96)"/>
+ <ellipse rx="143" ry="84" transform="rotate(100)"/>
+ <ellipse rx="143" ry="84" transform="rotate(104)"/>
+ <ellipse rx="143" ry="84" transform="rotate(108)"/>
+ <ellipse rx="143" ry="84" transform="rotate(112)"/>
+ <ellipse rx="143" ry="84" transform="rotate(116)"/>
+ <ellipse rx="143" ry="84" transform="rotate(120)"/>
+ <ellipse rx="143" ry="84" transform="rotate(124)"/>
+ <ellipse rx="143" ry="84" transform="rotate(128)"/>
+ <ellipse rx="143" ry="84" transform="rotate(132)"/>
+ <ellipse rx="143" ry="84" transform="rotate(136)"/>
+ <ellipse rx="143" ry="84" transform="rotate(140)"/>
+ <ellipse rx="143" ry="84" transform="rotate(144)"/>
+ <ellipse rx="143" ry="84" transform="rotate(148)"/>
+ <ellipse rx="143" ry="84" transform="rotate(152)"/>
+ <ellipse rx="143" ry="84" transform="rotate(156)"/>
+ <ellipse rx="143" ry="84" transform="rotate(160)"/>
+ <ellipse rx="143" ry="84" transform="rotate(164)"/>
+ <ellipse rx="143" ry="84" transform="rotate(168)"/>
+ <ellipse rx="143" ry="84" transform="rotate(172)"/>
+ <ellipse rx="143" ry="84" transform="rotate(176)"/>
+ </g>
+ <path id="wave" d="M-300 0q55-72 110 0t110 0 110 0 110 0 110 0 110 0 110 0 110 0 110 0 110 0 110 0 110 0 110 0 110 0 110 0"/>
+ <pattern id="lattice" width="220" height="7" patternUnits="userSpaceOnUse"><path d="M0 4q55-72 110 0t110 0" stroke-width=".7" stroke="#457979" fill="none"/></pattern>
+</defs>
+<g fill="none" stroke="#307171" opacity=".23">
+ <use href="#rose" x="31" y="86"/>
+ <use href="#rose" transform="translate(780 160) scale(1.85)"/>
+ <use href="#rose" transform="translate(780 160) scale(1.07)" stroke="#bc704c"/>
+ <use href="#rose" transform="translate(285 344) scale(.9)" stroke="#bc704c"/>
+ <g stroke-width=".72">
+ <use href="#wave" x="0" y="285"/>
+ <use href="#wave" x="2" y="287.2"/>
+ <use href="#wave" x="4" y="289.4"/>
+ <use href="#wave" x="6" y="291.6"/>
+ <use href="#wave" x="8" y="293.8"/>
+ <use href="#wave" x="10" y="296"/>
+ <use href="#wave" x="12" y="298.2"/>
+ <use href="#wave" x="14" y="300.4"/>
+ <use href="#wave" x="16" y="302.6"/>
+ <use href="#wave" x="18" y="304.8"/>
+ <use href="#wave" x="20" y="307"/>
+ <use href="#wave" x="22" y="309.2"/>
+ <use href="#wave" x="24" y="311.4"/>
+ <use href="#wave" x="26" y="313.6"/>
+ <use href="#wave" x="28" y="315.8"/>
+ <use href="#wave" x="30" y="318"/>
+ <use href="#wave" x="32" y="320.2"/>
+ <use href="#wave" x="34" y="322.4"/>
+ <use href="#wave" x="36" y="324.6"/>
+ <use href="#wave" x="38" y="326.8"/>
+ <use href="#wave" x="40" y="329"/>
+ <use href="#wave" x="42" y="331.2"/>
+ <use href="#wave" x="44" y="333.4"/>
+ <use href="#wave" x="46" y="335.6"/>
+ <use href="#wave" x="48" y="337.8"/>
+ <use href="#wave" x="50" y="340"/>
+ </g>
+</g>
+<rect width="1000" height="360" fill="url(#lattice)" opacity=".09"/>
+</svg>

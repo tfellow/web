@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="haze" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".96"/><stop offset=".5" stop-color="#ffefe5" stop-opacity=".64"/><stop offset="1" stop-color="#fff8ef" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#haze)">
+    <path d="M900 27Q835 10 809 69Q773 53 750 93Q719 86 707 109Q656 94 625 144H900Z"/>
+    <path d="M-5 32Q79 3 118 64Q182 32 214 91Q262 70 286 106Q304 98 325 115Q370 89 415 128Q458 107 480 134L591 159H-5Z"/>
+    <path d="M910 79Q861 56 824 98Q760 86 739 127Q693 108 660 143Q601 107 548 147Q493 130 467 167Q410 140 353 184H910Z"/>
+    <path d="M0 174Q54 105 116 146Q127 89 204 113Q258 67 312 129Q372 111 428 161L600 226H0Z"/>
+  </g>
+</svg>

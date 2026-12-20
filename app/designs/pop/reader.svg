@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 350" fill="none" stroke="#171514" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <circle id="earth" cx="210" cy="153" r="112"/>
+    <clipPath id="rim"><use href="#earth"/></clipPath>
+    <path id="cover" d="M99 191q55-6 111 15 58-22 111-15l-12 102q-45-1-90 19h-18q-45-20-90-19Z"/>
+    <path id="glove" d="M116 214c-12-11-24-7-24 4-16-3-20 14-12 21-10 11-1 24 9 23 0 12 16 14 29 8 14-6 11-17 2-18 14-3 15-19 1-20 12-5 6-15-5-18Z"/>
+    <path id="shine" d="M0-23Q3-3 17 0 3 3 0 23-3 3-17 0-3-3 0-23Z"/>
+    <path id="star" d="M0-45Q6-48 9-39L20-17 45-14Q54-12 48-4L29 14 33 40Q33 50 23 45L0 33-23 45Q-33 50-33 40L-29 14-48-4Q-54-12-45-14L-20-17-9-39Q-6-48 0-45Z"/>
+    <g id="cut" stroke-width="17" fill="#fff">
+      <use href="#earth"/><use href="#cover"/><use href="#glove"/><use href="#glove" transform="translate(420 0) scale(-1 1)"/>
+    </g>
+  </defs>
+  <!-- Looping flight path -->
+  <path d="M60 297C-25 206 94 194 68 239 36 282-41 147 128 130M264 220C460 253 429 123 376 164 334 204 285 140 350 85" stroke-dasharray="9 10" stroke-width="3.5"/>
+  <g transform="rotate(-8 210 170)">
+    <use href="#cut" stroke-width="20" stroke="#171514" transform="translate(4 6)"/>
+    <use href="#cut" stroke="white"/>
+    <use href="#earth" fill="#68ceff"/>
+    <g clip-path="url(#rim)" fill="#b2ef4e" stroke-width="3">
+      <path d="M75 39H225L215 56 183 63 180 75 152 85 143 106 114 122 127 138 147 137 159 155 179 164 186 183 161 204 145 231 118 220 88 171Z"/>
+      <path d="M285 46 244 57 231 75 211 79Q204 87 218 92L241 90 258 101 273 98 278 112 293 123 305 148 296 163 286 185 304 197 347 154Z"/>
+      <path d="M200 58 216 53 227 56 217 66 201 68Z" transform="translate(-21 33)"/>
+      <path d="M218 169 235 158 264 168 281 187 251 218 223 210 207 189Z"/>
+    </g>
+    <use href="#earth"/>
+    <path stroke="white" stroke-width="8" d="M131 95Q146 73 173 63M122 111l-1 3"/>
+    <!-- Spectacles and smile -->
+    <path d="m104 119 31 9m150 0 31-9M196 132q14-9 28 0" stroke-width="7"/>
+    <g fill="white" stroke-width="7">
+      <circle cx="164" cy="133" r="33"/><circle cx="256" cy="133" r="33"/>
+    </g>
+    <g fill="#171514" stroke="none">
+      <ellipse cx="170" cy="140" rx="7" ry="14"/><ellipse cx="250" cy="140" rx="7" ry="14"/>
+    </g>
+    <path d="M196 163q14 20 28 0"/>
+    <path d="M142 172h12m112 0h12" stroke-width="10" stroke="#ff69ae"/>
+    <!-- Open book and hands -->
+    <path fill="#fffdf1" d="M108 196v-16q60-5 102 25 42-30 102-25v19"/>
+    <use href="#cover" fill="#ff68ae"/>
+    <path fill="#ffabd3" d="M200 203q10 4 20 0v109h-20Z"/>
+    <path d="m121 282 2 0q33 2 65 15m49-85q28-9 58-10m-63 95q35-14 65-15" stroke-width="3"/>
+    <path d="m250 238 12-2 7-12 4 12 13 1-10 10 1 13-11-5-12 7 3-14Z" fill="#ffe544" stroke-width="3"/>
+    <path d="m143 214 10 8m-11 13 32 4m-30 10 25 4" stroke-width="4"/>
+    <g fill="white">
+      <use href="#glove"/><use href="#glove" transform="translate(420 0) scale(-1 1)"/>
+    </g>
+    <path stroke-width="3" d="m121 232-14-2m13 22-11 1m190-21 14-2m-13 22 11 1"/>
+  </g>
+  <!-- Tangerine star pin -->
+  <g transform="translate(86 79) rotate(-17) scale(.9)">
+    <use href="#star" fill="#171514" stroke-width="16" transform="translate(2 5)"/>
+    <use href="#star" stroke="white" stroke-width="13" fill="white"/>
+    <use href="#star" fill="#ff8b45"/>
+    <path stroke-width="6" d="M-9-3v9M9-3v9"/>
+    <path d="M-12 14q12 13 24 0"/>
+  </g>
+  <g transform="translate(326 12) rotate(4)">
+    <path d="M0 42 91 0 64 82 41 58 20 73 25 49Z" stroke="#fff" stroke-width="13" fill="white"/>
+    <path d="M0 42 91 0 64 82 41 58 20 73 25 49Z" fill="#fff"/>
+    <path d="M91 0 25 49 20 73 38 55 64 82Z" fill="#69cfff"/>
+    <path d="M91 0 38 55 64 82Z" fill="#fff"/>
+    <path d="m36 56-15 16 6-20Z" fill="#171514"/>
+  </g>
+  <use href="#shine" transform="translate(44 154) scale(.75)" fill="#171514"/>
+  <use href="#shine" transform="translate(392 276) rotate(8)" fill="white"/>
+  <use href="#shine" transform="translate(147 313) scale(.72)" fill="white"/>
+  <use href="#shine" transform="translate(304 46) scale(.5)" fill="#171514"/>
+  <path d="m116 25-8-13m20 10 1-12m234 95-9 9m17 0-3 10M79 307l18 8m-9-26 17 2" stroke-width="5"/>
+</svg>

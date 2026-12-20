@@ -1,0 +1,504 @@
+/* BENTO MINIMAL */
+html[data-design="bento"] {
+  --bg: #f7f7f2; --card: #fff; --paper: #f5f6f2;
+  --ink: #141615; --muted: #505650; --line: #dcdfd9;
+  --mint: #ccf6df; --sky: #dceeff; --butter: #fff0b7; --blush: #ffdfd5;
+  --green: #56fa9b; --pine: #076039;
+  --navy: var(--ink); --navy-2: var(--pine); --navy-soft: var(--sky);
+  --gold: #c8962a; --gold-2: #dac675; --gold-soft: var(--butter);
+  --ok: var(--pine); --ok-soft: var(--mint); --warn: #a42519;
+  --m-gold: #805600; --m-silver: #424b56; --m-bronze: #863f19;
+  --shadow: none; --radius: 22px; --gap: 16px; --pad: clamp(18px,2.3vw,28px);
+  --mono: Consolas, "Courier New", monospace;
+}
+html[data-design="bento"] body { background: var(--bg); line-height: 1.5; }
+html[data-design="bento"] :is(main,header,.overlay input,.toast) { font-variant-numeric: tabular-nums; }
+html[data-design="bento"] main { max-width: 904px; padding: 24px 20px 52px; }
+html[data-design="bento"] main:has(> :is(.passport,.login)) { max-width: 1160px; }
+html[data-design="bento"] main:has(> :is(.fc-wrap,.result,.center)) { max-width: 740px; }
+html[data-design="bento"] header.top {
+  background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: none;
+  padding: 15px max(20px, (100% - 1120px)/2);
+}
+html[data-design="bento"] header.top h1 { font-size: 1.36rem; letter-spacing: -.04em; }
+html[data-design="bento"] header.top h1 .logo { width: 36px; vertical-align: -9px; }
+html[data-design="bento"] header.top h1 .h-sub { color: var(--muted); font-size: .61em; }
+html[data-design="bento"] header.top .who { gap: 8px 20px; }
+html[data-design="bento"] .who .nick { font-size: .96rem; }
+html[data-design="bento"] .installbar { background: var(--mint); border-color: var(--line); }
+html[data-design="bento"] .card { padding: var(--pad); margin-bottom: var(--gap); }
+html[data-design="bento"] :is(.card > h2,.sec-title) { font-size: 1.32rem; line-height: 1.35; margin-bottom: 18px; }
+html[data-design="bento"] :is(.card > h2,.sec-title) .sub { font-size: .84rem; font-weight: 550; }
+html[data-design="bento"] :is(button,input,textarea,select) { color: inherit; accent-color: var(--pine); }
+html[data-design="bento"] :is(button,.btn,select,summary) { min-height: 40px; min-width: 40px; }
+html[data-design="bento"] .btn { color: white; display: inline-flex; justify-content: center; align-items: center; padding: 11px 17px; border-radius: 12px; }
+html[data-design="bento"] .btn.small { padding: 7px 13px; }
+html[data-design="bento"] :is(.btn.ghost,header.top .btn.ghost,.installbar .btn.ghost) { color: var(--ink); border-color: #cfd3cc; background: white; }
+html[data-design="bento"] .btn.gold { background: var(--green); border-color: transparent; color: var(--ink); }
+html[data-design="bento"] .btn:hover { filter: none; background: var(--pine); color: white; }
+html[data-design="bento"] :is(header.top .btn.ghost,.btn.ghost):hover { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+html[data-design="bento"] .btn.gold:hover { background: #36eb85; color: var(--ink); }
+html[data-design="bento"] .btn:disabled { background: #e6e9e4; color: #484e49; opacity: 1; border-color: transparent; }
+html[data-design="bento"] .badge { padding: 4px 10px; }
+html[data-design="bento"] .badge.school { color: var(--pine); }
+html[data-design="bento"] :is(.badge.external,.badge.gold) { color: #634819; background: var(--butter); }
+html[data-design="bento"] .progress { height: 8px; background: #dce2db; }
+html[data-design="bento"] :is(.progress,.progress.navy) > div { background: #0aa45c; transition-duration: .45s; }
+html[data-design="bento"] .rate.low .progress > div { background: var(--warn); }
+html[data-design="bento"] :is(.overlay input,.search,textarea,select,.ttsbar select) { border-color: #babfb7; background: white; color: var(--ink); }
+html[data-design="bento"] ::placeholder { color: #5c625b; opacity: 1; }
+html[data-design="bento"] :focus-visible { outline: 3px solid var(--pine); outline-offset: 2px; box-shadow: 0 0 0 3px #fff; }
+html[data-design="bento"] :is(.pills,.rt-ladder) :focus-visible { outline-offset: -4px; outline-color: var(--green); box-shadow: inset 0 0 0 5px var(--pine); }
+html[data-design="bento"] .toast { width: max-content; max-width: 90vw; padding: 14px 22px; border-radius: 14px; border: 1px solid #525955; }
+html[data-design="bento"] .toast::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 10px; background: var(--green); border-radius: 50%; }
+
+/* Dashboard */
+html[data-design="bento"] #app:has(> .passport) { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: var(--gap); }
+html[data-design="bento"] #app:has(> .passport) > * { grid-column: 1/-1; min-width: 0; margin: 0; }
+html[data-design="bento"] #app > .passport ~ .grid2 { display: contents; }
+html[data-design="bento"] .passport ~ .grid2 > .card { grid-column: 1/-1; min-width: 0; margin: 0; }
+@media (min-width: 960px) {
+  html[data-design="bento"] #app:has(> .streak-card) > .passport { grid-column: span 7; grid-row: span 2; }
+  html[data-design="bento"] #app:has(> .passport) > .streak-card { grid-column: span 5; }
+  html[data-design="bento"] #app > .streak-card + .grid2 > .card:first-child { grid-column: span 5; }
+  html[data-design="bento"] #app:has(> .grid2 + #myhof:not([hidden])) > .grid2 > .card:last-child { grid-column: span 5; }
+  html[data-design="bento"] #app:has(> .passport) > .grid2 + #myhof { grid-column: span 7; }
+}
+@media (min-width: 720px) and (max-width: 959px) {
+  html[data-design="bento"] #app > .passport ~ .grid2 > .card { grid-column: span 6; }
+}
+html[data-design="bento"] .passport {
+  background: var(--ink); box-shadow: none; border-radius: var(--radius);
+  display: flex; flex-direction: column; justify-content: space-between; padding: 30px 32px 20px;
+  container-type: inline-size;
+}
+html[data-design="bento"] :is(.passport,.login)::before {
+  content: ""; position: absolute; inset: auto 32px 21px auto;
+  width: 100px; height: 16px; border: none; border-radius: 0;
+  background: repeating-linear-gradient(90deg,#abb3ae 0 2px,transparent 2px 4px,#abb3ae 4px 5px,transparent 5px 7px,#abb3ae 7px 11px,transparent 11px 14px,#abb3ae 14px 15px,transparent 15px 17px);
+}
+html[data-design="bento"] :is(.passport,.login)::after {
+  content: "P<MY<<READING<PASSPORT<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<";
+  font: 600 12px/16px var(--mono); letter-spacing: .13em; color: #abb3ae; overflow: hidden; white-space: nowrap;
+  position: static; display: block; margin: 22px 124px 0 0; opacity: 1; transform: none; border: 0; text-align: left;
+}
+html[data-design="bento"] .pp-head { padding-right: 36%; background: url("route.svg") right center / 35% auto no-repeat; min-height: 124px; gap: 18px; }
+html[data-design="bento"] .pp-head > div:last-child { min-width: 0; }
+html[data-design="bento"] .pp-emblem { width: 64px; }
+html[data-design="bento"] :is(.pp-emblem img,.login .emblem) { filter: none; }
+html[data-design="bento"] :is(.pp-kicker,.login .kicker) { color: var(--green); font-size: .74rem; letter-spacing: .16em; font-weight: 750; }
+html[data-design="bento"] .pp-name { font-size: 2rem; margin: 3px 0 6px; }
+html[data-design="bento"] :is(.pp-level,.pp-sublevel,.pp-stat span,.pp-medal small) { color: #d4d8d4; }
+html[data-design="bento"] .pp-stats { display: flex; justify-content: space-between; flex-wrap: wrap; margin: 26px 0 18px; gap: 14px 6px; }
+html[data-design="bento"] .pp-stat { background: none; border: 0; text-align: left; padding: 0; }
+html[data-design="bento"] .pp-stat b { font-size: clamp(1.65rem,6.9cqi,2.65rem); line-height: 1.18; letter-spacing: -.045em; }
+html[data-design="bento"] .pp-stat:first-child b { color: var(--green); }
+html[data-design="bento"] .pp-stat span { display: block; margin-top: 6px; font-size: .85rem; font-weight: 550; }
+html[data-design="bento"] .passport .progress { background: #404441; height: 6px; }
+html[data-design="bento"] .passport .progress > div { background: var(--green); }
+html[data-design="bento"] .pp-medals { margin-top: 24px; gap: 8px; }
+html[data-design="bento"] .pp-medal { display: flex; align-items: center; gap: 14px; }
+html[data-design="bento"] .pp-medal .ring { width: 44px; height: 44px; font-size: 1.38rem; margin: 0; border: 1px dashed #757b76; background: none; }
+html[data-design="bento"] .pp-medal.on .ring { background: #2d312e; border-color: #484e49; }
+html[data-design="bento"] .pp-medal .cnt { background: var(--green); color: var(--ink); right: -8px; top: -5px; }
+html[data-design="bento"] .pp-medal small { font-size: .83rem; font-weight: 600; }
+
+/* Streak, weekly goal, class challenge */
+html[data-design="bento"] :is(.streak-card,.passport ~ .grid2 > .card) { padding: 22px 24px; border-color: #1315150c; }
+html[data-design="bento"] .streak-card { background: var(--blush); gap: 14px; }
+html[data-design="bento"] .sc-flame { width: 62px; }
+html[data-design="bento"] .sc-flame .fl { font-size: 2rem; }
+html[data-design="bento"] .streak-card.lit .fl { animation: none; }
+html[data-design="bento"] .sc-flame b { font-size: 3.4rem; line-height: 1; color: var(--ink); }
+html[data-design="bento"] .sc-body > b { display: block; text-wrap: balance; font-size: 1.04rem; line-height: 1.35; }
+html[data-design="bento"] .sc-body .muted { margin-top: 4px; }
+html[data-design="bento"] .sc-week { margin-top: 16px; }
+html[data-design="bento"] :is(.sd,.weeks .wk) { color: #494743; font-size: .74rem; font-weight: 550; }
+html[data-design="bento"] :is(.sd .dot,.weeks .dot) { background: #ffffff8c; margin-bottom: 6px; }
+html[data-design="bento"] .sd .dot { height: 32px; }
+html[data-design="bento"] .sd.on .dot { background: #ffac8f; }
+html[data-design="bento"] .sd.now .dot { outline-offset: 2px; }
+html[data-design="bento"] .passport ~ .grid2 > .card:first-child { display: flex; flex-direction: column; justify-content: space-between; background: var(--butter); }
+html[data-design="bento"] .passport ~ .grid2 > .card:last-child { background: var(--sky); }
+html[data-design="bento"] .grid2 .card > h2 { margin-bottom: 12px; font-size: 1.22rem; }
+html[data-design="bento"] .goal-big .icon { font-size: 1.7rem; }
+html[data-design="bento"] .weeks { margin-top: 16px; }
+html[data-design="bento"] .weeks .dot { height: 30px; font-size: .94rem; }
+html[data-design="bento"] .weeks .wk.on .dot { background: #ffd663; color: var(--ink); }
+html[data-design="bento"] .class-words { font-size: 2.45rem; line-height: 1.18; letter-spacing: -.04em; }
+html[data-design="bento"] .class-words small { letter-spacing: normal; font-size: .94rem; }
+html[data-design="bento"] .grid2 .progress { background: #bbd6ed; }
+html[data-design="bento"] .grid2 .progress.navy > div { background: var(--ink); }
+html[data-design="bento"] .chal-steps span { background: #ffffff88; opacity: 1; display: flex; align-items: center; justify-content: center; gap: 4px; }
+html[data-design="bento"] .chal-steps small { font-size: .76rem; color: var(--ink); font-weight: 700; }
+html[data-design="bento"] .chal-steps span.on { background: white; }
+html[data-design="bento"] .card:has(#gowords) { background: var(--mint); }
+html[data-design="bento"] :is(.hof,#myhof) .hof-row { padding: 10px 4px; border-bottom: 1px solid var(--line); border-top: none; font-size: .92rem; }
+html[data-design="bento"] :is(.hof,#myhof) .hof-row:last-child { border: 0; }
+html[data-design="bento"] .hof-row.me { background: transparent; border-radius: 0; }
+html[data-design="bento"] .hof-sum { margin: 0 0 6px; }
+html[data-design="bento"] .hof-sum span { background: var(--paper); border-color: transparent; padding: 5px 9px; font-weight: 600; }
+html[data-design="bento"] .hof-k { font-weight: 700; text-underline-offset: 4px; text-decoration-color: #9baca2; }
+html[data-design="bento"] .btn.myhof-cert { justify-self: end; width: 40px; padding: 5px; border-radius: 50%; }
+
+/* Collections */
+html[data-design="bento"] :is(.rt-now .rt-em,.lv-badge) { background: var(--mint); border: none; border-radius: 16px; }
+html[data-design="bento"] .rt-now { margin-bottom: 18px; }
+html[data-design="bento"] .rt-now .rt-cert { flex-shrink: 0; }
+html[data-design="bento"] .rt-ladder { padding-top: 20px; }
+html[data-design="bento"] :is(.cont,.rt,.lv-step.locked) { background: var(--paper); filter: none; opacity: 1; border: 1px solid transparent; color: var(--muted); }
+html[data-design="bento"] :is(.cont,.rt):not(.on) .em { filter: grayscale(1); }
+html[data-design="bento"] :is(.cont.on,.rt.on,.lv-step.pass,.lv-up) { background: var(--mint); border-color: transparent; color: var(--ink); }
+html[data-design="bento"] .rt { flex: 1 0 86px; padding-block: 14px; }
+html[data-design="bento"] .rt.next { border: 1px solid var(--ink); color: var(--ink); background: white; }
+html[data-design="bento"] .rt small { margin-top: 4px; }
+html[data-design="bento"] .theme-grid { gap: 10px; }
+html[data-design="bento"] .theme-tile { padding-block: 16px; background: var(--sky); border-color: #1111; }
+html[data-design="bento"] .theme-tile:nth-child(4n+2) { background: var(--butter); }
+html[data-design="bento"] .theme-tile:nth-child(4n+3) { background: var(--mint); }
+html[data-design="bento"] .theme-tile:nth-child(4n) { background: var(--blush); }
+html[data-design="bento"] .theme-tile .em { font-size: 1.85rem; margin-bottom: 4px; }
+html[data-design="bento"] .theme-tile b { font-size: .93rem; }
+html[data-design="bento"] .theme-tile small { font-size: .8rem; }
+html[data-design="bento"] :is(.theme-tile,button.rt):hover { border-color: var(--ink); box-shadow: none; }
+html[data-design="bento"] .road::before { height: 1px; background: #abb3aa; }
+html[data-design="bento"] .lv .circle { border: 1px solid var(--line); filter: none; background: var(--paper); opacity: 1; }
+html[data-design="bento"] .lv.has .circle { background: white; border-color: #ccd3cc; }
+html[data-design="bento"] .lv.earned .circle { background: var(--mint); border-color: transparent; box-shadow: none; }
+html[data-design="bento"] .lv.current .circle { border-color: var(--ink); box-shadow: none; background: var(--green); }
+html[data-design="bento"] .lv .code { font-size: 1rem; }
+html[data-design="bento"] .lv .count { margin-top: 5px; }
+html[data-design="bento"] .lv-badge { background: var(--sky); }
+html[data-design="bento"] .lv-manual[hidden] { display: none; }
+html[data-design="bento"] .lv-step { padding: 16px; gap: 12px; }
+html[data-design="bento"] #levelcard .progress { margin-top: 18px; }
+html[data-design="bento"] :is(.linkbtn,.donebox summary) { text-underline-offset: 4px; }
+html[data-design="bento"] .board li { padding: 12px; border-bottom-style: solid; }
+html[data-design="bento"] .board li.top3 { background: #fff6d7; border: none; margin-bottom: 4px; }
+html[data-design="bento"] .board li.me { background: var(--mint); border-radius: 10px; }
+html[data-design="bento"] .board li.me .nm::after { color: var(--pine); }
+html[data-design="bento"] .board label { display: inline-flex; align-items: center; min-height: 40px; gap: 6px; }
+html[data-design="bento"] .board input { width: 18px; height: 18px; }
+
+/* Atlas. The individual map and the highest class bucket both use lv3. */
+html[data-design="bento"] #mapcard { --land: #9fbdd6; --few: #9cf2bf; --many: #13b568; }
+html[data-design="bento"] .mapbox { background: #f5f8f7; border-color: var(--line); }
+html[data-design="bento"] .mapbox .cty { fill: #dce4e2; stroke: #fff; }
+html[data-design="bento"] .mapbox .cty.has { fill: var(--land); }
+html[data-design="bento"] .mapbox .cty.lv1 { fill: var(--few); }
+html[data-design="bento"] .mapbox .cty.lv2 { fill: #51d793; }
+html[data-design="bento"] .mapbox :is(.cty.done,.cty.lv3) { fill: var(--many); }
+html[data-design="bento"] .mapbox .cty[data-c]:hover { fill: #03744a; }
+html[data-design="bento"] .mapbox .cty.sel { fill: var(--ink) !important; }
+html[data-design="bento"] .mapbox .pin circle { fill: var(--mint); stroke: white; stroke-width: 1.8; filter: none; }
+html[data-design="bento"] .mapbox :is(.pin.count circle,circle[fill="#2d5291"]) { fill: var(--ink); }
+html[data-design="bento"] .mapbox line { stroke: var(--ink); }
+html[data-design="bento"] .legend { margin: 16px 0; }
+html[data-design="bento"] .legend i[style*="#b9c9ea"] { background: var(--land) !important; }
+html[data-design="bento"] .legend i[style*="#f6dfa0"] { background: var(--few) !important; }
+html[data-design="bento"] .legend :is(i[style*="#ebc35a"],i[style*="#e0a92e"]) { background: var(--many) !important; }
+html[data-design="bento"] .seg { background: var(--paper); padding: 4px; margin-bottom: 16px; }
+html[data-design="bento"] .conts-title { margin-top: 24px; }
+html[data-design="bento"] :is(.chip,.pill) { color: var(--ink); font-weight: 600; padding-inline: 14px; }
+html[data-design="bento"] .chip.done { background: var(--mint); border-color: transparent; }
+html[data-design="bento"] :is(.pill,.chip,.seg button,.tabs button).on { background: var(--ink); color: white; border-color: var(--ink); }
+html[data-design="bento"] .pill.empty { opacity: 1; border-style: dashed; }
+html[data-design="bento"] .pill.on small { color: #e4eae5; }
+html[data-design="bento"] :is(.chip,.pill):enabled:hover { border-color: var(--ink); }
+html[data-design="bento"] #shelfcard { scroll-margin-top: 92px; }
+html[data-design="bento"] .search { padding: 14px 16px; margin-bottom: 22px; background: var(--paper); }
+html[data-design="bento"] .pills { gap: 8px; }
+html[data-design="bento"] .filter-note { flex-wrap: wrap; }
+
+/* Paperbacks. A uniform tint leaves the original hues visible and
+   keeps dark type readable even if the underlying colour is black. */
+html[data-design="bento"] .shelf { grid-template-columns: repeat(auto-fill,minmax(min(210px,100%),1fr)); gap: 18px; }
+html[data-design="bento"] #app > .card:has(> .shelf) { background: transparent; border: none; padding: 12px 0; }
+html[data-design="bento"] .shelf .book {
+  padding: 20px 18px 18px 26px; min-height: 314px; gap: 16px;
+  border-radius: 6px 15px 15px 6px; box-shadow: none; filter: none;
+  transition: transform .16s;
+}
+html[data-design="bento"] :is(.shelf .book,.book-hero:has(.cover)) {
+  color: var(--ink); --wash: #ffffff90;
+  background-image: linear-gradient(var(--wash),var(--wash)),linear-gradient(#737373,#737373) !important;
+  background-blend-mode: normal, color-dodge !important;
+}
+html[data-design="bento"] :is(.shelf .book.light,.book-hero.light:has(.cover)) { background-image: none !important; }
+html[data-design="bento"] .book::before { background: #1516110c; width: 9px; border-right: 1px solid #15161120; }
+html[data-design="bento"] .book::after { background: none; border: 1px solid #15161114; border-radius: inherit; }
+html[data-design="bento"] .shelf .book:hover { transform: translateY(-3px); outline: 1px solid var(--ink); }
+html[data-design="bento"] .book .cover { font-size: 4.2rem; text-align: center; margin: 12px 0; }
+html[data-design="bento"] .book .t { font-size: 1.36rem; line-height: 1.12; letter-spacing: -.032em; word-break: normal; text-wrap: balance; }
+html[data-design="bento"] .book .a { font-size: .86rem; opacity: 1; margin-top: 6px; }
+html[data-design="bento"] .book .st { font-size: .78rem; opacity: 1; margin-top: 8px; }
+html[data-design="bento"] .shelf .book .lv-tag { display: block; font-size: .76rem; font-weight: 650; white-space: normal; border-radius: 0; padding: 10px 0 0; border-top: 1px solid #14161544; background: none; }
+html[data-design="bento"] .shelf .book:has(.stamp-corner)::after { border: 3px solid var(--ink); }
+html[data-design="bento"] .stamp-corner { background: var(--green); border: 2px solid var(--ink); box-shadow: none; right: 10px; top: 10px; transform: rotate(9deg); }
+html[data-design="bento"] .donebox { border-top-style: solid; }
+
+/* Reading */
+html[data-design="bento"] .book-hero { padding: var(--pad); }
+html[data-design="bento"] .book-hero:not(:has(.cover)) { background-image: linear-gradient(#0005,#0005) !important; }
+
+html[data-design="bento"] .book-hero.light:not(:has(.cover)) { background-image: none !important; color: var(--ink); }
+html[data-design="bento"] .book-hero::after { display: none; }
+html[data-design="bento"] .book-hero h2 { text-wrap: balance; font-size: clamp(1.7rem,4vw,2.4rem); font-weight: 800; line-height: 1.15; letter-spacing: -.035em; }
+html[data-design="bento"] .book-hero .by { opacity: 1; margin: 8px 0 16px; }
+html[data-design="bento"] .book-hero .cover { position: absolute; right: 5%; top: 14px; font-size: 5.5rem; line-height: 1; }
+html[data-design="bento"] .book-hero:has(.cover) :is(h2,.by) { max-width: 75%; }
+html[data-design="bento"] .book-hero:has(.cover) h2 { margin-top: 16px; }
+html[data-design="bento"] .book-hero .tags span { background: #0002; border: 1px solid #fff6; padding: 4px 11px; }
+html[data-design="bento"] .book-hero:has(.cover) .tags span { background: #fff6; border-color: #0002; }
+html[data-design="bento"] .book-hero .btn.ghost { color: var(--ink); background: white; border-color: transparent; }
+html[data-design="bento"] .book-hero .btn.ghost:hover { background: var(--mint); }
+html[data-design="bento"] :is(.stampbox,.result .stampbox) { border: none; background: #ffffffaf; color: var(--ink); padding: 16px; margin-top: 20px; }
+html[data-design="bento"] .stampbox .sb-head { font-weight: 650; }
+html[data-design="bento"] .stampbox .sb-sub { opacity: 1; color: var(--muted); }
+html[data-design="bento"] .stampbox .chip:disabled { opacity: 1; }
+html[data-design="bento"] .stampbox .chip.on { background: var(--ink); color: white; }
+html[data-design="bento"] .tabs { background: var(--paper); padding: 5px; border-radius: 14px; margin-bottom: 22px; }
+html[data-design="bento"] .tabs button { flex: 1; background: transparent; border-color: transparent; border-radius: 10px; min-height: 44px; }
+html[data-design="bento"] .tabs button:hover:not(.on) { background: white; }
+html[data-design="bento"] .hintnote { border: 0; background: #fff4cb; padding: 16px 18px; line-height: 1.7; }
+html[data-design="bento"] .ttsbar { margin-bottom: 24px; }
+html[data-design="bento"] .tts-p { border-radius: 50%; background: var(--paper); }
+html[data-design="bento"] .para { gap: 16px; margin-bottom: 26px; }
+html[data-design="bento"] .para .num { background: var(--paper); border-radius: 8px; height: 30px; flex-basis: 30px; }
+html[data-design="bento"] .para .en { font-size: 1.16rem; line-height: 1.86; color: #232724; }
+html[data-design="bento"] .para .ko { color: #133c2c; background: #e5faed; border: none; border-radius: 12px; padding: 16px; margin-top: 12px; line-height: 1.8; }
+html[data-design="bento"] .para.reading { background: #fff7d9; }
+html[data-design="bento"] .btn.reveal { margin-top: 10px; color: var(--pine); border-color: #b4d7c3; }
+html[data-design="bento"] #bookbody > .kv { padding: 18px; line-height: 1.75; word-break: normal; border-color: transparent; }
+html[data-design="bento"] #bookbody > .kv:nth-child(even) { background: #edf6ff; }
+html[data-design="bento"] #bookbody > .kv .muted { word-break: keep-all; }
+html[data-design="bento"] .vocab-h { font-size: 1.1rem; margin-top: 28px; }
+html[data-design="bento"] th { background: var(--paper); }
+html[data-design="bento"] :is(th,td) { padding: 12px; }
+html[data-design="bento"] td .btn.reveal { white-space: nowrap; margin-top: 0; }
+html[data-design="bento"] #bookbody table { font-size: .98rem; word-break: normal; }
+html[data-design="bento"] #bookbody td:first-child { width: 28%; }
+html[data-design="bento"] #bookbody td:nth-child(2) { width: 22%; }
+html[data-design="bento"] #bookbody td:first-child .muted { display: block; }
+html[data-design="bento"] .quiz-cta { padding: 20px 0 6px; }
+
+/* Quiz and results */
+html[data-design="bento"] .q { padding: var(--pad); border-radius: var(--radius); background: white; }
+html[data-design="bento"] .q.answered { border-color: #8fba9f; }
+html[data-design="bento"] .q .qn { width: 32px; height: 32px; font-size: .94rem; border-radius: 10px; }
+html[data-design="bento"] .q.answered .qn { background: var(--green); color: var(--ink); }
+html[data-design="bento"] .q .qt { font-size: 1.16rem; margin-bottom: 18px; word-break: normal; }
+html[data-design="bento"] .opt { padding: 13px 16px; gap: 14px; border-width: 1px; word-break: normal; }
+html[data-design="bento"] .opt:last-child { margin-bottom: 0; }
+html[data-design="bento"] .opt input { margin: 0; accent-color: var(--pine); }
+html[data-design="bento"] .opt:hover { border-color: var(--pine); }
+html[data-design="bento"] .opt.sel { border-color: var(--pine); background: var(--mint); }
+html[data-design="bento"] .submitbar { background: var(--ink); color: white; padding: 12px 14px 12px 24px; border-radius: 18px; justify-content: space-between; z-index: 2; bottom: 10px; }
+html[data-design="bento"] .answered-count { color: white; font-size: 1.36rem; }
+html[data-design="bento"] #submit { min-width: 38%; }
+html[data-design="bento"] .result { padding: 32px; }
+html[data-design="bento"] .card.center h2 { justify-content: center; }
+html[data-design="bento"] :is(.result,.card.center) > h2 { font-size: 1.65rem; }
+html[data-design="bento"] .stamp { background: var(--butter); border-width: 5px; outline: 2px dashed currentColor; outline-offset: -10px; animation: bento-stamp .36s ease-out both; gap: 6px; }
+html[data-design="bento"] .stamp.silver { background: #edf1f6; }
+html[data-design="bento"] .stamp.bronze { background: var(--blush); }
+html[data-design="bento"] .stamp.none { color: var(--ink); background: var(--paper); }
+@keyframes bento-stamp {
+  from { opacity: 0; transform: rotate(-22deg) scale(1.2); }
+  to { opacity: 1; transform: rotate(-12deg); }
+}
+html[data-design="bento"] .score-big { margin: 20px 0 10px; font-size: clamp(2.6rem,6vw,4.3rem); letter-spacing: -.05em; line-height: 1.1; }
+html[data-design="bento"] .result p { margin: 10px auto; max-width: 480px; }
+html[data-design="bento"] :is(.res-streak,.res-title,.res-hof,.result .stampbox) { border: 0; color: var(--ink); background: var(--mint); }
+html[data-design="bento"] .res-streak { background: var(--blush); border-radius: 16px; flex-wrap: wrap; justify-content: center; }
+html[data-design="bento"] .res-hof { background: var(--butter); }
+html[data-design="bento"] .confetti { width: 6px; height: 9px; pointer-events: none; background: var(--green) !important; }
+html[data-design="bento"] .confetti:nth-child(even) { display: none; }
+html[data-design="bento"] .confetti:nth-child(3n) { background: #f8bc4e !important; }
+html[data-design="bento"] .confetti:nth-child(3n+1) { background: #ff977a !important; }
+html[data-design="bento"] .result .stampbox { background: var(--sky); }
+html[data-design="bento"] .card.center:has(#cd) { background: var(--sky); }
+html[data-design="bento"] #cd { background: var(--ink); color: var(--green); padding: 26px; border-radius: 16px; margin-inline: auto; max-width: 340px; }
+
+/* Word cards */
+html[data-design="bento"] .book-hero:has(#cback):not(:has(.cover)) { background: var(--ink) !important; }
+html[data-design="bento"] .book-hero:has(#cback) .by { margin-bottom: 0; color: #d4d8d4; }
+html[data-design="bento"] .fc-wrap { margin-bottom: 0; }
+html[data-design="bento"] .fc-prog { color: var(--ink); font-size: 1.18rem; margin-bottom: 12px; }
+html[data-design="bento"] .fc { background: var(--butter); min-height: 260px; margin: 22px 0; border: 1px solid #1416150e; overflow-wrap: anywhere; }
+html[data-design="bento"] .fc.back { background: var(--mint); border-color: #1416150e; }
+html[data-design="bento"] .fc-w { font-size: clamp(2.2rem,6vw,3.75rem); letter-spacing: -.035em; }
+html[data-design="bento"] .fc-m { font-size: 2rem; }
+html[data-design="bento"] .fc-t { margin-top: 22px; border: 1px solid #14161540; border-radius: 24px; padding: 6px 14px; }
+html[data-design="bento"] .fc-d { font-size: 1.1rem; color: #284737; word-break: normal; }
+
+/* Entry and overlays */
+html[data-design="bento"] .login { background: var(--ink); padding: 36px 32px 20px; }
+html[data-design="bento"] .card.login h2 { margin: 8px 0 16px; font-size: clamp(1.6rem,5vw,3.6rem); letter-spacing: -.045em; line-height: 1.12; }
+html[data-design="bento"] .login .emblem { width: 76px; }
+html[data-design="bento"] .login p { color: #d4d8d4; margin: 10px auto; }
+html[data-design="bento"] .login .kicker { letter-spacing: normal; font-size: .92rem; }
+html[data-design="bento"] .login p { text-wrap: balance; }
+html[data-design="bento"] .login #gbtn { margin-top: 24px; }
+html[data-design="bento"] .login::after { margin-top: 40px; }
+html[data-design="bento"] .feature-row { gap: var(--gap); }
+html[data-design="bento"] .feature { background: var(--mint); border-color: #1416150a; padding: 26px; border-radius: var(--radius); }
+html[data-design="bento"] .feature:nth-child(2) { background: var(--butter); }
+html[data-design="bento"] .feature:last-child { background: var(--sky); }
+html[data-design="bento"] .feature .em { font-size: 2.4rem; }
+html[data-design="bento"] .feature b { font-size: 1.18rem; }
+@media screen {
+  html[data-design="bento"] .overlay { background: #101611b8; }
+  html[data-design="bento"] .overlay .card { max-height: 90dvh; overflow: auto; }
+  html[data-design="bento"] .cert-tools { background: var(--bg); padding: 18px; }
+  html[data-design="bento"] .cert-wrap { min-width: 0; grid-template-columns: minmax(0,1fr); }
+  html[data-design="bento"] .cert-tools label { gap: 8px; }
+}
+
+/* Three-book selections use one column for the section introduction. */
+@media (min-width: 960px) {
+  html[data-design="bento"] #app > .card:has(> .shelf > .book:nth-child(3):last-child) {
+    display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+    grid-template-rows: auto 1fr; column-gap: 18px; align-items: start;
+  }
+  html[data-design="bento"] #app > .card > .shelf:has(> .book:nth-child(3):last-child) {
+    grid-column: 2 / -1; grid-row: 1 / 3; grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  html[data-design="bento"] #app > .card:has(> .shelf > .book:nth-child(3):last-child) > h2 { margin-top: 24px; }
+}
+@media (min-width: 720px) and (max-width: 959px) {
+  html[data-design="bento"] #app > .card > .shelf:has(> .book:nth-child(4):last-child) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  html[data-design="bento"] #app > .card > .shelf .book { padding-inline: 18px 12px; }
+  html[data-design="bento"] #app > .card > .shelf .book .t { font-size: 1.12rem; }
+}
+
+/* Compact layouts */
+@media (max-width: 959px) {
+  html[data-design="bento"] header.top { gap: 10px; position: static; }
+  html[data-design="bento"] header.top h1 { font-size: 1.12rem; }
+  html[data-design="bento"] header.top .who { gap: 8px; }
+  html[data-design="bento"] header.top .btn.small { padding-inline: 9px; }
+  html[data-design="bento"] .streak-card { padding-inline: 5%; }
+  html[data-design="bento"] .sc-flame { width: 80px; }
+  html[data-design="bento"] .passport ~ .grid2 > .card { padding: 18px; }
+  html[data-design="bento"] .weeks { gap: 4px; }
+  html[data-design="bento"] .weeks .wk { font-size: .68rem; }
+  html[data-design="bento"] .chal-steps { gap: 5px; }
+  html[data-design="bento"] #shelfcard { scroll-margin-top: 12px; }
+  html[data-design="bento"] .shelf { gap: 12px; }
+}
+@media (max-width: 719px) {
+  html[data-design="bento"] { --radius: 18px; --pad: 18px; --gap: 12px; }
+  html[data-design="bento"] header.top { padding: 12px 14px; }
+  html[data-design="bento"] header.top h1 { font-size: 1.28rem; }
+  html[data-design="bento"] header.top h1 .logo { width: 30px; vertical-align: -6px; }
+  html[data-design="bento"] header.top .who { gap: 10px; }
+  html[data-design="bento"] main { padding: 14px 12px 38px; }
+  html[data-design="bento"] :is(.card > h2,.sec-title) { font-size: 1.18rem; margin-bottom: 14px; }
+  html[data-design="bento"] .card > h2 .sub { font-size: .76rem; }
+  html[data-design="bento"] .passport { padding: 20px 20px 16px; }
+  html[data-design="bento"] :is(.passport,.login)::before { bottom: 16px; right: 20px; width: 65px; height: 13px; }
+  html[data-design="bento"] :is(.passport,.login)::after { font-size: 10px; line-height: 13px; margin: 18px 78px 0 0; }
+  html[data-design="bento"] .pp-head { gap: 10px; padding-right: 29%; background-size: 29% auto; min-height: 92px; }
+  html[data-design="bento"] .pp-emblem { width: 42px; }
+  html[data-design="bento"] .pp-kicker { font-size: .61rem; letter-spacing: .06em; }
+  html[data-design="bento"] .pp-name { font-size: 1.42rem; margin: 3px 0; }
+  html[data-design="bento"] :is(.pp-level,.pp-sublevel) { font-size: .76rem; }
+  html[data-design="bento"] .pp-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 20px 0; }
+  html[data-design="bento"] .pp-stat b { font-size: clamp(1.7rem,9.7cqi,2.18rem); }
+  html[data-design="bento"] .pp-stat span { margin-top: 2px; font-size: .8rem; }
+  html[data-design="bento"] .pp-medals { margin-top: 20px; }
+  html[data-design="bento"] .pp-medal { flex-direction: column; gap: 6px; }
+  html[data-design="bento"] .pp-medal .ring { width: 38px; height: 38px; font-size: 1.2rem; }
+  html[data-design="bento"] .pp-medal small { font-size: .75rem; }
+  html[data-design="bento"] .pp-medal .cnt { font-size: .7rem; min-width: 20px; height: 20px; }
+  html[data-design="bento"] .streak-card { padding: 18px 14px; gap: 12px; }
+  html[data-design="bento"] .sc-flame { width: 48px; }
+  html[data-design="bento"] .sc-flame b { font-size: 2.6rem; }
+  html[data-design="bento"] .sc-body > b { display: block; text-wrap: balance; font-size: 1rem; }
+  html[data-design="bento"] :is(.sc-body,.goal-big,.chal) .muted { font-size: .82rem; }
+  html[data-design="bento"] .sc-week { gap: 3px; }
+  html[data-design="bento"] .sd .dot { height: 26px; }
+  html[data-design="bento"] .weeks .wk { white-space: nowrap; min-width: 0; }
+  html[data-design="bento"] .weeks .dot { font-size: .8rem; }
+  html[data-design="bento"] .class-words { font-size: 2.1rem; }
+  html[data-design="bento"] .class-words small { font-size: .78rem; }
+  html[data-design="bento"] .chal-steps span { font-size: 15px; }
+  html[data-design="bento"] .hof-sum span { font-size: .73rem; padding: 4px 6px; }
+  html[data-design="bento"] :is(.hof,#myhof) .hof-row { gap: 4px; font-size: .86rem; }
+  html[data-design="bento"] .rt-now { gap: 8px; }
+  html[data-design="bento"] .rt-now .rt-em { width: 40px; flex-basis: 40px; height: 42px; font-size: 1.25rem; }
+  html[data-design="bento"] .rt-now .muted { font-size: .78rem; }
+  html[data-design="bento"] .rt-now b { font-size: .92rem; }
+  html[data-design="bento"] .rt-now .btn { padding-inline: 7px; }
+  html[data-design="bento"] .theme-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+  html[data-design="bento"] .theme-tile { padding: 10px 3px; }
+  html[data-design="bento"] .theme-tile b { font-size: .8rem; }
+  html[data-design="bento"] .road { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px 8px; }
+  html[data-design="bento"] .road::before { display: none; }
+  html[data-design="bento"] .lv .name { font-size: .76rem; }
+  html[data-design="bento"] .shelf { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 10px; }
+  html[data-design="bento"] .shelf .book { padding: 14px 10px 14px 16px; min-height: 242px; gap: 12px; }
+  html[data-design="bento"] #app > .card > .shelf > .book:nth-child(3):last-child {
+    grid-column: 1/-1; min-height: 0; display: grid; grid-template-columns: 30% minmax(0,1fr); align-items: center;
+  }
+  html[data-design="bento"] #app > .card > .shelf > .book:nth-child(3):last-child .cover { grid-row: 1/3; }
+  html[data-design="bento"] .book::before { width: 5px; }
+  html[data-design="bento"] .book .cover { font-size: 2.85rem; margin: 12px 0 2px; }
+  html[data-design="bento"] .book .t { font-size: 1.05rem; }
+  html[data-design="bento"] :is(.book .a,.book .st,.shelf .book .lv-tag) { font-size: .735rem; }
+  html[data-design="bento"] .stamp-corner { width: 32px; height: 32px; right: 5px; top: 5px; font-size: 1.1rem; }
+  html[data-design="bento"] #shelfcard { padding: 14px 10px; }
+  html[data-design="bento"] .board li { gap: 4px; padding: 12px 4px; font-size: .88rem; }
+  html[data-design="bento"] .board .ms { font-size: .77rem; }
+  html[data-design="bento"] .board .rk { width: 24px; }
+  html[data-design="bento"] .legend { gap: 6px 12px; }
+  html[data-design="bento"] .chip { padding-inline: 10px; }
+  html[data-design="bento"] .book-hero .cover { font-size: 3.1rem; top: 9px; right: 16px; }
+  html[data-design="bento"] .book-hero:has(.cover) :is(h2,.by) { max-width: 100%; }
+  html[data-design="bento"] .book-hero .tags span { padding: 3px 8px; font-size: .74rem; }
+  html[data-design="bento"] .stampbox { padding: 12px; font-size: .9rem; }
+  html[data-design="bento"] #bookbody { padding: 14px; }
+  html[data-design="bento"] .tabs { padding: 4px; gap: 2px; }
+  html[data-design="bento"] .tabs button { font-size: .78rem; }
+  html[data-design="bento"] .hintnote { font-size: .85rem; padding: 12px; }
+  html[data-design="bento"] .para { gap: 8px; }
+  html[data-design="bento"] .para .num { flex-basis: 24px; height: 24px; }
+  html[data-design="bento"] .para .en { font-size: 1.08rem; line-height: 1.82; }
+  html[data-design="bento"] .para .ko { padding: 12px; }
+  html[data-design="bento"] #bookbody :is(th,td) { padding: 10px 6px; font-size: .85rem; }
+  html[data-design="bento"] #bookbody td .muted { font-size: .8rem; }
+  html[data-design="bento"] td .btn.reveal { padding-inline: 6px; font-size: .8rem; }
+  html[data-design="bento"] #gocards { display: flex; margin-bottom: 8px; }
+  html[data-design="bento"] .opt { padding: 12px; gap: 10px; }
+  html[data-design="bento"] .q .qt { font-size: 1.07rem; }
+  html[data-design="bento"] .submitbar { padding: 9px 10px 9px 18px; }
+  html[data-design="bento"] .result { padding: 22px 16px; }
+  html[data-design="bento"] .res-streak { font-size: .88rem; gap: 4px; }
+  html[data-design="bento"] .fc { min-height: 220px; }
+  html[data-design="bento"] .book-hero:has(#cback) h2 { font-size: 1.42rem; }
+  html[data-design="bento"] .fc-wrap { padding: 14px; }
+  html[data-design="bento"] .fc-btns .btn { flex-grow: 1; }
+  html[data-design="bento"] .fc-btns { gap: 6px; }
+  html[data-design="bento"] .fc-btns .btn { padding-inline: 10px; font-size: .88rem; }
+  html[data-design="bento"] .login { padding: 32px 20px 16px; }
+  html[data-design="bento"] .login p { font-size: .94rem; }
+  html[data-design="bento"] .feature-row { grid-template-columns: 1fr; }
+  html[data-design="bento"] .feature { padding: 16px; display: grid; grid-template-columns: 64px 1fr; text-align: left; column-gap: 8px; }
+  html[data-design="bento"] .feature .em { grid-row: span 2; text-align: center; font-size: 2rem; align-self: center; }
+  html[data-design="bento"] .feature b { margin: 0; font-size: 1.04rem; }
+  html[data-design="bento"] .overlay .btn { padding-inline: 12px; }
+}
+@media (max-width: 400px) {
+  html[data-design="bento"] .pp-head { padding-right: 27%; background-size: 27% auto; }
+  html[data-design="bento"] .pp-kicker { font-size: .55rem; }
+  html[data-design="bento"] .who .whobtn .btn.small { padding-inline: 2px; font-size: .77rem; }
+  html[data-design="bento"] .overlay .btn { font-size: .88rem; padding-inline: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-design="bento"] *,
+  html[data-design="bento"] *::before,
+  html[data-design="bento"] *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  html[data-design="bento"] .confetti { display: none; }
+  html[data-design="bento"] :is(.book,.btn,.theme-tile,button.rt):is(:hover,:active) { transform: none; }
+}

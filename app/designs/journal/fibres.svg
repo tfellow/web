@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="176">
+ <filter id="p"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .24 0 0 0 0 .16 0 0 0 0 .07 .34 0 0 0 -.13"/></filter>
+ <rect width="100%" height="100%" filter="url(#p)"/>
+ <path d="M34 25l3-1m78 44 1 3M8 86h2m89 61 3-1M162 90l-3 1M93 7l4 1m41 135-2 3M27 110l-2-1m49-13h4m-8-63-2 1M13 154l1 3M169 24l3 2" stroke="#73491c" stroke-opacity=".13" fill="none"/>
+ <path d="M18 42h3m49 109-4-1M135 40l2-3m34 107h6M97 72l-3-1M57 81l1 4M8 7l4-1" stroke="#fffff3" stroke-opacity=".38" fill="none"/>
+</svg>

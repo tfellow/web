@@ -28,6 +28,7 @@ var SHELL = [
   "style.css?v=" + V,
   "books.js?v=" + V,
   "themes.js?v=" + V,
+  "design.js?v=" + V,
   "app.js?v=" + V,
   "emblem.png",
   "icon-192.png",

@@ -5,7 +5,7 @@
   var SUPABASE_KEY = "sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF"; // 공개 키 (비밀 키는 절대 넣지 않음)
   var GOOGLE_CLIENT_ID = "359186883636-p0v5hfmvii2b91a4d9cccn5099bbsl0c.apps.googleusercontent.com";
   var SCHOOL_LABEL = "우리 학교";
-  var ASSET_V = "66"; // 파일을 고칠 때마다 index.html 과 여기 숫자를 같이 올려요
+  var ASSET_V = "67"; // 파일을 고칠 때마다 index.html 과 여기 숫자를 같이 올려요
   var BASE = window.APP_BASE || ""; // 미리보기용. 실제 사이트에서는 비어 있음
   var LIBS = {
     d3: "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
@@ -471,12 +471,13 @@
       '<div class="whoinfo"><span class="badge ' + (isSchool ? "school" : "external") + '">' + (isSchool ? SCHOOL_LABEL : "외부 이용자") + "</span>" +
       (state.isAdmin ? '<span class="badge gold">교사</span>' : "") +
       '<b class="nick">' + esc(p.nickname || "") + "</b></div>" +
-      '<div class="whobtn"><a class="btn ghost small guide-link" href="guide.html" target="_blank" rel="noopener">📘 설명서</a><button class="btn ghost small" id="nickbtn">✏️ 닉네임</button>' +
+      '<div class="whobtn"><a class="btn ghost small guide-link" href="guide.html" target="_blank" rel="noopener">📘 설명서</a><button class="btn ghost small" id="nickbtn">✏️ 닉네임</button><button class="btn ghost small" id="designbtn">🎨 디자인</button>' +
       (state.isAdmin ? '<button class="btn ghost small" id="goteacher">👩‍🏫 교사 화면</button>' : "") +
       '<button class="btn ghost small" id="signout">로그아웃</button></div>';
     $who.classList.remove("hidden");
     document.getElementById("nickbtn").onclick = openNickDialog;
     document.getElementById("signout").onclick = signOut;
+    document.getElementById("designbtn").onclick = function () { MYRP_DESIGN.openPicker(toast); };
     var gt = document.getElementById("goteacher");
     if (gt) gt.onclick = function () { location.hash = "#/teacher"; };
   }
@@ -1909,6 +1910,8 @@
       document.getElementById("tbody").innerHTML =
         '<div class="card"><h2>🎯 반 목표 단어 수</h2><p class="muted">학생 화면 “우리 반 함께 읽기”의 목표예요. 반 친구들이 메달 받은 작품의 단어 수를 모아 이 숫자에 도전해요.</p>' +
         '<input id="goalin" type="number" min="100" step="100" value="' + goalWords + '" style="width:140px;padding:7px 10px;border:1px solid var(--line);border-radius:10px"> 단어 <button class="btn small" id="goalsave">저장</button></div>' +
+        '<div class="card"><h2>🎨 기본 화면 디자인</h2><p class="muted">학생이 직접 고르지 않았을 때 보이는 디자인이에요. 학생은 위쪽 “🎨 디자인”에서 자기 기기의 디자인을 따로 고를 수 있어요.</p>' +
+        '<select id="dzdef" aria-label="기본 화면 디자인">' + MYRP_DESIGN.list.map(function (d) { return '<option value="' + d.id + '"' + (d.id === MYRP_DESIGN.defaultId() ? " selected" : "") + ">" + esc(d.name + " · " + d.note) + "</option>"; }).join("") + '</select> <button class="btn small" id="dzsave">저장</button></div>' +
         '<div class="card"><h2>🌐 외부 이용자 퀴즈</h2><label><input type="checkbox" id="extcb" ' + (ext ? "checked" : "") + "> 학교 계정이 아닌 사람(개인 Gmail)도 퀴즈를 풀 수 있게 하기</label>" +
         '<p class="muted">끄면 학교 계정(@smy.ms.kr)과 교사만 퀴즈를 풀 수 있어요. 외부 이용자는 어느 경우에도 TOP 10에 나오지 않아요.</p></div>' +
         '<div class="card"><h2>👩‍🏫 교사 계정 관리</h2><p class="muted">여기 있는 Google 계정으로 로그인하면 교사 화면이 열려요. 교사는 학생 실명·점수를 보고 설정을 바꿀 수 있으니 꼭 필요한 분만 추가해 주세요. 지금 로그인한 본인 계정과 마지막 남은 교사 계정은 지울 수 없어요.</p>' +
@@ -1953,6 +1956,14 @@
         var r = await sb.rpc("admin_set_setting", { p_key: "class_goal_words", p_value: String(v) });
         if (r.error) return toast("저장 실패: " + r.error.message);
         settings.class_goal_words = String(v); goalWords = v; toast("반 목표를 " + v.toLocaleString() + "단어로 바꿨어요");
+      };
+      document.getElementById("dzsave").onclick = async function () {
+        var btn = this, id = document.getElementById("dzdef").value;
+        btn.disabled = true;
+        var r = await MYRP_DESIGN.saveDefault(sb, id);
+        btn.disabled = false;
+        if (r.error) return toast("저장 실패: " + cleanMsg(r.error.message));
+        toast("기본 디자인을 “" + MYRP_DESIGN.list.filter(function (d) { return d.id === id; })[0].name + "”(으)로 바꿨어요");
       };
       document.getElementById("extcb").onchange = async function () {
         var cb = this;
@@ -2131,5 +2142,6 @@
     };
   })();
 
+  MYRP_DESIGN.sync(sb);
   boot();
 })();
