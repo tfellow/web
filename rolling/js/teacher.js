@@ -201,7 +201,7 @@ export async function manage(id,home,user,tab='진행 상황',state={filter:0,fr
  const d=popup('우리 반 롤링페이퍼',box('center qr',qr(url),h(url)));d.className='wide'
  }),btn('새로고침',reload)))
  const hero=box('panel between teacherHero',row(sticker(theme.pet,74),box('',h(r.title),row(...steps.map((k,i)=>e('span',r.state===k?'current':'',i+1+' '+['쓰기','확인','공개'][i]))))),row(r.state!=='write'&&btn('다시 쓰기',()=>change('write')),r.state==='open'&&btn('공개 멈추기',()=>change('closed')),next))
- const late=r.state==='closed'&&r.due&&new Date(r.due)<=Date.now()&&box('panel late',p('마감 시간('+date(r.due,true)+')이 지나 편지 쓰기가 닫혔어요. 학생이 더 써야 하면 다시 쓰기를 눌러 주세요. 마감은 저절로 비워져요.'))
+ const late=r.state==='closed'&&r.due&&new Date(r.due)<=Date.now()?box('panel late',p('마감 시간('+date(r.due,true)+')이 지나 편지 쓰기가 닫혔어요. 학생이 더 써야 하면 다시 쓰기를 눌러 주세요. 마감은 저절로 비워져요.')):''
  const menu=box('row menu',tabs.map(x=>btn(x+(x==='확인하기'?' '+waiting.length:''),()=>x==='설정'?settings({home,user,data,reload:()=>reload('진행 상황')}):x==='받은 글'?reader(make(boss)):reload(x),x===tab?'active':'')))
  show(toolbar,hero,late,menu,tab===tabs[1]?review({data,people,reload,state}):tab===tabs[2]?friends(teacherCtx):tab===tabs[4]?prints():progress(),r.state==='open'?until(r):'')
  if(tab==='확인하기')main.querySelector('.queue').scrollIntoView({block:'start'})
