@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-21 · Claude · classtoday(js/guide·morning) · (선생님 요청) 학생 설명서의 아침 항목을 한 문장씩으로 줄이고, 설명서와 아침 체크인 안내에서 상담 내용을 뺌(상담 메모 기능과 개인정보 안내는 그대로) · 이 커밋
 - 2026-12-21 · Claude · classtoday(app.css, js/checkin·guide) · (선생님 요청) 학생 아침 카드에 등교 완료를 누를 수 있는 때를 한 줄로 안내(6시 전·종례 뒤·쉬는 날). 사용 안내의 선생님용은 선생님 계정에만 표시, 학생과 로그인하지 않은 사람은 학생용만 · 서버 변경 없음 · 이 커밋
 - 2026-12-21 · Claude · teacher(layout.js v2, supabase_layouts.sql) · (선생님 요청) 누구나 읽는 배치 표(mv_layouts)에 저장한 교사의 이메일이 남던 것 고침: 화면에서 보내지 않고, 서버 트리거가 updated_by를 비움. 이미 있던 값도 지움(SQL 실행 완료, 배치 내용은 그대로) · 이 커밋
 - 2026-12-21 · Codex(디자인 CSS·그림, gpt-6.3-astra) + Claude(고르기·저장·검사·수정) · app v67(새 design.js, designs/, supabase_design.sql, guide.html 화면 디자인 장), teacher/supabase_layouts.sql · (선생님 요청) 화면 디자인 6가지(글라스·벤토 미니멀·팝 스티커·말랑 클레이·여행 다이어리·미드나이트)를 테마로 추가. 겉모습 CSS만 바꾸고 기본은 지금 디자인 그대로. 학생은 🎨 디자인(기기에 저장), 교사는 설정 → 기본 화면 디자인(mv_layouts "passport-theme", SQL 실행 완료). 새 화면 요소를 만들면 7가지 디자인에서 모두 확인 · 이 커밋

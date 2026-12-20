@@ -6,10 +6,10 @@ import {
 import { levels, picture, moodName } from './checkin.js'
 
 const panel = (...x) => box('panel', ...x)
-const advisory = '상담 참고용 · 공식 출결 아님'
+const advisory = '참고용 · 공식 출결 아님'
 const NOTICE = `[아침 체크인 안내]
-등교 완료를 누른 시각과 원하는 학생이 고른 마음 날씨(다섯 단계)를 기록해요. 마음 날씨는 남기지 않아도 괜찮아요.
-담임과 공동 담임 선생님만 상담에 참고해요. 공식 출결이나 성적에 쓰지 않아요. 친구 화면과 전자칠판에는 나오지 않아요.
+교실 문을 들어오면 등교 완료 버튼을 누르고, 지금의 기분을 골라 주세요. 기분은 고르지 않아도 괜찮아요.
+누른 시각과 고른 기분은 담임과 공동 담임 선생님만 보고, 학교생활을 돕는 데만 써요. 공식 출결이나 성적에 쓰지 않아요. 친구 화면과 전자칠판에는 나오지 않아요.
 학년이 끝나는 2월 말에 기록을 지워요. 그 전에도 학생이나 보호자가 요청하면 지워요.`
 const yearStart = () => (+today().slice(0, 4) - (today().slice(5, 7) < '03' ? 1 : 0)) + '-03-01'
 const short = d => +d.slice(5, 7) + '/' + +d.slice(8)
@@ -164,7 +164,7 @@ function intro(c, owner, go) {
   return panel(
     box('between', title('아침 체크인', 'sun'), small(advisory)),
     box('sampleSky', levels.map(k => picture(k, moodName(k)))),
-    '학생이 등교 완료를 누르면 시각이 남고, 원하면 다섯 가지 마음 날씨 중 하나를 골라요. 상담과 생활 지도에 참고해요.',
+    '학생이 교실 문을 들어오며 등교 완료를 누르면 시각이 남아요. 지금의 기분도 다섯 가지 마음 날씨 중에서 고를 수 있어요.',
     h(
       'ul',
       'plain',
