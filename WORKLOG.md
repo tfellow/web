@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-20 · Claude · app·basic·boost·brainup·grammar·history·level·me·metro·quiz·reading2/app·sentence·speaking·steps·teacher·wordarcade(index.html), puzzle(build.js·dist 새로), AGENTS·TEAM · (선생님 요청) 느린 인터넷에서 앱 화면이 늦게 뜨던 것 개선: 스크립트에 defer, 글꼴이 화면을 막지 않게, 퍼즐 파일 묶기. 앱 내용·로그인 코드는 그대로 · 이 커밋
 - 2026-12-20 · Claude · rolling(teacher.js, app.js v4) · 선생님 화면 제목 아래에 "false" 글자가 보이던 것 고침 · 이 커밋
 - 2026-12-20 · Claude · rolling(app.js v3, editor.js, art.js) · (선생님 요청) 한 사람이 받는 편지가 모두 같은 편지지이던 것 고침: 처음 편지지를 쓰는 사람과 받는 사람 번호로 정해 골고루 다르게, 편지지 오른쪽 위 장식은 보는 사람의 테마가 아니라 편지지를 따름. 사용 안내 갱신 · 이 커밋
 - 2026-12-20 · Claude · rolling(app.js·style.css v2) · (선생님 요청) 마감 시간이 지나면 학생 화면이 "확인 중"으로만 보이던 것 고침: 지난 시간은 저장을 막고, 1시간 안이면 묻고, 남은 시간과 마감 비우기 표시, 닫힌 까닭을 선생님·학생 화면에 안내. 사용 안내 갱신 · 이 커밋

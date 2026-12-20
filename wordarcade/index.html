@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MY Word Arcade · 교과서 단어 게임</title>
 <link rel="icon" href="../assets/myeverse/logo.svg">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="style.css?v=3">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -30,9 +30,9 @@
 <main id="main"><div class="card center muted">불러오는 중…</div></main>
 <div id="overlay" class="overlay hidden"></div>
 <div id="toast" class="toast hidden"></div>
-<script src="core.js?v=2"></script>
-<script src="games.js?v=4"></script>
-<script src="teacher.js?v=1"></script>
+<script src="core.js?v=2" defer></script>
+<script src="games.js?v=4" defer></script>
+<script src="teacher.js?v=1" defer></script>
 <script src="../assets/my-apps.js?v=26" defer data-hide-hash="^#/(play|review/play)"></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
