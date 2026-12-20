@@ -636,6 +636,7 @@ a.mealLink {
 .welcome .tori { width: 78px }
 .arrivalDone { color: var(--green); font-size: 1.1rem }
 .arrivalDone .tori { width: 50px }
+.arriveNote { flex: 1; min-width: 0; color: var(--green); font-size: .98rem; font-weight: 600; word-break: keep-all }
 .hop { position: relative; animation: ciHop .56s ease-out }
 .hop::before, .hop::after { content: '✦'; color: #cc8116; position: absolute; animation: ciSpark .8s both }
 .hop::before { left: -7px }

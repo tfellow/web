@@ -1,6 +1,6 @@
 import { student } from './api.js'
 import { label } from './engine.js'
-import { h, box, small, btn, modal, toast, today } from './ui.js'
+import { h, box, small, btn, modal, toast, today, time } from './ui.js'
 
 export const levels = [5, 4, 3, 2, 1]
 const weather = [
@@ -34,7 +34,7 @@ export function checkinCard(id) {
     try {
       const next = await student.checkin(id)
       if (v !== version) return
-      if (!next?.on || !next.open.mood) return hide()
+      if (!next?.on) return hide()
       // 같은 상태면 1분 갱신 중에도 열린 선택과 키보드 초점을 유지해요.
       if (JSON.stringify(data) === JSON.stringify(next)) return
       if (data?.today.mood !== next.today.mood) editing = false
@@ -52,7 +52,7 @@ export function checkinCard(id) {
     if (!arriving) root.querySelector('.moodGrid').hidden = true
     try {
       data = await (arriving ? student.arrive(id) : student.mood(id, value))
-      if (!data?.on || !data.open.mood) return hide()
+      if (!data?.on) return hide()
       editing = !data.today.mood
       draw(arriving, keyboard)
     } catch (e) {
@@ -82,7 +82,11 @@ export function checkinCard(id) {
     const top = t.at
       ? box('arrivalDone', box(hop ? 'hop' : '', bird('arrival')),
           box('', h('b', '', t.at + ' 등교 완료'), t.fixed && box('', small('선생님이 고친 시각'))))
-      : open.arrive && btn('등교 완료', e => save(true, null, !e.detail), 'primary arrive', 'check')
+      : open.arrive ? btn('등교 완료', e => save(true, null, !e.detail), 'primary arrive', 'check')
+      // 버튼이 없는 때에는 언제 누를 수 있는지 알려요.
+      : box('arriveNote', !open.mood ? '등교 완료는 등교하는 날 아침 6시부터 누를 수 있어요.'
+        : time() < '06:00' ? '등교 완료는 아침 6시부터 누를 수 있어요.'
+        : '등교 완료는 아침 6시부터 종례 전까지 누를 수 있어요.')
     const change = btn(t.mood ? '고치기' : '마음 날씨만 남기기', e => {
       editing = true
       draw(false, !e.detail)
@@ -90,15 +94,16 @@ export function checkinCard(id) {
     const question = h('b', 'question', '오늘 마음 날씨는?')
     const privacy = small('담임 선생님만 봐요')
     const card = box('panel morningCard')
-    if (show) {
+    if (!open.mood) {
+      card.append(box('between', top, mine))
+    } else if (show) {
       const choices = levels.map(k => {
         const b = btn('', e => save(false, k === t.mood ? null : k, !e.detail), 'moodPick')
         b.append(picture(k), h('b', '', moodName(k)), small(weather[k][1]))
         b.setAttribute('aria-pressed', String(k === t.mood))
         return b
       })
-      card.append(box('between', top || question, mine))
-      card.append(top ? box('between', question, privacy) : privacy)
+      card.append(box('between', top, mine), box('between', question, privacy))
       card.append(box('moodGrid', choices))
       if (t.mood) card.append(box('between', small('같은 그림을 다시 누르면 지워져요'),
         btn('접기', e => { editing = false; draw(false, !e.detail) }, 'ciLink')))
@@ -110,7 +115,7 @@ export function checkinCard(id) {
     }
     root.hidden = false
     root.replaceChildren(card)
-    if (focus) (card.querySelector('.moodPick[aria-pressed=true]') || card.querySelector('.moodPick') || change).focus()
+    if (focus) (card.querySelector('.moodPick[aria-pressed=true]') || card.querySelector('.moodPick') || card.querySelector('button')).focus()
   }
   return { root, load, show(on) {
     root.classList.toggle('off', !on)

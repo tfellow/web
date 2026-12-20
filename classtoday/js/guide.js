@@ -1,4 +1,5 @@
 import { main, h, box, btn, title, link, row, art, small } from './ui.js'
+import { auth } from './api.js'
 const teacher = [
   [
     '처음 시작할 때',
@@ -60,7 +61,7 @@ const student = [
   ],
   [
     '아침에 등교 완료를 눌러요',
-    '교실에 들어와서 등교 완료를 눌러요. 시각은 자동으로 남아요. 잘못 눌렀거나 깜빡했으면 선생님께 말씀드려요. 이 카드는 선생님이 켠 반에만 나와요.',
+    '교실에 들어와서 등교 완료를 눌러요. 등교하는 날 아침 6시부터 종례 전까지 누를 수 있어요. 시각은 자동으로 남아요. 잘못 눌렀거나 깜빡했으면 선생님께 말씀드려요. 이 카드는 선생님이 켠 반에만 나와요.',
   ],
   [
     '마음 날씨를 남겨요',
@@ -99,23 +100,34 @@ const student = [
     '학생 화면을 열어요. 안드로이드 Chrome에서는 오른쪽 위 메뉴에서 홈 화면에 추가를 눌러요. iPhone Safari에서는 공유 > 홈 화면에 추가를 골라요.',
   ],
 ]
+// 선생님용은 선생님 계정으로 로그인했을 때만 보여요. 학생과 로그인하지 않은 사람에게는 학생용만 나와요.
+const STAFF = ['teacher', 'admin']
+let role = ''
 function view(s) {
+  const staff = STAFF.includes(role)
+  if (!staff) s = true
   main.replaceChildren(
     box(
       'stack',
-      row(link('학생 화면', 'index.html'), link('선생님 화면', 'teacher.html')),
+      row(link('학생 화면', 'index.html'), staff && link('선생님 화면', 'teacher.html')),
       h('h1', '', '우리 반 오늘 사용 안내'),
-      box(
+      staff && box(
         'studentNav',
         btn('선생님용', () => view(false), s ? '' : 'active'),
         btn('학생용', () => view(true), s ? 'active' : ''),
       ),
       art(s ? 5 : 1),
       ...(s ? student : teacher).map(([k, v]) => box('panel', title(k), v)),
+      !role && h('small', '', '선생님용 안내는 선생님 화면에서 학교 계정으로 로그인한 뒤 볼 수 있어요. ', link('선생님 화면', 'teacher.html')),
       small(
         '날씨와 미세먼지 자료는 Open-Meteo와 CAMS에서 받아요. 영어 한 줄은 MYeVerse 오늘의 영어에서 가져와요.',
       ),
     ),
   )
 }
+// 로그인 확인이 늦어지면 학생용을 먼저 보여 줘요.
+const slow = setTimeout(() => view(true), 1500)
+const me = await auth.me().catch(() => null)
+clearTimeout(slow)
+role = me?.role || ''
 view(location.hash === '#student')
