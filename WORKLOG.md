@@ -20,6 +20,8 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-21 · Claude · classtoday(js/engine·teacher·guide) · (선생님 요청) 생일을 "무지개 0101"처럼 이름과 월일 네 자리로 한꺼번에 붙여넣기. 미리보기에서 명단에 없는 이름·같은 이름·잘못된 날짜를 알려 줌. 생일은 서버에만 저장하고 저장소에는 없음 · 서버 변경 없음 · 이 커밋
+- 2026-12-21 · Claude · wordrush(supabase-client.js v4, app.js v5, supabase_wr.sql) · (선생님 요청) 로그인한 학생도 읽는 표에 교사의 이메일이 남던 것 고침: 외부 계정 허용 설정(wr_settings)과 커스텀 단어장(wr_custom_sets) 모두 화면에서 이메일을 보내지 않음. wr_settings는 서버 트리거로도 비움(SQL 실행 완료). wr_custom_sets의 서버 규칙과 예전 값은 아직 그대로 · 담당 Antigravity는 고치기 전에 pull · 이 커밋
 - 2026-12-21 · Claude · classtoday(js/guide·morning) · (선생님 요청) 학생 설명서의 아침 항목을 한 문장씩으로 줄이고, 설명서와 아침 체크인 안내에서 상담 내용을 뺌(상담 메모 기능과 개인정보 안내는 그대로) · 이 커밋
 - 2026-12-21 · Claude · classtoday(app.css, js/checkin·guide) · (선생님 요청) 학생 아침 카드에 등교 완료를 누를 수 있는 때를 한 줄로 안내(6시 전·종례 뒤·쉬는 날). 사용 안내의 선생님용은 선생님 계정에만 표시, 학생과 로그인하지 않은 사람은 학생용만 · 서버 변경 없음 · 이 커밋
 - 2026-12-21 · Claude · teacher(layout.js v2, supabase_layouts.sql) · (선생님 요청) 누구나 읽는 배치 표(mv_layouts)에 저장한 교사의 이메일이 남던 것 고침: 화면에서 보내지 않고, 서버 트리거가 updated_by를 비움. 이미 있던 값도 지움(SQL 실행 완료, 배치 내용은 그대로) · 이 커밋

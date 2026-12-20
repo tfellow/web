@@ -34,6 +34,20 @@ create policy wr_settings_admin_write on public.wr_settings
   using (public.is_admin())
   with check (public.is_admin());
 
+-- 로그인한 학생도 읽는 표라서 바꾼 교사의 이메일은 남기지 않아요 (예전 화면이 보내도 서버에서 비워요)
+create or replace function public.wr_settings_no_email() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  new.updated_by := null;
+  return new;
+end $$;
+revoke all on function public.wr_settings_no_email() from public, anon, authenticated;
+
+create or replace trigger wr_settings_no_email before insert or update on public.wr_settings
+  for each row execute function public.wr_settings_no_email();
+
+update public.wr_settings set updated_by = null where updated_by is not null;
+
 -- Helper: check if current authenticated user is allowed to use MY Word Rush
 create or replace function public.wr_can_use()
 returns boolean

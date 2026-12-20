@@ -1025,7 +1025,7 @@
       byId("btn-toggle-external").addEventListener("click", async () => {
         try {
           const next = !state.auth.allowExternal;
-          await global.MY_SB.setAllowExternal(next, state.auth.email);
+          await global.MY_SB.setAllowExternal(next);
           state.auth.allowExternal = next;
           showToast(next ? "외부 구글 계정 허용을 켰습니다." : "학교 계정(@smy.ms.kr) 전용으로 잠갔습니다.");
           render();
@@ -1092,7 +1092,6 @@
             grade: imported[0].grade || 3,
             lesson: imported[0].lesson || 1,
             items: imported,
-            createdBy: state.auth.email,
           });
           showToast(`"${title}" (${imported.length}단어) DB 저장 완료!`);
           await loadTeacherData();

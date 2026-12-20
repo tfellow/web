@@ -209,13 +209,13 @@ const api = {
   },
 
   // --- Teacher Admin APIs ---
-  async setAllowExternal(allow, adminEmail) {
+  // 로그인한 학생도 읽는 표라서 바꾼 사람의 이메일은 보내지 않아요
+  async setAllowExternal(allow) {
     const { error } = await sb
       .from("wr_settings")
       .upsert({
         id: 1,
         allow_external: Boolean(allow),
-        updated_by: adminEmail,
         updated_at: new Date().toISOString(),
       });
     if (error) throw error;
@@ -250,14 +250,14 @@ const api = {
     return data || [];
   },
 
-  async saveCustomSet({ id, title, grade, lesson, items, createdBy }) {
+  async saveCustomSet({ id, title, grade, lesson, items }) {
     const { error } = await sb.from("wr_custom_sets").upsert({
       id,
       title,
       grade: Number(grade) || 3,
       lesson: Number(lesson) || 1,
       items,
-      created_by: createdBy,
+      created_by: "", // 학생도 읽는 표라서 이메일을 남기지 않아요
       updated_at: new Date().toISOString(),
     });
     if (error) throw error;
