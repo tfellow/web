@@ -1,5 +1,5 @@
 import { teacher as api, admin } from './api.js'
-import { add, week, label, seoul, parseRoster, minutes, stamp } from './engine.js'
+import { add, week, label, seoul, parseRoster, parseBirthdays, monthDay, minutes, stamp } from './engine.js'
 import {
   main,
   h,
@@ -833,11 +833,34 @@ async function settings() {
     )
   }
   const birth = people.map((m) => {
-    const v = input('text', m.birth, 'MM-DD')
-    v.maxLength = 5
-    v.oninput = () => (m.birth = v.value)
+    const v = input('text', m.birth.replace('-', ''), '0101')
+    v.maxLength = 8
+    v.oninput = () => (m.birth = v.value.trim())
     return field(m.name, v)
   })
+  const births = area('', '무지개 0101\n토리 1225')
+  births.setAttribute('aria-label', '생일 붙여넣기')
+  function previewBirthdays() {
+    const { rows, errors } = parseBirthdays(births.value, people)
+    const day = (s) => s.replace('-', '월 ') + '일'
+    const dialog = modal('생일 미리보기 · ' + rows.length + '명',
+      errors.length > 0 && box('stack tight hot', errors.map((s) => txt(s))),
+      rows.length ? h('table', 'roster',
+        h('thead', '', h('tr', '', ['번호', '이름', '생일'].map((s) => h('th', '', s)))),
+        h('tbody', '', rows.map((x) => h('tr', '',
+          h('td', '', x.person.number), h('td', '', x.person.name), h('td', '', day(x.birth))))),
+      ) : small('입력한 생일이 없어요.'),
+      errors.length || !rows.length
+        ? primary('다시 입력하기', () => { dialog.close(); births.focus() })
+        : primary('생일 저장', async () => {
+            const saved = await members()
+            await api.setMembers(id, saved.map((m) => ({ ...m, birth: rows.find((x) => x.person.id === m.id)?.birth ?? m.birth })))
+            dialog.close()
+            await go(6)
+            toast('생일 ' + rows.length + '명을 저장했어요')
+          }),
+    )
+  }
   const url = input('password', '', 'https://…'),
     partners = area(c.partners.join('\n')),
     email = input('email')
@@ -882,9 +905,15 @@ async function settings() {
           'details',
           '',
           h('summary', '', '생일 · 월과 일만 입력해요'),
+          small('한 줄에 한 명씩 이름과 월일 네 자리를 붙여 넣어요. 태어난 해는 쓰지 않아요. 적지 않은 학생의 생일은 그대로예요.'),
+          births,
+          primary('생일 미리보기', previewBirthdays),
+          small('한 명씩 고치거나 지울 때는 아래 칸을 써요.'),
           box('settingsGrid', birth),
-          btn('생일 저장', async () => {
-            await api.setMembers(id, people)
+          btn('고친 생일 저장', async () => {
+            const wrong = people.find((m) => m.birth && !monthDay(m.birth))
+            if (wrong) return toast(wrong.name + ' 학생의 생일을 0101처럼 네 자리로 써 주세요')
+            await api.setMembers(id, people.map((m) => ({ ...m, birth: m.birth && monthDay(m.birth) })))
             toast('저장했어요')
           }),
         ),

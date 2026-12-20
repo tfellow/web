@@ -98,6 +98,34 @@ export function parseRoster(text) {
   })
   return { rows, errors }
 }
+// 생일은 월과 일만 받아요: 0101, 01-01, 1/1, 1월 1일 → 01-01
+export function monthDay(s) {
+  const m = /^(\d{2})(\d{2})$/.exec(s) || /^(\d{1,2})\s*(?:[-/.]|월)\s*(\d{1,2})\s*[일.]?$/.exec(s)
+  if (!m) return ''
+  const [a, b] = [+m[1], +m[2]]
+  return a >= 1 && a <= 12 && b >= 1 && b <= new Date(Date.UTC(2024, a, 0)).getUTCDate()
+    ? String(a).padStart(2, '0') + '-' + String(b).padStart(2, '0') : ''
+}
+// 한 줄에 "무지개 0101". 이름이 같은 학생이 있으면 "3 무지개 0101"처럼 번호도 써요.
+export function parseBirthdays(text, people) {
+  const rows = [], errors = [], used = new Set()
+  text.split(/\r\n?|\n/).forEach((line, index) => {
+    line = line.trim()
+    if (!line || /^(번호[\s,]*)?(이름|성명)[\s,]*(생일|생년월일|월일)?$/.test(line)) return
+    const error = (reason) => errors.push(index + 1 + '번째 줄: ' + reason)
+    const m = /^(?:(\d{1,3})[\s,.]+)?(\D*[^\d\s,])[\s,]*(\d.*)$/.exec(line)
+    if (!m) return error('이름과 월일 네 자리를 써 주세요 (예: 무지개 0101)')
+    const key = (s) => s.replace(/\s+/g, '').normalize('NFC'), birth = monthDay(m[3].trim())
+    if (!birth) return error(m[2] + ' · 생일은 월일 네 자리만 써 주세요 (예: 0101)')
+    const found = people.filter((p) => key(p.name) === key(m[2]) && (!m[1] || p.number === +m[1]))
+    if (!found.length) return error((m[1] ? m[1] + '번 ' : '') + m[2] + ' 학생이 명단에 없어요')
+    if (found.length > 1) return error(m[2] + ' 학생이 ' + found.length + '명이에요. 앞에 번호도 써 주세요 (예: ' + found[0].number + ' ' + m[2] + ' 0101)')
+    if (used.has(found[0].id)) return error(m[2] + ' 학생이 두 번 나와요')
+    used.add(found[0].id)
+    rows.push({ person: found[0], birth })
+  })
+  return { rows, errors }
+}
 export function current(day, t) {
   const list = day.bell.periods.filter((p) => day.timetable.some((x) => x.period === p.n))
   const active = list.find((p) => t >= p.start && t < p.end),
