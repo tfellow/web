@@ -471,6 +471,8 @@ button.rt:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(23,73
   @page { size: A4 landscape; margin: 12mm; }
   body.cert-open > *:not(.cert-ov) { display: none !important; }
   body.cert-open { background: #fff !important; }
+  html:has(body.cert-open) { background: #fff !important; color-scheme: light !important; }
+  body.cert-open::before, body.cert-open::after { display: none !important; }
   .cert-ov { position: static; background: none; padding: 0; display: block; }
   .cert-tools { display: none; }
   .cert-wrap { max-width: none; }
@@ -504,3 +506,32 @@ button.rt:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(23,73
 .theme-tile .tbadge { position: absolute; top: 4px; right: 6px; font-style: normal; font-size: .9rem; }
 .dyk { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--gold-soft); border: 1px dashed var(--gold); }
 .dyk > b { display: block; color: var(--navy); margin-bottom: 4px; }
+
+/* v78: 화면 디자인 고르기 (design.js). 색은 변수로만 써서 어느 디자인에서도 맞아요 */
+.dz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 12px 0 16px; }
+.dz { appearance: none; position: relative; display: block; padding: 6px 6px 10px; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.dz img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 9px; margin-bottom: 7px; }
+.dz b, .dz small { display: block; padding: 0 5px; line-height: 1.4; }
+.dz small { color: var(--muted); font-size: .8rem; }
+.dz.on { border-color: var(--navy); box-shadow: 0 0 0 2px var(--navy); }
+.dz:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
+.dz-tag { position: absolute; top: 12px; right: 12px; padding: 2px 9px; border-radius: 999px; background: #17203a; color: #fff; font-size: .74rem; font-weight: 800; font-style: normal; }
+.dz-tag:empty, .dz-foot [hidden] { display: none; }
+.dz-foot { display: flex; gap: 8px; flex-wrap: wrap; }
+#ttabs { display: flex; flex-wrap: wrap; }
+#ttabs button { flex: 0 0 auto; padding-inline: 13px; font-size: .88rem; }
+@media (max-width: 640px) {
+  .dz-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .dz small { display: none; }
+  .dz { padding-bottom: 7px; }
+  .dz img { aspect-ratio: 2 / 1; object-position: top; margin-bottom: 4px; }
+  html #who .whobtn:has(#designbtn) { display: grid; grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html #who .whobtn:has(#goteacher) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #who .whobtn:has(#goteacher) > * { grid-column: span 2; }
+  #who .whobtn:has(#goteacher) > #goteacher, #who .whobtn:has(#goteacher) > #signout { grid-column: span 3; }
+  #who .whobtn a.btn { justify-content: center; text-align: center; }
+}
+
+/* 함께 쓰는 디자인 속 독서 여권 글자를 지식 여권 글자로 */
+html[data-design="bento"] body :is(.passport, .login)::after { content: "P<MY<<KNOWLEDGE<PASSPORT<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<"; }
+html[data-design="journal"] body .passport::after, html[data-design="journal"] body .login::before { background-image: url("designs/journal/mrz.svg"); }

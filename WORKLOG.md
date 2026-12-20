@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-21 · Claude · reading2/app v78(새 design.js, designs/ 미리 보기 그림, guide.html 화면 디자인 장), app/supabase_design.sql, teacher/supabase_layouts.sql · (선생님 요청) MY Knowledge Passport에도 독서 여권과 같은 화면 디자인 6가지를 테마로 추가. CSS는 app/designs/ 를 함께 써서, 그 파일을 고치면 두 앱의 버전을 모두 올려야 함. 학생 선택은 앱마다 따로 저장, 교사 기본값은 mv_layouts "knowledge-theme"(SQL 실행 완료) · 이 커밋
 - 2026-12-21 · Claude · classtoday(js/engine·teacher·guide) · (선생님 요청) 생일을 "무지개 0101"처럼 이름과 월일 네 자리로 한꺼번에 붙여넣기. 미리보기에서 명단에 없는 이름·같은 이름·잘못된 날짜를 알려 줌. 생일은 서버에만 저장하고 저장소에는 없음 · 서버 변경 없음 · 이 커밋
 - 2026-12-21 · Claude · wordrush(supabase-client.js v4, app.js v5, supabase_wr.sql) · (선생님 요청) 로그인한 학생도 읽는 표에 교사의 이메일이 남던 것 고침: 외부 계정 허용 설정(wr_settings)과 커스텀 단어장(wr_custom_sets) 모두 화면에서 이메일을 보내지 않음. wr_settings는 서버 트리거로도 비움(SQL 실행 완료). wr_custom_sets의 서버 규칙과 예전 값은 아직 그대로 · 담당 Antigravity는 고치기 전에 pull · 이 커밋
 - 2026-12-21 · Claude · classtoday(js/guide·morning) · (선생님 요청) 학생 설명서의 아침 항목을 한 문장씩으로 줄이고, 설명서와 아침 체크인 안내에서 상담 내용을 뺌(상담 메모 기능과 개인정보 안내는 그대로) · 이 커밋

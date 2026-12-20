@@ -22,12 +22,14 @@ var V = new URL(self.location.href).searchParams.get("v") || "0";
 var APP_CACHE = "mkp-app-" + V;
 var CDN_CACHE = "mkp-cdn-1";
 var SCOPE = self.registration.scope; // 예: https://tfellow.github.io/web/reading2/app/
+var DESIGNS = new URL("../../app/designs/", SCOPE).href; // 독서 여권과 함께 쓰는 화면 디자인
 var CDN_HOSTS = ["cdn.jsdelivr.net"]; // flagcdn 국기 그림은 브라우저 기본 캐시에 맡겨요(opaque 응답은 저장 공간을 많이 차지해요)
 var SHELL = [
   "./",
   "style.css?v=" + V,
   "books.js?v=" + V,
   "themes.js?v=" + V,
+  "design.js?v=" + V,
   "app.js?v=" + V,
   "emblem.png",
   "icon-192.png",
@@ -110,7 +112,7 @@ self.addEventListener("fetch", function (event) {
   var url = new URL(req.url);
 
   if (url.origin === self.location.origin) {
-    if (url.href.indexOf(SCOPE) !== 0) return; // /web/reading2/app/ 밖(다른 앱)은 건드리지 않아요
+    if (url.href.indexOf(SCOPE) !== 0 && url.href.indexOf(DESIGNS) !== 0) return; // /web/reading2/app/ 밖(다른 앱)은 건드리지 않아요
     if (req.mode === "navigate") { event.respondWith(networkFirst(req)); return; }
     if (url.searchParams.has("v")) { event.respondWith(cacheFirst(APP_CACHE, req)); return; }
     if (url.pathname.endsWith("sw.js")) return;

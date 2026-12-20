@@ -3,6 +3,7 @@
  *  - 학생이 고른 디자인은 이 기기에 저장해요 (localStorage myrp_design).
  *  - 고르지 않았으면 선생님이 정한 기본 디자인을 써요 (Supabase mv_layouts 'passport-theme', myrp_design_default 에 기억).
  *  - 첫 화면이 깜빡이지 않게 index.html 맨 위의 짧은 코드가 먼저 CSS를 불러와요. 디자인을 더하면 그쪽 목록도 같이 고쳐요.
+ *  - designs/ 의 CSS는 MY Knowledge Passport(reading2/app)도 함께 써요. 고치면 두 앱의 버전 번호를 모두 올려요.
  */
 (function () {
   "use strict";
