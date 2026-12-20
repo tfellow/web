@@ -28,3 +28,17 @@ create policy mv_layouts_update on public.mv_layouts for update to authenticated
 revoke all on public.mv_layouts from anon, authenticated;
 grant select on public.mv_layouts to anon, authenticated;
 grant insert, update on public.mv_layouts to authenticated;
+
+-- 누구나 읽는 표라서 저장한 사람의 이메일은 남기지 않아요 (예전 화면이 보내도 서버에서 비워요)
+create or replace function public.mv_layouts_no_email() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  new.updated_by := null;
+  return new;
+end $$;
+revoke all on function public.mv_layouts_no_email() from public, anon, authenticated;
+
+create or replace trigger mv_layouts_no_email before insert or update on public.mv_layouts
+  for each row execute function public.mv_layouts_no_email();
+
+update public.mv_layouts set updated_by = null where updated_by is not null;

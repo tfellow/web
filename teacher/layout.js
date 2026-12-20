@@ -26,17 +26,18 @@ function token() {
   return null;
 }
 async function fetchLayout(id) {
-  const r = await fetch(`${SB_URL}/rest/v1/mv_layouts?id=eq.${id}&select=data,updated_at,updated_by`, { headers: { apikey: SB_KEY }, cache: "no-store" });
+  const r = await fetch(`${SB_URL}/rest/v1/mv_layouts?id=eq.${id}&select=data,updated_at`, { headers: { apikey: SB_KEY }, cache: "no-store" });
   if (!r.ok) throw new Error(r.status === 404 ? "no-table" : "HTTP " + r.status);
   return (await r.json())[0] || null;
 }
+// 누구나 읽는 표라서 저장한 사람의 이메일은 보내지 않아요
 async function saveLayout(id, data) {
   const t = token();
   if (!t) throw new Error("login");
   const r = await fetch(`${SB_URL}/rest/v1/mv_layouts?on_conflict=id`, {
     method: "POST",
     headers: { apikey: SB_KEY, Authorization: "Bearer " + t.access_token, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
-    body: JSON.stringify({ id, data, updated_at: new Date().toISOString(), updated_by: t.user?.email || null }),
+    body: JSON.stringify({ id, data, updated_at: new Date().toISOString() }),
   });
   if (!r.ok) {
     const msg = await r.text().catch(() => "");
