@@ -53,7 +53,7 @@ async function student(id){
  const refresh=()=>student(id)
  const rank=x=>x.role==='student'?+(x.number<=me.number):2
  list.sort((a,b)=>Number(b.note?.state==='back')-Number(a.note?.state==='back')||rank(a)-rank(b))
- const ctx={list,room,name:me.name,email:user.email,self:me.id,theme:themeOf(me.theme||room.theme||({open:'cloud',closed:'snow',write:'picnic'}[room.state])),back:refresh}
+ const ctx={list,room,name:me.name,number:me.number,email:user.email,self:me.id,theme:themeOf(me.theme||room.theme||({open:'cloud',closed:'snow',write:'picnic'}[room.state])),back:refresh}
  const bar=box('between toolbar',btn('편지함',home,'','back'),btn('새로고침',refresh),e('span','state '+room.state,names[room.state]))
  if(room.state==='open'){
  ctx.notes=d.got||[];ctx.board=d.classGot;ctx.student=true;ctx.back=home
@@ -87,7 +87,7 @@ async function student(id){
 function guide(){
  show(heading('사용 안내','마음을 전하는 방법','학교 구글 계정으로 로그인해요. 참여 번호는 필요 없어요.'),
  box('panel guide',h('친구에게 편지 쓰기'),p('내 편지함에서 쓰는 중인 롤링페이퍼를 골라요. 내 번호 다음 친구부터 차례로 보여요. 우리 반에게 쓴 편지는 반 전체가 읽어요. 이름 공개 여부를 확인하고, 연락처나 외모 이야기는 적지 말아요.'),
- p('200자, 열 줄 안에서 써요. 자동 꾸미기를 누르거나 직접 편지지와 글씨를 골라요. 스티커를 붙인 뒤 끌어서 옮기고 버튼으로 돌려요. 손그림은 편지 위에 그려요. 멋진 점 배지도 두 개까지 붙일 수 있어요.'),
+ p('200자, 열 줄 안에서 써요. 처음에는 친구마다 다른 편지지가 나와요. 자동 꾸미기를 누르거나 직접 편지지와 글씨를 골라요. 받는 친구에게도 고른 편지지 그대로 보여요. 스티커를 붙인 뒤 끌어서 옮기고 버튼으로 돌려요. 손그림은 편지 위에 그려요. 멋진 점 배지도 두 개까지 붙일 수 있어요.'),
  p('저장하고 다음 친구를 누르면 선생님께 보내져요. 임시 글은 지금 기기에만 남고 로그아웃하면 사라져요. 돌려받은 편지는 이유를 보고 다시 써 주세요. 확인된 편지도 수정하면 다시 확인을 받아요.'),
  h('열어 보기와 간직하기'),p('공개하면 봉투를 눌러 열어요. 책은 옆으로 밀거나 방향키로 넘겨요. 받은 편지의 마음 보내기로 작은 하트를 전할 수 있어요. 공개 뒤 90일이 지나면 지워져요. 표시된 날짜 전에 간직하기에서 그림, 인쇄용 PDF, 인터넷 없이 열리는 책을 내 기기에 저장해요.'),
  h('선생님을 위한 순서'),p('① 새로 만들기에서 학년·반으로 명단을 불러오거나 번호와 이름, 이메일을 붙여 넣어요. 마감은 비워 두어도 돼요. 마감 시간이 지나면 편지 쓰기가 저절로 닫히고, 다시 쓰기를 누르면 열려요. 설정을 확인하고 학생 링크를 공유해요.'),

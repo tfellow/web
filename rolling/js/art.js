@@ -258,7 +258,7 @@ export function paint(el,n,theme=themes[0],selected=-1,scale=2,plain=false){
  c.globalCompositeOperation='source-over'
  }
  charm(c,n.teacher?30:themes[p].m,43,39,37,-11)
- charm(c,theme.m,304,37,22,12)
+ charm(c,themes[p].pet,304,37,22,12)   // 보는 사람의 테마가 아니라 편지지를 따른다. 받은 편지도 쓴 그대로 보인다.
  if(n.teacher){c.font='bold 13px sans-serif';c.fillStyle='#824427';c.fillText('선생님의 편지',67,49)}
  c.font=type;c.textBaseline='middle';c.fillStyle=inks[s.ink]
  lines.forEach((l,i)=>c.fillText(l,35,start+lh*(i+.47),270))

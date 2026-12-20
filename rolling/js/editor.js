@@ -26,11 +26,16 @@ export function sent(ctx){
  }
  return box('',h('내가 쓴 편지'),list.length?wall:p('아직 쓴 편지가 없어요.'))
 }
+// 처음 편지지: 쓰는 사람과 받는 사람의 번호를 함께 써서, 한 사람이 받는 편지도 한 사람이 쓰는 편지도 골고루 다르게 한다.
+function starter(w,r,theme){
+ const k=w*5+r*7
+ return {p:(theme.p+k)%24,font:(w+r*3)%8,ink:(w+r)%6,items:[[k%2?theme.m:(w+r*5)%12,868,841,51,10],[60+k%8,530,67,78,(k%3-1)*6]]}
+}
 const prompts=[['고마웠던 일','어려울 때 친구가 어떻게 도와줬나요?'],['함께한 추억','둘이 가장 크게 웃었던 순간은 언제인가요?'],['멋진 점','친구를 보며 나도 배우고 싶었던 점은 뭔가요?'],['내년 응원','친구가 내년에 꼭 해 봤으면 하는 일은 뭔가요?']]
 const bytes=s=>new TextEncoder().encode(JSON.stringify(s).replace(/[:,]/g,'$& ')).length
 function edit(ctx,f){
  const {room,theme,teacher,list}=ctx,k=key(ctx,f),base=f.note,draft=storage.read(k)
- const s=clean((draft||base)?.style,f.id,theme)
+ const s=clean((draft||base)?.style||starter(ctx.number||0,f.number||0,theme),f.id,theme)
  const n={body:(draft||base)?.body||'',style:s,from:teacher||room.showNames?ctx.name:null,teacher:!!teacher}
  const canvas=e('canvas'),preview=box('preview',canvas),area=e('textarea'),counter=e('small'),tray=box('tray'),tabs=box('row tabs'),tools=box('tools',tabs,tray)
  const warning=box('hint'),heading=f.role==='class'?'우리 반에게':f.name+(f.role==='teacher'?'께':'에게')
