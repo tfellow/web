@@ -1,4 +1,4 @@
-import { gate, db, $, $$, esc, toast, fmtSec, fmtDate, classOf, pickPerStudent, rankSort, tsNum, copyText, playUrl, modeBadge } from "./common.js?v=4";
+import { gate, db, $, $$, esc, toast, fmtSec, fmtDate, classOf, pickPerStudent, rankSort, tsNum, copyText, playUrl, modeBadge } from "./common.js?v=5";
 import { collection, query, where, onSnapshot, doc, getDoc, deleteDoc, updateDoc, serverTimestamp } from "./sb.js?v=4";
 import { tokenize, contextOf, norm, wordKey, isWordCorrect, fitsChunks, wordPrimary, wordStartOf, splitChunks } from "./core.js?v=4";
 

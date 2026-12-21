@@ -114,6 +114,7 @@ export function checkNickname(n) {
   if (n.length < 2 || n.length > 12) return "닉네임은 2~12글자로 입력하세요.";
   const low = n.toLowerCase().replace(/\s/g, "");
   if (BANNED.some(b => low.includes(b))) return "사용할 수 없는 단어가 들어 있습니다.";
+  if (/\d{5}/.test(low.replace(/[^가-힣a-z0-9]/g, ""))) return "닉네임에 학번 같은 긴 숫자는 넣을 수 없습니다.";
   return "";
 }
 export function profileComplete(p) {
@@ -206,6 +207,7 @@ export function profileForm(el, ctx, { cancelable = false } = {}) {
       if (realName.length < 2) return err("이름을 입력하세요.");
       const ne = checkNickname(nickname);
       if (ne) return err(ne);
+      if (nickname.replace(/[^가-힣a-zA-Z]/g, "").includes(realName.replace(/\s/g, ""))) return err("닉네임에 내 이름은 넣을 수 없습니다.");
       const data = { email: ctx.user.email, role: "student", studentNo, realName, nickname, updatedAt: serverTimestamp() };
       try {
         await setDoc(doc(db, "users", ctx.user.uid), data, { merge: true });
@@ -214,7 +216,7 @@ export function profileForm(el, ctx, { cancelable = false } = {}) {
         resolve(ctx.profile);
       } catch (e) {
         console.error(e);
-        err("저장하지 못했습니다: " + (e.code || e.message));
+        err("저장하지 못했습니다: " + (/[가-힣]/.test(e.message || "") ? e.message : e.code || e.message));
       }
     };
   });

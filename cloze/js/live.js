@@ -1,4 +1,4 @@
-import { gate, db, $, esc, fmtSec, classOf, pickPerStudent, rankSort, tsNum, playUrl } from "./common.js?v=4";
+import { gate, db, $, esc, fmtSec, classOf, pickPerStudent, rankSort, tsNum, playUrl } from "./common.js?v=5";
 import { collection, query, where, onSnapshot, doc, getDoc } from "./sb.js?v=4";
 
 const ctx = await gate({ teacherOnly: true, noHeader: true });

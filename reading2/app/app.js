@@ -484,7 +484,7 @@
     ov.className = "overlay";
     ov.innerHTML =
       '<div class="card"><h2>✏️ 닉네임 바꾸기</h2>' +
-      '<p class="muted">2~12글자로 원하는 이름을 정해 보세요. 순위표에 이 이름이 보여요. 이 닉네임은 <b>MY 앱에서 모두 함께</b> 써요. 부적절한 이름은 선생님이 바꿀 수 있어요.</p>' +
+      '<p class="muted">2~12글자로 원하는 이름을 정해 보세요. 순위표에 이 이름이 보여요. 이 닉네임은 <b>MY 앱에서 모두 함께</b> 써요. <b>이름과 학번은 넣을 수 없어요.</b> 부적절한 이름은 선생님이 바꿀 수 있어요.</p>' +
       '<input id="nickin" maxlength="12" value="' + esc((state.profile && state.profile.nickname) || "") + '">' +
       '<div class="err" id="nickerr"></div>' +
       '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="nicksave">저장</button><button class="btn ghost" id="nickrand">🎲 랜덤 이름</button><button class="btn ghost" id="nickcancel">취소</button></div></div>';

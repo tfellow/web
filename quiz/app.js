@@ -671,6 +671,41 @@ async function resumeSharedLogin() {
   } catch (e) {}
 }
 
+// 닉네임에 실명·학번을 쓰지 않아요 (2026-12-21, 선생님 결정). 쓸 수 있으면 '', 안 되면 까닭
+function nicknameProblem(nick, name) {
+  const n = String(nick || '');
+  const v = n.replace(/[^가-힣a-zA-Z0-9]/g, '');
+  const real = String(name || '').replace(/[^가-힣]/g, '');
+  if (/\d{5}/.test(v) || /\d\s*-\s*\d{1,2}\D{0,2}\d{1,2}/.test(n)) return '닉네임에 학번이나 반·번호는 넣을 수 없어요.';
+  if (real.length >= 2 && v.includes(real)) return '닉네임에 내 이름은 넣을 수 없어요. 다른 닉네임으로 정해 주세요.';
+  return '';
+}
+function randomQueenNickname() { return `퀸${1000 + Math.floor(Math.random() * 9000)}`; }
+
+// 실명·학번이 든 닉네임이면 MY 앱 공용 닉네임으로 바꿔요 (읽지 못하면 '퀸1234' 같은 이름)
+async function ensureSafeNickname(force) {
+  const me = state.currentUser;
+  if (!me || me.isAdmin || !(force || nicknameProblem(me.nickname, me.name))) return;
+  let nick = '';
+  try {
+    if (sbClient && sbClient.auth) {
+      const { data } = await sbClient.auth.getSession();
+      const user = data && data.session && data.session.user;
+      if (user && String(user.email).toLowerCase() === me.email) {
+        const r = await sbClient.from('profiles').select('nickname').eq('id', user.id).maybeSingle();
+        nick = safeText((r.data && r.data.nickname) || '');
+      }
+    }
+  } catch (e) {}
+  if (state.currentUser !== me && (!state.currentUser || state.currentUser.email !== me.email)) return;
+  if (!nick || nicknameProblem(nick, me.name)) nick = nicknameProblem(me.nickname, me.name) ? randomQueenNickname() : me.nickname;
+  if (nick === state.currentUser.nickname) return;
+  state.currentUser.nickname = nick;
+  saveUserState();
+  refreshAllUI();
+  if (state.gasUrl) postToGoogleSheets({ action: 'syncUser', user: state.currentUser });
+}
+
 function loginFromGoogleIdentity(payload) {
   const errEl = document.getElementById('googleLoginErrorMsg');
   const email = payload.email.toLowerCase().trim();
@@ -725,11 +760,12 @@ function loginFromGoogleIdentity(payload) {
     existingLocal.classId = autoClassId || existingLocal.classId;
     existingLocal.studentNo = autoStudentNo || existingLocal.studentNo;
     loginWithProfile(existingLocal, true);
+    ensureSafeNickname();
     return;
   }
 
   // 최초 로그인 학생: 학급과 번호, 실명이 자동으로 결정되므로 추천 닉네임과 함께 자동 시작 또는 확인창
-  const defaultNickname = `퀸_${autoClassId}_${autoStudentNo}번`;
+  const defaultNickname = randomQueenNickname();
   loginWithProfile({
     email,
     nickname: defaultNickname,
@@ -739,6 +775,7 @@ function loginFromGoogleIdentity(payload) {
     isAdmin: false,
     profileConfirmed: true
   }, true);
+  ensureSafeNickname(true);
 }
 function showProfileSetupStep({ email, classId, studentNo, nickname, name, canCancel }) {
   const overlay = document.getElementById('loginOverlay');
@@ -806,9 +843,18 @@ function handleProfileSaveSubmit(event) {
 
   const isTeacherAdmin = isTeacherEmail(emailRaw) || (state.currentUser && state.currentUser.isAdmin);
 
+  if (!isTeacherAdmin) {
+    const problem = nicknameProblem(nickname, name);
+    if (problem) {
+      showToast(problem);
+      document.getElementById('loginNickname').focus();
+      return;
+    }
+  }
+
   loginWithProfile({
     email: emailRaw,
-    nickname: nickname || name || '개나리퀸',
+    nickname: nickname || (isTeacherAdmin && name) || '개나리퀸',
     name: name || '김하늘',
     classId: classId || '1-1',
     studentNo: Number(studentNo) || 1,
@@ -948,6 +994,8 @@ function formatStudentDisplayName(studentObj, forceTeacherView = false) {
   if (isTeacher) {
     return `${nick} (${real})`;
   }
+  // 예전 닉네임에 반·번호나 학번이 남아 있으면 친구들에게는 가려요
+  if (nicknameProblem(nick, '')) return '익명퀸';
   return nick;
 }
 
@@ -3529,6 +3577,7 @@ async function syncWithGoogleSheets(showNotification = true) {
           }
         });
         saveUserState();
+        ensureSafeNickname();
       }
       if (data.questions && Array.isArray(data.questions) && data.questions.length > 0) {
         data.questions.forEach(rawQ => {

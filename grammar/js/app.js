@@ -567,7 +567,7 @@
   function openProfile(first) {
     var m = S.me;
     var ov = MG.modal("<h2>" + (first ? "👋 반가워요! 처음 설정을 해 볼까요?" : "✏️ 내 정보 바꾸기") + "</h2>" +
-      '<p class="small muted">닉네임은 순위표에 보이는 이름이고, <b>MY 앱에서 모두 함께</b> 써요. 실명은 선생님만 볼 수 있어요.</p>' +
+      '<p class="small muted">닉네임은 순위표에 보이는 이름이고, <b>MY 앱에서 모두 함께</b> 써요. 실명은 선생님만 볼 수 있어요. 닉네임에 이름과 학번은 넣을 수 없어요.</p>' +
       '<label for="pn">닉네임 (2~12글자)</label><div class="row gap"><input id="pn" maxlength="12" value="' + esc(m.nickname || "") + '"><button class="btn" id="rnd" title="랜덤">🎲</button></div>' +
       '<div class="grid g3 mt" style="grid-template-columns:repeat(3,1fr)"><div><label for="pg">학년</label><select id="pg"><option value="">-</option>' + [1, 2, 3].map(function (g) { return "<option" + (m.grade === g ? " selected" : "") + ">" + g + "</option>"; }).join("") + "</select></div>" +
       '<div><label for="pc">반</label><input id="pc" type="number" inputmode="numeric" min="1" max="20" value="' + (m.class_no || "") + '"></div>' +

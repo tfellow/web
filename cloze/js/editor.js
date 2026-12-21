@@ -1,4 +1,4 @@
-import { gate, db, $, $$, esc, toast, copyText, playUrl, uniqueCode, toDate, toLocalInput } from "./common.js?v=4";
+import { gate, db, $, $$, esc, toast, copyText, playUrl, uniqueCode, toDate, toLocalInput } from "./common.js?v=5";
 import { doc, getDoc, addDoc, updateDoc, collection, serverTimestamp, Timestamp } from "./sb.js?v=4";
 import { tokenize, isWord, autoBlanks, splitSentences, remapBlanks, contextOf, shuffle, shuffledPerm, splitChunks, fitsChunks, wordKey, wordPrimary, autoChunks, autoKeepCap, chipText } from "./core.js?v=4";
 

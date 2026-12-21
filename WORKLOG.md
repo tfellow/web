@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-21 · Claude · teacher/supabase_nickname.sql(고침)·supabase_nickname_fix.sql(새 파일), assets/myeverse-brand.js, app v71, reading2/app v82, brainup v15, grammar app.js v5, cloze(common.js v5), quiz v22, 각 설명서 · (선생님 요청) **닉네임에 실명·학번 금지**: 서버 `nick_bad`가 자기 이름과 이어진 숫자 5개 이상을 막아요(교사가 바꿀 때도 같아요). 이미 쓰던 학생은 임시 닉네임으로 바꾸고(전 이름은 `nick_todo.old_nick`) 공용 스크립트가 새로 정하는 창을 띄워요. Quiz Queens(Antigravity 담당)는 로그인·닉네임 저장 부분만 고쳤어요: 처음 닉네임 "퀸_1-1_3번" 대신 공용 닉네임을 써요.
 - 2026-12-21 · Claude · 순위가 있는 앱 전체 · **이름 규칙**: 학생들끼리는 닉네임만, 교사는 닉네임·이름·학번을 봐요. 새 순위·알림을 만들 때는 서버 함수에서 `public.who_label(이메일)`을 쓰고, 이름이나 이메일을 학생 기기로 보내지 않아요 (SQL `teacher/supabase_names_rule.sql`, 실행함). 단어숲·Cloze 순위표는 표를 직접 읽지 않고 `ds_rank`·`cz_rank`로 받아요. Quiz Battle은 닉네임만 방송해요.
 - 2026-12-21 · Claude · teacher/supabase_rank_nickname.sql(새 파일, 실행 완료), escape(auth.js v4, guide, SQL), wordquest/supabase_wq.sql · (선생님 요청) Lesson Escape·Word Quest·Word Rush 순위표의 가린 실명을 공용 닉네임으로. 관리자에게는 "실명 (닉네임)" · 이 커밋
 - 2026-12-21 · Claude · teacher/supabase_nickname.sql·supabase_nickname_merge.sql(새 파일, 실행 완료), app v69, reading2/app v80, grammar(app.js v4), brainup(app.js v13), cloze(js v4), my-english-arcade(app.js), 각 설명서 · (선생님 요청) 닉네임을 하나로 통일: 기준은 profiles.nickname, 문법·Brain Up·Cloze는 트리거로 서로 맞춤, English Arcade는 profiles.nickname을 읽고 set_nickname으로 바꿈. 바꾸기 전 이름은 nick_backup_20261221(관리자 SQL로만 볼 수 있음) · 이 커밋

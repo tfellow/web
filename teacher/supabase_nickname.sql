@@ -6,15 +6,56 @@
 --   여러 번 실행해도 안전해요. 이미 있던 닉네임 합치기는 아래 supabase_nickname_merge.sql 에서 한 번만 해요.
 -- ======================================================================
 
--- 닉네임 검사: 2~12글자, 나쁜 말, 다른 사람과 겹침 (대소문자 구분 없이)
+-- 실명·학번 금지 (2026-12-21, 선생님 결정). 쓸 수 있으면 null, 안 되면 학생에게 보여 줄 까닭을 돌려줘요.
+--   실명은 명단(roster)의 자기 이름이에요 (없으면 profiles.name). 띄어쓰기나 기호를 끼워 넣어도 걸러요.
+--   학번은 이어진 숫자 5자리 이상이면 모두 막아요 (지난 학년 학번, 전화번호도 같이 걸려요).
+create or replace function public.nick_bad(p_email text, p_nick text) returns text
+language plpgsql stable security definer set search_path = public as $$
+declare v text := regexp_replace(coalesce(p_nick, ''), '[^가-힣a-zA-Z0-9]', '', 'g'); nm text;
+begin
+  if public.is_admin_email(p_email) then return null; end if;
+  if v ~ '[0-9]{5}' then return '닉네임에 학번 같은 긴 숫자는 넣을 수 없어요.'; end if;
+  select regexp_replace(name, '[^가-힣]', '', 'g') into nm from public.roster where lower(email) = lower(p_email) limit 1;
+  if coalesce(nm, '') = '' then
+    select regexp_replace(name, '[^가-힣]', '', 'g') into nm from public.profiles where lower(email) = lower(p_email) limit 1;
+  end if;
+  if length(nm) >= 2 and position(nm in v) > 0 then return '닉네임에 내 이름은 넣을 수 없어요. 다른 닉네임으로 정해 주세요.'; end if;
+  return null;
+end $$;
+revoke all on function public.nick_bad(text, text) from public, anon, authenticated;
+
+-- 새 닉네임을 정하라고 안내할 학생 (supabase_nickname_fix.sql 이 넣어요). 닉네임을 바꾸면 done_at 이 채워져요.
+create table if not exists public.nick_todo (
+  id uuid primary key references auth.users(id) on delete cascade,
+  old_nick text, temp_nick text, made_at timestamptz not null default now(), done_at timestamptz);
+alter table public.nick_todo enable row level security;
+revoke all on public.nick_todo from public, anon, authenticated;
+-- 안내 창(assets/myeverse-brand.js)이 물어봐요: 안내할 것이 있으면 지금 닉네임, 없으면 null
+create or replace function public.nick_ask() returns text
+language sql stable security definer set search_path = public as $$
+  select p.nickname from public.nick_todo t join public.profiles p on p.id = t.id where t.id = auth.uid() and t.done_at is null;
+$$;
+create or replace function public.nick_keep() returns void   -- 지금 닉네임을 그대로 쓰기로 함
+language sql security definer set search_path = public as $$
+  update public.nick_todo set done_at = now() where id = auth.uid() and done_at is null;
+$$;
+revoke all on function public.nick_ask(), public.nick_keep() from public, anon;
+grant execute on function public.nick_ask(), public.nick_keep() to authenticated;
+
+-- 닉네임 검사: 2~12글자, 나쁜 말, 실명·학번, 다른 사람과 겹침 (대소문자 구분 없이)
 create or replace function public.nick_clean(p_uid uuid, p_nick text) returns text
 language plpgsql stable security definer set search_path = public as $$
-declare v text := regexp_replace(trim(coalesce(p_nick, '')), '\s+', ' ', 'g');
+declare v text := regexp_replace(trim(coalesce(p_nick, '')), '\s+', ' ', 'g'); r record; why text;
 begin
   if char_length(v) < 2 or char_length(v) > 12 then raise exception '닉네임은 2~12글자로 정해 주세요.'; end if;
   if v ~ '[<>&"'']' then raise exception '사용할 수 없는 글자가 들어 있어요.'; end if;
   if replace(v, ' ', '') ~* '(시발|씨발|병신|ㅅㅂ|ㅂㅅ|개새|좆|존나|섹스|애미|느금|fuck|shit|bitch|sex|admin|관리자|선생님)' then
     raise exception '사용할 수 없는 닉네임이에요.';
+  end if;
+  select email, nickname into r from public.profiles where id = p_uid;
+  if v is distinct from r.nickname then   -- 그대로면 넘어가요 (다른 앱에 처음 들어갈 때 막히지 않게)
+    why := public.nick_bad(r.email, v);
+    if why is not null then raise exception '%', why; end if;
   end if;
   if exists (select 1 from public.profiles where lower(nickname) = lower(v) and id is distinct from p_uid) then
     raise exception '이미 다른 친구가 쓰는 닉네임이에요.';
@@ -29,6 +70,7 @@ language plpgsql security definer set search_path = public as $$
 declare src text := coalesce(current_setting('my.nick_src', true), '');
 begin
   if new.nickname is null then return new; end if;
+  update public.nick_todo set done_at = now() where id = new.id and done_at is null;
   perform set_config('my.nick_src', case when src = '' then 'profile' else src end, true);
   if src <> 'mg' then
     update public.mg_players set nickname = new.nickname where id = new.id and nickname is distinct from new.nickname;
@@ -126,11 +168,13 @@ end $$;
 -- 교사가 바꾸기 (빈칸이면 새 랜덤 이름)
 create or replace function public.admin_set_nickname(p_email text, p_nick text) returns text
 language plpgsql security definer set search_path = public as $$
-declare n text := btrim(coalesce(p_nick, ''));
+declare n text := btrim(coalesce(p_nick, '')); why text;
 begin
   if not public.is_admin() then raise exception 'admin only'; end if;
   if n = '' then n := public.new_nickname(); end if;
   n := left(n, 20);
+  why := public.nick_bad(p_email, n);
+  if why is not null then raise exception '%', why; end if;
   if exists (select 1 from public.profiles where lower(nickname) = lower(n) and lower(email) <> lower(p_email)) then
     raise exception '이미 다른 학생이 쓰는 닉네임이에요.';
   end if;

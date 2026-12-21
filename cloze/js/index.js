@@ -1,4 +1,4 @@
-import { gate, db, $, $$, esc, toast, fmtDate, fmtSec, copyText, playUrl, uniqueCode, MODE_LABEL, modeBadge, questionCount, tsNum, editProfileModal, toDate, toLocalInput } from "./common.js?v=4";
+import { gate, db, $, $$, esc, toast, fmtDate, fmtSec, copyText, playUrl, uniqueCode, MODE_LABEL, modeBadge, questionCount, tsNum, editProfileModal, toDate, toLocalInput } from "./common.js?v=5";
 import { collection, query, where, getDocs, getDoc, doc, updateDoc, addDoc, deleteDoc, serverTimestamp, writeBatch } from "./sb.js?v=4";
 import { tokenize } from "./core.js?v=4";
 
