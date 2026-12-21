@@ -1,13 +1,13 @@
-import {user,prefix,el,box,stack,h,para,btn,link,img,owl,field,select,call,clean,picture,speak,arts,frames,fonts,scales,inks,aligns,say} from './ui.js?v=1'
-import {topics,bank,feelings,senses} from './bank.js?v=1'
-import {check,makeIng,targets} from './poem.js?v=1'
+import {user,prefix,el,box,stack,h,para,btn,link,img,owl,field,select,call,clean,picture,speak,arts,frames,fonts,scales,inks,aligns,say} from './ui.js?v=2'
+import {topics,bank,feelings,senses} from './bank.js?v=2'
+import {check,makeIng,targets} from './poem.js?v=2'
 const patterns=['주인공을 한 단어로 불러 봐요.','어떤 모습인가요? 특징 두 가지를 골라요.','무엇을 하나요? 움직임 세 가지를 그려 봐요.','이것을 보면 어떤 기분이 드나요? 네 낱말로 표현해요.','주인공을 다른 이름으로 불러 봐요.']
 const labels=['주인공 이름 · Noun','형용사 2개 · Two Adjectives','-ing 동사 3개 · Three -ing Verbs','느낌 네 낱말 · Four Words','새 이름 · New Noun']
 const examples=[['Snow','Soft, white','Dancing, falling, melting','I feel so calm','Blanket'],['Winter','A quiet night','Snow falls upon my roof','I hear the stars above my bed','Sweet dreams']]
 export function drafts(){
  return Object.keys(localStorage).filter(k=>k.startsWith(prefix())).map(k=>({...JSON.parse(localStorage[k]),key:k.slice(prefix().length)}))
 }
-export async function writer(showId,id,key){
+export async function writer(showId,id,key,final){
  const local=drafts().find(d=>d.key===key)
  let base=local?.p||(id&&(await call('poem.mine')).find(p=>p.id===id))
  let show=user.shows.find(s=>s.id===(base?.show||showId))
@@ -17,6 +17,8 @@ export async function writer(showId,id,key){
  let s=p.style,step=base?0:show&&show.form!=='any'?-1:-2,all=!!base,i=0
  let root=stack(),preview=stack(),tools=stack(),meter=box(),help=stack(),inputs=[],saving=false,stored=local?localStorage[prefix()+key]:null
  key=key||crypto.randomUUID()
+ if(final&&base)step=7
+ const fits=()=>user.shows.filter(x=>x.state==='open'&&(x.form==='any'||x.form===p.form))
  const sy=()=>p.form==='syllable'
  function saveLocal(){
  if(!root.isConnected)return
@@ -78,7 +80,7 @@ export async function writer(showId,id,key){
  x.oninput=()=>{p.lines[0]=x.value;saveLocal()}
  }else{
  root.append(el('div','work',preview,tools))
- const actions=box(btn('이전',()=>go(n-1)),btn('저장',()=>save(false)),n===7?btn('전시회에 내기',()=>save(true),'primary'):btn(n===4?'제목 쓰기':n===5?'꾸미기':n===6?'마지막 확인':'다음 →',()=>go(n+1),'primary'))
+ const actions=box(btn('이전',()=>go(n-1)),btn('저장만 하기',()=>save(false)),n===7?btn('전시회에 내기',()=>save(true),'primary'):btn(n===4?'제목 쓰기':n===5?'꾸미기':n===6?'마지막 확인':'다음 →',()=>go(n+1),'primary'))
  if(n<5){
  i=n
  let tabs=box(...p.lines.map((_,j)=>btn(j+1+'행',()=>go(j),j===n?'active':'')),btn(all?'한 줄씩':'다섯 줄 보기',()=>{all=!all;go(n)}))
@@ -107,8 +109,9 @@ export async function writer(showId,id,key){
  })))
  }
  }else{
- let shows=user.shows.filter(x=>x.state==='open')
- tools.append(h('소리 내어 읽어 볼까요?'),speak(p),para(summary()),...p.lines.map((l,j)=>btn((j+1)+'행 · '+check(p,j).text,()=>go(j))),select('낼 전시회',['전시회 고르기',...shows.map(x=>x.title)],shows.findIndex(x=>x.id===p.show)+1,j=>{p.show=shows[j-1]?.id;saveLocal()}),actions)
+ let shows=fits()
+ if(!shows.some(x=>x.id===p.show))p.show=shows.length===1?shows[0].id:null
+ tools.append(shows.length?el('p','notice','전시회에 내기를 눌러야 선생님이 볼 수 있어요.'):el('p','notice','지금은 이 시를 낼 수 있는 전시회가 없어요. 저장해 두고 나중에 내요.'),h('소리 내어 읽어 볼까요?'),speak(p),para(summary()),...p.lines.map((l,j)=>btn((j+1)+'행 · '+check(p,j).text,()=>go(j))),select('낼 전시회',['전시회 고르기',...shows.map(x=>x.title)],shows.findIndex(x=>x.id===p.show)+1,j=>{p.show=shows[j-1]?.id;saveLocal()}),actions)
  }
  live()
  }
@@ -132,7 +135,11 @@ export async function writer(showId,id,key){
  let q=await call('poem.save',{id:p.id,show:p.show,form:p.form,title:p.title.trim()||p.lines[0].slice(0,40),note:p.note,style:s,lines:p.lines,submit})
  if(localStorage[prefix()+key]===stored)localStorage.removeItem(prefix()+key)
  if(!root.isConnected)return
- if(!submit){location.hash='book';return}
+ if(!submit){
+ if(!p.lines.every(l=>l.trim())||!fits().length){location.hash='book';return say('내 시집에 저장했어요. 아직 선생님께 내지 않았어요.')}
+ root.className='stack hung';root.replaceChildren(h('저장했어요. 아직 내지 않았어요.'),el('p','notice','전시회에 내기를 눌러야 선생님이 볼 수 있어요.'),picture(q,user.nick),box(link('전시회에 내러 가기','#write//'+q.id+'//send','primary'),link('더 고치기','#write//'+q.id,'button'),link('내 시집','#book','button')))
+ return
+ }
  root.className='stack hung';root.replaceChildren(h(q.state==='ok'?'전시관에 걸었어요.':'선생님이 확인하면 전시돼요.'),picture(q,user.nick),link('내 시집','#book','primary'))
  }finally{saving=false;root.inert=false}
  }

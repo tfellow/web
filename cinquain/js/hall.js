@@ -1,4 +1,4 @@
-import {el,box,stack,h,para,btn,link,call,picture,modal,speak,empty,themes,say} from './ui.js?v=1'
+import {el,box,stack,h,para,btn,link,call,picture,modal,speak,empty,themes,say} from './ui.js?v=2'
 export const stamps=['그림이 그려져요','낱말이 예뻐요','웃음이 나요','마음이 따뜻해요','나도 그래요','또 읽고 싶어요']
 export async function hall(id,board=false){
  let {show,poems}=await call('gallery',{show:id})

@@ -1,4 +1,4 @@
-import {call,me,signInButton,signOut} from './api.js?v=1'
+import {call,me,signInButton,signOut} from './api.js?v=2'
 export {call}
 export const main=document.querySelector('main'),nav=document.querySelector('nav')
 export function el(tag,cls,...items){

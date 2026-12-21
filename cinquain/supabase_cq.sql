@@ -1,7 +1,7 @@
 -- MY Cinquain · 다섯 줄 영시 전시관 — 표와 서버 함수 (Claude, 2026-12-22)
 -- 브라우저는 표를 직접 읽지 못하고 cq_call 하나만 부른다. 누가 무엇을 볼 수 있는지는 모두 여기서 정한다.
 --  · 학생: 자기 시 전부 + 자기 반이 볼 수 있는 전시회의 '전시된' 시 (다른 친구는 닉네임만)
---  · 선생님: 자기가 연 전시회에 낸 시 (닉네임 · 이름 · 학번). 내지 않은 초안은 보이지 않는다
+--  · 선생님: 자기가 연 전시회에 낸 시 (닉네임 · 이름 · 학번). 내지 않은 초안은 쓰는 사람만 보이고 내용은 보이지 않는다
 -- 여러 번 실행해도 괜찮다.
 create table if not exists public.cq_config (
   id int primary key default 1 check (id = 1),
@@ -214,7 +214,8 @@ begin
       from (select grade g, class_no k, count(*) cnt from public.roster where grade is not null and class_no is not null group by 1, 2) x), '[]');
   end if;
   if p_fn = 'teacher.shows' then
-    return coalesce((select jsonb_agg(public.cq_show_json(x) || jsonb_build_object('waiting', (select count(*) from public.cq_poems where show_id = x.id and state = 'wait')) order by x.created_at desc)
+    return coalesce((select jsonb_agg(public.cq_show_json(x) || jsonb_build_object('waiting', (select count(*) from public.cq_poems where show_id = x.id and state = 'wait'),
+        'drafting', (select count(*) from public.cq_poems where show_id = x.id and state = 'draft')) order by x.created_at desc)
       from public.cq_shows x where x.owner = any(who)), '[]');
   end if;
   if p_fn = 'teacher.create' then return to_jsonb(public.cq_put_show(null, me, p)); end if;
@@ -231,6 +232,11 @@ begin
           'name', coalesce(r.name, split_part(x.email, '@', 1)), 'number', (r.grade * 10000 + r.class_no * 100 + r.student_no)::text) order by x.at), '[]')
         from public.cq_poems x left join lateral (select name, grade, class_no, student_no from public.roster where lower(email) = x.email limit 1) r on true
         where x.show_id = s.id and x.state <> 'draft'),
+      -- 아직 내지 않은 학생: 누가 쓰는 중인지만 알려 주고 시 내용은 보내지 않는다
+      'drafts', (select coalesce(jsonb_agg(distinct jsonb_build_object('email', x.email, 'nick', public.cq_nick(x.email),
+          'name', coalesce(r.name, split_part(x.email, '@', 1)), 'number', (r.grade * 10000 + r.class_no * 100 + r.student_no)::text)), '[]')
+        from public.cq_poems x left join lateral (select name, grade, class_no, student_no from public.roster where lower(email) = x.email limit 1) r on true
+        where x.show_id = s.id and x.state = 'draft'),
       'students', (select coalesce(jsonb_agg(jsonb_build_object('email', lower(r.email), 'name', r.name, 'nick', public.cq_nick(lower(r.email)),
           'klass', r.grade || '-' || r.class_no, 'number', (r.grade * 10000 + r.class_no * 100 + r.student_no)::text) order by r.grade, r.class_no, r.student_no), '[]')
         from public.roster r where r.grade || '-' || r.class_no = any(s.classes) and not public.is_admin_email(r.email)));

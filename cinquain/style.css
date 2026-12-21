@@ -224,3 +224,8 @@ section.paper.sample{gap:4px;text-align:center;background:linear-gradient(#fff9e
  .paper.split>.stack{gap:10px}
  .paper.split>.stack>:empty:not(input){display:none}
 }
+
+.notice{background:#fff3d6;border-left:4px solid #b98338;border-radius:8px;padding:9px 13px;font-size:16px}
+.manage>.notice{padding:6px 11px}
+.tabs{gap:7px}
+.tabs a{font-size:16px;padding:7px 13px}
