@@ -186,6 +186,18 @@ create table if not exists public.wr_custom_sets (
   updated_at timestamptz not null default now()
 );
 
+-- 학생도 읽는 표라서 만든 사람 이메일을 남기지 않아요 (2026-12-21)
+create or replace function public.wr_custom_sets_no_email() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  new.created_by := '';
+  return new;
+end $$;
+revoke all on function public.wr_custom_sets_no_email() from public, anon, authenticated;
+
+create or replace trigger wr_custom_sets_no_email before insert or update on public.wr_custom_sets
+  for each row execute function public.wr_custom_sets_no_email();
+
 alter table public.wr_custom_sets enable row level security;
 revoke all on public.wr_custom_sets from anon;
 grant select on public.wr_custom_sets to authenticated;

@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-21 · Claude · wordrush/supabase_wr.sql · (선생님 요청) 단어 세트 표(wr_custom_sets)에 만든 사람 이메일이 저장되지 않게 트리거 추가, SQL 실행 완료 · 이 커밋
 - 2026-12-21 · Claude · classtoday · 디자인 테마 6가지(딸기우유 토끼·별빛 고양이·곰돌이 빵집·몽실 구름 양·바다 해달·리본 다이어리) 추가. 학생은 꾸미기에서 자기 기기 화면만, 교사는 반 설정에서 반·칠판 테마를 골라요. 그림·화면은 ChatGPT(Codex), 검토·안전장치·서버(look 필드, Edge Function 재배포)는 Claude. · 이 커밋
 - 2026-12-21 · Claude · reading2/app v78(새 design.js, designs/ 미리 보기 그림, guide.html 화면 디자인 장), app/supabase_design.sql, teacher/supabase_layouts.sql · (선생님 요청) MY Knowledge Passport에도 독서 여권과 같은 화면 디자인 6가지를 테마로 추가. CSS는 app/designs/ 를 함께 써서, 그 파일을 고치면 두 앱의 버전을 모두 올려야 함. 학생 선택은 앱마다 따로 저장, 교사 기본값은 mv_layouts "knowledge-theme"(SQL 실행 완료) · 이 커밋
 - 2026-12-21 · Claude · classtoday(js/engine·teacher·guide) · (선생님 요청) 생일을 "무지개 0101"처럼 이름과 월일 네 자리로 한꺼번에 붙여넣기. 미리보기에서 명단에 없는 이름·같은 이름·잘못된 날짜를 알려 줌. 생일은 서버에만 저장하고 저장소에는 없음 · 서버 변경 없음 · 이 커밋
