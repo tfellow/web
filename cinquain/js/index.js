@@ -1,7 +1,7 @@
-import {user,boot,el,stack,box,h,para,btn,link,field,call,modal,entrance,empty,picture,states,say,prefix} from './ui.js?v=2'
-import {writer,drafts} from './write.js?v=2'
-import {hall,stamps} from './hall.js?v=2'
-import {pages,png} from './output.js?v=3'
+import {user,boot,el,stack,box,h,para,btn,link,field,call,modal,entrance,empty,picture,states,say,prefix} from './ui.js?v=3'
+import {writer,drafts} from './write.js?v=3'
+import {hall,stamps} from './hall.js?v=3'
+import {pages,png} from './output.js?v=4'
 function nickname(){
  let x=field('닉네임',user.nick,12)
  modal(h('닉네임 바꾸기'),para('MYeVerse 전체에서 함께 써요. 본명 대신 2~12글자로 지어 봐요.'),x,btn('변경',async()=>{await call('nick',{nick:x.value});location.reload()},'primary'))

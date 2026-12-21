@@ -52,9 +52,14 @@ export function speak(p){
 export const themes=['dusk','white','winter','green','night','paper'],walls=['노을빛 회랑','하얀 전시실','겨울 정원','초록 온실','별빛 천문대','종이 공방']
 export const arts='눈 놀이터|빗방울|바다|달밤|숲길|꽃밭|단풍|책상|카페|도시|운동장|음악|강아지|부엌|우주|색종이'.split('|')
 export const frames=['참나무','흰 액자','황동','종이테이프','즉석 사진','테두리 없이'],fonts=['Lora','Roboto Slab','Special Elite','Patrick Hand','Nunito','Playfair Display','Caveat','Cormorant Garamond'],inks=['#252e36','#17493c','#732e26','#243861'],aligns=['다이아몬드','왼쪽','계단']
+// 그림마다 어울리는 [글자색, 테두리 빛]. 어두운 그림은 밝은 글자 + 어두운 테두리 (2026-12-22 선생님 요청)
+export const palette=[['#7a2a24','#fffaf2'],['#fff3d6','#2b2418'],['#10364a','#fff1dc'],['#ffe7a3','#10233a'],['#2f3d12','#fff6d8'],['#6b1f45','#fffaf0'],['#6e1a10','#fff4dc'],['#3b2110','#fff3d4'],['#4a2c1a','#fff8e8'],['#2a2350','#fff0dc'],['#1f3b17','#fbfbef'],['#4a1d0e','#fff3df'],['#173c42','#fff6e6'],['#5a2410','#fff4e2'],['#fff4c7','#0b2530'],['#1f4a40','#fffbef']]
+export const boxes=['없음','아주 옅게','옅게','보통','진하게'],alphas=[0,.25,.45,.65,.88]
+export const rgba=(hex,a)=>'rgba('+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(',')+','+a+')'
+export function look(s){let [fill,halo]=s.ink===4?palette[s.art]:[inks[s.ink],'#fffaf0'];return {fill,halo,glow:rgba(halo,.6),alpha:alphas[s.box]}}
 export function clean(p){
  let s=p.style||{},out={beats:{}},seed=Array.from(p.id||'').reduce((a,c)=>a+c.charCodeAt(0),0)
- for(let [key,list] of Object.entries({art:arts,frame:frames,font:fonts,ink:inks,align:aligns,topic:Array(20)})){
+ for(let [key,list] of Object.entries({art:arts,frame:frames,font:fonts,ink:Array(5),align:aligns,box:alphas,topic:Array(20)})){
  let v=s[key];out[key]=Number.isInteger(v)&&v>=0&&v<list.length?v:key==='art'||key==='frame'?seed%list.length:0
  }
  for(let [w,v] of Object.entries(s.beats||{}).slice(0,100))if(/^[a-z’'-]{1,60}$/.test(w)&&Number.isInteger(v)&&v>0&&v<=30)out.beats[w]=v
@@ -65,7 +70,9 @@ export function picture(p,nick='',big=false){
  let s=clean(p),panel=el('div','verse align'+s.align,p.lines.map((l,i)=>{
  let line=el('div','',l||'·');line.style.setProperty('--i',i);return line
  }))
- panel.style.color=inks[s.ink];panel.style.fontFamily='"'+fonts[s.font]+'", '+(['Georgia','Rockwell','monospace','Comic Sans MS','Arial','Palatino Linotype','Trebuchet MS','Times New Roman'][s.font])+', serif'
+ let c=look(s);panel.style.color=c.fill;panel.style.setProperty('--halo',c.halo);panel.style.setProperty('--glow',c.glow)
+ if(c.alpha){panel.classList.add('boxed');panel.style.background=rgba(c.halo,c.alpha);panel.style.setProperty('--blur',s.box+'px')}
+ panel.style.fontFamily='"'+fonts[s.font]+'", '+(['Georgia','Rockwell','monospace','Comic Sans MS','Arial','Palatino Linotype','Trebuchet MS','Times New Roman'][s.font])+', serif'
  panel.style.setProperty('--scale',scales[s.font]);let art=img('a'+s.art+(big?'':'s'));if(big)art.loading='eager'
  let frame=el('div','frame f'+s.frame,art,panel)
  let fig=el('figure','',frame,el('figcaption','',p.title||p.lines[0]||'나의 첫 시',nick&&el('small','',nick)))

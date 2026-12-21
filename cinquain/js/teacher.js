@@ -1,7 +1,7 @@
-import {boot,el,stack,box,h,para,btn,link,call,field,select,modal,states,picture,empty,say,themes,walls,fail} from './ui.js?v=2'
+import {boot,el,stack,box,h,para,btn,link,call,field,select,modal,states,picture,empty,say,themes,walls,fail} from './ui.js?v=3'
 import {check} from './poem.js?v=2'
-import {hall} from './hall.js?v=2'
-import {pages,png} from './output.js?v=3'
+import {hall} from './hall.js?v=3'
+import {pages,png} from './output.js?v=4'
 import {encode} from './qr.js?v=2'
 const status={open:'시 받는 중',closed:'감상만',hidden:'숨김'}
 const label=(t,x)=>el('label','',t,x)

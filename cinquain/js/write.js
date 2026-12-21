@@ -1,4 +1,4 @@
-import {user,prefix,el,box,stack,h,para,btn,link,img,owl,field,select,call,clean,picture,speak,arts,frames,fonts,scales,inks,aligns,say} from './ui.js?v=2'
+import {user,prefix,el,box,stack,h,para,btn,link,img,owl,field,select,call,clean,picture,speak,arts,frames,fonts,scales,inks,aligns,say,palette,boxes} from './ui.js?v=3'
 import {topics,bank,feelings,senses} from './bank.js?v=2'
 import {check,makeIng,targets} from './poem.js?v=2'
 const patterns=['주인공을 한 단어로 불러 봐요.','어떤 모습인가요? 특징 두 가지를 골라요.','무엇을 하나요? 움직임 세 가지를 그려 봐요.','이것을 보면 어떤 기분이 드나요? 네 낱말로 표현해요.','주인공을 다른 이름으로 불러 봐요.']
@@ -11,7 +11,7 @@ export async function writer(showId,id,key,final){
  const local=drafts().find(d=>d.key===key)
  let base=local?.p||(id&&(await call('poem.mine')).find(p=>p.id===id))
  let show=user.shows.find(s=>s.id===(base?.show||showId))
- let p=base||{form:show?.form==='syllable'?'syllable':'word',show:show?.id,lines:Array(5).fill(''),title:'',note:'',style:{art:3}}
+ let p=base||{form:show?.form==='syllable'?'syllable':'word',show:show?.id,lines:Array(5).fill(''),title:'',note:'',style:{art:3,ink:4,box:0}}
  if(!show)p.show=null
  p.style=clean(p)
  let s=p.style,step=base?0:show&&show.form!=='any'?-1:-2,all=!!base,i=0
@@ -100,11 +100,14 @@ export async function writer(showId,id,key,final){
  note.oninput=()=>{p.note=note.value;saveLocal()}
  tools.append(h('제목'),title,para('비워 두면 첫 줄이 제목이 돼요.'),h('시인의 말'),note,para('우리말이나 영어로 써도, 비워 둬도 좋아요.'),actions)
  }else if(n===6){
- tools.append(box(h('내 작품 꾸미기'),btn('어울리게 꾸미기',()=>{let a=topics[s.topic][2];Object.assign(s,{art:a,font:a%4,ink:a%4,frame:(s.frame+1)%6,align:0});saveLocal();go(6)})),actions)
- for(let [k,title,list] of [['art','그림',arts],['frame','액자',frames],['font','글씨',fonts],['ink','잉크',['먹색','풀빛','벽돌','남색']],['align','줄 맞춤',aligns]]){
+ tools.append(box(h('내 작품 꾸미기'),btn('어울리게 꾸미기',()=>{let a=topics[s.topic][2];Object.assign(s,{art:a,font:a%4,ink:4,box:0,frame:(s.frame+1)%6,align:0});saveLocal();go(6)})),actions)
+ for(let [k,title,list] of [['art','그림',arts],['frame','액자',frames],['font','글씨',fonts],['ink','글자색',[['그림 색 (추천)',4],['먹색',0],['풀빛',1],['벽돌',2],['남색',3]]],['box','글 상자',boxes],['align','줄 맞춤',aligns]]){
  tools.append(el('strong','',title),box(...list.map((v,j)=>{
- let b=btn(k==='art'?img('a'+j+'s',v):k==='font'?'Aa '+['단정한','튼튼한','타자기','손글씨','동글동글','우아한','흘림체','고전풍'][j]:v,()=>{s[k]=j;saveLocal();go(6)},s[k]===j?'active':'')
- if(k==='font'){b.style.fontFamily=v;b.style.fontSize=18*scales[j]+'px'}
+ let [t,val]=Array.isArray(v)?v:[v,j]
+ let dot=k==='ink'?el('span','dot'):null
+ if(dot){let [f,g]=val===4?palette[s.art]:[inks[val],'#fffaf0'];dot.style.background=f;dot.style.boxShadow='0 0 0 3px '+g+',0 0 0 4px #0004'}
+ let b=btn(k==='art'?img('a'+j+'s',t):k==='font'?'Aa '+['단정한','튼튼한','타자기','손글씨','동글동글','우아한','흘림체','고전풍'][j]:[dot,t],()=>{s[k]=val;saveLocal();go(6)},s[k]===val?'active':'')
+ if(k==='font'){b.style.fontFamily=t;b.style.fontSize=18*scales[j]+'px'}
  return b
  })))
  }
