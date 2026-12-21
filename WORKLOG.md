@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-21 · Claude · korvocab · (선생님 요청) 560 수렴하다 문항 고침: 예문을 "의견이 점차 수렴되었다"로, 보기 귀착되었다→모아졌다, 풀이에 두 낱말 뜻 추가. 정답·보기 순서 그대로, BANK_VER 2 · 이번 커밋
 - 2026-12-21 · Claude · wordrush/supabase_wr.sql · (선생님 요청) 단어 세트 표(wr_custom_sets)에 만든 사람 이메일이 저장되지 않게 트리거 추가, SQL 실행 완료 · 이 커밋
 - 2026-12-21 · Claude · classtoday · 디자인 테마 6가지(딸기우유 토끼·별빛 고양이·곰돌이 빵집·몽실 구름 양·바다 해달·리본 다이어리) 추가. 학생은 꾸미기에서 자기 기기 화면만, 교사는 반 설정에서 반·칠판 테마를 골라요. 그림·화면은 ChatGPT(Codex), 검토·안전장치·서버(look 필드, Edge Function 재배포)는 Claude. · 이 커밋
 - 2026-12-21 · Claude · reading2/app v78(새 design.js, designs/ 미리 보기 그림, guide.html 화면 디자인 장), app/supabase_design.sql, teacher/supabase_layouts.sql · (선생님 요청) MY Knowledge Passport에도 독서 여권과 같은 화면 디자인 6가지를 테마로 추가. CSS는 app/designs/ 를 함께 써서, 그 파일을 고치면 두 앱의 버전을 모두 올려야 함. 학생 선택은 앱마다 따로 저장, 교사 기본값은 mv_layouts "knowledge-theme"(SQL 실행 완료) · 이 커밋
