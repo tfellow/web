@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-22 · Claude · cinquain (style.css v3, output.js v3) · (선생님 요청) 시 글 상자가 그림을 덜 가리게: 반투명(약 66%)+살짝 흐림, 글자에 밝은 테두리 빛, 상자 크기를 글에 맞춤, 둥근 모서리. PNG 저장도 같은 모양
 - 2026-12-22 · Claude · cinquain v2 · (선생님 요청) 학생이 저장만 하고 내지 않으면 선생님이 못 보던 문제: "저장만 하기"·"아직 내지 않았어요" 안내와 내러 가기 버튼, 교사 화면에 쓰는 중 학생 표시(내용은 안 보임), 모든 전시회 화면에 ⚙ 설정 버튼. SQL 함수 갱신
 - 2026-12-22 · Codex(화면·그림·낱말 상자) + Claude(서버·검토·등록) · cinquain(새 앱), 첫 화면 카드 2장, 앱 서랍 v27, qr/apps.js, teacher(hub.js), me, privacy, TEAM · (선생님 요청) **MY Cinquain 다섯 줄 영시 전시관**: 낱말 시(1-2-3-4-1)·음절 시(2-4-6-8-2) 쓰기, 그림 16·액자 6·글씨 8, 교사 확인 뒤 전시, 전자칠판·인쇄·학급 시집. 표 cq_*(SQL 실행 완료, 함수 cq_call만 공개), 학생에게는 닉네임만, 도장은 글쓴이만 봄. 실제 로그인·태블릿·종이 인쇄 확인 남음
 - 2026-12-21 · Claude · teacher/supabase_nickname.sql(고침)·supabase_nickname_fix.sql(새 파일), assets/myeverse-brand.js, app v71, reading2/app v82, brainup v15, grammar app.js v5, cloze(common.js v5), quiz v22, 각 설명서 · (선생님 요청) **닉네임에 실명·학번 금지**: 서버 `nick_bad`가 자기 이름과 이어진 숫자 5개 이상을 막아요(교사가 바꿀 때도 같아요). 이미 쓰던 학생은 임시 닉네임으로 바꾸고(전 이름은 `nick_todo.old_nick`) 공용 스크립트가 새로 정하는 창을 띄워요. Quiz Queens(Antigravity 담당)는 로그인·닉네임 저장 부분만 고쳤어요: 처음 닉네임 "퀸_1-1_3번" 대신 공용 닉네임을 써요.

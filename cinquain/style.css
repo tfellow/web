@@ -229,3 +229,8 @@ section.paper.sample{gap:4px;text-align:center;background:linear-gradient(#fff9e
 .manage>.notice{padding:6px 11px}
 .tabs{gap:7px}
 .tabs a{font-size:16px;padding:7px 13px}
+
+/* 글 상자: 그림이 비쳐 보이게 반투명 + 살짝 흐림, 글자에는 밝은 테두리 빛 (2026-12-22 선생님 요청) */
+.verse{width:auto;min-width:58%;max-width:100%;background:#fffaf0a8;-webkit-backdrop-filter:blur(3px) saturate(1.05);backdrop-filter:blur(3px) saturate(1.05);border-radius:3cqw;padding:4.5cqw 6cqw;box-shadow:0 3px 14px #3a1f0a2b,inset 0 0 0 1px #fffaf0a6;text-shadow:0 0 .1em #fffaf0,0 0 .28em #fffaf0f0,0 0 .6em #fffaf0b0}
+.work .verse{padding:8px 16px}
+.board .verse{padding:2vh 4vw;border-radius:18px}

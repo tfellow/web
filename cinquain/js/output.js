@@ -21,10 +21,11 @@ export async function png(p){
  let c=el('canvas');c.width=1600;c.height=1600
  let g=c.getContext('2d');g.fillStyle=['#895028','#fff','#ad883c','#f6ecd5','#fff','#fff'][s.frame];g.fillRect(0,0,1600,1600)
  let m=s.frame===5?0:45;g.drawImage(a,m,m,1600-m*2,1600-m*2)
- g.fillStyle='#fffaf0ef';g.fillRect(120,290,1360,1020)
+ g.save();g.beginPath();g.roundRect(150,300,1300,1000,48);g.clip();g.filter='blur(8px)';g.drawImage(a,m,m,1600-m*2,1600-m*2);g.filter='none';g.fillStyle='#fffaf09e';g.fill();g.restore()
+ g.shadowColor='#fffaf0';g.shadowBlur=16
  g.fillStyle=inks[s.ink];g.textAlign='center';g.font='bold 54px Lora,Georgia';g.fillText(p.title,800,420,1200)
  g.font=74*scales[s.font]+'px "'+fonts[s.font]+'",Georgia';g.textAlign=s.align?'left':'center'
  p.lines.forEach((l,i)=>g.fillText(l,s.align?200+(s.align===2?60*i:0):800,575+i*130,s.align===2?960:1200))
- g.textAlign='center';g.font='44px Lora,Georgia';g.fillText(p.nick,800,1220,1160)
+ g.textAlign='center';g.font='44px Lora,Georgia';g.fillText(p.nick,800,1220,1160);g.shadowBlur=0
  let link=el('a');link.href=c.toDataURL();link.download='My-Cinquain.png';link.click()
 }
