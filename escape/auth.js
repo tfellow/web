@@ -152,7 +152,7 @@
     })();
     try { await inFlight; } finally { inFlight = null; }
   }
-  /* 단원 등수: 기록을 먼저 저장한 뒤 서버 함수 esc_rank 로 받아요 (학생은 상위 10명 이름 일부 가림, 관리자는 전체) */
+  /* 단원 등수: 기록을 먼저 저장한 뒤 서버 함수 esc_rank 로 받아요 (학생은 상위 10명 닉네임, 관리자는 전체와 실명) */
   window.ESC_RANK = async function (g, n) {
     await push();
     const r = await client().rpc("esc_rank", {p_g: g, p_n: n});
@@ -299,7 +299,7 @@
       try { d = await window.ESC_RANK(g, n); } catch (e) { box.innerHTML = `<div class="card"><p class="note">불러오지 못했어요. ${esc(e.message || e)}</p></div>`; return; }
       const rows = (d && d.top || []).map(t => [esc(t.rank), esc(t.class_no ? t.class_no + "반" : "—"), esc(t.name || t.email || "—"), esc(DIFF[t.d] || "—"), esc(t.score), esc(t.acc != null ? t.acc + "%" : "—"), esc(t.fast ?? "—"), esc(mmss(t.sec))]);
       box.innerHTML = `<div class="card"><h2 tabindex="-1">중${g} L${n} 등수 · ${esc(d && d.n || 0)}명</h2>
-        <p class="note">학생마다 세 난이도 중 가장 높은 점수. 빠른 답이 많으면 찍었을 수 있어요. 학생 화면에는 상위 10명만 이름 일부를 가려서 보여요.</p>
+        <p class="note">학생마다 세 난이도 중 가장 높은 점수. 빠른 답이 많으면 찍었을 수 있어요. 학생 화면에는 상위 10명만 닉네임으로 보여요.</p>
         ${rows.length ? table(["등수", "반", "이름", "난이도", "점수", "정답률", "빠른 답", "시간"], rows, ["num", "", "", "", "num", "num", "num", "num"]) : `<p class="note">아직 점수 기록이 없어요.</p>`}</div>`;
       $("h2", box).focus(); box.scrollIntoView({behavior: "smooth"});
     });

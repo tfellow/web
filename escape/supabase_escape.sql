@@ -95,10 +95,8 @@ begin
     'me', (select jsonb_build_object('rank', rk, 'score', score, 'd', d) from r where email = v_me),
     'top', coalesce((select jsonb_agg(jsonb_build_object(
         'rank', rk, 'class_no', class_no, 'score', score, 'd', d, 'me', email = v_me,
-        'name', case when v_admin then coalesce(name, email)
-                     when name is null or length(name) < 2 then '학생'
-                     when length(name) = 2 then left(name, 1) || '*'
-                     else left(name, 1) || repeat('*', length(name) - 2) || right(name, 1) end,
+        'name', case when v_admin then coalesce(name, email) || coalesce(' (' || (select p.nickname from public.profiles p where lower(p.email) = t.email limit 1) || ')', '')
+                     else coalesce((select p.nickname from public.profiles p where lower(p.email) = t.email limit 1), '학생') end,
         'email', case when v_admin then email end,
         'acc', case when v_admin then acc end, 'fast', case when v_admin then fast end, 'sec', case when v_admin then sec end)
         order by rk, sec)

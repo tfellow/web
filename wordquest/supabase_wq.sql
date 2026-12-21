@@ -164,10 +164,8 @@ begin
   select coalesce(jsonb_agg(jsonb_build_object(
       'score', score, 'daily', daily, 'grade', grade, 'class_no', class_no, 'me', email = v_me,
       'email', case when v_admin then email end,
-      'name', case when v_admin or email = v_me then coalesce(name, email)
-                   when name is null or length(name) < 2 then '학생'
-                   when length(name) = 2 then left(name, 1) || '*'
-                   else left(name, 1) || repeat('*', length(name) - 2) || right(name, 1) end) order by score desc), '[]'::jsonb)
+      'name', case when v_admin then coalesce(name, email) || coalesce(' (' || (select p.nickname from public.profiles p where lower(p.email) = t.email limit 1) || ')', '')
+                     else coalesce((select p.nickname from public.profiles p where lower(p.email) = t.email limit 1), '학생') end) order by score desc), '[]'::jsonb)
     into res
   from (select * from r order by score desc limit case when v_admin then 1000 else 50 end) t;
   return res;
