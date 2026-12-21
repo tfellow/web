@@ -205,7 +205,7 @@ begin
     if p_msg ? 'players' then
       update qb_players pl set team = (
         select t from jsonb_array_elements(coalesce(p_msg -> 'teams', '[]')) t
-        where t ->> 'id' = (select p ->> 'team' from jsonb_array_elements(p_msg -> 'players') p where lower(p ->> 'email') = pl.email limit 1) limit 1)
+        where t ->> 'id' = (select p ->> 'team' from jsonb_array_elements(p_msg -> 'players') p where p ->> 'uid' = pl.user_id::text or lower(p ->> 'email') = pl.email limit 1) limit 1)
       where pl.game_id = p_game;
     end if;
   end if;
@@ -242,9 +242,9 @@ begin
     raise exception '이미 시작한 게임이에요.';
   end if;
   select name, grade, class_no, student_no into v_name, v_grade, v_class, v_no from roster where lower(email) = v_me limit 1;
-  insert into qb_players (game_id, email, user_id, name, grade, class_no, student_no, avatar)
-  values (g.id, v_me, auth.uid(), coalesce(v_name, split_part(v_me, '@', 1)), v_grade, v_class, v_no, p_avatar)
-  on conflict (game_id, email) do update set avatar = coalesce(excluded.avatar, qb_players.avatar), left_at = null, user_id = auth.uid();
+  insert into qb_players (game_id, email, user_id, name, nickname, grade, class_no, student_no, avatar)
+  values (g.id, v_me, auth.uid(), coalesce(v_name, split_part(v_me, '@', 1)), nick_of(v_me), v_grade, v_class, v_no, p_avatar)
+  on conflict (game_id, email) do update set avatar = coalesce(excluded.avatar, qb_players.avatar), nickname = excluded.nickname, left_at = null, user_id = auth.uid();
   return jsonb_build_object('gameId', g.id, 'title', g.title, 'mode', g.mode, 'state', public.qb_my_state(g.id));
 end $$;
 

@@ -421,7 +421,7 @@ create or replace function public.mg_leaderboard(p_period text default 'week', p
 returns table (nickname text, grade int, class_no int, xp bigint, level int, is_me boolean)
 language sql stable security definer set search_path = public as $$
   with s as (
-    select p.id, p.nickname, p.grade, p.class_no, p.xp as total,
+    select p.id, p.email, p.nickname, p.grade, p.class_no, p.xp as total,
            coalesce((select sum(a.xp) from public.mg_attempts a where a.user_id = p.id
              and a.created_at >= case p_period
                when 'week'  then date_trunc('week', now() at time zone 'Asia/Seoul') at time zone 'Asia/Seoul'
@@ -431,10 +431,11 @@ language sql stable security definer set search_path = public as $$
      where p.nickname is not null and p.is_school and (p_grade is null or p.grade = p_grade)
        and not exists (select 1 from public.mg_admins m where m.email = p.email)
   )
-  select nickname, grade, class_no, case when p_period = 'all' then total::bigint else px::bigint end, public.mg_level(total), id = auth.uid()
+  -- 학생에게는 닉네임만, 교사에게는 닉네임 · 이름 · 학번 (teacher/supabase_names_rule.sql)
+  select public.who_label(email), case when public.is_admin() then grade end, case when public.is_admin() then class_no end, case when p_period = 'all' then total::bigint else px::bigint end, public.mg_level(total), id = auth.uid()
     from s
    where public.mg_is_allowed() and (case when p_period = 'all' then total else px end) > 0
-   order by 4 desc, nickname
+   order by 4 desc, s.nickname
    limit 50
 $$;
 

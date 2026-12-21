@@ -235,8 +235,8 @@ begin
   end if;
   return jsonb_build_object('title', c.title, 'n', jsonb_array_length(c.questions),
     'count', (select count(*) from ds_ch_entries x where x.challenge_id = p_id),
-    'top', coalesce((select jsonb_agg(jsonb_build_object('rank', r.rk, 'name', r.name, 'class_no', r.class_no, 'score', r.score, 'total', r.total,
-              'elapsed_ms', r.elapsed_ms, 'me', r.email = v_me) order by r.rk, r.class_no, r.number) from ds_ch_ranked(p_id) r where r.rk <= 10), '[]'),
+    'top', coalesce((select jsonb_agg(jsonb_build_object('rank', r.rk, 'name', who_label(r.email), 'score', r.score, 'total', r.total,
+              'elapsed_ms', r.elapsed_ms, 'me', r.email = v_me) order by r.rk, r.elapsed_ms, md5(r.entry_id::text)) from ds_ch_ranked(p_id) r where r.rk <= 10), '[]'),
     'me', (select jsonb_build_object('rank', r.rk, 'score', r.score, 'total', r.total, 'elapsed_ms', r.elapsed_ms, 'submitted_at', r.submitted_at, 'auto', r.auto)
              from ds_ch_ranked(p_id) r where r.email = v_me),
     'review', case when e.id is null then '[]'::jsonb else (
@@ -252,9 +252,9 @@ begin
   if not is_admin() then raise exception 'NOT_ALLOWED'; end if;
   perform ds_ch_finalize(p_id);
   return jsonb_build_object('now', clock_timestamp(),
-    'rows', coalesce((select jsonb_agg(to_jsonb(r) || jsonb_build_object('started_at', e.started_at, 'answers', e.answers) order by r.rk, r.class_no, r.number)
+    'rows', coalesce((select jsonb_agg(to_jsonb(r) || jsonb_build_object('nickname', nick_of(r.email), 'started_at', e.started_at, 'answers', e.answers) order by r.rk, r.class_no, r.number)
               from ds_ch_ranked(p_id) r join ds_ch_entries e on e.id = r.entry_id), '[]'),
-    'doing', coalesce((select jsonb_agg(jsonb_build_object('entry_id', e.id, 'email', e.email, 'name', e.name, 'grade', e.grade, 'class_no', e.class_no, 'number', e.number,
+    'doing', coalesce((select jsonb_agg(jsonb_build_object('entry_id', e.id, 'email', e.email, 'name', e.name, 'nickname', nick_of(e.email), 'grade', e.grade, 'class_no', e.class_no, 'number', e.number,
               'started_at', e.started_at, 'done', (select count(*) from jsonb_each_text(e.answers) a where a.value <> '')) order by e.class_no, e.number)
               from ds_ch_entries e where e.challenge_id = p_id and e.submitted_at is null), '[]'),
     'items', coalesce((select jsonb_object_agg(q ->> 'id', (select count(*) from ds_ch_entries e where e.challenge_id = p_id and e.submitted_at is not null and ds_ch_ok(q, e.answers ->> (q ->> 'id'))))

@@ -17,12 +17,12 @@ export function arcadeStudent({game,me,avatar,personal,home}){
  }
  function stage(content){
    app.innerHTML=`<div class="arcadeStage ${mode}">${scenery(mode)}<header><b>${modes[mode]}</b>${connect()}</header>
-     <section>${content}</section><footer>${esc(avatar)} ${esc(me.name)}<span>${esc(game.title)}</span></footer></div>`
+     <section>${content}</section><footer>${esc(avatar)} ${esc(me.nickname)}<span>${esc(game.title)}</span></footer></div>`
    if(team)app.firstChild.style.setProperty('--team',team.color)
  }
  function lobby(){
    stage(`<div class="preview">${art(mode,avatar)}</div><h1>${modes[mode]}</h1>
-     <p>${minutes?minutes+'분 · ':''}${rules[mode]}</p><h2>${esc(avatar)} ${esc(me.name)}</h2>
+     <p>${minutes?minutes+'분 · ':''}${rules[mode]}</p><h2>${esc(avatar)} ${esc(me.nickname)}</h2>
      ${tower?`<b class="myTeam">${teamInfo()}</b>`:''}<p>곧 시작해요</p>${button('exit','대기실 나가기')}`)
    on('#exit',async()=>{await player.leave(id);home()})
  }
@@ -150,7 +150,7 @@ export function arcadeStudent({game,me,avatar,personal,home}){
  function receive(m){
    if(phase==='closed')return
    if(m.team)team=m.team
-   if(m.teams)team=m.teams.find(t=>t.members?.includes(me.email)||t.id===m.players?.find(p=>p.email===me.email)?.team)??team
+   if(m.teams)team=m.teams.find(t=>t.members?.includes(me.uid)||t.id===m.players?.find(p=>p.uid===me.uid)?.team)??team
    if(m.floors){floors=m.floors;showFloors()}
    if(m.result)rank=m.result
    switch(m.type){

@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-21 · Claude · 순위가 있는 앱 전체 · **이름 규칙**: 학생들끼리는 닉네임만, 교사는 닉네임·이름·학번을 봐요. 새 순위·알림을 만들 때는 서버 함수에서 `public.who_label(이메일)`을 쓰고, 이름이나 이메일을 학생 기기로 보내지 않아요 (SQL `teacher/supabase_names_rule.sql`, 실행함). 단어숲·Cloze 순위표는 표를 직접 읽지 않고 `ds_rank`·`cz_rank`로 받아요. Quiz Battle은 닉네임만 방송해요.
 - 2026-12-21 · Claude · teacher/supabase_rank_nickname.sql(새 파일, 실행 완료), escape(auth.js v4, guide, SQL), wordquest/supabase_wq.sql · (선생님 요청) Lesson Escape·Word Quest·Word Rush 순위표의 가린 실명을 공용 닉네임으로. 관리자에게는 "실명 (닉네임)" · 이 커밋
 - 2026-12-21 · Claude · teacher/supabase_nickname.sql·supabase_nickname_merge.sql(새 파일, 실행 완료), app v69, reading2/app v80, grammar(app.js v4), brainup(app.js v13), cloze(js v4), my-english-arcade(app.js), 각 설명서 · (선생님 요청) 닉네임을 하나로 통일: 기준은 profiles.nickname, 문법·Brain Up·Cloze는 트리거로 서로 맞춤, English Arcade는 profiles.nickname을 읽고 set_nickname으로 바꿈. 바꾸기 전 이름은 nick_backup_20261221(관리자 SQL로만 볼 수 있음) · 이 커밋
 - 2026-12-21 · Claude · app v68, reading2/app v79 (style.css 끝, 버전 번호) · (선생님 요청) "오늘의 추천" 책을 7가지 디자인 모두 책장 책과 같은 크기로(--pick-w), 안내 글은 책 옆에. 클레이 칸 여백, 벤토의 빈 명예의 전당 칸도 고침. 이 칸은 반이 없는 계정에만 나오니 점검할 때 꼭 볼 것 · 이 커밋

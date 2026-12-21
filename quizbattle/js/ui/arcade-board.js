@@ -1,4 +1,4 @@
-import {app,$,esc,button,fmt,connect} from './shared.js'
+import {nickBox,app,$,esc,button,fmt,connect} from './shared.js'
 import {modes} from '../data.js'
 import {standings} from '../game/arcade-report.js'
 import {art,ship,chest,blocks,scenery} from './arcade-art.js'
@@ -26,13 +26,13 @@ export function mountBoard(g,name){
  }
  if(rocket){
    field.innerHTML=Array.from({length:rows},(_,r)=>`<section class="orbit">${g.players.slice(r*cols,(r+1)*cols).map(p=>
-     `<div class="route"><div class="pilot">${ship(p.avatar)}<b>${name(p)}</b></div></div>`).join('')}</section>`).join('')
+     `<div class="route"><div class="pilot">${ship(p.avatar)}<b>${nickBox(p.nickname)}</b></div></div>`).join('')}</section>`).join('')
  }else if(tower){
    field.innerHTML=g.teams.map(t=>`<section class="site" style="--team:${t.color}">
      <div class="build"><div class="brickwork"></div><div class="roof"><strong></strong><b>${t.avatar} ${name(t)}</b></div></div>
      <div class="island"></div><div class="crew">${g.players.filter(p=>p.team===t.id).map(p=>`<span title="${name(p)}">${esc(p.avatar)}</span>`).join('')}</div></section>`).join('')
  }else{
-   field.innerHTML=g.players.map(p=>`<div class="vault">${chest}<b>${esc(p.avatar)} ${name(p)}</b><strong></strong></div>`).join('')
+   field.innerHTML=g.players.map(p=>`<div class="vault">${chest}<b>${esc(p.avatar)} ${nickBox(p.nickname)}</b><strong></strong></div>`).join('')
  }
  const nodes=[...field.querySelectorAll(rocket?'.pilot':tower?'.site':'.vault')]
  const ids=new Map(g.players.map((p,i)=>[p.email,i]))
@@ -52,7 +52,7 @@ export function mountBoard(g,name){
    }
    const max=Math.max(12,players[0].progress.fuel)
    $('#leaders').innerHTML=players.slice(0,tower?5:10).map((p,i)=>
-     `<div><em>${i+1}</em><span>${esc(p.avatar)}</span><b>${name(p)}</b><strong>${fmt(p.progress[metric])}</strong></div>`).join('')
+     `<div><em>${i+1}</em><span>${esc(p.avatar)}</span><b>${nickBox(p.nickname)}</b><strong>${fmt(p.progress[metric])}</strong></div>`).join('')
    if(tower){
      const peak=Math.max(10,teams[0].floors)
      for(const t of teams){

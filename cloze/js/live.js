@@ -17,7 +17,7 @@ if (!test) {
 }
 document.body.classList.add("live-body");
 const SINCE_KEY = "live-since:" + id;
-const V = { name: "nick", cls: "__all", top: 10, since: parseInt(localStorage.getItem(SINCE_KEY) || "0", 10) };
+const V = { cls: "__all", top: 10, since: parseInt(localStorage.getItem(SINCE_KEY) || "0", 10) };
 const url = playUrl(test.code);
 let subs = [];
 let prev = new Map();
@@ -30,7 +30,6 @@ app.innerHTML = `
       <div class="live-sub"><b id="cnt">0</b>명 제출 <span id="roundInfo" class="muted"></span></div>
     </div>
     <div class="live-ctrl">
-      <select id="lName"><option value="nick">닉네임</option><option value="real">실명</option></select>
       <select id="lCls"><option value="__all">전체 반</option></select>
       <select id="lTop"><option value="10">상위 10명</option><option value="20">상위 20명</option><option value="999">전체</option></select>
       <button class="btn small" id="lRound">새 라운드 시작</button>
@@ -54,7 +53,6 @@ app.innerHTML = `
 if (window.QRCode) {
   try { new QRCode($("#qr"), { text: url, width: 640, height: 640 }); } catch (e) { console.warn(e); }
 }
-$("#lName").onchange = e => { V.name = e.target.value; render(); };
 $("#lCls").onchange = e => { V.cls = e.target.value; render(); };
 $("#lTop").onchange = e => { V.top = parseInt(e.target.value, 10); render(); };
 $("#lRound").onclick = () => {
@@ -112,7 +110,7 @@ function render() {
     const key = s.score + "|" + s.timeSec;
     next.set(s.uid, key);
     const isNew = prev.size > 0 && prev.get(s.uid) !== key;
-    const nm = V.name === "real" ? esc(`${s.studentNo || ""} ${s.realName || ""}`.trim()) : esc(s.nickname || "");
+    const nm = esc(s.nickname || "학생");   // 반 친구들이 함께 보는 화면이라 닉네임만. 실명·학번은 결과 화면에 있어요
     const pct = s.total ? Math.round((s.score / s.total) * 100) : 0;
     return `<div class="lrow ${i < 3 ? "top" + (i + 1) : ""} ${isNew ? "flash" : ""}">
       <div class="lrank">${i + 1}</div>

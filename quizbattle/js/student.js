@@ -16,7 +16,7 @@ function home(){
  session?.close();session=null
  clearInterval(clock);clearInterval(poll);off?.();game=team=last=null;sessionStorage.removeItem('qb_pin')
  app.innerHTML=`<section class="home stack"><header>${logo}${connect()}${button('fx',sfx?'🔊':'🔇','flat')}</header>
- <section class="card profile spread"><button id="avatar" aria-label="아바타 바꾸기">${avatar}</button><div class="grow"><h2>${esc(me.name)}</h2><p>${me.grade}학년 ${me.classNum}반 ${me.studentNum}번</p></div>${button('out','나가기','flat')}</section>
+ <section class="card profile spread"><button id="avatar" aria-label="아바타 바꾸기">${avatar}</button><div class="grow"><h2>${esc(me.nickname)}</h2><p>${esc(me.name)} · ${me.grade}학년 ${me.classNum}반 ${me.studentNum}번</p></div>${button('out','나가기','flat')}</section>
  <nav class="row">${button('live','퀴즈 배틀','grow accent')}${button('hw','과제','grow')}</nav>
  <div id="area" class="stack"><div id="games" class="stack"></div><form class="card stack"><label>게임 PIN<input inputmode="numeric" pattern="[0-9]{6}" placeholder="숫자 6자리" maxlength="6" required></label><button class="primary big">참여하기</button></form></div>
  <footer>${brand}<a href="guide.html">사용 방법 ↗</a>${api.isMock?button('net','연결 테스트','flat'):''}</footer></section>`
@@ -54,7 +54,7 @@ async function join(pin){
  finally{joining=false}
 }
 function stage(html,theme=''){
- app.innerHTML=`<div class="stage ${theme}"><header>${brand}${connect()}</header><section>${html}</section><footer>${avatar} ${esc(me.name)} <span>${team?team.avatar+' '+esc(team.name):esc(game.title)}</span></footer></div>`
+ app.innerHTML=`<div class="stage ${theme}"><header>${brand}${connect()}</header><section>${html}</section><footer>${avatar} ${esc(me.nickname)} <span>${team?team.avatar+' '+esc(team.name):esc(game.title)}</span></footer></div>`
  if(team&&!theme)$('.stage').style.background=`linear-gradient(transparent,${team.color}70)`
 }
 function hearts(){return last?.hearts!=null?(last.hearts?'❤️'.repeat(last.hearts):'관전'):''}
@@ -67,9 +67,9 @@ function receive(m){
  if(m.result)last=m.result
  switch(m.type){
  case 'lobby':{
-   const p=m.players?.find(p=>p.email===me.email)
+   const p=m.players?.find(p=>p.uid===me.uid)
    team=m.teams?.find(t=>t.id===p?.team)
-   stage(`<div class="portrait">${avatar}</div><h1>${esc(me.name)}</h1><h2>${team?team.avatar+' '+esc(team.name):'곧 시작해요'}</h2><p>${esc(game.title)}${team?' · 곧 시작해요':''}</p>${button('exit','대기실 나가기')}`)
+   stage(`<div class="portrait">${avatar}</div><h1>${esc(me.nickname)}</h1><h2>${team?team.avatar+' '+esc(team.name):'곧 시작해요'}</h2><p>${esc(game.title)}${team?' · 곧 시작해요':''}</p>${button('exit','대기실 나가기')}`)
    on('#exit',async()=>{await player.leave(game.gameId);home()});break
  }
  case 'countdown':case 'discuss':

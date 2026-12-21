@@ -2,7 +2,7 @@
 // 2026-11 Firebase Firestore 에서 옮겼어요. 표는 cloze/supabase_cloze.sql 의 "단어숲" 부분 (id, data jsonb).
 //   ds_users/{이메일}             학생·교사 정보 + 학습 통계(stats)
 //   ds_progress/{이메일|단어장}   단어별 암기 상태 { words: {wordId: {b,s,c,w,d,l}} }
-//   ds_board/{이메일}             랭킹용 공개 요약 (이름, XP, 연속일 등만)
+//   ds_board/{이메일}             랭킹용 요약 (본인·교사만 읽기, 학생 순위는 ds_rank 함수로 닉네임만)
 //   ds_results/{autoId}           단원 테스트 결과 (교사 통계용)
 //   ds_books/{bookId}             교사가 올린 단어장 (+ _settings)
 // 사람을 구분하는 uid 는 "소문자 이메일"이에요.
@@ -202,23 +202,22 @@ export const supabaseStore = {
     return list.sort((a, b) => b.ts - a.ts);
   },
   async board({ grade, classNo }) {
-    const list = (await all(() => {
-      let r = sb.from('ds_board').select('id,data').eq('data->>grade', String(+grade));
-      if (classNo) r = r.eq('data->>classNo', String(+classNo));
-      return r;
-    })).map(x => x.data);
+    // 학생에게는 닉네임만, 교사에게는 닉네임 · 이름 · 학번이 name 에 담겨 와요 (teacher/supabase_names_rule.sql)
+    const list = await q(sb.rpc('ds_rank', { p_grade: +grade, p_class: classNo ? +classNo : null }));
     const wk = weekKey(); list.forEach(b => { if (b.weekKey !== wk) b.weekXp = 0; });
     return list;
   },
 
   // ----- 교사용 -----
   async listStudents({ grade, classNo }) {
-    return (await all(() => {
+    const [rows, prof] = await Promise.all([all(() => {
       let r = sb.from('ds_users').select('id,data').eq('role', 'student');
       if (grade) r = r.eq('data->>grade', String(+grade));
       if (classNo) r = r.eq('data->>classNo', String(+classNo));
       return r;
-    })).map(x => ({ ...x.data, uid: x.id }));
+    }), all(() => sb.from('profiles').select('id,email,nickname')).catch(() => [])]);
+    const nick = new Map(prof.map(p => [low(p.email), p.nickname]));   // 공용 닉네임
+    return rows.map(x => ({ ...x.data, uid: x.id, nickname: nick.get(low(x.id)) || '' }));
   },
   async listProgress(uids, bookId) {
     const out = {};

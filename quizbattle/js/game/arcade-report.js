@@ -8,7 +8,7 @@ export function standings(players,teams){
  const towers=teams.map(t=>{
    const members=ranked.filter(p=>p.team===t.id)
    const floors=height(members.map(p=>p.progress.blocks))
-   return {...t,floors,score:Math.round(floors),mvp:members[0]?.name}
+   return {...t,floors,score:Math.round(floors),mvp:members[0]?.nickname}
  })
  return {players:ranked,teams:rank(towers,'floors')}
 }
@@ -22,8 +22,8 @@ export function arcadeReport({gameId,setId,title,mode,settings,playedAt,players,
  }
  return {gameId,setId,title,mode,settings,playedAt,classKeys:[...new Set(players.map(classKey))],
    avgAccuracy:100*hits/(log.length||1),teams,
-   players:players.map(({email,name,team,rank,progress:p})=>({
-     email,name,rank,score:p.score,correct:p.correct,wrong:p.wrong,
+   players:players.map(({email,name,nickname,team,rank,progress:p})=>({
+     email,name,nickname,rank,score:p.score,correct:p.correct,wrong:p.wrong,
      answered:p.correct+p.wrong,best:p.best,team:team??null
    })),
    questions:questions.map(q=>{

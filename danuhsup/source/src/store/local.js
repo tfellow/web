@@ -104,7 +104,7 @@ export const localStore = {
 
   async board({ grade, classNo }) {
     return Object.values(db.users).filter(u => u.role === 'student' && u.grade == grade && (!classNo || u.classNo == classNo))
-      .map(u => ({ uid: u.uid, name: u.name, grade: u.grade, classNo: u.classNo, number: u.number, xp: u.stats.xp, weekXp: u.stats.weekKey === weekKey() ? u.stats.weekXp : 0, streak: u.stats.streak, lastDay: u.stats.lastDay, learned: u.stats.learned, mastered: u.stats.mastered, badges: Object.keys(u.stats.badges || {}).length }));
+      .map(u => ({ me: u.uid === db.session, name: u.nickname || '친구 ' + u.number, xp: u.stats.xp, weekXp: u.stats.weekKey === weekKey() ? u.stats.weekXp : 0, streak: u.stats.streak, lastDay: u.stats.lastDay, learned: u.stats.learned, mastered: u.stats.mastered, badges: Object.keys(u.stats.badges || {}).length }));
   },
 
   // ----- 교사용 -----

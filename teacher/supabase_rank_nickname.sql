@@ -1,3 +1,4 @@
+-- ⚠️ 옛 내용이에요. 지금은 teacher/supabase_names_rule.sql 이 기준이니 다시 실행하지 마세요.
 -- ======================================================================
 -- 순위표의 가린 실명(김*영)을 공용 닉네임으로 바꾸기 (2026-12-21, 선생님 요청)
 --   MY Lesson Escape(esc_rank), MY Word Quest(wq_rank), MY Word Rush(wr_get_leaderboard)

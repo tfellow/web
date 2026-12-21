@@ -300,7 +300,7 @@
       const rows = (d && d.top || []).map(t => [esc(t.rank), esc(t.class_no ? t.class_no + "반" : "—"), esc(t.name || t.email || "—"), esc(DIFF[t.d] || "—"), esc(t.score), esc(t.acc != null ? t.acc + "%" : "—"), esc(t.fast ?? "—"), esc(mmss(t.sec))]);
       box.innerHTML = `<div class="card"><h2 tabindex="-1">중${g} L${n} 등수 · ${esc(d && d.n || 0)}명</h2>
         <p class="note">학생마다 세 난이도 중 가장 높은 점수. 빠른 답이 많으면 찍었을 수 있어요. 학생 화면에는 상위 10명만 닉네임으로 보여요.</p>
-        ${rows.length ? table(["등수", "반", "이름", "난이도", "점수", "정답률", "빠른 답", "시간"], rows, ["num", "", "", "", "num", "num", "num", "num"]) : `<p class="note">아직 점수 기록이 없어요.</p>`}</div>`;
+        ${rows.length ? table(["등수", "반", "닉네임 · 이름 · 학번", "난이도", "점수", "정답률", "빠른 답", "시간"], rows, ["num", "", "", "", "num", "num", "num", "num"]) : `<p class="note">아직 점수 기록이 없어요.</p>`}</div>`;
       $("h2", box).focus(); box.scrollIntoView({behavior: "smooth"});
     });
     host.querySelectorAll("[data-qv]").forEach(b => b.onclick = async () => {

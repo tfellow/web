@@ -3,6 +3,18 @@ import * as audio from '../audio/engine.js'
 import {worth} from '../game/hint.js'
 export const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)],app=$('#app')
 export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+// 닉네임(최대 12글자)을 좁은 칸에 넣기: 길면 두 줄로 나누고, 칸 너비에 맞게 글자를 줄여요 (css/theme.css 의 nk-box)
+export function nickBox(v){
+ const c=[...String(v||'학생')],n=c.length
+ let at=0
+ if(n>6){
+   at=Math.ceil(n/2)
+   const gaps=c.map((x,i)=>x===' '?i:-1).filter(i=>i>0&&Math.max(i,n-i-1)<=at+2)
+   if(gaps.length)at=gaps.sort((a,b)=>Math.max(a,n-a)-Math.max(b,n-b))[0]
+ }
+ const a=c.slice(0,at||n).join('').trim(),b=at?c.slice(at).join('').trim():''
+ return `<nk-box><nk-t style="--n:${Math.max([...a].length,[...b].length,3)}">${esc(a)}${b?'<br>'+esc(b):''}</nk-t></nk-box>`
+}
 export const fmt=n=>Math.round(n||0).toLocaleString('ko-KR')
 export const date=v=>v?new Date(v).toLocaleDateString('ko-KR'):'아직 없음'
 export const options=(obj,val)=>Object.entries(obj).map(([k,v])=>`<option value="${esc(k)}" ${String(val)===k?'selected':''}>${esc(v)}</option>`).join('')

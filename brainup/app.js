@@ -587,10 +587,10 @@
         h += '<div class="tbl-wrap"><table><tr><th>순위</th><th>반</th><th class="num">1인당 평균</th><th class="num">참여</th><th class="num">반 점수</th><th class="num">정답률</th></tr>' +
           rows.map(function (r) { return "<tr><td class='medal'>" + medal(r.rank) + "</td><td><b>" + className(r.grade, r.class_no) + "</b></td><td class='num'><b>" + r.avg_pts + "</b>점</td><td class='num'>" + r.players + "/" + r.size + "명</td><td class='num'>" + num(r.pts) + "</td><td class='num'>" + pct(r.ok, r.n) + "%</td></tr>"; }).join("") + "</table></div>";
       } else {
-        h += '<div class="tbl-wrap"><table><tr><th>순위</th><th>닉네임</th>' + (state.admin ? "<th>이름</th>" : "") + '<th>반</th><th class="num">' + (tab === "acc" ? "정답률" : "점수") + '</th><th class="num">' + (tab === "acc" ? "점수" : "정답률") + '</th><th class="num">푼 문제</th><th class="num">배지</th></tr>' +
+        h += '<div class="tbl-wrap"><table><tr><th>순위</th><th>닉네임</th>' + (state.admin ? "<th>이름</th><th>학번</th>" : "") + '<th class="num">' + (tab === "acc" ? "정답률" : "점수") + '</th><th class="num">' + (tab === "acc" ? "점수" : "정답률") + '</th><th class="num">푼 문제</th><th class="num">배지</th></tr>' +
           rows.map(function (r) {
-            return "<tr class='" + (r.me ? "me" : "") + "'><td class='medal'>" + medal(r.rank) + "</td><td>" + esc(r.nickname) + (r.me ? " (나)" : "") + (r.hidden ? ' <span title="순위표에서 빠짐">🙈</span>' : "") + "</td>" + (state.admin ? "<td>" + esc(r.name || r.email || "") + "</td>" : "") +
-              "<td>" + className(r.grade, r.class_no) + "</td><td class='num'><b>" + (tab === "acc" ? r.acc + "%" : num(r.pts)) + "</b></td><td class='num'>" + (tab === "acc" ? num(r.pts) : r.acc + "%") + "</td><td class='num'>" + num(r.n) + "</td><td class='num'>" + (r.queen ? '<span title="' + QUEENS[r.queen].name + '">' + QUEENS[r.queen].icon + "👑</span> " : "") + (r.tiers || 0) + "</td></tr>";
+            return "<tr class='" + (r.me ? "me" : "") + "'><td class='medal'>" + medal(r.rank) + "</td><td>" + esc(r.nickname) + (r.me ? " (나)" : "") + (r.hidden ? ' <span title="순위표에서 빠짐">🙈</span>' : "") + "</td>" + (state.admin ? "<td>" + esc(r.name || r.email || "") + "</td><td>" + (r.grade ? r.grade * 10000 + r.class_no * 100 + (r.no || 0) : "") + "</td>" : "") +
+              "<td class='num'><b>" + (tab === "acc" ? r.acc + "%" : num(r.pts)) + "</b></td><td class='num'>" + (tab === "acc" ? num(r.pts) : r.acc + "%") + "</td><td class='num'>" + num(r.n) + "</td><td class='num'>" + (r.queen ? '<span title="' + QUEENS[r.queen].name + '">' + QUEENS[r.queen].icon + "👑</span> " : "") + (r.tiers || 0) + "</td></tr>";
           }).join("") + "</table></div>";
       }
       $("#board").innerHTML = h;

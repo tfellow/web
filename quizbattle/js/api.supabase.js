@@ -81,7 +81,7 @@ async function loadMe() {
   }
   denied = ''
   const meta = s.user.user_metadata || {}
-  return me = {email: low(d.email || s.user.email), name: d.name || meta.full_name || meta.name || (d.admin ? '선생님' : '학생'),
+  return me = {uid: s.user.id, email: low(d.email || s.user.email), nickname: d.nickname || '학생', name: d.name || meta.full_name || meta.name || (d.admin ? '선생님' : '학생'),
     grade: d.grade ?? null, classNum: d.class_no ?? null, studentNum: d.student_no ?? null, isTeacher: d.admin === true}
 }
 export async function init() { try { return {user: await loadMe()} } catch (e) { console.warn(e); return {user: null} } }
@@ -122,7 +122,8 @@ export async function listRoster() {
   if (rosterCache) return structuredClone(rosterCache)
   const c = await client()
   const rows = await allRows(() => c.from('roster').select('email,name,grade,class_no,student_no').order('grade').order('class_no').order('student_no'))
-  rosterCache = rows.filter(r => r.email).map(r => ({email: low(r.email), name: r.name || r.email, grade: r.grade, classNum: r.class_no, studentNum: r.student_no}))
+  const nicks = new Map((await allRows(() => c.from('profiles').select('email,nickname').order('email'))).map(p => [low(p.email), p.nickname]))
+  rosterCache = rows.filter(r => r.email).map(r => ({email: low(r.email), nickname: nicks.get(low(r.email)) || '', name: r.name || r.email, grade: r.grade, classNum: r.class_no, studentNum: r.student_no}))
   return structuredClone(rosterCache)
 }
 
@@ -200,13 +201,15 @@ async function send(id, payload) {
 }
 
 /* ---------- 라이브 게임: 교사 ---------- */
-const toPlayer = r => ({email: low(r.email), name: r.name, grade: r.grade, classNum: r.class_no, studentNum: r.student_no, avatar: r.avatar})
+// 학생 화면으로 보내는 것에는 실명·이메일을 넣지 않아요. 누구 것인지는 uid(뜻 없는 계정 번호)로 구분해요.
+const uids = {}, keyOf = email => uids[low(email)] || low(email)
+const toPlayer = r => (uids[low(r.email)] = r.user_id, {uid: r.user_id, email: low(r.email), nickname: r.nickname || '학생', name: r.name, grade: r.grade, classNum: r.class_no, studentNum: r.student_no, avatar: r.avatar})
 const pending = {}                                      // sendTo 묶어 보내기 (한 번에 30명 결과)
 function flushPrivate(id) {
   const map = pending[id]; delete pending[id]
   if (!map) return
   rpc('qb_set_private', {p_game: id, p_map: map}).catch(e => console.warn(e))
-  send(id, {to: map}).catch(e => console.warn(e))
+  send(id, {to: Object.fromEntries(Object.entries(map).map(([email, m]) => [keyOf(email), m]))}).catch(e => console.warn(e))
 }
 export const host = {
   async create({setId, mode, settings, questions}) {
@@ -258,7 +261,7 @@ export const host = {
   },
   async kick(id, email) {
     ok(await (await client()).from('qb_players').update({kicked: true}).eq('game_id', id).eq('email', low(email)))
-    await send(id, {to: {[low(email)]: {type: 'kicked'}}})
+    await send(id, {to: {[keyOf(email)]: {type: 'kicked'}}})
   },
   async finish(id, report) {
     flushPrivate(id)
@@ -286,7 +289,7 @@ export const player = {
     return {...r, state: localTimes(r.state)}
   },
   async subscribe(id, cb) {
-    const email = me?.email
+    const uid = me?.uid
     const deliver = m => {
       if (!m || typeof m !== 'object') return
       if (m.type === 'question') m = {...m, submitted: answered.has(id + ':' + m.qIndex)}
@@ -294,7 +297,7 @@ export const player = {
     }
     const refetch = async () => { try { deliver(await rpc('qb_my_state', {p_game: id})) } catch (e) { console.warn(e) } }
     const x = await chan(id, refetch)
-    const f = p => { if (p.msg) deliver(p.msg); else if (p.to && email && p.to[email]) deliver(p.to[email]) }
+    const f = p => { if (p.msg) deliver(p.msg); else if (p.to && uid && p.to[uid]) deliver(p.to[uid]) }
     x.listeners.add(f)
     await refetch()
     const onVis = () => { if (document.visibilityState === 'visible') refetch() }

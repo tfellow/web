@@ -1,5 +1,5 @@
 import { gate, db, $, $$, esc, toast, fmtSec, fmtDate, toDate, pickPerStudent, rankSort, modeBadge } from "./common.js?v=4";
-import { collection, query, where, getDocs, doc, getDoc, addDoc, setDoc, serverTimestamp } from "./sb.js?v=4";
+import { sb, collection, query, where, getDocs, doc, getDoc, addDoc, setDoc, serverTimestamp } from "./sb.js?v=4";
 import { tokenize, isCorrect, shuffle, shuffledPerm, PALETTE, isWordCorrect, wordPrimary, chipText } from "./core.js?v=4";
 
 const ctx = await gate({ needProfile: true });
@@ -578,12 +578,14 @@ function speak(btn) {
 async function renderBoard(el) {
   if (!el) return;
   el.innerHTML = `<div class="loading">순위표 불러오는 중…</div>`;
-  const row = (x, i) => `<tr class="${x.uid === ctx.user.uid ? "me" : ""}"><td>${i + 1}</td><td>${esc(x.nickname)}</td><td class="r">${x.score} / ${x.total}</td><td class="r">${fmtSec(x.timeSec)}</td></tr>`;
+  const row = (x, i) => `<tr class="${x.me ? "me" : ""}"><td>${i + 1}</td><td>${esc(x.nickname)}</td><td class="r">${x.score} / ${x.total}</td><td class="r">${fmtSec(x.timeSec)}</td></tr>`;
   try {
-    const s = await getDocs(query(collection(db, "board"), where("testId", "==", testId)));
-    const list = rankSort(pickPerStudent(s.docs.map(d => d.data()), "best"));
+    // 순위는 서버 함수로만 받아요: 학생에게는 닉네임만, 교사에게는 닉네임 · 이름 · 학번 (teacher/supabase_names_rule.sql)
+    const { data, error } = await sb.rpc("cz_rank", { p_test: testId });
+    if (error) throw error;
+    const list = rankSort(pickPerStudent(data, "best"));
     if (!list.length) { el.innerHTML = `<p class="muted">아직 기록이 없습니다.</p>`; return; }
-    const me = list.findIndex(x => x.uid === ctx.user.uid);
+    const me = list.findIndex(x => x.me);
     el.innerHTML = `<table class="tbl"><thead><tr><th>순위</th><th>닉네임</th><th class="r">점수</th><th class="r">시간</th></tr></thead><tbody>
       ${list.slice(0, 10).map(row).join("")}
       ${me >= 10 ? `<tr><td colspan="4" class="muted">…</td></tr>` + row(list[me], me) : ""}

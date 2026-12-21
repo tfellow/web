@@ -130,7 +130,8 @@ create trigger cz_submissions_guard before update on public.cz_submissions
 
 -- 순위표: 학교 계정은 읽기, 학생은 자기 기록만 (실명·이메일 없이), 교사는 점수만 고치기
 drop policy if exists cz_board_read on public.cz_board;
-create policy cz_board_read on public.cz_board for select to authenticated using (public.cz_school());
+create policy cz_board_read on public.cz_board for select to authenticated   -- 학생 순위는 cz_rank 함수로 (teacher/supabase_names_rule.sql)
+  using (public.cz_school() and (uid = public.cz_me() or owner = public.cz_me() or public.is_admin()));
 drop policy if exists cz_board_ins on public.cz_board;
 create policy cz_board_ins on public.cz_board for insert to authenticated
   with check (public.cz_school() and uid = public.cz_me() and not (data ? 'realName') and not (data ? 'email'));
@@ -220,7 +221,8 @@ create policy ds_prog_upd on public.ds_progress for update to authenticated
 
 -- 랭킹: 학교 계정은 읽기, 본인만 쓰기
 drop policy if exists ds_board_read on public.ds_board;
-create policy ds_board_read on public.ds_board for select to authenticated using (public.cz_school());
+create policy ds_board_read on public.ds_board for select to authenticated   -- 학생 순위는 ds_rank 함수로 (teacher/supabase_names_rule.sql)
+  using (public.cz_school() and (id = public.cz_me() or public.is_admin()));
 drop policy if exists ds_board_ins on public.ds_board;
 create policy ds_board_ins on public.ds_board for insert to authenticated
   with check (public.cz_school() and id = public.cz_me() and lower(data ->> 'uid') = public.cz_me());

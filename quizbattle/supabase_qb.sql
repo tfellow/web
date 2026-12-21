@@ -21,6 +21,7 @@ language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
     'email', lower(coalesce(auth.jwt() ->> 'email', '')),
     'admin', public.is_admin(), 'can', public.qb_can(),
+    'nickname', public.nick_of(auth.jwt() ->> 'email'),
     'name', r.name, 'grade', r.grade, 'class_no', r.class_no, 'student_no', r.student_no,
     'now', (extract(epoch from clock_timestamp()) * 1000)::bigint)
   from (select 1) one
@@ -70,6 +71,7 @@ create table if not exists public.qb_players (
   email text not null,
   user_id uuid default auth.uid(),
   name text, grade int, class_no int, student_no int,
+  nickname text,   -- 학생들이 함께 보는 화면에는 이것만 나와요
   avatar text,
   team jsonb, result jsonb,
   kicked boolean not null default false, left_at timestamptz,

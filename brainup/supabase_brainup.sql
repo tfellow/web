@@ -461,7 +461,7 @@ declare d date := public.bu_today(); ws date := date_trunc('week', public.bu_tod
 begin
   if auth.uid() is null or not public.bu_can() then raise exception 'BU_DENIED'; end if;
   if p_scope = 'class' then
-    with r as (select lower(email) email, grade, class_no from public.roster where grade is not null and class_no is not null),
+    with r as (select lower(email) email, grade, class_no from public.roster where grade is not null and class_no is not null and not public.is_admin_email(email)),
          sz as (select grade, class_no, count(*) n from r group by 1, 2),
          w as (select lower(b.email) email, sum(b.pts) pts, sum(b.n) n, sum(b.ok) ok from public.bu_daily b where b.day >= ws group by 1),
          c as (select r.grade, r.class_no, coalesce(sum(w.pts), 0) pts, coalesce(sum(w.n), 0) n, coalesce(sum(w.ok), 0) ok,
@@ -477,17 +477,17 @@ begin
     select user_id, sum(pts) pts, sum(n) n, sum(ok) ok from public.bu_daily
     where (p_scope = 'all' or p_scope = 'acc' or day >= ws) group by user_id),
   f as (
-    select b.*, p.nickname, p.email, p.tiers, p.hide_rank, r.grade, r.class_no, r.name,
+    select b.*, p.nickname, p.email, p.tiers, p.hide_rank, r.grade, r.class_no, r.student_no, r.name,
            case when b.n > 0 then round(100.0 * b.ok / b.n, 1) else 0 end acc
     from b join public.bu_profile p using (user_id)
     left join public.roster r on lower(r.email) = lower(p.email)
-    where (p_scope <> 'acc' or b.n >= 20)
+    where not public.is_admin_email(p.email) and (p_scope <> 'acc' or b.n >= 20)
       and (not p.hide_rank or p.user_id = auth.uid() or adm)),
   rk as (
     select f.*, case when p_scope = 'acc' then rank() over (order by f.acc desc, f.n desc)
                      else rank() over (order by f.pts desc, f.ok desc) end as rank from f)
   select coalesce(jsonb_agg(jsonb_build_object(
-      'rank', rank, 'nickname', nickname, 'grade', grade, 'class_no', class_no, 'pts', pts, 'n', n, 'ok', ok, 'acc', acc,
+      'rank', rank, 'nickname', nickname, 'grade', case when adm then grade end, 'class_no', case when adm then class_no end, 'no', case when adm then student_no end, 'pts', pts, 'n', n, 'ok', ok, 'acc', acc,
       'queen', (select coalesce(min(coalesce((tiers ->> c)::int, 0)), 0) from unnest(array['kor','eng','math','soc','sci','art','eco','it']) c),
       'tiers', (select coalesce(sum(coalesce((tiers ->> c)::int, 0)), 0) from unnest(array['kor','eng','math','soc','sci','art','eco','it']) c),
       'me', user_id = auth.uid(), 'hidden', hide_rank,

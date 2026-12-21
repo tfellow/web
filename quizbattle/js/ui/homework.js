@@ -32,8 +32,8 @@ export async function render(panel,id,nav){
  each('.results',async(_,i)=>{
    const results=await homework.results(list[i].id)
    pop(`<h2>${esc(list[i].title)} · ${results.filter(r=>r.submitted).length} / ${results.length}명 제출</h2>
-   <table><thead><tr><th>반</th><th>번호</th><th>학생</th><th>상태</th><th>첫 점수</th><th>최고 점수</th><th>횟수</th></tr></thead>
-   <tbody>${results.map(p=>`<tr><td>${classKey(p)}</td><td>${p.studentNum}</td><td>${esc(p.name)}</td><td>${p.submitted?'제출':'미제출'}</td><td>${p.first??'–'}</td><td>${p.best??'–'}</td><td>${p.count}</td></tr>`).join('')}</tbody></table>`,'wide')
+   <table><thead><tr><th>반</th><th>번호</th><th>닉네임</th><th>이름</th><th>상태</th><th>첫 점수</th><th>최고 점수</th><th>횟수</th></tr></thead>
+   <tbody>${results.map(p=>`<tr><td>${classKey(p)}</td><td>${p.studentNum}</td><td>${esc(p.nickname||'–')}</td><td>${esc(p.name)}</td><td>${p.submitted?'제출':'미제출'}</td><td>${p.first??'–'}</td><td>${p.best??'–'}</td><td>${p.count}</td></tr>`).join('')}</tbody></table>`,'wide')
  })
 }
 export async function studentWork(home){

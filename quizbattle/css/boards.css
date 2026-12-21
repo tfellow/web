@@ -50,3 +50,4 @@ dialog.choose{width:min(1100px,95vw)}
 .roof b{display:block;flex:none;border-radius:20px;padding:.4vh .8vw;color:white;background:var(--night);box-shadow:0 4px var(--team);font-size:2.35vh;max-width:98%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .island{width:96%;height:5vh;border-radius:12px;background:linear-gradient(#dcff8a 15%,#7ed13a 15% 36%,#379966 36% 48%,#b87249 48% 80%,#925043 80%);clip-path:polygon(0 0,100% 0,100% 42%,83% 100%,16% 100%,0 42%)}
 .crew{margin-top:1vh;display:flex;flex-wrap:wrap;justify-content:center;width:98%;height:13vh;align-content:start;font-size:3.2vh;line-height:1.32;filter:drop-shadow(0 2px 2px #132a4c99)}
+.pilot b:has(nk-box){width:100%;padding-inline:.3vw}.pilot nk-box{text-align:center}.vault b:has(nk-box){display:flex;align-items:center;gap:.3em;width:86%}

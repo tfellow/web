@@ -192,7 +192,7 @@ function person(email, info = {}, strong = false) {
   email = low(email);
   if (!email.endsWith(SCHOOL) || isTeacher(email)) return null;
   let p = state.people.get(email);
-  if (!p) { p = { email, name: "", grade: null, cls: null, no: null, roster: false, ...fromEmail(email) }; state.people.set(email, p); }
+  if (!p) { p = { email, name: "", nick: state.nicks?.get(email) || "", grade: null, cls: null, no: null, roster: false, ...fromEmail(email) }; state.people.set(email, p); }
   if (strong) { p.roster = true; rosterN = -1; }
   for (const k of ["name", "grade", "cls", "no"]) {
     const v = info[k];
@@ -267,6 +267,10 @@ async function sbLoad() {
     rows.forEach(s => person(s.email, { name: s.name, grade: s.grade, cls: s.class_no, no: s.student_no }, true));
     S.roster = rows.length;
   } catch (e) { warn("명단", e); }
+
+  try { // 공용 닉네임 (학생들끼리는 이것만 보여요. 교사는 닉네임·이름·학번을 함께 봐요)
+    (await sbAll(() => c.from("profiles").select("id,email,nickname"))).forEach(x => { (state.nicks ||= new Map()).set(low(x.email), x.nickname || ""); const p = state.people.get(low(x.email)); if (p) p.nick = x.nickname || ""; });
+  } catch (e) { warn("닉네임", e); }
 
   try { // 독서 여권 퀴즈 기록
     const titles = {};
@@ -810,7 +814,7 @@ function visiblePeople(M) {
   const f = state.f, q = low(f.q);
   return [...state.people.values()].filter(p => isReal(p, M) &&
     (!f.grade || p.grade === +f.grade) && (!f.cls || p.cls === +f.cls) &&
-    (!q || low(p.name).includes(q) || p.email.includes(q)));
+    (!q || low(p.name).includes(q) || low(p.nick).includes(q) || p.email.includes(q)));
 }
 function aggregate(range = periodRange()) {
   const [a, b] = range;
@@ -1399,7 +1403,7 @@ function viewStudents(people, M, apps) {
   const body = list.map(p => {
     const cs = cellsOf.get(p.email), x = M.get(p.email);
     const tag = p.grade && p.cls ? `${p.grade}-${p.cls}-${p.no ?? "?"}` : "";
-    return `<tr><td class="name sticky-col"><button data-who="${esc(p.email)}">${esc(p.name || p.email.split("@")[0])}</button> <span class="small muted">${tag}</span>${p.roster ? "" : ` <span class="small muted" title="독서 여권 명단에 없는 학생">·명단 밖</span>`}</td>
+    return `<tr><td class="name sticky-col"><button data-who="${esc(p.email)}">${esc(p.name || p.email.split("@")[0])}</button> <span class="small muted">${tag}${p.nick ? ` ${esc(p.nick)}` : ""}</span>${p.roster ? "" : ` <span class="small muted" title="독서 여권 명단에 없는 학생">·명단 밖</span>`}</td>
       <td class="num">${actN(p)}</td>
       ${apps.map(a => { const c = cs[a.id]; return `<td class="c ${c.on ? "on" : ""} ${c.main < 0 ? "none" : ""}">${c.html}</td>`; }).join("")}
       <td class="small">${fmtWhen(x?.last)}</td></tr>`;
@@ -1419,7 +1423,7 @@ function viewIdle(people, M) {
   });
   const sel = [3, 7, 14, 30].map(d => `<option value="${d}" ${d === state.idleDays ? "selected" : ""}>${d}일</option>`).join("");
   const cards = [...groups.entries()].map(([k, list]) => `<div class="card panel idle-cls"><h3>${k}<span class="small muted">${list.length}명</span></h3><ul>
-    ${list.map(p => { const x = M.get(p.email); const used = APPS.filter(a => x?.lastApp[a.id]).map(a => a.icon).join(""); return `<li><span><button data-who="${esc(p.email)}">${esc(p.name || p.email)}</button> <span class="muted">${p.no ? p.no + "번" : ""}</span></span><span class="muted">${x?.last ? fmtWhen(x.last) + " " + used : "기록 없음"}</span></li>`; }).join("")}
+    ${list.map(p => { const x = M.get(p.email); const used = APPS.filter(a => x?.lastApp[a.id]).map(a => a.icon).join(""); return `<li><span><button data-who="${esc(p.email)}">${esc(p.name || p.email)}</button> <span class="muted">${p.no ? p.no + "번" : ""}${p.nick ? ` ${esc(p.nick)}` : ""}</span></span><span class="muted">${x?.last ? fmtWhen(x.last) + " " + used : "기록 없음"}</span></li>`; }).join("")}
   </ul></div>`).join("");
   return `<div class="card panel"><h2>관심 필요 · <select id="idleSel">${sel}</select> 넘게 어느 앱에서도 활동이 없는 학생</h2>
     <p class="note">"기록 없음"은 연결된 앱 어디에도 기록이 없는 학생이에요. 기간 필터와 상관없이 오늘 기준으로 계산해요.</p></div>
@@ -1569,7 +1573,7 @@ function openStudent(email) {
   }).join("");
   const evs = evsOf(email).slice().sort((a, b) => b.t - a.t);
   const rw = Object.values(state.hub.log || {}).filter(l => l.email === email && !l.skipped).sort((a, b) => b.t - a.t);
-  $("#modalBody").innerHTML = `<h2>${esc(p.name || email)}</h2>
+  $("#modalBody").innerHTML = `<h2>${esc(p.name || email)}${p.nick ? ` <span class="small muted">${esc(p.nick)}</span>` : ""}</h2>
     <div class="muted">${p.grade ? `${p.grade}학년 ${p.cls}반 ${p.no ?? "?"}번 · ` : ""}${esc(email)}${p.roster ? "" : " · 독서 여권 명단에 없음"}</div>
     <div style="margin-top:6px"><button class="btn sm" id="btnHide">🙈 테스트 계정이라 숨기기</button></div>
     <p class="note">카드의 숫자는 ${periodLabel()} 기준이고, "누적"은 지금까지 전체예요.</p>
@@ -1597,10 +1601,10 @@ function bindView() {
 function exportCsv() {
   const M = aggregate(), people = sortPeople(visiblePeople(M)), apps = shownApps().filter(a => loadedApps().includes(a));
   const q = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
-  const rows = [["학년", "반", "번호", "이름", "이메일", ...apps.map(a => a.name), "마지막 활동"].map(q).join(",")];
+  const rows = [["학년", "반", "번호", "이름", "닉네임", "이메일", ...apps.map(a => a.name), "마지막 활동"].map(q).join(",")];
   people.forEach(p => {
     const x = M.get(p.email);
-    rows.push([p.grade, p.cls, p.no, p.name, p.email, ...apps.map(a => cell(a.id, p.email, x).csv), x?.last ? kday(x.last) : ""].map(q).join(","));
+    rows.push([p.grade, p.cls, p.no, p.name, p.nick, p.email, ...apps.map(a => cell(a.id, p.email, x).csv), x?.last ? kday(x.last) : ""].map(q).join(","));
   });
   const blob = new Blob(["﻿" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);

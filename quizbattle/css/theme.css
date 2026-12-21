@@ -42,3 +42,4 @@ dialog{color:inherit;background:#261d50;width:min(520px,95vw);max-height:91dvh;p
 @keyframes pop{from{opacity:0;transform:scale(.9) translateY(10px)}}@keyframes bounce{0%{transform:scale(.6)}65%{transform:scale(1.06)}}
 @keyframes pulse{to{box-shadow:0 0 28px #ff376e99;transform:scale(1.055)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+nk-box{display:block;container-type:inline-size;flex:1;min-width:0;width:100%;text-align:left}nk-t{display:block;font-size:min(1em,calc(97cqw / var(--n)));line-height:1.12;white-space:nowrap}

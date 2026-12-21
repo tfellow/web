@@ -607,7 +607,7 @@
             : `
             <div class="table-wrap">
               <table class="data-table">
-                <thead><tr><th>순위</th><th>학생</th><th>학년</th><th>최고점(합산)</th><th>플레이 수</th></tr></thead>
+                <thead><tr><th>순위</th><th>학생</th><th>최고점(합산)</th><th>플레이 수</th></tr></thead>
                 <tbody>
                   ${state.leaderboard
                     .map((row, idx) => {
@@ -616,7 +616,6 @@
                         <tr>
                           <td><strong>${medal}</strong></td>
                           <td><strong>${D.escapeHtml(row.display_name)}</strong></td>
-                          <td>중${row.grade}</td>
                           <td><strong style="color:var(--navy);">${row.best_score}점</strong></td>
                           <td>${row.total_plays}회</td>
                         </tr>

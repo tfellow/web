@@ -217,13 +217,13 @@ async function result(main, id, go) {
     <section class="tiles"><div class="tile"><b>${sub}</b><span>제출</span></div><div class="tile"><b>${r.doing.length}</b><span>푸는 중</span></div><div class="tile"><b>${absent.length}</b><span>미응시</span></div><div class="tile"><b>${sub ? `${pct(avg, n)}%` : '-'}</b><span>평균 정답률</span></div></section>
     <section class="panel"><div class="sec-h"><h2>순위</h2>${classes.length > 1 ? `<select id="cf" aria-label="반" style="width:auto"><option value="">전체 반</option>${classes.map(k => `<option value="${k}">${k}반</option>`).join('')}</select>` : ''}</div>
     <p class="muted small">정답률이 높은 순서, 같으면 걸린 시간이 짧은 순서예요(0.1초 단위). 둘 다 같으면 공동 순위예요.</p>
-    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>순위</th><th>학번</th><th>이름</th><th>맞은 수</th><th>정답률</th><th>걸린 시간</th><th>제출한 시각</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></section>
-    ${r.doing.length ? `<section class="panel"><h2>푸는 중</h2><p>${r.doing.map(x => `${sid(x)} ${esc(x.name)} <small class="muted">${x.done}/${n}</small>`).join(' · ')}</p></section>` : ''}
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>순위</th><th>학번</th><th>이름</th><th>닉네임</th><th>맞은 수</th><th>정답률</th><th>걸린 시간</th><th>제출한 시각</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></section>
+    ${r.doing.length ? `<section class="panel"><h2>푸는 중</h2><p>${r.doing.map(x => `${sid(x)} ${esc(x.name)} <small class="muted">${esc(x.nickname || '')} ${x.done}/${n}</small>`).join(' · ')}</p></section>` : ''}
     ${absent.length ? `<section class="panel"><h2>미응시 <small class="muted">${absent.length}명</small></h2><p>${absent.map(u => `${sid(u)} ${esc(u.name)}`).join(' · ')}</p><p class="muted small">단어숲에 한 번이라도 로그인한 학생만 나와요.</p></section>` : ''}
     <section class="panel"><h2>문제별 정답률</h2><div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>유형</th><th>문제</th><th>정답</th><th>정답률</th></tr></thead><tbody>${items.map(({ q, p }) => `<tr><td>${esc(CH_TYPES[q.t]?.name || q.t)}</td><td class="small">${promptText(q)}</td><td><b>${esc(q.a)}</b></td><td class="${p == null ? '' : p >= 80 ? 'good' : p >= 60 ? 'warn' : 'crit'}">${p == null ? '-' : p + '%'}</td></tr>`).join('')}</tbody></table></div></section>`;
   const $ = s => main.querySelector(s);
   const draw = () => {
-    $('#tb').innerHTML = r.rows.filter(x => !cls || String(x.class_no) === cls).map(x => `<tr><td><b>${['🥇', '🥈', '🥉'][x.rk - 1] || ''} ${x.rk}</b></td><td>${sid(x)}</td><td>${esc(x.name)}</td><td>${x.score} / ${x.total}</td><td><b>${pct(x.score, x.total)}%</b></td><td>${secText(x.elapsed_ms)}</td><td>${whenSec(x.submitted_at)}${x.auto ? ' <small class="muted">자동</small>' : ''}</td><td><button class="btn sm ghost" data-v="${x.entry_id}">답안</button></td></tr>`).join('') || '<tr><td colspan="8" class="muted">아직 제출한 학생이 없어요.</td></tr>';
+    $('#tb').innerHTML = r.rows.filter(x => !cls || String(x.class_no) === cls).map(x => `<tr><td><b>${['🥇', '🥈', '🥉'][x.rk - 1] || ''} ${x.rk}</b></td><td>${sid(x)}</td><td>${esc(x.name)}</td><td>${esc(x.nickname || '')}</td><td>${x.score} / ${x.total}</td><td><b>${pct(x.score, x.total)}%</b></td><td>${secText(x.elapsed_ms)}</td><td>${whenSec(x.submitted_at)}${x.auto ? ' <small class="muted">자동</small>' : ''}</td><td><button class="btn sm ghost" data-v="${x.entry_id}">답안</button></td></tr>`).join('') || '<tr><td colspan="8" class="muted">아직 제출한 학생이 없어요.</td></tr>';
   };
   draw();
   $('#cf')?.addEventListener('change', e => { cls = e.target.value; draw(); });
@@ -232,7 +232,7 @@ async function result(main, id, go) {
   $('#tb').onclick = e => {
     const b = e.target.closest('[data-v]'); if (!b) return;
     const x = r.rows.find(y => y.entry_id === b.dataset.v);
-    const m = modal(`<h2>${sid(x)} ${esc(x.name)}</h2><p class="muted">${x.rk}위 · ${x.score} / ${x.total} · ${secText(x.elapsed_ms)}</p>
+    const m = modal(`<h2>${sid(x)} ${esc(x.name)} <small class="muted">${esc(x.nickname || '')}</small></h2><p class="muted">${x.rk}위 · ${x.score} / ${x.total} · ${secText(x.elapsed_ms)}</p>
       <ol class="ch-review">${c.questions.map(q => { const v = x.answers[q.id], ok = right(q, v); return `<li class="${ok ? 'good' : 'bad'}"><p>${ok ? '⭕' : '❌'} ${promptText(q)}</p><p class="small">답: ${esc(v || '안 씀')}${ok ? '' : ` · 정답: <b>${esc(q.a)}</b>`}</p></li>`; }).join('')}</ol>
       ${st === 'open' ? '<button class="btn danger ghost" id="re">기록을 지우고 다시 응시하게 하기</button>' : ''}`, { wide: true });
     m.el.querySelector('#re')?.addEventListener('click', async ev => {
@@ -241,8 +241,8 @@ async function result(main, id, go) {
     });
   };
   $('#csv').onclick = () => downloadCSV(`${c.title}_결과.csv`, [
-    ['순위', '학번', '학년', '반', '번호', '이름', '맞은 수', '문항 수', '정답률(%)', '걸린 시간(초)', '시작한 시각', '제출한 시각', '자동 제출'],
-    ...r.rows.map(x => [x.rk, sid(x), x.grade, x.class_no, x.number, x.name, x.score, x.total, pct(x.score, x.total), (Math.floor(x.elapsed_ms / 100) / 10).toFixed(1), new Date(x.started_at).toLocaleString('ko-KR'), new Date(x.submitted_at).toLocaleString('ko-KR'), x.auto ? '예' : '']),
-    ...absent.map(u => ['미응시', sid(u), u.grade, u.classNo, u.number, u.name, '', n, '', '', '', '', '']),
+    ['순위', '학번', '학년', '반', '번호', '이름', '닉네임', '맞은 수', '문항 수', '정답률(%)', '걸린 시간(초)', '시작한 시각', '제출한 시각', '자동 제출'],
+    ...r.rows.map(x => [x.rk, sid(x), x.grade, x.class_no, x.number, x.name, x.nickname || '', x.score, x.total, pct(x.score, x.total), (Math.floor(x.elapsed_ms / 100) / 10).toFixed(1), new Date(x.started_at).toLocaleString('ko-KR'), new Date(x.submitted_at).toLocaleString('ko-KR'), x.auto ? '예' : '']),
+    ...absent.map(u => ['미응시', sid(u), u.grade, u.classNo, u.number, u.name, u.nickname || '', '', n, '', '', '', '', '']),
   ]);
 }

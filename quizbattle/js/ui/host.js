@@ -9,16 +9,17 @@ import {correctText,publicQuestion} from '../game/judge.js'
 import {buildReport,answerLabel} from '../game/report.js'
 import {asQuiz,opened,seen} from '../game/hint.js'
 import * as audio from '../audio/engine.js'
-import {app,$,$$,on,each,button as btn,esc,fmt,toast,pop,fit,connect,sim,timer,tick,tiles,picture,logo,count,clueBox,showClues} from './shared.js'
+import {nickBox,app,$,$$,on,each,button as btn,esc,fmt,toast,pop,fit,connect,sim,timer,tick,tiles,picture,logo,count,clueBox,showClues} from './shared.js'
 import {defaults,settings,persist} from './settings.js'
 import {qr} from './qr.js'
 import {podium} from './podium.js'
 let g,page,off,clock,nextTimer,busy=false,lobbyTimer,queue=Promise.resolve()
 const isGame=()=>!!rules[g.mode]
 let redraw,teamTimer
-const teamList=()=>g.teams.map(t=>({...t,members:g.players.filter(p=>p.team===t.id).map(p=>p.email)}))
+const teamList=()=>g.teams.map(t=>({...t,members:g.players.filter(p=>p.team===t.id).map(p=>p.uid)}))
 const save=()=>sessionStorage.setItem('qb_host',JSON.stringify(g))
-const name=p=>esc(g.settings.mask&&p.email?p.name[0]+'*'+p.name.slice(2):p.name)
+// 반 친구들이 함께 보는 화면이라 닉네임만 보여요. 실명·학번은 보고서에 나와요. (팀에는 email 이 없어요)
+const name=p=>esc(p.email?p.nickname||'학생':p.name)
 const teamOf=p=>g.teams.find(t=>t.id===p.team)
 const broadcast=msg=>host.broadcast(g.gameId,msg)
 const visible=()=>g.teams.length?g.teams:g.mode==='survival'?g.players.filter(p=>p.hearts):g.players
@@ -144,7 +145,7 @@ function lobbyUpdate(newPlayer){
 }
 function syncLobby(){
  if(g.phase!=='lobby')return
- const msg={...(isGame()?{type:'arcade-lobby',game:g.mode,minutes:g.settings.minutes}:{type:'lobby'}),players:g.players.map(({email,name,avatar,team})=>({email,name,avatar,team})),teams:g.teams,settings:g.settings}
+ const msg={...(isGame()?{type:'arcade-lobby',game:g.mode,minutes:g.settings.minutes}:{type:'lobby'}),players:g.players.map(({uid,nickname,avatar,team})=>({uid,nickname,avatar,team})),teams:g.teams,settings:g.settings}
  queue=queue.catch(()=>{}).then(()=>broadcast(msg));return queue
 }
 function lobby(){
@@ -176,7 +177,7 @@ function lobby(){
 }
 function paintNames(newPlayer){
  $('#counter').textContent=g.players.length+'명'
- const badges=list=>list.map(p=>`<button draggable="true" class="${p===newPlayer?'arrived':''}" data-p="${g.players.indexOf(p)}"><span>${p.avatar}</span> ${name(p)}</button>`).join('')
+ const badges=list=>list.map(p=>`<button draggable="true" class="${p===newPlayer?'arrived':''}" data-p="${g.players.indexOf(p)}"><span>${p.avatar}</span> ${nickBox(p.nickname)}</button>`).join('')
  const el=$('#names')
  el.className=g.teams.length?'groups':'badges'
  el.dataset.teams=g.teams.length

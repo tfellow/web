@@ -1876,7 +1876,7 @@
           var rk = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1;
           var who = nickTo[r.nickname];
           return '<li class="' + (i < 3 ? "top3" : "") + '"><span class="rk">' + rk + '</span><span class="nm">' + esc(r.nickname) +
-            (who ? ' <span class="muted" style="font-size:.85rem">' + esc((who.grade ? who.grade + "-" + who.class_no + " " : "") + (who.name || "")) + "</span>" : "") +
+            (who ? ' <span class="muted" style="font-size:.85rem">' + esc((who.grade ? who.grade * 10000 + who.class_no * 100 + (who.student_no || 0) + " " : "") + (who.name || "")) + "</span>" : "") +
             '</span><span class="ms">🥇' + r.gold + " 🥈" + r.silver + " 🥉" + r.bronze + " ⭐" + r.stars + "</span></li>";
         }).join("") + "</ol>" : '<p class="muted">아직 메달을 받은 학생이 없어요.</p>') + "</div>";
     }

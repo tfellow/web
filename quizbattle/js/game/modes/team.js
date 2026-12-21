@@ -4,6 +4,6 @@ export function updateTeams(teams,players){
  return teams.map(t=>{
    const members=players.filter(p=>p.team===t.id).sort((a,b)=>b.score-a.score)
    const points=teamPoints(members)
-   return {...t,points,score:t.score+points,mvp:members[0]?.name,size:members.length}
+   return {...t,points,score:t.score+points,mvp:members[0]?.nickname,size:members.length}
  })
 }

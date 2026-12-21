@@ -281,21 +281,21 @@ export async function rank(main) {
     <div class="chips"><button class="chip-btn on" data-s="class">우리 반</button><button class="chip-btn" data-s="grade">${u.grade}학년 전체</button></div>
     <div class="chips sm">${Object.entries(metrics).map(([k, [t]]) => `<button class="chip-btn ${k === metric ? 'on' : ''}" data-mt="${k}">${t}</button>`).join('')}</div>
     <div id="rk"><div class="empty">불러오는 중…</div></div>
-    <p class="muted small center">랭킹은 매주 월요일에 새로 시작해요. 이름 옆 숫자는 반-번호예요.</p>`;
+    <p class="muted small center">이번 주 XP는 매주 월요일에 새로 시작해요. 친구들에게는 닉네임만 보여요.</p>`;
   let cache = {};
   const draw = async () => {
     const key = scope;
     cache[key] = cache[key] || await S.store.board({ grade: u.grade, classNo: scope === 'class' ? u.classNo : null });
     const list = [...cache[key]].sort((a, b) => (b[metric] || 0) - (a[metric] || 0));
     // 오늘 반영 안 된 내 기록 보정
-    const mine = list.find(x => x.uid === u.uid); if (mine) { const st = stats(); Object.assign(mine, { xp: st.xp, weekXp: st.weekXp, streak: liveStreak(st), learned: st.learned }); list.sort((a, b) => (b[metric] || 0) - (a[metric] || 0)); }
-    const myRank = list.findIndex(x => x.uid === u.uid) + 1;
+    const mine = list.find(x => x.me); if (mine) { const st = stats(); Object.assign(mine, { xp: st.xp, weekXp: st.weekXp, streak: liveStreak(st), learned: st.learned }); list.sort((a, b) => (b[metric] || 0) - (a[metric] || 0)); }
+    const myRank = list.findIndex(x => x.me) + 1;
     const unit = metrics[metric][1];
     const top = list.slice(0, 3);
     main.querySelector('#rk').innerHTML = `
-      ${myRank ? `<div class="panel me-rank"><b>${myRank}위</b><span>/ ${list.length}명</span><span class="muted">${myRank === 1 ? '1등이에요! 👑' : `${list[myRank - 2]?.name}님까지 ${(list[myRank - 2]?.[metric] || 0) - (list[myRank - 1]?.[metric] || 0)}${unit}`}</span></div>` : ''}
-      <div class="podium">${[1, 0, 2].map(i => top[i] ? `<div class="pd p${i + 1} ${top[i].uid === u.uid ? 'me' : ''}"><span class="medal">${['🥇', '🥈', '🥉'][i]}</span><b>${esc(top[i].name)}</b><small>${(top[i][metric] || 0).toLocaleString()}${unit}</small><div class="pillar"></div></div>` : '<div></div>').join('')}</div>
-      <ol class="rlist">${list.slice(3, 50).map((x, i) => `<li class="${x.uid === u.uid ? 'me' : ''}"><span class="rn">${i + 4}</span><b>${esc(x.name)}</b><small class="muted">${scope === 'grade' ? `${x.classNo}반` : `${x.number}번`}</small><span class="rv">${(x[metric] || 0).toLocaleString()}${unit}</span></li>`).join('')}</ol>`;
+      ${myRank ? `<div class="panel me-rank"><b>${myRank}위</b><span>/ ${list.length}명</span><span class="muted">${myRank === 1 ? '1등이에요! 👑' : `${esc(list[myRank - 2]?.name)}님까지 ${(list[myRank - 2]?.[metric] || 0) - (list[myRank - 1]?.[metric] || 0)}${unit}`}</span></div>` : ''}
+      <div class="podium">${[1, 0, 2].map(i => top[i] ? `<div class="pd p${i + 1} ${top[i].me ? 'me' : ''}"><span class="medal">${['🥇', '🥈', '🥉'][i]}</span><b>${esc(top[i].name)}</b><small>${(top[i][metric] || 0).toLocaleString()}${unit}</small><div class="pillar"></div></div>` : '<div></div>').join('')}</div>
+      <ol class="rlist">${list.slice(3, 50).map((x, i) => `<li class="${x.me ? 'me' : ''}"><span class="rn">${i + 4}</span><b>${esc(x.name)}</b><span class="rv">${(x[metric] || 0).toLocaleString()}${unit}</span></li>`).join('')}</ol>`;
   };
   main.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { scope = b.dataset.s; main.querySelectorAll('[data-s]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
   main.querySelectorAll('[data-mt]').forEach(b => b.onclick = () => { metric = b.dataset.mt; main.querySelectorAll('[data-mt]').forEach(x => x.classList.toggle('on', x === b)); draw(); });

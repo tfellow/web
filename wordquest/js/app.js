@@ -57,7 +57,7 @@ function profile(){
 async function rank(){
  const list=await api.leaderboard(scope==='daily'?'class':scope)
  const rows=scope==='daily'?list.filter(x=>x.daily!=null).sort((a,b)=>b.daily-a.daily):list
- return `<div class="narrow"><h2>${scope==='daily'?'오늘의 도전 · 우리 반':'주간 순위'}</h2><div class="row tabs">${['class','grade','all','daily'].map((s,i)=>btn('rank-'+s,['우리 반','학년','전체','오늘'][i],scope===s?'purple':'glass')).join('')}</div><div class="card ranks">${rows.map((u,i)=>`<div class="row ${u.email===user.email?'mine':''}"><b>${i+1}</b> <span>${esc(u.name)}</span><small>${u.grade}학년 ${u.classNo}반</small><strong>${fmt(scope==='daily'?u.daily:u.score)} XP</strong></div>`).join('')||'오늘 첫 도전자가 되어 보세요!'}</div></div>`
+ return `<div class="narrow"><h2>${scope==='daily'?'오늘의 도전 · 우리 반':'주간 순위'}</h2><div class="row tabs">${['class','grade','all','daily'].map((s,i)=>btn('rank-'+s,['우리 반','학년','전체','오늘'][i],scope===s?'purple':'glass')).join('')}</div><div class="card ranks">${rows.map((u,i)=>`<div class="row ${u.email===user.email?'mine':''}"><b>${i+1}</b> <span>${esc(u.name)}</span><strong>${fmt(scope==='daily'?u.daily:u.score)} XP</strong></div>`).join('')||'오늘 첫 도전자가 되어 보세요!'}</div></div>`
 }
 async function render(){
  const id=++revision
