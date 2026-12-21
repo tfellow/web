@@ -154,10 +154,14 @@
   function viewNick(first) {
     var cur = state.profile ? state.profile.nickname : "";
     $("#main").innerHTML = '<div class="card center"><div style="font-size:52px">🧠</div><h2>' + (first ? "반가워요! 닉네임을 정해 주세요" : "닉네임 바꾸기") + "</h2>" +
-      '<p class="muted">순위표에는 실명 대신 <b>닉네임</b>만 보여요. (선생님은 실명도 볼 수 있어요)<br>친구를 놀리거나 실명이 드러나는 닉네임은 안 돼요.</p>' +
+      '<p class="muted">순위표에는 실명 대신 <b>닉네임</b>만 보여요. (선생님은 실명도 볼 수 있어요)<br>이 닉네임은 <b>MY 앱에서 모두 함께</b> 써요. 친구를 놀리거나 실명이 드러나는 닉네임은 안 돼요.</p>' +
       '<form id="nickF" class="sa" style="max-width:420px;margin:14px auto 0"><input id="nickI" maxlength="12" placeholder="예: 브레인퀸, 상식요정" value="' + esc(cur) + '" required><button class="btn navy">저장</button></form>' +
       (first ? "" : '<div class="row-btns" style="justify-content:center"><a class="btn" href="#/me">취소</a></div>') + "</div>";
     $("#nickI").focus();
+    // 다른 MY 앱에서 쓰는 닉네임을 미리 넣어 줘요 (공용 닉네임 = profiles.nickname)
+    if (!cur) client().from("profiles").select("nickname").eq("id", state.uid).maybeSingle().then(function (r) {
+      var el = $("#nickI"); if (el && !el.value && r.data && r.data.nickname) el.value = r.data.nickname;
+    });
     $("#nickF").onsubmit = function (ev) {
       ev.preventDefault();
       var v = $("#nickI").value.trim();

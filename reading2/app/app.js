@@ -5,7 +5,7 @@
   var SUPABASE_KEY = "sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF"; // 공개 키 (비밀 키는 절대 넣지 않음)
   var GOOGLE_CLIENT_ID = "359186883636-p0v5hfmvii2b91a4d9cccn5099bbsl0c.apps.googleusercontent.com";
   var SCHOOL_LABEL = "우리 학교";
-  var ASSET_V = "79"; // 파일을 고칠 때마다 index.html 과 여기 숫자를 같이 올려요
+  var ASSET_V = "80"; // 파일을 고칠 때마다 index.html 과 여기 숫자를 같이 올려요
   var BASE = window.APP_BASE || ""; // 미리보기용. 실제 사이트에서는 비어 있음
   var LIBS = {
     d3: "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
@@ -484,7 +484,7 @@
     ov.className = "overlay";
     ov.innerHTML =
       '<div class="card"><h2>✏️ 닉네임 바꾸기</h2>' +
-      '<p class="muted">2~12글자로 원하는 이름을 정해 보세요. 순위표에 이 이름이 보여요. 부적절한 이름은 선생님이 바꿀 수 있어요.</p>' +
+      '<p class="muted">2~12글자로 원하는 이름을 정해 보세요. 순위표에 이 이름이 보여요. 이 닉네임은 <b>MY 앱에서 모두 함께</b> 써요. 부적절한 이름은 선생님이 바꿀 수 있어요.</p>' +
       '<input id="nickin" maxlength="12" value="' + esc((state.profile && state.profile.nickname) || "") + '">' +
       '<div class="err" id="nickerr"></div>' +
       '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="nicksave">저장</button><button class="btn ghost" id="nickrand">🎲 랜덤 이름</button><button class="btn ghost" id="nickcancel">취소</button></div></div>';

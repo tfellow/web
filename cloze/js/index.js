@@ -1,6 +1,6 @@
-import { gate, db, $, $$, esc, toast, fmtDate, fmtSec, copyText, playUrl, uniqueCode, MODE_LABEL, modeBadge, questionCount, tsNum, editProfileModal, toDate, toLocalInput } from "./common.js?v=3";
-import { collection, query, where, getDocs, getDoc, doc, updateDoc, addDoc, deleteDoc, serverTimestamp, writeBatch } from "./sb.js?v=3";
-import { tokenize } from "./core.js?v=3";
+import { gate, db, $, $$, esc, toast, fmtDate, fmtSec, copyText, playUrl, uniqueCode, MODE_LABEL, modeBadge, questionCount, tsNum, editProfileModal, toDate, toLocalInput } from "./common.js?v=4";
+import { collection, query, where, getDocs, getDoc, doc, updateDoc, addDoc, deleteDoc, serverTimestamp, writeBatch } from "./sb.js?v=4";
+import { tokenize } from "./core.js?v=4";
 
 const ctx = await gate({ needProfile: true });
 const app = $("#app");

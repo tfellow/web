@@ -2,7 +2,7 @@
 // 앱 코드가 예전 Firestore 함수 이름(doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc,
 // collection, query, where, onSnapshot, serverTimestamp, Timestamp, writeBatch)을 그대로 쓰도록
 // 같은 이름의 함수를 Supabase 위에 만들어 둔 파일이에요. 표는 supabase_cloze.sql 참고 (id, data jsonb).
-import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=3";
+import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=4";
 
 // 내 컴퓨터(127.0.0.1) 미리보기에서만 시험용 가짜 서버로 바꿀 수 있어요. 실제 주소에서는 항상 진짜 Supabase.
 const SB_JS = (location.hostname === "127.0.0.1" && localStorage.getItem("sb.mockUrl")) || "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm";

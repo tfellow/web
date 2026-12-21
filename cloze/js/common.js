@@ -1,5 +1,5 @@
-import { sb, db, doc, getDoc, setDoc, serverTimestamp, collection, query, where, getDocs } from "./sb.js?v=3";
-import { SCHOOL_DOMAIN, TEACHER_EMAILS, APP_NAME, GOOGLE_CLIENT_ID } from "./config.js?v=3";
+import { sb, db, doc, getDoc, setDoc, serverTimestamp, collection, query, where, getDocs } from "./sb.js?v=4";
+import { SCHOOL_DOMAIN, TEACHER_EMAILS, APP_NAME, GOOGLE_CLIENT_ID } from "./config.js?v=4";
 
 export { db, sb, SCHOOL_DOMAIN, APP_NAME };
 
@@ -182,7 +182,7 @@ export function profileForm(el, ctx, { cancelable = false } = {}) {
     el.innerHTML = `
     <div class="card narrow">
       <h2>내 정보</h2>
-      <p class="muted">학번과 실명은 <b>선생님만</b> 볼 수 있습니다. 친구들에게는 <b>닉네임</b>만 보입니다.</p>
+      <p class="muted">학번과 실명은 <b>선생님만</b> 볼 수 있습니다. 친구들에게는 <b>닉네임</b>만 보입니다. 닉네임은 MY 앱에서 모두 함께 씁니다.</p>
       <label>학번 (5자리, 예: 1학년 3반 5번 → 10305)<input id="pfNo" inputmode="numeric" maxlength="5" value="${esc(p.studentNo || "")}"></label>
       <label>이름 (실명)<input id="pfName" maxlength="20" value="${esc(p.realName || "")}"></label>
       <label>닉네임 (순위표에 표시, 2~12자)<input id="pfNick" maxlength="12" value="${esc(p.nickname || "")}"></label>
@@ -193,6 +193,9 @@ export function profileForm(el, ctx, { cancelable = false } = {}) {
         <button class="btn primary" id="pfSave">저장</button>
       </div>
     </div>`;
+    // 다른 MY 앱에서 쓰는 닉네임을 미리 넣어 줘요 (공용 닉네임 = profiles.nickname)
+    if (!p.nickname) sb.auth.getUser().then(({ data }) => data?.user && sb.from("profiles").select("nickname").eq("id", data.user.id).maybeSingle())
+      .then(r => { const i = $("#pfNick", el); if (i && !i.value && r?.data?.nickname) i.value = r.data.nickname; }).catch(console.error);
     const err = m => { const e = $("#pfErr", el); e.textContent = m; e.classList.toggle("hidden", !m); };
     if (cancelable) $("#pfCancel", el).onclick = () => resolve(null);
     $("#pfSave", el).onclick = async () => {

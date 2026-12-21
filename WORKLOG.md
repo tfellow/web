@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-21 · Claude · teacher/supabase_nickname.sql·supabase_nickname_merge.sql(새 파일, 실행 완료), app v69, reading2/app v80, grammar(app.js v4), brainup(app.js v13), cloze(js v4), my-english-arcade(app.js), 각 설명서 · (선생님 요청) 닉네임을 하나로 통일: 기준은 profiles.nickname, 문법·Brain Up·Cloze는 트리거로 서로 맞춤, English Arcade는 profiles.nickname을 읽고 set_nickname으로 바꿈. 바꾸기 전 이름은 nick_backup_20261221(관리자 SQL로만 볼 수 있음) · 이 커밋
 - 2026-12-21 · Claude · app v68, reading2/app v79 (style.css 끝, 버전 번호) · (선생님 요청) "오늘의 추천" 책을 7가지 디자인 모두 책장 책과 같은 크기로(--pick-w), 안내 글은 책 옆에. 클레이 칸 여백, 벤토의 빈 명예의 전당 칸도 고침. 이 칸은 반이 없는 계정에만 나오니 점검할 때 꼭 볼 것 · 이 커밋
 - 2026-12-21 · Claude · korvocab · (선생님 요청) 560 수렴하다 문항 고침: 예문을 "의견이 점차 수렴되었다"로, 보기 귀착되었다→모아졌다, 풀이에 두 낱말 뜻 추가. 정답·보기 순서 그대로, BANK_VER 2 · 이번 커밋
 - 2026-12-21 · Claude · wordrush/supabase_wr.sql · (선생님 요청) 단어 세트 표(wr_custom_sets)에 만든 사람 이메일이 저장되지 않게 트리거 추가, SQL 실행 완료 · 이 커밋

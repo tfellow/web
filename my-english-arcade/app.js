@@ -45,12 +45,12 @@ function home(){
  bindFilters();$$('[data-category]').forEach(b=>b.onclick=()=>{category=b.dataset.category;home();});$$('[data-start]').forEach(b=>b.onclick=()=>start(b.dataset.start));
 }
 /* Logged in (Google): the student number comes from the account automatically (email id, e.g. 101030201@smy.ms.kr -> 101030201),
-   so only a nickname is asked, once per account per device (localStorage key myEnglishArcade.v1.nick.<uid>). Not logged in: number + nickname as before. */
+   so only a nickname is asked. It is the shared MY nickname (profiles.nickname, set_nickname RPC), cached in localStorage myEnglishArcade.v1.nick.<uid>. Not logged in: number + nickname as before. */
 const autoNumber=()=>String(user?.email||'').split('@')[0].slice(0,20)||'google';
 function userProfile(){if(!user)return read('profile',null);const name=read('nick.'+user.id,null);return name?{number:autoNumber(),name}:null;}
-function editProfile(callback){profileCallback=callback;const g=!!user;$('#number-label').style.display=g?'none':'';$('#student-number').required=!g;$('#profile-title').textContent=g?'별명 정하기':'오늘의 플레이어';$('#profile-desc').innerHTML=g?`학번은 로그인한 계정(${e(user.email)})으로 자동 기록돼요.<br>기록에 함께 보일 별명만 입력하세요.`:'이 기기에서 사용할 학번과 별명을 입력하세요.<br>공용 기기에서는 내 프로필을 선택해 주세요.';$('#student-number').value=g?autoNumber():profile?.number||'';$('#student-name').value=(g?read('nick.'+user.id,null):profile?.name)||read('profile',null)?.name||'';$('#profile').showModal();}
+function editProfile(callback){profileCallback=callback;const g=!!user;$('#number-label').style.display=g?'none':'';$('#student-number').required=!g;$('#profile-title').textContent=g?'별명 정하기':'오늘의 플레이어';$('#profile-desc').innerHTML=g?`학번은 로그인한 계정(${e(user.email)})으로 자동 기록돼요.<br>닉네임은 MY 앱에서 모두 함께 써요. (2~12글자)`:'이 기기에서 사용할 학번과 별명을 입력하세요.<br>공용 기기에서는 내 프로필을 선택해 주세요.';$('#student-number').value=g?autoNumber():profile?.number||'';$('#student-name').value=(g?read('nick.'+user.id,null):profile?.name)||read('profile',null)?.name||'';$('#profile').showModal();}
 $('#profile-cancel').onclick=()=>{$('#profile').close();profileCallback=null;};
-$('#profile-form').onsubmit=ev=>{ev.preventDefault();const name=$('#student-name').value.trim();if(user){if(!name)return;write('nick.'+user.id,name);profile={number:autoNumber(),name};}else{const number=$('#student-number').value.trim();if(!number||!name)return;profile={number,name};write('profile',profile);}$('#profile').close();if(profileCallback){const cb=profileCallback;profileCallback=null;cb();}else render();};
+$('#profile-form').onsubmit=async ev=>{ev.preventDefault();let name=$('#student-name').value.trim();if(user){if(!name)return;if(serverReady&&name!==read('nick.'+user.id,null)){const uid=user.id,r=await db.rpc('set_nickname',{p_nick:name});if(user?.id!==uid)return;if(r.error){$('#profile-desc').textContent=String(r.error.message||'닉네임을 저장하지 못했어요.');return;}name=typeof r.data==='string'&&r.data?r.data:name;}write('nick.'+user.id,name);profile={number:autoNumber(),name};}else{const number=$('#student-number').value.trim();if(!number||!name)return;profile={number,name};write('profile',profile);}$('#profile').close();if(profileCallback){const cb=profileCallback;profileCallback=null;cb();}else render();};
 function start(id,reviewIds){
  if(!profile){editProfile(()=>start(id,reviewIds));return;}
  if(id==='listening'&&!('speechSynthesis'in window)){toast('이 브라우저는 음성 읽기를 지원하지 않습니다. 다른 게임을 선택해 주세요.');return;}
@@ -153,7 +153,8 @@ async function establish(session){const u=session?.user||null;user=null;isAdmin=
   if(acc.error&&missingFn(acc.error)){ // SQL not installed yet: same rule client-side, records stay on this device (pending)
    if(isAdmin||email.endsWith('@'+CFG.schoolDomain))user=u;else blockedEmail=email;}
   else if(acc.error){cloudError='서버 권한 확인에 실패했습니다.';if(isAdmin||email.endsWith('@'+CFG.schoolDomain))user=u;else blockedEmail=email;}
-  else if(acc.data){user=u;serverReady=true;const settings=await db.from('myea_settings').select('allow_external').eq('id',1).maybeSingle();allowExternal=!!settings.data?.allow_external;}
+  else if(acc.data){user=u;serverReady=true;const settings=await db.from('myea_settings').select('allow_external').eq('id',1).maybeSingle();allowExternal=!!settings.data?.allow_external;
+   const nk=await db.from('profiles').select('nickname').eq('id',u.id).maybeSingle();if(nk.data?.nickname)write('nick.'+u.id,nk.data.nickname);/* shared MY nickname */}
   else blockedEmail=email;
   if(blockedEmail){isAdmin=false;toast('지금 계정('+blockedEmail+')은 사용할 수 없어요. 학교 Google 계정(@'+CFG.schoolDomain+')으로 로그인해 주세요. 외부 계정은 선생님이 허용해야 합니다.');}}
  profile=userProfile();if(isAdmin&&serverReady)await fetchCloud();if(!game)render();if(user)await syncPending();}
