@@ -1,3 +1,4 @@
+import { picture as themedImage } from './looks.js'
 import { teacher as api } from './api.js'
 import { add, dow, label, week, diff } from './engine.js'
 import {
@@ -14,7 +15,7 @@ const NOTICE = `[아침 체크인 안내]
 const yearStart = () => (+today().slice(0, 4) - (today().slice(5, 7) < '03' ? 1 : 0)) + '-03-01'
 const short = d => +d.slice(5, 7) + '/' + +d.slice(8)
 const button = (name, fn, disabled) => Object.assign(btn(name, fn), { disabled })
-const tori = n => Object.assign(h('img', 'tori'), { src: 'assets/' + n + '.webp', alt: '' })
+const tori = n => themedImage(h('img', 'tori'), n)
 
 // 가릴 때 폼을 없애지 않아 입력 중인 상담 메모가 남아요.
 const IDLE = 300000

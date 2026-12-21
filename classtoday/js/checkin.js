@@ -1,3 +1,4 @@
+import { picture as themedImage } from './looks.js'
 import { student } from './api.js'
 import { label } from './engine.js'
 import { h, box, small, btn, modal, toast, today, time } from './ui.js'
@@ -12,7 +13,7 @@ const weather = [
   ['맑음', '아주 좋아요'],
 ]
 export const moodName = k => weather[k]?.[0] || ''
-const bird = (file, alt = '') => Object.assign(h('img', 'tori'), { src: 'assets/' + file + '.webp', alt })
+const bird = (file, alt = '') => themedImage(h('img', 'tori'), file, alt)
 export const picture = (k, alt = '') => bird('mood-' + k, alt)
 
 export function checkinCard(id) {

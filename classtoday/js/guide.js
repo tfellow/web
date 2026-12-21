@@ -1,6 +1,7 @@
-import { main, h, box, btn, title, link, row, art, small } from './ui.js'
-import { auth } from './api.js'
+import { main, h, box, btn, title, link, row, art, small, theme, today } from './ui.js'
+import { auth, student as pupil } from './api.js'
 const teacher = [
+  ['디자인 테마를 골라요', '반 설정에서 테마를 미리 보고 반 설정 저장을 눌러요. 칠판에도 함께 적용돼요.'],
   [
     '처음 시작할 때',
     '학교 Google 계정으로 들어가 반 만들기를 눌러요. 반 설정에 학년과 캘린더 설명에 쓰는 반 별칭을 넣어요. 학교 정보 · 처음 한 번만을 펼쳐 학교 코드와 날씨 위치가 맞는지 봐요. 시간표에서 우리 학교 조회와 수업, 점심, 종례 시각을 확인하고 저장해요.',
@@ -59,6 +60,7 @@ const teacher = [
   ],
 ]
 const student = [
+  ['내 화면을 꾸며요', '꾸미기에서 마음에 드는 그림을 눌러요. 우리 반 테마를 고르면 선생님이 고른 화면을 따라가요.'],
   [
     '우리 반 찾기',
     '학교 Google 계정으로 들어가요. 반이 보이지 않으면 선생님께 말씀드려 주세요.',
@@ -134,4 +136,7 @@ const slow = setTimeout(() => view(true), 1500)
 const me = await auth.me().catch(() => null)
 clearTimeout(slow)
 role = me?.role || ''
+const classes = me?.classes.filter(c => c.as === 'student') || []
+const current = classes.find(c => c.id === new URLSearchParams(location.search).get('class')) || classes[0]
+if (current) pupil.day(current.id, today(), {}).then(r => theme(r.class)).catch(() => {})
 view(location.hash === '#student')

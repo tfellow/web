@@ -860,3 +860,157 @@ dialog:has(.myDays) > .between { position: sticky; top: -24px; background: var(-
   .task > .didIt { grid-area: 1/2/3/3; flex-direction: column; gap: 0 }
   .task .didIt .checked, .task .didIt .undo { margin: 0; padding-block: 4px }
 }
+
+/* 꾸미기 */
+@media screen {
+  :root:has(body[data-look='star']) { background: #14152f }
+  /* 테마가 늦거나 옛 파일이 섞여도 1.5초 뒤에는 화면이 보여요. */
+  body:not([data-look]), .lookPending { visibility: hidden; animation: lookShow 1ms 1.5s forwards !important }
+  @keyframes lookShow { to { visibility: visible } }
+  .lookGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .lookGrid + .field {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+  }
+  .lookGrid + .field select { min-width: 150px }
+  .lookCard {
+    position: relative;
+    display: grid;
+    gap: 7px;
+    width: 100%;
+    padding: 5px 5px 10px;
+    grid-template-columns: 1fr;
+    border-radius: 16px;
+    color: var(--ink);
+  }
+  .lookCard img { width: 100%; aspect-ratio: 1.6; object-fit: cover; border-radius: 11px }
+  .lookCard svg {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--green);
+    color: var(--paper);
+    padding: 4px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    stroke-width: 3;
+    box-shadow: 0 0 0 2px var(--paper);
+  }
+  .lookCard[aria-pressed=true] {
+    background: var(--tint);
+    border-color: var(--green);
+    box-shadow: inset 0 0 0 2px var(--green);
+  }
+  .lookCard[aria-pressed=true] svg { display: block }
+  dialog.decorator { width: min(840px, 94%); gap: 10px }
+  .decorator > .between { position: sticky; top: -24px; background: var(--paper); z-index: 1 }
+  @media (max-width: 760px) {
+    .lookGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px }
+    dialog.decorator { padding: 14px }
+    .decorator > .between { top: -14px }
+    .index #tools select { flex: 1; max-width: 36% }
+    .index #tools button { padding-inline: 8px }
+  }
+}
+
+@media screen {
+  body[data-look]:not([data-look='tori']) {
+    min-height: 100dvh;
+    color: var(--ink);
+    background-color: var(--ground);
+    accent-color: var(--green);
+  }
+  body[data-look]:not([data-look='tori']) .art { --window: none }
+  body[data-look]:not([data-look='tori']) .sky::before {
+    background-position: var(--crop, center);
+    background-size: cover;
+    opacity: 1;
+    mix-blend-mode: normal;
+    filter: none;
+  }
+  body[data-look]:not([data-look='tori']) .bird {
+    height: 89%;
+    max-width: 78%;
+    bottom: 3%;
+    left: 57%;
+    filter: drop-shadow(1px 4px 3px #37153533);
+  }
+  body[data-look]:not([data-look='tori']) .intro .art {
+    left: 40%;
+    mask-image: none;
+  }
+  body[data-look]:not([data-look='tori']) :is(.dashboard,.previewWrap,.panel,.paper,.focus,.hero,.column > .art,.restDay,dialog) {
+    border-radius: var(--card);
+  }
+  body[data-look]:not([data-look='tori']) :is(.dashboard,.previewWrap) .panel {
+    border-radius: 0;
+    box-shadow: none;
+    outline: none;
+  }
+  body[data-look]:not([data-look='tori']) :is(button:not(.lookCard,.month button),a.primary) {
+    border-radius: var(--button);
+  }
+  body[data-look]:not([data-look='tori']) :is(.post,.task,.period,.event,.entry) {
+    border-color: var(--line);
+  }
+  body[data-look]:not([data-look='tori']) :focus-visible { outline: 3px solid var(--green); outline-offset: 2px }
+  body[data-look]:not([data-look='tori']) ::placeholder { color: var(--dim); opacity: 1 }
+  body[data-look]:not([data-look='tori']) :disabled {
+    color: var(--dim);
+    background: var(--paper);
+    opacity: 1;
+    -webkit-text-fill-color: currentColor;
+  }
+  body[data-look]:not([data-look='tori']) .graph { --mean: #87490f }
+  body[data-look]:not([data-look='tori']) .onBoard { background: var(--green); color: var(--paper) }
+  body[data-look]:not([data-look='tori']) .onBoard small { color: inherit }
+  body[data-look]:not([data-look='tori']) .controls .current:not(:hover) { color: var(--ink) }
+  body[data-look]:not([data-look='tori']) .boardTop svg { color: var(--green) }
+  body.board[data-look]:not([data-look='tori']), body.board[data-look]:not([data-look='tori']) .frame {
+    background: var(--ground);
+    transition: none;
+  }
+  body.board.dark[data-look]:not([data-look='tori']) {
+    --ground: #151725;
+    --paper: #23273a;
+    --tint: #383d55;
+    --line: #666b85;
+    --ink: #fffafa;
+    --dim: #d5d9eb;
+    --green: var(--night-accent, #ffdeec);
+    --red: #ffc5bd;
+    color-scheme: dark;
+  }
+  body.board.dark[data-look]:not([data-look='tori']) .art { filter: brightness(.74) }
+}
+
+@media screen {
+  body[data-look]:not([data-look='tori']) :is(.studentNav,.side,.heading,.mock,.guide main > .stack > .row) {
+    background: var(--ground);
+    border-radius: var(--button);
+  }
+  body[data-look]:not([data-look='tori']) :is(.side,.heading) { border-radius: 12px; box-shadow: 0 0 0 6px var(--ground) }
+  body[data-look]:not([data-look='tori']) .hero .art { mask-image: none }
+  body[data-look]:not([data-look='tori']) .hero .sky {
+    mask-image: linear-gradient(90deg,transparent 20%,black 47%);
+  }
+  body[data-look]:not([data-look='tori']) .intro .sky {
+    mask-image: linear-gradient(90deg,transparent 22%,black 48%);
+  }
+  body[data-look]:not([data-look='tori']) .moodPick {
+    border-radius: var(--mood, 18px);
+  }
+  body[data-look]:not([data-look='tori']) .primary:hover { filter: none; box-shadow: inset 0 0 0 3px var(--ink) }
+  body[data-look]:not([data-look='tori']) .previewWrap .art .bird { left: 50% }
+  body[data-look]:not([data-look='tori']) .art .sky { background: var(--tint) }
+  body[data-look]:not([data-look='tori']) .onBoard .tag { color: var(--ink); background: var(--tint) }
+  body[data-look]:not([data-look='tori']) .onBoard a { color: inherit }
+}

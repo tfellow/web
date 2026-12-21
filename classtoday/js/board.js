@@ -1,3 +1,4 @@
+import { appearanceKey } from './looks.js'
 import { board, calendar, MOCK } from './api.js'
 import { add, diff, label, current, minutes, scene } from './engine.js'
 import {
@@ -521,6 +522,7 @@ enter('teacher', async (cid) => {
     if (!paused && Date.now() - pageAt > 12000) turn()
   }, 1000)
   addEventListener('storage', (e) => {
+    if (appearanceKey(e.key)) return
     if (!e.key?.startsWith('meteo')) refresh()
   })
   addEventListener('online', refresh)

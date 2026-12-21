@@ -1,3 +1,4 @@
+import { looks, selected, choose, classLook, pic, picture, theme } from './looks.js'
 import * as api from './api.js'
 import { add, diff, seoul, dust, label } from './engine.js'
 export const main = document.querySelector('main')
@@ -12,6 +13,7 @@ export const kinds = {
   submit: '제출물',
 }
 export const paths = {
+  decorate: 'M9 3l2.3 6.7L18 12l-6.7 2.3L9 21l-2.3-6.7L1 12l5.7-2.3ZM19 2v6M16 5h6M19 16v6M16 19h6',
   notice: 'M4 10V7l14-4v16L4 15v-5ZM6 16l2 5h4l-2-4M21 9v4',
   homework: 'M5 4h14v17H5zM9 9h6M9 13h4M8 2v4M16 2v4',
   supply: 'M4 21V10a8 8 0 0 1 16 0v11ZM8 21v-7h8v7M10 8h4',
@@ -176,10 +178,7 @@ export function modal(s, ...items) {
 }
 export function art(pose = 0, d = today(), weather = '') {
   const season = ['winter', 'spring', 'summer', 'autumn'][Math.floor((+d.slice(5, 7) % 12) / 3)]
-  const img = Object.assign(h('img', 'bird'), {
-    alt: '창가의 참새 토리',
-    src: 'assets/' + pose + '.webp',
-  })
+  const img = picture(h('img', 'bird'), pose)
   return box('art pose' + pose + ' ' + season + ' ' + weather, box('sky'), img)
 }
 export function clockBar() {
@@ -257,7 +256,7 @@ async function boot(role, start) {
     !c &&
     !(
       role === 'teacher' &&
-      document.body.className === 'teacher' &&
+      document.body.classList.contains('teacher') &&
       ['admin', 'teacher'].includes(me.role)
     )
   ) {
@@ -283,13 +282,37 @@ async function boot(role, start) {
   picker.onchange = () => (location.search = '?class=' + picker.value)
   tools?.append(
     ...(c ? [picker] : []),
-    link('안내', 'guide.html', 'book'),
+    ...(role === 'student' ? [btn('꾸미기', decorate, '', 'decorate')] : []),
+    link('안내', role === 'student' && c ? 'guide.html?class=' + c.id : 'guide.html', 'book'),
     btn('계정', () => modal('내 계정', me.name, exit)),
   )
   if (tools && api.MOCK) document.body.append(clockBar())
   await start(c?.id, me)
 }
-export const theme = (c) => (document.body.dataset.theme = c.theme)
+export { theme }
+export function lookCards(value, change, follow = false) {
+  const options = follow ? [{ id: '', name: '우리 반 테마' }, ...looks] : looks
+  const cards = options.map(({ id, name }) => {
+    const card = btn('', () => {
+      change(id)
+      cards.forEach(x => x.setAttribute('aria-pressed', String(x === card)))
+    }, 'lookCard')
+    const target = id || classLook().id
+    const image = Object.assign(h('img', ''), {
+      alt: '', src: target === 'tori' ? 'assets/card.jpg' : pic('thumb', target),
+    })
+    card.append(image, txt(name), icon('check'))
+    card.dataset.choice = id
+    card.setAttribute('aria-pressed', String(id === value))
+    return card
+  })
+  return box('lookGrid', cards)
+}
+function decorate() {
+  const dialog = modal('내 화면 꾸미기', small('내 화면에서만 바뀌어요.'), lookCards(selected(), choose, true))
+  dialog.classList.add('decorator')
+  dialog.setAttribute('aria-label', '내 화면 꾸미기')
+}
 export function status(day) {
   return day.errors.map((k) =>
     small(

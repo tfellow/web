@@ -1,0 +1,55 @@
+[data-look='ribbon'] {
+  --ground: #f5efff;
+  --paper: #fffdfc;
+  --ink: #392748;
+  --dim: #624d71;
+  --green: #952149;
+  --line: #d7c0e7;
+  --tint: #f1e2ff;
+  --red: #ac152b;
+  --warm: #ffacc1;
+  --night-accent: #f1caff;
+  --crop: 88% 56%;
+  --card: 5px 16px 5px 5px;
+  --button: 5px 5px 12px 5px;
+  --mood: 6px;
+  background-image: linear-gradient(90deg,#aa83cd22 1px,transparent 1px),
+    linear-gradient(#aa83cd22 1px,transparent 1px);
+  background-size: 20px 20px;
+}
+[data-look='ribbon'] .sky::before { background-image: url(scene.webp) }
+[data-look='ribbon'] :is(.panel,.dashboard,.previewWrap) {
+  box-shadow: 3px 3px #ead9fb,4px 4px #cfb4e5;
+}
+[data-look='ribbon'] .panel h2::after {
+  content: '';
+  width: 26px;
+  height: 15px;
+  transform: rotate(10deg);
+  background: radial-gradient(circle,#a51c42 3px,transparent 4px),
+    conic-gradient(from 60deg,#ce3159 60deg, transparent 60deg 180deg, #ce3159 180deg 240deg, transparent 240deg);
+  border-radius: 4px;
+}
+[data-look='ribbon'] .morningCard {
+  position: relative;
+  background: linear-gradient(112deg,#fff1f4, var(--paper) 70%);
+}
+[data-look='ribbon'] .morningCard::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 9%;
+  height: 12px;
+  width: 54px;
+  background: repeating-linear-gradient(125deg,#cfaae8de 0 5px,#edd7f8de 5px 10px);
+  transform: rotate(-5deg);
+}
+[data-look='ribbon'] :is(.post,.period,.task):not(:last-child) {
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 3px #fbf1ff;
+}
+[data-look='ribbon'] :is(.primary,.studentNav button.active) {
+  box-shadow: 2px 2px var(--paper), 3px 3px var(--green);
+}
+[data-look='ribbon'] :is(.tag,.num) { border-radius: 2px }
+[data-look='ribbon'] .panel .tag { transform: rotate(-1.5deg) }

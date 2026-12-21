@@ -1,0 +1,46 @@
+[data-look='bakery'] {
+  --ground: #fff3d9;
+  --paper: #fffcf3;
+  --ink: #442618;
+  --dim: #70482d;
+  --green: #753515;
+  --line: #e0be90;
+  --tint: #ffe2ae;
+  --warm: #f7b54f;
+  --red: #9c241c;
+  --night-accent: #ffdfa7;
+  --crop: 83% 60%;
+  --card: 22px 22px 7px 7px;
+  --button: 8px;
+  --mood: 24px 24px 7px 7px;
+  background-image: repeating-linear-gradient(90deg,#a1653410 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(0deg,#a165340b 0 2px,transparent 2px 7px);
+}
+[data-look='bakery'] .sky::before { background-image: url(scene.webp) }
+[data-look='bakery'] :is(.panel,.dashboard,.previewWrap) {
+  outline: 1px dashed #d89b5e;
+  outline-offset: -6px;
+  box-shadow: 0 3px #e0be90;
+}
+[data-look='bakery'] .panel h2 > svg {
+  padding: 3px;
+  background: var(--tint);
+  outline: 1px dashed #ad6c31;
+  border-radius: 4px;
+  transform: rotate(-6deg);
+}
+[data-look='bakery'] .panel :is(.task,.period,.post):not(:last-child) {
+  border-bottom: 1px dashed #d49b61;
+}
+[data-look='bakery'] :is(.primary,.studentNav button.active) {
+  box-shadow: inset 0 -4px #37150e70;
+  outline: 1px dashed #ffdeab99;
+  outline-offset: -5px;
+}
+[data-look='bakery'] .morningCard { background: linear-gradient(180deg,#fff1d1, var(--paper)) }
+[data-look='bakery'] .morningCard:has(.moodGrid) { outline: none }
+[data-look='bakery'] :is(.tag,.num) { border-radius: 3px }
+[data-look='bakery'] :is(.paper,.hero,.focus) { box-shadow: 0 3px #bb864c42 }
+[data-look='bakery'] .intro .art .bird { margin-left: 3% }
+[data-look='bakery'] .dashboard { outline: none }
+[data-look='bakery'] .dashboard .panel { border-bottom: 4px solid var(--tint) }

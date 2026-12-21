@@ -1,0 +1,43 @@
+[data-look='cloud'] {
+  --ground: #e8f5ff;
+  --paper: #fffefd;
+  --ink: #213963;
+  --dim: #3f5679;
+  --green: #365593;
+  --line: #c1d6ee;
+  --tint: #dcefff;
+  --warm: #ffc7ae;
+  --red: #a13340;
+  --night-accent: #c3e5ff;
+  --crop: 97% 51%;
+  --card: 36px 36px 28px 28px;
+  --button: 24px 24px 16px 16px;
+  --mood: 28px;
+  background-image: radial-gradient(ellipse 84px 43px at 20% 67%,#ffffff8a 97%,transparent),
+    radial-gradient(ellipse 62px 26px at 43% 73%,#ffffff8a 97%, transparent),
+    linear-gradient(#dcf0ff, #fbf3f7 75%,#ffeddf);
+  background-size: 340px 186px,340px 186px,100% 100%;
+}
+[data-look='cloud'] .sky::before { background-image: url(scene.webp) }
+[data-look='cloud'] :is(.panel,.dashboard,.previewWrap) {
+  border-color: white;
+  box-shadow: 0 8px 18px #4d80ab1c, inset 0 -4px #e6eff9;
+}
+[data-look='cloud'] .morningCard {
+  background: linear-gradient(120deg,#ffede5,var(--paper) 65%);
+}
+[data-look='cloud'] .panel h2::after {
+  content: '';
+  width: 26px;
+  height: 13px;
+  border-radius: 18px 18px 0 0;
+  background: radial-gradient(circle at center bottom, transparent 6px,#93d7f6 6px 8px,#ffe28c 8px 10px,#ffa98a 10px);
+}
+[data-look='cloud'] :is(.post,.period,.task):not(:last-child) {
+  border-bottom: 3px double var(--line);
+}
+[data-look='cloud'] :is(.primary,.studentNav button.active) {
+  box-shadow: inset 0 3px #ffffff42,0 3px #adc4e8;
+}
+[data-look='cloud'] :is(.tag,.num) { border-radius: 24px }
+[data-look='cloud'] .panel:not(.morningCard) > h2 > svg { color: var(--green) }

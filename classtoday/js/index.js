@@ -1,3 +1,4 @@
+import { appearanceKey } from './looks.js'
 import { student } from './api.js'
 import { label, add, diff, scene } from './engine.js'
 import { calendarView } from './calendar.js'
@@ -310,6 +311,7 @@ enter('student', async (cid) => {
     } else if (tab < 2) draw()
   }
   addEventListener('storage', (e) => {
+    if (appearanceKey(e.key)) return
     if (!e.key?.startsWith('meteo')) sync()
   })
   setInterval(sync, 60000)

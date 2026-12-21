@@ -1,3 +1,4 @@
+import { appearanceKey, findLook, preview as previewLook } from './looks.js'
 import { teacher as api, admin } from './api.js'
 import { add, week, label, seoul, parseRoster, parseBirthdays, monthDay, minutes, stamp } from './engine.js'
 import {
@@ -23,6 +24,7 @@ import {
   today,
   now,
   theme,
+  lookCards,
   kinds,
   post,
   subject,
@@ -136,6 +138,7 @@ enter('teacher', async (cid, u) => {
       go(tab, view.querySelector(tab === 1 ? 'input[type=date]' : 'select')?.value)
   }
   addEventListener('storage', (e) => {
+    if (appearanceKey(e.key)) return
     if (e.key?.startsWith('meteo')) return
     clearTimeout(timer)
     timer = setTimeout(sync, 150)
@@ -784,7 +787,6 @@ async function settings() {
     number: '반 번호',
     alias: '반 별칭',
     motto: '급훈',
-    theme: '색 테마',
     code: '시간표 학교 코드',
     mealCode: '급식 학교 코드',
     lat: '위도',
@@ -792,18 +794,24 @@ async function settings() {
   }
   const form = {},
     birthday = check('생일 켜기', c.birthday)
-  const els = Object.entries(fields).map(([k, v]) =>
-    field(
-      v,
-      (form[k] =
-        k === 'theme'
-          ? select(['햇살', '민트', '하늘', '라벤더', '밤'], c[k])
-          : input(['grade', 'number', 'lat', 'lon'].includes(k) ? 'number' : 'text', c[k])),
-    ),
-  )
+  const els = Object.entries(fields).map(([k, v]) => {
+    const type = ['grade', 'number', 'lat', 'lon'].includes(k) ? 'number' : 'text'
+    form[k] = input(type, c[k])
+    return field(v, form[k])
+  })
+  let look = findLook(c.look).id
+  form.theme = select(['햇살', '민트', '하늘', '라벤더', '밤'], c.theme)
+  const colors = field('토리 색', form.theme)
+  colors.hidden = look !== 'tori'
+  form.theme.onchange = () => previewLook(look, form.theme.value)
+  const designs = lookCards(look, id => {
+    look = id
+    colors.hidden = look !== 'tori'
+    previewLook(look, form.theme.value)
+  })
   form.alias.after(small('캘린더 설명에 적힌 우리 반 이름 (예: 1-정)'))
   const school = h('details', 'options', h('summary', '', '학교 정보 · 처음 한 번만'),
-    box('settingsGrid', els.splice(6)))
+    box('settingsGrid', els.splice(5)))
   const people = await members(),
     a = area(people.map((m) => [m.number, m.name, m.email].join('\t')).join('\n'))
   a.setAttribute('aria-label', '학생 명단')
@@ -875,13 +883,17 @@ async function settings() {
     panel(
       title('반 설정', 'settings'),
       box('settingsGrid', els),
+      h('h3', '', '디자인 테마'),
+      designs,
+      colors,
+      small('학생은 자기 화면의 테마를 따로 고를 수 있어요.'),
       school,
       birthday.el,
       primary('반 설정 저장', async () => {
         const patch = Object.fromEntries(
           Object.entries(form).map(([k, x]) => [k, x.type === 'number' ? Number(x.value) : x.value]),
         )
-        await api.updateClass(id, { ...patch, birthday: birthday.i.checked })
+        await api.updateClass(id, { ...patch, look, birthday: birthday.i.checked })
         go(6)
         toast('저장했어요')
       }),
