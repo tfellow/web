@@ -56,6 +56,7 @@ const APPS = [
   { id: "sgym", name: "문장 체육관", icon: "🏋️", src: "sb", url: "../sentence/" },
   { id: "today", name: "오늘의 영어", icon: "📅", src: "sb", url: "../today/" },
   { id: "mtf", name: "성격유형", icon: "🧩", src: "sb", url: "../mbti/" },
+  { id: "planet", name: "나의 행성", icon: "🪐", src: "sb", url: "../planet/" },
   { id: "kahoot", name: "옛 Kahoot", icon: "⚡", src: "fk", url: "../kahoot/" },
   { id: "qbattle", name: "퀴즈 배틀", icon: "⚔️", src: "sb", url: "../quizbattle/" },
   { id: "c123", name: "MY Class", icon: "⭐", src: "fk", url: "../class123/", cumulative: true },
@@ -258,7 +259,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -588,6 +589,12 @@ async function sbLoad() {
     const rows = await sbAll(() => c.from("mtf_results").select("id,email,lang,type,created_at").order("id"));
     rows.forEach(r => addEvent({ e: r.email, a: "mtf", t: toMs(r.created_at), k: "test", title: "성격유형 탐험" + (r.lang === "en" ? " (영어판)" : ""), type: r.type }));
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/mtf_results/.test(e.message || "")) warn("성격유형", e); }
+
+  try { // MY Planet (나의 행성) — 학생마다 저장한 캐릭터 1줄. 마지막 저장 = 이벤트 1개
+    const PLN = { mouse: "쥐", ox: "소", tiger: "호랑이", rabbit: "토끼", dragon: "용", snake: "뱀", snake2: "똬리 뱀", horse: "말", sheep: "양", monkey: "원숭이", rooster: "닭", dog: "개", pig: "돼지", girl: "사람", girl2: "사람 2" };
+    const rows = await sbAll(() => c.from("pl_avatars").select("email,chr,updated_at").order("updated_at"));
+    rows.forEach(r => addEvent({ e: r.email, a: "planet", t: toMs(r.updated_at), k: "save", title: "나의 행성 · 캐릭터 저장 (" + (PLN[r.chr] || r.chr) + ")", chr: PLN[r.chr] || r.chr }));
+  } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/pl_avatars/.test(e.message || "")) warn("나의 행성", e); }
 
   try { // MY Cinquain (다섯 줄 영시) — 전시회에 낸 시 1편 = 이벤트 1개. 표는 막혀 있어서 함수로만 받아요
     const { data, error } = await c.rpc("cq_call", { p_fn: "teacher.hub", p: {} });
@@ -954,6 +961,12 @@ function cell(id, email, x) {
       const shown = s.items.filter(e => e.st === "ok").length;
       return { main: s.n, on, html: `<span class="m">🖼️ ${s.n}편</span><span class="sub">전시 ${shown}편</span>`, csv: `낸 시 ${s.n}편 / 전시 ${shown}편` };
     }
+    case "planet": { // 나의 행성도 기간과 상관없이 지금 캐릭터
+      const all = evsOf(email).filter(e => e.a === "planet");
+      if (!all.length) return none;
+      const l = all.slice().sort((a, b) => b.t - a.t)[0];
+      return { main: 1, on, html: `<span class="m">🪐 ${esc(l.chr || "")}</span><span class="sub">${fmtWhen(l.t)}</span>`, csv: `${l.chr || ""}` };
+    }
     case "mtf": { // 성격유형도 기간과 상관없이 가장 최근 결과
       const all = evsOf(email).filter(e => e.a === "mtf");
       if (!all.length) return none;
@@ -1225,6 +1238,7 @@ function studentSummary(p, Mall, Mweek) {
   const pz = state.snap.puzzle.get(p.email), pzi = items("puzzle");
   if (pz || pzi.length) apps.puzzle = { n: pzi.length, acc: pzi.length ? pct(pzi.reduce((t, e) => t + num(e.s), 0), pzi.length) : null, stars: pz ? pz.stars : 0, solved: pz ? pz.solved : pzi.filter(e => e.s).length, last: Math.max(pz ? pz.last : 0, last("puzzle")) };
   const tf = items("mtf").slice().sort((a, b) => b.t - a.t); if (tf.length) apps.mtf = { n: tf.length, type: tf[0].type, last: tf[0].t };
+  const pl = items("planet").slice().sort((a, b) => b.t - a.t); if (pl.length) apps.planet = { chr: pl[0].chr, last: pl[0].t };
   const cq = items("cinquain"); if (cq.length) apps.cinquain = { n: cq.length, shown: cq.filter(e => e.st === "ok").length, last: last("cinquain") };
   const lt = items("level").slice().sort((a, b) => b.t - a.t); if (lt.length) apps.level = { n: lt.length, cefr: lt[0].cefr, sub: lt[0].sub, lex: lt[0].lex, ar: lt[0].ar, vsize: lt[0].vsize, last: lt[0].t };
   const hx = items("hexam"); if (hx.length) { const b = heBest(hx), n = hx.reduce((t, e) => t + e.n, 0); apps.hexam = { n, acc: pct(hx.reduce((t, e) => t + e.s, 0), n), exams: hx.filter(e => e.k === "exam").length, best: b ? b.score : null, grade: b ? b.grade : null, lv: b ? b.lv : null, last: last("hexam") }; }
@@ -1317,7 +1331,7 @@ function renderConn() {
   });
   box.querySelectorAll("[data-out]").forEach(b => b.onclick = async () => {
     const id = b.dataset.out;
-    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]); renderConn(); render(); }
+    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]); renderConn(); render(); }
     else fbSignOut(id);
   });
 }
@@ -1458,6 +1472,7 @@ function evValue(ev) {
   if (ev.a === "escape") return `🗝️ ${"★".repeat(ev.s || 0) || "탈출"}`;
   if (ev.a === "puzzle") return ev.s ? "🔬 정답" : "🔬 오답";
   if (ev.a === "mtf") return `🧩 ${esc(ev.type || "")}`;
+  if (ev.a === "planet") return `🪐 ${esc(ev.chr || "")}`;
   if (ev.a === "cinquain") return { ok: "🖼️ 전시", wait: "확인 기다림", back: "돌려보냄" }[ev.st] || "";
   if (ev.a === "level") return `🧭 ${lvTxt(ev)} · ${lexTxt(ev.lex)}`;
   if (ev.a === "hexam") return ev.k === "exam" ? `📜 ${ev.score}점${ev.grade ? " · " + ev.grade + "급" : ""}` : `📜 ${ev.s}/${ev.n}`;

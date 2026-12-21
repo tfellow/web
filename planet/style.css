@@ -1,0 +1,71 @@
+/* MY Planet · 나의 행성 (Claude) */
+
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:#2f2a52;background:linear-gradient(#221c66,#5a4bb8 70%,#8d7fe0) fixed;padding:16px clamp(10px,2.4vw,30px) 28px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+main.dress{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:16px;align-items:start}
+#stage{position:relative;border-radius:26px;overflow:hidden;background:radial-gradient(circle at 20% 15%,#fff8 0 2px,#0000 3px),radial-gradient(circle at 78% 22%,#fff9 0 2px,#0000 3px),radial-gradient(circle at 60% 8%,#fff7 0 1.5px,#0000 2.5px),linear-gradient(#2c2480,#7b6bd6);height:min(66vh,600px)}
+#stage:before{content:"";position:absolute;left:50%;bottom:-62%;width:150%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 12%,#c9eeae,#93d08a 60%)}
+#big{position:absolute;left:50%;bottom:3%;height:92%;transform:translateX(-50%);filter:drop-shadow(0 7px 5px #2a4a2a44)}
+#who{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:10px}
+#who button{background:#fffdf6;border:3px solid #0000;border-radius:18px;padding:6px 2px 8px;font-weight:700;font-size:15px}
+#who canvas{height:100px;display:block;margin:auto}
+#who .on{border-color:#ffb703;background:#fff3cf}
+.panel{background:#fffdf6;border-radius:26px;padding:16px}
+.tabs,.act{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button,.act button{min-height:46px;padding:0 15px;border-radius:14px;border:2px solid #ded7f7;background:#fff;font-weight:700;font-size:16px}
+.tabs .on{background:#4b3fa8;border-color:#4b3fa8;color:#fff}
+#items{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:14px 0}
+#items button{background:#f5f2ff;border:3px solid #0000;border-radius:18px;padding:8px 6px 9px;font-weight:700;font-size:15.5px;min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+#items canvas{width:100%;height:82px;object-fit:contain}
+#items .on{border-color:#ffb703;background:#fff3cf}
+#items .none{justify-content:center}
+.tabs .dim{opacity:.45}
+#items .note{grid-column:1/-1;margin:6px 2px;font-size:16px;line-height:1.6;color:#5f5888;word-break:keep-all}
+h2{font-size:17px;margin:4px 0 8px}
+#cols{display:flex;flex-wrap:wrap;gap:9px;min-height:50px}
+#cols button{width:48px;height:48px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d6cff0;padding:0}
+#cols .on{box-shadow:0 0 0 4px #ffb703}
+#cols p{margin:8px 0;font-size:16px;color:#5f5888}
+.act{margin-top:16px;padding-top:14px;border-top:2px dashed #e5dffa}
+@media(max-width:760px){main.dress{grid-template-columns:1fr;gap:12px}main.dress>section:first-child{display:contents}#stage{height:40vh;min-height:260px;position:sticky;top:6px;z-index:3;box-shadow:0 6px 18px #17124a88}#who{margin-top:0}#who{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scroll-snap-type:x proximity}#who button{flex:0 0 82px;scroll-snap-align:start}#who canvas{height:76px}#items{grid-template-columns:repeat(3,1fr)}.tabs button,.act button{padding:0 12px}}
+
+.site-header{max-width:1180px;margin:0 auto 14px;display:flex;align-items:center;gap:12px;color:#fff8e8}
+.site-header img{flex:0 0 44px}
+.brand-titles h1{font-size:clamp(20px,2.5vw,28px);margin:0;line-height:1.2}
+.brand-titles .sub{margin:2px 0 0;font-size:15px;color:#e2dcff}
+.guide-link{margin-left:auto;color:#fff8e8;font-size:15px;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid #ffffff55}
+.guide-link:hover{background:#ffffff22}
+.who{display:flex;align-items:center;gap:8px;font-size:15px;color:#e2dcff}
+.who:empty{display:none}
+.who-name{max-width:12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who-out,.gate-out{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff66;background:#ffffff1a;color:#fff8e8;font-weight:700}
+.gate-out{border-color:#d6cff0;background:#fff;color:#2f2a52}
+.who-teacher{padding:8px 14px;border-radius:999px;background:#ffb703;color:#2f2a52;text-decoration:none;font-weight:800}
+#gate:empty{display:none}
+.gate-card{max-width:460px;margin:8vh auto 0;background:#fffdf6;border-radius:26px;padding:30px 24px;text-align:center;display:grid;gap:12px;justify-items:center}
+.gate-emoji{font-size:3rem;line-height:1}
+.gate-card h2{font-size:1.5rem;margin:0}
+.gate-card p{margin:0;color:#5f5888;line-height:1.6;word-break:keep-all}
+.gate-msg{color:#b3261e!important;font-weight:700}
+.gate-btn{min-height:44px}
+.loading{max-width:1180px;margin:10vh auto;text-align:center;color:#fff8e8;font-size:18px}
+.saved{position:absolute;left:12px;top:10px;z-index:2;margin:0;padding:6px 12px;border-radius:999px;background:#fffdf6dd;font-size:14px;font-weight:700;color:#4b3fa8}
+.saved:empty{display:none}
+.saved.err{color:#b3261e}
+.saved button{margin-left:6px;border:0;background:#4b3fa8;color:#fff;border-radius:999px;padding:3px 10px;font-weight:700}
+.free{margin:12px 0 0;font-size:15px;color:#6f689a;line-height:1.5;word-break:keep-all}
+/* 교사 화면 */
+#teacher{max-width:1180px;margin:auto;background:#fffdf6;border-radius:26px;padding:18px}
+#teacher h2{font-size:20px;margin:0 0 6px}
+#teacher .t-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+#teacher .t-note{margin:0 0 10px;color:#5f5888;font-size:15px;line-height:1.5}
+#teacher input[type=search]{min-height:44px;border-radius:12px;border:2px solid #ded7f7;padding:0 12px;font:inherit;min-width:220px}
+#teacher label.opt{display:flex;gap:8px;align-items:center;font-size:15px;padding:10px 12px;border-radius:14px;background:#f5f2ff}
+#teacher .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#teacher .card{background:#f5f2ff;border-radius:18px;padding:8px;text-align:center;font-size:14px}
+#teacher .card canvas{height:150px;display:block;margin:auto}
+#teacher .card b{display:block;font-size:14.5px;word-break:keep-all}
+#teacher .card span{color:#6f689a;font-size:13px}
+@media(max-width:560px){.who-name,.brand-titles .sub{display:none}.guide-link{padding:6px 10px;font-size:14px}}
