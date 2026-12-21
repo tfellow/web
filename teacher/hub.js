@@ -33,6 +33,7 @@ const APPS = [
   { id: "cloze", name: "Cloze", icon: "🧩", src: "sb", url: "../cloze/" },
   { id: "writing", name: "영작문", icon: "✍️", src: "sb", url: "../writing1/" },
   { id: "pattern", name: "패턴 작문", icon: "🧱", src: "sb", url: "../pattern/" },
+  { id: "cinquain", name: "다섯 줄 영시", icon: "🖼️", src: "sb", url: "../cinquain/" },
   { id: "speaking", name: "말하기", icon: "🎤", src: "sb", url: "../speaking/" },
   { id: "level", name: "레벨 테스트", icon: "🧭", src: "sb", url: "../level/" },
   { id: "vtest", name: "어휘 테스트", icon: "🔠", src: "sb", url: "../vocab/" },
@@ -257,7 +258,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -587,6 +588,12 @@ async function sbLoad() {
     const rows = await sbAll(() => c.from("mtf_results").select("id,email,lang,type,created_at").order("id"));
     rows.forEach(r => addEvent({ e: r.email, a: "mtf", t: toMs(r.created_at), k: "test", title: "성격유형 탐험" + (r.lang === "en" ? " (영어판)" : ""), type: r.type }));
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/mtf_results/.test(e.message || "")) warn("성격유형", e); }
+
+  try { // MY Cinquain (다섯 줄 영시) — 전시회에 낸 시 1편 = 이벤트 1개. 표는 막혀 있어서 함수로만 받아요
+    const { data, error } = await c.rpc("cq_call", { p_fn: "teacher.hub", p: {} });
+    if (error) throw error;
+    (data || []).forEach(r => addEvent({ e: r.email, a: "cinquain", t: toMs(r.at), k: "poem", title: "다섯 줄 영시 · " + (r.title || r.line || "제목 없음") + " (" + r.show + ")", st: r.state }));
+  } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/cq_call|PGRST202/.test((e.message || "") + (e.code || ""))) warn("다섯 줄 영시", e); }
 
   try { // MY Puzzle Lab (두뇌 퍼즐 연구소) — 문제 1개 = 이벤트 1개, 별·맞힌 수는 pz_progress (표가 아직 없으면 조용히 넘어가요)
     const PZN = { number_sequence: "수열", number_grid: "숫자 격자", symbol_math: "기호 계산", balance_scale: "저울", magic_square: "마방진",
@@ -942,6 +949,11 @@ function cell(id, email, x) {
       return { main: u.length, on, html: `<span class="m">🔬 ${u.length}문제${u.length ? " · " + pct(ok, u.length) + "%" : ""}</span><span class="sub">${g ? "⭐" + g.stars + " · 맞힘 " + g.solved : ""}${!u.length && g ? " · " + fmtWhen(g.last) : ""}</span>`,
         csv: `${u.length}문제 / 정답률 ${u.length ? pct(ok, u.length) + "%" : ""} / 별 ${g ? g.stars : 0} / 누적 맞힌 퍼즐 ${g ? g.solved : 0}` };
     }
+    case "cinquain": { // 고른 기간에 낸 시와 그중 전시된 시
+      if (!s) return x?.lastApp[id] ? { ...none, html: `<span class="sub">${fmtWhen(x.lastApp[id])}</span>`, main: 0 } : none;
+      const shown = s.items.filter(e => e.st === "ok").length;
+      return { main: s.n, on, html: `<span class="m">🖼️ ${s.n}편</span><span class="sub">전시 ${shown}편</span>`, csv: `낸 시 ${s.n}편 / 전시 ${shown}편` };
+    }
     case "mtf": { // 성격유형도 기간과 상관없이 가장 최근 결과
       const all = evsOf(email).filter(e => e.a === "mtf");
       if (!all.length) return none;
@@ -1213,6 +1225,7 @@ function studentSummary(p, Mall, Mweek) {
   const pz = state.snap.puzzle.get(p.email), pzi = items("puzzle");
   if (pz || pzi.length) apps.puzzle = { n: pzi.length, acc: pzi.length ? pct(pzi.reduce((t, e) => t + num(e.s), 0), pzi.length) : null, stars: pz ? pz.stars : 0, solved: pz ? pz.solved : pzi.filter(e => e.s).length, last: Math.max(pz ? pz.last : 0, last("puzzle")) };
   const tf = items("mtf").slice().sort((a, b) => b.t - a.t); if (tf.length) apps.mtf = { n: tf.length, type: tf[0].type, last: tf[0].t };
+  const cq = items("cinquain"); if (cq.length) apps.cinquain = { n: cq.length, shown: cq.filter(e => e.st === "ok").length, last: last("cinquain") };
   const lt = items("level").slice().sort((a, b) => b.t - a.t); if (lt.length) apps.level = { n: lt.length, cefr: lt[0].cefr, sub: lt[0].sub, lex: lt[0].lex, ar: lt[0].ar, vsize: lt[0].vsize, last: lt[0].t };
   const hx = items("hexam"); if (hx.length) { const b = heBest(hx), n = hx.reduce((t, e) => t + e.n, 0); apps.hexam = { n, acc: pct(hx.reduce((t, e) => t + e.s, 0), n), exams: hx.filter(e => e.k === "exam").length, best: b ? b.score : null, grade: b ? b.grade : null, lv: b ? b.lv : null, last: last("hexam") }; }
   const vtx = items("vtest").slice().sort((a, b) => b.t - a.t); if (vtx.length) apps.vtest = { n: vtx.length, size: vtx[0].vsize, cefr: vtx[0].cefr, last: vtx[0].t };
@@ -1304,7 +1317,7 @@ function renderConn() {
   });
   box.querySelectorAll("[data-out]").forEach(b => b.onclick = async () => {
     const id = b.dataset.out;
-    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]); renderConn(); render(); }
+    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "today", "mtf", "puzzle"]); renderConn(); render(); }
     else fbSignOut(id);
   });
 }
@@ -1445,6 +1458,7 @@ function evValue(ev) {
   if (ev.a === "escape") return `🗝️ ${"★".repeat(ev.s || 0) || "탈출"}`;
   if (ev.a === "puzzle") return ev.s ? "🔬 정답" : "🔬 오답";
   if (ev.a === "mtf") return `🧩 ${esc(ev.type || "")}`;
+  if (ev.a === "cinquain") return { ok: "🖼️ 전시", wait: "확인 기다림", back: "돌려보냄" }[ev.st] || "";
   if (ev.a === "level") return `🧭 ${lvTxt(ev)} · ${lexTxt(ev.lex)}`;
   if (ev.a === "hexam") return ev.k === "exam" ? `📜 ${ev.score}점${ev.grade ? " · " + ev.grade + "급" : ""}` : `📜 ${ev.s}/${ev.n}`;
   if (ev.a === "vtest") return `🔠 ${num(ev.vsize).toLocaleString()}단어 · ${esc(ev.cefr || "")}`;
