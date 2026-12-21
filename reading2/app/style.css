@@ -535,3 +535,25 @@ button.rt:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(23,73
 /* 함께 쓰는 디자인 속 독서 여권 글자를 지식 여권 글자로 */
 html[data-design="bento"] body :is(.passport, .login)::after { content: "P<MY<<KNOWLEDGE<PASSPORT<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<"; }
 html[data-design="journal"] body .passport::after, html[data-design="journal"] body .login::before { background-image: url("designs/journal/mrz.svg"); }
+
+/* v79: 오늘의 추천: 책장에 꽂힌 책과 같은 크기, 안내 글은 책 옆에 */
+html { --pick-w: 202px; }
+html[data-design="glass"], html[data-design="pop"] { --pick-w: 235px; }
+html[data-design="clay"] { --pick-w: 245px; }
+html[data-design="bento"] { --pick-w: 240px; }
+html[data-design="journal"], html[data-design="midnight"] { --pick-w: 228px; }
+html .grid2 > .card:has(> .shelf) > .shelf.shelf { grid-template-columns: minmax(0, var(--pick-w)); justify-content: start; padding: 0; }
+@media (min-width: 960px), (max-width: 640px) {
+  html .grid2 > .card:has(> .shelf) { display: grid; grid-template-columns: minmax(0, var(--pick-w)) minmax(0, 1fr); column-gap: 18px; align-content: start; }
+  html .grid2 > .card:has(> .shelf) > h2 { grid-column: 1 / -1; justify-self: start; }
+  html .grid2 > .card:has(> .shelf) > .shelf.shelf { grid-column: 1; grid-row: 2; }
+  html .grid2 > .card:has(> .shelf) > .muted { grid-column: 2; grid-row: 2; align-self: center; margin: 0 !important; word-break: keep-all; text-wrap: balance; }
+}
+@media (max-width: 640px) { html, html[data-design] { --pick-w: 164px; } html .grid2 > .card:has(> .shelf) { column-gap: 14px; } }
+html[data-design="clay"] .grid2 > .card:has(> .shelf) { padding: 24px 28px; }
+/* 벤토: 아직 기록이 없는 명예의 전당 칸이 비어 보이지 않게 */
+@media (min-width: 960px) {
+  html[data-design="bento"] #app > #myhof:not(:has(.hof-row)):not([hidden]) { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  html[data-design="bento"] #app > #myhof:not(:has(.hof-row))::before { content: "🏆"; font-size: 5rem; line-height: 1.2; }
+  html[data-design="bento"] #app > #myhof:not(:has(.hof-row)) .muted { max-width: 27em; word-break: keep-all; }
+}
