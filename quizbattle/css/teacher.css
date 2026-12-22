@@ -71,3 +71,5 @@
 .hintQ img{max-width:22%}.hintQ .tile{font-size:4.4vh}.found{color:var(--gold)}.clueList{font-size:19px;line-height:1.6}
 .hintQ .long li{font-size:clamp(18px,3.3vh,50px);line-height:1.08}
 input.secs,.stack input.secs{width:5.6em;flex:none;text-align:center}.stack label.row b{white-space:nowrap}.pickSets{max-height:38vh;overflow:auto;padding-right:8px}.pickSets label{min-height:44px;border-bottom:1px solid var(--line);cursor:pointer}
+.regroup{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;margin-top:16px}.regroup .pickSets{max-height:56vh}.pickSets em{font-style:normal;font-weight:900;color:var(--gold);min-width:1.4em;text-align:center}.regroup .stack label.row{min-height:44px;cursor:pointer}#preview{padding:14px 16px;line-height:1.6}@media(max-width:760px){.regroup{grid-template-columns:1fr}.regroup .pickSets{max-height:32vh}}
+@media(max-width:760px){.dashboard>header,.dashboard>header nav,.toolbar,.toolbar>.row{flex-wrap:wrap}.dashboard button{white-space:nowrap}.library{grid-template-columns:minmax(0,1fr)}.library #sets{grid-template-columns:minmax(0,1fr)}}
