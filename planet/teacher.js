@@ -5,6 +5,7 @@
 (function(){
 "use strict";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chrName=c=>CH[c]?(CH[c].g==="girl"?"여자 · ":"남자 · ")+CH[c].n:"";
 const when=t=>{const d=new Date(t);return isNaN(d)?"":`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`};
 window.PL_TEACHER={async render(c){
   const T=document.getElementById("teacher");
@@ -21,10 +22,10 @@ window.PL_TEACHER={async render(c){
   catch(e){console.warn(e);document.getElementById("tn").textContent="불러오지 못했어요: "+(e.message||e);return}
   const show=()=>{
     const q=document.getElementById("tq").value.trim().toLowerCase(),g=document.getElementById("tg");g.replaceChildren();
-    const L=rows.filter(r=>!q||(r.label+" "+r.email+" "+((CH[r.chr]||{}).n||"")).toLowerCase().includes(q));
+    const L=rows.filter(r=>!q||(r.label+" "+r.email+" "+chrName(r.chr)).toLowerCase().includes(q));
     document.getElementById("tn").textContent=`저장한 학생 ${rows.length}명${q?` · 찾은 학생 ${L.length}명`:""}`;
-    L.forEach(r=>{const l=cleanLook(r),d=document.createElement("div");d.className="card";const v=render(l.chr,null,l.wear,.32);v.setAttribute("role","img");v.setAttribute("aria-label",(CH[l.chr]||{}).n||"");
-      d.append(v);d.insertAdjacentHTML("beforeend",`<b>${esc(r.label)}</b><span>${esc(CH[l.chr].n)} · ${when(r.updated_at)}</span>`);g.append(d)});
+    L.forEach(r=>{const old=!CH[r.chr],l=cleanLook(r),d=document.createElement("div");d.className="card";const v=render(l.chr,null,l.wear,.26);v.setAttribute("role","img");v.setAttribute("aria-label",CH[l.chr].n);
+      d.append(v);d.insertAdjacentHTML("beforeend",`<b>${esc(r.label)}</b><span>${old?"1.0 캐릭터 (아직 2.0으로 안 바꿈)":esc(chrName(r.chr))} · ${when(r.updated_at)}</span>`);g.append(d)});
   };
   document.getElementById("tq").oninput=show;show();
 }};

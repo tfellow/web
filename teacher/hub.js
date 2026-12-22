@@ -592,6 +592,9 @@ async function sbLoad() {
 
   try { // MY Planet (나의 행성) — 학생마다 저장한 캐릭터 1줄. 마지막 저장 = 이벤트 1개
     const PLN = { mouse: "쥐", ox: "소", tiger: "호랑이", rabbit: "토끼", dragon: "용", snake: "뱀", snake2: "똬리 뱀", horse: "말", sheep: "양", monkey: "원숭이", rooster: "닭", dog: "개", pig: "돼지", girl: "사람", girl2: "사람 2" };
+    // MY Planet 2.0 (2026-12-22): g0~g7 여자, b0~b7 남자 (머리 모양)
+    ["긴 생머리", "단발", "포니테일", "숏컷", "반묶음 웨이브", "땋은 머리", "앞머리 단발", "똥머리"].forEach((n, i) => PLN["g" + i] = "여자 · " + n);
+    ["투블럭", "쉼표 머리", "짧은 머리", "곱슬 파마", "가르마 앞머리", "덥수룩 머리", "올린 머리", "선생님"].forEach((n, i) => PLN["b" + i] = "남자 · " + n);
     const rows = await sbAll(() => c.from("pl_avatars").select("email,chr,updated_at").order("updated_at"));
     rows.forEach(r => addEvent({ e: r.email, a: "planet", t: toMs(r.updated_at), k: "save", title: "나의 행성 · 캐릭터 저장 (" + (PLN[r.chr] || r.chr) + ")", chr: PLN[r.chr] || r.chr }));
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/pl_avatars/.test(e.message || "")) warn("나의 행성", e); }

@@ -8,9 +8,12 @@ main.dress{max-width:1180px;margin:auto;display:grid;grid-template-columns:minma
 #stage{position:relative;border-radius:26px;overflow:hidden;background:radial-gradient(circle at 20% 15%,#fff8 0 2px,#0000 3px),radial-gradient(circle at 78% 22%,#fff9 0 2px,#0000 3px),radial-gradient(circle at 60% 8%,#fff7 0 1.5px,#0000 2.5px),linear-gradient(#2c2480,#7b6bd6);height:min(66vh,600px)}
 #stage:before{content:"";position:absolute;left:50%;bottom:-62%;width:150%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 12%,#c9eeae,#93d08a 60%)}
 #big{position:absolute;left:50%;bottom:3%;height:92%;transform:translateX(-50%);filter:drop-shadow(0 7px 5px #2a4a2a44)}
-#who{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:10px}
+#who{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.sex{display:flex;gap:8px;margin-top:10px}
+.sex button{flex:1;min-height:46px;border-radius:14px;border:2px solid #ded7f7;background:#fffdf6;font-weight:800;font-size:16px}
+.sex .on{background:#ffb703;border-color:#ffb703}
 #who button{background:#fffdf6;border:3px solid #0000;border-radius:18px;padding:6px 2px 8px;font-weight:700;font-size:15px}
-#who canvas{height:100px;display:block;margin:auto}
+#who canvas{width:100%;max-width:96px;display:block;margin:auto}
 #who .on{border-color:#ffb703;background:#fff3cf}
 .panel{background:#fffdf6;border-radius:26px;padding:16px}
 .tabs,.act{display:flex;flex-wrap:wrap;gap:8px}
@@ -29,7 +32,7 @@ h2{font-size:17px;margin:4px 0 8px}
 #cols .on{box-shadow:0 0 0 4px #ffb703}
 #cols p{margin:8px 0;font-size:16px;color:#5f5888}
 .act{margin-top:16px;padding-top:14px;border-top:2px dashed #e5dffa}
-@media(max-width:760px){main.dress{grid-template-columns:1fr;gap:12px}main.dress>section:first-child{display:contents}#stage{height:40vh;min-height:260px;position:sticky;top:6px;z-index:3;box-shadow:0 6px 18px #17124a88}#who{margin-top:0}#who{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scroll-snap-type:x proximity}#who button{flex:0 0 82px;scroll-snap-align:start}#who canvas{height:76px}#items{grid-template-columns:repeat(3,1fr)}.tabs button,.act button{padding:0 12px}}
+@media(max-width:760px){main.dress{grid-template-columns:1fr;gap:12px}main.dress>section:first-child{display:contents}#stage{height:40vh;min-height:260px;position:sticky;top:6px;z-index:3;box-shadow:0 6px 18px #17124a88}#who{margin-top:0}.sex{margin-top:0}#who{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scroll-snap-type:x proximity}#who button{flex:0 0 82px;scroll-snap-align:start}#who canvas{width:74px}#items{grid-template-columns:repeat(3,1fr)}.tabs button,.act button{padding:0 12px}}
 
 .site-header{max-width:1180px;margin:0 auto 14px;display:flex;align-items:center;gap:12px;color:#fff8e8}
 .site-header img{flex:0 0 44px}
@@ -65,7 +68,7 @@ h2{font-size:17px;margin:4px 0 8px}
 #teacher label.opt{display:flex;gap:8px;align-items:center;font-size:15px;padding:10px 12px;border-radius:14px;background:#f5f2ff}
 #teacher .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 #teacher .card{background:#f5f2ff;border-radius:18px;padding:8px;text-align:center;font-size:14px}
-#teacher .card canvas{height:150px;display:block;margin:auto}
+#teacher .card canvas{height:230px;display:block;margin:auto}
 #teacher .card b{display:block;font-size:14.5px;word-break:keep-all}
 #teacher .card span{color:#6f689a;font-size:13px}
 @media(max-width:560px){.who-name,.brand-titles .sub{display:none}.guide-link{padding:6px 10px;font-size:14px}}

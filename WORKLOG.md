@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-22 · Claude · planet (MY Planet 2.0: dress.js·app.js·teacher.js v2, style.css v2, parts2.json, parts.json 삭제), teacher (hub.js v49 캐릭터 이름), myeverse (planet 카드 그림·설명) · (선생님 요청) 1.0 동물 캐릭터를 2.0 수채화 7등신 캐릭터로 바꿈: 여자 8·남자 8(젊은 선생님 포함) 얼굴, 옷 69가지(여자 32·남자 37: 정장 재킷·조끼·카디건 겉옷 칸, 넥타이·나비넥타이 칸 색 따로, 체크 셔츠 긴팔·반팔, 슬리퍼), 14색, 🏫 교복·👔 정장 입히기. 저장 모양 그대로(chr "g0"~"b7"), SQL 바꾸지 않음. 1.0 저장은 처음 모습으로. 그림 원본·스크립트: ★Claude★/MY Planet/2.0 작업 · (이 커밋)
 - 2026-12-22 · Claude · cinquain · 시 글 상자 없애고 그림마다 어울리는 글자색+테두리 빛(글자색 "그림 색" 기본), 학생이 고르는 글 상자 진하기 5단계(없음~진하게), PNG 저장도 같게 · (이 커밋)
 - 2026-12-22 · Claude · planet (새 앱 MY Planet v1), assets/my-apps.js v28, qr/apps.js, myeverse 카드(학습 기록), teacher (hub.js, index), me, privacy, TEAM · (선생님 요청) 학교 계정 로그인 + 12간지 동물·똬리 뱀·사람 2명(15명) 옷 입히기(아이템 48가지, 12색) + 1초 뒤 자동 저장(pl_avatars), 교사 #/teacher 학생 캐릭터 보기·다른 계정 허용(꺼짐), 설명서. supabase_planet.sql Claude가 실행, 되돌리는 확인 통과. 별·상점은 다음 단계 · (이 커밋)
 - 2026-12-22 · Claude · cinquain (style.css v3, output.js v3) · (선생님 요청) 시 글 상자가 그림을 덜 가리게: 반투명(약 66%)+살짝 흐림, 글자에 밝은 테두리 빛, 상자 크기를 글에 맞춤, 둥근 모서리. PNG 저장도 같은 모양
