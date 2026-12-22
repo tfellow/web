@@ -110,8 +110,20 @@ code { background: var(--surface-2); padding: 1px 6px; border-radius: 6px; font-
 /* ---------- 앱 틀 ---------- */
 #app { min-height: 100%; }
 .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 2px solid var(--line); }
-.brand { display: flex; align-items: center; gap: 8px; }
-.brand b { font: 400 1.35rem var(--f-fun); color: var(--forest); letter-spacing: -.01em; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mv-logo { width: 40px; height: 40px; flex: none; display: block; }
+.brand-titles { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.brand-title { font: 900 1.2rem var(--f-head); color: var(--ink); letter-spacing: -.01em; white-space: nowrap; }
+.brand-titles .sub { display: flex; align-items: center; gap: 6px; font: 400 .9rem var(--f-fun); color: var(--forest); white-space: nowrap; }
+.brand-titles .pill { font-size: .62rem; padding: 1px 7px; }
+.brand-title { overflow: hidden; text-overflow: ellipsis; }
+.topbar .top-stats { flex: none; }
+.topbar .chip { white-space: nowrap; }
+@media (max-width: 420px) {
+  .brand { gap: 8px; } .mv-logo { width: 34px; height: 34px; }
+  .brand-title { font-size: 1.02rem; } .brand-titles .sub { font-size: .82rem; }
+  .topbar .top-stats { gap: 4px; } .topbar .chip { padding: 4px 9px; font-size: .84rem; gap: 3px; }
+}
 .logo { width: 38px; height: 38px; display: inline-grid; place-items: center; flex: none; }
 .logo svg { width: 100%; height: 100%; }
 .logo.big { width: 96px; height: 96px; }

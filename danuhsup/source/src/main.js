@@ -52,7 +52,7 @@ function shell(kind, active) {
     const tabs = TABS[kind].map(([id, label, d]) => `<button class="tab" data-go="${id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span>${label}</span></button>`).join('');
     root.innerHTML = `
       <header class="topbar">
-        <div class="brand"><span class="logo" aria-hidden="true">${logo}</span><b>${esc(APP.appName)}</b>${kind === 'teacher' ? '<span class="pill">교사</span>' : ''}${S.store.mode === 'demo' ? '<span class="pill demo" title="이 기기에만 저장되는 체험 모드">체험</span>' : ''}</div>
+        <div class="brand"><img class="mv-logo" src="../assets/myeverse/logo.svg" alt="" width="40" height="40"><div class="brand-titles"><b class="brand-title" lang="en">${esc(APP.appTitle)}</b><span class="sub">${esc(APP.appName)}${kind === 'teacher' ? '<span class="pill">교사</span>' : ''}${S.store.mode === 'demo' ? '<span class="pill demo" title="이 기기에만 저장되는 체험 모드">체험</span>' : ''}</span></div></div>
         <div class="top-stats" id="topStats"></div>
       </header>
       <nav class="tabs" aria-label="메뉴">${tabs}</nav>

@@ -11,6 +11,7 @@ export const supabaseConfig = {
 export const APP = {
   schoolName: '우리 학교',
   appName: '단어숲',
+  appTitle: 'MY Word Forest',   // 머리글 영어 이름 (다른 MY 앱처럼 MYeVerse 로고 + 영어 이름 + 한국어 부제)
   // 교사 계정 이메일 (화면 표시용). 실제 권한은 Supabase admins 표(public.is_admin())가 정해요.
   teacherEmails: ['tfellow@gmail.com', 'tfellow@smy.ms.kr', 'engwords@smy.ms.kr', 'hist1026@gmail.com'],
   // 학번+비밀번호 로그인 (Supabase 판에서는 쓰지 않아요)
