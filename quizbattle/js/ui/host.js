@@ -369,7 +369,7 @@ async function stopGame(){
    return {...p,progress:row?.progress||p.progress}
  })
  Object.assign(g,standings(rows,g.teams))
- g.report=arcadeReport(g,log);g.phase='timeup';save();timeUp()
+ g.report=arcadeReport(g,log);g.phase='timeup';save();keep();timeUp()
 }
 function timeUp(){
  frame(modes[g.mode],'<div class="ready"><h1>시간 끝!</h1><h2>'+g.players.length+'명 · 총 '+fmt(g.players.reduce((n,p)=>n+p.progress.correct+p.progress.wrong,0))+'문제 도전</h2></div>',btn('next','순위 보기 →','primary big'))
@@ -378,6 +378,7 @@ function timeUp(){
 }
 async function awards(){
  clear();g.phase='podium';save();podiumAt=Date.now()
+ if(!isGame())keep()
  if(isGame())await Promise.all(g.players.map(p=>host.sendTo(g.gameId,p.email,{
    type:'result',rank:p.rank,teamRank:teamOf(p)?.rank,total:p.score,correctCount:p.progress.correct
  })))
@@ -385,13 +386,21 @@ async function awards(){
  podium({g,rows:visible(),frame,name,named,finish:()=>guard(()=>end())})
  if(isGame())$('#stop').remove()
 }
+const finalReport=()=>{
+ const completed=Math.max(0,g.i+(['reveal','leaderboard','podium'].includes(g.phase)?1:0))
+ return g.report||buildReport({...g,playedAt:g.playedAt||new Date().toISOString(),questions:g.questions.slice(0,completed)})
+}
+// 시상식 뒤 '게임 마치기'를 누르지 않고 창을 닫아도 보고서가 남게 미리 저장해요
+async function keep(){
+ try{await host.saveReport(g.gameId,finalReport())}
+ catch(e){console.warn(e);toast('보고서를 아직 저장하지 못했어요. 끝나면 게임 마치기를 눌러 주세요.')}
+}
 async function end(){
  clear();audio.play(null)
- const completed=Math.max(0,g.i+(['reveal','leaderboard','podium'].includes(g.phase)?1:0))
- const report=g.report||buildReport({...g,playedAt:g.playedAt||new Date().toISOString(),questions:g.questions.slice(0,Math.max(0,completed))})
+ const report=finalReport()
  await broadcast({type:'end'})
  await host.finish(g.gameId,report);off?.();sessionStorage.removeItem('qb_host')
- if(!completed&&!g.report)return page()
+ if(!report.questions.length)return page()
  frame('게임 종료',`<div class="ready stack"><h1>함께해 주셔서 고마워요!</h1><h2>${g.players.length}명 참여 · 평균 정답률 ${Math.round(report.avgAccuracy)}%</h2><div class="row">${btn('report','보고서 보기','primary big')}${btn('again','같은 퀴즈 다시','accent big')}${btn('library','라이브러리로','big')}</div></div>`)
  $('#stop').remove()
  on('#report',()=>page('reports',g.gameId));on('#again',()=>start(g.setId));on('#library',()=>page())

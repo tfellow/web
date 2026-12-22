@@ -263,6 +263,12 @@ export const host = {
     ok(await (await client()).from('qb_players').update({kicked: true}).eq('game_id', id).eq('email', low(email)))
     await send(id, {to: {[keyOf(email)]: {type: 'kicked'}}})
   },
+  // 시상식이 열릴 때 보고서만 먼저 저장 (방은 그대로)
+  async saveReport(id, report) {
+    if (!report.questions.length) return
+    ok(await (await client()).from('qb_reports').upsert({game_id: id, set_id: report.setId, title: report.title, mode: report.mode, played_at: report.playedAt,
+      player_count: report.players.length, avg_accuracy: Number.isFinite(report.avgAccuracy) ? report.avgAccuracy : null, class_keys: report.classKeys || [], report}))
+  },
   async finish(id, report) {
     flushPrivate(id)
     await rpc('qb_finish', {p_game: id, p_report: report})
