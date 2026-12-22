@@ -103,7 +103,7 @@ function wire(){
 let parts=null;
 window.PL={
   // 교사 화면도 그림이 필요해서 따로 불러요
-  ready:()=>parts||(parts=loadParts("parts2.json?v=5")),
+  ready:()=>parts||(parts=loadParts("parts2.json?v=6")),
   async start(o){
     api=o.api;$('loading').hidden=false;
     try{await window.PL.ready()}catch(e){console.warn(e);$('loading').textContent='그림을 불러오지 못했어요. 새로고침해 주세요.';return}
