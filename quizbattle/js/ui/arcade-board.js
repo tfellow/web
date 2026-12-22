@@ -1,4 +1,4 @@
-import {nickBox,app,$,esc,button,fmt,connect} from './shared.js'
+import {whoBox,app,$,esc,button,fmt,connect} from './shared.js'
 import {modes} from '../data.js'
 import {standings} from '../game/arcade-report.js'
 import {art,ship,chest,blocks,scenery} from './arcade-art.js'
@@ -14,7 +14,7 @@ export function mountBoard(g,name){
  <header><div class="row">${art(game)}<h1>${modes[game]}</h1>${connect()}<b>${n}명</b></div>
  <strong id="remaining"></strong><div class="row">
  ${button('music',s.music?'♫ 음악 켬':'♫ 음악 끔')}<input type="range" id="volume" aria-label="음량" value="${s.volume}">
- ${button('extend','+1분')}${button('finishNow','지금 끝내기')}</div></header>
+ ${button('who','이름 표시')}${button('extend','+1분')}${button('finishNow','지금 끝내기')}</div></header>
  <div class="field" style="--cols:${cols};--rows:${rows}"></div>
  <aside><h2>${tower?'개인 ':''}Top ${tower?5:10}<small>${unit}</small></h2><div id="leaders"></div></aside>
  <div id="announcer" role="status"></div></div>`
@@ -26,13 +26,13 @@ export function mountBoard(g,name){
  }
  if(rocket){
    field.innerHTML=Array.from({length:rows},(_,r)=>`<section class="orbit">${g.players.slice(r*cols,(r+1)*cols).map(p=>
-     `<div class="route"><div class="pilot">${ship(p.avatar)}<b>${nickBox(p.nickname)}</b></div></div>`).join('')}</section>`).join('')
+     `<div class="route"><div class="pilot">${ship(p.avatar)}<b>${whoBox(p,s,2)}</b></div></div>`).join('')}</section>`).join('')
  }else if(tower){
    field.innerHTML=g.teams.map(t=>`<section class="site" style="--team:${t.color}">
      <div class="build"><div class="brickwork"></div><div class="roof"><strong></strong><b>${t.avatar} ${name(t)}</b></div></div>
      <div class="island"></div><div class="crew">${g.players.filter(p=>p.team===t.id).map(p=>`<span title="${name(p)}">${esc(p.avatar)}</span>`).join('')}</div></section>`).join('')
  }else{
-   field.innerHTML=g.players.map(p=>`<div class="vault">${chest}<b>${esc(p.avatar)} ${nickBox(p.nickname)}</b><strong></strong></div>`).join('')
+   field.innerHTML=g.players.map(p=>`<div class="vault">${chest}<b>${esc(p.avatar)} ${whoBox(p,s,2)}</b><strong></strong></div>`).join('')
  }
  const nodes=[...field.querySelectorAll(rocket?'.pilot':tower?'.site':'.vault')]
  const ids=new Map(g.players.map((p,i)=>[p.email,i]))
@@ -52,7 +52,7 @@ export function mountBoard(g,name){
    }
    const max=Math.max(12,players[0].progress.fuel)
    $('#leaders').innerHTML=players.slice(0,tower?5:10).map((p,i)=>
-     `<div><em>${i+1}</em><span>${esc(p.avatar)}</span><b>${nickBox(p.nickname)}</b><strong>${fmt(p.progress[metric])}</strong></div>`).join('')
+     `<div><em>${i+1}</em><span>${esc(p.avatar)}</span><b>${whoBox(p,s)}</b><strong>${fmt(p.progress[metric])}</strong></div>`).join('')
    if(tower){
      const peak=Math.max(10,teams[0].floors)
      for(const t of teams){

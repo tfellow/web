@@ -9,7 +9,7 @@ import {correctText,publicQuestion} from '../game/judge.js'
 import {buildReport,answerLabel} from '../game/report.js'
 import {asQuiz,opened,seen} from '../game/hint.js'
 import * as audio from '../audio/engine.js'
-import {nickBox,app,$,$$,on,each,button as btn,esc,fmt,toast,pop,fit,connect,sim,timer,tick,tiles,picture,logo,count,clueBox,showClues} from './shared.js'
+import {nickBox,app,$,$$,on,each,button as btn,esc,fmt,toast,pop,fit,connect,sim,timer,tick,tiles,picture,logo,count,clueBox,showClues,whoBox,whoText,whoPick,onWho} from './shared.js'
 import {defaults,settings,persist} from './settings.js'
 import {qr} from './qr.js'
 import {podium} from './podium.js'
@@ -18,12 +18,14 @@ const isGame=()=>!!rules[g.mode]
 let redraw,teamTimer
 const teamList=()=>g.teams.map(t=>({...t,members:g.players.filter(p=>p.team===t.id).map(p=>p.uid)}))
 const save=()=>sessionStorage.setItem('qb_host',JSON.stringify(g))
-// 반 친구들이 함께 보는 화면이라 닉네임만 보여요. 실명·학번은 보고서에 나와요. (팀에는 email 이 없어요)
-const name=p=>esc(p.email?p.nickname||'학생':p.name)
+// 순위에는 선생님이 고른 이름(학번·실명·닉네임)이 나와요. 대기실과 학생 기기로 보내는 이름은 늘 닉네임이에요. (팀에는 email 이 없어요)
+const nick=p=>esc(p.email?p.nickname||'학생':p.name)
+const name=p=>p.email?esc(whoText(p,g.settings)):esc(p.name)
+const named=()=>onWho(g.settings,()=>g.players,()=>{persist(g.settings);save()})
 const teamOf=p=>g.teams.find(t=>t.id===p.team)
 const broadcast=msg=>host.broadcast(g.gameId,msg)
 const visible=()=>g.teams.length?g.teams:g.mode==='survival'?g.players.filter(p=>p.hearts):g.players
-const top=n=>visible().slice(0,n).map(p=>({name:name(p),avatar:p.avatar,score:Math.round(p.score),rank:p.rank}))
+const top=n=>visible().slice(0,n).map(p=>({name:nick(p),avatar:p.avatar,score:Math.round(p.score),rank:p.rank}))
 const clear=()=>{clearInterval(clock);clearTimeout(nextTimer);clearTimeout(lobbyTimer);clearTimeout(teamTimer);teamTimer=null}
 const last=()=>g.i+1>=g.questions.length||g.winner!=null
 async function guard(fn){
@@ -157,7 +159,7 @@ function lobby(){
  <a href="${esc(g.joinUrl)}" target="_blank" rel="noopener">${esc(url.host+url.pathname+url.search)}</a>
  ${btn('copy','참여 링크 복사')}</aside>
  <div class="card entrants"><header><h2>참여 학생 <em id="counter"></em></h2>${g.teams.length?'<div class="row">'+btn('shuffle','자동 섞기')+btn('sort','반·번호순')+'</div>':'<p>이름을 누르면 내보낼 수 있어요.</p>'}</header><div id="names"></div></div></div>`,
- `${isMock?'<input type="number" aria-label="가짜 학생 수" id="amount" min="1" max="35" value="12">'+btn('fake','가짜 학생 입장')+'<label><input id="bots" type="checkbox" '+(g.settings.bots?'checked':'')+'> 자동 답하기</label>':''}${isGame()?'':btn('prefs','게임 설정')}${btn('go','게임 시작 →','primary big')}`)
+ `${isMock?'<input type="number" aria-label="가짜 학생 수" id="amount" min="1" max="35" value="12">'+btn('fake','가짜 학생 입장')+'<label><input id="bots" type="checkbox" '+(g.settings.bots?'checked':'')+'> 자동 답하기</label>':''}${whoPick(g.settings)}${isGame()?'':btn('prefs','게임 설정')}${btn('go','게임 시작 →','primary big')}`)
  on('#copy',async()=>{try{await navigator.clipboard.writeText(g.joinUrl);toast('참여 링크를 복사했어요.')}catch{prompt('참여 링크',g.joinUrl)}})
  on('#fake',()=>sim({action:'join',n:+$('#amount').value}));on('#bots',e=>{g.settings.bots=e.target.checked;save()})
  on('#prefs',()=>settings(g.settings,()=>{save();lobby()}))
@@ -173,7 +175,7 @@ function lobby(){
    if(g.settings.mix)g.questions.forEach(q=>{if(['quiz','hint','poll'].includes(q.type))q.options=shuffle(q.options)})
    g.playedAt=new Date().toISOString();countdown()
  }))
- paintNames();syncLobby()
+ named();paintNames();syncLobby()
 }
 function paintNames(newPlayer){
  $('#counter').textContent=g.players.length+'명'
@@ -183,7 +185,7 @@ function paintNames(newPlayer){
  el.dataset.teams=g.teams.length
  el.classList.toggle('packed',g.players.length>30)
  el.innerHTML=g.teams.length?g.teams.map(t=>`<article style="--team:${t.color}" data-team="${t.id}"><button data-edit="${t.id}">${t.avatar} ${esc(t.name)} · ${size(t)}명 ✎</button><div class="badges">${badges(g.players.filter(p=>p.team===t.id))}</div></article>`).join(''):badges(g.players)||'<p>학생이 참여하면 여기에 나타나요.</p>'
- each('[data-p]',b=>{const p=g.players[b.dataset.p];if(confirm(name(p)+' 학생을 내보낼까요?'))host.kick(g.gameId,p.email)})
+ each('[data-p]',b=>{const p=g.players[b.dataset.p];if(confirm(nick(p)+' 학생을 내보낼까요?'))host.kick(g.gameId,p.email)})
  each('[data-p]',(b,i,e)=>e.dataTransfer.setData('text/plain',b.dataset.p),'dragstart')
  each('[data-team]',(b,i,e)=>e.preventDefault(),'dragover')
  each('[data-team]',(b,i,e)=>{e.preventDefault();const p=g.players[e.dataTransfer.getData('text/plain')];if(p){p.team=i;save();lobbyUpdate()}},'drop')
@@ -306,7 +308,7 @@ async function board(){
    const move=diff>0?'up':diff<0?'down':''
    return `<div class="card rank" style="--steps:${Math.max(-5,Math.min(diff,5))}">
      <em>${p.rank}</em><small class="${move}">${diff?(diff>0?'▲ ':'▼ ')+Math.abs(diff):'–'}</small>
-     <span class="avatar">${p.avatar}</span><b class="fit">${name(p)}</b>
+     <span class="avatar">${p.avatar}</span>${p.email?`<b>${whoBox(p,g.settings,0)}</b>`:`<b class="fit">${name(p)}</b>`}
      <span class="streak">${p.streak>=2?'🔥 '+p.streak:''}</span>
      <strong>+${fmt(p.points)}</strong><b>${fmt(p.score)}점</b>
    </div>`
@@ -317,8 +319,8 @@ async function board(){
  }else if(g.mode==='tug'){
    html=`<section class="tug"><header>${g.teams.slice().sort((a,b)=>a.id-b.id).map(t=>`<div><strong>${t.avatar}</strong><h2>${esc(t.name)}</h2></div>`).join('')}</header><div class="rope"><i style="--x:${50+g.rope/2}%;--old:${50+g.oldRope/2}%"></i></div><h2>${g.rope===0?'팽팽해요':esc(rows[0].name)+' '+Math.abs(Math.round(g.rope))+'% 우세'}</h2></section>`
  }else if(g.mode==='survival')html=`<div class="hearts">${g.players.map(p=>`<div class="card ${!p.hearts?'muted':''}">${p.avatar} ${name(p)}<br>${p.hearts?'❤️'.repeat(p.hearts):'관전'}</div>`).join('')}</div>`
- frame(info(),`<div class="board"><h1>${heading[g.mode]}</h1>${html}</div>`,btn('next',last()?'시상식 →':'다음 문제 →','primary big'))
- advance(proceed)
+ frame(info(),`<div class="board"><h1>${heading[g.mode]}</h1>${html}</div>`,(g.teams.length?'':whoPick(g.settings))+btn('next',last()?'시상식 →':'다음 문제 →','primary big'))
+ named();advance(proceed)
 }
 async function beginGame(){
  try{
@@ -344,6 +346,7 @@ function playGame(){
    const {endsAt}=await arcade.extend(g.gameId,60)
    g.endsAt=endsAt;save();tickGame()
  }))
+ on('#who',()=>{pop('<h2>이름 표시</h2>'+whoPick(s));named()})
  on('#finishNow',()=>{if(confirm('지금 게임을 끝내고 순위를 집계할까요?'))guard(stopGame)})
  if(g.teams.length)syncHeights()
  if(isMock&&s.bots)sim({action:'arcade'})
@@ -379,7 +382,7 @@ async function awards(){
    type:'result',rank:p.rank,teamRank:teamOf(p)?.rank,total:p.score,correctCount:p.progress.correct
  })))
  await broadcast({type:'podium',top10:top(10)})
- podium({g,rows:visible(),frame,name,finish:()=>guard(()=>end())})
+ podium({g,rows:visible(),frame,name,named,finish:()=>guard(()=>end())})
  if(isGame())$('#stop').remove()
 }
 async function end(){

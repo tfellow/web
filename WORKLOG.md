@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-22 · Claude · quizbattle · (선생님 요청) **순위 이름 선택**: 순위표·시상식·전체 순위·MVP·게임 모드 칠판에 학번 5자리·실명·닉네임을 골라 함께 표시 (기본 닉네임, 하나 이상 필수, 이 기기에 기억). 고르는 곳은 게임 설정, 대기실·순위표·시상식 아래, 게임 모드의 "이름 표시" 단추. 대기실 명단과 학생 기기로 보내는 순위는 그대로 닉네임만 (host.js top). shared.js whoBox·whoPick·onWho, SQL 변경 없음, teacher.js v10
 - 2026-12-22 · Claude (그림: Codex) · planet (dress.js·app.js·parts2.json v6) · (선생님 요청) 안경을 안경만 따로 그려 새로 만듦(얼굴·머리카락 조각 없음, 테 색이 뚜렷함), 3종 추가(캣아이·반테·하트 선글라스), 캐릭터마다 눈 위치에 맞춤(EYE), 모자에 묻은 머리카락 조각 지움 · (이 커밋)
 - 2026-12-22 · Claude (그림: Codex) · planet (dress.js·parts2.json v5, guide) · (선생님 요청) 한 벌 옷에 한복 세트 여 6벌(당의·색동·꽃자수·털배자·생활한복·궁중 원삼), 남 6벌(도포·곤룡포·쾌자·철릭·마고자·생활한복), 양말·신발에 묻은 살색 줄 지움, 만드는 법 MY Planet/2.0 작업/add_hanbok.py·fix_socks.py·fix_shoes.py · (이 커밋)
 - 2026-12-22 · Claude (그림: Codex, 교복 사진은 보내지 않고 말로만 설명) · planet (dress.js·app.js·parts2.json v5, guide) · (선생님 요청) 한 벌 옷에 우리 학교 동복·하복(여·남, 색 고정 f:1, 교표 없음), 여자 드레스 8벌, 교복 입히기·정장 입히기 단추 삭제, 만드는 법 MY Planet/2.0 작업/add_dress.py · (이 커밋)

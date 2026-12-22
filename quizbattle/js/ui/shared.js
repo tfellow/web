@@ -15,6 +15,38 @@ export function nickBox(v){
  const a=c.slice(0,at||n).join('').trim(),b=at?c.slice(at).join('').trim():''
  return `<nk-box><nk-t style="--n:${Math.max([...a].length,[...b].length,3)}">${esc(a)}${b?'<br>'+esc(b):''}</nk-t></nk-box>`
 }
+// 순위에 보일 이름: 학번·실명·닉네임 가운데 고른 것만 (교사 화면 전용, 기본은 닉네임). 학생 기기로는 늘 닉네임만 보내요.
+export const whoOpts={showId:'학번',showName:'실명',showNick:'닉네임'}
+const idOf=p=>p.grade&&p.classNum&&p.studentNum?String(p.grade*10000+p.classNum*100+p.studentNum):''
+function whoParts(p,s){
+ const real=[s.showId&&idOf(p),s.showName&&p.name].filter(Boolean).join(' ')
+ return [real,s.showNick||!real?p.nickname||'학생':''].filter(Boolean)
+}
+export const whoText=(p,s)=>whoParts(p,s).join(' · ')
+const wide=t=>[...t].reduce((n,c)=>n+(c.charCodeAt(0)<128?.62:1),0)
+// split: 0 닉네임을 나누지 않기, 1 닉네임만 보일 때 두 줄로 나누기, 2 좁은 칸이라 늘 나누기
+export function whoBox(p,s,split=1){
+ const [a,b]=whoParts(p,s)
+ let html
+ if(!b&&split&&s.showNick)html=nickBox(a)
+ else{
+   // 줄마다 따로 줄여서, 닉네임이 길어도 학번·실명은 작아지지 않게 해요
+   const row=(lines,c)=>`<nk-t class="${c}" style="--n:${Math.max(3,...lines.map(wide))}">${lines.map(esc).join('<br>')}</nk-t>`
+   html=`<nk-box>${row(split===2&&s.showId&&s.showName?a.split(/(?<=^\d{5}) /):[a],'')}${b?row([b],'who2'):''}</nk-box>`
+ }
+ return `<span class="who" data-who="${esc(p.email)}" data-split="${split}">${html}</span>`
+}
+export const whoPick=s=>`<span class="whoPick" role="group" aria-label="순위에 보일 이름">순위 이름 ${Object.entries(whoOpts).map(([k,v])=>`<label><input type="checkbox" data-pick="${k}" ${s[k]?'checked':''}>${v}</label>`).join('')}</span>`
+// 고르면 화면에 있는 이름도 바로 바꿔요. 하나는 꼭 남겨요.
+export function onWho(s,players,after){
+ $$('[data-pick]').forEach(el=>el.onchange=()=>{
+   s[el.dataset.pick]=el.checked
+   el.blur() // 고른 뒤에도 프리젠터·방향키가 바로 듣게
+   if(!Object.keys(whoOpts).some(k=>s[k])){s[el.dataset.pick]=el.checked=true;toast('하나는 꼭 골라야 해요.')}
+   for(const tag of $$('[data-who]')){const p=players().find(p=>p.email===tag.dataset.who);if(p)tag.outerHTML=whoBox(p,s,+tag.dataset.split)}
+   after()
+ })
+}
 export const fmt=n=>Math.round(n||0).toLocaleString('ko-KR')
 export const date=v=>v?new Date(v).toLocaleDateString('ko-KR'):'아직 없음'
 export const options=(obj,val)=>Object.entries(obj).map(([k,v])=>`<option value="${esc(k)}" ${String(val)===k?'selected':''}>${esc(v)}</option>`).join('')
