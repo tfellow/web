@@ -72,3 +72,15 @@ h2{font-size:17px;margin:4px 0 8px}
 #teacher .card b{display:block;font-size:14.5px;word-break:keep-all}
 #teacher .card span{color:#6f689a;font-size:13px}
 @media(max-width:560px){.who-name,.brand-titles .sub{display:none}.guide-link{padding:6px 10px;font-size:14px}}
+/* 📸 사진 찍기 */
+.act .snap{background:#ffb703;border-color:#ffb703;font-weight:800}
+.photo{position:fixed;inset:0;z-index:20;background:#140f3fcc;display:grid;place-items:center;padding:12px;overflow:auto}
+.photo[hidden]{display:none}
+.photo-card{background:#fffdf6;border-radius:24px;padding:16px;width:min(460px,100%);display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.photo-card h2{margin:0}
+#shot{display:block;width:auto;height:auto;max-width:100%;max-height:58vh;margin:0 auto;border-radius:16px;box-shadow:0 4px 14px #2a1f6a33}
+.bgs{display:flex;flex-wrap:wrap;gap:6px}
+.bgs button{min-height:42px;padding:0 12px;border-radius:999px;border:2px solid #ded7f7;background:#fff;font-weight:700;font-size:15px}
+.bgs .on{background:#4b3fa8;border-color:#4b3fa8;color:#fff}
+.photo-card .act{margin-top:0;padding-top:0;border-top:0}
+@media(max-height:700px){.photo-card{width:min(360px,100%)}}

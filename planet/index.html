@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#2c2480">
   <title>MY Planet · 나의 행성</title>
   <link rel="icon" href="../assets/myeverse/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="site-header">
@@ -31,18 +31,27 @@
         <div id="items"></div>
         <h2 id="ch">색깔</h2>
         <div id="cols"></div>
-        <div class="act"><button type="button" id="rand">🎲 아무거나 입히기</button><button type="button" id="uni">🏫 교복 입히기</button><button type="button" id="suit">👔 정장 입히기</button><button type="button" id="off">모두 벗기</button></div>
+        <div class="act"><button type="button" id="rand">🎲 아무거나 입히기</button><button type="button" id="uni">🏫 교복 입히기</button><button type="button" id="suit">👔 정장 입히기</button><button type="button" id="off">모두 벗기</button><button type="button" id="snap" class="snap">📸 사진 찍기</button></div>
         <p class="free">지금은 모든 캐릭터와 옷을 자유롭게 고를 수 있어요. 기본 옷(반팔 티·반바지) 위에 입혀요. 바꾸면 저절로 저장돼요.</p>
       </section>
     </main>
+  </div>
+  <div id="photo" class="photo" hidden role="dialog" aria-modal="true" aria-labelledby="photoTitle">
+    <div class="photo-card">
+      <h2 id="photoTitle">📸 내 캐릭터 사진</h2>
+      <canvas id="shot" role="img" aria-label="내 캐릭터 사진 미리 보기"></canvas>
+      <div id="bgs" class="bgs" aria-label="배경 고르기"></div>
+      <div class="act"><button type="button" id="shotSave" class="snap">💾 사진 저장하기</button><button type="button" id="shotShare" hidden>📤 공유하기</button><button type="button" id="shotClose">닫기</button></div>
+      <p class="free" id="shotMsg" role="status">배경을 고르고 저장하세요. 사진은 이 기기에만 저장돼요.</p>
+    </div>
   </div>
   <div id="teacher" hidden></div>
   <div id="loading" class="loading" hidden>캐릭터 그림을 불러오는 중이에요…</div>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
-  <script src="dress.js?v=2" defer></script>
-  <script src="app.js?v=2" defer></script>
-  <script src="teacher.js?v=2" defer></script>
+  <script src="dress.js?v=3" defer></script>
+  <script src="app.js?v=3" defer></script>
+  <script src="teacher.js?v=3" defer></script>
   <script src="auth.js?v=1" defer></script>
   <script src="../assets/my-apps.js?v=28" defer></script>
   <script src="../assets/myeverse-brand.js?v=3" defer></script>
