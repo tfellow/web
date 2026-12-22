@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MY Daily · 오늘의 공부</title>
+<link rel="icon" href="../assets/myeverse/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header><div class="bar">
+<img src="../assets/myeverse/logo.svg" alt="MYeVerse" width="44" height="44">
+<a class="brand-titles" href="./" lang="en">MY Daily</a>
+<button id="stars" data-go="reward" hidden></button>
+<a href="#/teacher" id="admin" hidden>교사</a>
+<a href="guide.html">안내</a>
+<button id="logout" hidden>로그아웃</button>
+</div></header>
+<div class="sr" id="updates" aria-live="polite" aria-atomic="true"></div>
+<div id="notice" role="alert"></div>
+<main><section class="catalog study" role="status">오늘의 공부를 불러오고 있어요…</section></main>
+<nav aria-label="주 메뉴" hidden></nav>
+<dialog aria-labelledby="dialogTitle"></dialog>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
+<script src="../planet/dress.js?v=7" defer></script>
+<script src="js/plan.js?v=1" defer></script>
+<script src="js/api.js?v=1" defer></script>
+<script src="js/teacher.js?v=1" defer></script>
+<script src="js/app.js?v=1" defer></script>
+<script src="../assets/my-apps.js?v=28" defer></script>
+<script src="../assets/myeverse-brand.js?v=3" defer></script>
+</body>
+</html>
