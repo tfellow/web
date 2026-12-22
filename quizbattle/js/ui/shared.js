@@ -1,6 +1,7 @@
 import * as api from '../api.js'
 import * as audio from '../audio/engine.js'
 import {worth} from '../game/hint.js'
+import {times} from '../data.js'
 export const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)],app=$('#app')
 export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 // 닉네임(최대 12글자)을 좁은 칸에 넣기: 길면 두 줄로 나누고, 칸 너비에 맞게 글자를 줄여요 (css/theme.css 의 nk-box)
@@ -50,6 +51,7 @@ export function onWho(s,players,after){
 export const fmt=n=>Math.round(n||0).toLocaleString('ko-KR')
 export const date=v=>v?new Date(v).toLocaleDateString('ko-KR'):'아직 없음'
 export const options=(obj,val)=>Object.entries(obj).map(([k,v])=>`<option value="${esc(k)}" ${String(val)===k?'selected':''}>${esc(v)}</option>`).join('')
+export const secs=(id,v,extra='')=>`<input id="${id}" class="secs" type="number" inputmode="numeric" min="5" max="300" list="${id}List" value="${v??''}" ${extra}><datalist id="${id}List">${times.map(t=>`<option value="${t}">`).join('')}</datalist>`
 export const button=(id,t,c='')=>`<button type="button" id="${id}" class="${c}">${t}</button>`
 export const on=(s,fn,event='click')=>{const el=$(s);if(el)el['on'+event]=fn}
 export function each(s,fn,event='click'){$$(s).forEach((el,i)=>el['on'+event]=e=>fn(el,i,e))}

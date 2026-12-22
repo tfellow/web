@@ -2,14 +2,14 @@ import {rules,fresh,timeLeft} from '../game/arcade.js'
 import {standings,arcadeReport} from '../game/arcade-report.js'
 import {mountBoard,art} from './arcade-board.js'
 import {arcade,host,isMock,getSet} from '../api.js'
-import {shuffle,colors,modes,types} from '../data.js'
+import {shuffle,colors,modes,types,okTime} from '../data.js'
 import {round} from '../game/round.js'
 import {track} from '../game/modes/rocket.js'
 import {correctText,publicQuestion} from '../game/judge.js'
 import {buildReport,answerLabel} from '../game/report.js'
 import {asQuiz,opened,seen} from '../game/hint.js'
 import * as audio from '../audio/engine.js'
-import {nickBox,app,$,$$,on,each,button as btn,esc,fmt,toast,pop,fit,connect,sim,timer,tick,tiles,picture,logo,count,clueBox,showClues,whoBox,whoText,whoPick,onWho} from './shared.js'
+import {nickBox,app,$,$$,on,each,button as btn,esc,fmt,toast,pop,fit,connect,sim,timer,tick,tiles,picture,logo,count,clueBox,showClues,secs,whoBox,whoText,whoPick,onWho} from './shared.js'
 import {defaults,settings,persist} from './settings.js'
 import {qr} from './qr.js'
 import {podium} from './podium.js'
@@ -37,10 +37,10 @@ export async function start(id,navigate=page){
  page=navigate
  const set=await getSet(id)
  if(!set?.questions.length)return toast('먼저 문항을 추가하세요.')
- const s=defaults()
+ const s=defaults(),limits=new Set(set.questions.map(q=>q.timeLimit))
  const options=(list,current)=>list.map(n=>`<option ${n===current?'selected':''}>${n}</option>`).join('')
  const d=pop(`<h2>${esc(set.title)} · ${set.questions.length}문항</h2>
- <header><h3>실시간 퀴즈 · 선생님이 한 문제씩 진행</h3><div>팀 수 <select id="teams">${options([2,3,4,5,6],s.teamCount)}</select></div></header>
+ <header><h3>실시간 퀴즈 · 선생님이 한 문제씩 진행</h3><div>문항당 시간 ${secs('limit',limits.size===1?[...limits][0]:'','placeholder="세트대로"')} 초　팀 수 <select id="teams">${options([2,3,4,5,6],s.teamCount)}</select></div></header>
  <div class="modegrid liveModes"><button data-mode="classic"><span>⚡</span>클래식<p>정확하고 빠르게 개인 점수를 모아요.</p></button>
  <button data-mode="team"><span>🤝</span>팀 대결<p>팀원 평균 점수로 겨뤄요.</p></button></div>
  <h3>게임 모드 · 학생이 각자 풀어요</h3>
@@ -50,7 +50,11 @@ export async function start(id,navigate=page){
  ${btn('createGame','대기실 열기 →','primary')}</div>`,'wide choose')
  each('[data-mode]',b=>{
    const mode=b.dataset.mode
-   if(!rules[mode])return guard(()=>create(mode,set.questions))
+   if(!rules[mode]){ // 여기서 고친 시간은 이번 게임에만 써요 (비우면 세트에 정한 시간)
+     const v=$('#limit').value
+     if($('#limit').validity.badInput||v&&!okTime(v))return toast('시간은 5~300초로 적어 주세요.')
+     return guard(()=>create(mode,v?set.questions.map(q=>({...q,timeLimit:+v})):set.questions))
+   }
    const qs=set.questions.filter(q=>q.type!=='poll').map(asQuiz)
    if(!qs.length)return toast('게임에 쓸 문제가 없어요')
    $$('.modegrid button').forEach(el=>el.classList.toggle('selected',el===b))
