@@ -94,9 +94,9 @@ function wire(){
   $('suit').onclick=()=>{const p=wear.pet,h=wear.hair;wear=JSON.parse(JSON.stringify(LOOKS.suit[g()]));if(p)wear.pet=p;if(h)wear.hair=h;change()};
   $('uni').onclick=()=>{const p=wear.pet,h=wear.hair;wear=JSON.parse(JSON.stringify(LOOKS.uni[g()]));if(p)wear.pet=p;if(h)wear.hair=h;change()};
   $('snap').onclick=openPhoto;
-  $('rand').onclick=()=>{const r=n=>Math.floor(Math.random()*n),G=g(),pick=k=>{const l=itemsOf(G,k);if(l.length)wear[k]=[l[r(l.length)],r(COL.length)]};
+  $('rand').onclick=()=>{const r=n=>Math.floor(Math.random()*n),G=g(),pick=k=>{const l=itemsOf(G,k);if(l.length)puton(k,[l[r(l.length)],r(COL.length)])};
     const pet=wear.pet,hair=wear.hair;wear={};if(r(5)<1&&itemsOf(G,'one').length)pick('one');else{pick('top');pick('bottom')}if(r(10)<7)pick('socks');pick('shoes');if(pet)wear.pet=pet;if(hair)wear.hair=hair;
-    if(r(3)<1)pick('outer');if(wear.outer&&r(2))pick('tie');if(r(5)<2)pick('hat');if(r(10)<3)pick('face');if(r(5)<1)pick('neck');change()};
+    if(!wear.one&&r(3)<1)pick('outer');if(wear.outer&&r(2))pick('tie');if(r(5)<2)pick('hat');if(r(10)<3)pick('face');if(r(5)<1)pick('neck');change()};
   // 저장하기 전에 창을 닫으면 알려 줘요
   window.addEventListener('beforeunload',e=>{if(dirty||saving){e.preventDefault();e.returnValue=''}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)save()});
@@ -104,7 +104,7 @@ function wire(){
 let parts=null;
 window.PL={
   // 교사 화면도 그림이 필요해서 따로 불러요
-  ready:()=>parts||(parts=loadParts("parts2.json?v=3")),
+  ready:()=>parts||(parts=loadParts("parts2.json?v=4")),
   async start(o){
     api=o.api;$('loading').hidden=false;
     try{await window.PL.ready()}catch(e){console.warn(e);$('loading').textContent='그림을 불러오지 못했어요. 새로고침해 주세요.';return}

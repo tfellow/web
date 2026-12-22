@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-22 · Claude · planet (dress.js·app.js·parts2.json v4, guide) · (선생님 요청) 겉옷(정장 재킷·카디건) 밖으로 나오던 윗옷·기본 티 가리기, 패딩·교복 재킷 같은 재킷류와 겉옷은 하나만 입기(저장된 꾸미기도 정리), 잠근 재킷류·한복에는 넥타이 안 매기, 넥타이 그림 구멍·정장 앞섶 살색 조각 고침(MY Planet/2.0 작업/fix_tie_suit.py) · (이 커밋)
 - 2026-12-22 · Claude · danuhsup (app.js·app.css·sw.js, source/src main.js·config.js·styles.css) · (선생님 요청) 상단 머리글을 다른 MY 앱과 같게: 새싹이 대신 MYeVerse 로고 + 영어 이름 "MY Word Forest" + 부제 "단어숲"(교사·체험 표시는 부제 옆). 좁은 휴대폰(360px)에서 넘치지 않게 크기 조절 · (이 커밋)
 - 2026-12-22 · Claude · planet · 양말·신발 분리(맨발 몸, 양말 5/3종 + 신발 새로 그림), 💇 머리 색 11가지, 🐾 애완동물 8마리, 📸 사진 찍기(배경 5종, PNG 저장·공유, 서버 저장 없음), parts2.json v3, 설명서·개인정보처리방침 고침 · (이 커밋)
 - 2026-12-22 · Claude · planet (MY Planet 2.0: dress.js·app.js·teacher.js v2, style.css v2, parts2.json, parts.json 삭제), teacher (hub.js v49 캐릭터 이름), myeverse (planet 카드 그림·설명) · (선생님 요청) 1.0 동물 캐릭터를 2.0 수채화 7등신 캐릭터로 바꿈: 여자 8·남자 8(젊은 선생님 포함) 얼굴, 옷 69가지(여자 32·남자 37: 정장 재킷·조끼·카디건 겉옷 칸, 넥타이·나비넥타이 칸 색 따로, 체크 셔츠 긴팔·반팔, 슬리퍼), 14색, 🏫 교복·👔 정장 입히기. 저장 모양 그대로(chr "g0"~"b7"), SQL 바꾸지 않음. 1.0 저장은 처음 모습으로. 그림 원본·스크립트: ★Claude★/MY Planet/2.0 작업 · (이 커밋)

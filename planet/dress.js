@@ -24,7 +24,11 @@ const PAD=50;
 // 그리는 순서 (뒤에 있을수록 위에 보여요)
 const ORDER=['socks','shoes','bottom','one','top','tie','outer','HEAD','neck','face','hat'];
 // 함께 입을 수 없는 칸: 고르면 저절로 벗어요
-const OFF={one:['top','bottom'],top:['one'],bottom:['one']};
+const OFF={one:['top','bottom','tie','outer'],top:['one'],bottom:['one'],tie:['one'],outer:['one']};
+// 윗옷 가운데 재킷·패딩처럼 걸치는 옷: 겉옷과 겹쳐 입을 수 없고, 앞이 잠긴 옷(NOTIE)에는 넥타이도 못 매요
+const JACKET=['denimjk','puffer','varsity','blazer','track'],NOTIE=['puffer','varsity','blazer','track'];
+// 소매가 긴 겉옷: 안에 입은 옷이 소매·어깨 밖으로 나오지 않게 가려요
+const SLEEVED=['suitjk','suitopen','cardi'];
 const COL=[['남색','#3e4a7a'],['하늘','#7fb0e0'],['크림','#efe6d2'],['하양','#f7f5f0'],['회색','#8d9098'],['검정','#3a3940'],['빨강','#b9473f'],['카멜','#c08a55'],['노랑','#e6c35c'],['올리브','#7e8551'],['민트','#8ec8b4'],['분홍','#e6a1b3'],['보라','#9a87c8'],['갈색','#78553f']];
 // 처음 고를 때의 색
 const DEF={hoodie:0,cardigan:6,blouse:3,sweat:4,denimjk:1,puffer:5,stripe:0,vest:0,pleats:4,longskirt:9,jeans:1,jogger:5,shirtdress:1,pinafore:0,hanbok:11,knitdress:2,blazer:0,summer:3,check:4,slacks:5,loafers:5,boots:13,mary:5,hightop:3,beret:6,bucket:2,cap:0,beanie:8,round:7,square:5,sunglass:5,scarf:6,shirt:3,varsity:0,cargo:9,dshirt:3,checkl:0,checks:1,slipper:4,tie:6,bowtie:6,suitjk:0,suitopen:4,cardi:7,suitvest:4,track:0,dress:5,phones:5,crew:3,knee:0,ankle:3,stripesock:0,tights:5,sneakers:3,sandal:7,runner:4,rainboots:8};
@@ -33,7 +37,15 @@ const LOOKS={
   suit:{girl:{top:['blouse',3],bottom:['slacks',0],socks:['ankle',3],shoes:['loafers',5]},boy:{top:['dshirt',3],tie:['tie',6],outer:['suitjk',0],bottom:['slacks',0],socks:['crew',5],shoes:['dress',5]}},
   uni:{girl:{top:['blazer',0],bottom:['check',4],socks:['crew',3],shoes:['loafers',5]},boy:{top:['blazer',0],bottom:['slacks',4],socks:['crew',0],shoes:['dress',5]}}};
 const DEFAULT_LOOK={chr:'g0',wear:{top:['cardigan',6],bottom:['pleats',4],socks:['crew',3],shoes:['loafers',5]}};
-const puton=(t,v)=>{(OFF[t]||[]).forEach(k=>delete wear[k]);wear[t]=v};
+const puton=(t,v)=>{(OFF[t]||[]).forEach(k=>delete wear[k]);wear[t]=v;noClash(wear,t)};
+// 겹쳐 입을 수 없는 옷 정리: 방금 고른 칸(t)을 남기고, 저장된 꾸미기를 읽을 때는 겉옷과 윗옷을 남겨요
+function noClash(w,t){
+  if(w.one)for(const k of OFF.one)delete w[k];
+  const has=l=>w.top&&l.includes(w.top[0]);
+  if(w.outer&&has(JACKET))delete w[t==='top'?'outer':'top'];
+  if(w.tie&&has(NOTIE))delete w[t==='tie'?'top':'tie'];
+  return w;
+}
 const itemsOf=(g,slot)=>slot==='hair'?Object.keys(HAIR):slot==='pet'?Object.keys(PET).filter(k=>P.pet[k]):Object.keys(P.item[g]).filter(k=>P.item[g][k].s===slot);
 // 고른 옷(또는 애완동물)의 그림: 애완동물은 색을 바꾸지 않아요
 const look=(g,slot,k,c)=>slot==='pet'?P.pet[k].img:dye(g,k,c);
@@ -68,18 +80,41 @@ function hairHead(c,k){
     for(let j=0;j<3;j++){const t=T[j],o=f<=1?t*f:t+(255-t)*Math.min(1,(f-1)*.32);d[i+j]=d[i+j]*(1-a)+Math.min(255,o)*a}}
   x.putImageData(D,H.x,H.y);return hairMemo[key]=v;
 }
+// 겉옷 k 를 입었을 때 안쪽 옷(top)과 맨몸(body)이 보여도 되는 곳. 겉옷에 덮인 곳과 앞섶(가운데)만 남겨요
+const coverMemo={};
+function cover(g,k){
+  if(coverMemo[g+k])return coverMemo[g+k];
+  const C=P.char[g],it=P.item[g][k],W=C.w,H=C.h,o=mk(W,H),q=o.getContext('2d',{willReadFrequently:true});q.drawImage(it.img,it.x,it.y);
+  const A=q.getImageData(0,0,W,H).data,on=(x,y)=>A[(y*W+x)*4+3]>230,first=[],last=[];let hem=0;
+  for(let x=0;x<W;x++){first[x]=last[x]=-1;for(let y=0;y<H;y++)if(on(x,y)){if(first[x]<0)first[x]=y;last[x]=y}if(Math.abs(x-C.cx)<50)hem=Math.max(hem,last[x])}
+  // 겉옷이 없는 양옆 세로줄은 가장 가까운 소매 끝을 따라요
+  const l=last.findIndex(v=>v>=0),r=W-1-[...last].reverse().findIndex(v=>v>=0);
+  const make=ok=>{const m=mk(W,H),z=m.getContext('2d'),D=z.createImageData(W,H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(on(x,y)||ok(x,y,Math.abs(x-C.cx)))D.data[(y*W+x)*4+3]=255;z.putImageData(D,0,0);return m};
+  return coverMemo[g+k]={
+    top:make((x,y,d)=>d<50&&y<=hem),
+    // 후드티 모자는 어깨 위로 나와도 돼요
+    hood:make((x,y,d)=>d<50&&y<=hem||d<74&&y<first[x]),
+    body:make((x,y,d)=>d<50||y>last[Math.min(r,Math.max(l,x))])};
+}
+// 그림 im 에서 m 에 해당하는 곳만 남겨요
+function cut(C,im,ix,iy,m){const v=mk(C.w,C.h),x=v.getContext('2d');x.drawImage(im,ix,iy);x.globalCompositeOperation='destination-in';x.drawImage(m,0,0);return v}
 function render(c,out,wr=wear,s=1){
   const ch=CH[c]||CH.g0,g=ch.g,C=P.char[g],v=out||mk(1,1);
   v.width=Math.round((C.w+2*PAD)*s);v.height=Math.round(C.h*s);
   const x=v.getContext('2d');x.setTransform(s,0,0,s,PAD*s,0);x.clearRect(-PAD,0,C.w+2*PAD,C.h);
-  x.drawImage(C.body.img,0,0);
+  const ow=wr.outer&&SLEEVED.includes(wr.outer[0])&&P.item[g][wr.outer[0]]?cover(g,wr.outer[0]):null;
+  x.drawImage(ow?cut(C,C.body.img,0,0,ow.body):C.body.img,0,0);
   // 옷이 맨몸보다 좁은 곳(반바지 옆 등)은 지워요
   x.globalCompositeOperation='destination-out';
   for(const t in wr){const it=t!=='pet'&&P.item[g][wr[t][0]];if(it&&it.e)x.drawImage(it.e.img,it.e.x,it.e.y)}
   x.globalCompositeOperation='source-over';
   for(const L of ORDER){
     if(L==='HEAD'){x.drawImage(wr.hair&&HAIR[wr.hair[0]]?hairHead(c,wr.hair[0]):C.heads[ch.h].img,0,0);continue}
-    const w=wr[L],it=w&&P.item[g][w[0]];if(it)x.drawImage(dye(g,w[0],w[1]),it.x,it.y);
+    const w=wr[L],it=w&&P.item[g][w[0]];if(!it)continue;
+    if(L==='top'&&ow)x.drawImage(cut(C,dye(g,w[0],w[1]),it.x,it.y,w[0]==='hoodie'?ow.hood:ow.top),0,0);
+    // 앞이 잠긴 겉옷 아래로 넥타이 끝이 나오지 않게 윗부분만 그려요
+    else if(L==='tie'&&wr.outer&&['suitjk','suitvest'].includes(wr.outer[0])){const i=dye(g,w[0],w[1]),h=Math.min(i.height,330-it.y);x.drawImage(i,0,0,i.width,h,it.x,it.y,i.width,h)}
+    else x.drawImage(dye(g,w[0],w[1]),it.x,it.y);
   }
   // 애완동물은 오른발 옆 바닥에 앉아요
   const p=wr.pet&&P.pet[wr.pet[0]];
@@ -92,8 +127,7 @@ function fitWear(c,w){
   for(const t in w){const it=P.item[g][w[t][0]];if(it&&it.s===t)o[t]=w[t]}
   if(w.pet)o.pet=w.pet;
   if(w.hair)o.hair=w.hair;
-  if(o.one){delete o.top;delete o.bottom}
-  return o;
+  return noClash(o);
 }
 // 서버에서 받은 꾸미기를 확인해요: 없는 캐릭터·옷·색은 버려요 (1.0 동물 캐릭터면 처음 모습으로)
 function cleanLook(o){
@@ -103,8 +137,7 @@ function cleanLook(o){
     if(t==='pet'){if(P.pet[v[0]]&&PET[v[0]])w.pet=[v[0],0];continue}
     if(t==='hair'){if(HAIR[v[0]])w.hair=[v[0],0];continue}
     const it=P.item[g][v[0]],c=+v[1];if(!it||it.s!==t||!(c>=0&&c<COL.length))continue;w[t]=[v[0],c|0]}
-  if(w.one){delete w.top;delete w.bottom}
-  return {chr:o.chr,wear:w};
+  return {chr:o.chr,wear:noClash(w)};
 }
 async function loadParts(url){
   const r=await fetch(url);if(!r.ok)throw new Error('parts '+r.status);P=await r.json();
