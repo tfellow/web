@@ -1,6 +1,6 @@
 /* MY Planet 2.0 · 옷 입히기 엔진 (Claude)
  * 그림 조각은 parts2.json: char.girl / char.boy = { w, h, body(같은 몸 1장), heads[8](얼굴·머리카락) },
- *   item.girl / item.boy = { 옷 이름: { s: 칸, x, y, d: 그림, e: 지우개(맨몸에서 지울 곳) } }.
+ *   item.girl / item.boy = { 옷 이름: { s: 칸, x, y, d: 그림, e: 지우개(맨몸에서 지울 곳), z: 그림이 몇 배로 큰지(넥타이 3배) } }.
  * 옷은 파란색으로 그려 두고 dye()가 고른 색으로 바꿔요. 크림색 단추·줄무늬, 금색 단추는 그대로 남아요.
  * 그림 원본과 자르는 스크립트: ★Claude★/MY Planet/2.0 작업 (cut_chars.py, cut_items_fast.py, page3.html).
  * 2026-12-22: 머리 색(hair 칸, 11가지)도 바꿀 수 있어요. 몸은 맨발이고 양말(socks)·신발(shoes)을 따로 입어요. 애완동물은 parts2.json pet 에 (색 바꾸기 없음).
@@ -13,7 +13,7 @@ const HN={girl:['긴 생머리','단발','포니테일','숏컷','반묶음 웨�
 const CH={};
 for(const p in GN)HN[GN[p]].forEach((n,h)=>CH[p+h]={n,g:GN[p],h});
 const NM={girl:{hoodie:'후드티',cardigan:'카디건',blouse:'블라우스',sweat:'맨투맨',denimjk:'청재킷',puffer:'패딩',stripe:'줄무늬 티',vest:'니트 조끼',pleats:'주름치마',longskirt:'롱스커트',jeans:'와이드 청바지',jogger:'트레이닝 바지',shirtdress:'셔츠 원피스',pinafore:'멜빵 원피스',hanbok:'한복',knitdress:'니트 원피스',blazer:'교복 재킷',summer:'하복 블라우스',check:'체크 치마',slacks:'와이드 슬랙스',crew:'양말',knee:'무릎 양말',ankle:'발목 양말',stripesock:'줄무늬 양말',tights:'타이츠',sneakers:'운동화',loafers:'로퍼',boots:'앵클 부츠',mary:'메리제인',hightop:'하이탑',sandal:'샌들',slipper:'슬리퍼',beret:'베레모',bucket:'버킷햇',cap:'야구 모자',beanie:'비니',round:'동그란 안경',square:'네모 안경',sunglass:'선글라스',scarf:'목도리'},
-  boy:{hoodie:'후드티',sweat:'맨투맨',shirt:'셔츠',dshirt:'와이셔츠',checkl:'체크 셔츠(긴팔)',checks:'체크 셔츠(반팔)',vest:'니트 조끼',denimjk:'청재킷',puffer:'패딩',varsity:'야구 점퍼',blazer:'교복 재킷',summer:'하복 셔츠',track:'트레이닝 재킷',jeans:'청바지',slacks:'슬랙스',jogger:'트레이닝 바지',cargo:'카고 바지',hanbok:'한복',tie:'넥타이',bowtie:'나비넥타이',suitjk:'정장 재킷',suitopen:'열린 정장 재킷',suitvest:'정장 조끼',cardi:'카디건',crew:'양말',ankle:'발목 양말',stripesock:'줄무늬 양말',sneakers:'운동화',loafers:'로퍼',dress:'구두',boots:'워커',hightop:'하이탑',runner:'러닝화',sandal:'샌들',rainboots:'장화',slipper:'슬리퍼',cap:'야구 모자',beanie:'비니',bucket:'버킷햇',phones:'헤드폰',round:'동그란 안경',square:'네모 안경',sunglass:'선글라스',scarf:'목도리'}};
+  boy:{hoodie:'후드티',sweat:'맨투맨',shirt:'셔츠',dshirt:'와이셔츠',checkl:'체크 셔츠(긴팔)',checks:'체크 셔츠(반팔)',vest:'니트 조끼',denimjk:'청재킷',puffer:'패딩',varsity:'야구 점퍼',blazer:'교복 재킷',summer:'하복 셔츠',track:'트레이닝 재킷',jeans:'청바지',slacks:'슬랙스',jogger:'트레이닝 바지',cargo:'카고 바지',hanbok:'한복',tie:'넥타이',bowtie:'나비넥타이',suitjk:'정장 재킷',suitopen:'열린 정장 재킷',suitvest:'정장 조끼',cardi:'카디건',three:'스리피스 정장',double:'더블 정장',tux:'턱시도',checksuit:'체크 정장',turtle:'터틀넥 정장',longcoat:'롱코트 정장',tailcoat:'연미복',prince:'왕자 예복',crew:'양말',ankle:'발목 양말',stripesock:'줄무늬 양말',sneakers:'운동화',loafers:'로퍼',dress:'구두',boots:'워커',hightop:'하이탑',runner:'러닝화',sandal:'샌들',rainboots:'장화',slipper:'슬리퍼',cap:'야구 모자',beanie:'비니',bucket:'버킷햇',phones:'헤드폰',round:'동그란 안경',square:'네모 안경',sunglass:'선글라스',scarf:'목도리'}};
 const TAB=[['top','👕 윗옷'],['bottom','👖 아래옷'],['one','👗 한 벌 옷'],['tie','👔 넥타이'],['outer','🧥 겉옷'],['socks','🧦 양말'],['shoes','👟 신발'],['hat','🧢 모자'],['face','👓 안경'],['neck','🧣 목도리'],['hair','💇 머리 색'],['pet','🐾 애완동물']];
 // 애완동물: 이름, 그림 높이(캐릭터 키 990 기준)
 // 머리 색: 이름, 색 (원래 머리의 밝고 어두운 결은 그대로 두고 색만 바꿔요)
@@ -31,7 +31,7 @@ const JACKET=['denimjk','puffer','varsity','blazer','track'],NOTIE=['puffer','va
 const SLEEVED=['suitjk','suitopen','cardi'];
 const COL=[['남색','#3e4a7a'],['하늘','#7fb0e0'],['크림','#efe6d2'],['하양','#f7f5f0'],['회색','#8d9098'],['검정','#3a3940'],['빨강','#b9473f'],['카멜','#c08a55'],['노랑','#e6c35c'],['올리브','#7e8551'],['민트','#8ec8b4'],['분홍','#e6a1b3'],['보라','#9a87c8'],['갈색','#78553f']];
 // 처음 고를 때의 색
-const DEF={hoodie:0,cardigan:6,blouse:3,sweat:4,denimjk:1,puffer:5,stripe:0,vest:0,pleats:4,longskirt:9,jeans:1,jogger:5,shirtdress:1,pinafore:0,hanbok:11,knitdress:2,blazer:0,summer:3,check:4,slacks:5,loafers:5,boots:13,mary:5,hightop:3,beret:6,bucket:2,cap:0,beanie:8,round:7,square:5,sunglass:5,scarf:6,shirt:3,varsity:0,cargo:9,dshirt:3,checkl:0,checks:1,slipper:4,tie:6,bowtie:6,suitjk:0,suitopen:4,cardi:7,suitvest:4,track:0,dress:5,phones:5,crew:3,knee:0,ankle:3,stripesock:0,tights:5,sneakers:3,sandal:7,runner:4,rainboots:8};
+const DEF={hoodie:0,cardigan:6,blouse:3,sweat:4,denimjk:1,puffer:5,stripe:0,vest:0,pleats:4,longskirt:9,jeans:1,jogger:5,shirtdress:1,pinafore:0,hanbok:11,knitdress:2,blazer:0,summer:3,check:4,slacks:5,loafers:5,boots:13,mary:5,hightop:3,beret:6,bucket:2,cap:0,beanie:8,round:7,square:5,sunglass:5,scarf:6,shirt:3,varsity:0,cargo:9,dshirt:3,checkl:0,checks:1,slipper:4,tie:6,bowtie:6,suitjk:0,suitopen:4,cardi:7,suitvest:4,track:0,dress:5,phones:5,crew:3,knee:0,ankle:3,stripesock:0,tights:5,sneakers:3,sandal:7,runner:4,rainboots:8,three:0,double:4,tux:5,checksuit:13,turtle:7,longcoat:5,tailcoat:5,prince:3};
 // 한 번에 입히기
 const LOOKS={
   suit:{girl:{top:['blouse',3],bottom:['slacks',0],socks:['ankle',3],shoes:['loafers',5]},boy:{top:['dshirt',3],tie:['tie',6],outer:['suitjk',0],bottom:['slacks',0],socks:['crew',5],shoes:['dress',5]}},
@@ -103,6 +103,7 @@ function render(c,out,wr=wear,s=1){
   v.width=Math.round((C.w+2*PAD)*s);v.height=Math.round(C.h*s);
   const x=v.getContext('2d');x.setTransform(s,0,0,s,PAD*s,0);x.clearRect(-PAD,0,C.w+2*PAD,C.h);
   const ow=wr.outer&&SLEEVED.includes(wr.outer[0])&&P.item[g][wr.outer[0]]?cover(g,wr.outer[0]):null;
+  x.imageSmoothingQuality='high';
   x.drawImage(ow?cut(C,C.body.img,0,0,ow.body):C.body.img,0,0);
   // 옷이 맨몸보다 좁은 곳(반바지 옆 등)은 지워요
   x.globalCompositeOperation='destination-out';
@@ -113,8 +114,8 @@ function render(c,out,wr=wear,s=1){
     const w=wr[L],it=w&&P.item[g][w[0]];if(!it)continue;
     if(L==='top'&&ow)x.drawImage(cut(C,dye(g,w[0],w[1]),it.x,it.y,w[0]==='hoodie'?ow.hood:ow.top),0,0);
     // 앞이 잠긴 겉옷 아래로 넥타이 끝이 나오지 않게 윗부분만 그려요
-    else if(L==='tie'&&wr.outer&&['suitjk','suitvest'].includes(wr.outer[0])){const i=dye(g,w[0],w[1]),h=Math.min(i.height,330-it.y);x.drawImage(i,0,0,i.width,h,it.x,it.y,i.width,h)}
-    else x.drawImage(dye(g,w[0],w[1]),it.x,it.y);
+    else if(L==='tie'&&wr.outer&&['suitjk','suitvest'].includes(wr.outer[0])){const i=dye(g,w[0],w[1]),z=it.z||1,h=Math.min(i.height/z,330-it.y);x.drawImage(i,0,0,i.width,h*z,it.x,it.y,i.width/z,h)}
+    else{const i=dye(g,w[0],w[1]),z=it.z||1;x.drawImage(i,it.x,it.y,i.width/z,i.height/z)}
   }
   // 애완동물은 오른발 옆 바닥에 앉아요
   const p=wr.pet&&P.pet[wr.pet[0]];
