@@ -62,18 +62,33 @@ const BGS=[['🪐 우주 행성',(x,W,H)=>{const g=x.createLinearGradient(0,0,0,
     for(let i=0;i<70;i++){const a=Math.sin(i*53.1)*.5+.5,b=Math.sin(i*19.7)*.5+.5;x.fillStyle=i%3?'#f7a8c4':'#fbc6d8';x.save();x.translate(a*W,b*H*.9);x.rotate(i);x.beginPath();x.ellipse(0,0,8,5,0,0,7);x.fill();x.restore()}}],
   ['🏫 교실',(x,W,H)=>{x.fillStyle='#f4ead7';x.fillRect(0,0,W,H);x.fillStyle='#b78b5e';x.fillRect(W*.08,H*.1,W*.84,H*.42);x.fillStyle='#2f5d4b';x.fillRect(W*.1,H*.115,W*.8,H*.39);
     x.fillStyle='#e9f2ea';x.textAlign='left';x.font='bold 34px "Playfair Display",Georgia,serif';x.fillText('Hello!',W*.14,H*.22);x.font='22px Pretendard,sans-serif';x.fillText('Nice to',W*.14,H*.29);x.fillText('meet you.',W*.14,H*.33);
-    x.fillStyle='#c99a6b';x.fillRect(0,H*.8,W,H);x.strokeStyle='#b0835a';x.lineWidth=2;for(let i=0;i<W;i+=60){x.beginPath();x.moveTo(i,H*.8);x.lineTo(i-40,H);x.stroke()}}]];
+    x.fillStyle='#c99a6b';x.fillRect(0,H*.8,W,H);x.strokeStyle='#b0835a';x.lineWidth=2;for(let i=0;i<W;i+=60){x.beginPath();x.moveTo(i,H*.8);x.lineTo(i-40,H);x.stroke()}}],
+  // 그림 배경: 고를 때 bg/ 폴더에서 불러와요
+  ['🏡 한옥 마당','hanok'],['🏯 궁궐','palace'],['💃 무도회장','ballroom'],['🏆 시상식 무대','stage'],['🏖️ 바닷가','beach'],['⛄ 눈 내리는 마을','snow'],
+  ['🍁 단풍길','autumn'],['📚 도서관','library'],['🎠 놀이공원','funpark'],['🕰️ 런던','london'],['🗼 파리','paris'],['🗽 뉴욕','newyork']];
+const bgImg={},SHOT_MSG='배경을 고르고 저장하세요. 사진은 이 기기에만 저장돼요.';
+// 배경을 그려요. 그림이 아직 안 왔으면 연한 색을 깔고, 다 오면 다시 찍어요
+function backdrop(x,W,H){
+  const b=BGS[bg][1],save=$('shotSave'),share=$('shotShare');save.disabled=share.disabled=false;
+  if(typeof b==='function')return b(x,W,H);
+  const im=bgImg[b];if(im&&im.complete&&im.naturalWidth)return x.drawImage(im,0,0,W,H);
+  x.fillStyle='#d9d3f2';x.fillRect(0,0,W,H);save.disabled=share.disabled=true;$('shotMsg').textContent='배경을 불러오고 있어요…';
+  if(im)return;const now=()=>BGS[bg][1]===b&&!$('photo').hidden,i=bgImg[b]=new Image;
+  i.onload=()=>{if(now()){$('shotMsg').textContent=SHOT_MSG;shot()}};
+  i.onerror=()=>{delete bgImg[b];if(now())$('shotMsg').textContent='배경을 불러오지 못했어요. 인터넷을 확인하고 다시 골라 주세요.'};
+  i.src='bg/'+b+'.webp';
+}
 let bg=0;
 function shot(){
-  const W=720,H=960,v=$('shot');v.width=W;v.height=H;const x=v.getContext('2d');BGS[bg][1](x,W,H);
+  const W=720,H=960,v=$('shot');v.width=W;v.height=H;const x=v.getContext('2d');backdrop(x,W,H);
   const c=render(who,null,wear,1),z=Math.min(860/c.height,(W-20)/c.width),w=c.width*z,h=c.height*z;
   x.save();x.shadowColor='#0004';x.shadowBlur=14;x.shadowOffsetY=6;x.drawImage(c,(W-w)/2,H-h-34,w,h);x.restore();
   const t=new Date(),d=`${t.getFullYear()}.${t.getMonth()+1}.${t.getDate()}`;
   x.font='bold 24px Pretendard,sans-serif';x.textAlign='left';x.fillStyle='#fff';x.shadowColor='#0007';x.shadowBlur=6;x.fillText('🪐 MY Planet  ·  '+d,22,H-18);x.shadowBlur=0;
 }
 function openPhoto(){
-  $('bgs').replaceChildren();BGS.forEach(([n],i)=>btn($('bgs'),n,i===bg,()=>{bg=i;openPhoto()}));
-  shot();$('photo').hidden=false;$('shotSave').focus();
+  const top=$('bgs').scrollTop;$('bgs').replaceChildren();BGS.forEach(([n],i)=>btn($('bgs'),n,i===bg,()=>{bg=i;openPhoto()}));
+  $('bgs').scrollTop=top;$('shotMsg').textContent=SHOT_MSG;const first=$('photo').hidden;$('photo').hidden=false;shot();if(first)($('shotSave').disabled?$('shotClose'):$('shotSave')).focus();
 }
 function fileName(){const t=new Date(),p=n=>String(n).padStart(2,'0');return `MY-Planet-${t.getFullYear()}${p(t.getMonth()+1)}${p(t.getDate())}-${p(t.getHours())}${p(t.getMinutes())}.png`}
 function photoWire(){
@@ -103,7 +118,7 @@ function wire(){
 let parts=null;
 window.PL={
   // 교사 화면도 그림이 필요해서 따로 불러요
-  ready:()=>parts||(parts=loadParts("parts2.json?v=6")),
+  ready:()=>parts||(parts=loadParts("parts2.json?v=7")),
   async start(o){
     api=o.api;$('loading').hidden=false;
     try{await window.PL.ready()}catch(e){console.warn(e);$('loading').textContent='그림을 불러오지 못했어요. 새로고침해 주세요.';return}
