@@ -1,0 +1,71 @@
+/* 학습 안내·수업 활용 (guide.html). 색과 머리글은 styles.css 를 같이 써요. */
+.guide-hero { background: linear-gradient(112deg,#ebeaff,#e8e3ff 50%,#d8dcff); padding-block: 44px 78px }
+.guide-hero h1 { font-size: clamp(28px,4.4vw,44px) }
+.guide-hero p { margin-top: 12px; color: var(--muted); font-size: 17px; max-width: 38em }
+.guide-main { max-width: 1040px; padding-bottom: 72px }
+.guide-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: -40px; padding: 8px; border-radius: 22px; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 30px #37207614 }
+.guide-tabs a { padding: 13px 12px; border-radius: 15px; text-align: center; font-size: 18px; font-weight: 800 }
+.guide-tabs small { display: block; font-size: 13px; font-weight: 500; color: var(--muted) }
+.guide-tabs a:hover { background: var(--tint) }
+.guide-tabs a[aria-current] { background: var(--brand); color: #fff }
+.guide-tabs a[aria-current] small { color: #fff }
+.guide-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px }
+.guide-tools a,.guide-tools button { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 15px; border-radius: 30px; border: 1px solid var(--line); background: #fff; font-size: 14px; font-weight: 600 }
+.guide-tools a:hover,.guide-tools button:hover { background: var(--tint) }
+.guide-tools button { margin-left: auto; color: var(--brand) }
+.guide-sec { margin-top: 46px; scroll-margin-top: 100px }
+.guide-sec h2 { font-size: 26px }
+.guide-sec h3 { font-size: 19px; margin-top: 24px }
+.guide-sec p { margin-top: 8px; max-width: 46em }
+.guide-sec ul,.guide-sec ol { margin: 12px 0 0; padding-left: 1.4em; max-width: 46em }
+.guide-sec li { margin-block: 7px }
+.guide-sec p a,.guide-sec li a,.guide-sec td a,.guide-sec dd a { color: #4836bc; font-weight: 700; text-decoration: underline; text-decoration-color: #b9afee; text-underline-offset: 4px }
+.guide-sec :is(p,li,td,dd) a:hover { text-decoration-color: currentColor }
+.flow { list-style: none; display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; max-width: none!important; padding: 0!important }
+.flow li { margin: 0; padding: 16px; border-radius: 16px; background: var(--tint) }
+.flow strong { display: block; font-size: 18px }
+.flow span { font-size: 14px; color: var(--muted) }
+.level-pick { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-top: 18px }
+.level-pick button { min-height: 60px; padding: 8px; border-radius: 15px; border: 2px solid var(--line); background: #fff; font-weight: 800 }
+.level-pick small { display: block; font-weight: 500; font-size: 13px; color: var(--muted) }
+.level-pick button[aria-pressed=true] { border-color: var(--brand); background: var(--tint) }
+.level-card { margin-top: 12px; padding: 22px 24px; border-radius: 20px; border: 1px solid var(--line); background: #fff }
+.level-card h3 { margin: 0 }
+.level-card dl { margin: 14px 0 0; display: grid; grid-template-columns: 8em 1fr; gap: 9px 14px }
+.level-card dt { font-weight: 700; color: var(--muted) }
+.level-card dd { margin: 0 }
+.guide-table { width: 100%; margin-top: 16px; border-collapse: collapse; background: #fff }
+.guide-table th,.guide-table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line) }
+.guide-table thead th { background: var(--tint); font-size: 14px }
+.guide-table tbody th { white-space: nowrap }
+.guide-note { padding: 14px 18px; border-radius: 14px; background: #f3fae9; font-size: 15px }
+.js .guide-panel:not(.on),.js .level-card:not(.on) { display: none }
+html:not(.js) :is(.level-pick,.guide-tools button) { display: none }
+@media (max-width: 720px) {
+  .guide-hero { padding-block: 28px 64px }
+  .guide-hero p { font-size: 15px }
+  .guide-tabs a { font-size: 16px }
+  .guide-tabs small { font-size: 12px }
+  .guide-tools button { margin-left: 0 }
+  .guide-sec { margin-top: 38px; scroll-margin-top: 125px }
+  .guide-sec h2 { font-size: 22px }
+  .flow { grid-template-columns: 1fr }
+  .flow li { display: flex; gap: 12px; align-items: baseline; padding: 11px 15px }
+  .level-pick { grid-template-columns: 1fr 1fr }
+  .level-card { padding: 18px }
+  .level-card dl { grid-template-columns: 1fr; gap: 2px }
+  .level-card dd { margin-bottom: 11px }
+  .guide-table thead { display: none }
+  .guide-table,.guide-table tbody,.guide-table tr,.guide-table th,.guide-table td { display: block }
+  .guide-table tr { padding: 12px 15px; border-bottom: 1px solid var(--line) }
+  .guide-table th,.guide-table td { padding: 2px 0; border: 0 }
+  .guide-table td[data-h]::before { content: attr(data-h) " · "; color: var(--muted); font-size: 13px }
+}
+@media print {
+  .site-header,.site-footer,.guide-tabs,.guide-tools,.level-pick,.skip-link { display: none!important }
+  .guide-hero { background: none; padding: 0 }
+  .guide-sec { margin-top: 22px }
+  .js .guide-panel.on .level-card { display: block }
+  .guide-table tr,.level-card,.flow li { break-inside: avoid }
+  .guide-sec h2,.guide-sec h3 { break-after: avoid }
+}
