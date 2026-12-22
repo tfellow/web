@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-22 · Claude (그림: Codex, 교복 사진은 보내지 않고 말로만 설명) · planet (dress.js·app.js·parts2.json v5, guide) · (선생님 요청) 한 벌 옷에 우리 학교 동복·하복(여·남, 색 고정 f:1, 교표 없음), 여자 드레스 8벌, 교복 입히기·정장 입히기 단추 삭제, 만드는 법 MY Planet/2.0 작업/add_dress.py · (이 커밋)
 - 2026-12-22 · Claude (그림: Codex) · planet (dress.js·parts2.json v4, guide) · (선생님 요청) 남자 한 벌 옷에 정장 세트 8벌, 넥타이·나비넥타이 새로 그림(3배 크기 z:3), 만드는 법 MY Planet/2.0 작업/add_suits.py · (이 커밋)
 - 2026-12-22 · Claude · planet (dress.js·app.js·parts2.json v4, guide) · (선생님 요청) 겉옷(정장 재킷·카디건) 밖으로 나오던 윗옷·기본 티 가리기, 패딩·교복 재킷 같은 재킷류와 겉옷은 하나만 입기(저장된 꾸미기도 정리), 잠근 재킷류·한복에는 넥타이 안 매기, 넥타이 그림 구멍·정장 앞섶 살색 조각 고침(MY Planet/2.0 작업/fix_tie_suit.py) · (이 커밋)
 - 2026-12-22 · Claude · danuhsup (app.js·app.css·sw.js, source/src main.js·config.js·styles.css) · (선생님 요청) 상단 머리글을 다른 MY 앱과 같게: 새싹이 대신 MYeVerse 로고 + 영어 이름 "MY Word Forest" + 부제 "단어숲"(교사·체험 표시는 부제 옆). 좁은 휴대폰(360px)에서 넘치지 않게 크기 조절 · (이 커밋)

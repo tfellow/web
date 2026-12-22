@@ -40,9 +40,10 @@ function draw(){
   itemsOf(g(),tab).forEach(k=>{
     const c=cur&&cur[0]===k?cur[1]:(DEF[k]??0);
     const one=tab==='pet'||tab==='hair';
-    btn($('items'),tab==='hair'?HAIR[k][0]:tab==='pet'?PET[k][0]:NM[g()][k]||k,cur&&cur[0]===k,()=>{if(!cur||cur[0]!==k){puton(tab,[k,one?0:cur?cur[1]:c]);change()}}).prepend(copy(tab==='hair'?face(who,k):look(g(),tab,k,c)))});
+    btn($('items'),tab==='hair'?HAIR[k][0]:tab==='pet'?PET[k][0]:NM[g()][k]||k,cur&&cur[0]===k,()=>{if(!cur||cur[0]!==k){puton(tab,[k,one?0:cur&&!fixed(g(),cur[0])?cur[1]:c]);change()}}).prepend(copy(tab==='hair'?face(who,k):look(g(),tab,k,c)))});
   if(tab==='hair'){$('ch').textContent=cur?`머리 색: ${HAIR[cur[0]][0]}`:'머리 색: 원래 색';$('cols').innerHTML='<p>머리카락 색만 바뀌어요. ‘원래 색’을 누르면 처음 색으로 돌아가요.</p>';return}
   if(tab==='pet'){$('ch').textContent=cur?`애완동물: ${PET[cur[0]][0]}`:'애완동물';$('cols').innerHTML='<p>애완동물은 오른발 옆에 앉아 있어요. 색은 바꿀 수 없어요.</p>';return}
+  if(cur&&fixed(g(),cur[0])){$('ch').textContent=NM[g()][cur[0]];$('cols').innerHTML='<p>교복은 색이 정해져 있어요. 양말과 신발, 다른 소품으로 꾸며 보세요.</p>';return}
   $('ch').textContent=cur?`${NM[g()][cur[0]]} 색깔: ${COL[cur[1]][0]}`:'색깔';
   if(cur)COL.forEach(([n,h],i)=>{const b=btn($('cols'),'',i===cur[1],()=>{if(cur[1]!==i){cur[1]=i;change()}});b.style.background=h;b.setAttribute('aria-label',n);b.title=n});
   else $('cols').innerHTML='<p>먼저 위에서 하나를 골라 주세요.</p>';
@@ -91,8 +92,6 @@ function copy(v){const o=mk(v.width,v.height);o.getContext('2d').drawImage(v,0,0
 function wire(){
   photoWire();
   $('off').onclick=()=>{const p=wear.pet,h=wear.hair;wear={};if(p)wear.pet=p;if(h)wear.hair=h;change()};
-  $('suit').onclick=()=>{const p=wear.pet,h=wear.hair;wear=JSON.parse(JSON.stringify(LOOKS.suit[g()]));if(p)wear.pet=p;if(h)wear.hair=h;change()};
-  $('uni').onclick=()=>{const p=wear.pet,h=wear.hair;wear=JSON.parse(JSON.stringify(LOOKS.uni[g()]));if(p)wear.pet=p;if(h)wear.hair=h;change()};
   $('snap').onclick=openPhoto;
   $('rand').onclick=()=>{const r=n=>Math.floor(Math.random()*n),G=g(),pick=k=>{const l=itemsOf(G,k);if(l.length)puton(k,[l[r(l.length)],r(COL.length)])};
     const pet=wear.pet,hair=wear.hair;wear={};if(r(5)<1&&itemsOf(G,'one').length)pick('one');else{pick('top');pick('bottom')}if(r(10)<7)pick('socks');pick('shoes');if(pet)wear.pet=pet;if(hair)wear.hair=hair;
@@ -104,7 +103,7 @@ function wire(){
 let parts=null;
 window.PL={
   // 교사 화면도 그림이 필요해서 따로 불러요
-  ready:()=>parts||(parts=loadParts("parts2.json?v=4")),
+  ready:()=>parts||(parts=loadParts("parts2.json?v=5")),
   async start(o){
     api=o.api;$('loading').hidden=false;
     try{await window.PL.ready()}catch(e){console.warn(e);$('loading').textContent='그림을 불러오지 못했어요. 새로고침해 주세요.';return}
