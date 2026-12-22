@@ -51,6 +51,7 @@ window.MD_API = {
     location.reload();
   },
   start: (level, plan) => rpc("md_start", { p_level: level, p_plan: plan }),
+  preview: level => rpc("md_preview", { p_level: level }), // 교사만: 수준별 화면 보기
   pick: key => rpc("md_pick", { p_key: key }),
   done: (key, again) => rpc("md_done", { p_key: key, p_again: again || null }),
   open: key => rpc("md_open", { p_key: key }),

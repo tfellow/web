@@ -326,6 +326,17 @@ begin
 end $$;
 
 -- ---------- 교사 ----------
+-- 교사가 수준별 학생 화면을 볼 때: 자기 수준을 정하고 자기의 오늘 줄만 지워 새로 시작해요
+create or replace function public.md_preview(p_level text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or not coalesce(public.is_admin(), false) then raise exception 'MD_ADMIN'; end if;
+  if p_level is null or p_level not in ('A0','A1','A2','B1','B2','C1') then raise exception 'MD_BAD'; end if;
+  insert into md_levels (email, level) values (lower(auth.jwt() ->> 'email'), p_level)
+    on conflict (email) do update set level = excluded.level, updated_at = now();
+  delete from md_days where user_id = auth.uid() and day = md_today();
+end $$;
+
 create or replace function public.md_teacher(p_from date, p_to date) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 begin
@@ -346,7 +357,7 @@ end $$;
 
 do $$ declare f text; begin
   foreach f in array array['md_today()','md_can()','md_home()','md_start(text,jsonb)','md_pick(text)','md_done(text,jsonb)','md_open(text)','md_check()','md_self(text)',
-    'md_recap_q()','md_recap_a(text,int,text)','md_me_set(text,text)','md_buy(text)','md_teacher(date,date)'] loop
+    'md_recap_q()','md_recap_a(text,int,text)','md_me_set(text,text)','md_buy(text)','md_teacher(date,date)','md_preview(text)'] loop
     execute 'revoke all on function public.' || f || ' from public, anon';
     execute 'grant execute on function public.' || f || ' to authenticated';
   end loop;

@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-23 · Claude · daily (app.js·api.js v2, guide, supabase_md.sql에 md_preview 추가, 실행함) · (선생님 요청) 선생님 계정에만 보이는 **수준 고르기**: 레벨 테스트 없이 Pre-A1~C1 학생 화면 보기. 고르면 선생님의 오늘 기록만 새로 시작 · 이 커밋
 - 2026-12-23 · Claude + Codex(화면·그림) · daily (새 앱 MY Daily), writing1 (app.js v8), privacy, TEAM · (선생님 요청) **MY Daily 매일 공부**: 레벨에 맞춘 하루 약 17분(깨우기 단어·읽기·연습, 다음 날 복습), 별과 목표 배경 6가지, 교사 화면 #/teacher. SQL supabase_md.sql 실행함. **아직 선생님만 열림(audience off)**: 첫 페이지·앱 서랍·Teacher Hub·me·qr에 등록하지 마세요 (학생 공개 때 Claude가 연결). writing1: `?topic=` 주소로 자유 주제 쓰기 바로 열기, 주제를 채점에 전달, 같은 자유 주제 두 번 제출 가능 · 이 커밋
 - 2026-12-23 · Claude · myeverse (guide.html·guide.css·guide.js 새 파일) · (선생님 요청) 학습 안내·수업 활용 페이지. **아직 비공개**: 주소로만 열리고 noindex. 첫 페이지·앱 서랍에 링크를 걸지 마세요 (선생님이 공개를 정하면 Claude가 연결) · 이 커밋
 - 2026-12-22 · Claude · quizbattle · (선생님 요청) **세트 합치기·나누기**: 라이브러리 "✂️ 합치기·나누기"와 카드 ⋯ 메뉴 "✂️ 나누기". 하나 고르면 나누기(몇 문항씩 / 몇 세트로), 둘 이상이면 고른 순서대로 합치기(같은 문제 한 번만, 순서 섞기). 원래 세트는 기본으로 남기고, 지우기를 골라도 과제에 쓰는 세트는 남김. 계산 js/regroup.js, 화면 js/ui/regroup.js. 라이브러리 휴대폰 폭 줄바꿈. SQL 변경 없음, teacher.js v13·teacher.css v8

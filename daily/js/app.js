@@ -172,7 +172,7 @@ function today(){
  `<div class="row"><h2>오늘의 공부</h2><span class="badge">${label} ${en(lv)}</span></div><p>총 ${plan.total(row.steps,s)}분 · ${message()}</p>${!home.last&&s.review?'<p>복습은 내일부터 나와요.</p>':''}`}
  ${[0,6].includes(plan.weekday(home.today))?'<p>주말이에요. 쉬어도 연속 출석은 이어져요.</p>':''}
  <button class="quiet" data-go="reward">${hint}</button><ol>${row.steps.map(task).join('')}</ol>
- ${done?`<button class="primary" data-go="record">내 기록 보기 ${icon('arrow')}</button>`:''}</section>${done?'':week}`
+ ${done?`<button class="primary" data-go="record">내 기록 보기 ${icon('arrow')}</button>`:''}${trial()}</section>${done?'':week}`
 }
 let actions=[]
 function button(label,fn,style='primary'){
@@ -326,10 +326,15 @@ function preview(item){
   paint()
  }))+'<button class="quiet back" data-close>다른 것 보기</button>')
 }
+// 선생님 계정에만: 레벨 테스트 없이 수준별 학생 화면을 봐요 (선생님의 오늘 기록만 새로 시작)
+function trial(){
+ if(!home.admin)return ''
+ return `<hr><label class="setting"><b>선생님용 수준 고르기</b><select id="trial">${row?'':'<option value="">골라 주세요</option>'}${plan.LV.map(l=>`<option value="${l}" ${row?.level===l?'selected':''}>${esc(plan.LV_NAME[l].join(' '))}</option>`).join('')}</select></label><small>고르면 선생님의 오늘 공부가 그 수준으로 처음부터 다시 시작돼요. 학생에게는 보이지 않아요.</small>`
+}
 function first(){
  const defaults=plan.settings(home.settings),four=defaults.review&&(defaults.repeat||defaults.question)
  const n=four?'네':'세'
- return `<section><h1>${en('MY Daily')}에 오신 걸 환영해요!</h1>${scene()}</section><section class="study"><h2>하루 ${plan.total(four?['recap','warm','read','practice']:['warm','read','practice'],defaults)}분, ${n} 가지 공부</h2><p>레벨에 맞는 활동을 매일 ${n} 가지씩 골라 드려요.</p><p>약 13분 걸려요. 틀려도 괜찮아요. 나에게 맞는 공부를 찾는 테스트예요.</p><p>이전 결과가 있으면 이 화면은 저절로 건너뛰어요.</p><a class="primary" href="../level/">레벨 테스트 시작</a><small>테스트를 마치면 여기로 돌아와요.</small></section>`
+ return `<section><h1>${en('MY Daily')}에 오신 걸 환영해요!</h1>${scene()}</section><section class="study"><h2>하루 ${plan.total(four?['recap','warm','read','practice']:['warm','read','practice'],defaults)}분, ${n} 가지 공부</h2><p>레벨에 맞는 활동을 매일 ${n} 가지씩 골라 드려요.</p><p>약 13분 걸려요. 틀려도 괜찮아요. 나에게 맞는 공부를 찾는 테스트예요.</p><p>이전 결과가 있으면 이 화면은 저절로 건너뛰어요.</p><a class="primary" href="../level/">레벨 테스트 시작</a><small>테스트를 마치면 여기로 돌아와요.</small>${trial()}</section>`
 }
 function paint(focus=true){
  const student=['today','record','reward'].includes(page)
@@ -443,6 +448,18 @@ document.addEventListener('click',e=>{
   say('배경을 바꿨어요.')
  })
 })
-main.addEventListener('change',e=>{if(page==='teacher')teacher.change(e.target)})
+main.addEventListener('change',e=>{
+ const el=e.target
+ if(page==='teacher')return teacher.change(el)
+ if(el.id!=='trial'||!el.value)return
+ const level=el.value
+ run(async()=>{
+  try{await api.preview(level)}
+  catch(error){el.value=row?.level||'';throw error}
+  row=null
+  await boot()
+  say(plan.LV_NAME[level].join(' ')+' 화면이에요.')
+ },'다시 시도')
+})
 run(boot,'다시 시도')
 })()
