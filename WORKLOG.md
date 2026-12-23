@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-24 · Claude · myeverse (index) · (선생님 요청) 첫 페이지 **오늘의 첫걸음** 세 칸을 MY Daily · 독서 여권 · 레벨 테스트 차례로 바꿈. Word Arcade는 이 띠에서만 빠지고 앱 목록(22번)에는 그대로 · 이 커밋
 - 2026-12-23 · Claude · lunch · (선생님 요청) 하루 급식을 스크롤 없이 한 화면에 맞춤: 메뉴 칸이 남은 높이를 나눠 가지고(한 줄/두 줄 자동), 영양 정보·원산지는 펼치는 대신 창으로 열림 · 이 커밋
 - 2026-12-23 · Claude · myeverse (numbers.html, app v9, styles v12) · (선생님 요청) 번호표를 버튼으로, 번호표에서 앱을 누르면 바로 열기(최근에 연 앱에도 기록), 교사용에서 누르면 교사용 번호표(`#teacher`) · 이 커밋
 - 2026-12-23 · Claude · myeverse (app v8, layout v2, extras v3, styles v11, numbers.html, tools/check-numbers.mjs), assets/my-apps.js (v31, 39개 페이지), teacher (layout v3), AGENTS.md · (선생님 요청) **앱 번호와 새 분류**: 십의 자리가 분류인 고정 번호, 번호 검색(Enter로 열기), 간단히·자세히 보기, 사이드 메뉴도 같은 번호·분류·찾기, 인쇄용 번호표. 번호 전에 저장한 첫 페이지 배치(v1)는 쓰지 않고 DB에는 그대로 둠. SQL 변경 없음 · 이 커밋
