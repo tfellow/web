@@ -30,9 +30,9 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body,h1,h2,h3,h4,p,ul{margin:0}
-body{min-height:100vh;background:radial-gradient(ellipse at 50% 0,#fff1ef,transparent 650px);word-break:keep-all;overflow-wrap:anywhere}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 0,#fff1ef,transparent 650px);word-break:keep-all;overflow-wrap:anywhere}
 button,input{color:inherit;font:inherit}
-button,summary,.picker,.check{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,.picker,.check{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{border:0;background:none;padding:0;font-weight:700;min-height:44px;transition:background .16s,transform .16s,box-shadow .16s}
 button:active:not(:disabled){transform:scale(.97)}
 button:disabled{cursor:default}
@@ -100,14 +100,6 @@ li:nth-child(6n+5) .emoji{background:#efeaff}
 li:nth-child(6n) .emoji{background:#fff2d4}
 .badge{background:#fff0cd;color:#854005;font-size:.83rem;padding:4px 8px;flex:none}
 .info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
-details{border-radius:15px;background:#eaf8f1;color:#30654f;overflow:hidden}
-details.origin{background:#f3efff;color:#634c87}
-summary{display:flex;align-items:center;gap:9px;list-style:none;min-height:52px;font-size:1.06rem;font-weight:700;padding:0 18px}
-summary::-webkit-details-marker{display:none}
-summary:focus-visible{outline-offset:-3px}
-summary .icon:last-child{margin-left:auto;width:18px;transition:transform .2s}
-details[open] summary .icon:last-child{transform:rotate(180deg)}
-.lines{padding:0 18px 16px;font-weight:600;line-height:1.85}
 .status{min-height:270px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;padding:30px 16px}
 .status svg{width:96px;height:90px}
 .status p,footer,.sub{color:var(--soft);font-weight:600}
@@ -164,7 +156,7 @@ body:has(dialog[open]){overflow:hidden}
   .pill:hover,.nav button:hover,.picker:hover,.primary:hover{box-shadow:0 4px 11px #933a502b;transform:translateY(-2px)}
   .tab:hover:not(:disabled),.day-title:hover{color:var(--rose)}
   .dish:hover,.cell:hover,.secondary:hover,.close:hover{background:#fff1f4}
-  summary:hover{background:#75406b08}
+  .info-button:hover{filter:brightness(.97)}
 }
 @media(min-width:1500px){:root{font-size:clamp(17px,1.2vw,26px)}.dates{padding-block:2.4rem}.nav button,.pill{min-height:2.7rem}.tab{height:3.4rem}.dish{min-height:4.5rem}.emoji{width:2.5rem;height:2.5rem}.brand-art{width:4rem;height:4rem}.picker{width:2.7rem;height:2.7rem}}
 @media(max-width:890px){
@@ -193,7 +185,7 @@ body:has(dialog[open]){overflow:hidden}
   .emoji{width:40px;height:40px;font-size:1.35rem;border-radius:13px}
   .month{gap:3px;padding:9px}.cell{min-height:68px;text-align:center;align-items:center;padding:4px 0;border-radius:10px}
   .cell small{display:none}.cell .tag{padding:2px 4px;font-size:.76rem}
-  .info{gap:8px}summary{font-size:.98rem;padding:0 12px;min-height:48px}
+  .info{gap:8px}
 }
 @media(max-width:590px){
   .wrap{max-width:480px}
@@ -209,13 +201,11 @@ body:has(dialog[open]){overflow:hidden}
   .picker{width:44px;background:none;box-shadow:none;border:none;font-size:1rem}
   .scene{height:auto;width:min(57%,222px);bottom:68px;right:-4%}
   .nav{margin-top:10px}.nav button{flex:1;border-radius:14px;padding:0 4px;white-space:nowrap}
-  .dishes,.week,.info:has(details[open]){grid-template-columns:minmax(0,1fr)}
+  .dishes,.week{grid-template-columns:minmax(0,1fr)}
   .dishes{margin:2px 0 15px}
   .day{padding:10px 18px 16px}.day .dish{font-size:1.07rem}
   .meal{border-radius:21px}h3{font-size:1.4rem}.round{width:39px;height:39px;font-size:1.05rem}
   .cal{font-size:.93rem;padding:6px 11px}
-  .info summary{justify-content:center;padding:0 7px;gap:6px}
-  summary .icon:last-child{margin-left:2px;width:16px}
   dialog{padding:18px}.check{font-size:.92rem}
 }
 @media(max-width:405px){
@@ -226,6 +216,47 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:355px){
   .brand-art{display:none}.tab{font-size:.93rem}.dates{padding-inline:10px}
   .scene{right:-7%;width:55%}.meal{padding-inline:12px}
+}
+/* 하루 급식: 스크롤 없이 한 화면에 맞춰요. 메뉴 칸이 남은 높이를 나눠 가져요.
+   화면이 아주 낮으면(가로로 눕힌 휴대폰) 글자를 줄이지 않고 스크롤이 생겨요. */
+.fit .wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.fit main,.fit #results,.fit .appear,.fit .meal{flex:1 0 auto;display:flex;flex-direction:column}
+.fit .hero,.fit .bar,.fit .schools{flex:none}
+.fit .status{flex:1 0 auto;min-height:200px}
+.fit .dishes{--rows:4;--cols:2;flex:1 0 calc(var(--rows)*40px);container-type:size;margin:4px 0 10px;
+  grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr))}
+.fit .dishes li{--row:calc(100cqh/var(--rows));min-height:0}
+.fit .dish{min-height:0;padding-block:0;line-height:1.22;font-size:clamp(1rem,min(var(--row)*.36,5.4cqw/var(--cols)),1.9rem)}
+.fit .emoji{width:min(var(--row)*.76,3.3rem);height:min(var(--row)*.76,3.3rem);font-size:min(var(--row)*.46,2rem);border-radius:30%}
+.info-button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:15px;background:#eaf8f1;color:#30654f;font-size:1.04rem}
+.info-button.origin{background:#f3efff;color:#634c87}
+#infoLines{font-weight:600;line-height:1.75}
+footer .foot-tip{display:none}
+@media(min-width:731px) and (max-height:690px) and (orientation:landscape){.fit .dates{padding-block:.6rem}.fit .mast,.fit .schools{margin-bottom:.4rem}.fit .meal{padding-block:.5rem .6rem}.fit .meal-head{padding-bottom:.35rem}}
+/* 가로 화면(컴퓨터·전자칠판·눕힌 태블릿): 날짜와 이동 버튼을 한 줄로 */
+@media(min-width:731px) and (orientation:landscape){
+  .wrap{padding:.8rem 0 .6rem}.mast{margin-bottom:.6rem}.brand-art{width:3.1rem;height:3.1rem}
+  .schools{padding:4px;margin-bottom:.6rem}.school{min-height:2.75rem}
+  .dates{display:flex;align-items:center;gap:1.6rem;padding:1.1rem 2.2%}.nav{margin-top:0}
+  h2{font-size:2.3rem;white-space:nowrap}.scene{width:34%}
+  .bar{margin:.4rem 0 .7rem}.tab{height:3rem}
+  .meal{padding:.8rem 1.6rem 1rem}.meal-head{padding-bottom:.6rem}
+  footer{margin-top:.5rem}
+}
+@media(min-width:731px) and (max-width:1000px) and (orientation:landscape){.scene{width:26%}h2{font-size:1.9rem}.dates{gap:.8rem}.nav button{padding:0 .7rem}}
+@media(max-width:590px){
+  .wrap{padding:10px 0 8px}.mast{padding-bottom:0;margin-bottom:9px}.note{display:none}.brand-art{height:44px}
+  .schools{padding:4px;margin-bottom:9px;border-radius:18px}.school{min-height:44px;border-radius:14px}
+  .dates{padding:7px 12px 10px}.date-line{height:52px}.nav{margin-top:4px}.scene{bottom:57px;width:min(46%,160px);right:0}
+  .bar{margin:3px 0 9px}.tab{height:46px}.hint{display:none}
+  .fit .two .dish{gap:7px;font-size:clamp(.95rem,4.9cqw/2,1.1rem);line-height:1.18}.fit .two .dish .icon,.fit .two .badge span{display:none}.fit .two .dish{position:relative}.fit .two .badge{position:absolute;left:20px;top:calc(50% - 23px);padding:0;background:none;font-size:.95rem;line-height:1}.fit .two .emoji{width:32px;height:32px;font-size:1.1rem}
+  .meal{padding:9px 14px 11px}.meal-head{padding-bottom:7px}h3{font-size:1.25rem}.round{width:34px;height:34px}.cal{padding:4px 10px}
+  footer{margin-top:7px;font-size:.8rem}footer .foot-tip{display:inline}footer .foot-more{display:none}
+}
+@media(max-width:590px) and (max-height:610px){
+  .fit .scene{display:none}.fit .dates{display:flex;align-items:center;gap:4px;padding:5px 8px}.fit .date-line{height:44px;flex:none}.fit h2{font-size:1.1rem}.fit .picker{width:34px}
+  .fit .nav{flex:1;margin:0;gap:4px}.fit .nav button{font-size:.86rem;min-width:0}.fit .nav .icon{display:none}
+  .fit .meal{padding-block:5px 7px}.fit .meal-head{padding-bottom:4px}.fit .bar{margin-bottom:6px}.fit .tab{height:44px}.fit .mast,.fit .schools{margin-bottom:5px}.fit .dishes{margin-bottom:5px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -365,7 +396,7 @@ body:has(dialog[open]){overflow:hidden}
     </div>
     <div id="results" aria-live="polite" aria-busy="true"></div>
   </main>
-  <footer>자료: 나이스 교육정보 개방 포털</footer>
+  <footer><span class="foot-tip">메뉴를 누르면 알레르기 정보 · </span>자료: 나이스<span class="foot-more"> 교육정보 개방 포털</span></footer>
 </div>
 <dialog id="settingsPanel" aria-labelledby="settingsTitle">
   <div class="dialog-title"><h3 id="settingsTitle">⚙️ 설정</h3><button class="close" aria-label="닫기"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
@@ -393,6 +424,10 @@ body:has(dialog[open]){overflow:hidden}
   <div class="tags" id="ingredients"></div>
   <p class="sub">나이스에 표시된 정보예요. 알레르기가 있다면 먹기 전에 영양 선생님께 꼭 확인해 주세요.</p>
   <div class="actions"><button class="primary" id="ok">확인</button></div>
+</dialog>
+<dialog id="infoPanel" aria-labelledby="infoTitle">
+  <div class="dialog-title"><h3 id="infoTitle"></h3><button class="close" aria-label="닫기"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <div id="infoLines"></div>
 </dialog>
 <div role="status" id="toast" hidden></div>
 <script>
@@ -591,7 +626,8 @@ function dishButton(dish,small=false) {
   b.append(symbol,el('span','',dish.name));
   b.setAttribute('aria-haspopup','dialog');
   if (dish.ids.some(n=>choices.has(n))) {
-    const badge = el('span','badge',small?'⚠️':'⚠️ 주의');
+    const badge = el('span','badge','⚠️');
+    if (!small) badge.append(el('span','','주의'));
     badge.setAttribute('aria-label','내 알레르기 주의');
     b.append(badge);
   }
@@ -604,14 +640,27 @@ function calories(value) {
   return cal;
 }
 function detail(title,symbol,value) {
-  const section = el('details',symbol==='pin'?'origin':'');
-  const summary = el('summary');
-  summary.append(icon(symbol),title,icon('down'));
-  const content = el('div','lines');
-  for (const line of lines(value)) content.append(el('p','',line));
-  if (!content.childElementCount) content.textContent='등록된 정보가 없어요.';
-  section.append(summary,content);
-  return section;
+  const b = button('info-button'+(symbol==='pin'?' origin':''),null,()=>{
+    const list = lines(value);
+    $('infoTitle').textContent = title;
+    $('infoLines').replaceChildren(...(list.length ? list : ['등록된 정보가 없어요.']).map(line=>el('p','',line)));
+    $('infoPanel').showModal();
+    $('infoPanel').scrollTop = 0;
+  });
+  b.append(icon(symbol),title);
+  b.setAttribute('aria-haspopup','dialog');
+  return b;
+}
+// 메뉴를 한 줄로 놓을지 두 줄로 놓을지, 남은 높이를 보고 정해요.
+function fitDishes() {
+  document.querySelectorAll('.fit .dishes').forEach(ul=>{
+    const n = ul.childElementCount || 1;
+    const set = cols=>{ ul.style.setProperty('--cols',cols); ul.style.setProperty('--rows',Math.ceil(n/cols)); };
+    set(2);
+    ul.classList.add('two');
+    if (innerWidth>730 && innerWidth>innerHeight) return;
+    if (ul.clientHeight/n>=(innerWidth>590?60:44)) { set(1); ul.classList.remove('two'); }
+  });
 }
 function mealCard(row) {
   const card = el('article','panel meal');
@@ -686,6 +735,7 @@ function display(content) {
   const root = $('results');
   root.replaceChildren(content);
   root.setAttribute('aria-busy','false');
+  fitDishes();
 }
 function render() {
   if (!shown) return;
@@ -750,6 +800,7 @@ async function load(force=false) {
   active = controller;
   shown = null;
   if (!key && view==='month') view='day';
+  document.body.classList.toggle('fit',view==='day');
   const range = period();
   updateBar(range);
   const cached = readCache(range);
@@ -856,6 +907,7 @@ $('allergyForm').onsubmit = event=>{
   toast('내 알레르기를 저장했어요');
   render();
 };
+window.addEventListener('resize',fitDishes);
 window.addEventListener('storage',event=>{
   if (event.key==='myAllergies' || event.key===null) {
     choices = savedChoices();
