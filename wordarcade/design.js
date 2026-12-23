@@ -16,12 +16,14 @@
     { id: "journal", name: "여행 다이어리", note: "종이와 우표", bar: "#f8efd9", font: F + "Gowun+Batang:wght@700&display=swap" },
     { id: "midnight", name: "미드나이트", note: "눈이 편한 어두운 화면", bar: "#0b1424" }
   ];
-  var MINE = "wa_design", DEF = "wa_design_default", ROW = "arcade-theme";
+  var MINE = "wa_design", DEF = "wa_design_default", ROW = "arcade-theme", ROWS = ["passport-theme", "knowledge-theme", "arcade-theme"]; // 기본 테마는 모든 앱에 함께 저장해요
   var me = document.currentScript, V = me ? (me.src.split("?v=")[1] || "") : "";
   var root = document.documentElement;
 
   function get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function put(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
+  // 한 앱에서 고르면 같은 기기의 다른 MY 앱도 같은 테마가 되게, 모두의 열쇠에 저장해요 (assets/themes/mv-theme.js 와 같은 목록)
+  function share(v) { ["mv_design", "myrp_design", "mkp_design", "wa_design"].forEach(function (k) { put(k, v); }); }
   function find(id) { return LIST.filter(function (d) { return d.id === id; })[0]; }
   function mine() { var d = find(get(MINE)); return d ? d.id : ""; }
   function def() { var d = find(get(DEF)); return d ? d.id : "base"; }
@@ -43,7 +45,7 @@
     var ov = document.createElement("div"), before = document.activeElement;
     ov.className = "overlay dz-ov";
     ov.innerHTML = '<div class="card" role="dialog" aria-modal="true" aria-labelledby="dzt"><h2 id="dzt">🎨 화면 테마 고르기</h2>' +
-      '<p class="muted small">누르면 바로 바뀌어요. 고른 테마는 이 기기에 저장돼요. 점수와 기록은 그대로예요.</p><div class="dz-grid">' +
+      '<p class="muted small">누르면 바로 바뀌어요. 이 기기의 다른 MY 앱에도 같은 테마가 적용돼요. 점수와 기록은 그대로예요.</p><div class="dz-grid">' +
       LIST.map(function (d) {
         return '<button type="button" class="dz" data-dz="' + d.id + '"><img src="themes/' + d.id + '.webp' + (V ? "?v=" + V : "") + '" width="360" height="216" alt=""><b>' + d.name + "</b><small>" + d.note + '</small><i class="dz-tag"></i></button>';
       }).join("") + '</div><div class="row-btns"><button type="button" class="btn navy" id="dzclose">완료</button><button type="button" class="btn" id="dzreset">선생님 기본 테마 쓰기</button></div></div>';
@@ -55,7 +57,7 @@
       });
       ov.querySelector("#dzreset").classList.toggle("hidden", !mine());
     }
-    function pick(id) { put(MINE, id); apply(); mark(); }
+    function pick(id) { share(id); apply(); mark(); }
     function close() { document.removeEventListener("keydown", key, true); ov.remove(); if (before && before.isConnected) before.focus(); }
     function key(e) {
       e.stopPropagation(); // 열려 있는 동안 게임이 키보드에 반응하지 않게 해요
@@ -87,7 +89,7 @@
       }).then(null, function () {});
     },
     saveDefault: function (sb, id) { // 누구나 읽는 표라서 바꾼 사람의 이메일은 남기지 않아요
-      return sb.from("mv_layouts").upsert({ id: ROW, data: { design: id }, updated_at: new Date().toISOString() }, { onConflict: "id" }).then(function (r) {
+      return sb.from("mv_layouts").upsert(ROWS.map(function (r) { return { id: r, data: { design: id }, updated_at: new Date().toISOString() }; }), { onConflict: "id" }).then(function (r) {
         if (r.error) throw r.error;
         put(DEF, id); apply();
       });

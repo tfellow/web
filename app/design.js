@@ -23,6 +23,8 @@
 
   function get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function put(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
+  // 한 앱에서 고르면 같은 기기의 다른 MY 앱도 같은 테마가 되게, 모두의 열쇠에 저장해요 (assets/themes/mv-theme.js 와 같은 목록)
+  function share(v) { ["mv_design", "myrp_design", "mkp_design", "wa_design"].forEach(function (k) { put(k, v); }); }
   function find(id) { return LIST.filter(function (d) { return d.id === id; })[0]; }
   function mine() { var d = find(get(MINE)); return d ? d.id : ""; }
   function def() { var d = find(get(DEF)); return d ? d.id : "base"; }
@@ -64,7 +66,7 @@
     var ov = document.createElement("div"), before = document.activeElement;
     ov.className = "overlay dz-ov";
     ov.innerHTML = '<div class="card wide" role="dialog" aria-modal="true" aria-labelledby="dzt"><h2 id="dzt">🎨 화면 디자인 고르기</h2>' +
-      '<p class="muted">누르면 바로 바뀌어요. 고른 디자인은 이 기기에 저장돼요. 메달과 기록은 그대로예요.</p><div class="dz-grid">' +
+      '<p class="muted">누르면 바로 바뀌어요. 이 기기의 다른 MY 앱에도 같은 디자인이 적용돼요. 메달과 기록은 그대로예요.</p><div class="dz-grid">' +
       LIST.map(function (d) {
         return '<button type="button" class="dz" data-dz="' + d.id + '"><img src="designs/' + d.id + '/thumb.webp' + (V ? "?v=" + V : "") + '" width="360" height="216" alt=""><b>' + d.name + "</b><small>" + d.note + '</small><i class="dz-tag"></i></button>';
       }).join("") + '</div><div class="dz-foot"><button type="button" class="btn" id="dzclose">완료</button><button type="button" class="btn ghost" id="dzreset">선생님 기본 디자인 쓰기</button></div></div>';
@@ -78,10 +80,10 @@
     }
     function pick(id) {
       var was = mine();
-      put(MINE, id); mark();
+      share(id); mark();
       apply(current()).then(function (ok) {
         if (ok) return;
-        put(MINE, was); mark(); apply(current());
+        share(was); mark(); apply(current());
         if (say) say("디자인을 불러오지 못했어요. 인터넷을 확인해 주세요.");
       });
     }
@@ -116,7 +118,7 @@
       }, function () {});
     },
     saveDefault: function (sb, id) { // 누구나 읽는 표라서 바꾼 사람의 이메일은 남기지 않아요
-      return sb.from("mv_layouts").upsert({ id: "passport-theme", data: { design: id }, updated_at: new Date().toISOString() }, { onConflict: "id" }).then(function (r) {
+      return sb.from("mv_layouts").upsert(["passport-theme", "knowledge-theme", "arcade-theme"].map(function (r) { return { id: r, data: { design: id }, updated_at: new Date().toISOString() }; }), { onConflict: "id" }).then(function (r) {
         if (!r.error) { put(DEF, id); apply(current()); }
         return r;
       });

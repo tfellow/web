@@ -5,7 +5,7 @@
   var SUPABASE_KEY = "sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF"; // 공개 키 (비밀 키는 절대 넣지 않음)
   var GOOGLE_CLIENT_ID = "359186883636-p0v5hfmvii2b91a4d9cccn5099bbsl0c.apps.googleusercontent.com";
   var SCHOOL_LABEL = "우리 학교";
-  var ASSET_V = "80"; // 파일을 고칠 때마다 index.html 과 여기 숫자를 같이 올려요
+  var ASSET_V = "81"; // 파일을 고칠 때마다 index.html 과 여기 숫자를 같이 올려요
   var BASE = window.APP_BASE || ""; // 미리보기용. 실제 사이트에서는 비어 있음
   var LIBS = {
     d3: "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
@@ -1916,7 +1916,7 @@
       document.getElementById("tbody").innerHTML =
         '<div class="card"><h2>🎯 반 목표 단어 수</h2><p class="muted">학생 화면 “우리 반 함께 읽기”의 목표예요. 반 친구들이 메달 받은 글의 단어 수를 모아 이 숫자에 도전해요.</p>' +
         '<input id="goalin" type="number" min="100" step="100" value="' + goalWords + '" style="width:140px;padding:7px 10px;border:1px solid var(--line);border-radius:10px"> 단어 <button class="btn small" id="goalsave">저장</button></div>' +
-        '<div class="card"><h2>🎨 기본 화면 디자인</h2><p class="muted">학생이 직접 고르지 않았을 때 보이는 디자인이에요. 학생은 위쪽 “🎨 디자인”에서 자기 기기의 디자인을 따로 고를 수 있어요.</p>' +
+        '<div class="card"><h2>🎨 기본 화면 디자인</h2><p class="muted">학생이 직접 고르지 않았을 때 보이는 디자인이에요. <b>테마가 있는 모든 MY 앱</b>에 함께 적용돼요. 학생은 위쪽 “🎨 디자인”에서 자기 기기의 디자인을 따로 고를 수 있어요.</p>' +
         '<select id="dzdef" aria-label="기본 화면 디자인">' + MKP_DESIGN.list.map(function (d) { return '<option value="' + d.id + '"' + (d.id === MKP_DESIGN.defaultId() ? " selected" : "") + ">" + esc(d.name + " · " + d.note) + "</option>"; }).join("") + '</select> <button class="btn small" id="dzsave">저장</button></div>' +
         '<div class="card"><h2>🌐 외부 이용자 퀴즈</h2><label><input type="checkbox" id="extcb" ' + (ext ? "checked" : "") + "> 학교 계정이 아닌 사람(개인 Gmail)도 퀴즈를 풀 수 있게 하기</label>" +
         '<p class="muted">끄면 학교 계정(@smy.ms.kr)과 교사만 퀴즈를 풀 수 있어요. 외부 이용자는 어느 경우에도 TOP 10에 나오지 않아요.</p></div>' +

@@ -6,7 +6,11 @@
 <title>MY Sentence Gym 설명서</title>
 <link rel="icon" href="../assets/myeverse/logo.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="../assets/themes/mv-theme.css?v=1">
+<script>/* 고른 화면 테마를 처음부터 적용해요 (목록과 순서는 assets/themes/mv-theme.js 와 같게) */
+(function () { try { var L = localStorage, d = L.getItem("mv_design") || L.getItem("myrp_design") || L.getItem("mkp_design") || L.getItem("wa_design") || L.getItem("mv_design_default") || "";
+  if (/^(glass|bento|pop|clay|journal|midnight)$/.test(d)) document.documentElement.setAttribute("data-design", d); } catch (e) {} })();</script>
 <style>
   .guide h2 { margin-top: 6px; } .guide li { margin: 4px 0; } .guide table { border-collapse: collapse; width: 100%; font-size: 14px; }
   .guide th, .guide td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; } .guide th { background: var(--navy-soft); }
@@ -50,6 +54,12 @@
 <li>🙈 빈칸 4단계 암기는 ✍️ 직접 써 보기에서 <b>채점하기</b>를 누를 때 기록돼요.</li>
 <li>인터넷이 잠깐 끊겨도 기록은 이 기기에 두었다가 다음에 함께 보내요.</li>
 <li>본문·대화 자료는 <a href="../textbook/">영어 교과서 수업실</a>과 같은 파일을 읽어요.</li></ul></div>
+
+<div class="card" id="theme">
+  <h2>🎨 화면 테마</h2>
+  <p><b>🎨 테마</b>: 위쪽 단추로 화면 모습 7가지 중 하나를 고를 수 있어요. 고른 테마는 이 기기의 다른 MY 앱에도 함께 적용돼요. 고르지 않으면 선생님이 정한 기본 테마가 보여요.</p>
+</div>
+<script src="../assets/themes/mv-theme.js?v=1" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

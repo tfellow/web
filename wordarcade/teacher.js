@@ -198,7 +198,7 @@
     $("#tv").innerHTML = '<div class="card"><h2>⚙️ 설정</h2>' +
       sw("open", "기록 저장 열기", "끄면 학생은 연습만 하고 점수가 저장되지 않아요.", on(s.open)) +
       sw("allow_external", "학교 밖 계정 허용", "켜면 @smy.ms.kr 이 아닌 구글 계정도 쓸 수 있어요. (기본: 끔)", on(s.allow_external)) +
-      '<div class="sw"><div><b>🎨 기본 화면 테마</b><div class="small muted">테마를 고르지 않은 학생에게 보이는 모습이에요. 학생은 위쪽 🎨 테마 단추로 바꿀 수 있어요.</div></div><select id="dzdef" aria-label="기본 화면 테마">' +
+      '<div class="sw"><div><b>🎨 기본 화면 테마</b><div class="small muted">테마를 고르지 않은 학생에게 보이는 모습이에요. 테마가 있는 모든 MY 앱에 함께 적용돼요. 학생은 위쪽 🎨 테마 단추로 바꿀 수 있어요.</div></div><select id="dzdef" aria-label="기본 화면 테마">' +
       WA_DESIGN.list.map(function (d) { return '<option value="' + d.id + '"' + (d.id === WA_DESIGN.defaultId() ? " selected" : "") + ">" + esc(d.name + " · " + d.note) + "</option>"; }).join("") + "</select></div>" +
       '<p class="small muted" style="margin-top:12px">관리자: tfellow@gmail.com · tfellow@smy.ms.kr · engwords@smy.ms.kr · hist1026@gmail.com (다른 앱과 같은 is_admin 목록)</p>' +
       '<h3 style="margin-top:14px">🧹 기록 지우기</h3><p class="small muted">시험 삼아 한 기록을 지울 때 써요. 되돌릴 수 없어요.</p><div class="filters"><input type="text" id="delE" placeholder="학생 이메일" style="width:260px"><button class="btn red sm" id="delB">이 학생 기록 모두 지우기</button></div></div>';
