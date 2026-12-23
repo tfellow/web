@@ -202,11 +202,12 @@
     renderWho();
   }
   function renderWho() {
-    if (!state.user) { $who.innerHTML = '<a class="tbtn" href="#/login">입장하기</a>'; return; }
+    if (!state.user) { $who.innerHTML = '<a class="tbtn" href="guide.html">사용 방법</a><a class="tbtn" href="#/login">입장하기</a>'; return; }
     var p = state.profile || {};
     var nick = p.nickname || p.name || (state.user.email || "").split("@")[0];
     $who.innerHTML =
       '<span class="card-id"><i>' + esc((nick || "?").slice(0, 1)) + '</i><span class="nick">' + esc(nick) + (p.role === "school" ? "" : ' <span class="muted">· 외부</span>') + "</span></span>" +
+      '<a class="tbtn" href="guide.html">사용 방법</a>' +
       '<a class="tbtn" href="#/stamps">관람 수첩</a>' +
       (state.isAdmin ? '<a class="tbtn" href="#/teacher">교사 화면</a>' : "") +
       '<button class="tbtn" id="signout">나가기</button>';

@@ -14,7 +14,7 @@ async function studentHome() {
     <div id="hw"></div>
     <div class="card join center">
       <h2>테스트 참여하기</h2>
-      <p class="muted">선생님이 알려 준 6자리 코드를 입력하세요.</p>
+      <p class="muted">선생님이 알려 준 6자리 코드를 입력하세요. <a href="guide.html">사용 방법</a></p>
       <div class="row center"><input id="code" class="code-input" maxlength="6" placeholder="ABC123" autocomplete="off" value="${esc(preset)}"><button class="btn primary big" id="go">입장</button></div>
     </div>
     <div class="card">

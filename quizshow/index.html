@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1002,6 +1002,12 @@
         display: none;
       }
     }
+    /* 좁은 화면에서 윗줄이 넘치지 않게 */
+    @media (max-width: 700px) {
+      header { flex-wrap: wrap; gap: 10px; }
+      .header-actions { flex-wrap: wrap; gap: 8px; }
+      .header-btn { white-space: nowrap; }
+    }
   </style>
 </head>
 <body oncontextmenu="return false;">
@@ -1023,6 +1029,7 @@
         <span id="fullscreenIcon">⛶</span>
         <span id="fullscreenLabel">전체화면</span>
       </button>
+      <a class="header-btn" href="guide.html" style="text-decoration:none">사용 방법</a>
       <button class="header-btn" onclick="openTimerModal()">
         <span>⏱️</span>
         <span id="currentTimerLabel">20초</span>
@@ -1786,5 +1793,6 @@
     });
   </script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
+<script src="../assets/my-apps.js?v=32" data-hide-when="#quizView[style*='flex']" defer></script>
 </body>
 </html>

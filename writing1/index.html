@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MY Writing Tutor & 교사 대시보드</title>
 <link rel="icon" href="../app/icon-192.png" type="image/png">
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
   <!-- Chart.js (교사 대시보드 통계 시각화용) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG" crossorigin="anonymous"></script>
 </head>
@@ -21,6 +21,7 @@
     <div id="user-status" class="user-status" style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
       <span id="user-info-text">로그인이 필요합니다</span>
       <button id="btn-teacher-toggle-view" class="btn btn-outline hidden" style="border-color: #3b82f6; color: #1d4ed8; font-size: 0.84rem; padding: 0.45rem 0.85rem;">✍️ 학생 화면으로 채점 테스트</button>
+      <a class="btn btn-outline" href="guide.html" style="font-size:.84rem;padding:.45rem .85rem">사용 방법</a>
       <div id="btn-login" class="gsi-slot"></div>
       <button id="btn-logout" class="btn btn-outline hidden">로그아웃</button>
     </div>
@@ -463,5 +464,6 @@
 
   <script type="module" src="./app.js?v=8"></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
+<script src="../assets/my-apps.js?v=32" data-hide-when="#timer-control-bar:not(.hidden)" defer></script>
 </body>
 </html>

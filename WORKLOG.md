@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-24 [Claude] 작은 불편 고치기 (Rainbow 요청): lunch·vote·manito·rolling·classtoday·writing1·cloze·quizshow·quizbattle 첫 화면에 MY 메뉴(my-apps.js v32, 새 옵션 data-hide-when="선택자" 로 투표용지·편지 쓰기·제한 시간·퀴즈 중에는 숨김). quizshow 확대 허용, 휴대폰 윗줄 넘침 고침(writing1도). textbook·danuhsup·app·reading2·metro·history 와 여권 디자인 6종의 12px 미만 글씨를 12px로(app v72, reading2 v83). metro·speaking·level·history·me·cloze·writing1·quizshow 에 guide.html(공용 모양 assets/guide.css).
 - 2026-12-24 · Claude · myeverse (index) · (선생님 요청) 첫 페이지 **오늘의 첫걸음** 세 칸을 MY Daily · 독서 여권 · 레벨 테스트 차례로 바꿈. Word Arcade는 이 띠에서만 빠지고 앱 목록(22번)에는 그대로 · 이 커밋
 - 2026-12-23 · Claude · lunch · (선생님 요청) 하루 급식을 스크롤 없이 한 화면에 맞춤: 메뉴 칸이 남은 높이를 나눠 가지고(한 줄/두 줄 자동), 영양 정보·원산지는 펼치는 대신 창으로 열림 · 이 커밋
 - 2026-12-23 · Claude · myeverse (numbers.html, app v9, styles v12) · (선생님 요청) 번호표를 버튼으로, 번호표에서 앱을 누르면 바로 열기(최근에 연 앱에도 기록), 교사용에서 누르면 교사용 번호표(`#teacher`) · 이 커밋

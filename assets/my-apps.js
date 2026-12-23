@@ -4,6 +4,7 @@
  *     <script src="../assets/my-apps.js" defer></script>
  * - 퀴즈·시험을 푸는 화면(#/quiz, #/test, #/play, #/daily)과 전체 화면, 인쇄에서는 숨겨요.
  *   다른 화면에서도 숨기려면 data-hide-hash="정규식" 을 script 태그에 써요.
+ *   주소가 바뀌지 않는 화면은 data-hide-when="CSS 선택자" 를 써요. 그 요소가 화면에 있는 동안 숨겨요.
  * - 앱을 추가·삭제할 때는 아래 GROUPS 목록만 고치면 모든 앱에 반영돼요.
  * - 끄고 싶으면 각 앱에서 이 script 한 줄을 지우면 돼요. 앱의 다른 기능에는 영향을 주지 않아요.
  */
@@ -73,6 +74,7 @@
       [85, "rolling/", "💝", "MY Rolling Paper", "우리 반 롤링페이퍼 (학급 행사)"]]
   ];
 
+  var hideWhen = script.getAttribute("data-hide-when") || "";
   var hideRe = null;
   try { hideRe = new RegExp(script.getAttribute("data-hide-hash") || "^#/(quiz|test|play|daily)"); } catch (e) {}
 
@@ -149,7 +151,7 @@
     if (on) closeBtn.focus(); else if (!wrap.classList.contains("hide")) tab.focus();
   }
   function refresh() {
-    var hide = !!document.fullscreenElement || !!(hideRe && hideRe.test(location.hash || ""));
+    var hide = !!document.fullscreenElement || !!(hideRe && hideRe.test(location.hash || "")) || !!(hideWhen && document.querySelector(hideWhen));
     wrap.classList.toggle("hide", hide);
     if (hide && wrap.classList.contains("open")) setOpen(false);
   }
@@ -178,6 +180,14 @@
   });
   window.addEventListener("hashchange", refresh);
   document.addEventListener("fullscreenchange", refresh);
+  if (hideWhen && window.MutationObserver) {
+    var waiting = false;
+    new MutationObserver(function () {
+      if (waiting) return;
+      waiting = true;
+      setTimeout(function () { waiting = false; refresh(); }, 60);
+    }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
+  }
 
   function mount() {
     document.body.appendChild(host);

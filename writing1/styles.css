@@ -828,3 +828,8 @@ textarea {
 .gsi-slot { display: inline-flex; align-items: center; min-height: 36px; }
 .gsi-slot.hidden { display: none !important; }
 .gsi-hero { display: flex; justify-content: center; min-height: 44px; }
+
+/* 좁은 화면에서 윗줄이 넘치지 않게 */
+@media (max-width: 700px) {
+  .navbar { flex-wrap: wrap; gap: 0.5rem; }
+}
