@@ -18,6 +18,7 @@
 
   // [폴더, 아이콘, 이름, 한 줄 설명]
   var APPS = [
+    ["daily/", "☀️", "MY Daily", "매일 17분 나에게 맞는 영어"],
     ["level/", "🧭", "MY Level Test", "내 영어 레벨 알아보기"],
     ["vocab/", "🔠", "MY Vocab Test", "어휘 레벨 테스트"],
     ["grammartest/", "📐", "MY Grammar Test", "문법 레벨 테스트"],
