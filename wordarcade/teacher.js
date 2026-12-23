@@ -74,7 +74,7 @@
       tv.innerHTML = '<div class="card">' + filters(true) +
         '<div class="kpis"><div class="kpi"><b>' + list.length + '명</b><span>참여 학생</span></div><div class="kpi"><b>' + P.length + '판</b><span>게임 수</span></div><div class="kpi"><b>' + WA.pct(tot.ok, tot.n) + '%</b><span>평균 정답률</span></div><div class="kpi"><b>' + WA.sec(tot.ms) + "</b><span>총 학습 시간</span></div></div>" +
         '<h3>게임별</h3><div class="tbl-wrap"><table class="tbl"><tr><th>게임</th><th>학생</th><th>판</th><th>정답률</th><th>평균 시간</th></tr>' +
-        WA.order.map(function (id) { var x = per[id], g = WA.games[id]; return x ? "<tr><td>" + g.icon + " " + esc(g.name) + "</td><td>" + Object.keys(x.users).length + "</td><td>" + x.plays + "</td><td>" + WA.pct(x.ok, x.n) + "%</td><td>" + WA.sec(x.ms / x.plays) + "</td></tr>" : ""; }).join("") + "</table></div></div>" +
+        WA.order.map(function (id) { var x = per[id], g = WA.games[id]; return x ? "<tr><td>" + WA.ico(id) + " " + esc(g.name) + "</td><td>" + Object.keys(x.users).length + "</td><td>" + x.plays + "</td><td>" + WA.pct(x.ok, x.n) + "%</td><td>" + WA.sec(x.ms / x.plays) + "</td></tr>" : ""; }).join("") + "</table></div></div>" +
         '<div class="card"><div class="filters"><h3 style="margin:0;margin-right:auto">학생별 (' + list.length + '명)</h3><button class="btn sm" id="csv">⬇️ CSV</button></div>' +
         '<div class="tbl-wrap"><table class="tbl"><tr>' + [["sid", "학번"], ["", "이름"], ["plays", "판"], ["score", "점수 합"], ["acc", "정답률"], ["ms", "시간"], ["hints", "힌트"], ["last", "마지막"]].map(function (h) { return "<th" + (h[0] ? ' data-s="' + h[0] + '"' : "") + ">" + h[1] + (T.sort === h[0] ? " ▼" : "") + "</th>"; }).join("") + "</tr>" +
         list.map(function (s) { return '<tr class="click" data-e="' + esc(s.email) + '"><td>' + (s.sid || '<span class="muted small">' + esc(s.email.split("@")[0]) + "</span>") + "</td><td>" + esc(s.name) + "</td><td>" + s.plays + "</td><td>" + WA.num(s.score) + "</td><td>" + s.acc + "%</td><td>" + WA.sec(s.ms) + "</td><td>" + s.hints + "</td><td>" + new Date(s.last).toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" }) + "</td></tr>"; }).join("") +
@@ -198,12 +198,15 @@
     $("#tv").innerHTML = '<div class="card"><h2>⚙️ 설정</h2>' +
       sw("open", "기록 저장 열기", "끄면 학생은 연습만 하고 점수가 저장되지 않아요.", on(s.open)) +
       sw("allow_external", "학교 밖 계정 허용", "켜면 @smy.ms.kr 이 아닌 구글 계정도 쓸 수 있어요. (기본: 끔)", on(s.allow_external)) +
+      '<div class="sw"><div><b>🎨 기본 화면 테마</b><div class="small muted">테마를 고르지 않은 학생에게 보이는 모습이에요. 학생은 위쪽 🎨 테마 단추로 바꿀 수 있어요.</div></div><select id="dzdef" aria-label="기본 화면 테마">' +
+      WA_DESIGN.list.map(function (d) { return '<option value="' + d.id + '"' + (d.id === WA_DESIGN.defaultId() ? " selected" : "") + ">" + esc(d.name + " · " + d.note) + "</option>"; }).join("") + "</select></div>" +
       '<p class="small muted" style="margin-top:12px">관리자: tfellow@gmail.com · tfellow@smy.ms.kr · engwords@smy.ms.kr · hist1026@gmail.com (다른 앱과 같은 is_admin 목록)</p>' +
       '<h3 style="margin-top:14px">🧹 기록 지우기</h3><p class="small muted">시험 삼아 한 기록을 지울 때 써요. 되돌릴 수 없어요.</p><div class="filters"><input type="text" id="delE" placeholder="학생 이메일" style="width:260px"><button class="btn red sm" id="delB">이 학생 기록 모두 지우기</button></div></div>';
     $$("[data-sw]").forEach(function (el) { el.onchange = function () {
       var k = el.dataset.sw, v = el.checked;
       WA.sel(WA.client().from("wa_settings").upsert({ key: k, value: v, updated_at: new Date().toISOString() }).select()).then(function () { s[k] = v; WA.toast("저장했어요"); }).catch(err);
     }; });
+    $("#dzdef").onchange = function () { WA_DESIGN.saveDefault(WA.client(), this.value).then(function () { WA.toast("기본 테마를 바꿨어요"); }).catch(err); };
     $("#delB").onclick = function () {
       var e = WA.low($("#delE").value); if (!e) return;
       if (!confirm(e + " 의 게임 기록과 오답 기록을 모두 지울까요? 되돌릴 수 없어요.")) return;

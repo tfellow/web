@@ -37,7 +37,10 @@
   var POS_KO = { n: "명사", v: "동사", a: "형용사", adj: "형용사", ad: "부사", adv: "부사", prep: "전치사", conj: "접속사", pron: "대명사", int: "감탄사", phr: "숙어" };
   WA.pos = function (it) { var m = POS_RE.exec(it.ko || "") || POS_RE.exec(it.def || ""); return m ? m[1].toLowerCase() : (/\s/.test(it.w) ? "phr" : ""); };
   WA.posKo = function (it) { return POS_KO[WA.pos(it)] || ""; };
-  WA.ko = function (it) { return String(it.ko || "").replace(POS_RE, ""); };
+  // 뜻에서 품사 표시를 빼요. "n./ v. 게시글", "v. 경험하다 n. 경험"처럼 둘이 적힌 것도요
+  var TAG = "(?:n|v|a|ad|adj|adv|prep|conj|pron|det|int|phr)\\.";
+  var TAG_HEAD = new RegExp("^\\s*(?:" + TAG + "\\s*/?\\s*)+", "i"), TAG_MID = new RegExp("\\s*[,/]?\\s+" + TAG + "\\s*", "gi");
+  WA.ko = function (it) { return String(it.ko || "").replace(TAG_HEAD, "").replace(TAG_MID, ", "); };
   WA.def = function (it) {
     var d = String(it.def || "").replace(POS_RE, "").replace(/^\w/, function (c) { return c.toLowerCase(); });
     WA.answers(it).forEach(function (s) {
@@ -198,6 +201,7 @@
     ]).then(function (r) { state.plays = r[0]; state.wrong = r[1]; });
   };
   function loadAll() {
+    if (window.WA_DESIGN) WA_DESIGN.sync(client());
     return Promise.all([WA.loadSettings(), WA.rpc("wa_me").then(function (m) { state.me = m || {}; })])
       .then(WA.loadBanks).then(WA.loadMine)
       .then(function () { state.ready = true; state.missing = false; })
@@ -237,6 +241,11 @@
   //  화면 이동
   // ======================================================================
   var cleanup = null;
+  // 게임 그림 아이콘. 그림이 없거나 못 받으면 이모지로 보여 줘요
+  WA.ico = function (id, cls) {
+    var g = WA.games[id]; if (!g) return "";
+    return '<img class="gi' + (cls ? " " + cls : "") + '" src="icons/' + id + '.webp?v=1" width="160" height="160" alt="" data-e="' + g.icon + '" onerror="this.replaceWith(this.dataset.e)">';
+  };
   WA.onLeave = function (fn) { cleanup = fn; };
   var turn = 0;
   WA.later = function (fn, ms) { var t = turn; return setTimeout(function () { if (t === turn) fn(); }, ms); };
@@ -284,7 +293,7 @@
     var closed = state.settings.open === false || state.settings.open === "false";
     $("#main").innerHTML =
       '<div class="card hero"><h2>' + esc(name) + ' 님, 어떤 단어로 놀아 볼까요? 🎮</h2><p>학년(단어장)과 단원을 고르고 아래에서 게임을 골라요.</p>' +
-      (closed ? '<p class="err" style="background:#fff;border-radius:10px;padding:6px 10px;margin-top:8px">지금은 선생님이 기록 저장을 멈춰 두었어요. 연습은 할 수 있어요.</p>' : "") +
+      (closed ? '<p class="err" style="background:var(--field);border-radius:10px;padding:6px 10px;margin-top:8px">지금은 선생님이 기록 저장을 멈춰 두었어요. 연습은 할 수 있어요.</p>' : "") +
       '<div class="pick"><div><label class="k">📚 단어장</label><div class="chips" id="banks">' +
       state.banks.map(function (x) { return '<button class="chip' + (x.id === s.bank ? " on" : "") + '" data-b="' + esc(x.id) + '">' + esc(x.name) + " <small>" + x.words.length + "</small></button>"; }).join("") + "</div></div>" +
       '<div><label class="k">📖 단원 (여러 개 고를 수 있어요)</label><div class="chips" id="lessons"><button class="chip' + (!s.lessons.length ? " on" : "") + '" data-l="all">전체</button>' +
@@ -292,7 +301,7 @@
       '<div><label class="k">🔢 한 판 문제 수</label><div class="chips" id="count">' + [10, 20, 30].map(function (n) { return '<button class="chip' + (s.count === n ? " on" : "") + '" data-c="' + n + '">' + n + "개</button>"; }).join("") + "</div></div></div></div>" +
       gameGroups(function (id) {
         var g = WA.games[id];
-        return '<button class="game" data-g="' + id + '"><span class="ic">' + g.icon + "</span><b>" + esc(g.name) + "</b><span>" + esc(g.desc) + "</span>" +
+        return '<button class="game" data-g="' + id + '"><span class="ic">' + WA.ico(id) + "</span><b>" + esc(g.name) + "</b><span>" + esc(g.desc) + "</span>" +
           (best[id] != null ? '<span class="best">🏅 최고 ' + WA.num(best[id]) + "점</span>" : '<span class="best muted">처음 도전!</span>') + "</button>";
       });
     $$("#banks .chip").forEach(function (el) { el.onclick = function () { s.bank = el.dataset.b; s.lessons = []; save(); }; });
@@ -322,7 +331,7 @@
     var need = g.min || 4;
     var usable = g.filter ? pool.filter(g.filter) : pool;
     if (usable.length < need) {
-      ctx.el.innerHTML = '<div class="card center"><h2>' + g.icon + " " + esc(g.name) + '</h2><p class="muted">' +
+      ctx.el.innerHTML = '<div class="card center"><h2>' + WA.ico(ctx.id) + " " + esc(g.name) + '</h2><p class="muted">' +
         (review ? "오답 노트에 이 게임으로 풀 단어가 부족해요 (" + usable.length + "개). 다른 게임을 먼저 해 보세요!" : "고른 단원에 이 게임에 쓸 수 있는 단어가 부족해요 (" + usable.length + "개). 단원을 더 골라 주세요.") +
         '</p><a class="btn navy" href="#/' + (review ? "review" : "") + '">돌아가기</a></div>';
       return;
@@ -332,14 +341,14 @@
     g.start(ctx);
   }
   function chooseMode(g, ctx) {
-    ctx.el.innerHTML = '<div class="card center"><div style="font-size:52px">' + g.icon + "</div><h2>" + esc(g.name) + "</h2><p class=\"muted\">" + esc(g.how || g.desc) + '</p><div class="row-btns c">' +
+    ctx.el.innerHTML = '<div class="card center"><div>' + WA.ico(ctx.id, "big") + "</div><h2>" + esc(g.name) + "</h2><p class=\"muted\">" + esc(g.how || g.desc) + '</p><div class="row-btns c">' +
       g.modes.map(function (m) { return '<button class="btn big navy" data-m="' + m[0] + '">' + m[1] + "</button>"; }).join("") +
       '</div><div class="row-btns c"><a class="btn sm" href="#/' + (ctx.review ? "review" : "") + '">← 돌아가기</a></div></div>';
     $$("[data-m]").forEach(function (el) { el.onclick = function () { ctx.mode = el.dataset.m; g.start(ctx); }; });
   }
   // 게임 화면 위쪽 막대
   WA.bar = function (ctx, g, extra) {
-    return '<div class="gbar"><span class="t">' + g.icon + " " + esc(g.name) + (ctx.review ? ' <span class="pill bad">오답 복습</span>' : "") + "</span>" + (extra || "") +
+    return '<div class="gbar"><span class="t">' + WA.ico(ctx.id) + " " + esc(g.name) + (ctx.review ? ' <span class="pill bad">오답 복습</span>' : "") + "</span>" + (extra || "") +
       '<button class="btn sm" id="quit">그만하기</button></div>';
   };
   WA.bindQuit = function (ctx, onQuit) {
@@ -360,7 +369,7 @@
     var byW = {}; ctx.bank.words.forEach(function (w) { byW[w.w] = w; });
     var acc = WA.pct(payload.ok, payload.n);
     var msg = acc >= 90 ? "완벽해요! 🌟" : acc >= 70 ? "잘했어요! 👏" : acc >= 40 ? "좋아요, 조금만 더! 💪" : "괜찮아요, 다시 해 봐요! 🙂";
-    ctx.el.innerHTML = '<div class="card result"><div style="font-size:50px">' + g.icon + "</div><h2>" + esc(g.name) + " 끝!</h2>" +
+    ctx.el.innerHTML = '<div class="card result"><div>' + WA.ico(ctx.id, "big") + "</div><h2>" + esc(g.name) + " 끝!</h2>" +
       '<div class="big">' + WA.num(payload.score) + '<small style="font-size:20px">점</small></div><p>' + msg + "</p>" +
       '<div class="kpis"><div class="kpi"><b>' + payload.ok + " / " + payload.n + '</b><span>한 번에 맞힘</span></div><div class="kpi"><b>' + acc + '%</b><span>정답률</span></div><div class="kpi"><b>' + WA.sec(payload.ms) + '</b><span>걸린 시간</span></div>' +
       (res.kpis || []).map(function (k) { return '<div class="kpi"><b>' + esc(k[1]) + "</b><span>" + esc(k[0]) + "</span></div>"; }).join("") + "</div>" +
@@ -404,7 +413,7 @@
     var active = list.filter(function (x) { return !x.last_ok || x.wrong >= 2; });
     $("#main").innerHTML = '<div class="card"><h2>📕 오답 노트 · ' + esc(b ? b.name : "") + '</h2><p class="muted small">틀린 적 있는 단어가 모여요. 마지막에 틀렸거나 2번 넘게 틀린 단어 <b>' + active.length + "개</b>로 게임을 다시 할 수 있어요. 다시 맞히면 ✅ 로 바뀌어요.</p>" +
       '<div class="chips" style="margin-bottom:10px">' + state.banks.map(function (x) { return '<button class="chip' + (x.id === state.sel.bank ? " on" : "") + '" data-b="' + esc(x.id) + '">' + esc(x.name) + "</button>"; }).join("") + "</div>" +
-      (active.length ? gameGroups(function (id) { var g = WA.games[id]; return '<button class="game" style="min-height:90px" data-g="' + id + '"><span class="ic">' + g.icon + "</span><b>" + esc(g.name) + "</b></button>"; }) : "") +
+      (active.length ? gameGroups(function (id) { var g = WA.games[id]; return '<button class="game" style="min-height:90px" data-g="' + id + '"><span class="ic">' + WA.ico(id) + "</span><b>" + esc(g.name) + "</b></button>"; }) : "") +
       (list.length ? '<div class="wlist">' + list.map(function (x) { return WA.wordRow(byW[x.word], (x.last_ok ? '<span class="pill ok">✅ 다시 맞힘</span> ' : "") + '<span class="pill bad">' + x.wrong + "번 틀림</span>"); }).join("") + "</div>" : '<p class="center muted">아직 틀린 단어가 없어요. 게임을 해 보세요! 🎮</p>') + "</div>";
     WA.bindSpeak($("#main"));
     $$("[data-b]").forEach(function (el) { el.onclick = function () { state.sel.bank = el.dataset.b; state.sel.lessons = []; WA.lset("wa.sel", state.sel); viewReview(); }; });
@@ -427,7 +436,7 @@
       '<div class="kpi"><b>' + P.length + '판</b><span>게임한 횟수</span></div><div class="kpi"><b>' + Object.keys(days).length + '일</b><span>게임한 날</span></div>' +
       '<div class="kpi"><b>' + WA.num(tot.score) + '</b><span>모은 점수</span></div><div class="kpi"><b>' + WA.pct(tot.ok, tot.n) + '%</b><span>정답률</span></div><div class="kpi"><b>' + WA.sec(tot.ms) + "</b><span>공부한 시간</span></div></div>" +
       '<h3>게임별</h3><div class="tbl-wrap"><table class="tbl"><tr><th>게임</th><th>판</th><th>정답률</th><th>최고 점수</th><th>시간</th></tr>' +
-      WA.order.map(function (id) { var x = per[id], g = WA.games[id]; return "<tr><td>" + g.icon + " " + esc(g.name) + "</td><td>" + (x ? x.plays : 0) + "</td><td>" + (x ? WA.pct(x.ok, x.n) + "%" : "-") + "</td><td>" + (x ? WA.num(x.best) : "-") + "</td><td>" + (x ? WA.sec(x.ms) : "-") + "</td></tr>"; }).join("") + "</table></div>" +
+      WA.order.map(function (id) { var x = per[id], g = WA.games[id]; return "<tr><td>" + WA.ico(id) + " " + esc(g.name) + "</td><td>" + (x ? x.plays : 0) + "</td><td>" + (x ? WA.pct(x.ok, x.n) + "%" : "-") + "</td><td>" + (x ? WA.num(x.best) : "-") + "</td><td>" + (x ? WA.sec(x.ms) : "-") + "</td></tr>"; }).join("") + "</table></div>" +
       (top.length ? '<h3 style="margin-top:14px">😵 많이 틀린 단어 TOP ' + top.length + '</h3><div class="wlist">' + top.map(function (x) { return WA.wordRow(byW[x.bank + "|" + x.word] || { w: x.word }, '<span class="pill bad">' + x.wrong + " / " + x.tries + "</span>"); }).join("") + "</div>" : "") +
       '<h3 style="margin-top:14px">최근 게임</h3><div class="tbl-wrap"><table class="tbl"><tr><th>날짜</th><th>게임</th><th>단어장 · 단원</th><th>점수</th><th>맞힘</th><th>시간</th></tr>' +
       P.slice(0, 30).map(function (p) { var g = WA.games[p.game] || { icon: "", name: p.game }; return "<tr><td>" + new Date(p.created_at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) + "</td><td>" + g.icon + " " + esc(g.name) + "</td><td>" + esc(bankName(p.bank)) + " · " + (p.lessons === "review" ? "오답" : p.lessons === "all" ? "전체" : esc(p.lessons) + "과") + "</td><td>" + WA.num(p.score) + "</td><td>" + p.ok + "/" + p.n + "</td><td>" + WA.sec(p.ms) + "</td></tr>"; }).join("") +

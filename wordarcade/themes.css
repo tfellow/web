@@ -1,0 +1,135 @@
+/* MY Word Arcade 화면 테마 — MY Reading Passport 의 디자인 6가지와 같은 색, 같은 배경 그림이에요.
+   그림은 ../app/designs/<이름>/ 의 SVG를 함께 써요 (지우거나 이름을 바꾸면 이 앱도 고쳐요).
+   테마 목록은 design.js 와 index.html·guide.html 맨 위의 짧은 코드에도 있어요. 기본(base)은 style.css 그대로예요. */
+
+/* 공통: 배경 그림이 있는 테마 */
+html[data-design] body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+html[data-design] .hero { position: relative; }
+
+/* ---------- 글라스 · 맑은 아침 하늘 ---------- */
+html[data-design="glass"] {
+  --bg: #d4ebfa; --card: rgb(255 255 255 / .78); --paper: #f8fcff; --ink: #102c49; --muted: #415771; --line: #c1d8e4;
+  --navy: #103655; --navy-2: #006e80; --navy-soft: #d9f5f7; --gold: #b43a2c; --gold-2: #ffc2b0; --gold-soft: #ffede6;
+  --ok: #056454; --ok-soft: #d2f7ed; --warn: #a72822; --warn-soft: #ffe4e0; --on-gold: #fff; --gold-ink: #8c2f22; --navy-deep: #06233a; --typ: #fff3ee;
+  --shadow: inset 0 1.5px 1px #fff, inset 0 -2px 2px #82b2c928, 0 2px 4px #2e669411, 0 10px 24px -12px #2c598243;
+  --hero-bg: url(../app/designs/glass/flight.svg) right 4% top 8% / min(40%,330px) auto no-repeat, url(../app/designs/glass/horizon.svg) center bottom / 100% 70% no-repeat, linear-gradient(165deg,#e2faffe6,#ffffffec 50%,#fff0e5e0);
+  --on-hero: #102c49;
+  accent-color: #006374;
+}
+html[data-design="glass"] body::before { background: url(../app/designs/glass/sky.svg) center top / 100% 100% no-repeat, linear-gradient(#a2cfec,#d4ebfa); }
+html[data-design="glass"] :is(.card,.game,.stage) { border-color: #ffffffdb; border-radius: 26px; }
+html[data-design="glass"] .arcade-group .game { border-left-color: var(--accent); }
+html[data-design="glass"] :is(.btn.navy,.nav a.on,.tabs button.on,.card .chip.on,.speak) { background: linear-gradient(#08788a,#00586e); border-color: transparent; }
+
+/* ---------- 벤토 미니멀 · 깔끔한 네모 칸 ---------- */
+html[data-design="bento"] {
+  --bg: #f7f7f2; --card: #fff; --paper: #f5f6f2; --ink: #141615; --muted: #505650; --line: #d3d7cf;
+  --navy: #141615; --navy-2: #076039; --navy-soft: #dceeff; --gold: #0aa45c; --gold-2: #ffe28a; --gold-soft: #fff0b7;
+  --ok: #076039; --ok-soft: #ccf6df; --warn: #a42519; --warn-soft: #ffdfd5; --gold-ink: #634819; --on-gold: #141615; --navy-deep: #56fa9b; --typ: #fff9df;
+  --shadow: none; --hero-bg: url(../app/designs/bento/route.svg) right 14px top 14px / min(34%,260px) auto no-repeat, #ccf6df; --on-hero: #141615;
+  accent-color: #076039;
+}
+html[data-design="bento"] .btn.gold { background: #56fa9b; border-color: transparent; }
+html[data-design="bento"] :is(.btn,.chip,.nav a,.tabs button) { border-radius: 12px; }
+html[data-design="bento"] .arcade-group .game { border-left-width: 1px; }
+html[data-design="bento"] .arcade-group.word .game { background: #edf6ff; }
+html[data-design="bento"] .arcade-group.sentence .game { background: #e4faee; }
+html[data-design="bento"] .arcade-group.puzzle .game { background: #fff7d8; }
+
+/* ---------- 팝 스티커 · 굵은 선, 쨍한 색 ---------- */
+html[data-design="pop"] {
+  --bg: #fff9e9; --card: #fff; --paper: #fff; --ink: #171514; --muted: #46413e; --line: #b9b3a7;
+  --navy: #171514; --navy-2: #171514; --navy-soft: #dcf3ff; --gold: #ff69ae; --gold-2: #ffe63d; --gold-soft: #fff5b6;
+  --ok: #245625; --ok-soft: #e7ffc4; --warn: #ab152c; --warn-soft: #ffdbe4; --gold-ink: #171514; --on-gold: #171514; --navy-deep: #ff69ae; --typ: #fff5b6;
+  --shadow: 3px 3px 0 #171514; --hero-bg: url(../app/designs/pop/burst.svg) right 16px top 10px / 96px auto no-repeat, #83d4ff; --on-hero: #171514;
+}
+html[data-design="pop"] body { background: radial-gradient(circle,#dcd5c2 1px,transparent 1.2px) 0 0/19px 19px var(--bg); }
+html[data-design="pop"] :is(.card,.game,.stage,.btn,.nav a,.tabs button,.chip,.choice,.gbar .s) { border: 2px solid #171514; }
+html[data-design="pop"] :is(.btn,.nav a,.tabs button) { box-shadow: 2px 2px 0 #171514; font-weight: 800; }
+html[data-design="pop"] .nav { padding: 0 3px 4px 0; }
+html[data-design="pop"] :is(.nav a.on,.tabs button.on) { background: #ffe63d; color: #171514; }
+html[data-design="pop"] .btn.navy { background: #171514; }
+html[data-design="pop"] .btn.gold { background: #ffe63d; }
+html[data-design="pop"] .brand h1 { font-family: "Archivo Black","Pretendard Variable",Pretendard,sans-serif; font-weight: 400; }
+html[data-design="pop"] .arcade-group .game { border-left: 2px solid #171514; }
+html[data-design="pop"] .arcade-group.word .game { background: #dcf3ff; }
+html[data-design="pop"] .arcade-group.sentence .game { background: #ecffd0; }
+html[data-design="pop"] .arcade-group.puzzle .game { background: #ffe3f0; }
+html[data-design="pop"] .choice.ok { border-color: var(--ok); }
+html[data-design="pop"] .choice.bad { border-color: var(--warn); }
+
+/* ---------- 말랑 클레이 · 폭신한 파스텔 ---------- */
+html[data-design="clay"] {
+  --bg: #fff5f2; --card: #fffefb; --paper: #fffaf6; --ink: #452e32; --muted: #70585b; --line: #eadbd7;
+  --navy: #88334e; --navy-2: #ab3d5b; --navy-soft: #ffe0e6; --gold: #c88a1a; --gold-2: #ffdf80; --gold-soft: #fff1bd;
+  --ok: #1a634e; --ok-soft: #c9f4e4; --warn: #a42a35; --warn-soft: #ffdfe0; --gold-ink: #774010; --on-gold: #2f1d08; --navy-deep: #5e1f34; --typ: #fff6da;
+  --shadow: inset 3px 4px 6px #ffffffed, inset -3px -5px 7px #b1747017, 0 6px 14px #994b5c17;
+  --hero-bg: linear-gradient(150deg,#ffd3da,#ffe6cf 55%,#e6deff); --on-hero: #452e32;
+}
+html[data-design="clay"] body::before { background: url(../app/designs/clay/hills.svg) center / 100% 100% no-repeat; }
+html[data-design="clay"] :is(.card,.game,.stage) { border-color: transparent; border-radius: 28px; }
+html[data-design="clay"] :is(.btn,.nav a,.tabs button,.chip,.choice) { box-shadow: inset 2px 3px 4px #ffffffa8, inset -2px -4px 5px #7e344b1c, 0 3px 6px #8f4b611c; }
+html[data-design="clay"] :is(.btn,.nav a,.tabs button) { border-color: transparent; border-radius: 999px; }
+html[data-design="clay"] :is(.btn.navy,.nav a.on,.tabs button.on,.card .chip.on) { box-shadow: inset 2px 3px 4px #ffffff55, inset -2px -4px 5px #3d102055, 0 3px 6px #8f4b611c; }
+html[data-design="clay"] :is(h1,h2,h3,.game b) { font-family: "Jua","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif; font-weight: 400; }
+html[data-design="clay"] .arcade-group .game { border-left-color: transparent; }
+html[data-design="clay"] .arcade-group.word .game { background: #f2edff; }
+html[data-design="clay"] .arcade-group.sentence .game { background: #e2f9f1; }
+html[data-design="clay"] .arcade-group.puzzle .game { background: #fff0df; }
+
+/* ---------- 여행 다이어리 · 종이와 우표 ---------- */
+html[data-design="journal"] {
+  --bg: #dfc59e; --card: #fffdf5; --paper: #fffcf1; --ink: #24343c; --muted: #515850; --line: #cfc1a2;
+  --navy: #1c415a; --navy-2: #305976; --navy-soft: #e1eced; --gold: #906120; --gold-2: #ecc67d; --gold-soft: #f9ebc4;
+  --ok: #345732; --ok-soft: #e2ecd5; --warn: #9f3024; --warn-soft: #f8ddd2; --on-gold: #fff; --gold-ink: #6d4710; --navy-deep: #0e2838; --typ: #fbf0d2;
+  --shadow: 0 1px 2px #57392035, 1px 4px 8px #5c3d1c1c;
+  --hero-bg: url(../app/designs/journal/postage.svg) right 12px top 8px / min(36%,270px) auto no-repeat, url(../app/designs/journal/fibres.svg), linear-gradient(125deg,#e4ecdc,#fff6dc 50%,#f5e6c6); --on-hero: #24343c;
+}
+html[data-design="journal"] body { background: url(../app/designs/journal/fibres.svg), repeating-linear-gradient(93deg,#75440806 0 1px,transparent 2px 5px), var(--bg); }
+html[data-design="journal"] .brand p { color: #483d2d; }
+html[data-design="journal"] :is(.card,.game,.stage,.btn,.nav a,.tabs button,.chip,.choice) { border-radius: 6px; border-color: #b0986e99; }
+html[data-design="journal"] :is(h1,h2,h3) { font-family: Georgia,"Gowun Batang","Noto Serif KR",Batang,serif; }
+html[data-design="journal"] .hero { border-bottom: 6px solid; border-image: repeating-linear-gradient(-55deg,#b44637 0 13px,#fff5dc 13px 22px,#2b5068 22px 35px,#fff5dc 35px 44px) 6; }
+html[data-design="journal"] .arcade-group .game { border-left-color: var(--accent); }
+html[data-design="journal"] .choice.ok { border-color: var(--ok); }
+html[data-design="journal"] .choice.bad { border-color: var(--warn); }
+
+/* ---------- 미드나이트 · 눈이 편한 어두운 화면 ---------- */
+html[data-design="midnight"] {
+  color-scheme: dark;
+  --bg: #080f1e; --card: #121d30; --paper: #0e1829; --ink: #f1eee7; --muted: #b3bfd3; --line: #33455f;
+  --navy: #ffcf80; --navy-2: #eab660; --navy-soft: #22314a; --gold: #ffc069; --gold-2: #ffda93; --gold-soft: #3d342a;
+  --ok: #a9e0c4; --ok-soft: #1d3d38; --warn: #ffaca0; --warn-soft: #45262b; --gold-ink: #ffda93; --navy-deep: #89693d; --typ: #2b2a2c;
+  --on-navy: #241807; --on-gold: #241807; --on-warn: #2c0f0b; --on-ok: #0b2620; --on-gold2: #241807; --field: #0e1829;
+  --shadow: 0 5px 15px #01061136;
+  --hero-bg: url(../app/designs/midnight/voyage.svg) right center / auto 100% no-repeat, radial-gradient(ellipse at 85% 62%,#15434f,transparent 60%), #16243b; --on-hero: #f1eee7;
+}
+html[data-design="midnight"] body { background: url(../app/designs/midnight/atlas.svg) center top / max(100%,1330px) auto repeat-y, var(--bg); }
+html[data-design="midnight"] :is(.toast,.xbar) { background: #1f3150; color: var(--ink); border: 1px solid #546785; }
+html[data-design="midnight"] .hero .chip { background: #0e1829ed; color: #f1eee7; border-color: #546785; }
+html[data-design="midnight"] .hero .chip.on { background: #ffcf80; color: #241807; border-color: #ffcf80; }
+html[data-design="midnight"] .hero { border: 1px solid var(--line); }
+html[data-design="midnight"] :is(.xc.cur,.xc.cur.okc,.xc.cur.typ,.cl.cur .g,.cl.fix.cur .g) { color: #241807; }
+html[data-design="midnight"] .xc { border-color: #546785; }
+html[data-design="midnight"] .xc.x { border-color: transparent; }
+html[data-design="midnight"] .memory .choice:not(.up) { background: #22314a; color: #ffcf80; border-color: #546785; }
+html[data-design="midnight"] .xbar .btn.sm { background: #0e1829; }
+html[data-design="midnight"] .hero .err { color: #ffaca0; }
+html[data-design="midnight"] a { color: #ffda93; }
+html[data-design="midnight"] a.btn { color: inherit; }
+html[data-design="midnight"] a.btn.navy, html[data-design="midnight"] .nav a.on { color: #241807; }
+html[data-design="midnight"] .nav a:not(.on) { color: var(--ink); }
+
+/* 밝은 머리 상자(어두운 글씨)를 쓰는 테마의 단추 */
+html:is([data-design="glass"],[data-design="bento"],[data-design="pop"],[data-design="clay"],[data-design="journal"]) .hero .chip { background: #ffffffd9; color: var(--ink); border-color: #0002; }
+html[data-design="pop"] .hero .chip { border-color: #171514; background: #fff; }
+html:is([data-design="glass"],[data-design="bento"],[data-design="pop"],[data-design="clay"],[data-design="journal"]) .hero .chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+html[data-design] .hero :is(p,label.k) { opacity: 1; }
+html[data-design] .hero .chip small { opacity: 1; }
+/* 좁은 화면에서는 머리 상자의 그림이 글씨를 가리지 않게 작게 */
+@media (max-width: 640px) {
+  html[data-design="glass"] .hero { background-size: 0 0, 100% 70%, auto; }
+  html:is([data-design="bento"],[data-design="journal"]) .hero { background-position: right 10px bottom 10px, 0 0, 0 0; background-size: 0 0, auto, auto; }
+  html[data-design="pop"] .hero { background-size: 0 0, auto; }
+  html[data-design="midnight"] .hero { background-size: 0 0, auto, auto; }
+}

@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-23 · Claude + Codex(그림) · wordarcade (design.js·themes.css·icons/·themes/ 새로, core v4·teacher v2·style v5, guide, supabase_design.sql 실행함), myeverse (카드 그림) · (선생님 요청) **게임 아이콘 16개·카드 그림과 화면 테마 7가지**: 배경 그림은 app/designs/*.svg를 함께 써요(지우거나 이름을 바꾸면 안 됨). 학생 선택은 기기에 저장(wa_design), 기본 테마는 교사 화면 → 설정(mv_layouts `arcade-theme`). app/supabase_design.sql을 다시 실행하면 그 뒤에 wordarcade/supabase_design.sql도 실행해요. 뜻에 남던 품사 표시(/ v.)도 고침 · 이 커밋
 - 2026-12-23 · Claude(지휘·서버·점검) + Codex(게임 9종 초안) + Antigravity(문항·문구 점검) · wordarcade (games2.js·rank.js 새 파일, supabase_wa_merge.sql 실행함), wordrush·my-english-arcade (자동 이동), myeverse, assets/my-apps.js v30, qr/apps.js, teacher (hub.js v51), me, privacy · (선생님 요청) **영어 게임 3개를 MY Word Arcade 하나로 합침**: 16종 게임 + 랭킹(게임별 최고 점수, 닉네임만). 옛 두 주소는 새 앱으로 이동하고(`?old=1`을 붙이면 옛 앱), 지난 기록은 지우지 않고 Teacher Hub·학생 페이지에 그대로 보여요. 옛 두 앱은 더 고치지 마세요 · 이 커밋
 - 2026-12-23 · Claude · teacher (hub.js v50, index), me · (선생님 요청) **MY Daily 연결**: Teacher Hub에 "매일 공부" 칸(공부한 날·모두 마친 날·별)·앱 바로가기·최근 활동, 학생 페이지 MY English Journey에 카드. 자료는 md_days, 부르기 전에 md_teacher로 끝낸 공부 찾기 · (이 커밋)
 - 2026-12-23 · Claude · myeverse (daily 카드·그림), assets/my-apps.js v29, qr/apps.js · (선생님 요청) 첫 페이지 "학습 기록" 칸에 **MY Daily** 카드, 앱 서랍과 QR 앱 목록에도 넣음. Teacher Hub·학생 페이지 연결은 아직 · (이 커밋)
