@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-23 · Claude · daily (supabase_md.sql md_settle 추가, md_home·md_check·md_teacher 고침, 실행함, guide) · (선생님 요청) **끝낸 공부 빠짐없이 완료**: 앱을 새로 열거나 교사 현황을 열 때 최근 14일의 읽기·다지기 기록을 서버가 그날 기록으로 찾아 완료·별 표시 · (이 커밋)
 - 2026-12-23 · Claude · daily (app.js·api.js v2, guide, supabase_md.sql에 md_preview 추가, 실행함) · (선생님 요청) 선생님 계정에만 보이는 **수준 고르기**: 레벨 테스트 없이 Pre-A1~C1 학생 화면 보기. 고르면 선생님의 오늘 기록만 새로 시작 · 이 커밋
 - 2026-12-23 · Claude + Codex(화면·그림) · daily (새 앱 MY Daily), writing1 (app.js v8), privacy, TEAM · (선생님 요청) **MY Daily 매일 공부**: 레벨에 맞춘 하루 약 17분(깨우기 단어·읽기·연습, 다음 날 복습), 별과 목표 배경 6가지, 교사 화면 #/teacher. SQL supabase_md.sql 실행함. **아직 선생님만 열림(audience off)**: 첫 페이지·앱 서랍·Teacher Hub·me·qr에 등록하지 마세요 (학생 공개 때 Claude가 연결). writing1: `?topic=` 주소로 자유 주제 쓰기 바로 열기, 주제를 채점에 전달, 같은 자유 주제 두 번 제출 가능 · 이 커밋
 - 2026-12-23 · Claude · myeverse (guide.html·guide.css·guide.js 새 파일) · (선생님 요청) 학습 안내·수업 활용 페이지. **아직 비공개**: 주소로만 열리고 noindex. 첫 페이지·앱 서랍에 링크를 걸지 마세요 (선생님이 공개를 정하면 Claude가 연결) · 이 커밋

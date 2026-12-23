@@ -119,15 +119,55 @@ language sql stable security definer set search_path = public as $$
   select jsonb_build_object('day', day, 'level', level, 'plan', plan, 'steps', steps, 'picked', picked,
     'opened', opened, 'done', done, 'again', again) from md_days where user_id = p_user and day = p_day $$;
 
-revoke all on function public.md_guard(), public.md_stars(uuid), public.md_row(uuid, date) from public, anon, authenticated;
+-- 끝낸 공부 찾기: 아직 완료가 아닌 읽기·다지기를, 그날(한국 시간 0시~24시) 다른 앱에 남은 기록으로 완료해요.
+-- 학생이 MY Daily 로 돌아오지 않은 날도 나중에 찾아요. 최근 14일까지만 봐요. p_user 가 null 이면 모든 학생
+create or replace function public.md_settle(p_user uuid, p_from date, p_to date) returns void
+language plpgsql security definer set search_path = public as $$
+declare d md_days; t0 timestamptz; t1 timestamptz; k text; ok boolean;
+begin
+  for d in select * from md_days where (p_user is null or user_id = p_user) and day between greatest(p_from, md_today() - 14) and p_to
+      and not done ?& array['read','practice'] order by day, user_id for update loop
+    t0 := d.day::timestamp at time zone 'Asia/Seoul'; t1 := (d.day + 1)::timestamp at time zone 'Asia/Seoul';
+    if not d.done ? 'read' then
+      k := null;
+      select x.key into k from (select r ->> 'key' as key from jsonb_array_elements(d.plan -> 'read') r) x
+        where (x.key like 'R:%' and exists (select 1 from quiz_attempts q where q.user_id = d.user_id and q.book_id = substr(x.key, 3) and q.submitted_at >= t0 and q.submitted_at < t1))
+           or (x.key like 'K:%' and exists (select 1 from r2_quiz_attempts q where q.user_id = d.user_id and q.book_id = substr(x.key, 3) and q.submitted_at >= t0 and q.submitted_at < t1))
+        order by (x.key = d.picked) desc nulls last limit 1;
+      if k is not null then
+        update md_days set picked = k, done = done || jsonb_build_object('read', jsonb_build_object('at', now())) where user_id = d.user_id and day = d.day;
+      end if;
+    end if;
+    if not d.done ? 'practice' then
+      ok := case d.plan -> 'practice' ->> 'app'
+        when 'xray' then exists (select 1 from sx_progress where user_id = d.user_id and updated_at >= t0 and updated_at < t1)
+        when 'pattern' then exists (select 1 from pw_progress where user_id = d.user_id and updated_at >= t0 and updated_at < t1)
+        when 'grammar2' then exists (select 1 from g2_progress where user_id = d.user_id and updated_at >= t0 and updated_at < t1)
+        when 'steps' then exists (select 1 from bs_progress where user_id = d.user_id and updated_at >= t0 and updated_at < t1)
+        when 'boost' then exists (select 1 from bb_progress where user_id = d.user_id and updated_at >= t0 and updated_at < t1)
+        when 'sentence' then exists (select 1 from sg_plays where user_id = d.user_id and created_at >= t0 and created_at < t1)
+        when 'arcade' then exists (select 1 from wa_plays where user_id = d.user_id and created_at >= t0 and created_at < t1)
+        when 'forest' then exists (select 1 from ds_results where uid = d.email and created_at >= t0 and created_at < t1)
+                        or exists (select 1 from ds_progress where uid = d.email and updated_at >= t0 and updated_at < t1)
+        when 'writing' then exists (select 1 from w1_submissions where uid = d.email and created_at >= t0 and created_at < t1)
+        else false end;
+      if ok then
+        update md_days set done = done || jsonb_build_object('practice', jsonb_build_object('at', now())) where user_id = d.user_id and day = d.day;
+      end if;
+    end if;
+  end loop;
+end $$;
+
+revoke all on function public.md_guard(), public.md_stars(uuid), public.md_row(uuid, date), public.md_settle(uuid, date, date) from public, anon, authenticated;
 
 -- ---------- 학생 ----------
 create or replace function public.md_home() returns jsonb
-language plpgsql stable security definer set search_path = public as $$
+language plpgsql volatile security definer set search_path = public as $$
 declare u uuid := auth.uid(); e text := lower(coalesce(auth.jwt() ->> 'email', '')); r record; s jsonb; g text; c text; lv text; src text; last_day date;
 begin
   if u is null then return jsonb_build_object('can', false); end if;
   if not public.md_can() then return jsonb_build_object('email', e, 'admin', false, 'can', false); end if;
+  perform md_settle(u, md_today() - 14, md_today()); -- 열 때마다 끝낸 공부부터 찾아요
   select grade, class_no into r from roster where lower(email) = e limit 1;
   g := r.grade::text; c := r.grade || '-' || r.class_no;
   select coalesce(value -> 'all', '{}') || coalesce(value -> g, '{}') || coalesce(value -> c, '{}') into s from md_settings where key = 'plan';
@@ -205,39 +245,14 @@ begin
     where user_id = auth.uid() and day = md_today() and p_key in ('read','practice') and not opened ? p_key;
 end $$;
 
--- 다른 앱에 오늘 남은 기록이 있는지 서버가 직접 확인해요
+-- 다른 앱에 오늘 남은 기록이 있는지 확인해요
 create or replace function public.md_check() returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare u uuid := auth.uid(); e text := lower(auth.jwt() ->> 'email'); d md_days; t0 timestamptz := md_today()::timestamp at time zone 'Asia/Seoul'; k text; ok boolean := false;
+declare u uuid := auth.uid();
 begin
   perform md_guard();
-  select * into d from md_days where user_id = u and day = md_today() for update;
-  if not found then return null; end if;
-  if not d.done ? 'read' then
-    select x.key into k from (select r ->> 'key' as key from jsonb_array_elements(d.plan -> 'read') r) x
-      where (x.key like 'R:%' and exists (select 1 from quiz_attempts q where q.user_id = u and q.book_id = substr(x.key, 3) and q.submitted_at >= t0))
-         or (x.key like 'K:%' and exists (select 1 from r2_quiz_attempts q where q.user_id = u and q.book_id = substr(x.key, 3) and q.submitted_at >= t0))
-      order by (x.key = d.picked) desc nulls last limit 1;
-    if k is not null then
-      update md_days set picked = k, done = done || jsonb_build_object('read', jsonb_build_object('at', now())) where user_id = u and day = d.day;
-    end if;
-  end if;
-  if not d.done ? 'practice' then
-    ok := case d.plan -> 'practice' ->> 'app'
-      when 'xray'     then exists (select 1 from sx_progress where user_id = u and updated_at >= t0)
-      when 'pattern'  then exists (select 1 from pw_progress where user_id = u and updated_at >= t0)
-      when 'grammar2' then exists (select 1 from g2_progress where user_id = u and updated_at >= t0)
-      when 'steps'    then exists (select 1 from bs_progress where user_id = u and updated_at >= t0)
-      when 'boost'    then exists (select 1 from bb_progress where user_id = u and updated_at >= t0)
-      when 'sentence' then exists (select 1 from sg_plays where user_id = u and created_at >= t0)
-      when 'arcade'   then exists (select 1 from wa_plays where user_id = u and created_at >= t0)
-      when 'forest'   then exists (select 1 from ds_results where uid = e and created_at >= t0) or exists (select 1 from ds_progress where uid = e and updated_at >= t0)
-      when 'writing'  then exists (select 1 from w1_submissions where uid = e and created_at >= t0)
-      else false end;
-    if ok then
-      update md_days set done = done || jsonb_build_object('practice', jsonb_build_object('at', now())) where user_id = u and day = d.day;
-    end if;
-  end if;
+  perform md_settle(u, md_today(), md_today());
+  if not exists (select 1 from md_days where user_id = u and day = md_today()) then return null; end if;
   return jsonb_build_object('row', md_row(u, md_today()), 'stars', md_stars(u));
 end $$;
 
@@ -338,10 +353,11 @@ begin
 end $$;
 
 create or replace function public.md_teacher(p_from date, p_to date) returns jsonb
-language plpgsql stable security definer set search_path = public as $$
+language plpgsql volatile security definer set search_path = public as $$
 begin
   if not public.is_admin() then raise exception 'MD_ADMIN'; end if;
   if p_to - p_from > 120 then raise exception 'MD_BAD'; end if;
+  perform md_settle(null, p_from, p_to);
   return coalesce((select jsonb_agg(jsonb_build_object('email', lower(r.email), 'name', r.name, 'grade', r.grade, 'class_no', r.class_no, 'student_no', r.student_no,
       'nick', public.nick_of(r.email),
       'level', coalesce(l.level, t.overall_cefr), 'level_from', case when l.level is null then 'test' else 'teacher' end,
