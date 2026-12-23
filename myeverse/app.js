@@ -52,6 +52,7 @@ function filterApps() {
     button.classList.toggle('active',active); button.setAttribute('aria-pressed',String(active));
   });
   document.getElementById('result-count').textContent = `${audience === 'student' ? '학생용' : '교사용'} 앱 ${count}개`;
+  document.getElementById('sheet-link').href = `./numbers.html${audience === 'teacher' ? '#teacher' : ''}`;
   document.getElementById('scope-note').textContent = audience === 'teacher' ? '관리 기능은 각 앱에서 교사 인증 후 이용해요.' : '로그인은 각 앱에서도 할 수 있어요.';
   document.getElementById('empty-state').hidden = count !== 0;
   document.getElementById('reset-search').textContent = audience === 'student' ? '학생용 전체 앱 보기' : '교사용 전체 앱 보기';

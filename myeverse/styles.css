@@ -531,7 +531,9 @@ dialog>p { font-size: 15px; color: var(--muted); margin: 16px 0 }
   .filter-band { margin-right: 4px }
 }
 .view-tools { display: flex; align-items: center; gap: 12px; margin-left: auto }
-.view-tools a { display: inline-flex; align-items: center; min-height: 40px; padding-inline: 4px; color: var(--brand); font-weight: 700; text-decoration: underline; text-underline-offset: 4px }
+.view-tools .sheet-button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 14px; border: 1px solid #d8d3f0; border-radius: 12px; background: #fff; color: var(--brand); font-size: 14px; font-weight: 700; text-decoration: none }
+.view-tools .sheet-button:hover { background: #efecff }
+.sheet-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round }
 .view-switch { display: flex; padding: 3px; border-radius: 12px; background: #f0eff9 }
 .view-switch button { min-height: 38px; padding: 4px 14px; border-radius: 9px; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer }
 .view-switch .active { background: #fff; color: var(--brand); box-shadow: 0 1px 4px #39228422 }
