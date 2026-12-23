@@ -3,6 +3,7 @@
  *  - 쓰는 앱: sentence · speaking · steps · brainup. 테마가 먼저 있던 app · reading2/app · wordarcade 는 자기 design.js 를 쓰고, 고른 값만 서로 나눠요.
  *  - 한 앱에서 고르면 같은 기기의 다른 앱도 바뀌어요: 고른 값을 아래 KEYS 모두에 저장해요.
  *  - 고르지 않았으면 선생님이 정한 기본 테마를 써요 (mv_layouts 'passport-theme', 여권·Word Arcade 교사 설정에서 바꿔요).
+ *  - 첫 페이지(myeverse)는 <html data-mvt-hub>: 첫 페이지 모습은 그대로 두고 앱 테마만 골라요. 지금 테마 이름은 [data-mvt-now]에 보여요.
  *  - 앱에 넣는 법: <head>에 mv-theme.css 와 짧은 코드, 단추에 data-mvtheme, 끝에 이 파일(defer).
  *  - 목록을 바꾸면 각 앱 index.html·guide.html 의 짧은 코드와 세 앱의 design.js 도 같이 고쳐요.
  */
@@ -22,7 +23,7 @@
   var REST = "https://jkxdhyvnrvsiokbbbjtu.supabase.co/rest/v1/mv_layouts?select=data&id=eq.passport-theme";
   var KEY = "sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF"; // 공개 키
   var me = document.currentScript, BASE = me ? me.src.replace(/[^\/]*$/, "") : "../assets/themes/", V = me ? (me.src.split("?v=")[1] || "") : "";
-  var root = document.documentElement;
+  var root = document.documentElement, HUB = root.hasAttribute("data-mvt-hub");
 
   function get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function put(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
@@ -33,6 +34,7 @@
 
   function apply() {
     var d = find(current());
+    if (HUB) { [].forEach.call(document.querySelectorAll("[data-mvt-now]"), function (n) { n.textContent = d.name; }); return; }
     if (d.id === "base") root.removeAttribute("data-design"); else root.setAttribute("data-design", d.id);
     var m = document.querySelector('meta[name="theme-color"]');
     if (!m) { m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); }
@@ -46,8 +48,8 @@
     if (document.querySelector(".mvt-ov")) return;
     var ov = document.createElement("div"), before = document.activeElement;
     ov.className = "mvt-ov";
-    ov.innerHTML = '<div class="mvt-box" role="dialog" aria-modal="true" aria-labelledby="mvtT"><h2 id="mvtT">🎨 화면 테마 고르기</h2>' +
-      '<p>누르면 바로 바뀌어요. 이 기기의 다른 MY 앱에도 같은 테마가 적용돼요. 점수와 기록은 그대로예요.</p><div class="mvt-grid">' +
+    ov.innerHTML = '<div class="mvt-box" role="dialog" aria-modal="true" aria-labelledby="mvtT"><h2 id="mvtT">🎨 ' + (HUB ? "앱" : "화면") + ' 테마 고르기</h2>' +
+      '<p>' + (HUB ? "첫 페이지는 그대로이고, 테마가 있는 앱을 열면 고른 모습으로 보여요. 점수와 기록은 그대로예요.<br><b>테마가 있는 앱</b> " + (root.getAttribute("data-mvt-hub") || "") : "누르면 바로 바뀌어요. 이 기기의 다른 MY 앱에도 같은 테마가 적용돼요. 점수와 기록은 그대로예요.") + '</p><div class="mvt-grid">' +
       LIST.map(function (d) {
         return '<button type="button" class="mvt" data-t="' + d.id + '"><img src="' + BASE + d.id + ".webp" + (V ? "?v=" + V : "") + '" width="360" height="216" alt=""><b>' + d.name + "</b><small>" + d.note + "</small><i></i></button>";
       }).join("") + '</div><div class="mvt-foot"><button type="button" class="btn navy" data-x="close">완료</button><button type="button" class="btn" data-x="reset">선생님 기본 테마 쓰기</button></div></div>';

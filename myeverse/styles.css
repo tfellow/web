@@ -494,3 +494,18 @@ dialog>p { font-size: 15px; color: var(--muted); margin: 16px 0 }
 }
 @keyframes shimmer { 50% { opacity: .53 } }
 
+/* 앱 테마 고르기: 첫 페이지 모습은 바꾸지 않고, 앱에서 쓸 테마만 골라요 (assets/themes/mv-theme.js) */
+.theme-button { display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 44px; margin: 0 auto 0 6px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 99px; background: #fff; font-size: 15px; font-weight: 600; cursor: pointer }
+.theme-button:hover { border-color: var(--brand); color: var(--brand) }
+.theme-button b { color: var(--brand) }
+.theme-button b:empty { display: none }
+.mvt-ov { --navy: var(--brand); --navy-2: var(--brand) }
+.mvt-box p b { color: var(--ink) }
+.mvt-foot .btn { min-height: 44px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 13px; background: #fff; font-weight: 700; cursor: pointer }
+.mvt-foot .btn.navy { border-color: var(--brand); background: var(--brand); color: #fff }
+.mvt-foot .btn[hidden] { display: none }
+@media (max-width: 720px) {
+  .section-heading { flex-flow: row wrap; align-items: center }
+  .section-heading .theme-button { margin: 0 0 0 auto; padding-inline: 12px; font-size: 14px }
+  .section-heading .search-box { flex: 1 0 100% }
+}

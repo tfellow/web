@@ -8,13 +8,13 @@
 .mvt-box h2 { margin: 0 0 4px; font-size: 19px; color: var(--navy); }
 .mvt-box p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
 .mvt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-.mvt { position: relative; font: inherit; text-align: left; padding: 6px 6px 8px; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); cursor: pointer; }
-.mvt img { display: block; width: 100%; height: auto; border-radius: 9px; }
-.mvt b, .mvt small { display: block; margin: 4px 4px 0; }
-.mvt small { margin-top: 0; font-size: 12px; color: var(--muted); }
-.mvt.on { border-color: var(--navy-2); outline: 2px solid var(--navy-2); }
-.mvt i { position: absolute; right: 10px; top: 10px; font-style: normal; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--navy); color: var(--on-navy, #fff); }
-.mvt i:empty { display: none; }
+.mvt-grid .mvt { display: block; position: relative; font: inherit; text-align: left; padding: 6px 6px 8px; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.mvt-grid .mvt img { display: block; width: 100%; height: auto; border-radius: 9px; }
+.mvt-grid .mvt b, .mvt-grid .mvt small { display: block; margin: 4px 4px 0; }
+.mvt-grid .mvt small { margin-top: 0; font-size: 12px; color: var(--muted); }
+.mvt-grid .mvt.on { border-color: var(--navy-2); outline: 2px solid var(--navy-2); }
+.mvt-grid .mvt i { position: absolute; right: 10px; top: 10px; font-style: normal; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--navy); color: var(--on-navy, #fff); }
+.mvt-grid .mvt i:empty { display: none; }
 .mvt-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
 /* ---------- 공통 ---------- */
