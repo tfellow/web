@@ -128,7 +128,7 @@ async function readFrontDefault() {
         const id = c.dataset.app, key = s.role + ":" + id;
         if (items.has(key)) return;
         const img = c.querySelector("img.app-art");
-        items.set(key, { name: c.querySelector("h5")?.textContent.trim() || id, sub: c.querySelector(".app-subtitle")?.textContent.trim() || "",
+        items.set(key, { name: (c.dataset.no ? c.dataset.no + " · " : "") + (c.querySelector("h5")?.textContent.trim() || id), sub: c.querySelector(".app-subtitle")?.textContent.trim() || "",
           img: img ? new URL(img.getAttribute("src"), base).href : "" });
         g.apps.push(id);
       });
@@ -141,7 +141,8 @@ async function readFrontDefault() {
 }
 // 저장된 배치 + 지금 HTML → 편집할 배치 (없어진 앱은 빼고, 새 앱은 원래 칸에)
 function normFront(lay, def) {
-  const out = { v: 1, sections: {} };
+  const out = { v: 2, sections: {} };
+  if (lay?.v !== 2) lay = null; // v1은 앱 번호 분류가 생기기 전(2026-12-23)의 배치라서 쓰지 않아요
   const seen = {}; // role → Set
   const has = (role, a) => def.items.has(role + ":" + a);
   for (const s of def.sections) {
@@ -226,7 +227,7 @@ function collect() {
       return src ? { ...g, src } : g;
     }) };
   }
-  const out = { v: 1, sections: {} };
+  const out = { v: 2, sections: {} };
   board.querySelectorAll(".lyo-sec").forEach(sec => {
     out.sections[sec.dataset.sec] = [...sec.querySelectorAll(".lyo-group")].map(el => ({
       ...groupOf(el), desc: el.querySelector(".lyo-desc")?.value.trim() || "", topic: el.dataset.topic || el.dataset.gid,

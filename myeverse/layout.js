@@ -7,7 +7,7 @@
 (() => {
   const SB_URL = 'https://jkxdhyvnrvsiokbbbjtu.supabase.co';
   const SB_KEY = 'sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF';
-  const CACHE = 'mv_layout_front_v1';
+  const CACHE = 'mv_layout_front_v2';
   const ID_RE = /^[\w-]{1,40}$/;
   const root = document.getElementById('app-sections');
   if (!root) return;
@@ -37,7 +37,7 @@
   }
 
   function apply(lay) {
-    if (!lay || typeof lay.sections !== 'object') return false;
+    if (!lay || lay.v !== 2 || typeof lay.sections !== 'object') return false; // v1은 번호 분류가 생기기 전(2026-12-23)의 배치라서 쓰지 않아요
     const cards = {};
     root.querySelectorAll('.app-card').forEach(c => { (cards[c.dataset.role] ||= new Map()).set(c.dataset.app, c); });
     const groups = new Map([...root.querySelectorAll('.app-group')].map(g => [g.dataset.group, g]));
@@ -98,6 +98,12 @@
         b.setAttribute('aria-pressed', 'false');
         b.hidden = true;
         b.textContent = ownText(g.querySelector('.group-heading h4'));
+        if (g.dataset.band) {
+          const band = document.createElement('span');
+          band.className = 'filter-band';
+          band.textContent = g.dataset.band;
+          b.prepend(band);
+        }
         bar.append(b);
       });
     }

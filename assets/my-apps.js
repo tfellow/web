@@ -4,7 +4,7 @@
  *     <script src="../assets/my-apps.js" defer></script>
  * - 퀴즈·시험을 푸는 화면(#/quiz, #/test, #/play, #/daily)과 전체 화면, 인쇄에서는 숨겨요.
  *   다른 화면에서도 숨기려면 data-hide-hash="정규식" 을 script 태그에 써요.
- * - 앱을 추가·삭제할 때는 아래 APPS 목록만 고치면 모든 앱에 반영돼요.
+ * - 앱을 추가·삭제할 때는 아래 GROUPS 목록만 고치면 모든 앱에 반영돼요.
  * - 끄고 싶으면 각 앱에서 이 script 한 줄을 지우면 돼요. 앱의 다른 기능에는 영향을 주지 않아요.
  */
 (function () {
@@ -16,47 +16,61 @@
   var base;
   try { base = new URL("..", script.src).href; } catch (e) { return; }
 
-  // [폴더, 아이콘, 이름, 한 줄 설명]
-  var APPS = [
-    ["daily/", "☀️", "MY Daily", "매일 17분 나에게 맞는 영어"],
-    ["level/", "🧭", "MY Level Test", "내 영어 레벨 알아보기"],
-    ["vocab/", "🔠", "MY Vocab Test", "어휘 레벨 테스트"],
-    ["grammartest/", "📐", "MY Grammar Test", "문법 레벨 테스트"],
-    ["basic/", "🌱", "MY Basic Test", "기초 레벨 테스트"],
-    ["steps/", "🪜", "MY Basic Steps", "기초 영어 단계 학습"],
-    ["boost/", "🌿", "MY Basic Boost", "기초학력 다지기"],
-    ["mbti/", "🧩", "MY Type Finder", "나의 성격유형 탐험"],
-    ["planet/", "🪐", "MY Planet", "나의 행성 · 캐릭터 꾸미기"],
-    ["app/", "📖", "MY Reading Passport", "세계문학 읽고 퀴즈"],
-    ["reading2/app/", "🌍", "MY Knowledge Passport", "지식 글 읽고 퀴즈"],
-    ["metro/", "🚇", "MY Reading Metro", "교과서 본문 읽기"],
-    ["lessonlab/", "🧪", "MY Lesson Lab", "교과서 단원 워크북"],
-    ["escape/", "🗝️", "MY Lesson Escape", "교과서 방탈출"],
-    ["grammar/", "✏️", "MY Grammar", "문법 배우고 풀기"],
-    ["grammar2/", "🏠", "MY Grammar 2.0", "중고등 문법의 집"],
-    ["xray/", "🩻", "MY Sentence X-ray", "품사·문장성분·절"],
-    ["writing1/", "📝", "MY Writing Tutor", "한국어를 영어로 쓰기"],
-    ["pattern/", "🧱", "MY Pattern Writing", "문장 틀로 영작하기"],
-    ["cinquain/", "🖼️", "MY Cinquain", "다섯 줄 영시 쓰고 전시하기"],
-    ["speaking/", "🎤", "MY Speaking", "대화문 듣고 말하기"],
-    ["danuhsup/", "🌳", "MY Word Forest", "단어숲 · 단어 외우기"],
-    ["wordarcade/", "🕹️", "MY Word Arcade", "교과서 단어 게임 16종"],
-    ["wordquest/", "🔤", "MY Word Quest", "단계별 단어 퀘스트"],
-    ["quizbattle/", "⚔️", "MY Quiz Battle", "실시간 퀴즈 대결 (수업)"],
-    ["manito/", "💌", "MY Manito", "비밀 친구 (학급 행사)"],
-    ["classtoday/", "🪟", "MY Class Today", "우리 반 오늘 (알림장·시간표·급식)"],
-    ["lunch/", "🍚", "오늘의 급식", "학교 급식 보기"],
-    ["rolling/", "💝", "MY Rolling Paper", "우리 반 롤링페이퍼 (학급 행사)"],
-    ["vote/", "🗳️", "MY Class Vote", "우리 반 선거 (학급 행사)"],
-    ["sentence/", "🏋️", "MY Sentence Gym", "교과서 문장 게임 9종"],
-    ["today/", "📅", "MY Today", "오늘의 명언·역사·단어"],
-    ["brainup/", "💡", "MY Brain Up", "랜덤 상식 퀴즈"],
-    ["puzzle/", "🔬", "MY Puzzle Lab", "두뇌 퍼즐 연구소"],
-    ["quiz/", "👑", "Quiz Queens", "룰렛 상식 퀴즈"],
-    ["korvocab/", "🌲", "MY Korean Vocab Test", "말숲 · 한국어 어휘 테스트"],
-    ["computerexam/", "💻", "MY Computer Exam", "컴활 2급 필기"],
-    ["history/", "🏛️", "MY History Museum", "역사 교과서 박물관"],
-    ["historyexam/", "📜", "MY History Exam", "한국사능력검정 대비"]
+  // 번호표: 십의 자리가 분류예요. 한 번 정한 번호는 바꾸지 않고, 새 앱은 그 분류의 빈 번호를 받아요.
+  // 첫 페이지 카드의 data-no 와 같아야 해요 (확인: node myeverse/tools/check-numbers.mjs).
+  // [분류 이름, [번호, 폴더, 아이콘, 이름, 한 줄 설명] ...]
+  var GROUPS = [
+    ["매일·나",
+      [1, "daily/", "☀️", "MY Daily", "매일 17분 나에게 맞는 영어"],
+      [2, "today/", "📅", "MY Today", "오늘의 명언·역사·단어"],
+      [3, "me/", "🗺️", "MY English Journey", "내 기록 · 나의 영어 여정"],
+      [4, "planet/", "🪐", "MY Planet", "나의 행성 · 캐릭터 꾸미기"],
+      [5, "mbti/", "🧩", "MY Type Finder", "나의 성격유형 탐험"]],
+    ["읽기·교과서",
+      [11, "app/", "📖", "MY Reading Passport", "세계문학 읽고 퀴즈"],
+      [12, "reading2/app/", "🌍", "MY Knowledge Passport", "지식 글 읽고 퀴즈"],
+      [13, "metro/", "🚇", "MY Reading Metro", "교과서 본문 읽기"],
+      [14, "lessonlab/", "🧪", "MY Lesson Lab", "교과서 단원 워크북"],
+      [15, "escape/", "🗝️", "MY Lesson Escape", "교과서 방탈출"]],
+    ["단어·게임",
+      [21, "danuhsup/", "🌳", "MY Word Forest", "단어숲 · 단어 외우기"],
+      [22, "wordarcade/", "🕹️", "MY Word Arcade", "교과서 단어 게임 16종"],
+      [23, "wordquest/", "🔤", "MY Word Quest", "단계별 단어 퀘스트"],
+      [24, "sentence/", "🏋️", "MY Sentence Gym", "교과서 문장 게임 9종"]],
+    ["문법",
+      [31, "grammar/", "✏️", "MY Grammar", "문법 배우고 풀기"],
+      [32, "grammar2/", "🏠", "MY Grammar 2.0", "중고등 문법의 집"],
+      [33, "xray/", "🩻", "MY Sentence X-ray", "품사·문장성분·절"]],
+    ["말하기·쓰기",
+      [41, "speaking/", "🎤", "MY Speaking", "대화문 듣고 말하기"],
+      [42, "writing1/", "📝", "MY Writing Tutor", "한국어를 영어로 쓰기"],
+      [43, "pattern/", "🧱", "MY Pattern Writing", "문장 틀로 영작하기"],
+      [44, "cinquain/", "🖼️", "MY Cinquain", "다섯 줄 영시 쓰고 전시하기"],
+      [45, "cloze/", "🧷", "MY Cloze", "빈칸·문장 순서 활동"]],
+    ["레벨·기초",
+      [51, "level/", "🧭", "MY Level Test", "내 영어 레벨 알아보기"],
+      [52, "vocab/", "🔠", "MY Vocab Test", "어휘 레벨 테스트"],
+      [53, "grammartest/", "📐", "MY Grammar Test", "문법 레벨 테스트"],
+      [54, "basic/", "🌱", "MY Basic Test", "기초 레벨 테스트"],
+      [55, "steps/", "🪜", "MY Basic Steps", "기초 영어 단계 학습"],
+      [56, "boost/", "🌿", "MY Basic Boost", "기초학력 다지기"]],
+    ["다른 교과",
+      [61, "history/", "🏛️", "MY History Museum", "역사 교과서 박물관"],
+      [62, "historyexam/", "📜", "MY History Exam", "한국사능력검정 대비"],
+      [63, "korvocab/", "🌲", "MY Korean Vocab Test", "말숲 · 한국어 어휘 테스트"],
+      [64, "computerexam/", "💻", "MY Computer Exam", "컴활 2급 필기"],
+      [65, "quizshow/", "🎭", "MY Quiz Show", "국어·문학 퀴즈쇼"]],
+    ["퀴즈·퍼즐",
+      [71, "brainup/", "💡", "MY Brain Up", "랜덤 상식 퀴즈"],
+      [72, "puzzle/", "🔬", "MY Puzzle Lab", "두뇌 퍼즐 연구소"],
+      [73, "quiz/", "👑", "Quiz Queens", "룰렛 상식 퀴즈"],
+      [74, "quizbattle/", "⚔️", "MY Quiz Battle", "실시간 퀴즈 대결 (수업)"]],
+    ["학급",
+      [81, "classtoday/", "🪟", "MY Class Today", "우리 반 오늘 (알림장·시간표·급식)"],
+      [82, "lunch/", "🍚", "오늘의 급식", "학교 급식 보기"],
+      [83, "vote/", "🗳️", "MY Class Vote", "우리 반 선거 (학급 행사)"],
+      [84, "manito/", "💌", "MY Manito", "비밀 친구 (학급 행사)"],
+      [85, "rolling/", "💝", "MY Rolling Paper", "우리 반 롤링페이퍼 (학급 행사)"]]
   ];
 
   var hideRe = null;
@@ -87,8 +101,12 @@
     ".x:focus-visible,a:focus-visible{outline:3px solid #e9c46a;outline-offset:-3px}" +
     ".top{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 12px 4px}" +
     ".top a{display:block;text-align:center;padding:11px 6px;border-radius:12px;background:#fff;border:1px solid #e8e1d2;color:#1e3768;font-weight:700;font-size:14px;text-decoration:none}" +
+    ".find{padding:6px 12px 4px}.find input{width:100%;min-height:44px;padding:8px 14px;border:1px solid #cfc6b2;border-radius:12px;background:#fff;color:inherit;font-size:16px}" +
+    ".find input:focus-visible{outline:3px solid #e9c46a;outline-offset:1px}.none{flex:1;margin:0;padding:18px;text-align:center;color:#6b7280;font-size:14px}[hidden]{display:none!important}" +
+    ".g ul{list-style:none;margin:0;padding:0}.g h3{margin:12px 4px 2px;font-size:14px;color:#1e3768}.g h3 small{display:inline;margin-left:4px;font-size:12px;font-weight:600;color:#6b7280}" +
+    ".list em{font-style:normal;font-weight:800;font-size:15px;width:24px;text-align:right;flex:none;color:#1e3768;font-variant-numeric:tabular-nums}.list a.now em{color:#e9c46a}" +
     ".list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 12px 10px;margin:0;list-style:none}" +
-    ".list a{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 10px;border-radius:12px;color:inherit;text-decoration:none}" +
+    ".list a{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border-radius:12px;color:inherit;text-decoration:none}" +
     ".list a:hover{background:#f1eadb}.list i{font-style:normal;font-size:22px;width:30px;text-align:center;flex:none}" +
     ".list b{display:block;font-size:15px}.list small{display:block;font-size:12px;color:#6b7280;margin-top:1px}" +
     ".list a.now{background:#1e3768;color:#fff}.list a.now small{color:#e9c46a}" +
@@ -99,10 +117,12 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  var items = APPS.map(function (a) {
-    var now = isHere(a[0]);
-    return '<li><a href="' + esc(base + a[0]) + '"' + (now ? ' class="now" aria-current="page"' : "") + "><i aria-hidden=\"true\">" + a[1] +
-      "</i><span><b>" + esc(a[2]) + "</b><small>" + (now ? "지금 여기" : esc(a[3])) + "</small></span></a></li>";
+  var items = GROUPS.map(function (g, n) {
+    return '<li class="g"><h3>' + esc(g[0]) + " <small>" + (n ? n + "0번대" : "1~9번") + "</small></h3><ul>" + g.slice(1).map(function (a) {
+      var now = isHere(a[1]);
+      return '<li data-no="' + a[0] + '" data-q="' + esc((a[3] + " " + a[4]).toLowerCase()) + '"><a href="' + esc(base + a[1]) + '"' + (now ? ' class="now" aria-current="page"' : "") +
+        "><em>" + a[0] + '</em><i aria-hidden="true">' + a[2] + "</i><span><b>" + esc(a[3]) + "</b><small>" + (now ? "지금 여기" : esc(a[4])) + "</small></span></a></li>";
+    }).join("") + "</ul></li>";
   }).join("");
 
   root.innerHTML = "<style>" + css + "</style>" +
@@ -112,7 +132,8 @@
     '<nav class="panel" aria-label="MY 앱 목록" aria-hidden="true">' +
     '<div class="head"><div><b>MY Apps</b><span>MYeVerse 앱 모음</span></div><button class="x" type="button" aria-label="닫기">×</button></div>' +
     '<div class="top"><a href="' + esc(base) + '">🏠 처음 화면</a><a href="' + esc(base + "me/") + '">🗺️ 내 기록</a></div>' +
-    '<ul class="list">' + items + "</ul>" +
+    '<div class="find"><input type="search" placeholder="번호나 이름 (예: 22, 단어)" aria-label="번호나 이름으로 앱 찾기" autocomplete="off" enterkeyhint="go"></div>' +
+    '<ul class="list">' + items + '</ul><p class="none" hidden>찾는 앱이 없어요.</p>' +
     '<div class="foot">MYeVerse · <a href="' + esc(base + "privacy.html") + '">개인정보처리방침</a></div></nav></div>';
 
   var wrap = root.querySelector(".wrap");
@@ -137,6 +158,24 @@
   closeBtn.addEventListener("click", function () { setOpen(false); });
   root.querySelector(".shade").addEventListener("click", function () { setOpen(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && wrap.classList.contains("open")) setOpen(false); });
+  // 번호나 이름으로 찾기 (첫 페이지 검색과 같은 규칙). 하나만 남으면 Enter로 열려요.
+  var find = root.querySelector(".find input"), list = root.querySelector(".list"), none = root.querySelector(".none");
+  var rows = [].slice.call(root.querySelectorAll("li[data-no]"));
+  function filter() {
+    var v = find.value.trim().toLowerCase(), m = v.match(/^(\d{1,2})\s*번?$/), no = m && String(Number(m[1]));
+    var hit = function (li) { var x = li.getAttribute("data-no"); return x === no || (m[1].length === 1 && x.length === 2 && x.charAt(0) === no); };
+    var num = m && rows.some(hit), words = v.split(/\s+/).filter(Boolean);
+    rows.forEach(function (li) { li.hidden = num ? !hit(li) : !words.every(function (w) { return li.getAttribute("data-q").indexOf(w) >= 0; }); });
+    [].forEach.call(root.querySelectorAll(".g"), function (g) { g.hidden = !g.querySelector("li:not([hidden])"); });
+    none.hidden = !!root.querySelector(".g:not([hidden])"); list.hidden = !none.hidden; list.scrollTop = 0;
+  }
+  find.addEventListener("input", filter);
+  find.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") return; // 닫기는 아래 document 에서 해요
+    e.stopPropagation(); // 숫자를 써도 앱이 답을 고른 것으로 여기지 않게 해요
+    var left = rows.filter(function (li) { return !li.hidden; });
+    if (e.key === "Enter" && !e.isComposing && find.value.trim() && left.length === 1) left[0].querySelector("a").click();
+  });
   window.addEventListener("hashchange", refresh);
   document.addEventListener("fullscreenchange", refresh);
 

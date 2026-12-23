@@ -3,22 +3,33 @@ const cards = [...document.querySelectorAll('.app-card')];
 // 분야 버튼은 layout.js(선생님이 바꾼 배치)가 다시 만들 수 있어서 그때그때 찾아요
 const filterButtons = () => [...document.querySelectorAll('[data-filter]')];
 const audienceButtons = [...document.querySelectorAll('[data-audience]')];
-const subjectButtons = [...document.querySelectorAll('[data-subject]')];
 const sections = [...document.querySelectorAll('[data-domain-section]')];
 const search = document.getElementById('app-search');
 let audience = 'student';
-let subject = 'all';
 let category = 'all';
-let lastStudentSubject = 'all';
-const domainNames = { english:'영어 학습', subjects:'다른 교과', knowledge:'상식·퀴즈', all:'전체 영역', teacher:'수업·관리 도구' };
+let switchedFrom = ''; // 번호 검색 때문에 학생용·교사용이 저절로 바뀌었으면 원래 값
+// 번호 검색: '22'나 '22번'은 그 번호의 앱, 한 자리 '2'는 2번과 20번대를 함께 보여요. 그 번호가 없으면 보통 검색을 해요.
+function numberMatch() {
+  if (switchedFrom) { audience = switchedFrom; switchedFrom = ''; }
+  const typed = search.value.trim().match(/^(\d{1,2})\s*번?$/);
+  if (!typed) return null;
+  const no = String(Number(typed[1]));
+  const hit = card => card.dataset.no === no || (typed[1].length === 1 && card.dataset.no?.length === 2 && card.dataset.no[0] === no);
+  const found = cards.filter(card => hit(card) && (typed[1].length === 2 || card.dataset.role === audience));
+  if (!found.length) return null;
+  // 교사용에만 있는 번호(91번부터)를 쓰면 교사용으로, 학생용에만 있으면 학생용으로 바꿔요
+  if (!found.some(card => card.dataset.role === audience)) { switchedFrom = audience; audience = found[0].dataset.role; }
+  return hit;
+}
 function filterApps() {
+  const byNumber = numberMatch();
   if (category !== 'all' && !filterButtons().some(button => button.dataset.filter === category)) category = 'all';
   const words = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  const inScope = card => card.dataset.role === audience && (audience === 'teacher' || subject === 'all' || card.dataset.domain === subject);
+  const inScope = card => card.dataset.role === audience;
   let count = 0;
   cards.forEach(card => {
     const content = `${card.textContent} ${card.dataset.search}`.toLocaleLowerCase();
-    const matches = inScope(card) && (category === 'all' || card.dataset.topic === category) && words.every(word => content.includes(word));
+    const matches = inScope(card) && (byNumber ? byNumber(card) : (category === 'all' || card.dataset.topic === category) && words.every(word => content.includes(word)));
     card.hidden = !matches;
     if(matches) count++;
   });
@@ -34,34 +45,24 @@ function filterApps() {
     const active = button.dataset.audience === audience;
     button.classList.toggle('active',active); button.setAttribute('aria-pressed',String(active));
   });
-  subjectButtons.forEach(button => {
-    const active = button.dataset.subject === subject;
-    button.classList.toggle('active',active); button.setAttribute('aria-pressed',String(active));
-  });
   filterButtons().forEach(button => {
     const topic = button.dataset.filter;
     button.hidden = topic !== 'all' && !cards.some(card => inScope(card) && card.dataset.topic === topic);
     const active = topic === category;
     button.classList.toggle('active',active); button.setAttribute('aria-pressed',String(active));
   });
-  document.getElementById('subject-bar').hidden = audience === 'teacher';
-  document.getElementById('result-count').textContent = `${audience === 'student' ? '학생용' : '교사용'} · ${domainNames[subject]} · ${count}개 앱`;
+  document.getElementById('result-count').textContent = `${audience === 'student' ? '학생용' : '교사용'} 앱 ${count}개`;
   document.getElementById('scope-note').textContent = audience === 'teacher' ? '관리 기능은 각 앱에서 교사 인증 후 이용해요.' : '로그인은 각 앱에서도 할 수 있어요.';
   document.getElementById('empty-state').hidden = count !== 0;
   document.getElementById('reset-search').textContent = audience === 'student' ? '학생용 전체 앱 보기' : '교사용 전체 앱 보기';
 }
 audienceButtons.forEach(button => button.addEventListener('click',()=>{
-  if(audience === 'student') lastStudentSubject = subject;
-  audience = button.dataset.audience;
-  subject = audience === 'teacher' ? 'teacher' : lastStudentSubject;
+  audience = button.dataset.audience; switchedFrom = '';
   category = 'all'; filterApps();
-}));
-subjectButtons.forEach(button => button.addEventListener('click',()=>{
-  subject = button.dataset.subject; category = 'all'; filterApps();
 }));
 document.querySelector('.filter-bar').addEventListener('click',event=>{const button = event.target.closest('[data-filter]'); if(!button) return; category = button.dataset.filter; filterApps();});
 document.querySelectorAll('[data-jump-topic]').forEach(button => button.addEventListener('click',()=>{
-  audience = 'student'; subject = 'english'; category = button.dataset.jumpTopic; search.value = ''; filterApps();
+  audience = 'student'; category = button.dataset.jumpTopic; search.value = ''; filterApps();
   document.getElementById('explore').scrollIntoView({block:'start',behavior:'instant'});
   const filter = filterButtons().find(button => button.dataset.filter === category);
   if (!filter) return;
@@ -70,8 +71,29 @@ document.querySelectorAll('[data-jump-topic]').forEach(button => button.addEvent
 }));
 search.addEventListener('input',filterApps);
 document.getElementById('reset-search').addEventListener('click',()=>{
-  search.value = ''; category = 'all'; subject = audience === 'teacher' ? 'teacher' : 'all'; filterApps(); search.focus();
+  search.value = ''; category = 'all'; filterApps(); search.focus();
 });
+// 앱이 하나만 남았을 때 Enter를 누르면 바로 열어요
+search.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || event.isComposing || !search.value.trim()) return;
+  const shown = cards.filter(card => !card.hidden);
+  if (shown.length === 1) shown[0].querySelector('h5 a').click();
+});
+// 간단히 / 자세히 보기 (이 기기에 기억해요)
+const viewKey = 'mv_view_v1';
+const viewButtons = [...document.querySelectorAll('[data-view]')];
+function setView(view) {
+  document.getElementById('app-sections').classList.toggle('compact', view !== 'detail');
+  viewButtons.forEach(button => {
+    const active = button.dataset.view === view;
+    button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active));
+  });
+}
+viewButtons.forEach(button => button.addEventListener('click', () => {
+  setView(button.dataset.view);
+  try { localStorage.setItem(viewKey, button.dataset.view); } catch (_) {}
+}));
+try { if (localStorage.getItem(viewKey) === 'detail') setView('detail'); } catch (_) {}
 window.mvFilterApps = filterApps;
 filterApps();
 

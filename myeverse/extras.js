@@ -50,6 +50,12 @@
         image.width = image.height = 30;
         chip.prepend(image);
       }
+      if (card.dataset.no) {
+        const no = document.createElement('b');
+        no.className = 'app-chip-no';
+        no.textContent = card.dataset.no;
+        chip.prepend(no);
+      }
       if (card.dataset.role === 'teacher') {
         const role = document.createElement('span');
         role.className = 'app-chip-role';

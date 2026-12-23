@@ -13,10 +13,10 @@
 <link rel="apple-touch-icon" href="./icon-180.png">
 <meta name="apple-mobile-web-app-title" content="MYeVerse">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="stylesheet" href="../assets/themes/mv-theme.css?v=2"><link rel="stylesheet" href="./styles.css?v=10">
-<script defer src="./layout.js?v=1"></script>
-<script defer src="./app.js?v=7"></script>
-<script defer src="./extras.js?v=2"></script>
+<link rel="stylesheet" href="../assets/themes/mv-theme.css?v=2"><link rel="stylesheet" href="./styles.css?v=11">
+<script defer src="./layout.js?v=2"></script>
+<script defer src="./app.js?v=8"></script>
+<script defer src="./extras.js?v=3"></script>
 <script defer src="./stats.js?v=12"></script>
 <script defer src="../today/widget.js?v=2"></script><script defer src="../assets/themes/mv-theme.js?v=2"></script>
 </head>
@@ -122,403 +122,416 @@
     </section>
   </div>
   <section class="explore wrap" id="explore" aria-labelledby="explore-title">
- <div class="section-heading"><h2 id="explore-title"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7Z"/><path d="m10 10 4 4"/></svg>앱 둘러보기</h2><button type="button" class="theme-button" data-mvtheme aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c2 0 2.4-1.3 1.7-2.5-.8-1.5 0-2.800 1.7-2.800H18a3 3 0 0 0 3-3.200C20.7 7 16.900 3 12 3Z"/><path d="M7.5 12h.1M9.5 7.800h.1m4.900 0h.1m2.900 3.7h.1"/></svg><span>앱 테마</span><b data-mvt-now></b></button><label class="search-box"><span class="sr-only">선택한 영역에서 앱 검색</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="app-search" type="search" placeholder="선택한 영역에서 앱 검색" autocomplete="off"></label></div>
+ <div class="section-heading"><h2 id="explore-title"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7Z"/><path d="m10 10 4 4"/></svg>앱 둘러보기</h2><button type="button" class="theme-button" data-mvtheme aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c2 0 2.4-1.3 1.7-2.5-.8-1.5 0-2.800 1.7-2.800H18a3 3 0 0 0 3-3.200C20.7 7 16.900 3 12 3Z"/><path d="M7.5 12h.1M9.5 7.800h.1m4.900 0h.1m2.900 3.7h.1"/></svg><span>앱 테마</span><b data-mvt-now></b></button><label class="search-box"><span class="sr-only">번호나 이름으로 앱 찾기</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="app-search" type="search" placeholder="번호나 이름 (예: 22, 단어)" enterkeyhint="go" autocomplete="off"></label></div>
  <div class="discovery-controls"><div class="discovery-scroll">
  <div class="audience-switch" role="group" aria-label="이용 대상 선택"><button type="button" data-audience="student" class="audience-button active" aria-pressed="true"><strong>학생용</strong><span>배우고 · 연습하고 · 도전하기</span></button><button type="button" data-audience="teacher" class="audience-button" aria-pressed="false"><strong>교사용</strong><span>수업 준비 · 과제 · 학급 관리</span></button></div>
- <div class="subject-bar" id="subject-bar" role="group" aria-label="학습 영역 선택"><button type="button" data-subject="english" class="subject-button" aria-pressed="false">영어 학습</button><button type="button" data-subject="subjects" class="subject-button" aria-pressed="false">다른 교과</button><button type="button" data-subject="knowledge" class="subject-button" aria-pressed="false">상식·퀴즈</button><button type="button" data-subject="all" class="subject-button active" aria-pressed="true">학생용 전체</button></div>
- <div class="filter-bar" role="group" aria-label="세부 분야 선택"><button type="button" class="filter active" data-filter="all" aria-pressed="true">전체 분야</button><button type="button" class="filter topic-filter" data-filter="reading" aria-pressed="false">읽기</button>
-<button type="button" class="filter topic-filter" data-filter="vocabulary" aria-pressed="false">어휘 공부</button>
-<button type="button" class="filter topic-filter" data-filter="grammar" aria-pressed="false">문법</button>
-<button type="button" class="filter topic-filter" data-filter="expression" aria-pressed="false">말하기·쓰기</button>
-<button type="button" class="filter topic-filter" data-filter="games" aria-pressed="false">영어 게임</button>
-<button type="button" class="filter topic-filter" data-filter="leveltest" aria-pressed="false">레벨 테스트</button>
-<button type="button" class="filter topic-filter" data-filter="progress" aria-pressed="false">학습 기록</button>
-<button type="button" class="filter topic-filter" data-filter="history" aria-pressed="false" hidden>역사</button>
-<button type="button" class="filter topic-filter" data-filter="literature" aria-pressed="false" hidden>국어·문학</button>
-<button type="button" class="filter topic-filter" data-filter="license" aria-pressed="false" hidden>자격증</button>
-<button type="button" class="filter topic-filter" data-filter="quiz" aria-pressed="false" hidden>상식 퀴즈</button>
-<button type="button" class="filter topic-filter" data-filter="participate" aria-pressed="false" hidden>수업 퀴즈 참여</button>
-<button type="button" class="filter topic-filter" data-filter="classevent" aria-pressed="false" hidden>학급 행사</button>
-<button type="button" class="filter topic-filter" data-filter="lessons" aria-pressed="false" hidden>영어 수업·과제</button>
-<button type="button" class="filter topic-filter" data-filter="hosting" aria-pressed="false" hidden>퀴즈·수업 진행</button>
-<button type="button" class="filter topic-filter" data-filter="management" aria-pressed="false" hidden>학습·학급 관리</button></div></div></div>
- <div class="results-meta"><p id="result-count" role="status" aria-live="polite">학생용 · 전체 영역 · 19개 앱</p><p id="scope-note">로그인은 각 앱에서도 할 수 있어요.</p></div>
- <div id="app-sections"><section class="domain-section" data-domain-section="english" data-role="student" aria-labelledby="domain-english">
- <div class="domain-heading"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="#fff" d="M3 5q5-1 9 2 4-3 9-2v14q-5-1-9 2-4-3-9-2Z"/><path d="M12 7v14M6 9l3 .5M6 12l3 .5M18 9l-3 .5M18 12l-3 .5"/></svg><div><span class="domain-eyebrow">English</span><h3 id="domain-english">영어 학습</h3></div><p>읽기부터 어휘 공부, 표현과 게임까지. 하고 싶은 활동을 골라 보세요.</p></div>
- <section class="app-group" data-group="reading" aria-labelledby="group-english-reading"><div class="group-heading"><div><h4 id="group-english-reading">읽기 <span class="group-count">5</span></h4><p>책과 글을 읽으며 영어의 맥락을 만나요.</p></div></div><div class="app-grid"><article class="app-card" data-app="reading-passport" data-role="student" data-domain="english" data-topic="reading" data-search="영어 독해 문학 독서">
-  <div class="card-top"><img class="app-art" src="./assets/reading-passport.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">읽기</span></div>
+ <div class="filter-bar" role="group" aria-label="세부 분야 선택"><button type="button" class="filter active" data-filter="all" aria-pressed="true">전체</button>
+<button type="button" class="filter topic-filter" data-filter="start" aria-pressed="false"><span class="filter-band">1~9</span>매일·나</button>
+<button type="button" class="filter topic-filter" data-filter="reading" aria-pressed="false"><span class="filter-band">10</span>읽기·교과서</button>
+<button type="button" class="filter topic-filter" data-filter="words" aria-pressed="false"><span class="filter-band">20</span>단어·게임</button>
+<button type="button" class="filter topic-filter" data-filter="grammar" aria-pressed="false"><span class="filter-band">30</span>문법</button>
+<button type="button" class="filter topic-filter" data-filter="expression" aria-pressed="false"><span class="filter-band">40</span>말하기·쓰기</button>
+<button type="button" class="filter topic-filter" data-filter="leveltest" aria-pressed="false"><span class="filter-band">50</span>레벨·기초</button>
+<button type="button" class="filter topic-filter" data-filter="subjects" aria-pressed="false"><span class="filter-band">60</span>다른 교과</button>
+<button type="button" class="filter topic-filter" data-filter="quiz" aria-pressed="false"><span class="filter-band">70</span>퀴즈·퍼즐</button>
+<button type="button" class="filter topic-filter" data-filter="classlife" aria-pressed="false"><span class="filter-band">80</span>학급</button>
+<button type="button" class="filter topic-filter" data-filter="tools" aria-pressed="false" hidden><span class="filter-band">90</span>교사 도구</button>
+<button type="button" class="filter topic-filter" data-filter="lessons" aria-pressed="false" hidden><span class="filter-band">40</span>영어 수업·과제</button>
+<button type="button" class="filter topic-filter" data-filter="hosting" aria-pressed="false" hidden><span class="filter-band">70</span>퀴즈·수업 진행</button>
+<button type="button" class="filter topic-filter" data-filter="management" aria-pressed="false" hidden><span class="filter-band">80</span>학급 활동</button></div></div></div>
+ <div class="results-meta"><p id="result-count" role="status" aria-live="polite">학생용 · 전체 영역 · 19개 앱</p><p id="scope-note">로그인은 각 앱에서도 할 수 있어요.</p><div class="view-tools"><div class="view-switch" role="group" aria-label="보기 방식"><button type="button" data-view="compact" class="active" aria-pressed="true">간단히</button><button type="button" data-view="detail" aria-pressed="false">자세히</button></div><a href="./numbers.html">번호표</a></div></div>
+ <div id="app-sections" class="compact"><section class="domain-section" data-domain-section="english" data-role="student" aria-labelledby="domain-english">
+ <h3 class="sr-only" id="domain-english">영어 학습</h3>
+ <section class="app-group" data-group="start" data-topic="start" data-band="1~9" aria-labelledby="group-english-start"><div class="group-heading"><div><span class="group-band">1~9번</span><h4 id="group-english-start">매일·나 <span class="group-count">5</span></h4><p>매일 조금씩 공부하고, 나의 기록과 행성을 돌봐요.</p></div></div><div class="app-grid"><article class="app-card" data-app="daily" data-no="1" data-added="2026-12-23" data-role="student" data-domain="english" data-topic="start" data-search="영어 매일 공부 오늘의 공부 맞춤 수준 레벨 단어 읽기 연습 복습 출석 도장 별 보상 습관 MY Daily"><span class="app-no"><span class="sr-only">번호 </span>1</span>
+  <div class="card-top"><img class="app-art" src="./assets/daily.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">매일·나</span></div>
+  <h5><a href="https://tfellow.github.io/web/daily/">MY Daily</a></h5>
+  <p class="app-subtitle">매일 17분 나에게 맞는 영어</p><p class="app-description">내 레벨에 맞는 단어·읽기·연습을 매일 골라 줘요. 공부한 날에는 출석 도장이 찍히고, 별을 모아 배경을 받아요.</p>
+  <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/daily/guide.html">사용 안내</a></div>
+</article>
+<article class="app-card" data-app="today" data-no="2" data-added="2026-12-05" data-role="student" data-domain="english" data-topic="start" data-search="오늘의 영어 명언 속담 역사 오늘의 단어 관용어 날짜 퀴즈 학교 일정 MY Today"><span class="app-no"><span class="sr-only">번호 </span>2</span>
+  <div class="card-top"><img class="app-art" src="./assets/today.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">매일·나</span></div>
+  <h5><a href="https://tfellow.github.io/web/today/">MY Today</a></h5>
+  <p class="app-subtitle">오늘의 영어</p><p class="app-description">매일 쉬운 영어로 명언·속담·이날의 역사·오늘의 단어를 읽어요. 그날의 퀴즈도 풀어 봐요.</p>
+  <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/today/guide.html">사용 안내</a></div>
+</article>
+<article class="app-card" data-app="journey" data-no="3" data-role="student" data-domain="english" data-topic="start" data-search="영어 기록 성장 현황 여정"><span class="app-no"><span class="sr-only">번호 </span>3</span>
+  <div class="card-top"><img class="app-art" src="./assets/journey.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">매일·나</span></div>
+  <h5><a href="https://tfellow.github.io/web/me/">MY English Journey</a></h5>
+  <p class="app-subtitle">내 기록 · 나의 영어 여정</p><p class="app-description">지금까지 쌓은 내 학습 기록을 돌아봐요. MYeVerse의 모든 앱 기록을 한 화면에서 확인해요.</p>
+  <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
+</article>
+<article class="app-card" data-app="planet" data-no="4" data-added="2026-12-22" data-role="student" data-domain="english" data-topic="start" data-search="행성 나의 행성 캐릭터 아바타 꾸미기 옷 입히기 여자 남자 선생님 정장 넥타이 교복 모자 안경 별 planet avatar MY Planet"><span class="app-no"><span class="sr-only">번호 </span>4</span>
+  <div class="card-top"><img class="app-art" src="./assets/planet.jpg?v=2" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">매일·나</span></div>
+  <h5><a href="https://tfellow.github.io/web/planet/">MY Planet</a></h5>
+  <p class="app-subtitle">나의 행성 · 캐릭터 꾸미기</p><p class="app-description">여자·남자 캐릭터를 골라 교복, 정장, 모자, 안경 등으로 꾸며요. 꾸민 캐릭터는 내 계정에 저장돼요.</p>
+  <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/planet/guide.html">사용 안내</a></div>
+</article>
+<article class="app-card" data-app="type-finder" data-no="5" data-added="2026-12-08" data-role="student" data-domain="english" data-topic="start" data-search="성격유형 성격 검사 심리검사 MBTI 엠비티아이 16유형 외향 내향 감각 직관 사고 감정 판단 인식 자기이해 진로 personality type"><span class="app-no"><span class="sr-only">번호 </span>5</span>
+  <div class="card-top"><img class="app-art" src="./assets/type-finder.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">매일·나</span></div>
+  <h5><a href="https://tfellow.github.io/web/mbti/">MY Type Finder</a></h5>
+  <p class="app-subtitle">나의 성격유형 탐험</p><p class="app-description">학교생활 상황에서 더 편한 쪽을 골라 내 성격 유형을 알아봐요. 결과에 맞는 공부 팁도 확인해요.</p>
+  <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
+</article>
+</div></section>
+ <section class="app-group" data-group="reading" data-topic="reading" data-band="10" aria-labelledby="group-english-reading"><div class="group-heading"><div><span class="group-band">10번대</span><h4 id="group-english-reading">읽기·교과서 <span class="group-count">8</span></h4><p>책과 글, 교과서 본문을 읽어요.</p></div></div><div class="app-grid"><article class="app-card" data-app="reading-passport" data-no="11" data-role="student" data-domain="english" data-topic="reading" data-search="영어 독해 문학 독서"><span class="app-no"><span class="sr-only">번호 </span>11</span>
+  <div class="card-top"><img class="app-art" src="./assets/reading-passport.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">읽기·교과서</span></div>
   <h5><a href="https://tfellow.github.io/web/app/">MY Reading Passport</a></h5>
   <p class="app-subtitle">독서 여권</p><p class="app-description">내 수준에 맞는 세계문학을 골라 읽어요. 책마다 퀴즈를 풀면 메달을 모을 수 있어요.</p>
   <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/app/guide.html">사용 안내</a></div>
 </article>
-<article class="app-card" data-app="knowledge-passport" data-role="student" data-domain="english" data-topic="reading" data-search="영어 독해 지식 읽기">
-  <div class="card-top"><img class="app-art" src="./assets/knowledge-passport.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">읽기</span></div>
+<article class="app-card" data-app="knowledge-passport" data-no="12" data-role="student" data-domain="english" data-topic="reading" data-search="영어 독해 지식 읽기"><span class="app-no"><span class="sr-only">번호 </span>12</span>
+  <div class="card-top"><img class="app-art" src="./assets/knowledge-passport.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">읽기·교과서</span></div>
   <h5><a href="https://tfellow.github.io/web/reading2/app/">MY Knowledge Passport</a></h5>
   <p class="app-subtitle">지식 여권</p><p class="app-description">Pre-A1부터 B2까지 내 수준에 맞는 지식 글을 읽어요. 글마다 퀴즈를 풀어 읽은 내용을 확인해요.</p>
   <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
 </article>
-<article class="app-card" data-app="reading-metro" data-role="student" data-domain="english" data-topic="reading" data-search="영어 독해 교과서 읽기">
-  <div class="card-top"><img class="app-art" src="./assets/reading-metro.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">읽기</span></div>
+<article class="app-card" data-app="reading-metro" data-no="13" data-role="student" data-domain="english" data-topic="reading" data-search="영어 독해 교과서 읽기"><span class="app-no"><span class="sr-only">번호 </span>13</span>
+  <div class="card-top"><img class="app-art" src="./assets/reading-metro.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">읽기·교과서</span></div>
   <h5><a href="https://tfellow.github.io/web/metro/">MY Reading Metro</a></h5>
   <p class="app-subtitle">교과서 메트로</p><p class="app-description">중1·2와 공통영어 1·2 교과서 본문을 읽어요. 지하철 노선을 따라가듯 한 역씩 읽어 나가요.</p>
   <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
 </article>
-<article class="app-card" data-app="lessonlab" data-added="2026-12-08" data-role="student" data-domain="english" data-topic="reading" data-search="영어 교과서 단원 워크시트 워크북 YBM 중1 중2 단어 듣기 받아쓰기 문법 읽기 본문 내신 MY Lesson Lab">
+<article class="app-card" data-app="lessonlab" data-no="14" data-added="2026-12-08" data-role="student" data-domain="english" data-topic="reading" data-search="영어 교과서 단원 워크시트 워크북 YBM 중1 중2 단어 듣기 받아쓰기 문법 읽기 본문 내신 MY Lesson Lab"><span class="app-no"><span class="sr-only">번호 </span>14</span>
   <div class="card-top"><img class="app-art" src="./assets/textbook.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">교과서</span></div>
   <h5><a href="https://tfellow.github.io/web/lessonlab/">MY Lesson Lab</a></h5>
   <p class="app-subtitle">교과서 단원 워크북</p><p class="app-description">YBM 중1·2 단원 문제를 보충·기본·심화로 골라 눌러서 풀어요. 채점하면 정답과 해설을 바로 확인해요.</p>
   <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/lessonlab/guide.html">사용 안내</a></div>
 </article>
-<article class="app-card" data-app="lesson-escape" data-added="2026-12-10" data-role="student" data-domain="english" data-topic="reading" data-search="영어 교과서 방탈출 탈출 게임 단원 본문 대화 In Context 주제 요지 세부 내용 지시어 추론 어휘 듣기 문법 독해 YBM 중1 중2 MY Lesson Escape">
+<article class="app-card" data-app="lesson-escape" data-no="15" data-added="2026-12-10" data-role="student" data-domain="english" data-topic="reading" data-search="영어 교과서 방탈출 탈출 게임 단원 본문 대화 In Context 주제 요지 세부 내용 지시어 추론 어휘 듣기 문법 독해 YBM 중1 중2 MY Lesson Escape"><span class="app-no"><span class="sr-only">번호 </span>15</span>
   <div class="card-top"><img class="app-art" src="./assets/lesson-escape.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">교과서</span></div>
   <h5><a href="https://tfellow.github.io/web/escape/">MY Lesson Escape</a></h5>
   <p class="app-subtitle">교과서 방탈출</p><p class="app-description">교과서 단원의 본문·대화·어휘·듣기·문법·독해 방을 차례로 열고 탈출해요. 쉬움·보통·어려움 세 단계로 도전해요.</p>
   <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/escape/guide.html">사용 안내</a></div>
 </article>
-<article class="app-card" data-app="today" data-added="2026-12-05" data-role="student" data-domain="english" data-topic="reading" data-search="오늘의 영어 명언 속담 역사 오늘의 단어 관용어 날짜 퀴즈 학교 일정 MY Today">
-  <div class="card-top"><img class="app-art" src="./assets/today.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">읽기</span></div>
-  <h5><a href="https://tfellow.github.io/web/today/">MY Today</a></h5>
-  <p class="app-subtitle">오늘의 영어</p><p class="app-description">매일 쉬운 영어로 명언·속담·이날의 역사·오늘의 단어를 읽어요. 그날의 퀴즈도 풀어 봐요.</p>
-  <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/today/guide.html">사용 안내</a></div>
-</article></div></section>
-<section class="app-group" data-group="reading-books" aria-labelledby="group-english-reading-books"><div class="group-heading"><div><h4 id="group-english-reading-books">읽기 교재 <span class="group-count">3</span></h4><p>MY Reading Passport 교재를 전자책으로 넘겨 보며 읽어요. 수준별로 명작 8편씩 담았어요.</p></div></div><div class="app-grid"><article class="app-card" data-app="passport-book-a1" data-role="student" data-domain="english" data-topic="reading" data-search="영어 읽기 교재 전자책 독서 여권 세계문학 MY Reading Passport A1 Happy Prince Ugly Duckling Cinderella 흥부와 놀부">
-  <div class="card-top"><img class="app-art" src="./assets/book-a1.gif" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">읽기 교재 · A1</span></div>
+<article class="app-card" data-app="passport-book-a1" data-role="student" data-domain="english" data-topic="reading" data-search="영어 읽기 교재 전자책 독서 여권 세계문학 MY Reading Passport A1 Happy Prince Ugly Duckling Cinderella 흥부와 놀부">
+  <div class="card-top"><img class="app-art" src="./assets/book-a1.gif" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">읽기·교과서 · A1</span></div>
   <h5><a href="https://online.fliphtml5.com/cspyc/ftmn/" target="_blank" rel="noopener noreferrer">MY Reading Passport A1<span class="sr-only"> (새 탭)</span></a></h5>
   <p class="app-subtitle">독서 여권 교재 · 입문</p><p class="app-description">전자책을 넘기며 행복한 왕자 같은 이야기를 쉬운 영어로 읽어요. 단어와 내용 이해 활동을 하고 짧게 써 봐요.</p>
   <div class="card-bottom"><span>전자책 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
 </article>
 <article class="app-card" data-app="passport-book-a2" data-role="student" data-domain="english" data-topic="reading" data-search="영어 읽기 교재 전자책 독서 여권 세계문학 MY Reading Passport A2 Secret Garden Anne Heidi Tom Sawyer 춘향전">
-  <div class="card-top"><img class="app-art" src="./assets/book-a2.gif" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">읽기 교재 · A2</span></div>
+  <div class="card-top"><img class="app-art" src="./assets/book-a2.gif" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">읽기·교과서 · A2</span></div>
   <h5><a href="https://online.fliphtml5.com/cspyc/MY_Reading_Passport_A2_Complete/" target="_blank" rel="noopener noreferrer">MY Reading Passport A2<span class="sr-only"> (새 탭)</span></a></h5>
   <p class="app-subtitle">독서 여권 교재 · 기초</p><p class="app-description">전자책을 넘기며 비밀의 화원 같은 명작을 읽어요. 인물과 사건을 정리하고 내 생각을 영어로 써요.</p>
   <div class="card-bottom"><span>전자책 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
 </article>
 <article class="app-card" data-app="passport-book-b1" data-role="student" data-domain="english" data-topic="reading" data-search="영어 읽기 교재 전자책 독서 여권 세계문학 MY Reading Passport B1 Retrieved Reformation Call of the Wild Black Beauty Time Machine 메밀꽃 필 무렵">
-  <div class="card-top"><img class="app-art" src="./assets/book-b1.gif" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">읽기 교재 · B1</span></div>
+  <div class="card-top"><img class="app-art" src="./assets/book-b1.gif" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">읽기·교과서 · B1</span></div>
   <h5><a href="https://online.fliphtml5.com/cspyc/edcf/" target="_blank" rel="noopener noreferrer">MY Reading Passport B1<span class="sr-only"> (새 탭)</span></a></h5>
   <p class="app-subtitle">독서 여권 교재 · 중급</p><p class="app-description">셜록 홈스 이야기와 메밀꽃 필 무렵 등을 전자책으로 읽어요. 글에서 근거를 찾고 인물의 관점에서 써 봐요.</p>
   <div class="card-bottom"><span>전자책 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
-</article></div></section>
-<section class="app-group" data-group="vocabulary" aria-labelledby="group-english-vocabulary"><div class="group-heading"><div><h4 id="group-english-vocabulary">어휘 공부 <span class="group-count">1</span></h4><p>뜻을 익히고, 기억하고, 다시 복습해요.</p></div><button type="button" class="related-link" data-jump-topic="games">어휘 게임도 함께 보기</button></div><div class="app-grid"><article class="app-card" data-app="word-forest" data-role="student" data-domain="english" data-topic="vocabulary" data-search="영어 어휘 단어 공부 암기 복습">
-  <div class="card-top"><img class="app-art" src="./assets/word-forest.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">어휘 공부</span></div>
+</article>
+</div></section>
+ <section class="app-group" data-group="words" data-topic="words" data-band="20" aria-labelledby="group-english-words"><div class="group-heading"><div><span class="group-band">20번대</span><h4 id="group-english-words">단어·게임 <span class="group-count">4</span></h4><p>단어와 문장을 외우고 게임으로 연습해요.</p></div></div><div class="app-grid"><article class="app-card" data-app="word-forest" data-no="21" data-role="student" data-domain="english" data-topic="words" data-search="영어 어휘 단어 공부 암기 복습"><span class="app-no"><span class="sr-only">번호 </span>21</span>
+  <div class="card-top"><img class="app-art" src="./assets/word-forest.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">단어·게임</span></div>
   <h5><a href="https://tfellow.github.io/web/danuhsup/">MY Word Forest</a></h5>
   <p class="app-subtitle">차곡차곡 어휘 공부</p><p class="app-description">교과서 단어를 익히고 단원별 테스트로 확인해요. 인터넷이 연결되지 않아도 공부할 수 있어요.</p>
   <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
-</article></div></section>
-<section class="app-group" data-group="grammar" aria-labelledby="group-english-grammar"><div class="group-heading"><div><h4 id="group-english-grammar">문법 <span class="group-count">3</span></h4><p>문장이 만들어지는 규칙을 차근차근 익혀요.</p></div></div><div class="app-grid"><article class="app-card" data-app="grammar" data-role="student" data-domain="english" data-topic="grammar" data-search="영어 문법 공부 연습">
+</article>
+<article class="app-card" data-app="word-arcade" data-no="22" data-role="student" data-domain="english" data-topic="words" data-search="영어 어휘 단어 문장 듣기 게임 복습 랭킹 Word Rush English Arcade 워드 러시 잉글리시 아케이드 영어 놀이터"><span class="app-no"><span class="sr-only">번호 </span>22</span>
+  <div class="card-top"><img class="app-art" src="./assets/word-arcade.jpg?v=2" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">단어·게임</span></div>
+  <h5><a href="https://tfellow.github.io/web/wordarcade/">MY Word Arcade</a></h5>
+  <p class="app-subtitle">교과서 단어 게임</p><p class="app-description">단어·문장·퍼즐 게임 16종으로 교과서 단어를 익혀요. 틀린 단어는 오답 노트에서 다시 연습하고, 랭킹에도 도전해요.</p>
+  <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
+</article>
+<article class="app-card" data-app="word-quest" data-no="23" data-added="2026-12-13" data-role="student" data-domain="english" data-topic="words" data-search="영어 어휘 단어 게임 퀘스트 단계 도전 철자 워드서치 빈칸 오늘의 단어"><span class="app-no"><span class="sr-only">번호 </span>23</span>
+  <div class="card-top"><img class="app-art" src="./assets/word-quest.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">단어·게임</span></div>
+  <h5><a href="https://tfellow.github.io/web/wordquest/">MY Word Quest</a></h5>
+  <p class="app-subtitle">단계별 단어 퀘스트</p><p class="app-description">쉬운 단어부터 어려운 단어까지 월드를 하나씩 열어요. 힌트 없이 맞힐수록, 어려운 게임일수록 점수가 커져요.</p>
+  <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/wordquest/guide.html">사용 안내</a></div>
+</article>
+<article class="app-card" data-app="sentence-gym" data-no="24" data-role="student" data-domain="english" data-topic="words" data-search="영어 문장 게임 어순 배열 Sentence Gym 문장 체육관 오답 노트"><span class="app-no"><span class="sr-only">번호 </span>24</span>
+  <div class="card-top"><img class="app-art" src="./assets/sentence-gym.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">단어·게임</span></div>
+  <h5><a href="https://tfellow.github.io/web/sentence/">MY Sentence Gym</a></h5>
+  <p class="app-subtitle">교과서 문장 체육관</p><p class="app-description">교과서 본문·대화문·문법 예문으로 문장 게임 9종을 즐겨요. 틀린 문장은 오답 노트에서 다시 연습해요.</p>
+  <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
+</article>
+</div></section>
+ <section class="app-group" data-group="grammar" data-topic="grammar" data-band="30" aria-labelledby="group-english-grammar"><div class="group-heading"><div><span class="group-band">30번대</span><h4 id="group-english-grammar">문법 <span class="group-count">3</span></h4><p>문장이 만들어지는 규칙을 차근차근 익혀요.</p></div></div><div class="app-grid"><article class="app-card" data-app="grammar" data-no="31" data-role="student" data-domain="english" data-topic="grammar" data-search="영어 문법 공부 연습"><span class="app-no"><span class="sr-only">번호 </span>31</span>
   <div class="card-top"><img class="app-art" src="./assets/grammar.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">문법</span></div>
   <h5><a href="https://tfellow.github.io/web/grammar/">MY Grammar</a></h5>
   <p class="app-subtitle">문법 학습실</p><p class="app-description">문법 18단원을 하나씩 익히고 반복해서 연습해요. 배운 문법으로 Grammar Queen에 도전해요.</p>
   <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
-</article><article class="app-card" data-app="xray" data-added="2026-12-06" data-role="student" data-domain="english" data-topic="grammar" data-search="품사 문장성분 문장 형식 5형식 구 절 명사절 형용사절 관계대명사 부사절 분사구문 문장 구조 문법">
-  <div class="card-top"><img class="app-art" src="./assets/grammar.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">문법</span></div>
-  <h5><a href="https://tfellow.github.io/web/xray/">MY Sentence X-ray</a></h5>
-  <p class="app-subtitle">품사·문장성분·절</p><p class="app-description">색 블록으로 나뉜 문장을 보며 품사와 5형식, 구와 절을 익혀요. 꼬리표 붙이기와 괄호 치기 게임으로 연습해요.</p>
-  <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
-</article><article class="app-card" data-app="grammar2" data-added="2026-12-07" data-role="student" data-domain="english" data-topic="grammar" data-search="영어 문법 중학 고등 내신 수능 어법 서술형 시제 to부정사 동명사 분사 수동태 관계사 가정법 문법 레벨 테스트 MY Grammar 2.0">
+</article>
+<article class="app-card" data-app="grammar2" data-no="32" data-added="2026-12-07" data-role="student" data-domain="english" data-topic="grammar" data-search="영어 문법 중학 고등 내신 수능 어법 서술형 시제 to부정사 동명사 분사 수동태 관계사 가정법 문법 레벨 테스트 MY Grammar 2.0"><span class="app-no"><span class="sr-only">번호 </span>32</span>
   <div class="card-top"><img class="app-art" src="./assets/grammar.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">문법</span></div>
   <h5><a href="https://tfellow.github.io/web/grammar2/">MY Grammar 2.0</a></h5>
   <p class="app-subtitle">중고등 문법의 집</p><p class="app-description">설명과 3단계 문제로 중1부터 고등학교까지 문법을 익혀요. 주제별 문법 집에서 학년에 맞는 층으로 올라가요.</p>
   <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
-</article></div></section>
-<section class="app-group" data-group="expression" aria-labelledby="group-english-expression"><div class="group-heading"><div><h4 id="group-english-expression">말하기·쓰기 <span class="group-count">4</span></h4><p>듣고 말하고 쓰며 내 생각을 표현해요.</p></div></div><div class="app-grid"><article class="app-card" data-app="speaking" data-role="student" data-domain="english" data-topic="expression" data-search="영어 듣기 말하기 발음 대화">
+</article>
+<article class="app-card" data-app="xray" data-no="33" data-added="2026-12-06" data-role="student" data-domain="english" data-topic="grammar" data-search="품사 문장성분 문장 형식 5형식 구 절 명사절 형용사절 관계대명사 부사절 분사구문 문장 구조 문법"><span class="app-no"><span class="sr-only">번호 </span>33</span>
+  <div class="card-top"><img class="app-art" src="./assets/grammar.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">문법</span></div>
+  <h5><a href="https://tfellow.github.io/web/xray/">MY Sentence X-ray</a></h5>
+  <p class="app-subtitle">품사·문장성분·절</p><p class="app-description">색 블록으로 나뉜 문장을 보며 품사와 5형식, 구와 절을 익혀요. 꼬리표 붙이기와 괄호 치기 게임으로 연습해요.</p>
+  <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
+</article>
+</div></section>
+ <section class="app-group" data-group="expression" data-topic="expression" data-band="40" aria-labelledby="group-english-expression"><div class="group-heading"><div><span class="group-band">40번대</span><h4 id="group-english-expression">말하기·쓰기 <span class="group-count">5</span></h4><p>듣고 말하고 쓰며 내 생각을 표현해요.</p></div></div><div class="app-grid"><article class="app-card" data-app="speaking" data-no="41" data-role="student" data-domain="english" data-topic="expression" data-search="영어 듣기 말하기 발음 대화"><span class="app-no"><span class="sr-only">번호 </span>41</span>
   <div class="card-top"><img class="app-art" src="./assets/speaking.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">말하기·쓰기</span></div>
   <h5><a href="https://tfellow.github.io/web/speaking/">MY Speaking</a></h5>
   <p class="app-subtitle">말하기 연습</p><p class="app-description">교과서 대화문을 듣고 소리 내어 따라 말해요. 음성 인식으로 내가 말한 내용을 확인해요.</p>
   <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
 </article>
-<article class="app-card" data-app="writing" data-role="student" data-domain="english" data-topic="expression" data-search="영어 쓰기 영작문 과제 피드백">
+<article class="app-card" data-app="writing" data-no="42" data-role="student" data-domain="english" data-topic="expression" data-search="영어 쓰기 영작문 과제 피드백"><span class="app-no"><span class="sr-only">번호 </span>42</span>
   <div class="card-top"><img class="app-art" src="./assets/writing.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">말하기·쓰기</span></div>
   <h5><a href="https://tfellow.github.io/web/writing1/">MY Writing Tutor</a></h5>
   <p class="app-subtitle">영작문과 피드백</p><p class="app-description">한국어 제시문을 보고 영어 문장을 써 봐요. Gemini가 내 답안을 채점하고 피드백을 줘요.</p>
   <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
 </article>
-<article class="app-card" data-app="pattern" data-added="2026-12-09" data-role="student" data-domain="english" data-topic="expression" data-search="영어 쓰기 영작 작문 문장 틀 패턴 구문 의사소통 표현 배열 빈칸 한영 조건 영작 서술형 AI 첨삭 YBM 교과서 MY Pattern Writing">
+<article class="app-card" data-app="pattern" data-no="43" data-added="2026-12-09" data-role="student" data-domain="english" data-topic="expression" data-search="영어 쓰기 영작 작문 문장 틀 패턴 구문 의사소통 표현 배열 빈칸 한영 조건 영작 서술형 AI 첨삭 YBM 교과서 MY Pattern Writing"><span class="app-no"><span class="sr-only">번호 </span>43</span>
   <div class="card-top"><img class="app-art" src="./assets/pattern-writing.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">말하기·쓰기</span></div>
   <h5><a href="https://tfellow.github.io/web/pattern/">MY Pattern Writing</a></h5>
   <p class="app-subtitle">패턴 작문</p><p class="app-description">교과서에 자주 나오는 문장 틀을 예문으로 익혀요. 배열·빈칸·한→영·조건 영작 4단계로 쓰고 AI 첨삭을 받아요.</p>
   <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/pattern/guide.html">사용 안내</a></div>
 </article>
-<article class="app-card" data-app="cinquain" data-added="2026-12-22" data-role="student" data-domain="english" data-topic="expression" data-search="영어 시 영시 쓰기 다섯 줄 오행시 5행시 전시 전시회 미술관 시집 음절 낱말 poem poetry cinquain MY Cinquain">
+<article class="app-card" data-app="cinquain" data-no="44" data-added="2026-12-22" data-role="student" data-domain="english" data-topic="expression" data-search="영어 시 영시 쓰기 다섯 줄 오행시 5행시 전시 전시회 미술관 시집 음절 낱말 poem poetry cinquain MY Cinquain"><span class="app-no"><span class="sr-only">번호 </span>44</span>
   <div class="card-top"><img class="app-art" src="./assets/cinquain.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">말하기·쓰기</span></div>
   <h5><a href="https://tfellow.github.io/web/cinquain/">MY Cinquain</a></h5>
   <p class="app-subtitle">다섯 줄 영시 전시관</p><p class="app-description">낱말 상자의 도움을 받아 다섯 줄 영시를 써요. 그림과 액자로 꾸며 전시회에 걸고, 친구들의 시도 감상해요.</p>
   <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/cinquain/guide.html">사용 안내</a></div>
 </article>
-<article class="app-card" data-app="cloze" data-role="student" data-domain="english" data-topic="expression" data-search="영어 쓰기 읽기 빈칸 과제 코드 참여">
+<article class="app-card" data-app="cloze" data-no="45" data-role="student" data-domain="english" data-topic="expression" data-search="영어 쓰기 읽기 빈칸 과제 코드 참여"><span class="app-no"><span class="sr-only">번호 </span>45</span>
   <div class="card-top"><img class="app-art" src="./assets/cloze.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">말하기·쓰기</span></div>
   <h5><a href="https://tfellow.github.io/web/cloze/">MY Cloze</a></h5>
   <p class="app-subtitle">빈칸·문장 순서 활동</p><p class="app-description">빈칸을 채우거나 문장 순서를 맞추는 문제를 풀어요. 받은 6자리 코드를 입력하면 시작할 수 있어요.</p>
   <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
-</article></div></section>
-<section class="app-group" data-group="games" aria-labelledby="group-english-games"><div class="group-heading"><div><h4 id="group-english-games">영어 게임 <span class="group-count">3</span></h4><p>익힌 어휘와 문장을 게임으로 다시 연습해요.</p></div><button type="button" class="related-link" data-jump-topic="vocabulary">어휘 공부부터 시작하기</button></div><div class="app-grid"><article class="app-card" data-app="word-arcade" data-role="student" data-domain="english" data-topic="games" data-search="영어 어휘 단어 문장 듣기 게임 복습 랭킹 Word Rush English Arcade 워드 러시 잉글리시 아케이드 영어 놀이터">
-  <div class="card-top"><img class="app-art" src="./assets/word-arcade.jpg?v=2" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">영어 게임</span></div>
-  <h5><a href="https://tfellow.github.io/web/wordarcade/">MY Word Arcade</a></h5>
-  <p class="app-subtitle">교과서 단어 게임</p><p class="app-description">단어·문장·퍼즐 게임 16종으로 교과서 단어를 익혀요. 틀린 단어는 오답 노트에서 다시 연습하고, 랭킹에도 도전해요.</p>
-  <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
 </article>
-<article class="app-card" data-app="word-quest" data-added="2026-12-13" data-role="student" data-domain="english" data-topic="games" data-search="영어 어휘 단어 게임 퀘스트 단계 도전 철자 워드서치 빈칸 오늘의 단어">
-  <div class="card-top"><img class="app-art" src="./assets/word-quest.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">영어 게임</span></div>
-  <h5><a href="https://tfellow.github.io/web/wordquest/">MY Word Quest</a></h5>
-  <p class="app-subtitle">단계별 단어 퀘스트</p><p class="app-description">쉬운 단어부터 어려운 단어까지 월드를 하나씩 열어요. 힌트 없이 맞힐수록, 어려운 게임일수록 점수가 커져요.</p>
-  <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/wordquest/guide.html">사용 안내</a></div>
-</article>
-<article class="app-card" data-app="sentence-gym" data-role="student" data-domain="english" data-topic="games" data-search="영어 문장 게임 어순 배열 Sentence Gym 문장 체육관 오답 노트">
-  <div class="card-top"><img class="app-art" src="./assets/sentence-gym.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">영어 게임</span></div>
-  <h5><a href="https://tfellow.github.io/web/sentence/">MY Sentence Gym</a></h5>
-  <p class="app-subtitle">교과서 문장 체육관</p><p class="app-description">교과서 본문·대화문·문법 예문으로 문장 게임 9종을 즐겨요. 틀린 문장은 오답 노트에서 다시 연습해요.</p>
-  <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
-</article></div></section>
-<section class="app-group" data-group="leveltest" aria-labelledby="group-english-leveltest"><div class="group-heading"><div><h4 id="group-english-leveltest">레벨 테스트 <span class="group-count">4</span></h4><p>읽기·어휘·문법·기초, 영역별로 지금 나의 출발점을 확인해요.</p></div></div><div class="app-grid"><article class="app-card" data-app="level-test" data-role="student" data-domain="english" data-topic="leveltest" data-search="영어 수준 레벨 테스트 평가">
-  <div class="card-top"><img class="app-art" src="./assets/level-test.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">레벨 테스트</span></div>
+</div></section>
+ <section class="app-group" data-group="leveltest" data-topic="leveltest" data-band="50" aria-labelledby="group-english-leveltest"><div class="group-heading"><div><span class="group-band">50번대</span><h4 id="group-english-leveltest">레벨·기초 <span class="group-count">6</span></h4><p>나의 출발점을 확인하고 기초를 다져요.</p></div></div><div class="app-grid"><article class="app-card" data-app="level-test" data-no="51" data-role="student" data-domain="english" data-topic="leveltest" data-search="영어 수준 레벨 테스트 평가"><span class="app-no"><span class="sr-only">번호 </span>51</span>
+  <div class="card-top"><img class="app-art" src="./assets/level-test.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">레벨·기초</span></div>
   <h5><a href="https://tfellow.github.io/web/level/">MY Level Test</a></h5>
   <p class="app-subtitle">영어 레벨 테스트</p><p class="app-description">약 13분 동안 답에 따라 난이도가 바뀌는 테스트로 CEFR·Lexile·AR 수준을 확인해요. 결과에 맞는 책 4권을 추천받아요.</p>
   <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
 </article>
-<article class="app-card" data-app="vocab-test" data-added="2026-12-14" data-role="student" data-domain="english" data-topic="leveltest" data-search="영어 어휘 단어 어휘량 레벨 테스트 진단 CEFR 교육과정 기본어휘 빈도">
-  <div class="card-top"><img class="app-art" src="./assets/vocab-test.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">레벨 테스트</span></div>
+<article class="app-card" data-app="vocab-test" data-no="52" data-added="2026-12-14" data-role="student" data-domain="english" data-topic="leveltest" data-search="영어 어휘 단어 어휘량 레벨 테스트 진단 CEFR 교육과정 기본어휘 빈도"><span class="app-no"><span class="sr-only">번호 </span>52</span>
+  <div class="card-top"><img class="app-art" src="./assets/vocab-test.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">레벨·기초</span></div>
   <h5><a href="https://tfellow.github.io/web/vocab/">MY Vocab Test</a></h5>
   <p class="app-subtitle">어휘 레벨 테스트</p><p class="app-description">약 12분 동안 답에 따라 난이도가 바뀌는 문제를 풀고 내가 아는 영어 단어 수를 알아봐요. CEFR과 교육과정 수준, 다시 볼 단어를 함께 보여 줘요.</p>
   <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/vocab/guide.html">사용 안내</a></div>
 </article>
-<article class="app-card" data-app="grammar-test" data-added="2026-12-14" data-role="student" data-domain="english" data-topic="leveltest" data-search="영어 문법 레벨 테스트 진단 어법 중학 고등 수능 시제 관계사 가정법 적응형 MY Grammar Test">
-  <div class="card-top"><img class="app-art" src="./assets/grammar.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">레벨 테스트</span></div>
+<article class="app-card" data-app="grammar-test" data-no="53" data-added="2026-12-14" data-role="student" data-domain="english" data-topic="leveltest" data-search="영어 문법 레벨 테스트 진단 어법 중학 고등 수능 시제 관계사 가정법 적응형 MY Grammar Test"><span class="app-no"><span class="sr-only">번호 </span>53</span>
+  <div class="card-top"><img class="app-art" src="./assets/grammar.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">레벨·기초</span></div>
   <h5><a href="https://tfellow.github.io/web/grammartest/">MY Grammar Test</a></h5>
   <p class="app-subtitle">문법 레벨 테스트</p><p class="app-description">15분 안팎 동안 답에 따라 난이도가 바뀌는 문제로 중1부터 고등까지 나의 문법 레벨을 알아봐요. 주제별 이해도와 먼저 복습할 단원을 알려 줘요.</p>
   <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/grammartest/guide.html">사용 안내</a></div>
 </article>
-<article class="app-card" data-app="basic-test" data-role="student" data-domain="english" data-topic="leveltest" data-search="기초 영어 레벨 테스트 알파벳 파닉스 사이트워드 진단">
-  <div class="card-top"><img class="app-art" src="./assets/level-test.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">레벨 테스트</span></div>
+<article class="app-card" data-app="basic-test" data-no="54" data-role="student" data-domain="english" data-topic="leveltest" data-search="기초 영어 레벨 테스트 알파벳 파닉스 사이트워드 진단"><span class="app-no"><span class="sr-only">번호 </span>54</span>
+  <div class="card-top"><img class="app-art" src="./assets/level-test.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">레벨·기초</span></div>
   <h5><a href="https://tfellow.github.io/web/basic/">MY Basic Test</a></h5>
   <p class="app-subtitle">기초 레벨 테스트</p><p class="app-description">알파벳부터 짧은 글 읽기까지 영어 기초 6개 영역을 점검해요. 결과에서 무엇부터 연습하면 좋을지 확인해요.</p>
   <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
-</article></div></section>
-<section class="app-group" data-group="progress" aria-labelledby="group-english-progress"><div class="group-heading"><div><h4 id="group-english-progress">학습 기록 <span class="group-count">6</span></h4><p>배움을 이어 가고, 쌓여 가는 기록을 돌아봐요.</p></div></div><div class="app-grid"><article class="app-card" data-app="daily" data-added="2026-12-23" data-role="student" data-domain="english" data-topic="progress" data-search="영어 매일 공부 오늘의 공부 맞춤 수준 레벨 단어 읽기 연습 복습 출석 도장 별 보상 습관 MY Daily">
-  <div class="card-top"><img class="app-art" src="./assets/daily.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">학습 기록</span></div>
-  <h5><a href="https://tfellow.github.io/web/daily/">MY Daily</a></h5>
-  <p class="app-subtitle">매일 17분 나에게 맞는 영어</p><p class="app-description">내 레벨에 맞는 단어·읽기·연습을 매일 골라 줘요. 공부한 날에는 출석 도장이 찍히고, 별을 모아 배경을 받아요.</p>
-  <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/daily/guide.html">사용 안내</a></div>
 </article>
-<article class="app-card" data-app="basic-steps" data-role="student" data-domain="english" data-topic="progress" data-search="기초 영어 단계 학습 알파벳 파닉스 어휘 문법 짧은 글 유닛 퀴즈">
-  <div class="card-top"><img class="app-art" src="./assets/grammar.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">학습 기록</span></div>
+<article class="app-card" data-app="basic-steps" data-no="55" data-role="student" data-domain="english" data-topic="leveltest" data-search="기초 영어 단계 학습 알파벳 파닉스 어휘 문법 짧은 글 유닛 퀴즈"><span class="app-no"><span class="sr-only">번호 </span>55</span>
+  <div class="card-top"><img class="app-art" src="./assets/grammar.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">레벨·기초</span></div>
   <h5><a href="https://tfellow.github.io/web/steps/">MY Basic Steps</a></h5>
   <p class="app-subtitle">기초 영어 단계 학습</p><p class="app-description">알파벳부터 단어·문장·문법·짧은 글 읽기까지 차근차근 공부해요. 기초 레벨 테스트 결과에 맞는 단원부터 시작해요.</p>
   <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
 </article>
-<article class="app-card" data-app="basic-boost" data-added="2026-12-06" data-role="student" data-domain="english" data-topic="progress" data-search="기초학력 다지기 1학년 2학년 3학년 진단 향상도 결과 추천 주제 의사소통 표현 문법 읽기 퀴즈 오답노트">
-  <div class="card-top"><img class="app-art" src="./assets/grammar.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">학습 기록</span></div>
+<article class="app-card" data-app="basic-boost" data-no="56" data-added="2026-12-06" data-role="student" data-domain="english" data-topic="leveltest" data-search="기초학력 다지기 1학년 2학년 3학년 진단 향상도 결과 추천 주제 의사소통 표현 문법 읽기 퀴즈 오답노트"><span class="app-no"><span class="sr-only">번호 </span>56</span>
+  <div class="card-top"><img class="app-art" src="./assets/grammar.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">레벨·기초</span></div>
   <h5><a href="https://tfellow.github.io/web/boost/">MY Basic Boost</a></h5>
   <p class="app-subtitle">기초학력 다지기</p><p class="app-description">중1~3 기초학력 진단에서 어려웠던 내용을 연습해요. 틀린 문항 번호를 입력하면 복습할 주제를 골라 줘요.</p>
   <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
 </article>
-<article class="app-card" data-app="type-finder" data-added="2026-12-08" data-role="student" data-domain="english" data-topic="progress" data-search="성격유형 성격 검사 심리검사 MBTI 엠비티아이 16유형 외향 내향 감각 직관 사고 감정 판단 인식 자기이해 진로 personality type">
-  <div class="card-top"><img class="app-art" src="./assets/type-finder.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">학습 기록</span></div>
-  <h5><a href="https://tfellow.github.io/web/mbti/">MY Type Finder</a></h5>
-  <p class="app-subtitle">나의 성격유형 탐험</p><p class="app-description">학교생활 상황에서 더 편한 쪽을 골라 내 성격 유형을 알아봐요. 결과에 맞는 공부 팁도 확인해요.</p>
-  <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
-</article>
-<article class="app-card" data-app="planet" data-added="2026-12-22" data-role="student" data-domain="english" data-topic="progress" data-search="행성 나의 행성 캐릭터 아바타 꾸미기 옷 입히기 여자 남자 선생님 정장 넥타이 교복 모자 안경 별 planet avatar MY Planet">
-  <div class="card-top"><img class="app-art" src="./assets/planet.jpg?v=2" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">학습 기록</span></div>
-  <h5><a href="https://tfellow.github.io/web/planet/">MY Planet</a></h5>
-  <p class="app-subtitle">나의 행성 · 캐릭터 꾸미기</p><p class="app-description">여자·남자 캐릭터를 골라 교복, 정장, 모자, 안경 등으로 꾸며요. 꾸민 캐릭터는 내 계정에 저장돼요.</p>
-  <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/planet/guide.html">사용 안내</a></div>
-</article>
-<article class="app-card" data-app="journey" data-role="student" data-domain="english" data-topic="progress" data-search="영어 기록 성장 현황 여정">
-  <div class="card-top"><img class="app-art" src="./assets/journey.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">학습 기록</span></div>
-  <h5><a href="https://tfellow.github.io/web/me/">MY English Journey</a></h5>
-  <p class="app-subtitle">내 기록 · 나의 영어 여정</p><p class="app-description">지금까지 쌓은 내 학습 기록을 돌아봐요. MYeVerse의 모든 앱 기록을 한 화면에서 확인해요.</p>
-  <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
-</article></div></section>
+</div></section>
 </section>
 <section class="domain-section" data-domain-section="subjects" data-role="student" aria-labelledby="domain-subjects">
- <div class="domain-heading"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7Z"/><path d="m10 10 4 4"/></svg><div><span class="domain-eyebrow">Subject Explorer</span><h3 id="domain-subjects">다른 교과</h3></div><p>역사와 문학을 만나고 자격증도 준비하며 배움의 세계를 넓혀요.</p></div>
- <section class="app-group" data-group="history" aria-labelledby="group-subjects-history"><div class="group-heading"><div><h4 id="group-subjects-history">역사 <span class="group-count">2</span></h4><p>세계사와 한국사를 탐험하는 교과 학습 공간이에요.</p></div></div><div class="app-grid"><article class="app-card" data-app="history" data-role="student" data-domain="subjects" data-topic="history" data-search="역사 교과 한국사 세계사 사회 박물관">
-  <div class="card-top"><img class="app-art" src="./assets/history.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">역사</span></div>
+ <h3 class="sr-only" id="domain-subjects">다른 교과</h3>
+ <section class="app-group" data-group="subjects" data-topic="subjects" data-band="60" aria-labelledby="group-subjects-subjects"><div class="group-heading"><div><span class="group-band">60번대</span><h4 id="group-subjects-subjects">다른 교과 <span class="group-count">5</span></h4><p>역사와 국어를 만나고 자격증도 준비해요.</p></div></div><div class="app-grid"><article class="app-card" data-app="history" data-no="61" data-role="student" data-domain="subjects" data-topic="subjects" data-search="역사 교과 한국사 세계사 사회 박물관"><span class="app-no"><span class="sr-only">번호 </span>61</span>
+  <div class="card-top"><img class="app-art" src="./assets/history.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">다른 교과</span></div>
   <h5><a href="https://tfellow.github.io/web/history/">MY History Museum</a></h5>
   <p class="app-subtitle">역사 박물관</p><p class="app-description">퀴즈를 풀며 역사①·② 박물관을 탐구해요. 모든 전시실이 열려 있어 원하는 곳부터 볼 수 있어요.</p>
   <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
 </article>
-<article class="app-card" data-app="history-exam" data-added="2026-12-16" data-role="student" data-domain="subjects" data-topic="history" data-search="한국사 한국사능력검정시험 한능검 기출문제 심화 기본 급수 자격증 역사 연표 오답노트 암기">
-  <div class="card-top"><img class="app-art" src="./assets/history-exam.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">역사</span></div>
+<article class="app-card" data-app="history-exam" data-no="62" data-added="2026-12-16" data-role="student" data-domain="subjects" data-topic="subjects" data-search="한국사 한국사능력검정시험 한능검 기출문제 심화 기본 급수 자격증 역사 연표 오답노트 암기"><span class="app-no"><span class="sr-only">번호 </span>62</span>
+  <div class="card-top"><img class="app-art" src="./assets/history-exam.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">다른 교과</span></div>
   <h5><a href="https://tfellow.github.io/web/historyexam/">MY History Exam</a></h5>
   <p class="app-subtitle">한국사능력검정 대비</p><p class="app-description">시험 안내와 24개 단원 핵심 정리로 공부하고, 2022~2026년 기출문제를 연도별로 풀어요. 틀린 문제는 오답 노트에 모여요.</p>
   <div class="card-bottom"><span>앱 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/historyexam/guide.html">설명서</a></div>
-</article></div></section>
-<section class="app-group" data-group="literature" aria-labelledby="group-subjects-literature"><div class="group-heading"><div><h4 id="group-subjects-literature">국어·문학 <span class="group-count">2</span></h4><p>한국어 어휘력을 알아보고, 작품 속 이야기와 인물을 퀴즈로 다시 만나요.</p></div></div><div class="app-grid"><article class="app-card" data-app="quiz-show" data-role="student" data-domain="subjects" data-topic="literature" data-search="MY Quiz Show 국어 문학 소설 추천 작품 퀴즈쇼 예술제">
-  <div class="card-top"><img class="app-art" src="./assets/quiz-show.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">국어·문학</span></div>
+</article>
+<article class="app-card" data-app="korean-vocab-test" data-no="63" data-added="2026-12-15" data-role="student" data-domain="subjects" data-topic="subjects" data-search="국어 한국어 어휘 어휘력 레벨 테스트 진단 낱말 한자어 말숲 문해력 적응형 MY Korean Vocab Test"><span class="app-no"><span class="sr-only">번호 </span>63</span>
+  <div class="card-top"><img class="app-art" src="./assets/korean-vocab-test.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">다른 교과</span></div>
+  <h5><a href="https://tfellow.github.io/web/korvocab/">MY Korean Vocab Test</a></h5>
+  <p class="app-subtitle">말숲 · 한국어 어휘 레벨 테스트</p><p class="app-description">10분 안팎 동안 답에 따라 난이도가 바뀌는 문제로 나의 한국어 어휘력을 20레벨로 알아봐요. 일상 어휘부터 학술 어휘까지 영역별 결과도 알려 줘요.</p>
+  <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/korvocab/guide.html">사용 안내</a></div>
+</article>
+<article class="app-card" data-app="computer-exam" data-no="64" data-added="2026-12-16" data-role="student" data-domain="subjects" data-topic="subjects" data-search="컴활 컴퓨터활용능력 2급 필기 자격증 모의고사 엑셀 스프레드시트 정보 컴퓨터 MY Computer Exam"><span class="app-no"><span class="sr-only">번호 </span>64</span>
+  <div class="card-top"><img class="app-art" src="./assets/computer-exam.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">다른 교과</span></div>
+  <h5><a href="https://tfellow.github.io/web/computerexam/">MY Computer Exam</a></h5>
+  <p class="app-subtitle">컴활 2급 필기</p><p class="app-description">2027년 새 출제기준에 맞춘 28개 단원과 모의고사 10회로 컴퓨터활용능력 2급 필기시험을 준비해요. 틀린 문제는 오답 노트에 모여요.</p>
+  <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/computerexam/guide.html">사용 안내</a></div>
+</article>
+<article class="app-card" data-app="quiz-show" data-no="65" data-role="student" data-domain="subjects" data-topic="subjects" data-search="MY Quiz Show 국어 문학 소설 추천 작품 퀴즈쇼 예술제"><span class="app-no"><span class="sr-only">번호 </span>65</span>
+  <div class="card-top"><img class="app-art" src="./assets/quiz-show.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">다른 교과</span></div>
   <h5><a href="https://tfellow.github.io/web/quizshow/">MY Quiz Show</a></h5>
   <p class="app-subtitle">국어·문학 퀴즈쇼</p><p class="app-description">문학 퀴즈 쇼에서 작품에 관한 문제를 풀어요. 로그인 없이 휴대폰으로도 참여할 수 있어요.</p>
   <div class="card-bottom"><span>앱 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/quizshow/mobile.html">모바일용</a></div>
 </article>
-<article class="app-card" data-app="korean-vocab-test" data-added="2026-12-15" data-role="student" data-domain="subjects" data-topic="literature" data-search="국어 한국어 어휘 어휘력 레벨 테스트 진단 낱말 한자어 말숲 문해력 적응형 MY Korean Vocab Test">
-  <div class="card-top"><img class="app-art" src="./assets/korean-vocab-test.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">국어·문학</span></div>
-  <h5><a href="https://tfellow.github.io/web/korvocab/">MY Korean Vocab Test</a></h5>
-  <p class="app-subtitle">말숲 · 한국어 어휘 레벨 테스트</p><p class="app-description">10분 안팎 동안 답에 따라 난이도가 바뀌는 문제로 나의 한국어 어휘력을 20레벨로 알아봐요. 일상 어휘부터 학술 어휘까지 영역별 결과도 알려 줘요.</p>
-  <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/korvocab/guide.html">사용 안내</a></div>
-</article></div></section>
-<section class="app-group" data-group="license" aria-labelledby="group-subjects-license"><div class="group-heading"><div><h4 id="group-subjects-license">자격증 <span class="group-count">1</span></h4><p>핵심을 정리하고 모의고사로 시험을 준비해요.</p></div></div><div class="app-grid"><article class="app-card" data-app="computer-exam" data-added="2026-12-16" data-role="student" data-domain="subjects" data-topic="license" data-search="컴활 컴퓨터활용능력 2급 필기 자격증 모의고사 엑셀 스프레드시트 정보 컴퓨터 MY Computer Exam">
-  <div class="card-top"><img class="app-art" src="./assets/computer-exam.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">자격증</span></div>
-  <h5><a href="https://tfellow.github.io/web/computerexam/">MY Computer Exam</a></h5>
-  <p class="app-subtitle">컴활 2급 필기</p><p class="app-description">2027년 새 출제기준에 맞춘 28개 단원과 모의고사 10회로 컴퓨터활용능력 2급 필기시험을 준비해요. 틀린 문제는 오답 노트에 모여요.</p>
-  <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/computerexam/guide.html">사용 안내</a></div>
-</article></div></section>
+</div></section>
 </section>
 <section class="domain-section" data-domain-section="knowledge" data-role="student" aria-labelledby="domain-knowledge">
- <div class="domain-heading"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9ZM10 21h4m-2-4v-6L10 9m2 2 2-2"/></svg><div><span class="domain-eyebrow">Curious Minds</span><h3 id="domain-knowledge">상식·함께하는 퀴즈</h3></div><p>새로운 상식을 발견하고 수업 퀴즈에 함께 참여해요.</p></div>
- <section class="app-group" data-group="quiz" aria-labelledby="group-knowledge-quiz"><div class="group-heading"><div><h4 id="group-knowledge-quiz">상식 퀴즈 <span class="group-count">3</span></h4><p>분야를 넘나드는 질문으로 호기심을 넓혀요.</p></div></div><div class="app-grid"><article class="app-card" data-app="brain-up" data-role="student" data-domain="knowledge" data-topic="quiz" data-search="상식 지식 퀴즈">
-  <div class="card-top"><img class="app-art" src="./assets/brain-up.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">상식 퀴즈</span></div>
+ <h3 class="sr-only" id="domain-knowledge">상식·함께하는 퀴즈</h3>
+ <section class="app-group" data-group="quiz" data-topic="quiz" data-band="70" aria-labelledby="group-knowledge-quiz"><div class="group-heading"><div><span class="group-band">70번대</span><h4 id="group-knowledge-quiz">퀴즈·퍼즐 <span class="group-count">4</span></h4><p>상식과 두뇌 퍼즐, 수업 퀴즈에 도전해요.</p></div></div><div class="app-grid"><article class="app-card" data-app="brain-up" data-no="71" data-role="student" data-domain="knowledge" data-topic="quiz" data-search="상식 지식 퀴즈"><span class="app-no"><span class="sr-only">번호 </span>71</span>
+  <div class="card-top"><img class="app-art" src="./assets/brain-up.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">퀴즈·퍼즐</span></div>
   <h5><a href="https://tfellow.github.io/web/brainup/">MY Brain Up</a></h5>
   <p class="app-subtitle">랜덤 상식 퀴즈</p><p class="app-description">8개 분야에서 무작위로 나오는 상식 퀴즈를 풀어요. 반 대항전에서 다른 반과 실력을 겨뤄요.</p>
   <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
 </article>
-<article class="app-card" data-app="quiz-queens" data-role="student" data-domain="knowledge" data-topic="quiz" data-search="상식 지식 퀴즈 퀸즈">
-  <div class="card-top"><img class="app-art" src="./assets/quiz-queens.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">상식 퀴즈</span></div>
-  <h5><a href="https://tfellow.github.io/web/quiz/">Quiz Queens</a></h5>
-  <p class="app-subtitle">상식 여왕 도전기</p><p class="app-description">룰렛을 돌리고 상식 퀴즈를 풀어요. 퀴즈에 도전해 왕관과 인증서를 받을 수 있어요.</p>
-  <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
-</article>
-<article class="app-card" data-app="puzzle-lab" data-added="2026-12-09" data-role="student" data-domain="knowledge" data-topic="quiz" data-search="두뇌 퍼즐 수학 수열 논리 암호 추리 도형 공간 미로 성냥개비 마방진 크로스워드 단어 찾기 낱말 퍼즐 영어 단어 사다리 MY Puzzle Lab">
+<article class="app-card" data-app="puzzle-lab" data-no="72" data-added="2026-12-09" data-role="student" data-domain="knowledge" data-topic="quiz" data-search="두뇌 퍼즐 수학 수열 논리 암호 추리 도형 공간 미로 성냥개비 마방진 크로스워드 단어 찾기 낱말 퍼즐 영어 단어 사다리 MY Puzzle Lab"><span class="app-no"><span class="sr-only">번호 </span>72</span>
   <div class="card-top"><img class="app-art" src="./assets/puzzle-lab.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">두뇌 퍼즐</span></div>
   <h5><a href="https://tfellow.github.io/web/puzzle/">MY Puzzle Lab</a></h5>
   <p class="app-subtitle">두뇌 퍼즐 연구소</p><p class="app-description">수리·논리·도형·영어 낱말 퍼즐을 레벨별로 풀어요. 풀 때마다 새 문제가 나오고, 오늘의 퍼즐 5에도 도전해요.</p>
   <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/puzzle/guide.html">사용 안내</a></div>
-</article></div></section>
-<section class="app-group" data-group="participate" aria-labelledby="group-knowledge-participate"><div class="group-heading"><div><h4 id="group-knowledge-participate">수업 퀴즈 참여 <span class="group-count">1</span></h4><p>선생님이 연 퀴즈와 과제에 참여해요.</p></div></div><div class="app-grid"><article class="app-card" data-app="quiz-battle" data-added="2026-12-15" data-role="student" data-domain="knowledge" data-topic="participate" data-search="퀴즈 배틀 실시간 대결 팀전 게임 수업 참여 PIN 학생 과제">
-  <div class="card-top"><img class="app-art" src="./assets/quiz-battle.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">수업 퀴즈 참여</span></div>
+</article>
+<article class="app-card" data-app="quiz-queens" data-no="73" data-role="student" data-domain="knowledge" data-topic="quiz" data-search="상식 지식 퀴즈 퀸즈"><span class="app-no"><span class="sr-only">번호 </span>73</span>
+  <div class="card-top"><img class="app-art" src="./assets/quiz-queens.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">퀴즈·퍼즐</span></div>
+  <h5><a href="https://tfellow.github.io/web/quiz/">Quiz Queens</a></h5>
+  <p class="app-subtitle">상식 여왕 도전기</p><p class="app-description">룰렛을 돌리고 상식 퀴즈를 풀어요. 퀴즈에 도전해 왕관과 인증서를 받을 수 있어요.</p>
+  <div class="card-bottom"><span>앱 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
+</article>
+<article class="app-card" data-app="quiz-battle" data-no="74" data-added="2026-12-15" data-role="student" data-domain="knowledge" data-topic="quiz" data-search="퀴즈 배틀 실시간 대결 팀전 게임 수업 참여 PIN 학생 과제"><span class="app-no"><span class="sr-only">번호 </span>74</span>
+  <div class="card-top"><img class="app-art" src="./assets/quiz-battle.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">퀴즈·퍼즐</span></div>
   <h5><a href="https://tfellow.github.io/web/quizbattle/">MY Quiz Battle</a></h5>
   <p class="app-subtitle">퀴즈 배틀 입장</p><p class="app-description">선생님이 연 실시간 퀴즈 대결에 참여해요. 로켓 레이스·보물 캐기·탑 쌓기 게임과 우리 반 과제도 있어요.</p>
   <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/quizbattle/guide.html">사용 안내</a></div>
-</article></div></section>
-<section class="app-group" data-group="classevent" aria-labelledby="group-knowledge-classevent"><div class="group-heading"><div><h4 id="group-knowledge-classevent">학급 행사 <span class="group-count">5</span></h4><p>우리 반 친구들과 함께 즐겨요.</p></div></div><div class="app-grid"><article class="app-card" data-app="manito" data-added="2026-12-17" data-role="student" data-domain="knowledge" data-topic="classevent" data-search="마니또 마니띠 비밀 친구 쪽지 편지 미션 힌트 학급 행사 우체국 MY Manito">
-  <div class="card-top"><img class="app-art" src="./assets/manito.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">학급 행사</span></div>
-  <h5><a href="https://tfellow.github.io/web/manito/">MY Manito</a></h5>
-  <p class="app-subtitle">비밀 친구</p><p class="app-description">나의 마니띠를 몰래 챙기고, 나의 마니또가 보낸 쪽지와 힌트를 읽어요. 선생님께 받은 초대 카드로 들어가요.</p>
-  <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/manito/guide.html">사용 안내</a></div>
 </article>
-<article class="app-card" data-app="class-today" data-added="2026-12-19" data-role="student" data-domain="knowledge" data-topic="classevent" data-search="알림장 알림판 시간표 급식 준비물 숙제 과제 수행평가 제출물 달력 학교 일정 우리 반 MY Class Today">
+</div></section>
+ <section class="app-group" data-group="classlife" data-topic="classlife" data-band="80" aria-labelledby="group-knowledge-classlife"><div class="group-heading"><div><span class="group-band">80번대</span><h4 id="group-knowledge-classlife">학급 <span class="group-count">5</span></h4><p>우리 반 소식을 보고 함께 즐겨요.</p></div></div><div class="app-grid"><article class="app-card" data-app="class-today" data-no="81" data-added="2026-12-19" data-role="student" data-domain="knowledge" data-topic="classlife" data-search="알림장 알림판 시간표 급식 준비물 숙제 과제 수행평가 제출물 달력 학교 일정 우리 반 MY Class Today"><span class="app-no"><span class="sr-only">번호 </span>81</span>
   <div class="card-top"><img class="app-art" src="./assets/classtoday.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">우리 반 알림</span></div>
   <h5><a href="https://tfellow.github.io/web/classtoday/">MY Class Today</a></h5>
   <p class="app-subtitle">우리 반 오늘</p><p class="app-description">오늘 시간표와 급식, 준비물, 과제, 제출물을 한 화면에서 봐요. 학교 계정으로 들어가요.</p>
   <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/classtoday/guide.html#student">사용 안내</a></div>
 </article>
-<article class="app-card" data-app="lunch" data-added="2026-12-19" data-role="student" data-domain="knowledge" data-topic="classevent" data-search="급식 점심 메뉴 식단 밥 알레르기 칼로리 학교 lunch">
+<article class="app-card" data-app="lunch" data-no="82" data-added="2026-12-19" data-role="student" data-domain="knowledge" data-topic="classlife" data-search="급식 점심 메뉴 식단 밥 알레르기 칼로리 학교 lunch"><span class="app-no"><span class="sr-only">번호 </span>82</span>
   <div class="card-top"><img class="app-art" src="./assets/lunch.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">로그인 없이</span></div>
   <h5><a href="https://tfellow.github.io/web/lunch/">오늘의 급식</a></h5>
   <p class="app-subtitle">학교 급식 보기</p><p class="app-description">오늘과 이번 주 급식을 한눈에 봐요. 메뉴를 누르면 알레르기 정보도 볼 수 있어요.</p>
   <div class="card-bottom"><span>앱 열기</span></div>
 </article>
-<article class="app-card" data-app="rolling-paper" data-added="2026-12-20" data-role="student" data-domain="knowledge" data-topic="classevent" data-search="롤링페이퍼 편지 친구 추억 학년말 졸업 스티커 꾸미기 다꾸 손편지 학급 행사 MY Rolling Paper">
-  <div class="card-top"><img class="app-art" src="./assets/rolling.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">학급 행사</span></div>
+<article class="app-card" data-app="class-vote" data-no="83" data-added="2026-12-19" data-role="student" data-domain="knowledge" data-topic="classlife" data-search="선거 투표 회장 부회장 반장 부반장 임원 후보 소견 발표 개표 당선 비밀 투표 학급 행사 MY Class Vote"><span class="app-no"><span class="sr-only">번호 </span>83</span>
+  <div class="card-top"><img class="app-art" src="./assets/vote.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">학급</span></div>
+  <h5><a href="https://tfellow.github.io/web/vote/">MY Class Vote</a></h5>
+  <p class="app-subtitle">우리 반 선거</p><p class="app-description">학교 Google 계정으로 로그인하면 바로 회장·부회장 선거에 투표할 수 있어요. 한 사람 한 표, 비밀 투표예요.</p>
+  <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/vote/guide.html">사용 안내</a></div>
+</article>
+<article class="app-card" data-app="manito" data-no="84" data-added="2026-12-17" data-role="student" data-domain="knowledge" data-topic="classlife" data-search="마니또 마니띠 비밀 친구 쪽지 편지 미션 힌트 학급 행사 우체국 MY Manito"><span class="app-no"><span class="sr-only">번호 </span>84</span>
+  <div class="card-top"><img class="app-art" src="./assets/manito.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">학급</span></div>
+  <h5><a href="https://tfellow.github.io/web/manito/">MY Manito</a></h5>
+  <p class="app-subtitle">비밀 친구</p><p class="app-description">나의 마니띠를 몰래 챙기고, 나의 마니또가 보낸 쪽지와 힌트를 읽어요. 선생님께 받은 초대 카드로 들어가요.</p>
+  <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/manito/guide.html">사용 안내</a></div>
+</article>
+<article class="app-card" data-app="rolling-paper" data-no="85" data-added="2026-12-20" data-role="student" data-domain="knowledge" data-topic="classlife" data-search="롤링페이퍼 편지 친구 추억 학년말 졸업 스티커 꾸미기 다꾸 손편지 학급 행사 MY Rolling Paper"><span class="app-no"><span class="sr-only">번호 </span>85</span>
+  <div class="card-top"><img class="app-art" src="./assets/rolling.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">학급</span></div>
   <h5><a href="https://tfellow.github.io/web/rolling/">MY Rolling Paper</a></h5>
   <p class="app-subtitle">우리 반 롤링페이퍼</p><p class="app-description">친구마다 마음을 담은 편지를 쓰고 예쁘게 꾸며요. 선생님이 공개하면 내가 받은 편지를 열어 봐요. 학교 계정으로 들어가요.</p>
   <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/rolling/guide.html">사용 안내</a></div>
 </article>
-<article class="app-card" data-app="class-vote" data-added="2026-12-19" data-role="student" data-domain="knowledge" data-topic="classevent" data-search="선거 투표 회장 부회장 반장 부반장 임원 후보 소견 발표 개표 당선 비밀 투표 학급 행사 MY Class Vote">
-  <div class="card-top"><img class="app-art" src="./assets/vote.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">학급 행사</span></div>
-  <h5><a href="https://tfellow.github.io/web/vote/">MY Class Vote</a></h5>
-  <p class="app-subtitle">우리 반 선거</p><p class="app-description">학교 Google 계정으로 로그인하면 바로 회장·부회장 선거에 투표할 수 있어요. 한 사람 한 표, 비밀 투표예요.</p>
-  <div class="card-bottom"><span>앱 열기</span><a class="guide-link" href="https://tfellow.github.io/web/vote/guide.html">사용 안내</a></div>
-</article></div></section>
+</div></section>
 </section>
 <section class="domain-section" data-domain-section="teacher" data-role="teacher" aria-labelledby="domain-teacher" hidden>
- <div class="domain-heading"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Zm4 2v6q6 4 12 0v-6m4-2v7"/></svg><div><span class="domain-eyebrow">Teacher Workspace</span><h3 id="domain-teacher">교사 공간</h3></div><p>교사 전용 관리 도구와 수업 자료를 모았어요. 관리 기능은 각 앱의 교사 인증 후 이용할 수 있어요.</p></div>
- <section class="app-group" data-group="lessons" aria-labelledby="group-teacher-lessons"><div class="group-heading"><div><h4 id="group-teacher-lessons">영어 수업·과제 <span class="group-count">4</span></h4><p>수업 자료를 열고, 과제를 만들고, 피드백을 확인해요.</p></div></div><div class="app-grid"><article class="app-card" data-app="textbook" data-role="teacher" data-domain="teacher" data-topic="lessons" data-search="영어 교사 수업 교과서 전자칠판">
-  <div class="card-top"><img class="app-art" src="./assets/textbook.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">공개 수업 자료</span></div>
-  <h5><a href="https://tfellow.github.io/web/textbook/">영어 교과서 수업실</a></h5>
-  <p class="app-subtitle">전자칠판 수업 자료</p><p class="app-description">1·2학년 16단원 수업 자료를 전자칠판에 띄워 활용해요. 로그인 없이 바로 열 수 있어요.</p>
-  <div class="card-bottom"><span>도구 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
-</article>
-<article class="app-card" data-app="cloze" data-role="teacher" data-domain="teacher" data-topic="lessons" data-search="영어 읽기 빈칸 과제 코드 참여">
-  <div class="card-top"><img class="app-art" src="./assets/cloze.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">교사 로그인 필요</span></div>
-  <h5><a href="https://tfellow.github.io/web/cloze/">MY Cloze</a></h5>
-  <p class="app-subtitle">테스트·과제 만들기</p><p class="app-description">수업에 쓸 빈칸 채우기와 문장 순서 테스트를 만들어요. 6자리 코드로 학생들에게 공유해요.</p>
-  <div class="card-bottom"><span>도구 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
-</article>
-<article class="app-card" data-app="writing" data-role="teacher" data-domain="teacher" data-topic="lessons" data-search="영어 쓰기 영작문 과제 피드백">
-  <div class="card-top"><img class="app-art" src="./assets/writing.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">교사 로그인 필요</span></div>
-  <h5><a href="https://tfellow.github.io/web/writing1/">MY Writing Tutor</a></h5>
-  <p class="app-subtitle">영작문 과제·교사 대시보드</p><p class="app-description">한국어 제시문을 바탕으로 영작 과제를 내요. Gemini 채점 결과와 학생별 제출 현황을 확인해요.</p>
-  <div class="card-bottom"><span>도구 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
-</article>
-<article class="app-card" data-app="cinquain" data-added="2026-12-22" data-role="teacher" data-domain="teacher" data-topic="lessons" data-search="교사 영어 시 영시 쓰기 다섯 줄 오행시 전시회 확인 전자칠판 인쇄 시집 poem cinquain MY Cinquain">
-  <div class="card-top"><img class="app-art" src="./assets/cinquain.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">교사 로그인 필요</span></div>
-  <h5><a href="https://tfellow.github.io/web/cinquain/teacher.html">MY Cinquain</a></h5>
-  <p class="app-subtitle">다섯 줄 영시 전시회 열기</p><p class="app-description">반별 전시회를 열고 학생 시를 확인해 전시해요. 전자칠판 전시, 벽에 붙일 인쇄물, 학급 시집도 만들 수 있어요.</p>
-  <div class="card-bottom"><span>도구 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/cinquain/guide.html">사용 설명서</a></div>
-</article></div></section>
-<section class="app-group" data-group="hosting" aria-labelledby="group-teacher-hosting"><div class="group-heading"><div><h4 id="group-teacher-hosting">퀴즈·수업 진행 <span class="group-count">2</span></h4><p>실시간 퀴즈와 함께하는 활동을 준비해요.</p></div></div><div class="app-grid"><article class="app-card" data-app="quiz-battle" data-added="2026-12-15" data-role="teacher" data-domain="teacher" data-topic="hosting" data-search="퀴즈 배틀 실시간 대결 팀전 게임 모드 수업 진행 보고서 과제">
-  <div class="card-top"><img class="app-art" src="./assets/quiz-battle.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">교사 로그인 필요</span></div>
-  <h5><a href="https://tfellow.github.io/web/quizbattle/teacher.html">MY Quiz Battle</a></h5>
-  <p class="app-subtitle">퀴즈 대결 진행·보고서</p><p class="app-description">실시간 퀴즈 대결을 열어요. 클래식·팀 대결·로켓 레이스·보물 캐기·탑 쌓기 모드, 카테고리별 퀴즈 정리, 한눈에 보는 보고서와 과제가 있어요.</p>
-  <div class="card-bottom"><span>도구 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
-</article><article class="app-card" data-app="quiz-show" data-role="teacher" data-domain="teacher" data-topic="hosting" data-search="MY Quiz Show 국어 문학 소설 추천 작품 퀴즈쇼 예술제">
-  <div class="card-top"><img class="app-art" src="./assets/quiz-show.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">공개 수업 자료</span></div>
-  <h5><a href="https://tfellow.github.io/web/quizshow/">MY Quiz Show</a></h5>
-  <p class="app-subtitle">수업·행사 퀴즈쇼</p><p class="app-description">수업이나 학교 행사에서 문학 퀴즈 쇼를 진행해요. 로그인 없이 큰 화면으로 바로 시작할 수 있어요.</p>
-  <div class="card-bottom"><span>도구 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/quizshow/mobile.html">모바일용</a></div>
-</article></div></section>
-<section class="app-group" data-group="management" aria-labelledby="group-teacher-management"><div class="group-heading"><div><h4 id="group-teacher-management">학습·학급 관리 <span class="group-count">10</span></h4><p>학생의 배움과 학급 활동을 한곳에서 살펴봐요.</p></div></div><div class="app-grid"><article class="app-card" data-app="teacher-hub" data-role="teacher" data-domain="teacher" data-topic="management" data-search="교사 학생 기록 통계 현황 관리">
+ <h3 class="sr-only" id="domain-teacher">교사 공간</h3>
+ <section class="app-group" data-group="tools" data-topic="tools" data-band="90" aria-labelledby="group-teacher-tools"><div class="group-heading"><div><span class="group-band">90번대</span><h4 id="group-teacher-tools">교사 도구 <span class="group-count">6</span></h4><p>학생의 배움과 학급을 한곳에서 살펴보고, 수업 자료를 열어요.</p></div></div><div class="app-grid"><article class="app-card" data-app="teacher-hub" data-no="91" data-role="teacher" data-domain="teacher" data-topic="tools" data-search="교사 학생 기록 통계 현황 관리"><span class="app-no"><span class="sr-only">번호 </span>91</span>
   <div class="card-top"><img class="app-art" src="./assets/teacher-hub.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">교사 로그인 필요</span></div>
   <h5><a href="https://tfellow.github.io/web/teacher/">MY Teacher Hub</a></h5>
   <p class="app-subtitle">교사용 통합 현황</p><p class="app-description">모든 앱의 학생별 학습 기록을 한 화면에서 확인해요. 학생에게 으쓱 점수를 줄 수 있어요.</p>
   <div class="card-bottom"><span>도구 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
 </article>
-<article class="app-card" data-app="classroom" data-role="teacher" data-domain="teacher" data-topic="management" data-search="교사 학급 경영 관리 클래스123 자리 배치 자리 바꾸기 모둠">
+<article class="app-card" data-app="classroom" data-no="92" data-role="teacher" data-domain="teacher" data-topic="tools" data-search="교사 학급 경영 관리 클래스123 자리 배치 자리 바꾸기 모둠"><span class="app-no"><span class="sr-only">번호 </span>92</span>
   <div class="card-top"><img class="app-art" src="./assets/classroom.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">교사 로그인 필요</span></div>
   <h5><a href="https://tfellow.github.io/web/class123/">MY Class</a></h5>
   <p class="app-subtitle">학급 경영</p><p class="app-description">으쓱·머쓱 점수로 학급 생활을 관리해요. 자리 배치, 뽑기, 진도표, 타이머도 함께 써요.</p>
   <div class="card-bottom"><span>도구 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
 </article>
-<article class="app-card" data-app="seats" data-added="2026-12-17" data-role="teacher" data-domain="teacher" data-topic="management" data-search="교사 자리 바꾸기 자리 배치 자리표 좌석 짝꿍 짝궁 모둠 분단 명렬표 인쇄 로그인 없이 MY Seats">
+<article class="app-card" data-app="textbook" data-no="93" data-role="teacher" data-domain="teacher" data-topic="tools" data-search="영어 교사 수업 교과서 전자칠판"><span class="app-no"><span class="sr-only">번호 </span>93</span>
+  <div class="card-top"><img class="app-art" src="./assets/textbook.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">공개 수업 자료</span></div>
+  <h5><a href="https://tfellow.github.io/web/textbook/">영어 교과서 수업실</a></h5>
+  <p class="app-subtitle">전자칠판 수업 자료</p><p class="app-description">1·2학년 16단원 수업 자료를 전자칠판에 띄워 활용해요. 로그인 없이 바로 열 수 있어요.</p>
+  <div class="card-bottom"><span>도구 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
+</article>
+<article class="app-card" data-app="seats" data-no="94" data-added="2026-12-17" data-role="teacher" data-domain="teacher" data-topic="tools" data-search="교사 자리 바꾸기 자리 배치 자리표 좌석 짝꿍 짝궁 모둠 분단 명렬표 인쇄 로그인 없이 MY Seats"><span class="app-no"><span class="sr-only">번호 </span>94</span>
   <div class="card-top"><img class="app-art" src="./assets/seats.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">로그인 없이 사용</span></div>
   <h5><a href="https://tfellow.github.io/web/seats/">MY Seats</a></h5>
   <p class="app-subtitle">자리 바꾸기</p><p class="app-description">학생 명단을 붙여넣으면 바로 써요. 짝꿍 조건, 모둠 자리, 공개 화면, 인쇄까지 되고 명단은 이 컴퓨터에만 남아요.</p>
   <div class="card-bottom"><span>도구 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/seats/guide.html">사용 설명서</a></div>
 </article>
-<article class="app-card" data-app="manito" data-added="2026-12-17" data-role="teacher" data-domain="teacher" data-topic="management" data-search="교사 학급 행사 마니또 마니띠 비밀 친구 쪽지 미션 뽑기 공개식 전자칠판 로그인 없이 MY Manito">
-  <div class="card-top"><img class="app-art" src="./assets/manito.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">초대 카드로 입장</span></div>
-  <h5><a href="https://tfellow.github.io/web/manito/teacher.html">MY Manito</a></h5>
-  <p class="app-subtitle">비밀 친구 행사</p><p class="app-description">우리 반 마니또를 뽑고 미션과 비밀 쪽지로 서로 챙겨요. 쪽지 확인, 전자칠판 공개식, 감사 카드까지 이어져요.</p>
-  <div class="card-bottom"><span>도구 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/manito/guide.html#teacher">사용 설명서</a></div>
-</article>
-<article class="app-card" data-app="qr" data-added="2026-12-18" data-role="teacher" data-domain="teacher" data-topic="management" data-search="교사 QR 큐알 QR코드 큐알코드 만들기 생성 링크 주소 와이파이 인쇄 보물찾기 스캔 읽기 로그인 없이 MY QR">
+<article class="app-card" data-app="qr" data-no="95" data-added="2026-12-18" data-role="teacher" data-domain="teacher" data-topic="tools" data-search="교사 QR 큐알 QR코드 큐알코드 만들기 생성 링크 주소 와이파이 인쇄 보물찾기 스캔 읽기 로그인 없이 MY QR"><span class="app-no"><span class="sr-only">번호 </span>95</span>
   <div class="card-top"><img class="app-art" src="./assets/qr.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">로그인 없이 사용</span></div>
   <h5><a href="https://tfellow.github.io/web/qr/">MY QR</a></h5>
   <p class="app-subtitle">QR코드 만들기</p><p class="app-description">주소를 붙여넣고 Enter만 누르면 QR이 나와요. 예쁘게 꾸미고, 전자칠판에 크게 띄우고, 인쇄하고, 보물찾기도 만들어요.</p>
   <div class="card-bottom"><span>도구 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/qr/guide.html">사용 설명서</a></div>
 </article>
-<article class="app-card" data-app="class-today" data-added="2026-12-19" data-role="teacher" data-domain="teacher" data-topic="management" data-search="교사 학급 알림장 알림판 시간표 급식 조회 종례 전자칠판 준비물 과제 제출물 수행평가 달력 구글 캘린더 MY Class Today">
+<article class="app-card" data-app="ballot-box" data-no="96" data-added="2026-12-19" data-role="teacher" data-domain="teacher" data-topic="tools" data-search="교사 학급 선거 투표 투표소 기기 한 대 코드 카드 로그인 없이 회장 부회장 개표 당선증 다른 학교 MY Ballot Box"><span class="app-no"><span class="sr-only">번호 </span>96</span>
+  <div class="card-top"><img class="app-art" src="./assets/ballot.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">로그인 없이 사용</span></div>
+  <h5><a href="https://tfellow.github.io/web/ballot/">MY Ballot Box</a></h5>
+  <p class="app-subtitle">우리 반 투표소</p><p class="app-description">계정 없이 쓰는 선거 앱이에요. 기기 한 대를 투표소로 돌려 쓰거나, 코드 카드로 각자 기기에서 투표해요.</p>
+  <div class="card-bottom"><span>도구 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/ballot/guide.html">사용 설명서</a></div>
+</article>
+</div></section>
+ <section class="app-group" data-group="lessons" data-topic="lessons" data-band="40" aria-labelledby="group-teacher-lessons"><div class="group-heading"><div><span class="group-band">40번대</span><h4 id="group-teacher-lessons">영어 수업·과제 <span class="group-count">3</span></h4><p>과제를 만들고 피드백을 확인해요.</p></div></div><div class="app-grid"><article class="app-card" data-app="writing" data-no="42" data-role="teacher" data-domain="teacher" data-topic="lessons" data-search="영어 쓰기 영작문 과제 피드백"><span class="app-no"><span class="sr-only">번호 </span>42</span>
+  <div class="card-top"><img class="app-art" src="./assets/writing.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">교사 로그인 필요</span></div>
+  <h5><a href="https://tfellow.github.io/web/writing1/">MY Writing Tutor</a></h5>
+  <p class="app-subtitle">영작문 과제·교사 대시보드</p><p class="app-description">한국어 제시문을 바탕으로 영작 과제를 내요. Gemini 채점 결과와 학생별 제출 현황을 확인해요.</p>
+  <div class="card-bottom"><span>도구 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
+</article>
+<article class="app-card" data-app="cinquain" data-no="44" data-added="2026-12-22" data-role="teacher" data-domain="teacher" data-topic="lessons" data-search="교사 영어 시 영시 쓰기 다섯 줄 오행시 전시회 확인 전자칠판 인쇄 시집 poem cinquain MY Cinquain"><span class="app-no"><span class="sr-only">번호 </span>44</span>
+  <div class="card-top"><img class="app-art" src="./assets/cinquain.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">교사 로그인 필요</span></div>
+  <h5><a href="https://tfellow.github.io/web/cinquain/teacher.html">MY Cinquain</a></h5>
+  <p class="app-subtitle">다섯 줄 영시 전시회 열기</p><p class="app-description">반별 전시회를 열고 학생 시를 확인해 전시해요. 전자칠판 전시, 벽에 붙일 인쇄물, 학급 시집도 만들 수 있어요.</p>
+  <div class="card-bottom"><span>도구 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/cinquain/guide.html">사용 설명서</a></div>
+</article>
+<article class="app-card" data-app="cloze" data-no="45" data-role="teacher" data-domain="teacher" data-topic="lessons" data-search="영어 읽기 빈칸 과제 코드 참여"><span class="app-no"><span class="sr-only">번호 </span>45</span>
+  <div class="card-top"><img class="app-art" src="./assets/cloze.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">교사 로그인 필요</span></div>
+  <h5><a href="https://tfellow.github.io/web/cloze/">MY Cloze</a></h5>
+  <p class="app-subtitle">테스트·과제 만들기</p><p class="app-description">수업에 쓸 빈칸 채우기와 문장 순서 테스트를 만들어요. 6자리 코드로 학생들에게 공유해요.</p>
+  <div class="card-bottom"><span>도구 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
+</article>
+</div></section>
+ <section class="app-group" data-group="hosting" data-topic="hosting" data-band="70" aria-labelledby="group-teacher-hosting"><div class="group-heading"><div><span class="group-band">70번대</span><h4 id="group-teacher-hosting">퀴즈·수업 진행 <span class="group-count">2</span></h4><p>실시간 퀴즈와 함께하는 활동을 준비해요.</p></div></div><div class="app-grid"><article class="app-card" data-app="quiz-show" data-no="65" data-role="teacher" data-domain="teacher" data-topic="hosting" data-search="MY Quiz Show 국어 문학 소설 추천 작품 퀴즈쇼 예술제"><span class="app-no"><span class="sr-only">번호 </span>65</span>
+  <div class="card-top"><img class="app-art" src="./assets/quiz-show.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">공개 수업 자료</span></div>
+  <h5><a href="https://tfellow.github.io/web/quizshow/">MY Quiz Show</a></h5>
+  <p class="app-subtitle">수업·행사 퀴즈쇼</p><p class="app-description">수업이나 학교 행사에서 문학 퀴즈 쇼를 진행해요. 로그인 없이 큰 화면으로 바로 시작할 수 있어요.</p>
+  <div class="card-bottom"><span>도구 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/quizshow/mobile.html">모바일용</a></div>
+</article>
+<article class="app-card" data-app="quiz-battle" data-no="74" data-added="2026-12-15" data-role="teacher" data-domain="teacher" data-topic="hosting" data-search="퀴즈 배틀 실시간 대결 팀전 게임 모드 수업 진행 보고서 과제"><span class="app-no"><span class="sr-only">번호 </span>74</span>
+  <div class="card-top"><img class="app-art" src="./assets/quiz-battle.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">교사 로그인 필요</span></div>
+  <h5><a href="https://tfellow.github.io/web/quizbattle/teacher.html">MY Quiz Battle</a></h5>
+  <p class="app-subtitle">퀴즈 대결 진행·보고서</p><p class="app-description">실시간 퀴즈 대결을 열어요. 클래식·팀 대결·로켓 레이스·보물 캐기·탑 쌓기 모드, 카테고리별 퀴즈 정리, 한눈에 보는 보고서와 과제가 있어요.</p>
+  <div class="card-bottom"><span>도구 열기</span><span class="card-spark" aria-hidden="true">✦</span></div>
+</article>
+</div></section>
+ <section class="app-group" data-group="management" data-topic="management" data-band="80" aria-labelledby="group-teacher-management"><div class="group-heading"><div><span class="group-band">80번대</span><h4 id="group-teacher-management">학급 활동 <span class="group-count">5</span></h4><p>알림판, 선거, 학급 행사를 준비해요.</p></div></div><div class="app-grid"><article class="app-card" data-app="class-today" data-no="81" data-added="2026-12-19" data-role="teacher" data-domain="teacher" data-topic="management" data-search="교사 학급 알림장 알림판 시간표 급식 조회 종례 전자칠판 준비물 과제 제출물 수행평가 달력 구글 캘린더 MY Class Today"><span class="app-no"><span class="sr-only">번호 </span>81</span>
   <div class="card-top"><img class="app-art" src="./assets/classtoday.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">학교 계정 로그인</span></div>
   <h5><a href="https://tfellow.github.io/web/classtoday/teacher.html">MY Class Today</a></h5>
   <p class="app-subtitle">우리 반 오늘</p><p class="app-description">한 번 올리면 전자칠판과 학생 화면에 함께 보여요. 시간표·급식·학교 일정은 나이스에서, 행사는 구글 캘린더에서 자동으로 가져와요.</p>
   <div class="card-bottom"><span>도구 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/classtoday/guide.html">사용 설명서</a></div>
 </article>
-<article class="app-card" data-app="lunch" data-added="2026-12-19" data-role="teacher" data-domain="teacher" data-topic="management" data-search="교사 학급 급식 점심 메뉴 식단 밥 알레르기 칼로리 학교 lunch">
+<article class="app-card" data-app="lunch" data-no="82" data-added="2026-12-19" data-role="teacher" data-domain="teacher" data-topic="management" data-search="교사 학급 급식 점심 메뉴 식단 밥 알레르기 칼로리 학교 lunch"><span class="app-no"><span class="sr-only">번호 </span>82</span>
   <div class="card-top"><img class="app-art" src="./assets/lunch.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">로그인 없이</span></div>
   <h5><a href="https://tfellow.github.io/web/lunch/">오늘의 급식</a></h5>
   <p class="app-subtitle">학교 급식 보기</p><p class="app-description">오늘과 이번 주 급식을 한눈에 봐요. 메뉴를 누르면 알레르기 정보도 볼 수 있어요.</p>
   <div class="card-bottom"><span>도구 열기</span></div>
 </article>
-<article class="app-card" data-app="rolling-paper" data-added="2026-12-20" data-role="teacher" data-domain="teacher" data-topic="management" data-search="교사 학급 행사 롤링페이퍼 편지 학년말 졸업 추억 공개식 전자칠판 인쇄 학교 계정 MY Rolling Paper">
-  <div class="card-top"><img class="app-art" src="./assets/rolling.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">학교 계정</span></div>
-  <h5><a href="https://tfellow.github.io/web/rolling/teacher.html">MY Rolling Paper</a></h5>
-  <p class="app-subtitle">우리 반 롤링페이퍼</p><p class="app-description">학생이 쓴 편지를 확인한 뒤 한꺼번에 공개해요. 예쁜 테마와 전자칠판 공개식, 인쇄와 책으로 간직하기가 있어요.</p>
-  <div class="card-bottom"><span>도구 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/rolling/guide.html">사용 설명서</a></div>
-</article>
-<article class="app-card" data-app="class-vote" data-added="2026-12-19" data-role="teacher" data-domain="teacher" data-topic="management" data-search="교사 학급 선거 회장 부회장 반장 임원 투표 비밀 투표 개표 방송 결선 추첨 당선증 기록지 학교 계정 이메일 명단 MY Class Vote">
+<article class="app-card" data-app="class-vote" data-no="83" data-added="2026-12-19" data-role="teacher" data-domain="teacher" data-topic="management" data-search="교사 학급 선거 회장 부회장 반장 임원 투표 비밀 투표 개표 방송 결선 추첨 당선증 기록지 학교 계정 이메일 명단 MY Class Vote"><span class="app-no"><span class="sr-only">번호 </span>83</span>
   <div class="card-top"><img class="app-art" src="./assets/vote.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">학교 계정</span></div>
   <h5><a href="https://tfellow.github.io/web/vote/teacher.html">MY Class Vote</a></h5>
   <p class="app-subtitle">우리 반 선거</p><p class="app-description">투표할 학생의 이메일과 후보만 적으면 돼요. 학생은 학교 계정으로 한 번씩 비밀 투표하고, 누가 투표했는지 바로 볼 수 있어요. 개표 방송과 당선증도 있어요.</p>
   <div class="card-bottom"><span>도구 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/vote/guide.html">사용 설명서</a></div>
 </article>
-<article class="app-card" data-app="ballot-box" data-added="2026-12-19" data-role="teacher" data-domain="teacher" data-topic="management" data-search="교사 학급 선거 투표 투표소 기기 한 대 코드 카드 로그인 없이 회장 부회장 개표 당선증 다른 학교 MY Ballot Box">
-  <div class="card-top"><img class="app-art" src="./assets/ballot.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">로그인 없이 사용</span></div>
-  <h5><a href="https://tfellow.github.io/web/ballot/">MY Ballot Box</a></h5>
-  <p class="app-subtitle">우리 반 투표소</p><p class="app-description">계정 없이 쓰는 선거 앱이에요. 기기 한 대를 투표소로 돌려 쓰거나, 코드 카드로 각자 기기에서 투표해요.</p>
-  <div class="card-bottom"><span>도구 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/ballot/guide.html">사용 설명서</a></div>
-</article></div></section>
+<article class="app-card" data-app="manito" data-no="84" data-added="2026-12-17" data-role="teacher" data-domain="teacher" data-topic="management" data-search="교사 학급 행사 마니또 마니띠 비밀 친구 쪽지 미션 뽑기 공개식 전자칠판 로그인 없이 MY Manito"><span class="app-no"><span class="sr-only">번호 </span>84</span>
+  <div class="card-top"><img class="app-art" src="./assets/manito.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">초대 카드로 입장</span></div>
+  <h5><a href="https://tfellow.github.io/web/manito/teacher.html">MY Manito</a></h5>
+  <p class="app-subtitle">비밀 친구 행사</p><p class="app-description">우리 반 마니또를 뽑고 미션과 비밀 쪽지로 서로 챙겨요. 쪽지 확인, 전자칠판 공개식, 감사 카드까지 이어져요.</p>
+  <div class="card-bottom"><span>도구 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/manito/guide.html#teacher">사용 설명서</a></div>
+</article>
+<article class="app-card" data-app="rolling-paper" data-no="85" data-added="2026-12-20" data-role="teacher" data-domain="teacher" data-topic="management" data-search="교사 학급 행사 롤링페이퍼 편지 학년말 졸업 추억 공개식 전자칠판 인쇄 학교 계정 MY Rolling Paper"><span class="app-no"><span class="sr-only">번호 </span>85</span>
+  <div class="card-top"><img class="app-art" src="./assets/rolling.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">학교 계정</span></div>
+  <h5><a href="https://tfellow.github.io/web/rolling/teacher.html">MY Rolling Paper</a></h5>
+  <p class="app-subtitle">우리 반 롤링페이퍼</p><p class="app-description">학생이 쓴 편지를 확인한 뒤 한꺼번에 공개해요. 예쁜 테마와 전자칠판 공개식, 인쇄와 책으로 간직하기가 있어요.</p>
+  <div class="card-bottom"><span>도구 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/rolling/guide.html">사용 설명서</a></div>
+</article>
+</div></section>
 </section></div>
- <div class="empty-state" id="empty-state" hidden><span aria-hidden="true">⌕</span><h3>이 영역에서 찾는 앱이 보이지 않아요.</h3><p>검색어를 바꾸거나 선택한 대상의 전체 앱을 살펴보세요.</p><button type="button" class="button secondary" id="reset-search">학생용 전체 앱 보기</button></div>
+ <div class="empty-state" id="empty-state" hidden><span aria-hidden="true">⌕</span><h3>찾는 앱이 보이지 않아요.</h3><p>검색어를 바꾸거나 선택한 대상의 전체 앱을 살펴보세요.</p><button type="button" class="button secondary" id="reset-search">학생용 전체 앱 보기</button></div>
  <noscript><style>.domain-section[hidden],.app-card[hidden]{display:block!important}.discovery-controls,.audience-switch,.search-box,.results-meta{display:none!important}</style><p>아래에 학생용과 교사용 앱이 영역별로 표시됩니다. 검색과 분야 선택은 자바스크립트를 켜면 사용할 수 있어요.</p></noscript>
  </section>
  <section class="journey-banner wrap" aria-labelledby="journey-title"><div class="journey-symbol" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16h17M9 15v-4m5 4V5m5 10V8"/></svg></div><div><p class="eyebrow">Every Little Step Counts</p><h2 id="journey-title">오늘의 작은 도전도, 나의 여정에.</h2><p>읽고 풀고 연습한 기록을 모아, 자라나는 나를 만나 보세요.</p></div><a class="button primary" href="https://tfellow.github.io/web/me/">나의 영어 여정</a></section>

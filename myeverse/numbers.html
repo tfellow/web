@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5644cb">
+<title>앱 번호표 · MYeVerse</title>
+<link rel="icon" href="./logo.svg" type="image/svg+xml">
+<style>
+  /* 첫 페이지(index.html)의 카드를 읽어서 만들어요. 앱이 늘어도 이 파일은 고치지 않아도 돼요. */
+  * { box-sizing: border-box }
+  body { margin: 0; background: #efedf8; color: #211d43; font-family: Inter, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 210mm; margin: 0 auto; padding: 16px 12px }
+  .bar a, .bar button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid #d8d3f0; border-radius: 12px; background: #fff; color: #211d43; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer }
+  .bar button[aria-pressed="true"] { border-color: #5644cb; color: #5644cb; background: #efecff }
+  .bar .go { margin-left: auto; border-color: #5644cb; background: #5644cb; color: #fff }
+  .sheet { width: 210mm; max-width: 100%; min-height: 296mm; margin: 0 auto 30px; padding: 11mm 11mm 8mm; background: #fff; display: flex; flex-direction: column }
+  .top { display: flex; align-items: center; gap: 5mm; padding-bottom: 5mm; border-bottom: .7mm solid #5644cb }
+  .top img { width: 17mm; height: 17mm }
+  h1 { margin: 0; font-size: 26px; letter-spacing: -.03em }
+  .top p { margin: 1mm 0 0; font-size: 13.5px; line-height: 1.5; color: #565574 }
+  .top .qr { margin-left: auto; width: 25mm; height: 25mm; flex: none }
+  .list { flex: 1; columns: 2; column-gap: 9mm; margin-top: 5mm }
+  .g { break-inside: avoid; margin-bottom: 4.4mm }
+  h2 { display: flex; align-items: center; gap: 2mm; margin: 0 0 1mm; font-size: 16px }
+  h2 span { padding: .6mm 2.4mm; border-radius: 2mm; background: #5644cb; color: #fff; font-size: 12px }
+  ul { list-style: none; margin: 0; padding: 0 }
+  li { display: grid; grid-template-columns: 9mm 1fr; align-items: baseline; column-gap: 2.5mm; padding: 1mm 0; border-bottom: .2mm solid #e4e3f2 }
+  li b { text-align: right; font-size: 18px; color: #5644cb; font-variant-numeric: tabular-nums }
+  li strong { font-size: 14.5px }
+  li small { margin-left: 1.5mm; font-size: 11.5px; color: #565574 }
+  @media (max-width: 640px) { .sheet { min-height: 0; padding: 18px 16px } .list { columns: 1 } .top { flex-wrap: wrap } .top .qr { display: none } }
+  @page { size: A4; margin: 0 }
+  @media print { body { background: #fff } .bar { display: none } .sheet { margin: 0; width: 210mm; min-height: 296mm; break-after: page } .sheet:last-child { break-after: auto } * { print-color-adjust: exact; -webkit-print-color-adjust: exact } }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="번호표 도구"><a href="./">← 첫 페이지</a><button type="button" data-role="student" aria-pressed="true">학생용</button><button type="button" data-role="teacher" aria-pressed="false">교사용</button><button type="button" class="go" id="print">인쇄하기</button></nav>
+<main class="sheet">
+  <header class="top"><img src="./logo.svg" alt=""><div><h1>MYeVerse 앱 번호표</h1><p>첫 페이지 검색창이나 <b>MY</b> 메뉴에 번호를 쓰고 Enter를 누르면 앱이 열려요.<br><b>tfellow.github.io/web</b></p></div><svg class="qr" id="qr" role="img" aria-label="첫 페이지 QR코드"></svg></header>
+  <div class="list" id="list"><p>번호표를 만들고 있어요…</p></div>
+</main>
+<script type="module">
+  import { encode } from '../qr/qr-engine.js';
+  const list = document.getElementById('list');
+  const make = (tag, text, parent) => { const el = document.createElement(tag); if (text) el.textContent = text; parent?.append(el); return el; };
+  let apps = [], names = new Map();
+  function render(role) {
+    list.replaceChildren();
+    for (let ten = 0; ten < 10; ten++) {
+      const rows = apps.filter(a => a.role === role && Math.floor(a.no / 10) === ten).sort((a, b) => a.no - b.no);
+      if (!rows.length) continue;
+      const box = make('section', '', list); box.className = 'g';
+      const h2 = make('h2', '', box); make('span', ten ? `${ten}0번대` : '1~9번', h2); h2.append(names.get(ten) || '');
+      const ul = make('ul', '', box);
+      for (const a of rows) { const li = make('li', '', ul); make('b', String(a.no), li); const t = make('span', '', li); make('strong', a.name, t); make('small', a.sub, t); }
+    }
+    document.querySelectorAll('[data-role]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.role === role)));
+  }
+  try {
+    const doc = new DOMParser().parseFromString(await (await fetch('./index.html', { cache: 'no-cache' })).text(), 'text/html');
+    doc.querySelectorAll('.app-card[data-no]').forEach(c => apps.push({ no: +c.dataset.no, role: c.dataset.role, name: c.querySelector('h5').textContent.trim(), sub: c.querySelector('.app-subtitle')?.textContent.trim() || '' }));
+    doc.querySelectorAll('.app-group').forEach(g => {
+      const no = +g.querySelector('.app-card[data-no]')?.dataset.no, ten = Math.floor(no / 10);
+      if (!names.has(ten)) names.set(ten, g.querySelector('h4').firstChild.textContent.trim());
+    });
+    render('student');
+  } catch (_) { list.textContent = '번호표를 불러오지 못했어요. 새로고침해 주세요.'; }
+  document.querySelector('.bar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.role) render(b.dataset.role); else window.print(); });
+  const { matrix } = encode('https://tfellow.github.io/web/');
+  const size = matrix.length + 8, svg = document.getElementById('qr'); // 둘레에 4칸을 비워요
+  svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', matrix.flatMap((row, y) => row.map((on, x) => on ? `M${x + 4} ${y + 4}h1v1h-1z` : '')).join(''));
+  path.setAttribute('fill', '#211d43'); path.setAttribute('shape-rendering', 'crispEdges'); svg.append(path);
+</script>
+</body>
+</html>
