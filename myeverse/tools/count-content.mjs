@@ -38,8 +38,6 @@ const COUNTERS = {
   'word-forest': r => ({ words: JSON.parse(r('danuhsup/source/src/data/g2-park.json')).length }),
   'word-arcade': r => ({ words: sum([1, 2], g => JSON.parse(r(`wordarcade/data/g${g}.json`)).words.length) }),
   'word-quest': r => ({ words: JSON.parse(r('wordquest/data/words.json')).length }),
-  'word-rush': r => ({ words: JSON.parse(r('wordrush/data/vocab.json')).items.length }),
-  'english-arcade': r => ({ words: JSON.parse(r('my-english-arcade/data/bank.json')).items.length }),
   'sentence-gym': r => {
     // sentence/core.js 의 SG.load 와 같은 기준 (제목·두 단어 이하 문장은 빼요)
     const skip = new Set(['제목', '부제', '소제목', '날짜']);

@@ -5,7 +5,7 @@
   var GOOGLE_CLIENT_ID = "359186883636-p0v5hfmvii2b91a4d9cccn5099bbsl0c.apps.googleusercontent.com";
   var SB_URL = "https://jkxdhyvnrvsiokbbbjtu.supabase.co";
   var SB_KEY = "sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF"; // 공개 키
-  var BUILTIN = [{ id: "g1", file: "data/g1.json?v=1" }, { id: "g2", file: "data/g2.json?v=1" }];
+  var BUILTIN = [{ id: "g1", file: "data/g1.json?v=2" }, { id: "g2", file: "data/g2.json?v=2" }];
 
   var WA = window.WA = { games: {}, order: [] };
   var $ = WA.$ = function (s, el) { return (el || document).querySelector(s); };
@@ -38,7 +38,29 @@
   WA.pos = function (it) { var m = POS_RE.exec(it.ko || "") || POS_RE.exec(it.def || ""); return m ? m[1].toLowerCase() : (/\s/.test(it.w) ? "phr" : ""); };
   WA.posKo = function (it) { return POS_KO[WA.pos(it)] || ""; };
   WA.ko = function (it) { return String(it.ko || "").replace(POS_RE, ""); };
-  WA.def = function (it) { return String(it.def || "").replace(POS_RE, "").replace(/^\w/, function (c) { return c.toLowerCase(); }); };
+  WA.def = function (it) {
+    var d = String(it.def || "").replace(POS_RE, "").replace(/^\w/, function (c) { return c.toLowerCase(); });
+    WA.answers(it).forEach(function (s) {
+      d = d.replace(new RegExp("(^|[^a-z])" + s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=[^a-z]|$)", "ig"), "$1____");
+    });
+    return d;
+  };
+  // 뜻을 비교하기 좋게 나눠요: 괄호 속 설명은 빼고 쉼표·마침표로 나눠요
+  WA.meanings = function (it) {
+    return WA.ko(it).replace(/\([^)]*\)|\[[^\]]*\]/g, "").split(/[,，/;.]+/).map(function (s) { return WA.norm(s).replace(/^~\s*(을|를|에|에게|와|과|이|가)?\s*/, ""); }).filter(Boolean);
+  };
+  // 뜻이나 영영풀이가 비슷해서 같은 문제의 보기로 함께 내지 않는 단어들
+  var NEAR = {};
+  ["happen|take place", "cheer|cheer for", "bowl|dish|plate", "spot|dot|mark", "finding|result", "scream|shout", "upset|angry", "easy|simple",
+    "wonderful|fantastic", "strange|unusual", "active|lively", "nervous|scared", "a lot|a lot of", "band|orchestra", "contest|race|match|competition",
+    "be interested in|care", "breaktime|rest", "dirty|messy", "delete|remove", "skill|ability", "data|information|knowledge", "cafe|bar", "sofa|bench",
+    "trail|path", "manage|run", "main|basic|important", "invent|form", "attend|take part in", "amazed|shocked", "law|rule|guideline", "tax|income tax|sales tax|property tax"
+  ].forEach(function (g, i) { g.split("|").forEach(function (w) { (NEAR[w] || (NEAR[w] = [])).push(i); }); });
+  WA.near = function (a, b) {
+    var ma = WA.meanings(a), mb = WA.meanings(b);
+    if (ma.some(function (s) { return mb.indexOf(s) >= 0; })) return true;
+    return WA.answers(a).some(function (x) { return (NEAR[low(x)] || []).some(function (i) { return WA.answers(b).some(function (y) { return (NEAR[low(y)] || []).indexOf(i) >= 0; }); }); });
+  };
   // "ad, advertisement" → 정답 여러 개
   WA.answers = function (it) { return String(it.w).split(/\s*[,/]\s*/).map(function (s) { return s.replace(/\(.*?\)/g, "").trim(); }).filter(Boolean); };
   WA.main = function (it) { return WA.answers(it)[0]; };
@@ -121,7 +143,7 @@
   function showLogin(msg) {
     $("#nav").classList.add("hidden");
     $("#main").innerHTML = '<div class="card center"><div style="font-size:64px">🕹️</div><h2>교과서 단어로 노는 MY Word Arcade</h2>' +
-      '<p class="muted">짝짓기 · 빈칸 스펠링 · 어순 조립 · 듣기 · 크로스워드 · 스펠 배틀 · 암호 풀기<br>1·2학년 교과서 단어로 7가지 게임을 즐겨 보세요!</p>' +
+      '<p class="muted">단어 · 문장 · 퍼즐과 배틀<br>1·2학년 교과서 단어로 16가지 게임을 즐겨요!</p>' +
       (msg ? '<p class="err">' + esc(msg) + "</p>" : "") +
       '<div id="gsi" style="display:flex;justify-content:center;margin-top:14px"></div>' +
       '<p class="small muted" style="margin-top:14px">학교 구글 계정(@smy.ms.kr)으로 로그인하세요.</p>' +
@@ -216,9 +238,12 @@
   // ======================================================================
   var cleanup = null;
   WA.onLeave = function (fn) { cleanup = fn; };
+  var turn = 0;
+  WA.later = function (fn, ms) { var t = turn; return setTimeout(function () { if (t === turn) fn(); }, ms); };
   window.addEventListener("hashchange", route);
   function route() {
     if (!state.ready) return;
+    turn++;
     if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
     if (window.speechSynthesis) speechSynthesis.cancel();
     WA.closeOverlay(); window.scrollTo(0, 0);
@@ -229,6 +254,7 @@
     if (h[0] === "review" && h[1] === "play") return play(h[2], true);
     if (h[0] === "review") return viewReview();
     if (h[0] === "me") return viewMe();
+    if (h[0] === "rank") return WA.viewRank();
     if (h[0] === "teacher" && state.admin) return WA.viewTeacher();
     return viewHome();
   }
@@ -239,6 +265,18 @@
   }
 
   // ---------- 홈 ----------
+  WA.groups = [
+    { id: "word", name: "단어", games: ["meaning", "wordpick", "define", "write", "match", "listen", "ox"] },
+    { id: "sentence", name: "문장", games: ["spell", "order", "crypto"] },
+    { id: "puzzle", name: "퍼즐·배틀", games: ["memory", "anagram", "cross", "connect", "wordle", "battle"] }
+  ];
+  function gameGroups(card) {
+    return WA.groups.map(function (group) {
+      return '<section class="arcade-group ' + group.id + '"><h3>' + esc(group.name) +
+        ' <span class="pill">' + group.games.length + '개</span></h3><div class="games">' +
+        group.games.map(card).join("") + "</div></section>";
+    }).join("");
+  }
   function viewHome() {
     var s = state.sel, b = WA.bank(s.bank), best = {};
     state.plays.forEach(function (p) { if (!best[p.game] || p.score > best[p.game]) best[p.game] = p.score; });
@@ -252,11 +290,11 @@
       '<div><label class="k">📖 단원 (여러 개 고를 수 있어요)</label><div class="chips" id="lessons"><button class="chip' + (!s.lessons.length ? " on" : "") + '" data-l="all">전체</button>' +
       WA.lessonsOf(b).map(function (x) { return '<button class="chip' + (s.lessons.indexOf(x.l) >= 0 ? " on" : "") + '" data-l="' + x.l + '">' + x.l + "과 <small>" + x.n + "</small></button>"; }).join("") + "</div></div>" +
       '<div><label class="k">🔢 한 판 문제 수</label><div class="chips" id="count">' + [10, 20, 30].map(function (n) { return '<button class="chip' + (s.count === n ? " on" : "") + '" data-c="' + n + '">' + n + "개</button>"; }).join("") + "</div></div></div></div>" +
-      '<div class="games">' + WA.order.map(function (id) {
+      gameGroups(function (id) {
         var g = WA.games[id];
         return '<button class="game" data-g="' + id + '"><span class="ic">' + g.icon + "</span><b>" + esc(g.name) + "</b><span>" + esc(g.desc) + "</span>" +
           (best[id] != null ? '<span class="best">🏅 최고 ' + WA.num(best[id]) + "점</span>" : '<span class="best muted">처음 도전!</span>') + "</button>";
-      }).join("") + "</div>";
+      });
     $$("#banks .chip").forEach(function (el) { el.onclick = function () { s.bank = el.dataset.b; s.lessons = []; save(); }; });
     $$("#lessons .chip").forEach(function (el) { el.onclick = function () {
       if (el.dataset.l === "all") s.lessons = [];
@@ -311,6 +349,8 @@
 
   // ---------- 결과 ----------
   function finish(g, ctx, res) {
+    if (ctx.over) return;   // 한 판은 한 번만 저장해요
+    ctx.over = true; turn++;
     var words = res.words || [];
     var payload = { game: ctx.id, mode: ctx.mode || res.mode || "", bank: ctx.bank.id, lessons: ctx.lessons,
       n: res.n != null ? res.n : words.length, ok: res.ok != null ? res.ok : words.filter(function (w) { return w.ok; }).length,
@@ -341,6 +381,7 @@
     }).catch(function (e) { $("#saveMsg").textContent = "⚠️ " + errMsg(e); $("#saveMsg").className = "small err"; });
   }
   function restart(g, c) {
+    delete c.over; turn++;
     c.el = $("#main"); c.done = function (res) { finish(g, c, res); };
     if (c.retry && c.pool.length < (g.min || 4)) {   // 틀린 단어가 너무 적으면 같은 단원 단어로 채워요
       var extra = WA.shuffle(c.basePool).filter(function (w) { return c.pool.indexOf(w) < 0; });
@@ -363,7 +404,7 @@
     var active = list.filter(function (x) { return !x.last_ok || x.wrong >= 2; });
     $("#main").innerHTML = '<div class="card"><h2>📕 오답 노트 · ' + esc(b ? b.name : "") + '</h2><p class="muted small">틀린 적 있는 단어가 모여요. 마지막에 틀렸거나 2번 넘게 틀린 단어 <b>' + active.length + "개</b>로 게임을 다시 할 수 있어요. 다시 맞히면 ✅ 로 바뀌어요.</p>" +
       '<div class="chips" style="margin-bottom:10px">' + state.banks.map(function (x) { return '<button class="chip' + (x.id === state.sel.bank ? " on" : "") + '" data-b="' + esc(x.id) + '">' + esc(x.name) + "</button>"; }).join("") + "</div>" +
-      (active.length ? '<div class="games" style="margin-bottom:14px">' + WA.order.map(function (id) { var g = WA.games[id]; return '<button class="game" style="min-height:90px" data-g="' + id + '"><span class="ic">' + g.icon + "</span><b>" + esc(g.name) + "</b></button>"; }).join("") + "</div>" : "") +
+      (active.length ? gameGroups(function (id) { var g = WA.games[id]; return '<button class="game" style="min-height:90px" data-g="' + id + '"><span class="ic">' + g.icon + "</span><b>" + esc(g.name) + "</b></button>"; }) : "") +
       (list.length ? '<div class="wlist">' + list.map(function (x) { return WA.wordRow(byW[x.word], (x.last_ok ? '<span class="pill ok">✅ 다시 맞힘</span> ' : "") + '<span class="pill bad">' + x.wrong + "번 틀림</span>"); }).join("") + "</div>" : '<p class="center muted">아직 틀린 단어가 없어요. 게임을 해 보세요! 🎮</p>') + "</div>";
     WA.bindSpeak($("#main"));
     $$("[data-b]").forEach(function (el) { el.onclick = function () { state.sel.bank = el.dataset.b; state.sel.lessons = []; WA.lset("wa.sel", state.sel); viewReview(); }; });

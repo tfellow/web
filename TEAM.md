@@ -26,7 +26,7 @@
 | 폴더 | 앱 | 처음 만든 AI | 앱 내용 담당 |
 |---|---|---|---|
 | `myeverse/` | MYeVerse 첫 페이지 | ChatGPT | ChatGPT (새 앱 카드 추가만 Claude) |
-| `my-english-arcade/` | MY English Arcade | Codex | Codex (로그인 기록: `AUTH-HANDOFF.md`) |
+| `my-english-arcade/` | MY English Arcade (2026-12-23 Word Arcade로 합침, 옛 주소는 자동 이동) | Codex | Codex (로그인 기록: `AUTH-HANDOFF.md`) |
 | `wordquest/` | MY Word Quest | Codex (게임·화면·문제 엔진) | Codex · 로그인/DB(`js/api.js`, `supabase_wq.sql`)는 Claude |
 | `quizbattle/` | MY Quiz Battle (실시간 퀴즈, MY Kahoot 다음 버전) | Codex (게임·화면·음악·모드, 작업 폴더 `★ChatGPT★/영어 학습 게임/quizbattle`) | Codex · 로그인/실시간/DB(`js/api.js`, `js/api.supabase.js`, `supabase_qb.sql`, `supabase_qb_arcade.sql`)는 Claude |
 | `grammartest/` | MY Grammar Test | Claude (엔진·화면·로그인·DB `supabase_gt.sql`) | Claude · 문항·단원 목록은 `grammar2/data`를 함께 써요 |
@@ -35,7 +35,7 @@
 | `computerexam/` | MY Computer Exam (컴활 2급 필기) | Claude (화면·로그인·DB `supabase_ce.sql`), 문항 초안은 Codex (작업 폴더 `★Claude★/컴퓨터활용능력/work`) | Claude |
 | `historyexam/` | MY History Exam (한국사능력검정 대비: 안내·핵심 정리·외우기·기출 풀이, 표 kh_*) | Antigravity (화면·학습 글·해설) + Claude (기출 자료·검수·로그인·DB `supabase_kh.sql`) | Claude · 기출문제 글·그림은 저작권 때문에 저장소에 올리지 않고 Supabase(비공개)에만 둬요. 작업 폴더 `★Claude★/한국사능력검정` |
 | `textbook/` | 교과서 수업실 | ChatGPT | ChatGPT |
-| `wordrush/` | MY Word Rush | Antigravity | Antigravity |
+| `wordrush/` | MY Word Rush (2026-12-23 Word Arcade로 합침, 옛 주소는 자동 이동) | Antigravity | Antigravity |
 | `writing1/` | MY Writing Tutor (영작문) | Antigravity | Antigravity |
 | `class123/` | MY Class | Antigravity (자리 화면 `seats*`는 Codex+Claude) | Antigravity, `seats*`는 Claude (학생 백업 파일은 절대 커밋 금지) |
 | `seats/` | MY Seats (로그인 없는 자리 바꾸기, 자료는 브라우저에만) | Codex+Claude | Claude |

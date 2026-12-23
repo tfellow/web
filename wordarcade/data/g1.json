@@ -978,7 +978,7 @@
 "l": 3,
 "n": 28,
 "w": "scream",
-"ko": "v. 소리치다. 비명을 지르다",
+"ko": "v. 소리치다, 비명을 지르다",
 "def": "v. to make a loud, high noise with your voice because you are hurt, frightened, excited, etc.",
 "ex": "She screamed when she saw the spider.",
 "exKo": "그녀는 거미를 보고 비명을 질렀다."
@@ -998,7 +998,7 @@
 "l": 3,
 "n": 30,
 "w": "server",
-"ko": "n. 서빙하는 사람, 웨이터, 웨이터리스",
+"ko": "n. 서빙하는 사람, 웨이터, 웨이트리스",
 "def": "n. a person who brings you food and drink at a restaurant",
 "ex": "The server brought us our food quickly.",
 "exKo": "서빙하는 사람이 음식을 빨리 가져다 주었다."
@@ -2868,10 +2868,10 @@
 "l": 8,
 "n": 5,
 "w": "carpet",
-"ko": "n. 카페트",
+"ko": "n. 카펫",
 "def": "n. a thick covering for a floor",
 "ex": "The carpet is soft and clean.",
-"exKo": "그 카페트는 부드럽고 깨끗하다."
+"exKo": "그 카펫은 부드럽고 깨끗하다."
 },
 {
 "g": 1,
@@ -3158,7 +3158,7 @@
 "l": 8,
 "n": 34,
 "w": "for a moment",
-"ko": "잠시동안",
+"ko": "잠시 동안",
 "def": "for a very short time",
 "ex": "He waited for a moment.",
 "exKo": "그는 잠시 동안 기다렸다."

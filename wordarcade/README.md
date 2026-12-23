@@ -6,6 +6,9 @@
 - `index.html`, `style.css` — 화면
 - `core.js` — 로그인, 단어장, 홈, 결과 저장, 오답 노트, 내 기록
 - `games.js` — 게임 7개 (match, spell, order, listen, cross, battle, crypto)
+- `games2.js` — 게임 9개 (meaning, wordpick, define, write, memory, anagram, ox, connect, wordle). MY Word Rush·MY English Arcade와 합칠 때 추가 (Codex 초안, Claude 수정)
+- `rank.js` — 랭킹 화면 (`wa_rank`)
+- `supabase_wa_merge.sql` — 새 게임 저장 허용 + 랭킹 함수 (`supabase_wordarcade.sql` 다음에 실행)
 - `teacher.js` — 교사 화면 (학생 통계, 취약 어휘, 단어장 올리기, 설정)
 - `data/g1.json`, `data/g2.json` — 기본 단어장 (출판사 엑셀에서 변환)
 - `supabase_wordarcade.sql` — 표·함수 (모두 `wa_` 로 시작)

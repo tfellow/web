@@ -118,8 +118,8 @@ const APPS = [
   { id: "cexam", name: "MY Computer Exam", icon: "💻", url: "../computerexam/" },
   { id: "history", name: "MY History Museum", icon: "🏛️", url: "../history/" },
   { id: "hexam", name: "MY History Exam", icon: "📜", url: "../historyexam/" },
-  { id: "myarcade", name: "MY English Arcade", icon: "🎮", url: "../my-english-arcade/" },
-  { id: "wordrush", name: "MY Word Rush", icon: "🏁", url: "../wordrush/" },
+  { id: "myarcade", name: "English Arcade 지난 기록", icon: "🎮", url: "../wordarcade/" },
+  { id: "wordrush", name: "Word Rush 지난 기록", icon: "🏁", url: "../wordarcade/" },
   { id: "warcade", name: "MY Word Arcade", icon: "🕹️", url: "../wordarcade/" },
   { id: "wquest", name: "MY Word Quest", icon: "🔤", url: "../wordquest/" },
   { id: "sgym", name: "MY Sentence Gym", icon: "🏋️", url: "../sentence/" },
@@ -237,7 +237,7 @@ function show(d, email, updated) {
     appCard("cinquain", A.cinquain ? `🖼️ 전시된 시 ${A.cinquain.shown}편` : "", [A.cinquain ? `전시회에 낸 시 ${A.cinquain.n}편` : ""]),
     appCard("daily", A.daily ? `☀️ ${A.daily.days}일 공부했어요` : "", [A.daily && `모두 마친 날 ${A.daily.full}일 · 모은 별 ${A.daily.stars}개`]),
     (() => { const g = A.today; return appCard("today", g ? `퀴즈 ${g.n}일${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : ""]); })(),
-    ...["myarcade", "wordrush", "warcade", "wquest", "sgym"].map(id => { const g = A[id]; return appCard(id, g ? `${g.n}판${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : "", g && g.xp ? `+${g.xp} XP` : ""]); }),
+    ...["warcade", "myarcade", "wordrush", "wquest", "sgym"].filter(id => A[id] || (id !== "myarcade" && id !== "wordrush")).map(id => { const g = A[id]; return appCard(id, g ? `${g.n}판${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : "", g && g.xp ? `+${g.xp} XP` : ""]); }),
     (() => { const q = A.qbattle; return appCard("qbattle", q ? `${q.live}판 · ${q.acc ?? "-"}%` : "", [q && `🏆 3등 안 ${q.top3}번 · 10등 안 ${q.top10}번`, q && q.hw ? `과제 ${q.hw}개` : "", q && q.best ? `최고 ${q.best}등` : ""]); })(),
     k && appCard("kahoot", k ? `${k.live}판 · ${k.acc ?? "-"}%` : "", [k && `🏆 3등 안 ${k.top3}번 · 10등 안 ${k.top10}번`, k && k.hw ? `과제 ${k.hw}개` : "", k && k.best ? `최고 ${k.best}등` : ""]),
   ].join("");
@@ -269,7 +269,7 @@ function demoData() {
 }
 start();
 </script>
-<script src="../assets/my-apps.js?v=29" defer></script>
+<script src="../assets/my-apps.js?v=30" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

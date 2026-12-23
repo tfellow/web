@@ -202,3 +202,50 @@ table.tbl { border-collapse: collapse; width: 100%; font-size: 14px; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
 .sw { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .sw input { width: 24px; height: 24px; }
+
+/* 게임 묶음과 새 게임 */
+.arcade-group { --accent: var(--navy-2); margin: 22px 0; }
+.arcade-group.sentence { --accent: var(--ok); }
+.arcade-group.puzzle { --accent: var(--gold); }
+.arcade-group h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.arcade-group .game { border-left: 5px solid var(--accent); min-width: 0; overflow-wrap: anywhere; }
+.arcade-group .game:hover { border-color: var(--accent); }
+.g2 { overflow-wrap: anywhere; }
+.g2 > .small { margin: 0 0 14px; }
+.g2 button, .gbar #quit, .hero .chip, .card [data-b] { min-height: 44px; min-width: 44px; max-width: 100%; white-space: normal; }
+.g2 input { min-width: 0; max-width: 100%; }
+.g2 .choices { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.g2 .choice small { color: var(--navy-2); margin-right: 4px; }
+.g2grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+.g2grid .choice { padding: 10px 4px; min-height: 70px; font-size: clamp(14px,2.3vw,18px); }
+.g2grid .choice[aria-pressed=true], .memory .choice:not(.up) { background: var(--navy); color: white; border-color: var(--navy); }
+.memory .choice:not(.up) { font-size: 22px; color: var(--gold-2); }
+.memory .up { opacity: 1; transform: rotateY(360deg); transition: transform .32s; }
+.g2solved { background: var(--ok-soft); padding: 8px; border-radius: 12px; text-align: center; margin: 6px 0; }
+.g2entry { text-align: center; font: bold 24px/2 monospace; letter-spacing: .12em; color: var(--navy); }
+.g2 .tile { padding: 0; width: 48px; height: 48px; font-size: 22px; text-transform: uppercase; }
+.g2 .tile:disabled { opacity: .3; }
+.hive { display: grid; grid-template-columns: repeat(6,26px); justify-content: center; row-gap: 3px; }
+.hive .tile { grid-column: span 2; border-radius: 50%; }
+.hive .tile:not(.gold) { background: var(--navy-soft); color: var(--navy); box-shadow: 0 3px 0 var(--line); }
+.g2 .center { padding: 6px 0; }
+.hive .tile:first-child, .hive .tile:nth-child(6) { grid-column: 2 / span 2; }
+.guess { display: flex; justify-content: center; gap: 4px; margin: 4px auto; }
+.guess b { flex: 0 1 44px; aspect-ratio: 1; display: grid; place-items: center; background: var(--line); border-radius: 8px; text-transform: uppercase; }
+.guess .exact { background: var(--ok); color: white; }
+.guess .near { background: var(--gold-2); }
+#currentGuess b { background: var(--paper); border: 2px solid var(--line); }
+#currentGuess b:not(:empty) { border-color: var(--navy-2); }
+.card:has([data-m]) .btn.sm, .top-actions .btn.sm { min-height: 44px; }
+@media (max-width: 540px) {
+  .nav { flex-wrap: wrap; }
+  .g2 { padding: 14px 10px; }
+  .g2grid { gap: 5px; }
+  .g2grid.memory { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .g2 .choices:has(small) { grid-template-columns: 1fr; }
+}
+
+.g2grid .choice small { display: block; margin: 2px 0 0; font-size: 12px; font-weight: 500; color: inherit; opacity: .75; }
+.rank-sel { min-height: 44px; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; background: var(--paper); max-width: 100%; }
+.rank-me td { background: var(--ok-soft); font-weight: 700; }
+@media (max-width: 540px) { .g2grid:not(.memory) .choice { padding: 8px 1px; font-size: 12px; letter-spacing: -.03em; } .g2grid:not(.memory) .choice small { font-size: 11px; } }

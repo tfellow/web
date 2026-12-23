@@ -9,7 +9,7 @@
   function progress(i, n) { return '<div class="prog"><i style="width:' + Math.round(100 * i / n) + '%"></i></div>'; }
   function distract(ctx, it, n, key) {   // 같은 단어장에서 보기를 골라요 (같은 품사 먼저)
     var pos = WA.pos(it), seen = {}; seen[key(it)] = 1;
-    var all = WA.shuffle(ctx.all.filter(function (x) { return x.w !== it.w; }));
+    var all = WA.shuffle(ctx.all.filter(function (x) { return x.w !== it.w && !WA.near(x, it); }));
     var same = all.filter(function (x) { return WA.pos(x) === pos; }), rest = all.filter(function (x) { return WA.pos(x) !== pos; });
     var out = [];
     same.concat(rest).forEach(function (x) { var k = key(x); if (out.length < n && k && !seen[k]) { seen[k] = 1; out.push(x); } });
@@ -22,7 +22,7 @@
   // ======================================================================
   reg("match", {
     icon: "🃏", name: "짝짓기 타임어택", desc: "단어와 뜻 카드를 빨리 짝지어요", min: 4,
-    how: "왼쪽 단어를 누르고 오른쪽에서 짝을 눌러요. 틀리게 누르면 점수가 깎여요.",
+    how: "왼쪽 단어를 누르고 오른쪽에서 짝을 눌러요. 틀린 짝을 누르면 점수가 깎여요.",
     modes: [["ko", "단어 ↔ 한국어 뜻"], ["def", "단어 ↔ 영영풀이"], ["phrase", "숙어 앞 ↔ 뒤"]],
     start: function (ctx) {
       var g = this, words;
@@ -42,7 +42,7 @@
       function round() {
         var R = rounds[ri], L = WA.shuffle(R), Rr = WA.shuffle(R), sel = null, left_n = R.length, rt = now();
         ctx.el.innerHTML = WA.bar(ctx, g, '<span class="s" id="mt">⏱ 0초</span><span class="s">⭐ <b id="ms">' + score + "</b></span>") + progress(ri, rounds.length) +
-          '<div class="stage"><p class="center small muted" style="padding:0 0 10px">' + (ri + 1) + " / " + rounds.length + ' 판 · 틀린 클릭 <b id="mw">' + wrongClicks + "</b></p>" +
+          '<div class="stage"><p class="center small muted" style="padding:0 0 10px">' + (ri + 1) + " / " + rounds.length + '판 · 틀린 횟수 <b id="mw">' + wrongClicks + "</b></p>" +
           '<div class="mgrid"><div class="mcol">' + L.map(function (w) { return '<button class="mcard w" data-k="' + esc(w.w) + '">' + esc(left(w)) + "</button>"; }).join("") + "</div>" +
           '<div class="mcol">' + Rr.map(function (w) { return '<button class="mcard' + (ctx.mode === "def" ? " def" : "") + '" data-v="' + esc(w.w) + '">' + esc(right(w)) + "</button>"; }).join("") + "</div></div></div>";
         WA.bindQuit(ctx, end);
@@ -50,13 +50,13 @@
         $$(".mcard[data-v]").forEach(function (el) { el.onclick = function () {
           if (!sel) { el.classList.add("shake"); setTimeout(function () { el.classList.remove("shake"); }, 400); return WA.toast("왼쪽 단어를 먼저 눌러요"); }
           var k = sel.dataset.k, v = el.dataset.v;
-          var ok = k === v || right(byK(k)) === right(byK(v));
+          var ok = k === v || right(byK(k)) === right(byK(v)) || (ctx.mode === "phrase" && words.some(function (w) { return WA.low(WA.main(w)) === WA.low(left(byK(k)) + " " + right(byK(v))); }));
           if (ok) {
             sel.classList.add("done"); sel.classList.remove("sel"); el.classList.add("done"); sel = null; score += 10; left_n--;
             $("#ms").textContent = score;
             if (!left_n) {
               var sec = (now() - rt) / 1000; score += Math.max(0, Math.round(R.length * 4 - sec)); ri++;
-              setTimeout(ri < rounds.length ? round : end, 350);
+              WA.later(ri < rounds.length ? round : end, 350);
             }
           } else {
             wrongClicks++; res[k] = false; score = Math.max(0, score - 3);
@@ -70,7 +70,7 @@
       function end() {
         clearInterval(timer);
         var done = rounds.slice(0, ri).reduce(function (a, r) { return a.concat(r); }, []);
-        ctx.done({ score: score, ms: now() - t0, words: done.map(function (w) { return { w: w.w, ok: res[w.w] }; }), extra: { wrongClicks: wrongClicks }, kpis: [["틀린 클릭", wrongClicks + "번"]] });
+        ctx.done({ score: score, ms: now() - t0, words: done.map(function (w) { return { w: w.w, ok: res[w.w] }; }), extra: { wrongClicks: wrongClicks }, kpis: [["틀린 횟수", wrongClicks + "번"]] });
       }
       round();
     }
@@ -111,16 +111,16 @@
           combo++; var pts = q.tries ? 5 : (q.heard ? 7 : 10) + Math.min(combo, 5);
           score += pts; solved++;
           $("#bl").textContent = ans; $("#bl").classList.add("pop"); $("#fb").className = "fb ok"; $("#fb").textContent = "정답! +" + pts;
-          WA.say(q.it.ex); queue.shift(); lock(); setTimeout(show, 1100);
+          WA.say(q.it.ex); queue.shift(); lock(); WA.later(show, 1100);
         }
         function wrong(skip) {
           first[q.it.w] = false; combo = 0; q.tries++;
           $("#f").classList.add("shake");
           $("#bl").textContent = ans; $("#fb").className = "fb bad";
-          $("#fb").innerHTML = (skip ? "" : "아쉬워요! ") + "정답은 <b>" + esc(ans) + "</b> · 조금 뒤에 다시 나와요";
+          $("#fb").innerHTML = (skip ? "" : "아쉬워요! ") + "정답은 <b>" + esc(ans) + "</b>" + (q.tries < 3 ? " · 조금 뒤에 다시 나와요" : "");
           queue.shift();
           if (q.tries < 3) queue.splice(Math.min(3, queue.length), 0, q); else solved++;
-          lock(); setTimeout(show, 2200);
+          lock(); WA.later(show, 2200);
         }
         function lock() { $$("#f input, #f button, .row-btns button").forEach(function (b) { b.disabled = true; }); }
       }
@@ -145,7 +145,7 @@
         var it = list[i], toks = WA.tokens(it.ex), tries = 0;
         var chips = toks.map(function (t, k) { return { t: t, k: k }; }), mix;
         do { mix = WA.shuffle(chips); } while (toks.length > 2 && mix.map(function (c) { return c.t; }).join(" ") === it.ex);
-        var placed = [];
+        var placed = [], graded = false;
         ctx.el.innerHTML = WA.bar(ctx, g, '<span class="s">⭐ <b>' + score + "</b></span>") + progress(i, list.length) +
           '<div class="stage"><div class="prompt"><div class="ko" style="font-size:19px">' + esc(it.exKo) + '</div><div class="sub">핵심 단어: <b>' + esc(it.w) + "</b> (" + esc(WA.ko(it)) + ")</div></div>" +
           '<div class="line" id="line"></div><div class="pool" id="pool"></div>' +
@@ -154,26 +154,26 @@
         function draw() {
           $("#line").innerHTML = placed.map(function (c, j) { return '<button class="tok" data-j="' + j + '">' + esc(c.t) + "</button>"; }).join("") || '<span class="muted small" style="padding:10px">아래 단어를 순서대로 눌러요</span>';
           $("#pool").innerHTML = mix.filter(function (c) { return placed.indexOf(c) < 0; }).map(function (c) { return '<button class="tok" data-k="' + c.k + '">' + esc(c.t) + "</button>"; }).join("");
-          $$("#line .tok").forEach(function (b) { b.onclick = function () { placed.splice(+b.dataset.j, 1); draw(); }; });
-          $$("#pool .tok").forEach(function (b) { b.onclick = function () { placed.push(chips[+b.dataset.k]); draw(); }; });
+          $$("#line .tok").forEach(function (b) { b.onclick = function () { if (graded) return; placed.splice(+b.dataset.j, 1); draw(); }; });
+          $$("#pool .tok").forEach(function (b) { b.onclick = function () { if (graded) return; placed.push(chips[+b.dataset.k]); draw(); }; });
           $("#chk").disabled = placed.length !== toks.length;
         }
         draw();
-        $("#reset").onclick = function () { placed = []; draw(); };
+        $("#reset").onclick = function () { if (graded) return; placed = []; draw(); };
         $("#chk").onclick = function () {
           var got = placed.map(function (c) { return c.t; });
           if (WA.norm(got.join(" ")) === WA.norm(it.ex)) {
             var pts = tries ? 5 : 10; score += pts; res.push({ w: it.w, ok: !tries });
             $$("#line .tok").forEach(function (b) { b.classList.add("good"); });
             $("#fb").className = "fb ok"; $("#fb").textContent = "정답! +" + pts; WA.say(it.ex);
-            $("#chk").disabled = true; i++; setTimeout(show, 1400);
+            graded = true; $("#chk").disabled = true; i++; WA.later(show, 1400);
           } else {
             tries++;
             $$("#line .tok").forEach(function (b, j) { if (WA.norm(got[j]) !== WA.norm(toks[j])) b.classList.add("bad"); });
             if (tries >= 2) {
               res.push({ w: it.w, ok: false });
               $("#fb").className = "fb bad"; $("#fb").innerHTML = "정답: <b>" + esc(it.ex) + "</b>"; WA.say(it.ex);
-              $("#chk").disabled = true; $("#reset").disabled = true; i++; setTimeout(show, 3000);
+              graded = true; $("#chk").disabled = true; $("#reset").disabled = true; i++; WA.later(show, 3000);
             } else { $("#fb").className = "fb bad"; $("#fb").textContent = "빨간 칩의 자리가 틀렸어요. 한 번 더!"; }
           }
         };
@@ -188,12 +188,12 @@
   // ======================================================================
   reg("listen", {
     icon: "🎧", name: "듣고 맞히기", desc: "소리를 듣고 뜻을 고르거나 받아써요", min: 4,
-    how: "🔊 버튼을 누르면 단어를 읽어 줘요. 🐢 는 천천히 읽어요.",
+    how: "🔊 버튼을 누르면 읽어 줘요. 🐢 버튼은 천천히 읽어 줘요.",
     modes: [["choice", "듣고 뜻 고르기"], ["type", "듣고 받아쓰기"], ["sent", "문장 듣고 빈칸 쓰기"]],
     start: function (ctx) {
       var g = this, pool = ctx.mode === "sent" ? ctx.pool.filter(function (w) { return !!WA.cloze(w); }) : ctx.pool;
       var list = WA.shuffle(pool).slice(0, ctx.count), i = 0, score = 0, t0 = now(), res = [], replays = 0;
-      if (!WA.canSpeak()) WA.toast("이 기기는 소리 읽기를 지원하지 않아요.");
+      if (!WA.canSpeak()) WA.toast("이 기기에서는 소리를 들을 수 없어요.");
       function show() {
         if (i >= list.length) return end();
         var it = list[i], c = WA.cloze(it), text = ctx.mode === "sent" ? it.ex : WA.main(it), body;
@@ -208,14 +208,14 @@
         ctx.el.innerHTML = WA.bar(ctx, g, '<span class="s">⭐ <b>' + score + "</b></span>") + progress(i, list.length) +
           '<div class="stage"><div class="center" style="padding:6px"><button class="speak" id="sp">🔊</button><div class="row-btns c"><button class="btn sm" id="slow">🐢 천천히</button></div></div>' + body + '<div class="fb" id="fb"></div></div>';
         WA.bindQuit(ctx, end);
-        setTimeout(function () { WA.say(text); }, 300);
+        WA.later(function () { WA.say(text); }, 300);
         $("#sp").onclick = function () { replays++; WA.say(text); };
         $("#slow").onclick = function () { replays++; WA.say(text, true); };
         function after(ok, html) {
           res.push({ w: it.w, ok: ok }); if (ok) score += 10;
           $("#fb").className = "fb " + (ok ? "ok" : "bad"); $("#fb").innerHTML = html;
           $$(".stage button, .stage input").forEach(function (b) { if (b.id !== "sp" && b.id !== "slow") b.disabled = true; });
-          i++; setTimeout(show, ok ? 1100 : 2400);
+          i++; WA.later(show, ok ? 1100 : 2400);
         }
         if (ctx.mode === "choice") $$(".choice").forEach(function (b) { b.onclick = function () {
           var ok = b.dataset.w === it.w;
@@ -230,7 +230,7 @@
             var okA = ctx.mode === "sent" ? [WA.norm(c.ans)] : WA.answers(it).map(WA.norm);
             var ok = okA.indexOf(v) >= 0;
             if ($("#bl")) $("#bl").textContent = ctx.mode === "sent" ? c.ans : "";
-            after(ok, (ok ? "정답! " : "정답은 ") + "<b>" + esc(ctx.mode === "sent" ? c.ans : it.w) + "</b> · " + esc(WA.ko(it)));
+            after(ok, (ok ? "정답! " : "정답: ") + "<b>" + esc(ctx.mode === "sent" ? c.ans : it.w) + "</b> · " + esc(WA.ko(it)));
           };
         }
       }
@@ -323,7 +323,7 @@
           var w = cells[el.dataset.k].w; cur = w.length > 1 && w[0] === cur ? w[1] : (w.filter(function (i) { return !P[i].got; })[0] != null ? w.filter(function (i) { return !P[i].got; })[0] : w[0]); render();
         }; });
         $$(".clue").forEach(function (el) { el.onclick = function () { cur = +el.dataset.i; render(); }; });
-        $("#give").onclick = function () { if (confirm("남은 답을 모두 보여 주고 끝낼까요?")) end(true); };
+        $("#give").onclick = function () { if (confirm("여기서 끝내고 못 푼 단어를 볼까요?")) end(true); };
         if (cur != null) bindBar(P[cur]);
       }
       function xbar(p) {
@@ -348,7 +348,7 @@
         };
         $("#hk").onclick = function () { if (!p.koShown) { p.koShown = true; hints++; } render(); };
         $("#hl").onclick = function () {
-          for (var k = 0; k < p.s.length; k++) { var key = (p.r + (p.d ? k : 0)) + "," + (p.c + (p.d ? 0 : k)); if (!p.show[key] && !cells[key].w.some(function (i) { return P[i].got; })) { p.show[key] = 1; p.rev++; hints++; break; } }
+          for (var k = 0; k < p.s.length; k++) { var key = (p.r + (p.d ? k : 0)) + "," + (p.c + (p.d ? 0 : k)); if (!cells[key].w.some(function (i) { return P[i].got || P[i].show[key]; })) { p.show[key] = 1; p.rev++; hints++; break; } }
           render();
         };
         $("#xf").onsubmit = function (e) {
@@ -357,13 +357,15 @@
             p.got = true; score += Math.max(3, 10 + p.s.length - p.rev * 3 - p.wrong * 2 - (p.koShown ? 2 : 0)); WA.say(p.s);
             var next = P.filter(function (q) { return !q.got; })[0];
             cur = next ? next.i : null; render();
-            if (!next) setTimeout(function () { end(false); }, 700);
+            if (!next) WA.later(function () { end(false); }, 700);
           } else { p.wrong++; $("#xf").classList.add("shake"); inp.select(); setTimeout(function () { var f = $("#xf"); if (f) f.classList.remove("shake"); }, 400); }
         };
       }
       function end(gave) {
-        var words = P.map(function (p) { return { w: p.it.w, ok: p.got && !p.wrong && !p.rev }; });
-        ctx.done({ score: score + (gave ? 0 : 20), ms: now() - t0, hints: hints, n: P.length, words: words, extra: { solved: P.filter(function (p) { return p.got; }).length, gave: !!gave },
+        var all = P.every(function (p) { return p.got; });
+        var tried = P.filter(function (p) { return gave || p.got || p.wrong || p.rev; });
+        var words = tried.map(function (p) { return { w: p.it.w, ok: p.got && !p.wrong && !p.rev }; });
+        ctx.done({ score: score + (all ? 20 : 0), ms: now() - t0, hints: hints, n: tried.length, words: words, extra: { solved: P.filter(function (p) { return p.got; }).length, gave: !!gave },
           kpis: [["힌트", hints + "번"], ["채운 단어", P.filter(function (p) { return p.got; }).length + " / " + P.length]] });
       }
       cur = 0; render();
@@ -438,11 +440,12 @@
           var m = $("#mon"); m.classList.add("hit");
           var fx = document.createElement("div"); fx.className = "dmg"; fx.textContent = "-" + d; m.parentNode.appendChild(fx);
           $("#hp").style.width = Math.max(0, 100 * hp / maxHp) + "%";
-          $("#fb").className = "fb ok"; $("#fb").textContent = (fast ? "⚡ 빠른 공격! " : "") + (combo >= 3 ? "🔥 콤보! " : "") + d + " 데미지";
+          $("#fb").className = "fb ok"; $("#fb").textContent = (fast ? "⚡ 빠른 공격! " : "") + (combo >= 3 ? "🔥 콤보! " : "") + d + " 대미지";
           WA.say(s);
           i++;
-          setTimeout(function () {
-            if (hp <= 0) { kills++; stage++; newMon(); WA.toast("💀 몬스터를 물리쳤어요! STAGE " + stage); }
+          var down = hp <= 0; if (down) kills++;
+          WA.later(function () {
+            if (down) { stage++; newMon(); WA.toast("💀 몬스터를 물리쳤어요! STAGE " + stage); }
             show();
           }, 1100);
         }
@@ -450,7 +453,7 @@
           lock(); combo = 0; hearts--; res.push({ w: it.w, ok: false });
           $("#fb").className = "fb bad"; $("#fb").innerHTML = "💥 몬스터의 반격! " + html;
           $("#bu").value = s;
-          i++; setTimeout(show, 2300);
+          i++; WA.later(show, 2300);
         }
       }
       function end() {
@@ -484,7 +487,7 @@
         var it = list[i], plain = it.ex.toUpperCase(), key, ok;
         do { key = WA.shuffle(ABC.split("")); ok = key.every(function (c, k) { return c !== ABC[k]; }); } while (!ok);
         var enc = {}, dec = {}; ABC.split("").forEach(function (c, k) { enc[c] = key[k]; dec[key[k]] = c; });
-        var guess = {}, fixed = {}, cur = null, checks = 0, myHints = 0;
+        var guess = {}, fixed = {}, cur = null, checks = 0, myHints = 0, graded = false;
         // 많이 나오는 글자부터 일부를 미리 알려 줘요 (글자 수의 약 35%)
         var freq = {}, letters = plain.replace(/[^A-Z]/g, ""); letters.split("").forEach(function (c) { freq[c] = (freq[c] || 0) + 1; });
         var order = Object.keys(freq).sort(function (a, b) { return freq[b] - freq[a]; }), cover = 0;
@@ -503,11 +506,11 @@
             return "<div>" + row.split("").map(function (ch) { return '<button data-ch="' + ch + '"' + (used[ch] ? ' class="used"' : "") + ">" + ch + "</button>"; }).join("") + (ri === 2 ? '<button class="wide" data-ch="">⌫</button>' : "") + "</div>";
           }).join("");
           ctx.el.innerHTML = WA.bar(ctx, g, '<span class="s">' + (i + 1) + " / " + list.length + '</span><span class="s">⭐ <b>' + score + "</b></span>") + progress(i, list.length) +
-            '<div class="stage"><div class="prompt"><div class="sub">💬 ' + esc(it.exKo) + '</div><div class="sub">작은 글자는 암호, 위 칸에 진짜 글자를 넣어요. 같은 암호는 한꺼번에 바뀌어요.</div></div>' +
+            '<div class="stage"><div class="prompt"><div class="sub">💬 ' + esc(it.exKo) + '</div><div class="sub">아래 작은 글자는 암호예요. 위 칸에 진짜 글자를 넣어요. 같은 암호는 한꺼번에 바뀌어요.</div></div>' +
             '<div class="cry">' + html + '</div><div class="kb">' + kb + '</div>' +
             '<div class="row-btns c"><button class="btn" id="hint">💡 이 글자 알려 주기</button><button class="btn big navy" id="chk">확인</button><button class="btn" id="giveup">🏳️ 포기</button></div><div class="fb" id="fb"></div></div>';
           WA.bindQuit(ctx, end);
-          $$(".cl[data-c]").forEach(function (el) { el.onclick = function () { if (!fixed[el.dataset.c]) { cur = el.dataset.c; render(); } }; });
+          $$(".cl[data-c]").forEach(function (el) { el.onclick = function () { if (!graded && !fixed[el.dataset.c]) { cur = el.dataset.c; render(); } }; });
           $$(".kb button").forEach(function (b) { b.onclick = function () {
             if (!cur) return WA.toast("먼저 바꿀 칸을 눌러요");
             var ch = b.dataset.ch;
@@ -559,20 +562,20 @@
             if (need.some(function (c) { return !guess[c]; })) return WA.toast("빈칸을 모두 채워 주세요");
             checks++; totalChecks++;
             if (need.every(function (c) { return guess[c] === dec[c]; })) {
-              var pts = Math.max(20, 100 - myHints * 10 - (checks - 1) * 5); score += pts;
+              graded = true; var pts = Math.max(20, 100 - myHints * 10 - (checks - 1) * 5); score += pts;
               res.push({ w: it.w, ok: myHints <= 2 && checks <= 2 });
               render(); $("#fb").className = "fb ok"; $("#fb").textContent = "🔓 해독 성공! +" + pts; WA.say(it.ex);
               $$(".stage button, .kb button").forEach(function (b) { b.disabled = true; });
-              i++; setTimeout(show, 2200);
+              i++; WA.later(show, 2200);
             } else { render(); $("#fb").className = "fb bad"; $("#fb").textContent = "빨간 글자가 틀렸어요. 다시 생각해 봐요!"; }
           };
           $("#giveup").onclick = function () {
             if (!confirm("정답을 보고 다음 문장으로 갈까요?")) return;
-            Object.keys(freq).forEach(function (p) { guess[enc[p]] = p; fixed[enc[p]] = 1; });
+            graded = true; Object.keys(freq).forEach(function (p) { guess[enc[p]] = p; fixed[enc[p]] = 1; });
             res.push({ w: it.w, ok: false }); render();
             $("#fb").className = "fb bad"; $("#fb").textContent = it.ex;
             $$(".stage button, .kb button").forEach(function (b) { b.disabled = true; });
-            i++; setTimeout(show, 3000);
+            i++; WA.later(show, 3000);
           };
         }
         render();

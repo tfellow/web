@@ -49,8 +49,8 @@ const APPS = [
   { id: "cexam", name: "컴활 필기", icon: "💻", src: "sb", url: "../computerexam/" },
   { id: "history", name: "역사 박물관", icon: "🏛️", src: "sb", url: "../history/" },
   { id: "hexam", name: "한국사 시험", icon: "📜", src: "sb", url: "../historyexam/" },
-  { id: "myarcade", name: "English Arcade", icon: "🎮", src: "sb", url: "../my-english-arcade/" },
-  { id: "wordrush", name: "Word Rush", icon: "🏁", src: "sb", url: "../wordrush/" },
+  { id: "myarcade", name: "English Arcade(이전)", icon: "🎮", src: "sb", url: "../wordarcade/" },
+  { id: "wordrush", name: "Word Rush(이전)", icon: "🏁", src: "sb", url: "../wordarcade/" },
   { id: "warcade", name: "Word Arcade", icon: "🕹️", src: "sb", url: "../wordarcade/" },
   { id: "wquest", name: "단어 퀘스트", icon: "🔤", src: "sb", url: "../wordquest/" },
   { id: "sgym", name: "문장 체육관", icon: "🏋️", src: "sb", url: "../sentence/" },
@@ -545,7 +545,8 @@ async function sbLoad() {
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || ""))) warn("Word Rush", e); }
 
   try { // MY Word Arcade — 게임 1판 = 이벤트 1개
-    const GAME = { match: "짝 맞추기", spell: "철자", order: "순서", listen: "듣기", cross: "십자말풀이", battle: "배틀", crypto: "암호" };
+    const GAME = { match: "짝 맞추기", spell: "철자", order: "순서", listen: "듣기", cross: "십자말풀이", battle: "배틀", crypto: "암호",
+      meaning: "뜻 고르기", wordpick: "단어 찾기", define: "영영풀이", write: "철자 쓰기", memory: "메모리", anagram: "애너그램", ox: "O/X", connect: "커넥션즈", wordle: "워들·스펠링 비" };
     const rows = await sbAll(() => c.from("wa_plays").select("id,email,game,n,ok,score,created_at").order("id"));
     rows.forEach(r => addEvent({ e: r.email, a: "warcade", t: toMs(r.created_at), k: "game", title: "Word Arcade · " + (GAME[r.game] || r.game),
       s: num(r.ok), n: num(r.n) || null, p: num(r.n) ? pct(r.ok, r.n) : null, xp: num(r.score) }));
