@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-23 · Claude · myeverse (app v7, styles v10) · (선생님 요청) 로그인하면 첫 페이지 계정 단추에 "내 계정" 대신 **이메일 앞부분**(@ 앞) 표시, 긴 것은 … 로 줄임 · 이 커밋
 - 2026-12-23 · Claude · myeverse (styles v9), assets/themes (v2) · (선생님 요청) 첫 페이지 "앱 둘러보기" 옆에 **앱 테마** 단추. 첫 페이지 모습은 그대로이고 앱 7개의 테마만 골라요. 새 앱에 테마를 넣으면 myeverse/index.html 의 data-mvt-hub 목록에 앱 이름을 더하세요. 테마 창 스타일은 today 위젯의 .mvt 와 섞이지 않게 .mvt-grid 안으로 한정 · 이 커밋
 - 2026-12-23 · Claude · assets/themes (새 공용 파일 mv-theme.css·js), sentence, speaking, steps, brainup, app (v70), reading2/app (v81), wordarcade (design v2·teacher v3) · (선생님 요청) **화면 테마 7가지를 4개 앱에 추가**, 한 앱에서 고르면 같은 기기의 테마 앱 모두에 적용(열쇠 mv_design·myrp_design·mkp_design·wa_design), 기본 테마 저장은 mv_layouts 세 줄에 함께. 배경 그림은 app/designs/*.svg. style.css에서 단추 글씨 색 등은 var(--on-navy, #fff)처럼 써요. SQL 변경 없음 · 이 커밋
 - 2026-12-23 · Claude + Codex(그림) · wordarcade (design.js·themes.css·icons/·themes/ 새로, core v4·teacher v2·style v5, guide, supabase_design.sql 실행함), myeverse (카드 그림) · (선생님 요청) **게임 아이콘 16개·카드 그림과 화면 테마 7가지**: 배경 그림은 app/designs/*.svg를 함께 써요(지우거나 이름을 바꾸면 안 됨). 학생 선택은 기기에 저장(wa_design), 기본 테마는 교사 화면 → 설정(mv_layouts `arcade-theme`). app/supabase_design.sql을 다시 실행하면 그 뒤에 wordarcade/supabase_design.sql도 실행해요. 뜻에 남던 품사 표시(/ v.)도 고침 · 이 커밋

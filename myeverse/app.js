@@ -93,7 +93,13 @@ const config = {
   googleClientId: '359186883636-p0v5hfmvii2b91a4d9cccn5099bbsl0c.apps.googleusercontent.com'
 };
 function renderAccount() {
-  accountButton.textContent = session ? '내 계정' : '로그인';
+  // 로그인하면 이메일의 앞부분(@ 앞)만 보여요. 전체 이메일은 단추를 누르면 나와요.
+  const accountName = session ? (session.user.email || '').split('@')[0] || '내 계정' : '';
+  const label = document.createElement('span');
+  label.textContent = accountName || '로그인';
+  accountButton.replaceChildren(label);
+  if (accountName) accountButton.setAttribute('aria-label', `내 계정 ${accountName}`);
+  else accountButton.removeAttribute('aria-label');
   googleButton.hidden = !!session;
   logoutButton.hidden = !session;
   accountStatus.textContent = session ? `${session.user.email || 'Google 계정'} 계정으로 로그인했어요.` : '';
