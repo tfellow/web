@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-24 · Claude · teacher (supabase_hub_read_20261224.sql) · (선생님 요청) 지식 여권 교사 화면의 '추천 글' 체크가 저장되도록 r2_books의 featured 칸만 쓰기 권한 추가 (RLS로 관리자만). **SQL 실행 완료** · 이 커밋
 - 2026-12-24 · Claude · teacher (supabase_hub_read_20261224.sql) · (선생님 요청) Teacher Hub가 리딩 메트로 기록과 글·전시실 제목을 못 읽던 문제(403) 해결: tm_units·hm_rooms·r2_books는 제목 등 필요한 칸만, tm_attempts는 전체 읽기 권한 추가. RLS와 쓰기 권한은 그대로. **SQL 실행 완료** · 이 커밋
 - 2026-12-24 · Claude(+Codex 문제·화면·그림, Antigravity 정답 검수) · **listening (새 앱 MY Listening, 46번)**, myeverse(index, stats v13, count-content), assets/my-apps.js(v33, 모든 페이지), teacher(hub v51), me, qr, privacy · (선생님 요청) 중1~고3 영어 듣기: 유형 정리·패턴 연습·실전 문제(직접 만든 593문항, 608물음)·기출 도전(문제지·정답은 Supabase에만, 저장소에 올리지 않음). 음성은 Kokoro로 미리 만든 mp3, 브라우저 음성은 쓰지 않음. SQL listening/supabase_ln.sql 실행 완료. 문항 원본·만드는 도구는 ★Claude★/MY Listening/work (data/*.json 을 직접 고치지 말고 build.py 로).
 - 2026-12-24 [Claude] 작은 불편 고치기 (Rainbow 요청): lunch·vote·manito·rolling·classtoday·writing1·cloze·quizshow·quizbattle 첫 화면에 MY 메뉴(my-apps.js v32, 새 옵션 data-hide-when="선택자" 로 투표용지·편지 쓰기·제한 시간·퀴즈 중에는 숨김). quizshow 확대 허용, 휴대폰 윗줄 넘침 고침(writing1도). textbook·danuhsup·app·reading2·metro·history 와 여권 디자인 6종의 12px 미만 글씨를 12px로(app v72, reading2 v83). metro·speaking·level·history·me·cloze·writing1·quizshow 에 guide.html(공용 모양 assets/guide.css).
