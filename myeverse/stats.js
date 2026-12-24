@@ -16,6 +16,7 @@
     'grammar': [['문제', '개', ['questions']]],
     'speaking': [['대화', '개', ['dialogs']], ['문장', '개', ['sentences']]],
     'listening': [['문항', '개', ['questions']]],
+    'story': [['이야기', '편', ['stories']], ['결말', '가지', ['endings']]],
     'sentence-gym': [['문장', '개', ['sentences']]],
     'computer-exam': [['단원', '개', ['units']], q],
     'history': [['전시실', '개', ['rooms']], q],

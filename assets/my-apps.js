@@ -32,7 +32,8 @@
       [12, "reading2/app/", "🌍", "MY Knowledge Passport", "지식 글 읽고 퀴즈"],
       [13, "metro/", "🚇", "MY Reading Metro", "교과서 본문 읽기"],
       [14, "lessonlab/", "🧪", "MY Lesson Lab", "교과서 단원 워크북"],
-      [15, "escape/", "🗝️", "MY Lesson Escape", "교과서 방탈출"]],
+      [15, "escape/", "🗝️", "MY Lesson Escape", "교과서 방탈출"],
+      [16, "story/", "📸", "MY Story Choice", "내가 고르는 영어 이야기"]],
     ["단어·게임",
       [21, "danuhsup/", "🌳", "MY Word Forest", "단어숲 · 단어 외우기"],
       [22, "wordarcade/", "🕹️", "MY Word Arcade", "교과서 단어 게임 16종"],
@@ -96,8 +97,8 @@
     ".tab:hover,.tab:focus-visible{opacity:1;outline:2px solid #e9c46a;outline-offset:1px}" +
     ".shade{position:fixed;inset:0;background:rgba(15,23,42,.45);opacity:0;pointer-events:none;transition:opacity .18s}" +
     ".panel{position:fixed;left:0;top:0;bottom:0;width:min(320px,86vw);background:#fbf7ef;color:#1f2937;transform:translateX(-102%);transition:transform .2s ease;" +
-    "display:flex;flex-direction:column;box-shadow:6px 0 30px rgba(15,23,42,.3);padding-left:env(safe-area-inset-left,0px)}" +
-    ".open .shade{opacity:1;pointer-events:auto}.open .panel{transform:none}.open .tab{display:none}" +
+    "display:flex;flex-direction:column;padding-left:env(safe-area-inset-left,0px)}" +
+    ".open .shade{opacity:1;pointer-events:auto}.open .panel{transform:none;box-shadow:6px 0 30px rgba(15,23,42,.3)}.open .tab{display:none}" +
     ".head{background:#1e3768;color:#fff;padding:16px 14px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}" +
     ".head b{font-size:17px;letter-spacing:-.01em}.head span{display:block;font-size:12px;color:#e9c46a;font-weight:600;margin-top:2px}" +
     ".x{width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}" +

@@ -105,6 +105,7 @@ const APPS = [
   { id: "pattern", name: "MY Pattern Writing", icon: "🧱", url: "../pattern/" },
   { id: "cinquain", name: "MY Cinquain", icon: "🖼️", url: "../cinquain/" },
   { id: "speaking", name: "MY Speaking", icon: "🎤", url: "../speaking/" },
+  { id: "story", name: "MY Story Choice", icon: "📸", url: "../story/" },
   { id: "listen", name: "MY Listening", icon: "🎧", url: "../listening/" },
   { id: "level", name: "MY Level Test", icon: "🧭", url: "../level/" },
   { id: "vtest", name: "MY Vocab Test", icon: "🔠", url: "../vocab/" },
@@ -219,6 +220,7 @@ function show(d, email, updated) {
     appCard("writing", w ? `${w.n}편 · 평균 ${w.avg}점` : "", [w && w.cefr ? `최근 수준 ${w.cefr}` : ""]),
     appCard("pattern", A.pattern ? `🧱 4단계 끝낸 틀 ${A.pattern.done}개` : "", [A.pattern && A.pattern.tries ? `단계 ${A.pattern.tries}번${A.pattern.rate != null ? " · 한 번에 맞힘 " + A.pattern.rate + "%" : ""}` : "", A.pattern && A.pattern.writings ? `내가 쓴 영작 ${A.pattern.writings}개` : ""]),
     appCard("speaking", A.speaking ? `${A.speaking.lines}줄 · 평균 ${A.speaking.avg}점` : "", [A.speaking && `말하기 ${A.speaking.n}번`]),
+    appCard("story", A.story ? `결말 ${A.story.ends}가지` : "", [A.story ? `${A.story.n}번 읽음` : "", A.story && A.story.acc != null ? `이해 문제 ${A.story.acc}%` : ""]),
     appCard("listen", A.listen ? `${A.listen.q}문항 · ${A.listen.acc}%` : "", [A.listen && A.listen.exams ? `실전·기출 ${A.listen.exams}번 · 최고 ${A.listen.best}%` : ""]),
     appCard("vtest", A.vtest ? `${Number(A.vtest.size || 0).toLocaleString()}단어` : "", [A.vtest && A.vtest.cefr ? `CEFR ${A.vtest.cefr}` : "", A.vtest && A.vtest.n > 1 ? `${A.vtest.n}번 응시` : ""]),
     appCard("gtest", A.gtest ? `📐 ${A.gtest.label || ""}` : "", [A.gtest && A.gtest.score ? `문법 지수 ${A.gtest.score}` : "", A.gtest && A.gtest.items ? `${A.gtest.s}/${A.gtest.items} 맞힘` : "", A.gtest && A.gtest.n > 1 ? `${A.gtest.n}번 응시` : ""]),
@@ -272,7 +274,7 @@ function demoData() {
 }
 start();
 </script>
-<script src="../assets/my-apps.js?v=33" defer></script>
+<script src="../assets/my-apps.js?v=34" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>
