@@ -1,6 +1,6 @@
 /* MYeVerse 화면 테마 (여러 앱이 함께 써요)
  *  - 겉모습만 바꿔요: mv-theme.css. 화면 구조와 기능, 기록은 그대로예요.
- *  - 쓰는 앱: sentence · speaking · steps · brainup. 테마가 먼저 있던 app · reading2/app · wordarcade 는 자기 design.js 를 쓰고, 고른 값만 서로 나눠요.
+ *  - 쓰는 앱: sentence · speaking · listening · steps · brainup. 테마가 먼저 있던 app · reading2/app · wordarcade 는 자기 design.js 를 쓰고, 고른 값만 서로 나눠요.
  *  - 한 앱에서 고르면 같은 기기의 다른 앱도 바뀌어요: 고른 값을 아래 KEYS 모두에 저장해요.
  *  - 고르지 않았으면 선생님이 정한 기본 테마를 써요 (mv_layouts 'passport-theme', 여권·Word Arcade 교사 설정에서 바꿔요).
  *  - 첫 페이지(myeverse)는 <html data-mvt-hub>: 첫 페이지 모습은 그대로 두고 앱 테마만 골라요. 지금 테마 이름은 [data-mvt-now]에 보여요.

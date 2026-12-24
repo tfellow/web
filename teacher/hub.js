@@ -35,6 +35,7 @@ const APPS = [
   { id: "pattern", name: "패턴 작문", icon: "🧱", src: "sb", url: "../pattern/" },
   { id: "cinquain", name: "다섯 줄 영시", icon: "🖼️", src: "sb", url: "../cinquain/" },
   { id: "speaking", name: "말하기", icon: "🎤", src: "sb", url: "../speaking/" },
+  { id: "listen", name: "듣기", icon: "🎧", src: "sb", url: "../listening/" },
   { id: "level", name: "레벨 테스트", icon: "🧭", src: "sb", url: "../level/" },
   { id: "vtest", name: "어휘 테스트", icon: "🔠", src: "sb", url: "../vocab/" },
   { id: "gtest", name: "문법 테스트", icon: "📐", src: "sb", url: "../grammartest/" },
@@ -64,7 +65,7 @@ const APPS = [
 ];
 const APP = Object.fromEntries(APPS.map(a => [a.id, a]));
 const SOURCES = {
-  sb: { name: "Supabase", desc: "독서 여권 · 지식 여권 · 리딩 메트로 · 문법 · 문법 2.0 · 단어숲 · Cloze · 영작문 · 패턴 작문 · Quiz Queens · Brain Up · 두뇌 퍼즐 · 말하기 · 레벨 테스트 · 한국어 어휘 · 기초 테스트 · 기초 학습 · 컴활 필기 · 역사 박물관 · English Arcade · Word Rush · Word Arcade · 문장 체육관 · 매일 공부 · 오늘의 영어 · 학생 명단" },
+  sb: { name: "Supabase", desc: "독서 여권 · 지식 여권 · 리딩 메트로 · 문법 · 문법 2.0 · 단어숲 · Cloze · 영작문 · 패턴 작문 · Quiz Queens · Brain Up · 두뇌 퍼즐 · 말하기 · 듣기 · 레벨 테스트 · 한국어 어휘 · 기초 테스트 · 기초 학습 · 컴활 필기 · 역사 박물관 · English Arcade · Word Rush · Word Arcade · 문장 체육관 · 매일 공부 · 오늘의 영어 · 학생 명단" },
   fk: { name: "Firebase (Kahoot)", desc: "Kahoot · MY Class · 보상" },
 };
 
@@ -260,7 +261,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "daily", "today", "mtf", "puzzle"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "listen", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "daily", "today", "mtf", "puzzle"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -580,6 +581,13 @@ async function sbLoad() {
     rows.forEach(r => addEvent({ e: r.email, a: "sgym", t: toMs(r.created_at), k: "game", title: "문장 체육관 · " + (GAME[r.game] || r.game) + (r.scope ? " (" + r.scope + ")" : ""),
       s: num(r.ok), n: num(r.n) || null, p: num(r.n) ? pct(r.ok, r.n) : null }));
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || ""))) warn("문장 체육관", e); }
+
+  try { // MY Listening: 연습·실전·기출 1번 = 이벤트 1개
+    const LV = { m1: "중1", m2: "중2", m3: "중3", h1: "고1", h2: "고2", h3: "고3" }, KN = { type: "유형 연습", mock: "실전 문제", past: "기출 도전" };
+    const rows = await sbAll(() => c.from("ln_results").select("id,email,lv,kind,total,correct,created_at").order("created_at").order("id"));
+    rows.forEach(r => addEvent({ e: r.email, a: "listen", t: toMs(r.created_at), k: "game", mode: r.kind, title: `듣기 · ${LV[r.lv] || ""} ${KN[r.kind] || ""}`,
+      s: num(r.correct), n: num(r.total), p: pct(r.correct, r.total) }));
+  } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || ""))) warn("듣기", e); }
 
   try { // MY Daily (매일 공부) — 하나라도 마친 날 1일 = 이벤트 1개 (s = 마친 코너 수 = 그날 받은 별)
     const KN = { recap: "복습", warm: "깨우기", read: "읽기", practice: "다지기" }, today = kday(Date.now());
@@ -944,6 +952,11 @@ function cell(id, email, x) {
       const qt = bq ? (bq.queen ? " · " + QN[bq.queen] : "") + " · 배지 " + bq.tiers + "/32" : "";
       return { main: b.pts, on, html: `<span class="m">${b.pts}점 · ${b.n}문제${b.n ? " · " + b.acc + "%" : ""}</span><span class="sub">${b.days}일${b.enN ? " · 영어 " + b.en + "/" + b.enN : ""}${b.d10 ? " · 10문제 완주 " + b.d10 : ""}${qt}</span>`, csv: `${b.pts}점 / ${b.n}문제 ${b.acc}% / ${b.days}일 / 영어 ${b.en}/${b.enN} / 10문제 완주 ${b.d10}${qt.replace(/ · /g, " / ")}` };
     }
+    case "listen": { // 고른 기간에 푼 듣기 문항, 정답률, 실전·기출 횟수
+      if (!s) return x?.lastApp[id] ? { ...none, html: `<span class="sub">${fmtWhen(x.lastApp[id])}</span>`, main: 0 } : none;
+      const d = lnSum(s.items);
+      return { main: d.q, on, html: `<span class="m">🎧 ${d.q}문항 · ${d.acc}%</span><span class="sub">${d.exams ? `실전·기출 ${d.exams}번 · 최고 ${d.best}%` : `연습 ${d.n}번`}</span>`, csv: `${d.q}문항 / 정답률 ${d.acc}% / 실전·기출 ${d.exams}번 / 최고 ${d.best ?? ""}` };
+    }
     case "speaking": {
       if (!s) return x?.lastApp[id] ? { ...none, html: `<span class="sub">${fmtWhen(x.lastApp[id])}</span>`, main: 0 } : none;
       const a = avg(s.ps), lines = new Set(s.items.map(e => e.set + ":" + e.line)).size;
@@ -1216,6 +1229,9 @@ function maybePublish(force) {
   if (!force && state.pub.at && Date.now() - state.pub.at < 10 * 60e3) return;
   clearTimeout(pubT); pubT = setTimeout(publishSummaries, 1500);
 }
+// MY Listening 요약: 푼 문항과 정답률, 실전·기출 횟수와 최고 정답률
+const lnSum = l => { const x = l.filter(e => e.mode !== "type"), q = l.reduce((t, e) => t + num(e.n), 0);
+  return { n: l.length, q, acc: q ? pct(l.reduce((t, e) => t + num(e.s), 0), q) : 0, exams: x.length, best: x.length ? Math.max(...x.map(e => num(e.p))) : null }; };
 // MY Daily 요약: 공부한 날, 모두 마친 날, 모은 별 (쓴 별은 빼지 않아요)
 const dailySum = l => ({ days: l.length, full: l.filter(e => e.s === e.n).length, stars: l.reduce((t, e) => t + num(e.s), 0) });
 // MY Computer Exam 요약: 실전 모의고사 횟수·최고 점수·합격선 넘은 횟수, 푼 문제와 정답률
@@ -1252,6 +1268,7 @@ function studentSummary(p, Mall, Mweek) {
   const wr = items("writing"); if (wr.length) apps.writing = { n: wr.length, avg: Math.round(avg(wr.map(e => num(e.s)))), cefr: wr.slice().sort((a, b) => b.t - a.t)[0]?.cefr || "", last: last("writing") };
   const bu = items("brainup"); if (bu.length) { const b = buStats(bu); apps.brainup = { pts: b.pts, n: b.n, acc: b.acc, days: b.days, en: b.en, enN: b.enN, d10: b.d10, last: last("brainup") }; }
   const bq = state.snap.brainup.get(p.email); if (bq && apps.brainup) { apps.brainup.tiers = bq.tiers; apps.brainup.queen = bq.queen; }
+  const lnx = items("listen"); if (lnx.length) apps.listen = { ...lnSum(lnx), last: last("listen") };
   const spk = items("speaking"); if (spk.length) apps.speaking = { n: spk.length, avg: Math.round(avg(spk.map(e => num(e.s)))), lines: new Set(spk.map(e => e.set + ":" + e.line)).size, last: last("speaking") };
   const s2 = items("sentence2"); if (s2.length) { const ok = s2.reduce((t, e) => t + num(e.s), 0), n = s2.reduce((t, e) => t + num(e.n), 0); apps.sentence2 = { n, acc: pct(ok, n), days: s2.length, xp: s2.reduce((t, e) => t + num(e.xp), 0), last: last("sentence2") }; }
   for (const id of ["history", "myarcade", "wordrush", "warcade", "wquest", "sgym", "today"]) {
@@ -1357,7 +1374,7 @@ function renderConn() {
   });
   box.querySelectorAll("[data-out]").forEach(b => b.onclick = async () => {
     const id = b.dataset.out;
-    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "daily", "today", "mtf", "puzzle"]); renderConn(); render(); }
+    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "listen", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "daily", "today", "mtf", "puzzle"]); renderConn(); render(); }
     else fbSignOut(id);
   });
 }
@@ -1488,6 +1505,7 @@ const lexTxt = x => x == null ? "" : (x < 0 ? "BR" + Math.abs(x) : x) + "L";
 function evValue(ev) {
   if (ev.a === "passport" || ev.a === "knowledge") return (isMedal(ev.medal) ? { gold: "🥇", silver: "🥈", bronze: "🥉" }[ev.medal] + " " : "") + `${ev.s}/${ev.n}`;
   if (ev.k === "stamp") return "🏷️ 스탬프";
+  if (ev.a === "listen") return `🎧 ${ev.s}/${ev.n}${ev.s === ev.n ? " ⭐" : ""}`;
   if (ev.a === "speaking") return `🎤 ${ev.s}점`;
   if (ev.a === "metro") return ev.k === "summary" ? "🧩 완성" : `🚇 ${ev.s}/${ev.n}`;
   if (ev.a === "daily") return `☀️ ${ev.s}/${ev.n}${ev.s === ev.n ? " ⭐" : ""}`;

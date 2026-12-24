@@ -81,6 +81,11 @@ const COUNTERS = {
     const idx = run(r('pattern/data/index.js'), 'PW_INDEX');
     return { frames: idx.frames.length, expressions: idx.comm.length, questions: (idx.frames.length + idx.comm.length) * 4 };
   },
+  'listening': r => {
+    // 직접 만든 듣기 문항 (긴 담화는 물음 두 개로 셈). 기출은 넣지 않아요
+    const items = ['m1', 'm2', 'm3', 'h1', 'h2', 'h3'].flatMap(lv => JSON.parse(r(`listening/data/${lv}.json`)));
+    return { questions: sum(items, i => i.qs ? i.qs.length : 1) };
+  },
   'puzzle-lab': r => {
     // 문제는 그때그때 만들어요. 퍼즐 종류(index.html의 types/*.js) + 영어 낱말 퍼즐 단어장(data/words.js)
     const types = (r('puzzle/index.html').match(/src="types\/[a-z_]+\.js/g) || []).length;

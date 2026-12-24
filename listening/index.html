@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY Listening · 영어 듣기 연습</title>
+<link rel="icon" href="../assets/myeverse/logo.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="../assets/themes/mv-theme.css?v=1">
+<script>/* 고른 화면 테마를 처음부터 적용해요 (목록과 순서는 assets/themes/mv-theme.js 와 같게) */
+(function () { try { var L = localStorage, d = L.getItem("mv_design") || L.getItem("myrp_design") || L.getItem("mkp_design") || L.getItem("wa_design") || L.getItem("mv_design_default") || "";
+  if (/^(glass|bento|pop|clay|journal|midnight)$/.test(d)) document.documentElement.setAttribute("data-design", d); } catch (e) {} })();</script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
+</head>
+<body>
+<header class="top">
+ <a href="../myeverse/" aria-label="MYeVerse 첫 화면"><img src="../assets/myeverse/logo.svg" width="44" height="44" alt=""></a>
+ <a class="brand" href="#/"><div><h1>MY Listening</h1><p>영어 듣기 연습 · MYeVerse</p></div></a>
+ <nav class="top-actions"><button class="btn" data-mvtheme>테마</button><a class="btn" href="guide.html">사용 방법</a><span id="account"></span></nav>
+</header>
+<main id="main">불러오는 중…</main>
+<div id="toast" role="status" class="toast" hidden></div>
+<script type="module" src="js/app.js?v=1" defer></script>
+<script src="../assets/my-apps.js?v=33" data-hide-hash="^#/l/[^/]+/(play|exam|past)/|^#/teacher" defer></script>
+<script src="../assets/themes/mv-theme.js?v=1" defer></script>
+<script src="../assets/myeverse-brand.js?v=3" defer></script>
+</body>
+</html>

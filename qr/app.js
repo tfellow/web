@@ -1,5 +1,5 @@
 import {kinds,payload,batchRows,urlFor} from './payload.js?v=1'
-import {apps} from './apps.js?v=1'
+import {apps} from './apps.js?v=2'
 import {cardURL} from './treasure.js?v=1'
 import {render,esc,symbol,resetCache} from './art.js?v=1'
 import {load,save,watch,validate,download,fresh} from './store.js?v=1'
