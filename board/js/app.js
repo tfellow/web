@@ -346,7 +346,19 @@ function printing(){
  }
  format.onchange=by.onchange=refresh=draw
 }
-window.addEventListener('hashchange',start)
+// 새 판이 올라오면 저절로 새로 연다. 글을 쓰거나 전체 화면으로 보는 중에는 건드리지 않고 다음에 다시 살핀다
+const mine=+new URL(import.meta.url).searchParams.get('v')||0
+let asked=0
+async function renew(){
+ if(document.hidden||Date.now()-asked<20000)return
+ asked=Date.now()
+ try{let html=await (await fetch(location.pathname+location.search,{cache:'no-cache'})).text(),next=+(html.match(/app\.js\?v=(\d+)/)?.[1]||0)
+ if(next<=mine||sessionStorage.getItem('bd.new')===String(next)||document.querySelector('dialog[open],.full')||document.fullscreenElement||edit?.())return
+ sessionStorage.setItem('bd.new',next);location.reload()}catch{}
+}
+renew();setInterval(renew,120000)
+document.addEventListener('visibilitychange',renew)
+window.addEventListener('hashchange',()=>{renew();start()})
 window.addEventListener('beforeunload',e=>{if(edit?.()){e.preventDefault();e.returnValue=true}})
 if(teacher)api.sweep()
 start()
