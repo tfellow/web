@@ -210,15 +210,15 @@ main:not(:has(*)){text-align:center;padding:26vh 20px;font-size:1.3rem;font-weig
 .string path:nth-child(2){stroke:#c9b088;stroke-width:5}
 .slot:not(.tail) .string g+g{display:none}
 .v-two .hl-row:not(:only-child) .string{top:-31px}
-.scene2 .hang{position:relative;transform-origin:50% -30px;animation:hl-sway 7s ease-in-out infinite alternate}
-.v-flow.scene2 .hang,.v-two.scene2 .hang{animation:none}
+.scene2 .hang{position:relative;transform-origin:50% -30px;animation:hl-sway 5s ease-in-out infinite alternate}
+.v-two.scene2 .hl-row:not(:only-child) .hang{transform-origin:50% -25px}
 .scene2 .paper{transform-origin:50% 0}
-.scene2 .slot:nth-child(even) .hang{animation-delay:-3.6s;animation-duration:8s}
+.scene2 .slot:nth-child(even) .hang{animation-delay:-2.6s;animation-duration:5.8s}
 .scene2 .hl-track,.v-one.scene2 .slot{z-index:2}
 .scene2 .hold{display:none}
 .scene2 .hang:after{content:"";position:absolute;z-index:2;pointer-events:none;top:-59px;left:calc(50% - 19px);width:38px;height:76px;background:url(assets/clip.svg) 0 0/100% 100% no-repeat}
 .v-two.scene2 .hl-row:not(:only-child) .hang:after{top:-48px;left:calc(50% - 15px);width:30px;height:60px}
-@keyframes hl-sway{from{transform:rotate(-.4deg)}to{transform:rotate(.4deg)}}
+@keyframes hl-sway{from{transform:rotate(-.9deg)}to{transform:rotate(.9deg)}}
 /* 별빛 등불: 은은하게 빛나고 천천히 떠오르기 */
 .scene3 .paper{background:linear-gradient(#fff8dc,#ffeab4);border-radius:26px;border:0;outline:0;box-shadow:0 0 0 5px #a8622f,0 0 0 7px #ffd98a,0 0 60px 8px #ffc35c8c,inset 0 0 44px #ffcf6b73}
 .scene3 .hold{display:none}
