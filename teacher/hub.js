@@ -591,7 +591,8 @@ async function sbLoad() {
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || ""))) warn("듣기", e); }
 
   try { // MY Story Choice: 이야기를 끝까지 한 번 읽음 = 이벤트 1개 (s/n = 이해 문제)
-    const EN = { platform: "Platform 3", white: "The White Wall", ticket: "Two Tickets", friday: "First Friday, Always", letter: "Almost Forty Years", notyet: "Not Yet" };
+    const EN = { platform: "Platform 3", white: "The White Wall", ticket: "Two Tickets", friday: "First Friday, Always", letter: "Almost Forty Years", notyet: "Not Yet",
+      hands: "Four Hands", curtain: "The Seven O'Clock Ghost", dance: "Our Five Minutes", night: "The Night Keys", words: "Somebody Else's Words", closed: "Case Closed" };
     const rows = await sbAll(() => c.from("sy_runs").select("id,email,story,level,ending,q_total,q_correct,created_at").order("created_at").order("id"));
     rows.forEach(r => addEvent({ e: r.email, a: "story", t: toMs(r.created_at), k: "story", unit: r.story + "." + r.ending, title: `이야기 결말 · ${EN[r.ending] || r.ending} (${r.level === "b" ? "B1" : "A2"})`,
       s: num(r.q_correct), n: num(r.q_total) || null, p: num(r.q_total) ? pct(r.q_correct, r.q_total) : null }));

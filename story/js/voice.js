@@ -39,3 +39,26 @@ export function shutter(vol = .5) {
     }
   } catch {}
 }
+const ctx = () => { ac ||= new AudioContext(); if (ac.state === 'suspended') ac.resume(); return ac }
+/** 똑, 똑, 똑 */
+export function knock(vol = .7) {
+  try {
+    const c = ctx()
+    for (const i of [0, 1, 2]) {
+      const t = c.currentTime + .05 + i * .42, o = c.createOscillator(), g = c.createGain()
+      o.type = 'triangle'; o.frequency.setValueAtTime(210, t); o.frequency.exponentialRampToValueAtTime(85, t + .07)
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + .13); o.connect(g).connect(c.destination); o.start(t); o.stop(t + .15)
+    }
+  } catch {}
+}
+/** 솔(G4)을 세 번 */
+export function sol(vol = .3) {
+  try {
+    const c = ctx()
+    for (const i of [0, 1, 2]) for (const [k, a] of [[1, 1], [2, .42], [3, .18], [4, .08]]) {
+      const t = c.currentTime + .05 + i * .72, o = c.createOscillator(), g = c.createGain()
+      o.frequency.value = 392 * k; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol * a, t + .008); g.gain.exponentialRampToValueAtTime(.0005, t + 1.5 / k ** .5)
+      o.connect(g).connect(c.destination); o.start(t); o.stop(t + 1.6)
+    }
+  } catch {}
+}

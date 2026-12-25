@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-25 · Claude(+Antigravity 그림 33장·영어 검수) · **story (두 번째 이야기 The Song Thief, 노래 도둑)**, myeverse(index 카드 글, count-content), teacher(hub v53 결말 이름) · (선생님 요청) 축제 전날 밤 사라진 악보를 찾는 학교 미스터리. 장면 38개, 결말 6개, A2·B1 두 수준, 소리 76개(Kokoro). 이야기마다 다른 것(제목·결말·등장인물·말)은 새 파일 `story/js/stories.js`에, 글은 `story/data/<id>.json`에 있어요. 첫 화면은 이야기 두 편을 고르는 책꽂이. **SQL 변경 없음** · 이 커밋
 - 2026-12-24 · Claude(+Codex 그림 33장, Antigravity 영어·정답 검수) · **story (새 앱 MY Story Choice, 16번)**, myeverse(index, stats v14, count-content, story.jpg), assets/my-apps.js(v34, 모든 페이지: 닫힌 메뉴의 그림자가 왼쪽 끝에 비치던 것도 고침), teacher(hub.js v52: story), me, qr, privacy, TEAM · (선생님 요청) 영어 문장을 골라 결말을 바꾸는 이야기 앱. 첫 이야기 The Fourth Photo: 37장면, 결말 6가지, A2·B1, 인물별 목소리(Kokoro mp3), 교사 화면. sy_ 표 SQL 실행함(supabase_sy.sql). 이야기 고치기: ★Claude★/MY Story Choice/work 에서 build.py → tts.py → build.py
 - 2026-12-24 · Claude · teacher (supabase_hub_read_20261224.sql) · (선생님 요청) 지식 여권 교사 화면의 '추천 글' 체크가 저장되도록 r2_books의 featured 칸만 쓰기 권한 추가 (RLS로 관리자만). **SQL 실행 완료** · 이 커밋
 - 2026-12-24 · Claude · teacher (supabase_hub_read_20261224.sql) · (선생님 요청) Teacher Hub가 리딩 메트로 기록과 글·전시실 제목을 못 읽던 문제(403) 해결: tm_units·hm_rooms·r2_books는 제목 등 필요한 칸만, tm_attempts는 전체 읽기 권한 추가. RLS와 쓰기 권한은 그대로. **SQL 실행 완료** · 이 커밋
