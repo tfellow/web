@@ -47,7 +47,7 @@
 | `vote/`, `ballot/` | MY Class Vote (학교 계정 로그인만 쓰는 선거, 이메일 명단), MY Ballot Box (로그인 없는 선거: 기기 한 대 `ballot/`, 각자 기기 `ballot/online/`) | Codex (화면·그림, 작업 폴더 `★ChatGPT★/영어 학습 게임/classvote`), `vote/` 화면은 2026-12-19부터 Claude | Codex · `vote/` 화면(app.js)과 서버(`vote/js/api.js`, `ballot/online/js/api.js`, `auth.js`, Edge Function `classvote`, 표 el_*)는 Claude. 누가 누구를 뽑았는지 이어 붙일 수 있는 자료는 절대 만들지 않아요 |
 | `quiz/`, `quiz-queens/` | Quiz Queens | Antigravity | Antigravity |
 | `app/` | MY Reading Passport | 선생님 업로드 | Claude |
-| `books/` | 전자책 플립북 (독서 여권 교재 A1·A2·B1, 22번 앱을 여세요, 강의안, 사례 보고서. 로그인·서버 저장 없음) | Claude | Claude (`★Claude★/플립북/build_site.py`로 만들어요. index.html을 직접 고치지 않아요) |
+| `books/` | 전자책 플립북 (독서 여권 교재 A1~B2 학생용·교사용(-teacher), 22번 앱을 여세요, 강의안, 사례 보고서. 로그인·서버 저장 없음) | Claude | Claude (`★Claude★/플립북/build_site.py`로 만들어요. index.html을 직접 고치지 않아요) |
 | `cloze/`, `danuhsup/` | MY Cloze, MY Word Forest | Claude | Claude |
 | `brainup/`, `grammar/`, `level/`, `metro/`, `history/` | Brain Up, 문법, Level Test, Reading Metro, History Museum | Claude | Claude |
 | `quizshow/`, `kahoot/`, `reading2/`, `speaking/` | Quiz Show, Kahoot, Knowledge Passport, Speaking | Claude | Claude |

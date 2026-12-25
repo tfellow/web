@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-26 · Claude · **books, myeverse (첫 페이지 전자책)** · (선생님 요청) MY Reading Passport **B2 학생용**과 **A1·A2·B1·B2 교사용** 플립북을 추가. 학생용 읽기·교과서에 B2 카드, 교사용 교사 도구에 교사용 교재 카드 4장(학생용과 같은 data-app, data-role만 teacher). 광고판·로그인판 링크는 첫 페이지에 남아 있지 않음 · 이 커밋
 - 2026-12-26 · Claude · **myeverse (qr-popup.js 새 파일, app v10, styles v13, index)** · (선생님 요청) **앱 번호를 누르면 큰 QR코드 창**: 교사용 목록에서는 로그인 없이, 학생용 목록에서는 선생님(관리자, is_admin) 계정으로 로그인했을 때만 번호가 단추가 돼요. 학생에게는 그대로 글자라서 누르면 앱이 열려요. QR 주소는 늘 학생용 주소이고(같은 앱의 학생용 카드에서 찾음), 교사용 카드만 있는 앱의 학생 주소가 따로 있으면 카드에 `data-qr`을 써요(지금은 MY Ballot Box). QR은 qr/qr-engine.js로 그려요. SQL 변경 없음 · 이 커밋
 - 2026-12-26 · Claude · **board** · (선생님 확인 중 발견) 학생 브라우저가 예전 화면을 쥐고 있어 시화 단추가 안 보이던 일: 앱이 열릴 때와 2분마다 새 판이 있는지 살펴 저절로 새로 엶(글을 쓰거나 전체 화면일 때는 기다림, 판마다 한 번만). 앞으로 board를 고치면 index.html·teacher.html의 app.js ?v= 번호를 꼭 올려야 이 기능이 작동함. app.js v10 · 이 커밋
 - 2026-12-26 · Claude · **books (새 폴더), myeverse (첫 페이지 전자책)** · (선생님 요청) 광고도 로그인도 없는 **플립북 6권**을 사이트에 직접 올림: open22, lecture, report, passport-a1·a2·b1. 쪽그림(001.webp…)을 보는 쪽부터 불러옴. 첫 페이지 책 카드는 한 권에 하나로 정리하고 FlipHTML5·학교 로그인 링크는 뺌. 원본과 만드는 파일은 `★Claude★/플립북/build_site.py`·`template.html` (books/ 안의 index.html은 직접 고치지 않기) · 이 커밋
