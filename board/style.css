@@ -204,16 +204,16 @@ main:not(:has(*)){text-align:center;padding:26vh 20px;font-size:1.3rem;font-weig
 .scene1 .slot:nth-child(even){--lean:-1.2}.scene1 .slot:nth-child(3n){--lean:.5}
 .v-one .hang{transform:none}
 /* 노을 빨랫줄: 줄에 집게로 매달기 */
-.rope{position:absolute;z-index:1;inset-inline:-10px;top:26px;height:7px;border-radius:4px;background:repeating-linear-gradient(118deg,#e9c993 0 6px,#b98a55 6px 10px);box-shadow:0 2px 3px #3a1d2a66}
-.v-two .hl-row:not(:only-child) .rope{top:12px}
-.scene2 .hang{position:relative;transform-origin:50% -28px;animation:hl-sway 5s ease-in-out infinite alternate}
-.v-two.scene2 .hl-row:not(:only-child) .hang{transform-origin:50% -24px}
+.rope{position:absolute;z-index:1;inset-inline:-10px;top:28px;height:7px;border-radius:4px;background:repeating-linear-gradient(118deg,#e9c993 0 6px,#b98a55 6px 10px);box-shadow:0 2px 3px #3a1d2a66}
+.v-two .hl-row:not(:only-child) .rope{top:22px}
+.scene2 .hang{position:relative;transform-origin:50% -30px;animation:hl-sway 5s ease-in-out infinite alternate}
+.v-two.scene2 .hl-row:not(:only-child) .hang{transform-origin:50% -25px}
 .scene2 .paper{transform-origin:50% 0}
 .scene2 .slot:nth-child(even) .hang{animation-delay:-2.6s;animation-duration:5.8s}
 .scene2 .slot,.scene2 .hl-track{z-index:2}
 .scene2 .hold{display:none}
-.scene2 .hang:after{content:"";position:absolute;z-index:2;top:-48px;left:calc(50% - 9px);width:18px;height:62px;border-radius:4px 4px 6px 6px;background:linear-gradient(#5f666b,#aab1b6 45%,#6b7277) 0 17px/100% 6px no-repeat,linear-gradient(90deg,#b98750,#efcf9d 42%,#8a5c30 48% 52%,#e2bb84 58%,#a87440);box-shadow:0 2px 4px #3a1d2a80}
-.v-two.scene2 .hl-row:not(:only-child) .hang:after{top:-40px;height:54px;background-position:0 13px,0 0}
+.scene2 .hang:after{content:"";position:absolute;z-index:2;pointer-events:none;top:-59px;left:calc(50% - 19px);width:38px;height:76px;background:url(assets/clip.svg) 0 0/100% 100% no-repeat}
+.v-two.scene2 .hl-row:not(:only-child) .hang:after{top:-48px;left:calc(50% - 15px);width:30px;height:60px}
 @keyframes hl-sway{from{transform:rotate(-.9deg)}to{transform:rotate(.9deg)}}
 /* 별빛 등불: 은은하게 빛나고 천천히 떠오르기 */
 .scene3 .paper{background:linear-gradient(#fff8dc,#ffeab4);border-radius:26px;border:0;outline:0;box-shadow:0 0 0 5px #a8622f,0 0 0 7px #ffd98a,0 0 60px 8px #ffc35c8c,inset 0 0 44px #ffcf6b73}

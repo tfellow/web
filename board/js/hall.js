@@ -180,7 +180,7 @@ export function openHall(ui, { back, start = {}, save, clean: bye }) {
       nodes.clear()
       goal = push = 0
     }
-    const rh = H / n, top = rope ? (n > 1 ? 40 : 58) : n > 1 ? 14 : 22, label = scene === 0 ? (n > 1 ? 42 : 54) : 0, room = rh - top - label - (n > 1 ? 14 : 22)
+    const rh = H / n, top = rope ? (n > 1 ? 50 : 62) : n > 1 ? 14 : 22, label = scene === 0 ? (n > 1 ? 42 : 54) : 0, room = rh - top - label - (n > 1 ? 14 : 22)
     const fw = Math.round(Math.min(W * 0.8, n > 1 ? room * 1.35 : room * 0.8, n > 1 ? 560 : 580)), fh = Math.round(Math.min(room, fw * (n > 1 ? 0.95 : same ? 1.24 : 1.42)))
     const pad = Math.round(mid(11, fw * 0.045, 24))
     root.style.setProperty('--pad', pad + 'px')
@@ -310,7 +310,7 @@ export function openHall(ui, { back, start = {}, save, clean: bye }) {
     const paper = node.querySelector('.paper'), words = node.querySelector('.words'), pics = node.querySelector('.pics'), h = has(c), r = ratio(c), k = mid(0.42, Math.min(W / 1920, H / 900), 1.25)
     const pad = Math.round(mid(14, 38 * k, 46)), rim = scene === 0 ? 18 : scene === 1 ? 12 : 0
     root.style.setProperty('--pad', pad + 'px')
-    const top = scene === 2 ? 58 : 18, label = scene === 0 ? 62 : 14, maxW = Math.min(W * (W < 700 ? 0.92 : 0.86), 1560), maxH = H - top - label, edge = 2 * (pad + rim)
+    const top = scene === 2 ? 62 : 18, label = scene === 0 ? 62 : 14, maxW = Math.min(W * (W < 700 ? 0.92 : 0.86), 1560), maxH = H - top - label, edge = 2 * (pad + rim)
     const spare = maxH - edge - (scene === 0 ? 0 : 50) - (h.chip ? 56 : 0), wide = h.pic && h.text && W > H * 1.05 && W > 760
     paper.classList.toggle('wide', wide)
     paper.style.maxHeight = maxH + 'px'

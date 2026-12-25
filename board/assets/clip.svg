@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 76" width="152" height="304">
+<defs>
+<linearGradient id="a"><stop offset="0" stop-color="#b57c43"/><stop offset=".3" stop-color="#f0cd97"/><stop offset=".75" stop-color="#dcae72"/><stop offset="1" stop-color="#a97038"/></linearGradient>
+<linearGradient id="b"><stop offset="0" stop-color="#b9834a"/><stop offset=".35" stop-color="#f3d3a0"/><stop offset=".8" stop-color="#d3a164"/><stop offset="1" stop-color="#96602f"/></linearGradient>
+<linearGradient id="m" x2="0" y2="1"><stop offset="0" stop-color="#eef2f4"/><stop offset=".5" stop-color="#9aa3a9"/><stop offset="1" stop-color="#5d666c"/></linearGradient>
+</defs>
+<path d="M4 4Q4 2 6 2H11.5Q13.4 2 13.8 4L18 21H20L24.2 4Q24.6 2 26.5 2H32Q34 2 34 4L31.6 34 29.6 70Q29.3 74 26 74H12Q8.700 74 8.400 70L6.400 34Z" transform="translate(1.600 1.800)" fill="#2b1420" opacity=".28"/>
+<path d="M4 4Q4 2 6 2H11.5Q13.400 2 13.800 4L18.700 23V74H12Q8.700 74 8.400 70L6.400 34Z" fill="url(#a)" stroke="#85552a" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M34 4Q34 2 32 2H26.500Q24.600 2 24.200 4L19.300 23V74H26Q29.300 74 29.600 70L31.600 34Z" fill="url(#b)" stroke="#85552a" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M8 7 11.300 30M12.300 42 13.300 68M28.800 8 26.600 26M25.600 44 24.800 69M10.300 44 10.900 58" stroke="#9c6632" stroke-width=".7" stroke-linecap="round" fill="none" opacity=".55"/>
+<path d="M19 40V74" stroke="#6d431f" stroke-width="1.100"/>
+<path d="M8.200 60H18.700M19.300 60H29.800" stroke="#85552a" stroke-width=".8" opacity=".6"/>
+<path d="M5.200 34.500 19 29 32.800 34.500M5.200 31 19 27.500 32.800 31" stroke="#4d555a" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M5.200 34 19 28.500 32.800 34M5.200 30.500 19 27 32.800 30.500" stroke="#c9d0d4" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="19" cy="29" r="6" fill="url(#m)" stroke="#4d555a" stroke-width=".8"/>
+<circle cx="19" cy="29" r="3.900" fill="none" stroke="#6b747a" stroke-width=".8"/>
+<circle cx="19" cy="29" r="2.100" fill="#59442f"/>
+</svg>
