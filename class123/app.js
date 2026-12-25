@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Class123 Plus - 메인 애플리케이션 로직 (app.js)
+   MY Class - 메인 애플리케이션 로직 (app.js)
    현재 버전: v2.1.1 (다중 선택 플로팅 바 줄바꿈 방지 및 가변 너비 최적화)
    ========================================================================== */
 
-const APP_VERSION = 'v2.4.0';
+const APP_VERSION = 'v2.4.1';
 const STORAGE_KEY = 'CLASS123_PLUS_STATE_V1';
 
 // Firebase 기본 클라우드 설정 (my-kahoot-smy 프로젝트 자동 연결)
@@ -954,9 +954,9 @@ async function handleLogout() {
 // ==========================================================================
 function ensureLatestUiVersion() {
   try {
-    document.title = '클래스123 - 스마트 학급 경영 & 수업 도구';
+    document.title = 'MY Class · 스마트 학급 경영 & 수업 도구';
 
-    // 1. 상단 로고의 'Class123 Plus' -> 'Class123' 강제 보정 및 상단에 남은 이전 버전 배지 제거
+    // 1. 상단 로고 이름을 'MY Class'로 맞춤 및 상단에 남은 이전 버전 배지 제거
     const brandLogo = document.querySelector('.brand-logo');
     if (brandLogo) {
       const oldBadges = brandLogo.querySelectorAll('#app-version-badge, span[style*="font-size:0.72rem"]');
@@ -983,7 +983,7 @@ function ensureLatestUiVersion() {
         sidebarBadge = document.createElement('div');
         sidebarBadge.id = 'app-version-badge';
         sidebarBadge.className = 'sidebar-version-badge';
-        sidebarBadge.title = `클래스123 버전 ${APP_VERSION} (클릭 시 사용 설명서 열기)`;
+        sidebarBadge.title = `MY Class 버전 ${APP_VERSION} (클릭 시 사용 설명서 열기)`;
         sidebarBadge.onclick = () => window.open('manual.html', '_blank');
         leftToolbar.appendChild(sidebarBadge);
       }

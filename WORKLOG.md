@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-25 · Claude · class123 (v2.4.1) · (선생님 요청) 화면·설명서에 남아 있던 예전 이름을 모두 **MY Class**로 통일(브라우저 탭, 상세 리포트, 설정 창, 버전 표시, 설명서 제목·소개, README). 저장 키 `CLASS123_*`·Firebase `class123_plus`·주소 `/class123/`은 그대로 (바꾸면 기록이 끊김). 설명서의 지난 기록과 선생님 말씀 인용은 그대로 둠 · 이 커밋
 - 2026-12-25 · Claude(+Antigravity 그림 33장·영어 검수) · **story (두 번째 이야기 The Song Thief, 노래 도둑)**, myeverse(index 카드 글, count-content), teacher(hub v53 결말 이름) · (선생님 요청) 축제 전날 밤 사라진 악보를 찾는 학교 미스터리. 장면 38개, 결말 6개, A2·B1 두 수준, 소리 76개(Kokoro). 이야기마다 다른 것(제목·결말·등장인물·말)은 새 파일 `story/js/stories.js`에, 글은 `story/data/<id>.json`에 있어요. 첫 화면은 이야기 두 편을 고르는 책꽂이. **SQL 변경 없음** · 이 커밋
 - 2026-12-24 · Claude(+Codex 그림 33장, Antigravity 영어·정답 검수) · **story (새 앱 MY Story Choice, 16번)**, myeverse(index, stats v14, count-content, story.jpg), assets/my-apps.js(v34, 모든 페이지: 닫힌 메뉴의 그림자가 왼쪽 끝에 비치던 것도 고침), teacher(hub.js v52: story), me, qr, privacy, TEAM · (선생님 요청) 영어 문장을 골라 결말을 바꾸는 이야기 앱. 첫 이야기 The Fourth Photo: 37장면, 결말 6가지, A2·B1, 인물별 목소리(Kokoro mp3), 교사 화면. sy_ 표 SQL 실행함(supabase_sy.sql). 이야기 고치기: ★Claude★/MY Story Choice/work 에서 build.py → tts.py → build.py
 - 2026-12-24 · Claude · teacher (supabase_hub_read_20261224.sql) · (선생님 요청) 지식 여권 교사 화면의 '추천 글' 체크가 저장되도록 r2_books의 featured 칸만 쓰기 권한 추가 (RLS로 관리자만). **SQL 실행 완료** · 이 커밋
