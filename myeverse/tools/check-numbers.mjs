@@ -7,7 +7,7 @@ const cards = [...read('../index.html').matchAll(/<article class="app-card"([^>]
 for (const [, attr, body] of cards) {
   const get = name => attr.match(new RegExp(`data-${name}="([^"]*)"`))?.[1];
   const app = get('app'), no = get('no'), role = get('role');
-  if (!no) { if (!app.startsWith('passport-book-')) errors.push(`번호 없음: ${app} (${role})`); continue; }
+  if (!no) { if (!/^(passport-)?book-/.test(app)) errors.push(`번호 없음: ${app} (${role})`); continue; }
   if (!body.includes(`번호 </span>${no}</span>`)) errors.push(`카드에 보이는 번호가 달라요: ${app}`);
   if (apps.has(app) && apps.get(app) !== no) errors.push(`학생용·교사용 번호가 달라요: ${app}`);
   if (numbers.has(no) && numbers.get(no) !== app) errors.push(`번호가 겹쳐요: ${no} (${numbers.get(no)}, ${app})`);

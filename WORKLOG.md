@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-25 · Claude · myeverse (index, assets/book-open22.jpg, tools/check-numbers.mjs) · (선생님 요청) 교사용 › 교사 도구에 전자책 **22번 앱을 여세요** 카드 추가. 학교 드라이브 플립북(Apps Script)이라 학교 계정(@smy.ms.kr)으로 로그인해야 열려요. 전자책 카드(`book-`로 시작)는 독서 여권 교재처럼 앱 번호가 없고, 사이드 메뉴·번호표에도 넣지 않아요 · 이 커밋
 - 2026-12-25 · Claude(+Gemini·Antigravity 그림, Gemini 영어·정답 검수) · **story (문학 작품 속으로: 새 이야기 세 편)**, myeverse(index 카드 글, count-content), teacher(hub v55 결말 이름) · (선생님 요청) 『작은 아씨들』 Does Genius Burn?(`jo`, 42장면), 『목걸이』 I Lost It(`necklace`, 31장면), 『인어공주』 Nobody Asked My Name(`mermaid`, 35장면). 결말은 여섯 가지씩이고 하나는 작가가 쓴 결말, 결말마다 **원작과 견주어 보기**가 있어요(데이터의 `end.oe`·`end.ok`). 원작은 모두 저작권이 끝난 작품. A2·B1 두 수준, 소리 216개(Kokoro). 그림 귀퉁이의 별은 AI 그림 표시이니 지우지 말고, 바꾸려면 새 그림으로. **SQL 변경 없음** · 이 커밋
 - 2026-12-25 · Claude(+Codex 화면·그림) · **board (새 앱 MY Board 모두의 담벼락, 47번)**, myeverse(index, board.jpg), assets/my-apps.js(v35, 모든 페이지), qr/apps.js, teacher(index, hub.js), me, privacy.html, TEAM.md · (선생님 요청) 학생 글·사진·파일을 한 벽에 모으고 교사 확인 뒤 전시·인쇄. 표 bd_*, 비공개 사진 저장소 bd-photos, 파일은 학교 구글 드라이브(Apps Script, 원본 `★Claude★/MY Board/드라이브 창고`). SQL 실행 완료, 학생 계정 올리기 확인 완료 · 이 커밋
 - 2026-12-25 · Claude · class123 (v2.4.1) · (선생님 요청) 화면·설명서에 남아 있던 예전 이름을 모두 **MY Class**로 통일(브라우저 탭, 상세 리포트, 설정 창, 버전 표시, 설명서 제목·소개, README). 저장 키 `CLASS123_*`·Firebase `class123_plus`·주소 `/class123/`은 그대로 (바꾸면 기록이 끊김). 설명서의 지난 기록과 선생님 말씀 인용은 그대로 둠 · 이 커밋
