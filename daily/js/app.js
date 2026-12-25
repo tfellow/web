@@ -249,6 +249,8 @@ async function sheet(k){
 function waitButtons(k){
  return `<button class="option" data-check="${esc(k)}">다 했어요, 확인하기</button>${missing.has(k)?`<p role="status">아직 기록을 찾지 못했어요. ${k==='read'?'퀴즈를':'연습을'} 끝까지 했는지 봐 주세요.</p><button class="quiet" data-self="${esc(k)}">했는데 표시가 안 돼요</button>`:''}`
 }
+// 홈 화면에 설치한 앱으로 열었는지. 설치한 앱에서는 새 탭이 앱 밖(브라우저)에서 열려서, 같은 창에서 열고 뒤로 돌아와요
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
 function launch(k){
  const target=k==='read'?book():row.plan.practice
  let url
@@ -258,20 +260,21 @@ function launch(k){
  }
  catch{return report('연결 주소를 확인해 주세요.',()=>modal.close(),'닫기')}
  if(url.origin!==location.origin||!/^https?:$/.test(url.protocol))return report('연결 주소를 확인해 주세요.',()=>modal.close(),'닫기')
- const tab=window.open('about:blank','_blank')
- if(!tab)return report('팝업을 허용한 뒤 다시 열어 주세요.',()=>launch(k),'다시 시도')
- tab.opener=null
+ const same=installed(),tab=same?null:window.open('about:blank','_blank')
+ if(!same&&!tab)return report('팝업을 허용한 뒤 다시 열어 주세요.',()=>launch(k),'다시 시도')
+ if(tab)tab.opener=null
  run(async()=>{
   try{
-   if(k==='read'&&!row.picked){const picked=await api.pick(target.key);if(!picked){tab.close();return newDay()}row=picked}
+   if(k==='read'&&!row.picked){const picked=await api.pick(target.key);if(!picked){tab?.close();return newDay()}row=picked}
    await api.open(k)
    row.opened[k]=true
    missing.delete(k)
-   tab.location.replace(url.href)
+   if(tab)tab.location.replace(url.href)
    modal.close()
    paint(false)
    $('[data-check="'+k+'"]')?.focus()
-  }catch(e){tab.close();throw e}
+   if(same)location.assign(url.href)
+  }catch(e){tab?.close();throw e}
  },'다시 시도',()=>launch(k))
 }
 async function check(){
