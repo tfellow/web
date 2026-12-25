@@ -104,6 +104,7 @@ const APPS = [
   { id: "writing", name: "MY Writing Tutor", icon: "✍️", url: "../writing1/" },
   { id: "pattern", name: "MY Pattern Writing", icon: "🧱", url: "../pattern/" },
   { id: "cinquain", name: "MY Cinquain", icon: "🖼️", url: "../cinquain/" },
+  { id: "board", name: "MY Board", icon: "📌", url: "../board/" },
   { id: "speaking", name: "MY Speaking", icon: "🎤", url: "../speaking/" },
   { id: "story", name: "MY Story Choice", icon: "📸", url: "../story/" },
   { id: "listen", name: "MY Listening", icon: "🎧", url: "../listening/" },
@@ -240,6 +241,7 @@ function show(d, email, updated) {
     appCard("mtf", A.mtf ? `🧩 ${A.mtf.type}` : "", [A.mtf && A.mtf.n > 1 ? `성격유형 탐험 ${A.mtf.n}번` : ""]),
     appCard("planet", A.planet ? `🪐 ${A.planet.chr}` : "", [A.planet ? "내 캐릭터를 꾸몄어요" : ""]),
     appCard("cinquain", A.cinquain ? `🖼️ 전시된 시 ${A.cinquain.shown}편` : "", [A.cinquain ? `전시회에 낸 시 ${A.cinquain.n}편` : ""]),
+    appCard("board", A.board ? `📌 붙인 카드 ${A.board.n}장` : "", [A.board ? `친구들에게 보이는 카드 ${A.board.shown}장` : ""]),
     appCard("daily", A.daily ? `☀️ ${A.daily.days}일 공부했어요` : "", [A.daily && `모두 마친 날 ${A.daily.full}일 · 모은 별 ${A.daily.stars}개`]),
     (() => { const g = A.today; return appCard("today", g ? `퀴즈 ${g.n}일${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : ""]); })(),
     ...["warcade", "myarcade", "wordrush", "wquest", "sgym"].filter(id => A[id] || (id !== "myarcade" && id !== "wordrush")).map(id => { const g = A[id]; return appCard(id, g ? `${g.n}판${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : "", g && g.xp ? `+${g.xp} XP` : ""]); }),
@@ -274,7 +276,7 @@ function demoData() {
 }
 start();
 </script>
-<script src="../assets/my-apps.js?v=34" defer></script>
+<script src="../assets/my-apps.js?v=35" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

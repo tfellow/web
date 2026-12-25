@@ -34,6 +34,7 @@ const APPS = [
   { id: "writing", name: "영작문", icon: "✍️", src: "sb", url: "../writing1/" },
   { id: "pattern", name: "패턴 작문", icon: "🧱", src: "sb", url: "../pattern/" },
   { id: "cinquain", name: "다섯 줄 영시", icon: "🖼️", src: "sb", url: "../cinquain/" },
+  { id: "board", name: "담벼락", icon: "📌", src: "sb", url: "../board/" },
   { id: "speaking", name: "말하기", icon: "🎤", src: "sb", url: "../speaking/" },
   { id: "story", name: "이야기 선택", icon: "📸", src: "sb", url: "../story/" },
   { id: "listen", name: "듣기", icon: "🎧", src: "sb", url: "../listening/" },
@@ -262,7 +263,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "listen", "story", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "daily", "today", "mtf", "puzzle"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "listen", "story", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "board", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "daily", "today", "mtf", "puzzle"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -636,6 +637,12 @@ async function sbLoad() {
     if (error) throw error;
     (data || []).forEach(r => addEvent({ e: r.email, a: "cinquain", t: toMs(r.at), k: "poem", title: "다섯 줄 영시 · " + (r.title || r.line || "제목 없음") + " (" + r.show + ")", st: r.state }));
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/cq_call|PGRST202/.test((e.message || "") + (e.code || ""))) warn("다섯 줄 영시", e); }
+
+  try { // MY Board (모두의 담벼락) — 붙인 카드 1장 = 이벤트 1개. 표는 막혀 있어서 함수로만 받아요
+    const { data, error } = await c.rpc("bd_call", { p_fn: "teacher.hub", p: {} });
+    if (error) throw error;
+    (data || []).forEach(r => addEvent({ e: r.email, a: "board", t: toMs(r.at), k: "card", title: "담벼락 · " + (r.title || "사진 카드") + " (" + r.board + ")", st: r.state }));
+  } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/bd_call|PGRST202/.test((e.message || "") + (e.code || ""))) warn("담벼락", e); }
 
   try { // MY Puzzle Lab (두뇌 퍼즐 연구소) — 문제 1개 = 이벤트 1개, 별·맞힌 수는 pz_progress (표가 아직 없으면 조용히 넘어가요)
     const PZN = { number_sequence: "수열", number_grid: "숫자 격자", symbol_math: "기호 계산", balance_scale: "저울", magic_square: "마방진",
@@ -1011,6 +1018,11 @@ function cell(id, email, x) {
       const shown = s.items.filter(e => e.st === "ok").length;
       return { main: s.n, on, html: `<span class="m">🖼️ ${s.n}편</span><span class="sub">전시 ${shown}편</span>`, csv: `낸 시 ${s.n}편 / 전시 ${shown}편` };
     }
+    case "board": { // 고른 기간에 담벼락에 붙인 카드
+      if (!s) return x?.lastApp[id] ? { ...none, html: `<span class="sub">${fmtWhen(x.lastApp[id])}</span>`, main: 0 } : none;
+      const shown = s.items.filter(e => e.st === "ok").length;
+      return { main: s.n, on, html: `<span class="m">📌 ${s.n}장</span><span class="sub">보이는 카드 ${shown}장</span>`, csv: `붙인 카드 ${s.n}장 / 보이는 카드 ${shown}장` };
+    }
     case "planet": { // 나의 행성도 기간과 상관없이 지금 캐릭터
       const all = evsOf(email).filter(e => e.a === "planet");
       if (!all.length) return none;
@@ -1301,6 +1313,7 @@ function studentSummary(p, Mall, Mweek) {
   const pl = items("planet").slice().sort((a, b) => b.t - a.t); if (pl.length) apps.planet = { chr: pl[0].chr, last: pl[0].t };
   const dl = items("daily"); if (dl.length) apps.daily = { ...dailySum(dl), last: last("daily") };
   const cq = items("cinquain"); if (cq.length) apps.cinquain = { n: cq.length, shown: cq.filter(e => e.st === "ok").length, last: last("cinquain") };
+  const bd = items("board"); if (bd.length) apps.board = { n: bd.length, shown: bd.filter(e => e.st === "ok").length, last: last("board") };
   const lt = items("level").slice().sort((a, b) => b.t - a.t); if (lt.length) apps.level = { n: lt.length, cefr: lt[0].cefr, sub: lt[0].sub, lex: lt[0].lex, ar: lt[0].ar, vsize: lt[0].vsize, last: lt[0].t };
   const hx = items("hexam"); if (hx.length) { const b = heBest(hx), n = hx.reduce((t, e) => t + e.n, 0); apps.hexam = { n, acc: pct(hx.reduce((t, e) => t + e.s, 0), n), exams: hx.filter(e => e.k === "exam").length, best: b ? b.score : null, grade: b ? b.grade : null, lv: b ? b.lv : null, last: last("hexam") }; }
   const vtx = items("vtest").slice().sort((a, b) => b.t - a.t); if (vtx.length) apps.vtest = { n: vtx.length, size: vtx[0].vsize, cefr: vtx[0].cefr, last: vtx[0].t };
@@ -1392,7 +1405,7 @@ function renderConn() {
   });
   box.querySelectorAll("[data-out]").forEach(b => b.onclick = async () => {
     const id = b.dataset.out;
-    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "listen", "story", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "daily", "today", "mtf", "puzzle"]); renderConn(); render(); }
+    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "listen", "story", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "board", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "daily", "today", "mtf", "puzzle"]); renderConn(); render(); }
     else fbSignOut(id);
   });
 }
@@ -1538,6 +1551,7 @@ function evValue(ev) {
   if (ev.a === "mtf") return `🧩 ${esc(ev.type || "")}`;
   if (ev.a === "planet") return `🪐 ${esc(ev.chr || "")}`;
   if (ev.a === "cinquain") return { ok: "🖼️ 전시", wait: "확인 기다림", back: "돌려보냄" }[ev.st] || "";
+  if (ev.a === "board") return { ok: "📌 붙임", wait: "확인 기다림", back: "돌려보냄" }[ev.st] || "";
   if (ev.a === "level") return `🧭 ${lvTxt(ev)} · ${lexTxt(ev.lex)}`;
   if (ev.a === "hexam") return ev.k === "exam" ? `📜 ${ev.score}점${ev.grade ? " · " + ev.grade + "급" : ""}` : `📜 ${ev.s}/${ev.n}`;
   if (ev.a === "vtest") return `🔠 ${num(ev.vsize).toLocaleString()}단어 · ${esc(ev.cefr || "")}`;
