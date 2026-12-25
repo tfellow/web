@@ -1,6 +1,6 @@
 import * as api from './api.js'
 import {encode} from './qr.js'
-import {openHall,optionPanel,quiet,clean} from './hall.js?v=2'
+import {openHall,optionPanel,quiet,clean} from './hall.js?v=3'
 const {call}=api, main=document.querySelector('main'), nav=document.querySelector('nav'), teacher=location.pathname.endsWith('teacher.html')
 const themes='plaster cork chalk window garden sea grid night'.split(' '), halls=['gallery','cork','string','starry'], hallNames=['빛의 미술관','추억의 보드','노을 빨랫줄','별빛 등불'], words=['재미있어요','공감해요','새로 알았어요','멋져요','마음이 따뜻해요','더 듣고 싶어요']
 let user,B,all=[],list=[],watch,roster=[],names=false,mode,epoch=0,cleanup=[],edit,refresh,undo,detail
