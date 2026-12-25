@@ -1,6 +1,6 @@
 import * as api from './api.js'
 import {encode} from './qr.js'
-import {openHall,optionPanel,quiet,clean} from './hall.js?v=6'
+import {openHall,optionPanel,quiet,clean} from './hall.js?v=8'
 const {call}=api, main=document.querySelector('main'), nav=document.querySelector('nav'), teacher=location.pathname.endsWith('teacher.html')
 const themes='plaster cork chalk window garden sea grid night'.split(' '), halls=['gallery','cork','string','starry'], hallNames=['빛의 미술관','추억의 보드','노을 빨랫줄','별빛 등불'], words=['재미있어요','공감해요','새로 알았어요','멋져요','마음이 따뜻해요','더 듣고 싶어요']
 let user,B,all=[],list=[],watch,roster=[],names=false,mode,epoch=0,cleanup=[],edit,refresh,undo,detail
@@ -287,9 +287,9 @@ const url=b=>new URL('./'+path(b),location.href).href
 function qr(b){let matrix=encode(url(b)),x=el('canvas'),ctx=x.getContext('2d');x.width=x.height=(matrix.length+8)*12;ctx.fillStyle='white';ctx.fillRect(0,0,x.width,x.height);ctx.fillStyle='black';matrix.forEach((r,y)=>r.forEach((bit,i)=>{if(bit)ctx.fillRect((i+4)*12,(y+4)*12,12,12)}));return x}
 function share(b){popup('학생 링크와 QR',qr(b),p(url(b)),btn('링크 복사',async()=>{await navigator.clipboard.writeText(url(b));notice('복사했어요.')}))}
 function exhibit(){
- let s=select('전시장',hallNames,idx(halls,B.hall)),img=pic('h'+s.selectedIndex+'s','scene'),cards=all.filter(c=>c.state==='ok'),choices=cards.map(c=>Object.assign(el('input'),{type:'checkbox',checked:c.hall})),opt=clean(B.hallOpt)
- s.onchange=()=>img.src='assets/h'+s.selectedIndex+'s.webp'
- let d=popup('전시 만들기',s,img,optionPanel({el,btn},opt,()=>{}),h('걸 카드'),btn('모두 선택',()=>choices.forEach(x=>x.checked=true)),...cards.map((c,i)=>el('label','choice',choices[i],c.nick+' · '+(c.title||c.body||'사진').slice(0,45))))
+ let s=select('전시장',hallNames,idx(halls,B.hall)),img=pic('h'+s.selectedIndex+'s','scene'),cards=all.filter(c=>c.state==='ok'),choices=cards.map(c=>Object.assign(el('input'),{type:'checkbox',checked:c.hall})),opt=clean(B.hallOpt),panel=optionPanel({el,btn},opt,()=>{},()=>s.selectedIndex)
+ s.onchange=()=>{img.src='assets/h'+s.selectedIndex+'s.webp';panel.redraw()}
+ let d=popup('전시 만들기',s,img,panel,h('걸 카드'),btn('모두 선택',()=>choices.forEach(x=>x.checked=true)),...cards.map((c,i)=>el('label','choice',choices[i],c.nick+' · '+(c.title||c.body||'사진').slice(0,45))))
  async function save(open,m){await call('teacher.hall',{board:B.id,open,opt,hall:halls[s.selectedIndex],cards:cards.filter((c,i)=>choices[i].checked).map(c=>c.id)});d.close();await watch.now();if(m)location.hash=path(B,m)}
  d.append(row(btn('학생에게 열기',()=>save(true),'primary'),btn('전시 닫기',()=>save(false)),btn('저장하고 전시장 보기',()=>save(B.hallOpen,'hall'))))
 }

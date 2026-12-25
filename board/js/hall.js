@@ -7,12 +7,15 @@ const OPT = {
   frame: ['free', 'same'],
   bar: ['title', 'none', 'all'],
 }
-const FIRST = { speed: 'mid' }
+const SWAY = ['none', 'soft', 'more'] // 흔들림은 전시장(0~3)마다 따로 기억한다
+for (const i of [0, 1, 2, 3]) OPT['sway' + i] = SWAY
+const FIRST = { speed: 'mid', sway2: 'soft', sway3: 'soft' }
 const LABEL = [
   ['view', '보기 방식', ['걸어 보기', '옆으로 흐르기', '두 줄로 흐르기', '한 장씩 보기']],
   ['speed', '흐르는 빠르기', ['천천히', '보통', '빠르게']],
   ['sec', '자동으로 넘기는 시간', ['5초', '10초', '20초', '3초']],
   ['frame', '액자 크기', ['작품에 맞게', '모두 같게']],
+  ...[0, 1, 2, 3].map((i) => ['sway' + i, '작품 흔들림', ['없음', '살짝', '크게']]),
   ['bar', '전체 화면일 때', ['제목만', '작품만', '제목과 메뉴']],
 ]
 export const clean = (o) => Object.fromEntries(Object.entries(OPT).map(([k, v]) => [k, v.includes(o?.[k]) ? o[k] : FIRST[k] ?? v[0]]))
@@ -20,12 +23,12 @@ const flows = (o) => o.view === 'flow' || o.view === 'two'
 const mid = (lo, x, hi) => Math.max(lo, Math.min(hi, x))
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/* 보기 설정 단추들. 고를 때마다 set(이름, 값)을 부른다 */
-export function optionPanel({ el, btn }, opt, set) {
+/* 보기 설정 단추들. 고를 때마다 set(이름, 값)을 부른다. where()는 지금 고른 전시장 번호 */
+export function optionPanel({ el, btn }, opt, set, where) {
   const box = el('div', 'hl-opts')
   const draw = () =>
     box.replaceChildren(
-      ...LABEL.filter(([k]) => (k === 'speed' ? flows(opt) : k === 'sec' ? opt.view === 'one' : k !== 'frame' || opt.view !== 'one')).map(([k, name, items]) => {
+      ...LABEL.filter(([k]) => (k === 'speed' ? flows(opt) : k === 'sec' ? opt.view === 'one' : k.startsWith('sway') ? k === 'sway' + where() : k !== 'frame' || opt.view !== 'one')).map(([k, name, items]) => {
         const group = el('div', 'seg')
         group.role = 'group'
         group.ariaLabel = name
@@ -39,6 +42,7 @@ export function optionPanel({ el, btn }, opt, set) {
       }),
     )
   draw()
+  box.redraw = draw
   return box
 }
 
@@ -107,15 +111,16 @@ export function openHall(ui, { back, start = {}, save, clean: bye }) {
       if (!save) return
       clearTimeout(saving)
       saving = setTimeout(() => save({ ...opt }), 500)
-    }), p(save ? '고른 대로 저장돼요. 학생 화면에도 똑같이 나와요.' : '이 기기에서만 바뀌어요.'))
+    }, () => scene), p(save ? '고른 대로 저장돼요. 학생 화면에도 똑같이 나와요.' : '이 기기에서만 바뀌어요.'))
     d.classList.add('hl-panel')
   }
   function apply() {
+    const was = opt
     opt = clean({ ...clean(B?.hallOpt), ...mine })
     if (opt.view !== view) { view = opt.view; playing = !calm && view !== 'one' }
     at = Math.min(at, Math.max(0, cards.length - 1))
     full.sync()
-    order = ''
+    order = nodes.size && was.view === opt.view && was.frame === opt.frame ? 'ok' : '' // 거는 모양이 그대로면 다시 나타나는 효과 없이
     layout()
     settle()
   }
@@ -364,7 +369,7 @@ export function openHall(ui, { back, start = {}, save, clean: bye }) {
     H = stage.clientHeight
     if (!W || !H) return
     const live = root.classList.contains('full'), up = root.classList.contains('awake')
-    root.className = `hl scene${scene} v-${opt.view} f-${opt.frame}${live ? ' full' : ''}${up ? ' awake' : ''}`
+    root.className = `hl scene${scene} v-${opt.view} f-${opt.frame} s-${opt['sway' + scene]}${live ? ' full' : ''}${up ? ' awake' : ''}`
     root.style.backgroundImage = `url(assets/h${scene}s.webp?v=6)`
     if (opt.view === 'one') {
       if (rows.length) { rows = []; nodes.clear(); stage.replaceChildren() }
