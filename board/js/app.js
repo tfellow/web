@@ -1,6 +1,7 @@
 import * as api from './api.js'
 import {encode} from './qr.js'
-import {openHall,optionPanel,quiet,clean} from './hall.js?v=8'
+import {openHall,optionPanel,quiet,clean} from './hall.js?v=9'
+import {poem,verse,panel as poemPanel,read as readPoem,look,calm,tint,ratio,ARTS,LONG} from './poem.js?v=9'
 const {call}=api, main=document.querySelector('main'), nav=document.querySelector('nav'), teacher=location.pathname.endsWith('teacher.html')
 const themes='plaster cork chalk window garden sea grid night'.split(' '), halls=['gallery','cork','string','starry'], hallNames=['빛의 미술관','추억의 보드','노을 빨랫줄','별빛 등불'], words=['재미있어요','공감해요','새로 알았어요','멋져요','마음이 따뜻해요','더 듣고 싶어요']
 let user,B,all=[],list=[],watch,roster=[],names=false,mode,epoch=0,cleanup=[],edit,refresh,undo,detail
@@ -74,10 +75,15 @@ function card(c,big=false,plain=false){
  x.append(el('i','hold k'+s.holder))
  if(c.pin&&!publicView)x.append(badge('고정'))
  if(!publicView&&c.state!=='ok'&&c.state)x.append(badge(({back:'고쳐 주세요',hide:'숨김',wait:teacher?'확인 기다림':'선생님이 확인하면 보여요'})[c.state]))
+ let v=verse(c),shots=(c.files||[]).filter(f=>f.kind==='photo')
+ if(v){ // 시화: 그림 위에 글. 사진이 여러 장이면 나머지는 아래에 그대로 보여 준다
+  let node=poem(c,v,shots[0]&&photo(shots[0],big),big);x.classList.add('poemcard');x.append(node,...shots.slice(1).map(f=>photo(f,big)))
+  if(big&&!hall)node.onclick=()=>{let z=poem(c,v,shots[0]&&photo(shots[0],true),true);z.classList.add('zoom');popup('시화',z)}
+ }else{
  if(c.title)x.append(el('h3','',c.title))
- for(let f of c.files||[])if(f.kind==='photo')x.append(photo(f,big))
- if(c.body)x.append(el('div',big||hall?'body':'body clamp',c.body))
- if(!big&&!hall&&(c.body?.length>110||c.body?.split('\n').length>8))x.append(badge('더 보기'))
+ for(let f of shots)x.append(photo(f,big))
+ if(c.body)x.append(el('div',big||hall?'body':'body clamp',c.body))}
+ if(!v&&!big&&!hall&&(c.body?.length>110||c.body?.split('\n').length>8))x.append(badge('더 보기'))
  for(let f of c.files||[])if(f.kind==='file'){let url=api.driveLink(f),t=((!publicView&&f.name)||f.ext.toUpperCase())+' · '+Math.ceil(f.size/1024)+'KB';x.append(url?a(t,url,'chip',true):badge(t))}
  try{let u=new URL(c.link);if(['https:','http:'].includes(u.protocol))x.append(a('↗ '+u.hostname,u.href,'chip',true))}catch{}
  x.append(el('footer','',c.teacher?'선생님':c.nick,teacher&&names&&!publicView&&c.name?' · '+c.name+' · '+c.number:'',s.sticker?pic('s'+(s.sticker-1),'sticker'):null))
@@ -98,7 +104,7 @@ function exhibition(){
  let scene=idx(halls,B.hall);document.body.style.backgroundImage='url(assets/h'+scene+'s.webp?v=6)'
  view.update(B,list,scene)}
 }
-async function preload(c){let ids=c.files.filter(f=>f.kind==='photo').map(f=>f.id);if(ids.length)try{for(let u of Object.values(await api.photoUrls(ids,true)))if(u)new Image().src=u}catch{}}
+async function preload(c){let v=verse(c);if(v&&v.art!==null)new Image().src='assets/a'+v.art+'.webp';let ids=c.files.filter(f=>f.kind==='photo').map(f=>f.id);if(ids.length)try{for(let u of Object.values(await api.photoUrls(ids,true)))if(u)new Image().src=u}catch{}}
 function wall(){
  if(mode==='hall'||mode==='slide')return exhibition()
  const stage=el('div','stage'),bar=div(),tools=el('div','row tools'),emptyBox=empty(),add=btn('＋ 붙이기',()=>write(),'primary add')
@@ -145,7 +151,7 @@ function wall(){
  let old=nodes.get(c.id),lane=old?.parentElement
  if(cols)lane=lanes[c.col]||lanes.at(-1)
  else if(!lane)lane=lanes[weights.indexOf(Math.min(...weights))]
- weights[lanes.indexOf(lane)]+=145+Math.ceil(c.body.length/22)*26+(c.title?38:0)+c.files.length*225
+ weights[lanes.indexOf(lane)]+=verse(c)?120+260/ratio(c):145+Math.ceil(c.body.length/22)*26+(c.title?38:0)+c.files.length*225
  let node=old
  if(force||!old||changed.includes(c.id)){
  node=el('div','slot',card(c));if(!reset&&!old)node.classList.add('arrive')
@@ -189,60 +195,88 @@ function show(id){
 function write(c,col=0,b=B){
  let key='board:'+user.email+':'+b.id+':'+(c?.id||'new'),draft=JSON.parse(localStorage.getItem(key)||'null'),v=draft||c||{},style=design(c||{id:Math.floor(Math.random()*1000)})
  let title=field('제목 (선택)',v.title),body=field('여기에 글을 써요',v.body,1500,true),link=field('https://…',v.link,600),column=select('붙일 칸',b.cols,col)
- let files=(c?.files||[]).map(file=>({file})),uploads=div(),preview=div(),decor=el('details','',el('summary','','꾸미기')),dirty=!!draft,saved=false,busy=false
+ let files=(c?.files||[]).map(file=>({file})),uploads=div(),preview=el('div','shown'),decor=el('details','',el('summary','','꾸미기')),dirty=!!draft,saved=false,busy=false
+ // 시화: on이면 그림 위에 글을 쓴다. auto는 색을, placed는 자리를 학생이 직접 고르기 전인지를 뜻한다
+ let on=!!(draft?draft.poem:c?c.style?.poem:clean(b.hallOpt).poem),look1=readPoem(draft?.poem||c?.style?.poem),auto=!draft?.poem&&!c?.style?.poem,placed=!auto,turn=0,tick=0,live,shape=''
+ let kinds=el('div','kinds'),pictures=div(),looks=div(),long=p(''),isShot=x=>x.photo||x.file?.kind==='photo'
  let data=()=>({title:title.value,body:body.value,link:link.value})
- function update(){preview.replaceChildren(card({...data(),nick:user.nick,style,files:files.map(x=>x.file).filter(Boolean)},false,true))}
- function change(){dirty=true;update();try{localStorage.setItem(key,JSON.stringify(data()))}catch{notice('이 기기에 임시 저장할 수 없어요.')}}
- let controls=row();link.hidden=!link.value
+ function update(){
+ let now={...data(),nick:user.nick,style:{...style,poem:on?look1:undefined},files:files.map(x=>x.file).filter(Boolean)},v=verse(now),key=JSON.stringify([on,style,now.files.map(f=>f.id),look1.art])
+ long.hidden=!on||body.value.length<=LONG;long.textContent='지금 '+body.value.length+'자예요. 글이 길면 그림 위의 글씨가 작아져요.'
+ if(v&&live&&key===shape)return live.set(now,v)
+ shape=key;preview.replaceChildren(on&&!v?el('div','blank','그림을 고르면 여기에 글이 써져요.'):card(now,on,true));live=v&&preview.querySelector('.poem')
+ }
+ async function suit(){ // 그림의 색을 보고 잔잔한 자리와 잘 보이는 색을 고른다
+ let me=++tick,f=files.find(isShot)?.file,src=f?f.preview||(await api.photoUrls([f.id]))[f.id]:look1.art!==null&&'assets/a'+look1.art+'s.webp',px=src&&await look(src.startsWith('http')?src+(src.includes('?')?'&':'?')+'look=1':src)
+ if(me!==tick||!px)return
+ if(!placed)Object.assign(look1,calm(px))
+ if(auto)Object.assign(look1,tint(px,look1,turn))
+ tools.redraw();change()}
+ let tools=poemPanel({el,btn},look1,(more,k)=>{if(k==='x')placed=true;if(['ink','edge','line','veil'].includes(k))auto=false;if(k==='x'&&auto)suit();change()})
+ looks.append(btn('그림에 어울리게',()=>{if(auto)turn++;auto=true;return suit()},'primary'),tools)
+ function choosePicture(i){for(let x of files.filter(isShot)){files.splice(files.indexOf(x),1);drop(x)}look1.art=i;display();change();return suit()}
+ function kind(){ // 보통 카드와 시화를 오갈 때 화면을 바꾼다
+ kinds.replaceChildren(...[['보통 카드',''],['시화 · 그림 위에 글','on-pic']].map(([t,cls],i)=>{let x=btn(el('i',cls),()=>{if(i&&files.filter(isShot).length>1)return notice('시화에는 사진을 한 장만 쓸 수 있어요. 한 장만 남기고 빼 주세요.');on=!!i;kind();change();if(on)return suit()},+on===i?'primary':'');x.append(t);x.ariaPressed=+on===i;return x}))
+ d?.classList.toggle('poemy',on);looks.hidden=pictures.hidden=!on
+ for(let [x,k] of buttons)if(k==='photo')x.textContent=on?'내 사진 올리기':'사진';else x.hidden=on
+ display();decorate()}
+ function change(){dirty=true;update();try{localStorage.setItem(key,JSON.stringify({...data(),poem:on?look1:undefined}))}catch{notice('이 기기에 임시 저장할 수 없어요.')}}
+ let controls=row(),buttons=[],d;link.hidden=!link.value
  function drop(x){if(x.file?.preview){URL.revokeObjectURL(x.file.preview);if(!saved)api.dropPhotos([x.file.id])}}
- function display(){uploads.replaceChildren(...files.map(x=>row(x.file?.name||x.raw.name,x.error?x.error.message:x.file?'완료':x.progress+'%',x.error&&btn(x.error.code==='drive'?'학교 구글 계정 확인하기':'다시 시도',async()=>{if(x.error.code==='drive')await api.openDriveWindow();await upload(x)}),btn('빼기',()=>{files.splice(files.indexOf(x),1);drop(x);display();change()}))));update()}
+ function display(){uploads.replaceChildren(...files.map(x=>row(x.file?.name||x.raw.name,x.error?x.error.message:x.file?'완료':x.progress+'%',x.error&&btn(x.error.code==='drive'?'학교 구글 계정 확인하기':'다시 시도',async()=>{if(x.error.code==='drive')await api.openDriveWindow();await upload(x)}),btn('빼기',()=>{files.splice(files.indexOf(x),1);drop(x);display();change()}))));pictures.replaceChildren(el('div','arts',...ARTS.map((t,i)=>{let x=btn(pic('a'+i+'s',''),()=>choosePicture(i),look1.art===i&&!files.some(isShot)?'on':'');x.ariaLabel=x.title=t;x.ariaPressed=!!x.className;return x})));update()}
  async function upload(x){x.error=null;x.progress=0;display()
- try{x.file=await (x.photo?api.uploadPhoto:api.uploadFile)(b.id,x.raw,r=>{x.progress=Math.round(r*100);display()});if(!files.includes(x)||!d.open)drop(x)}catch(e){x.error=e}display()}
+ try{x.file=await (x.photo?api.uploadPhoto:api.uploadFile)(b.id,x.raw,r=>{x.progress=Math.round(r*100);display()});if(!files.includes(x)||!d.open)drop(x);else if(on&&x.photo){display();return await suit()}}catch(e){x.error=e}display()}
  for(let photo of [true,false])if(photo?b.photo:b.file){
  let input=Object.assign(el('input'),{type:'file',hidden:true,multiple:true,accept:photo?'image/*':'.pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.hwp,.hwpx,.txt,.jpg,.png,.webp,.gif,.mp3,.m4a,.wav,.mp4,.webm'})
- input.onchange=()=>{for(let raw of input.files){if(files.length>=4){notice('사진과 파일은 모두 4개까지예요.');break}let x={raw,photo};files.push(x);dirty=true;upload(x)}input.value=''}
- controls.append(input,btn(photo?'사진':'파일',()=>{if(photo&&!localStorage.getItem('faceHint')){alert('친구 얼굴이 나온 사진은 허락을 받고 올려요.');localStorage.setItem('faceHint','1')}input.click()}))}
- controls.append(btn('링크',()=>{link.hidden=false;link.focus()}))
+ input.onchange=()=>{for(let raw of input.files){if(on&&photo)for(let x of files.filter(isShot)){files.splice(files.indexOf(x),1);drop(x)}
+ if(files.length>=4){notice('사진과 파일은 모두 4개까지예요.');break}let x={raw,photo};files.push(x);dirty=true;upload(x);if(on&&photo)break}input.value=''}
+ let open=btn(photo?'사진':'파일',()=>{if(photo&&!localStorage.getItem('faceHint')){alert('친구 얼굴이 나온 사진은 허락을 받고 올려요.');localStorage.setItem('faceHint','1')}input.click()});buttons.push([open,photo?'photo':'file']);controls.append(input,open)}
+ let linking=btn('링크',()=>{link.hidden=false;link.focus()});buttons.push([linking,'link']);controls.append(linking)
  function decorate(){decor.replaceChildren(el('summary','','꾸미기'),btn('어울리게',()=>{style=design({id:Math.floor(Math.random()*999)});decorate();update()}))
- for(let [k,items] of Object.entries({paper:papers,holder:holders,font:['기본','고운돋움','고운바탕','개구','손글씨','해바라기']})){
+ for(let [k,items] of Object.entries({paper:papers,holder:holders,...(on?{}:{font:['기본','고운돋움','고운바탕','개구','손글씨','해바라기']})})){
  let s=select(k,items,style[k]);s.onchange=()=>{style[k]=s.selectedIndex;update()};decor.append(s)}
  decor.append(btn('스티커 빼기',()=>{style.sticker=0;update()}))
  for(let [i,t] of ['꽃과 잎','문구','하늘'].entries()){let group=row(t);for(let j of i===0?[0,1,2,3,4,5,6,7,8,9,10,11]:i===1?[12,13,14,15,16,17]:[18,19,20,21,22,23]){
  let x=btn(pic('s'+j,'sticker'),()=>{style.sticker=j+1;update()});x.ariaLabel=t+(j+1);group.append(x)}decor.append(group)}}
  let send=btn('붙이기',async()=>{
  if(files.some(x=>!x.file))return notice('파일을 다 올리거나 빼 주세요.')
+ if(on&&!files.some(isShot)&&look1.art===null)return notice('시화에 쓸 그림을 고르거나 사진을 올려 주세요.')
+ if(on&&!title.value.trim()&&!body.value.trim())return notice('그림 위에 쓸 글을 적어 주세요.')
  if(c&&B&&all.find(x=>x.id===c.id)?.at!==c.at)return notice('다른 화면에서 바뀌었어요. 글을 복사한 뒤 다시 열어 주세요.')
  busy=true
- try{let result=await call('card.save',{...data(),board:b.id,id:c?.id,col:column.selectedIndex<0?0:column.selectedIndex,style,files:files.map(x=>x.file.id)})
+ try{let result=await call('card.save',{...data(),board:b.id,id:c?.id,col:column.selectedIndex<0?0:column.selectedIndex,style:{...style,poem:on?{...look1,art:files.some(isShot)?null:look1.art}:undefined},files:files.map(x=>x.file.id)})
  saved=true;dirty=false;localStorage.removeItem(key);d.close()
  if(watch)await watch.now();else start()
  notice(row(pic(result.state==='wait'?'b2':'b3','small'),result.state==='wait'?'선생님이 확인하면 보여요':'카드를 붙였어요.'))
  }finally{busy=false}},'primary send')
- let d=popup(c?'카드 고치기':'카드 붙이기',b.cols.length?column:null,title,body,controls,link,uploads,decor,preview,send)
+ d=popup(c?'카드 고치기':'카드 붙이기',el('div','desk',preview,div(kinds,b.cols.length?column:null,title,body,long,controls,link,uploads,pictures,looks,decor)),send)
  d.className='sheet';edit=()=>busy||dirty;d.oncancel=e=>{if(busy||dirty&&!confirm('글은 이 기기에 남고 새 첨부는 사라져요. 닫을까요?'))e.preventDefault()}
  d.addEventListener('close',()=>{edit=null;files.forEach(drop)})
  for(let x of [title,body,link])x.oninput=change
- decorate();display();body.focus()
+ kind();if(on&&auto&&look1.art!==null)suit().catch(fail);body.focus()
 }
 function settings(b={}){
  let title=field('게시판 이름',b.title,40),guide=field('질문',b.guide,500,true),layout=select('모양',['담벼락','칸 나누기','순서'],idx(['wall','cols','line'],b.layout)),cols=field('칸 이름을 /로 나눠요',b.cols?.join('/')||'1모둠/2모둠',200),classes=div(),checks={},max=Object.assign(field('장수',b.max||5),{type:'number',min:1,max:20}),date=Object.assign(field('마감'),{type:'datetime-local'}),theme=idx(themes,b.theme),choices=row()
  if(b.due){let dt=new Date(b.due);date.value=new Date(+dt-dt.getTimezoneOffset()*60000).toISOString().slice(0,16)}
- let ideas=select('질문 예시',['질문 골라 보기','오늘 나를 웃게 한 일은?','영어로 내 하루를 소개할까요?','주인공에게 어떤 말을 건네고 싶나요?','교실에서 줄일 수 있는 쓰레기는?','이번 수업에서 새로 알게 된 것은?','우리 반에 필요한 약속은?','친구에게 고마웠던 순간은?','내 꿈을 사진 한 장으로 표현한다면?'])
+ let ideas=select('질문 예시',['질문 골라 보기','오늘 나를 웃게 한 일은?','영어로 내 하루를 소개할까요?','주인공에게 어떤 말을 건네고 싶나요?','교실에서 줄일 수 있는 쓰레기는?','이번 수업에서 새로 알게 된 것은?','우리 반에 필요한 약속은?','친구에게 고마웠던 순간은?','내 꿈을 사진 한 장으로 표현한다면?','그림을 고르고 떠오르는 마음을 시로 써 볼까요?','Write a short poem about your favorite season.'])
  ideas.onchange=()=>{if(ideas.selectedIndex)guide.value=ideas.value}
  let options=row();for(let [k,t] of Object.entries({photo:'사진 허용',file:'파일 허용'})){let x=Object.assign(el('input'),{type:'checkbox',checked:b[k]??true});options.append(el('label','',x,t));checks[k]=x}
  let before=b.checkText?2:b.checkFile?1:0,check=before,checking=div()
  function guard(){checking.replaceChildren(row(...['확인 없이 바로 보이기','사진·파일·링크만 확인하기','모두 확인하기'].map((t,i)=>{let x=btn(t,()=>{check=i;guard()},check===i?'primary':'');x.ariaPressed=check===i;return x})),p(check?"선생님이 '확인할 카드'에서 보이기를 눌러야 친구들에게 보여요.":'붙이면 바로 친구들에게 보여요. 곤란한 카드는 언제든 숨길 수 있어요.'))}
  guard()
+ let poems=clean(b.hallOpt).poem,cardKind=div()
+ function chooseKind(){cardKind.replaceChildren(row(...['보통 카드','시화 (그림 위에 글)'].map((t,i)=>{let x=btn(t,()=>{poems=!!i;chooseKind()},+poems===i?'primary':'');x.ariaPressed=+poems===i;return x})),p(poems?'붙이기를 누르면 그림 위에 글을 쓰는 화면이 먼저 나와요. 시화전에 어울려요.':'글과 사진이 위아래로 나와요. 학생이 시화로 바꿔 쓸 수도 있어요.'))}
+ chooseKind()
  let groups=div(cols,row(...['1모둠/2모둠/3모둠/4모둠/5모둠/6모둠','알고 있는 것/궁금한 것/알게 된 것','좋은 점/아쉬운 점/바라는 점'].map(t=>btn(t,()=>cols.value=t))))
  let shapes=row(...['담벼락','칸 나누기','순서대로'].map((t,i)=>btn(div(el('div','draw draw'+i,el('i'),el('i'),el('i')),t),()=>{layout.selectedIndex=i;layout.onchange()})))
  layout.onchange=()=>{groups.hidden=layout.selectedIndex!==1;[...shapes.children].forEach((x,i)=>{x.className=i===layout.selectedIndex?'primary':'';x.ariaPressed=i===layout.selectedIndex})};layout.onchange()
  function choose(){choices.replaceChildren(...'햇살 코르크 칠판 창가 정원 바다 모눈 밤'.split(' ').map((t,i)=>btn(div(pic('m'+i,'sample'),t),()=>{theme=i;choose()},theme===i?'primary':'')))}
  choose()
  let save=btn(b.id?'저장':'만들기',async()=>{
- let result=await call(b.id?'teacher.save':'teacher.create',{board:b.id,title:title.value,guide:guide.value,classes:[...classes.querySelectorAll(':checked')].map(x=>x.value),layout:['wall','cols','line'][layout.selectedIndex],cols:cols.value.split('/'),theme:themes[theme],max:+max.value,checkText:check===2,checkFile:check>0,hallOpt:b.hallOpt||{},due:date.value?new Date(date.value).toISOString():null,hall:b.hall||'gallery',hallOpen:!!b.hallOpen,...Object.fromEntries(Object.entries(checks).map(([k,v])=>[k,v.checked]))})
+ let result=await call(b.id?'teacher.save':'teacher.create',{board:b.id,title:title.value,guide:guide.value,classes:[...classes.querySelectorAll(':checked')].map(x=>x.value),layout:['wall','cols','line'][layout.selectedIndex],cols:cols.value.split('/'),theme:themes[theme],max:+max.value,checkText:check===2,checkFile:check>0,hallOpt:{...b.hallOpt,poem:poems},due:date.value?new Date(date.value).toISOString():null,hall:b.hall||'gallery',hallOpen:!!b.hallOpen,...Object.fromEntries(Object.entries(checks).map(([k,v])=>[k,v.checked]))})
  if(b.id&&check<before)await release(b.id,check)
  if(b.id||mode!=='new')d?.close();if(b.id)start();else location.hash=path({id:result})},'primary')
- let form=div(title,ideas,guide,h('함께 볼 반'),p('아무 반도 고르지 않으면 모든 학생이 봐요.'),classes,h('모양'),shapes,groups,h('배경'),choices,h('선생님 확인'),checking,h('붙이기 설정'),options,row(el('label','short',el('span','','한 사람이 붙일 수 있는 카드 (장)'),max),el('label','short',el('span','','마감 (비워 두면 마감 없음)'),date)),save)
+ let form=div(title,ideas,guide,h('함께 볼 반'),p('아무 반도 고르지 않으면 모든 학생이 봐요.'),classes,h('먼저 나오는 카드'),cardKind,h('모양'),shapes,groups,h('배경'),choices,h('선생님 확인'),checking,h('붙이기 설정'),options,row(el('label','short',el('span','','한 사람이 붙일 수 있는 카드 (장)'),max),el('label','short',el('span','','마감 (비워 두면 마감 없음)'),date)),save)
  let d=b.id||mode!=='new'?popup('게시판 설정',form):null;if(!d)wrap(h('게시판 만들기'),form).classList.add('form')
  save.disabled=true;call('teacher.classes').then(arr=>{classes.append(...arr.map(c=>el('label','',Object.assign(el('input'),{type:'checkbox',value:c.id,checked:b.classes?.includes(c.id)||false}),c.id)));save.disabled=false}).catch(fail)
 }
@@ -304,8 +338,9 @@ function printing(){
  let author=c=>[c.nick,[c.number,c.name].filter(Boolean).join(' '),''][by.selectedIndex]
  if(n===1){next();slot.append(pic('b0'),el('h1','',B.title),p(B.guide));next();add(h('차례'));items.forEach((c,i)=>add(p((i+1)+'. '+(c.title||(c.body.length>25?c.body.slice(0,25).replace(/\s+\S*$/,'')+'…':c.body)||'사진')+'  '+author(c))))}
  for(let [i,c] of items.entries()){next();add(h((i+1)+'. '+c.title));add(div(author(c)))
- for(let f of c.files)add(f.kind==='photo'?photo(f,true):p(f.ext.toUpperCase()))
- for(let chunk of c.body.match(/[^\n]{1,46}\n?|\n/gu)||[]){let last=slot.lastElementChild;if(last?.className!=='text'){last=el('div','text');add(last)}
+ let v=verse(c),shot=v&&c.files.find(f=>f.kind==='photo');if(v)add(poem(c,v,shot&&photo(shot,true),true))
+ for(let f of c.files)if(f!==shot)add(f.kind==='photo'?photo(f,true):p(f.ext.toUpperCase()))
+ for(let chunk of !v&&c.body.match(/[^\n]{1,46}\n?|\n/gu)||[]){let last=slot.lastElementChild;if(last?.className!=='text'){last=el('div','text');add(last)}
  let old=last.textContent;last.textContent+=chunk;if(slot.scrollHeight>slot.clientHeight+1){last.textContent=old;next();add(el('div','text',chunk))}}
  if(c.link)add(p(c.link))}
  }

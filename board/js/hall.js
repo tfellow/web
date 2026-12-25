@@ -1,11 +1,13 @@
 /* 전시장 (Claude, 2026-12-25) — 걸어 보기 · 옆으로 흐르기 · 두 줄로 흐르기 · 한 장씩 보기.
    작품은 언제나 화면 안에 맞춰 걸고 스크롤바를 만들지 않는다. 보기 설정은 게시판(hallOpt)에 저장된다. */
+import { verse, ratio as shapeOf } from './poem.js?v=9'
 const OPT = {
   view: ['walk', 'flow', 'two', 'one'],
   speed: ['slow', 'mid', 'fast'],
   sec: [5, 10, 20, 3],
   frame: ['free', 'same'],
   bar: ['title', 'none', 'all'],
+  poem: [false, true], // 시화전: 붙이기를 누르면 시화가 먼저 나온다 (전시장에서는 쓰지 않고 지키기만 한다)
 }
 const SWAY = ['none', 'soft', 'more'] // 흔들림은 전시장(0~3)마다 따로 기억한다
 for (const i of [0, 1, 2, 3]) OPT['sway' + i] = SWAY
@@ -145,7 +147,7 @@ export function openHall(ui, { back, start = {}, save, clean: bye }) {
   /* ---------- 작품 하나 ---------- */
   function piece(c, big) {
     const x = card(c, big), foot = x.querySelector('footer'), sticker = foot.querySelector('.sticker')
-    const pics = [...x.querySelectorAll('.photo')], text = [...x.querySelectorAll('h3,.body')], chips = [...x.querySelectorAll('.chip,:scope>.badge')]
+    const poem = x.querySelector('.poem'), pics = [...(poem ? [poem] : []), ...x.querySelectorAll(':scope>.photo')], text = poem ? [] : [...x.querySelectorAll('h3,.body')], chips = [...x.querySelectorAll('.chip,:scope>.badge')]
     const inner = el('div', 'in', pics.length ? el('div', 'pics n' + pics.length, ...pics) : null, text.length ? el('div', 'words', ...text) : null)
     foot.before(inner)
     if (chips.length) inner.after(el('div', 'chips', ...chips))
@@ -157,8 +159,8 @@ export function openHall(ui, { back, start = {}, save, clean: bye }) {
   }
   // 사진 자리의 가로세로 비율. 두 장이면 높이를 맞춰 나란히 건다
   const shape = (f) => mid(0.45, f.w / f.h || 1, 2.4)
-  const ratio = (c) => { const f = c.files.filter((f) => f.kind === 'photo'); return f.length < 3 ? mid(0.45, f.reduce((t, x) => t + shape(x), 0) || 1, 3) : 1.25 }
-  const has = (c) => ({ pic: c.files.some((f) => f.kind === 'photo'), text: !!(c.title || c.body), chip: !!c.link || c.files.some((f) => f.kind === 'file'), len: c.title.length + c.body.length + (c.body.split('\n').length - 1) * 12 })
+  const ratio = (c) => { if (verse(c)) return shapeOf(c); const f = c.files.filter((f) => f.kind === 'photo'); return f.length < 3 ? mid(0.45, f.reduce((t, x) => t + shape(x), 0) || 1, 3) : 1.25 }
+  const has = (c) => ({ poem: !!verse(c), pic: !!verse(c) || c.files.some((f) => f.kind === 'photo'), text: !verse(c) && !!(c.title || c.body), chip: !!c.link || c.files.some((f) => f.kind === 'file'), len: c.title.length + c.body.length + (c.body.split('\n').length - 1) * 12 })
   const sign = (c) => JSON.stringify([c.title, c.body, c.link, c.style, c.nick, c.files.map((f) => f.id)])
   // 글이 액자에 들어갈 때까지 글씨를 맞춘다. 모든 액자를 한꺼번에 재서 빠르다
   function fit(jobs) {
@@ -185,8 +187,8 @@ export function openHall(ui, { back, start = {}, save, clean: bye }) {
       nodes.clear()
       goal = push = 0
     }
-    const rh = H / n, top = rope ? (n > 1 ? 50 : 62) : n > 1 ? 14 : 22, label = scene === 0 ? (n > 1 ? 42 : 54) : 0, room = rh - top - label - (n > 1 ? 14 : 22)
-    const fw = Math.round(Math.min(W * 0.8, n > 1 ? room * 1.35 : room * 0.8, n > 1 ? 560 : 580)), fh = Math.round(Math.min(room, fw * (n > 1 ? 0.95 : same ? 1.24 : 1.42)))
+    const rh = H / n, top = rope ? (n > 1 ? 50 : 62) : n > 1 ? 14 : 22, label = scene === 0 ? (n > 1 ? 42 : 54) : 0, room = rh - top - label - (n > 1 ? 14 : 22), square = cards.filter(verse).length * 2 > cards.length // 시화가 많으면 똑같은 액자를 정사각형에 가깝게
+    const fw = Math.round(Math.min(W * 0.8, n > 1 ? room * 1.35 : room * 0.8, n > 1 ? 560 : 580)), fh = Math.round(Math.min(room, fw * (n > 1 ? 0.95 : same ? (square ? (scene === 0 ? 1.02 : 1.12) : 1.24) : 1.42)))
     const pad = Math.round(mid(11, fw * 0.045, 24))
     root.style.setProperty('--pad', pad + 'px')
     const keep = new Set(cards.map((c) => String(c.id))), jobs = [], fresh = []
@@ -211,6 +213,11 @@ export function openHall(ui, { back, start = {}, save, clean: bye }) {
       }
       const wide = n > 1 && h.pic && h.text, room1 = fh - 2 * pad - (scene === 0 ? 34 : scene === 1 ? 78 : 54) - (h.chip ? 52 : 0), half = Math.min(room1 * r, same ? w * 0.5 : W * (W < 700 ? 0.34 : 0.5))
       if (wide && !same) w = Math.min(W * 0.84, half + (h.len < 60 ? 230 : 300) + 2 * pad + 50)
+      // 시화: 그림이 액자를 가득 채운다. 액자 크기를 모두 같게 하면 그림 둘레에 여백을 둔다
+      const thin = h.poem && !same, mat = scene === 0 ? 0 : Math.round(pad * 0.6), rim = scene === 0 ? (n > 1 ? 12 : W <= 680 ? 11 : 16) : scene === 1 ? 12 : 0, under = (scene === 0 ? 0 : 52) + (h.chip ? 52 : 0)
+      const ph1 = thin ? Math.min(fh - 2 * (mat + rim) - under, Math.min(W * 0.84, fw * mid(0.76, Math.sqrt(r) * 1.02, 1.5)) / r) : 0
+      if (thin) w = ph1 * r + 2 * (mat + rim)
+      paper.style.padding = thin ? mat + 'px' : ''
       paper.classList.toggle('wide', wide)
       paper.style.width = Math.round(w) + 'px'
       paper.style.height = same || wide ? fh + 'px' : ''
@@ -218,7 +225,7 @@ export function openHall(ui, { back, start = {}, save, clean: bye }) {
       paper.style.minHeight = h.pic || same ? '' : Math.round(fh * (n > 1 ? 0.62 : h.len < 90 ? 0.42 : 0.5)) + 'px'
       if (pics) {
         const ph = h.text ? Math.min(fh * 0.6, room1 - 90) : room1
-        pics.style.cssText = wide ? `flex-basis:${Math.round(half)}px` : same ? '' : `height:${Math.round(Math.min(ph, (w - 40) / r))}px`
+        pics.style.cssText = thin ? `height:${Math.round(ph1)}px` : wide ? `flex-basis:${Math.round(half)}px` : same ? '' : `height:${Math.round(Math.min(ph, (w - 40) / r))}px`
       }
       if (words) {
         const hi = mid(17, w * (h.pic ? 0.05 : (h.len < 30 ? 0.085 : h.len < 90 ? 0.068 : 0.054) * (same ? 1.25 : 1)), n > 1 ? 36 : 58)
@@ -335,8 +342,9 @@ export function openHall(ui, { back, start = {}, save, clean: bye }) {
   }
   function sizeOne(node, c) {
     const paper = node.querySelector('.paper'), words = node.querySelector('.words'), pics = node.querySelector('.pics'), h = has(c), r = ratio(c), k = mid(0.42, Math.min(W / 1920, H / 900), 1.25)
-    const pad = Math.round(mid(14, 38 * k, 46)), rim = scene === 0 ? 18 : scene === 1 ? 12 : 0
-    root.style.setProperty('--pad', pad + 'px')
+    const pad = h.poem ? (scene === 0 ? 0 : 14) : Math.round(mid(14, 38 * k, 46)), rim = scene === 0 ? (!h.poem ? 18 : W <= 680 ? 11 : 16) : scene === 1 ? 12 : 0
+    if (h.poem) paper.style.padding = pad + 'px'
+    else root.style.setProperty('--pad', pad + 'px')
     const top = scene === 2 ? 62 : 18, label = scene === 0 ? 62 : 14, maxW = Math.min(W * (W < 700 ? 0.92 : 0.86), 1560), maxH = H - top - label, edge = 2 * (pad + rim)
     const spare = maxH - edge - (scene === 0 ? 0 : 50) - (h.chip ? 56 : 0), wide = h.pic && h.text && W > H * 1.05 && W > 760
     paper.classList.toggle('wide', wide)
