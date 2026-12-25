@@ -175,7 +175,7 @@ export function openHall(ui, { back, start = {}, save, clean: bye }) {
   function hang() {
     const n = opt.view === 'two' && cards.length > 3 && H > 400 ? 2 : 1, rope = scene === 2, same = opt.frame === 'same'
     if (rows.length !== n || rows[0].track.parentNode.parentNode !== stage) {
-      rows = Array.from({ length: n }, () => { const track = el('div', 'hl-track'); return { track, x: 0, total: 0, slots: [], box: el('div', 'hl-row', rope ? el('i', 'rope') : null, track) } })
+      rows = Array.from({ length: n }, () => { const track = el('div', 'hl-track'); return { track, x: 0, total: 0, slots: [], box: el('div', 'hl-row', track) } })
       stage.replaceChildren(...rows.map((r) => r.box))
       nodes.clear()
       goal = push = 0
@@ -241,12 +241,30 @@ export function openHall(ui, { back, start = {}, save, clean: bye }) {
         x += s.w + gap
         s.far = null
         const spare = Math.max(0, room - s.h)
+        if (rope) string(s, r, i, gap)
         s.node.style.top = Math.round(rope ? top : top + spare * (same || n > 1 ? 0.5 : [0.5, 0.36, 0.62, 0.44][i % 4])) + 'px'
       })
       paint(r)
     }
     if (order) fresh.forEach((x) => x.classList.add('arrive'))
     else if (!calm) rows.forEach((r) => r.slots.forEach((s) => s.p < W && s.node.animate([{ opacity: 0, translate: '0 18px' }, { opacity: 1, translate: '0 0' }], { duration: 650, delay: (s.p / W) * 420, easing: 'ease-out', fill: 'backwards' })))
+  }
+  // 빨랫줄: 앞 카드의 집게에서 이 카드의 집게까지 한 토막씩 카드에 달아 함께 움직인다. 맨 오른쪽 카드는 뒤쪽 토막(tail)도 보인다
+  function string(s, r, i, gap) {
+    const list = r.slots, n = list.length, side = (o) => (o.w + s.w) / 2 + gap
+    const from = r.total || i ? side(list[(i + n - 1) % n]) : s.p + s.w / 2 + 40, to = r.total || i < n - 1 ? side(list[(i + 1) % n]) : W - s.p - s.w / 2 + 40
+    const dip = (x, w) => `M${x} 6q${w / 2} ${2 * Math.min(9, w * 0.02)} ${w} 0`, wide = Math.ceil(from + to)
+    let line = s.node.querySelector('.string')
+    if (!line) {
+      line = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+      line.setAttribute('class', 'string')
+      line.setAttribute('aria-hidden', 'true')
+      line.innerHTML = '<g><path/><path/><path/></g>'.repeat(2)
+      s.node.prepend(line)
+    }
+    line.setAttribute('viewBox', `0 0 ${wide} 34`)
+    line.style.cssText = `width:${wide}px;left:${s.w / 2 - from}px`
+    line.querySelectorAll('path').forEach((x, k) => x.setAttribute('d', k < 3 ? dip(0, from) : dip(from, to)))
   }
   function paint(r) {
     if (r.total) r.x = ((r.x % r.total) + r.total) % r.total
@@ -255,6 +273,10 @@ export function openHall(ui, { back, start = {}, save, clean: bye }) {
       const far = r.total && s.p - r.x < -s.w - 60 ? 1 : 0
       if (far !== s.far) { s.far = far; s.node.style.left = s.p + far * r.total + 'px' }
     }
+    if (scene === 2) r.slots.forEach((s, i) => {
+      const next = r.slots[i + 1], tail = next ? next.far !== s.far : !r.total || r.slots[0].far !== s.far + 1
+      if (tail !== s.tail) { s.tail = tail; s.node.classList.toggle('tail', tail) }
+    })
   }
   const run = () => { if (!frame && !dead) { last = performance.now(); frame = requestAnimationFrame(tick) } }
   function tick(t) {
@@ -343,7 +365,7 @@ export function openHall(ui, { back, start = {}, save, clean: bye }) {
     if (!W || !H) return
     const live = root.classList.contains('full'), up = root.classList.contains('awake')
     root.className = `hl scene${scene} v-${opt.view} f-${opt.frame}${live ? ' full' : ''}${up ? ' awake' : ''}`
-    root.style.backgroundImage = `url(assets/h${scene}${opt.view === 'one' && scene % 3 === 0 ? '' : 's'}.webp?v=3)`
+    root.style.backgroundImage = `url(assets/h${scene}${opt.view === 'one' && scene % 3 === 0 ? '' : 's'}.webp?v=5)`
     if (opt.view === 'one') {
       if (rows.length) { rows = []; nodes.clear(); stage.replaceChildren() }
       if (scene === 2 && !stage.querySelector('.rope')) stage.prepend(el('i', 'rope'))
