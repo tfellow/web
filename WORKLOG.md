@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-25 · Claude · myeverse (index) · (선생님 요청) 전자책 **22번 앱을 여세요** 카드 2개(학생용·교사용)의 주소를 로그인 없이 열리는 FlipHTML5로 바꾸고, 꼬리표를 "로그인 없이"로 고침. 학교 드라이브 플립북 주소는 첫 페이지에서 뺌 · 이 커밋
 - 2026-12-25 · Claude · myeverse (index) · (선생님 요청) 전자책 **22번 앱을 여세요** 카드를 학생용 › 읽기·교과서(독서 여권 교재 B1 다음)에도 추가. 학교 계정으로 열려요 · 이 커밋
 - 2026-12-25 · Claude · myeverse (index, assets/book-open22.jpg, tools/check-numbers.mjs) · (선생님 요청) 교사용 › 교사 도구에 전자책 **22번 앱을 여세요** 카드 추가. 학교 드라이브 플립북(Apps Script)이라 학교 계정(@smy.ms.kr)으로 로그인해야 열려요. 전자책 카드(`book-`로 시작)는 독서 여권 교재처럼 앱 번호가 없고, 사이드 메뉴·번호표에도 넣지 않아요 · 이 커밋
 - 2026-12-25 · Claude(+Gemini·Antigravity 그림, Gemini 영어·정답 검수) · **story (문학 작품 속으로: 새 이야기 세 편)**, myeverse(index 카드 글, count-content), teacher(hub v55 결말 이름) · (선생님 요청) 『작은 아씨들』 Does Genius Burn?(`jo`, 42장면), 『목걸이』 I Lost It(`necklace`, 31장면), 『인어공주』 Nobody Asked My Name(`mermaid`, 35장면). 결말은 여섯 가지씩이고 하나는 작가가 쓴 결말, 결말마다 **원작과 견주어 보기**가 있어요(데이터의 `end.oe`·`end.ok`). 원작은 모두 저작권이 끝난 작품. A2·B1 두 수준, 소리 216개(Kokoro). 그림 귀퉁이의 별은 AI 그림 표시이니 지우지 말고, 바꾸려면 새 그림으로. **SQL 변경 없음** · 이 커밋
