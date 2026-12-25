@@ -3,6 +3,10 @@
 --en:"Literata",Georgia,serif;--ko:"Gowun Batang","Nanum Myeongjo",serif;--ti:"Gloock",Georgia,serif;--ui:"Pretendard Variable",Pretendard,system-ui,sans-serif;--hand:"Gaegu",cursive}
 /* 두 번째 이야기: 비 오는 밤의 학교(짙은 초록), 복도 등불(호박색). 보라색은 솔의 글씨와 지금 읽는 줄에만 써요 */
 :root[data-story=thief]{--ink:#1c2621;--night:#0f1d19;--dusk:#2a4a40;--paper:#f7f4ea;--paper2:#ebe8da;--line:#d3cfba;--soft:#5c665e;--red:#1f6450;--red2:#164a3b;--lamp:#ffd699;--scarf:#c3a4e6;--hl:#eadff6;--pur:#6b3fa0}
+/* 작은 아씨들: 겨울밤의 다락방(따뜻한 밤색), 난로 불빛(호박색). 빨강은 조의 모자 리본에만 쓰여요 */
+:root[data-story=jo]{--ink:#2b1f1a;--night:#1d1512;--dusk:#4a3328;--paper:#fbf5e8;--paper2:#f1e6d1;--line:#dcc9a9;--soft:#6e5c50;--red:#a8281f;--red2:#7f1d16;--lamp:#ffd08a;--scarf:#e08a2c;--hl:#fbe3b6}
+:root[data-story=necklace]{--ink:#2a1a2b;--night:#1b1122;--dusk:#4a2f50;--paper:#fbf6f3;--paper2:#f1e5e6;--line:#dcc8cc;--soft:#6e5968;--red:#9c2b4a;--red2:#741c36;--lamp:#f6d994;--scarf:#b98a2f;--hl:#f8e4b4}
+:root[data-story=mermaid]{--ink:#10262e;--night:#0a1b26;--dusk:#1d4553;--paper:#f4f9f7;--paper2:#e0eeea;--line:#b7d1cd;--soft:#4c6870;--red:#b0332c;--red2:#86231e;--lamp:#a6e6dc;--scarf:#2b8a90;--hl:#c9efe5}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
 body{margin:0;background:var(--night);color:var(--ink);font:400 16px/1.6 var(--ui);word-break:keep-all;overflow-wrap:break-word}
@@ -61,6 +65,9 @@ body.home .book{display:block}
 .books-h{text-align:center;display:grid;gap:10px;justify-items:center}.books-h h1{font:700 clamp(1.6rem,4.6vw,2.5rem)/1.3 var(--ko)}.books-h .ko{font-size:1.08rem;opacity:.88;text-wrap:balance}
 .posters{display:grid;grid-template-columns:repeat(2,minmax(0,430px));gap:clamp(16px,3vw,36px);width:100%;justify-content:center}
 .poster{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:clamp(390px,calc(100svh - 330px),600px);padding:26px 22px 22px;background:var(--dusk) 50% 60%/cover no-repeat;border:8px solid #fffdf7;text-decoration:none;color:#fbf6ea;isolation:isolate;transition:transform .25s}
+.posters.n3{grid-template-columns:repeat(3,minmax(0,400px))}.posters.n1{grid-template-columns:minmax(0,430px)}.shelf2{margin-top:clamp(26px,6vh,64px)}.shelf2 h2{font:700 clamp(1.4rem,3.6vw,2rem)/1.3 var(--ko)}
+.from{font-family:var(--ko);font-size:.98rem;line-height:1.6;margin-top:10px;opacity:.88;text-shadow:0 1px 10px #000}
+.novel{background:var(--paper2);padding:24px 26px 22px!important;border:0!important;border-left:5px solid var(--scarf)!important;border-radius:0 14px 14px 0}.novel .en{margin-top:10px;color:var(--ink)}.novel .koT{margin-top:8px}.novel .src{margin-top:14px;font-size:.92rem;color:var(--soft)}.sheet .novel{margin-top:24px}.sheet .novel h2{padding-right:0;font-size:1.15rem}
 .poster:hover{transform:translateY(-6px)}.poster::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,20,26,.62),transparent 40%,transparent 55%,rgba(9,20,26,.9))}
 .poster i{font-style:normal}.poster-t{text-align:center;display:grid;gap:6px}.poster-t b{font:400 clamp(1.9rem,3.9vw,3.1rem)/1.04 var(--ti);text-wrap:balance}.poster-t i{font-family:var(--ko);font-size:1.12rem}
 .poster-b{display:grid;gap:8px;font-size:1.02rem}.poster-b>i{font-family:var(--ko)}.poster-b em{font-style:normal;font-weight:700;color:var(--lamp)}
@@ -128,6 +135,9 @@ body.read main{background:var(--paper);min-height:60vh}
 .sheetm small{color:var(--soft);font-family:var(--en)}.sheetm p{font:400 1.08rem/1.5 var(--en)}.sheetm .pp{color:var(--pur);font-style:italic;font-weight:600}
 .staff{display:block;width:100%;height:auto;margin-top:8px}.staff .ln{stroke:#8d8b7c;stroke-width:1.2}.staff .clef{fill:none;stroke:#3a4640;stroke-width:2.6;stroke-linecap:round}.staff g ellipse{fill:#3a4640}.staff g path{stroke:#3a4640;stroke-width:1.8}
 .slip .staff ellipse{fill:var(--pur)}.slip .staff g+path~g path,.slip .staff .clef{stroke:var(--pur)}
+.scrap{display:block;width:100%;max-width:360px;height:auto;margin:0 auto;filter:drop-shadow(0 2px 5px rgba(43,31,26,.35))}.scrap text{font:italic 600 21px var(--en);fill:#3a2415}.halves{max-width:420px;margin:0 auto}.halves .scrap+.scrap{margin-top:-14px}
+[data-story=jo] .plate{background:#fdf3da;box-shadow:0 1px 4px rgba(43,31,26,.3);border-radius:2px}[data-story=jo] .plate p{color:var(--ink)}[data-story=jo] .plate .k{color:var(--soft)}[data-story=jo] .news{background:#ece0bd;text-align:center;padding:16px 18px}.news b{font:400 1.5rem var(--ti);letter-spacing:.02em}
+[data-story=necklace] .plate{background:#fffaf0;border:1px solid #d9b978;border-radius:3px;text-align:center}[data-story=necklace] .plate p{color:var(--ink)}[data-story=mermaid] .plate{background:#e3f3ef;border-radius:14px}[data-story=mermaid] .plate p{color:var(--ink)}[data-story=mermaid] .plate.chalk{background:#24343a;border:8px solid #a07b4f;border-radius:6px;text-align:center}[data-story=mermaid] .plate.chalk p{color:#f2f7f4;font-size:1.3rem;letter-spacing:.06em}
 .snd{min-height:44px;margin-top:10px;font-size:1rem}.pencil{display:block;width:min(100%,300px)}
 /* 휴대폰 채팅 장면 */
 .msg{display:flex;flex-direction:column;align-items:flex-start;padding:0 44px 0 0;margin-bottom:9px}
@@ -145,7 +155,7 @@ body.read main{background:var(--paper);min-height:60vh}
 .next span{animation:nod 1.5s infinite}
 @keyframes nod{50%{transform:translateY(5px)}}
 .next:hover{background:var(--paper2)}
-.view{margin:18px auto 26px;width:210px}.view:has(.sheetm){width:min(100%,420px)}
+.view{margin:18px auto 26px;width:210px}.view:has(.sheetm,.scrap,.news){width:min(100%,420px)}
 .view .strip{max-width:210px;transform:rotate(-2deg)}
 .view .f,.reveal .f{animation:develop 1.6s both}
 .view .f:nth-child(2){animation-delay:.5s}.view .f:nth-child(3){animation-delay:1s}.view .f:nth-child(4){animation-delay:1.8s;animation-duration:2.6s}
@@ -235,9 +245,15 @@ th{font-size:.92rem;color:var(--soft);font-weight:600}
  body.read main{min-height:calc(100vh - 58px)}
  .page{padding:44px 40px 30vh}
 }
-@media (max-width:899px){.hero{background-position:50% 100%}body.done .slate{display:none}}
+@media (max-width:899px){.hero{background-position:50% 100%}[data-story=jo] .hero{background-position:14% 100%}body.done .slate{display:none}}
+.poster[href="#/jo"]{background-position:16% 60%}.poster[href="#/mermaid"]{background-color:#0a1b26;background-size:auto 90%;background-position:46% 112px}.poster[href="#/mermaid"]::before{background:linear-gradient(180deg,#0a1b26 114px,transparent 270px,transparent 55%,rgba(9,20,26,.9))}
+@media (min-width:900px){[data-story=necklace] .hero{align-items:flex-start;text-align:left;padding-left:clamp(52px,7vw,140px)}[data-story=mermaid] .hero{align-items:flex-end;text-align:left;padding-right:clamp(44px,6vw,130px)}
+ [data-story=necklace] :is(.hero-t,.hero-b),[data-story=mermaid] :is(.hero-t,.hero-b){width:min(34vw,470px)}[data-story=mermaid] .hero h1{font-size:clamp(3.2rem,6.2vw,6rem)}}
+@media (max-width:899px) and (orientation:portrait){[data-story=mermaid] .hero{background-size:auto 94%;background-position:46% 84px}[data-story=necklace] .hero{background-size:auto 88%;background-position:50% 60px}
+ [data-story=mermaid] .hero::after{background:linear-gradient(180deg,var(--night) 86px,transparent 250px,transparent 56%,rgba(9,20,26,.86) 80%,rgba(9,20,26,.95))}[data-story=necklace] .hero::after{background:linear-gradient(180deg,var(--night) 62px,transparent 190px,transparent 60%,rgba(9,20,26,.86) 80%,var(--night) 94%)}}
 @media (max-width:760px){
- .books{padding-top:92px}.posters{grid-template-columns:minmax(0,430px)}.poster{height:auto;aspect-ratio:5/4;padding:20px 18px 16px;border-width:6px}.poster::before{background:linear-gradient(180deg,rgba(9,20,26,.62),transparent 36%,rgba(9,20,26,.72) 64%,rgba(9,20,26,.94))}
+ .books{padding-top:92px}.posters,.posters.n3{grid-template-columns:minmax(0,430px)}.poster{height:auto;aspect-ratio:5/4;padding:20px 18px 16px;border-width:6px}.poster::before{background:linear-gradient(180deg,rgba(9,20,26,.62),transparent 36%,rgba(9,20,26,.72) 64%,rgba(9,20,26,.94))}
+ .poster[href="#/mermaid"]{background-size:auto 108%;background-position:46% 58px}.poster[href="#/mermaid"]::before{background:linear-gradient(180deg,#0a1b26 60px,transparent 160px,rgba(9,20,26,.6) 66%,rgba(9,20,26,.94))}
  .bag .strip{grid-template-columns:1fr 1fr}
  .line{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 14px;border-top:0;margin-top:26px}
  .strip{padding:6px 6px 4px;gap:4px}

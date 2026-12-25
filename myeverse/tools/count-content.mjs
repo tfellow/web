@@ -88,7 +88,7 @@ const COUNTERS = {
   },
   'story': r => {
     // 이야기 파일마다 결말 장면을 세요 (새 이야기를 넣으면 목록에 더해요)
-    const D = ['fourth', 'thief'].map(id => JSON.parse(r(`story/data/${id}.json`)));
+    const D = ['fourth', 'thief', 'jo', 'necklace', 'mermaid'].map(id => JSON.parse(r(`story/data/${id}.json`)));
     return { stories: D.length, endings: sum(D, d => Object.values(d.scenes).filter(x => x.end).length) };
   },
   'puzzle-lab': r => {

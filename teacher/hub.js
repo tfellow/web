@@ -593,7 +593,10 @@ async function sbLoad() {
 
   try { // MY Story Choice: 이야기를 끝까지 한 번 읽음 = 이벤트 1개 (s/n = 이해 문제)
     const EN = { platform: "Platform 3", white: "The White Wall", ticket: "Two Tickets", friday: "First Friday, Always", letter: "Almost Forty Years", notyet: "Not Yet",
-      hands: "Four Hands", curtain: "The Seven O'Clock Ghost", dance: "Our Five Minutes", night: "The Night Keys", words: "Somebody Else's Words", closed: "Case Closed" };
+      hands: "Four Hands", curtain: "The Seven O'Clock Ghost", dance: "Our Five Minutes", night: "The Night Keys", words: "Somebody Else's Words", closed: "Case Closed",
+      umbrella: "Under the Umbrella", author: "Jo March, Author", four: "Pictures by Amy", matches: "Two Matches", noname: "No Name", winter: "The Long Winter",
+      ten: "Ten Years", truth: "Three Words", roses: "Ten Francs of Roses", glass: "Glass for Glass", cab: "The Man with the Blanket", after: "After the Last Line",
+      air: "Daughters of the Air", hello: "The Voice on the Rock", name: "Somebody Asked", witch: "The New Sea Witch", crown: "The Thank-You Crown", home: "Three Hundred Years of Evenings" };
     const rows = await sbAll(() => c.from("sy_runs").select("id,email,story,level,ending,q_total,q_correct,created_at").order("created_at").order("id"));
     rows.forEach(r => addEvent({ e: r.email, a: "story", t: toMs(r.created_at), k: "story", unit: r.story + "." + r.ending, title: `이야기 결말 · ${EN[r.ending] || r.ending} (${r.level === "b" ? "B1" : "A2"})`,
       s: num(r.q_correct), n: num(r.q_total) || null, p: num(r.q_total) ? pct(r.q_correct, r.q_total) : null }));

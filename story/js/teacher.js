@@ -1,6 +1,6 @@
-import * as api from './api.js?v=2'
-import {LV, esc, $$, $, open} from './app.js?v=2'
-import {STORIES} from './stories.js?v=2'
+import * as api from './api.js?v=3'
+import {LV, esc, $$, $, open} from './app.js?v=3'
+import {STORIES} from './stories.js?v=3'
 const day = t => new Date(t).toLocaleDateString('ko-KR', {month: 'numeric', day: 'numeric'})
 export async function teacher(root) {
   const {S, D} = await open(api.pref.get('story', 'fourth')), ENDS = S.ends
@@ -17,7 +17,7 @@ export async function teacher(root) {
       const first = new Map(); for (const r of [...R].reverse()) for (const [s, i] of r.picks || []) { const k = r.email + '|' + s; if (!first.has(k)) first.set(k, [s, i]) }
       const c = {}; for (const [s, i] of first.values()) (c[s] ||= {})[i] = (c[s][i] || 0) + 1
       const S = Object.keys(D.scenes).filter(s => c[s])
-      h = `<p>학생마다 처음 고른 것만 셌어요. 이름이 나오지 않으니 수업 시간에 함께 보며 이야기해도 좋아요.</p><br><div class="cross">${S.map(s => { const v = D.scenes[s], n = Object.values(c[s]).reduce((a, b) => a + b, 0); return `<article><h3>${esc(v.t)}</h3><p class="koT">${esc(v.k)} · ${n}명</p>${v.opts.map((o, i) => { const x = c[s][i] || 0; return `<div class="vote"><p>${esc(o.e)}</p><div><i style="width:${x * 70 / n}%"></i><span>${Math.round(x * 100 / n)}% (${x}명)</span></div></div>` }).join('')}</article>` }).join('') || '<p>아직 기록이 없어요.</p>'}</div>`
+      h = `<p>학생마다 처음 고른 것만 셌어요. 이름이 나오지 않으니 수업 시간에 함께 보며 이야기해도 좋아요.</p><br><div class="cross">${S.filter(s => D.scenes[s].opts.length > 1).map(s => { const v = D.scenes[s], n = Object.values(c[s]).reduce((a, b) => a + b, 0); return `<article><h3>${esc(v.t)}</h3><p class="koT">${esc(v.k)} · ${n}명</p>${v.opts.map((o, i) => { const x = c[s][i] || 0; return `<div class="vote"><p>${esc(o.e)}</p><div><i style="width:${x * 70 / n}%"></i><span>${Math.round(x * 100 / n)}% (${x}명)</span></div></div>` }).join('')}</article>` }).join('') || '<p>아직 기록이 없어요.</p>'}</div>`
     }
     if (tab === 2) { const N = R.filter(r => r.note); h = `<div class="notes">${N.map(r => { const p = by.get(r.email.toLowerCase()); return `<div><p class="en">${esc(r.note)}</p><small>${esc(p.cls)} ${p.student_no}번 ${esc(p.name)} · ${esc(ENDS[r.ending] || r.ending)} · ${day(r.created_at)}</small></div>` }).join('') || '<p>아직 받은 글이 없어요.</p>'}</div>` }
     if (tab === 3) h = `<ol class="talk">${S.talk.map(([e, k]) => `<li><p class="en">${esc(e)}</p><p class="koT">${esc(k)}</p></li>`).join('')}</ol>`

@@ -1,6 +1,6 @@
-import * as api from './api.js?v=2'
-import {Voice, shutter, knock, sol} from './voice.js?v=2'
-import {STORIES, strip} from './stories.js?v=2'
+import * as api from './api.js?v=3'
+import {Voice, shutter, knock, sol} from './voice.js?v=3'
+import {STORIES, strip} from './stories.js?v=3'
 
 export const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)]
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c])
@@ -24,6 +24,9 @@ const items = () => { const l = []; for (const t of [...run.trail.map(t => t.s),
 /* ---------- 주머니 ---------- */
 export const endStrip = e => { const v = Object.values(D.scenes).find(s => s.end?.id === e); return strip(v.end.strip.map(S.one), esc(v.t)) }
 
+/* ---------- 원작 견주기 (문학 작품 이야기에만) ---------- */
+const novel = e => e.oe ? `<section class="novel"><h2>${S.book.end === e.id ? '작가가 쓴 결말이에요' : '원작과 견주어 보기'}</h2><p class="en">${esc(e.oe)}</p><p class="koT">${esc(e.ok)}</p><p class="src">원작 ${esc(S.book.t)}, ${esc(S.book.en)} (${S.book.y})</p></section>` : ''
+
 /* ---------- 창 ---------- */
 export function modal(html, cls = '') {
   const d = document.createElement('dialog'); d.className = 'sheet ' + cls
@@ -41,8 +44,8 @@ function shelf() {
   document.body.className = 'home shelf'; delete document.documentElement.dataset.story; stage.innerHTML = bar.innerHTML = ''; voice.stop(); alive++
   const u = api.user()
   main.innerHTML = `<section class="books"><div class="books-h"><h1>어떤 이야기를 읽을까요?</h1><p class="ko">내가 고른 말이 결말을 바꿔요.<br>이야기마다 결말은 여섯 가지예요.</p>${u ? '' : `<div id="gbtn"></div><p class="why">${esc(api.deniedReason())}</p>`}</div>
-   <div class="posters">${Object.values(STORIES).map(x => { const s = saves[x.id], n = s?.ends.length || 0, all = Object.keys(x.ends).length, on = s?.run && !s.run.done && s.run.trail.length
-    return `<a class="poster" href="#/${x.id}" style="background-image:url(${x.url('cover')})"><span class="poster-t"><b>${esc(x.t)}</b><i>${esc(x.k)}</i></span><span class="poster-b"><i>${esc(x.tag)}</i>${u ? `<span class="got" role="img" aria-label="찾은 결말 ${n}개, 모두 ${all}개">${Array.from({length: all}, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span><em>${on ? '읽던 자리가 있어요' : n === all ? '모든 결말을 찾았어요' : n ? `결말 ${n}개를 찾았어요` : '아직 읽지 않았어요'}</em>` : ''}</span></a>` }).join('')}</div></section>${foot(u)}`
+   ${[['', x => !x.book], ['문학 작품 속으로', x => x.book]].map(([h, f]) => { const L = Object.values(STORIES).filter(f); return L.length ? `${h ? `<div class="books-h shelf2"><h2>${h}</h2><p class="ko">작가가 쓴 결말도, 작가가 쓰지 않은 결말도 있어요.<br>내가 찾은 결말을 원작과 견주어 보세요.</p></div>` : ''}<div class="posters n${L.length}">${L.map(x => { const s = saves[x.id], n = s?.ends.length || 0, all = Object.keys(x.ends).length, on = s?.run && !s.run.done && s.run.trail.length
+    return `<a class="poster" href="#/${x.id}" style="background-image:url(${x.url('cover')})"><span class="poster-t"><b>${esc(x.t)}</b><i>${esc(x.k)}</i></span><span class="poster-b"><i>${esc(x.tag)}</i>${u ? `<span class="got" role="img" aria-label="찾은 결말 ${n}개, 모두 ${all}개">${Array.from({length: all}, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span><em>${on ? '읽던 자리가 있어요' : n === all ? '모든 결말을 찾았어요' : n ? `결말 ${n}개를 찾았어요` : '아직 읽지 않았어요'}</em>` : ''}</span></a>` }).join('')}</div>` : '' }).join('')}</section>${foot(u)}`
   wire(u)
 }
 const foot = u => u ? `<footer class="foot"><a href="guide.html">사용 방법</a>${u.isAdmin ? '<a href="#/teacher">교사 화면</a>' : ''}<button data-go="out">로그아웃</button></footer>` : `<footer class="foot"><a href="guide.html">사용 방법</a><a href="../privacy.html">개인정보처리방침</a></footer>`
@@ -54,7 +57,7 @@ function home() {
   document.body.className = 'home'; stage.innerHTML = bar.innerHTML = ''; voice.stop(); alive++
   const u = api.user(), got = save?.ends || [], going = save?.run && save.run.trail.length, E = Object.keys(S.ends)
   main.innerHTML = `<section class="hero" style="background-image:url(${img('cover')})"><canvas id="snow" aria-hidden="true"></canvas>
-   <div class="hero-t"><h1>${esc(S.t)}</h1><p class="ko">${esc(S.k)}</p></div>
+   <div class="hero-t"><h1>${esc(S.t)}</h1><p class="ko">${esc(S.k)}</p>${S.book ? `<p class="from">원작 ${esc(S.book.t)}<br>${esc(S.book.by)}, ${S.book.y}</p>` : ''}</div>
    <div class="hero-b">${!u ? `<p class="lead">${S.lead}</p><div id="gbtn"></div><p class="why">${esc(api.deniedReason())}</p>`
     : `<div class="lv" role="radiogroup" aria-label="영어 수준">${Object.entries(LV).map(([k, [t, c]]) => `<button role="radio" aria-checked="${(save.lv || 'a') === k}" data-lv="${k}"><b>${t}</b><span>${c}</span></button>`).join('')}</div>
       ${going ? `<button class="go" data-go="on">이어서 읽기 <small>${esc(D.scenes[save.run.s].t)}</small></button><button class="ghost" data-go="new">처음부터 새로</button>` : `<button class="go" data-go="new">${got.length === E.length ? '처음부터 다시 읽기' : got.length ? '다른 결말 찾으러 가기' : '이야기 시작하기'}</button>`}`}
@@ -66,7 +69,7 @@ function home() {
   $$('[data-go=on],[data-go=new]').forEach(b => b.onclick = () => { if (b.dataset.go === 'new') { save.run = blank(save.lv || 'a'); store() } location.hash = '#/read' })
   $$('[data-end]').forEach(b => b.onclick = () => {
     const e = b.dataset.end, v = Object.values(D.scenes).find(s => s.end?.id === e)
-    got.includes(e) ? modal(`<div class="two">${endStrip(e)}<div><h2>${esc(v.t)}</h2><p class="koT">${esc(v.k)}</p><p class="en">${esc(v.end.e)}</p><p class="koT">${esc(v.end.k)}</p></div></div>`)
+    got.includes(e) ? modal(`<div class="two">${endStrip(e)}<div><h2>${esc(v.t)}</h2><p class="koT">${esc(v.k)}</p><p class="en">${esc(v.end.e)}</p><p class="koT">${esc(v.end.k)}</p></div></div>${novel(v.end)}`)
       : modal(`<h2>아직 못 찾은 결말</h2><p class="en">${esc(v.end.he)}</p><p class="koT">${esc(v.end.hk)}</p>`)
   })
 }
@@ -77,6 +80,8 @@ function sky(c, kind) {
   size(); addEventListener('resize', size)
   const f = t => { if (!c.isConnected) return removeEventListener('resize', size); x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(255,248,232,.75)'
     if (kind === 'rain') { x.strokeStyle = 'rgba(200,222,226,.3)'; x.beginPath(); for (const p of P) { p.y += p.v; p.x -= p.v * .12; if (p.y > H) { p.y = -20; p.x = Math.random() * W * 1.1 } x.moveTo(p.x, p.y); x.lineTo(p.x - p.r * .12, p.y + p.r) } x.stroke(); return requestAnimationFrame(f) }
+    if (kind === 'bubble') { x.strokeStyle = 'rgba(214,245,240,.55)'; x.lineWidth = 1; for (const p of P) { p.y -= p.v * (1 + p.r * .5); p.x += Math.sin(t / 700 + p.p) * .35; if (p.y < -8) { p.y = H + 8; p.x = Math.random() * W } x.beginPath(); x.arc(p.x, p.y, p.r * 1.9, 0, 7); x.stroke(); x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.arc(p.x - p.r * .6, p.y - p.r * .6, p.r * .4, 0, 7); x.fill() } return requestAnimationFrame(f) }
+    if (kind === 'ember') { for (const p of P) { p.y -= p.v * 1.5; p.x += Math.sin(t / 900 + p.p) * .5; if (p.y < -4) { p.y = H + 4; p.x = Math.random() * W } x.fillStyle = `rgba(255,${150 + p.r * 30 | 0},80,${Math.min(.85, p.y / H + .1)})`; x.beginPath(); x.arc(p.x, p.y, p.r * .8, 0, 7); x.fill() } return requestAnimationFrame(f) }
     for (const p of P) { p.y += p.v; p.x += Math.sin(t / 1400 + p.p) * .25; if (p.y > H) { p.y = -4; p.x = Math.random() * W } x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill() } requestAnimationFrame(f) }
   requestAnimationFrame(f)
 }
@@ -228,7 +233,8 @@ async function finish() {
 function endPage(first) {
   alive++; document.body.className = 'read ending done'; const v = scene(), e = v.end, my = alive
   const picks = run.trail.filter(t => D.scenes[t.s].opts.length > 1)
-  main.innerHTML = `<article class="page fin"><div class="reveal">${endStrip(e.id)}<div><p class="kick">${first ? '새로운 결말을 찾았어요' : '결말'} · ${save.ends.length} / ${total()}</p><h1>${esc(v.t)}</h1><p class="koT">${esc(v.k)}</p><p class="en">${esc(e.e)}</p><p class="koT">${esc(e.k)}</p></div></div>
+  main.innerHTML = `<article class="page fin"><div class="reveal">${endStrip(e.id)}<div><p class="kick">${S.book ? S.book.end === e.id ? '작가가 쓴 결말' : '내가 찾아낸 결말' : first ? '새로운 결말을 찾았어요' : '결말'} · ${save.ends.length} / ${total()}</p><h1>${esc(v.t)}</h1><p class="koT">${esc(v.k)}</p><p class="en">${esc(e.e)}</p><p class="koT">${esc(e.k)}</p></div></div>
+   ${novel(e)}
    <section id="quiz"></section>
    <section id="note"><h2>One Message</h2><p>${S.note[0]}</p><textarea maxlength="500" rows="3" placeholder="${S.note[1]}" aria-label="영어로 한마디">${esc(run.note || '')}</textarea><button class="ghost" id="send">${run.note ? '다시 보내기' : '보내기'}</button></section>
    <section id="words"></section>
@@ -283,7 +289,7 @@ async function route() {
     if (STORIES[h]) { await open(h); return home() }
     const now = STORIES[api.pref.get('story', '')] ? api.pref.get('story', '') : Object.keys(STORIES)[0]
     if (h === 'read' && u) { await open(now); if (!save.run) return location.hash = '#/' + ID; run = save.run; return run.done ? endPage(false) : read() }
-    if (h === 'teacher' && u?.isAdmin) { await open(now); alive++; voice.stop(); document.body.className = 'teach'; stage.innerHTML = bar.innerHTML = ''; const m = await import('./teacher.js?v=2'); return await m.teacher(main) }
+    if (h === 'teacher' && u?.isAdmin) { await open(now); alive++; voice.stop(); document.body.className = 'teach'; stage.innerHTML = bar.innerHTML = ''; const m = await import('./teacher.js?v=3'); return await m.teacher(main) }
     shelf()
   } catch (e) { fail(e) }
 }
