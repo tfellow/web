@@ -22,18 +22,21 @@ create table if not exists public.bd_boards (
   layout text not null default 'wall' check (layout in ('wall', 'cols', 'line')),   -- 담벼락 / 칸 나누기 / 순서대로
   cols text[] not null default '{}',               -- 칸 이름 (cols일 때 2~8개)
   check_text boolean not null default false,       -- 글도 확인한 뒤 보이기
-  check_file boolean not null default true,        -- 사진·파일·링크는 확인한 뒤 보이기
+  check_file boolean not null default false,       -- 사진·파일·링크는 확인한 뒤 보이기 (처음에는 모두 확인 없이 바로 보인다)
   allow_photo boolean not null default true,
   allow_file boolean not null default true,
   max_cards int not null default 5 check (max_cards between 1 and 20),
   theme text not null default '',                  -- 게시판 배경
   hall text not null default '',                   -- 전시 배경
+  hall_opt jsonb not null default '{}',            -- 전시 보기 방식 (흐르기, 액자 크기, 전체 화면 메뉴). 화면에서 정해진 값만 골라 쓴다
   hall_open boolean not null default false,        -- 학생에게 전시 보기 열기
   state text not null default 'open' check (state in ('open', 'closed', 'hidden')),   -- 쓰는 중 / 보기만 / 학생에게 숨김
   due timestamptz,
   rev bigint not null default 1,                   -- 무엇이든 바뀔 때마다 1씩 늘어난다 (새 글 확인용)
   created_at timestamptz not null default now()
 );
+alter table public.bd_boards add column if not exists hall_opt jsonb not null default '{}';
+alter table public.bd_boards alter column check_file set default false;
 create table if not exists public.bd_cards (
   id bigint generated always as identity primary key,
   board_id uuid not null references public.bd_boards(id) on delete cascade,
@@ -100,6 +103,9 @@ language sql immutable set search_path = '' as $$
 create or replace function public.bd_word(t text) returns text   -- 배경 이름
 language sql immutable set search_path = '' as $$ select case when t ~ '^[a-z0-9-]{1,24}$' then t else '' end $$;
 
+create or replace function public.bd_opt(o jsonb, old jsonb) returns jsonb   -- 전시 보기 방식: 작은 꾸러미만 받는다
+language sql immutable set search_path = '' as $$ select case when jsonb_typeof(o) = 'object' and octet_length(o::text) <= 300 then o else coalesce(old, '{}') end $$;
+
 create or replace function public.bd_nick(p_email text) returns text
 language sql stable set search_path = '' as $$ select coalesce((select nickname from public.profiles where lower(email) = p_email limit 1), '이름 없는 친구') $$;
 
@@ -120,7 +126,7 @@ create or replace function public.bd_board_json(b public.bd_boards) returns json
 language sql stable set search_path = '' as $$
   select jsonb_build_object('id', b.id, 'title', b.title, 'guide', b.guide, 'classes', to_jsonb(b.classes), 'layout', b.layout, 'cols', to_jsonb(b.cols),
     'checkText', b.check_text, 'checkFile', b.check_file, 'photo', b.allow_photo, 'file', b.allow_file and (select drive_url <> '' from public.bd_config where id = 1),
-    'max', b.max_cards, 'theme', b.theme, 'hall', b.hall, 'hallOpen', b.hall_open, 'due', b.due, 'rev', b.rev, 'createdAt', b.created_at,
+    'max', b.max_cards, 'theme', b.theme, 'hall', b.hall, 'hallOpt', b.hall_opt, 'hallOpen', b.hall_open, 'due', b.due, 'rev', b.rev, 'createdAt', b.created_at,
     'state', case when b.state = 'open' and not public.bd_open(b) then 'closed' else b.state end,
     'shown', (select count(*) from public.bd_cards where board_id = b.id and state = 'ok')) $$;
 
@@ -160,10 +166,10 @@ begin
   if la <> 'cols' then co := '{}'; end if;
   if rid is null then insert into public.bd_boards (owner, title) values (me, ti) returning id into rid; end if;
   update public.bd_boards set title = ti, guide = public.bd_para(p->>'guide', 500), classes = cl, layout = la, cols = co,
-    check_text = coalesce((p->>'checkText')::boolean, false), check_file = coalesce((p->>'checkFile')::boolean, true),
+    check_text = coalesce((p->>'checkText')::boolean, false), check_file = coalesce((p->>'checkFile')::boolean, false),
     allow_photo = coalesce((p->>'photo')::boolean, true), allow_file = coalesce((p->>'file')::boolean, true),
     max_cards = least(greatest(coalesce((p->>'max')::int, 5), 1), 20), theme = public.bd_word(p->>'theme'), hall = public.bd_word(p->>'hall'),
-    hall_open = coalesce((p->>'hallOpen')::boolean, false), due = (p->>'due')::timestamptz, rev = rev + 1 where id = rid;
+    hall_opt = public.bd_opt(p->'hallOpt', hall_opt), hall_open = coalesce((p->>'hallOpen')::boolean, false), due = (p->>'due')::timestamptz, rev = rev + 1 where id = rid;
   -- 칸이 줄면 사라진 칸의 카드는 마지막 칸으로 모은다
   update public.bd_cards set col = greatest(cardinality(co) - 1, 0), rev = (select rev from public.bd_boards where id = rid) where board_id = rid and col > greatest(cardinality(co) - 1, 0);
   return rid;
@@ -331,12 +337,12 @@ begin
     update public.bd_boards set state = p->>'state', due = case when p->>'state' = 'open' and due <= now() then null else due end, rev = rev + 1 where id = b.id;
     return 'true';
   end if;
-  if p_fn = 'teacher.hall' then   -- 전시 열기·닫기와 배경. cards(번호 목록)를 보내면 그 카드만 전시에 넣고 나머지는 뺀다
+  if p_fn = 'teacher.hall' then   -- 전시 열기·닫기와 배경, 보기 방식(opt). cards(번호 목록)를 보내면 그 카드만 전시에 넣고 나머지는 뺀다
     if jsonb_typeof(p->'cards') = 'array' then
       r := public.bd_touch(b.id);
       update public.bd_cards x set hall = (p->'cards') @> to_jsonb(x.id), rev = r where x.board_id = b.id and x.state = 'ok' and x.hall is distinct from (p->'cards') @> to_jsonb(x.id);
     end if;
-    update public.bd_boards set hall_open = coalesce((p->>'open')::boolean, hall_open), hall = case when p ? 'hall' then public.bd_word(p->>'hall') else hall end, rev = rev + 1 where id = b.id;
+    update public.bd_boards set hall_open = coalesce((p->>'open')::boolean, hall_open), hall = case when p ? 'hall' then public.bd_word(p->>'hall') else hall end, hall_opt = public.bd_opt(p->'opt', hall_opt), rev = rev + 1 where id = b.id;
     return 'true';
   end if;
   if p_fn = 'teacher.review' then
@@ -401,7 +407,7 @@ drop policy if exists bd_photo_del on storage.objects;
 create policy bd_photo_del on storage.objects for delete to authenticated using (bucket_id = 'bd-photos' and public.bd_photo(name, 'del'));
 
 -- 로그인한 사람은 bd_call과 사진 확인 함수만, 드라이브 창고는 bd_drive만 부를 수 있다. 나머지 함수는 서버 안에서만 쓴다.
-revoke all on function public.bd_fail(text, text), public.bd_line(text, int), public.bd_para(text, int), public.bd_word(text), public.bd_nick(text), public.bd_class(text),
+revoke all on function public.bd_fail(text, text), public.bd_line(text, int), public.bd_para(text, int), public.bd_word(text), public.bd_opt(jsonb, jsonb), public.bd_nick(text), public.bd_class(text),
   public.bd_open(public.bd_boards), public.bd_can_see(public.bd_boards, text), public.bd_mine(public.bd_boards, text), public.bd_board_json(public.bd_boards), public.bd_files_json(bigint, boolean),
   public.bd_card_json(public.bd_cards, text, boolean), public.bd_touch(uuid), public.bd_put_board(uuid, text, jsonb), public.bd_save(text, boolean, jsonb), public.bd_call(text, jsonb),
   public.bd_drive(text, jsonb), public.bd_photo(text, text) from public, anon, authenticated;

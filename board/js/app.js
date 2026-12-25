@@ -1,8 +1,9 @@
 import * as api from './api.js'
 import {encode} from './qr.js'
+import {openHall,optionPanel,quiet,clean} from './hall.js?v=2'
 const {call}=api, main=document.querySelector('main'), nav=document.querySelector('nav'), teacher=location.pathname.endsWith('teacher.html')
 const themes='plaster cork chalk window garden sea grid night'.split(' '), halls=['gallery','cork','string','starry'], hallNames=['빛의 미술관','추억의 보드','노을 빨랫줄','별빛 등불'], words=['재미있어요','공감해요','새로 알았어요','멋져요','마음이 따뜻해요','더 듣고 싶어요']
-let user,B,all=[],list=[],watch,roster=[],names=false,mode,epoch=0,cleanup=[],edit,refresh,undo,detail,painting
+let user,B,all=[],list=[],watch,roster=[],names=false,mode,epoch=0,cleanup=[],edit,refresh,undo,detail
 const el=(tag,cls='',...kids)=>{let x=document.createElement(tag);x.className=cls;x.append(...kids.filter(v=>v!=null&&v!==false));return x}
 const div=(...k)=>el('div','',...k), row=(...k)=>el('div','row',...k), h=t=>el('h2','',t), p=t=>el('p','',t), badge=t=>el('span','badge',t)
 function fail(e){notice(e.code?e.message:'잠시 뒤 다시 해 주세요.');if(!e.code)console.error(e);if(e.code==='BD401')login();if(e.code==='BD409')watch?.now()}
@@ -68,87 +69,65 @@ function showPhoto(v,url){let {x,f,big}=v
  x.src=url
 }
 function card(c,big=false,plain=false){
- let s=design(c),x=el('article','paper p'+s.paper+' f'+s.font),publicView=['screen','hall','slide','print'].includes(mode)
+ let s=design(c),x=el('article','paper p'+s.paper+' f'+s.font),hall=mode==='hall'||mode==='slide',publicView=hall||mode==='screen'||mode==='print'
  x.style.fontFamily='"'+fonts[s.font]+'",sans-serif';x.style.setProperty('--tilt',((c.id||0)*17%7-3)*.48+'deg')
  x.append(el('i','hold k'+s.holder))
  if(c.pin&&!publicView)x.append(badge('고정'))
  if(!publicView&&c.state!=='ok'&&c.state)x.append(badge(({back:'고쳐 주세요',hide:'숨김',wait:teacher?'확인 기다림':'선생님이 확인하면 보여요'})[c.state]))
  if(c.title)x.append(el('h3','',c.title))
  for(let f of c.files||[])if(f.kind==='photo')x.append(photo(f,big))
- if(c.body)x.append(el('div',big?'body':'body clamp',c.body))
- if(!big&&(c.body?.length>110||c.body?.split('\n').length>8))x.append(badge('더 보기'))
+ if(c.body)x.append(el('div',big||hall?'body':'body clamp',c.body))
+ if(!big&&!hall&&(c.body?.length>110||c.body?.split('\n').length>8))x.append(badge('더 보기'))
  for(let f of c.files||[])if(f.kind==='file'){let url=api.driveLink(f),t=((!publicView&&f.name)||f.ext.toUpperCase())+' · '+Math.ceil(f.size/1024)+'KB';x.append(url?a(t,url,'chip',true):badge(t))}
  try{let u=new URL(c.link);if(['https:','http:'].includes(u.protocol))x.append(a('↗ '+u.hostname,u.href,'chip',true))}catch{}
  x.append(el('footer','',c.teacher?'선생님':c.nick,teacher&&names&&!publicView&&c.name?' · '+c.name+' · '+c.number:'',s.sticker?pic('s'+(s.sticker-1),'sticker'):null))
- if(!big&&!plain){x.tabIndex=0;x.onclick=e=>{if(!e.target.closest('a,button')&&!painting)show(c.id)};x.onkeydown=e=>{if(e.key==='Enter'&&e.target===x)show(c.id)}}
+ if(!big&&!plain){x.tabIndex=0;x.onclick=e=>{if(!e.target.closest('a,button'))show(c.id)};x.onkeydown=e=>{if(e.key==='Enter'&&e.target===x)show(c.id)}}
  return x
 }
 function feedback(c){return div(c.reason&&p('돌려받은 이유 · '+c.reason),c.comment&&p('선생님의 한마디 · '+c.comment),...words.map((w,i)=>c.stamps?.[i+1]?badge(w+' × '+c.stamps[i+1]):null))}
 
+// 전시장: 걸고 움직이는 일은 모두 hall.js가 한다
+function exhibition(){
+ document.body.className='inhall'
+ const nothing=empty(),view=openHall({el,btn,a,card,popup,p,notice,preload},{back:path(B),start:mode==='slide'?{view:'one'}:{},clean:cleanup,save:teacher&&(opt=>call('teacher.hall',{board:B.id,opt}).then(()=>watch?.now()).catch(fail))})
+ main.replaceChildren(view.root);view.root.append(nothing)
+ refresh=()=>{
+ if(!teacher&&!B.hallOpen){location.hash=path(B);main.replaceChildren();return}
+ list=all.filter(c=>c.hall&&c.state==='ok').sort((x,y)=>B.layout==='line'?x.pos-y.pos:y.pin-x.pin||y.id-x.id)
+ nothing.hidden=!!list.length
+ let scene=idx(halls,B.hall);document.body.style.backgroundImage='url(assets/h'+scene+'.webp)'
+ view.update(B,list,scene)}
+}
+async function preload(c){let ids=c.files.filter(f=>f.kind==='photo').map(f=>f.id);if(ids.length)try{for(let u of Object.values(await api.photoUrls(ids,true)))if(u)new Image().src=u}catch{}}
 function wall(){
+ if(mode==='hall'||mode==='slide')return exhibition()
  const stage=el('div','stage'),bar=div(),tools=el('div','row tools'),emptyBox=empty(),add=btn('＋ 붙이기',()=>write(),'primary add')
  main.replaceChildren(bar,tools,stage,emptyBox,add)
  let wire,observer;cleanup.push(()=>observer?.disconnect())
- let nodes=new Map(),lanes=[],layout='',current=0,drag,interval,lock,auto=false,speed=5
- const hall=mode==='hall'||mode==='slide',slide=mode==='slide',screen=mode==='screen',admin=teacher&&!hall&&!screen
+ let nodes=new Map(),lanes=[],layout='',drag
+ const screen=mode==='screen',admin=teacher&&!screen
  if(mode==='print'&&teacher){printing();return}
- function go(n){if(!list.length)return;current=(n+list.length)%list.length
- if(slide){stage.replaceChildren(card(list[current],true));stage.scrollTop=0}
- }
- function step(k){if(slide)return go(current+k);let end=stage.scrollWidth-stage.clientWidth,x=stage.scrollLeft+k*stage.clientWidth*.7
- stage.scrollTo({left:k>0&&stage.scrollLeft>=end-4?0:k<0&&stage.scrollLeft<=4?end:x,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
- if(slide&&navigator.wakeLock){
- const stay=()=>{if(!document.hidden)navigator.wakeLock.request('screen').then(x=>{if(stage.isConnected)lock=x;else x.release()}).catch(()=>{})}
- stay();document.addEventListener('visibilitychange',stay);cleanup.push(()=>document.removeEventListener('visibilitychange',stay))
- }
- if(hall){
- let key=e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}
- window.addEventListener('keydown',key);cleanup.push(()=>{window.removeEventListener('keydown',key);clearInterval(interval);lock?.release()})
- if(!slide){
- stage.onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&!e.ctrlKey){e.preventDefault();stage.scrollLeft+=e.deltaY}}
- stage.onscroll=()=>{let a=stage.children[0],b=stage.children[1];if(b)current=Math.round(stage.scrollLeft/(b.offsetLeft-a.offsetLeft))}
- stage.onpointerdown=e=>{if(e.pointerType==='mouse'){drag=[e.clientX,stage.scrollLeft];e.preventDefault()}}
- stage.onpointermove=e=>{if(drag&&e.buttons&&Math.abs(e.clientX-drag[0])>5){painting=true;stage.scrollLeft=drag[1]+drag[0]-e.clientX}}
- stage.onpointerup=()=>{drag=null;setTimeout(()=>painting=false,20)}
- }}
  let toggle=btn('이름 보기',x=>{names=!names;x.textContent=names?'이름 가리기':'이름 보기';refresh(true)})
  let wait=btn('확인할 카드',()=>tray()),undoBtn=btn('되돌리기',async()=>{let past=undo;undo=null;for(let c of past)await review([c],c.state,c.reason,false);refresh()})
- const full=btn('전체 화면',async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();if(slide&&!lock)lock=await navigator.wakeLock?.request('screen')})
- if(screen||slide){document.body.className='show';cleanup.push(()=>{if(document.fullscreenElement)document.exitFullscreen()})}
- if(hall)document.body.classList.add('tour')
+ if(screen)document.body.className='show'
  if(admin)tools.append(toggle,wait,undoBtn,btn('참여 현황',students),btn('링크와 QR',()=>share(B)),a('전자칠판',path(B,'screen')),btn('전시 만들기',exhibit),a('인쇄',path(B,'print')),btn('설정',()=>settings(B)))
- if(screen&&teacher){let q=qr(B);q.className='corner';main.append(q);tools.append(full,btn('QR',()=>q.hidden=!q.hidden),a('돌아가기',path(B)))}
- if(hall){
- tools.append(a('게시판으로',path(B)),btn('← 이전',()=>step(-1)),btn('다음 →',()=>step(1)),full)
- if(slide){let s=select('넘기는 시간',['3초','5초','10초','20초'],1)
- function play(){clearInterval(interval);if(auto)interval=setInterval(()=>go(current+1),speed*1000)}
- s.onchange=()=>{speed=parseInt(s.value);play()}
- tools.append(btn('자동 재생',x=>{auto=!auto;x.textContent=auto?'일시 정지':'자동 재생';play()}),s)}
- }
+ if(screen&&teacher){let q=qr(B),full=quiet({btn,notice},document.body,tools,()=>clean(B.hallOpt).bar,cleanup).button;q.className='corner';main.append(q);tools.append(full,btn('QR',()=>q.hidden=!q.hidden),a('돌아가기',path(B)))}
  refresh=(force=false,changed=[])=>{
- if(hall&&!teacher&&!B.hallOpen){location.hash=path(B);main.replaceChildren();return}
- let eligible=all.filter(c=>hall?c.hall&&c.state==='ok':screen?c.state==='ok':true)
+ let eligible=all.filter(c=>screen?c.state==='ok':true)
  list=eligible.sort((a,b)=>B.layout==='line'?a.pos-b.pos:b.pin-a.pin||b.id-a.id)
- let cols=B.layout==='cols'&&!hall,line=B.layout==='line'&&!hall,n=cols?B.cols.length:line||hall?1:Math.max(1,Math.floor((innerWidth-24)/(screen?410:294)))
+ let cols=B.layout==='cols',line=B.layout==='line',n=cols?B.cols.length:line?1:Math.max(1,Math.floor((innerWidth-24)/(screen?410:294)))
  let key=JSON.stringify([B.layout,B.cols,n,cols&&open(B)]),reset=layout!==key
- let scene=idx(halls,B.hall)
- document.body.classList.toggle('inhall',hall)
- if(hall){document.body.style.backgroundImage='url(assets/h'+scene+'.webp)';stage.className=slide?'slide':'hall scene'+scene}
- else bg(document.body,B)
- add.hidden=hall||screen||(!open(B)&&!teacher)
+ bg(document.body,B)
+ add.hidden=screen||(!open(B)&&!teacher)
  wait.textContent='확인할 카드 '+all.filter(c=>c.state==='wait').length;undoBtn.hidden=!undo
- let question=el('details','',el('summary','',B.title),p(B.guide));question.open=bar.querySelector('details')?.open??!hall
- bar.className='bar';bar.replaceChildren(question,row(B.classes.join(' · ')||'모든 학생',badge(status(B)),due(B),!hall&&!screen&&B.hallOpen&&a('전시 보기',path(B,'hall'))))
+ let question=el('details','',el('summary','',B.title),p(B.guide));question.open=bar.querySelector('details')?.open??true
+ bar.className='bar';bar.replaceChildren(question,row(B.classes.join(' · ')||'모든 학생',badge(status(B)),due(B),!screen&&B.hallOpen&&a('전시 보기',path(B,'hall'))))
  emptyBox.hidden=!!list.length
- if(hall)bar.replaceChildren(el('h1','',B.title))
- if(slide){if(!list.length)stage.replaceChildren();else go(Math.min(current,list.length-1));return}
  if(reset){
  layout=key;stage.replaceChildren();nodes.clear();lanes=[]
- if(hall)lanes=[stage]
- else{
  stage.className='stage '+(cols?'cols':line?'line':'wall')
  for(let i=0;i<n;i++){let lane=el('section','lane');if(cols)lane.append(row(h(B.cols[i]),!add.hidden&&btn('＋',()=>write(null,i))));stage.append(lane);lanes.push(lane)}
- }}
+ }
  
  if(cols)bar.append(row(...B.cols.map((t,i)=>btn(t,()=>stage.scrollTo({left:lanes[i].offsetLeft-stage.offsetLeft,behavior:'smooth'})))))
  if(line&&reset){
@@ -188,13 +167,13 @@ function show(id){
  function render(){let i=list.findIndex(c=>c.id===id),c=list[i];if(!c)return d.close();if(last===c)return;last=c
  let turn=k=>{id=list[(i+k+list.length)%list.length].id;render();d.scrollTop=0}
  content.replaceChildren(card(c,true),row(btn('← 이전',()=>turn(-1)),btn('다음 →',()=>turn(1))))
- if(['screen','slide'].includes(mode))return
+ if(mode==='screen')return
  if(c.mine||teacher&&mode==='b')content.append(feedback(c))
  if(!c.mine&&c.state==='ok'&&mode!=='mine'){
  let stamps=row(...words.map((w,j)=>btn(w,async x=>{if(stamps.busy)return;stamps.busy=true;try{let kind=c.stamp===j+1?0:j+1;await call('stamp',{card:id,kind});c.stamp=kind;last=null;render();watch.now()}finally{stamps.busy=false}},c.stamp===j+1?'primary land':'')))
  content.append(h('마음을 전해요'),stamps)}
- if(c.mine&&mode!=='hall'&&(teacher||c.open||B&&open(B)))content.append(btn('고치기',async()=>{let b=B||user.boards.find(b=>b.id===c.board);if(!b)return notice('게시판을 열 수 없어요.');d.close();write(c,c.col,b)}))
- if((c.mine||teacher)&&mode!=='hall')content.append(btn('떼기',async()=>{if(confirm('이 카드를 뗄까요?')){await call('card.erase',{id:c.id});api.dropPhotos(c.files.filter(f=>f.kind==='photo').map(f=>f.id));d.close();if(watch)watch.now();else start()}}))
+ if(c.mine&&mode!=='hall'&&mode!=='slide'&&(teacher||c.open||B&&open(B)))content.append(btn('고치기',async()=>{let b=B||user.boards.find(b=>b.id===c.board);if(!b)return notice('게시판을 열 수 없어요.');d.close();write(c,c.col,b)}))
+ if((c.mine||teacher)&&mode!=='hall'&&mode!=='slide')content.append(btn('떼기',async()=>{if(confirm('이 카드를 뗄까요?')){await call('card.erase',{id:c.id});api.dropPhotos(c.files.filter(f=>f.kind==='photo').map(f=>f.id));d.close();if(watch)watch.now();else start()}}))
  if(teacher&&mode==='b')content.append(actions(c))
  }
  async function stamps(){
@@ -250,20 +229,29 @@ function settings(b={}){
  if(b.due){let dt=new Date(b.due);date.value=new Date(+dt-dt.getTimezoneOffset()*60000).toISOString().slice(0,16)}
  let ideas=select('질문 예시',['질문 골라 보기','오늘 나를 웃게 한 일은?','영어로 내 하루를 소개할까요?','주인공에게 어떤 말을 건네고 싶나요?','교실에서 줄일 수 있는 쓰레기는?','이번 수업에서 새로 알게 된 것은?','우리 반에 필요한 약속은?','친구에게 고마웠던 순간은?','내 꿈을 사진 한 장으로 표현한다면?'])
  ideas.onchange=()=>{if(ideas.selectedIndex)guide.value=ideas.value}
- let options=row();for(let [k,t] of Object.entries({photo:'사진 허용',file:'파일 허용',checkText:'글 먼저 확인',checkFile:'사진·파일·링크 먼저 확인'})){let x=Object.assign(el('input'),{type:'checkbox',checked:b[k]??(k!=='checkText')});options.append(el('label','',x,t));checks[k]=x}
+ let options=row();for(let [k,t] of Object.entries({photo:'사진 허용',file:'파일 허용'})){let x=Object.assign(el('input'),{type:'checkbox',checked:b[k]??true});options.append(el('label','',x,t));checks[k]=x}
+ let before=b.checkText?2:b.checkFile?1:0,check=before,checking=div()
+ function guard(){checking.replaceChildren(row(...['확인 없이 바로 보이기','사진·파일·링크만 확인하기','모두 확인하기'].map((t,i)=>{let x=btn(t,()=>{check=i;guard()},check===i?'primary':'');x.ariaPressed=check===i;return x})),p(check?"선생님이 '확인할 카드'에서 보이기를 눌러야 친구들에게 보여요.":'붙이면 바로 친구들에게 보여요. 곤란한 카드는 언제든 숨길 수 있어요.'))}
+ guard()
  let groups=div(cols,row(...['1모둠/2모둠/3모둠/4모둠/5모둠/6모둠','알고 있는 것/궁금한 것/알게 된 것','좋은 점/아쉬운 점/바라는 점'].map(t=>btn(t,()=>cols.value=t))))
  let shapes=row(...['담벼락','칸 나누기','순서대로'].map((t,i)=>btn(div(el('div','draw draw'+i,el('i'),el('i'),el('i')),t),()=>{layout.selectedIndex=i;layout.onchange()})))
  layout.onchange=()=>{groups.hidden=layout.selectedIndex!==1;[...shapes.children].forEach((x,i)=>{x.className=i===layout.selectedIndex?'primary':'';x.ariaPressed=i===layout.selectedIndex})};layout.onchange()
  function choose(){choices.replaceChildren(...'햇살 코르크 칠판 창가 정원 바다 모눈 밤'.split(' ').map((t,i)=>btn(div(pic('m'+i,'sample'),t),()=>{theme=i;choose()},theme===i?'primary':'')))}
  choose()
  let save=btn(b.id?'저장':'만들기',async()=>{
- let result=await call(b.id?'teacher.save':'teacher.create',{board:b.id,title:title.value,guide:guide.value,classes:[...classes.querySelectorAll(':checked')].map(x=>x.value),layout:['wall','cols','line'][layout.selectedIndex],cols:cols.value.split('/'),theme:themes[theme],max:+max.value,due:date.value?new Date(date.value).toISOString():null,hall:b.hall||'gallery',hallOpen:!!b.hallOpen,...Object.fromEntries(Object.entries(checks).map(([k,v])=>[k,v.checked]))})
+ let result=await call(b.id?'teacher.save':'teacher.create',{board:b.id,title:title.value,guide:guide.value,classes:[...classes.querySelectorAll(':checked')].map(x=>x.value),layout:['wall','cols','line'][layout.selectedIndex],cols:cols.value.split('/'),theme:themes[theme],max:+max.value,checkText:check===2,checkFile:check>0,hallOpt:b.hallOpt||{},due:date.value?new Date(date.value).toISOString():null,hall:b.hall||'gallery',hallOpen:!!b.hallOpen,...Object.fromEntries(Object.entries(checks).map(([k,v])=>[k,v.checked]))})
+ if(b.id&&check<before)await release(b.id,check)
  if(b.id||mode!=='new')d?.close();if(b.id)start();else location.hash=path({id:result})},'primary')
- let form=div(title,ideas,guide,h('함께 볼 반'),p('아무 반도 고르지 않으면 모든 학생이 봐요.'),classes,h('모양'),shapes,groups,h('배경'),choices,h('붙이기 설정'),options,row(el('label','short',el('span','','한 사람이 붙일 수 있는 카드 (장)'),max),el('label','short',el('span','','마감 (비워 두면 마감 없음)'),date)),save)
+ let form=div(title,ideas,guide,h('함께 볼 반'),p('아무 반도 고르지 않으면 모든 학생이 봐요.'),classes,h('모양'),shapes,groups,h('배경'),choices,h('선생님 확인'),checking,h('붙이기 설정'),options,row(el('label','short',el('span','','한 사람이 붙일 수 있는 카드 (장)'),max),el('label','short',el('span','','마감 (비워 두면 마감 없음)'),date)),save)
  let d=b.id||mode!=='new'?popup('게시판 설정',form):null;if(!d)wrap(h('게시판 만들기'),form).classList.add('form')
  save.disabled=true;call('teacher.classes').then(arr=>{classes.append(...arr.map(c=>el('label','',Object.assign(el('input'),{type:'checkbox',value:c.id,checked:b.classes?.includes(c.id)||false}),c.id)));save.disabled=false}).catch(fail)
 }
 
+// 확인을 끄거나 줄였을 때, 기다리던 카드를 함께 보이게 할지 묻는다
+async function release(board,check){
+ let cards=(await call('board',{board})).cards.filter(c=>c.state==='wait'&&(!check||!c.link&&!c.files.length))
+ if(cards.length&&confirm('확인을 기다리는 카드가 '+cards.length+'장 있어요. 지금 모두 보이게 할까요?'))await call('teacher.review',{board,state:'ok',cards:cards.map(({id,at})=>({id,at}))})
+}
 async function review(cards,state,reason='',remember=true){
  if(!cards.length)return
  let skipped=await call('teacher.review',{board:B.id,state,reason,cards:cards.map(({id,at})=>({id,at}))})
@@ -299,11 +287,11 @@ const url=b=>new URL('./'+path(b),location.href).href
 function qr(b){let matrix=encode(url(b)),x=el('canvas'),ctx=x.getContext('2d');x.width=x.height=(matrix.length+8)*12;ctx.fillStyle='white';ctx.fillRect(0,0,x.width,x.height);ctx.fillStyle='black';matrix.forEach((r,y)=>r.forEach((bit,i)=>{if(bit)ctx.fillRect((i+4)*12,(y+4)*12,12,12)}));return x}
 function share(b){popup('학생 링크와 QR',qr(b),p(url(b)),btn('링크 복사',async()=>{await navigator.clipboard.writeText(url(b));notice('복사했어요.')}))}
 function exhibit(){
- let s=select('전시장',hallNames,idx(halls,B.hall)),img=pic('h'+s.selectedIndex,'scene'),cards=all.filter(c=>c.state==='ok'),choices=cards.map(c=>Object.assign(el('input'),{type:'checkbox',checked:c.hall}))
+ let s=select('전시장',hallNames,idx(halls,B.hall)),img=pic('h'+s.selectedIndex,'scene'),cards=all.filter(c=>c.state==='ok'),choices=cards.map(c=>Object.assign(el('input'),{type:'checkbox',checked:c.hall})),opt=clean(B.hallOpt)
  s.onchange=()=>img.src='assets/h'+s.selectedIndex+'.webp'
- let d=popup('전시 만들기',s,img,btn('모두 선택',()=>choices.forEach(x=>x.checked=true)),...cards.map((c,i)=>el('label','choice',choices[i],c.nick+' · '+(c.title||c.body||'사진').slice(0,45))))
- async function save(open,m){await call('teacher.hall',{board:B.id,open,hall:halls[s.selectedIndex],cards:cards.filter((c,i)=>choices[i].checked).map(c=>c.id)});d.close();await watch.now();if(m)location.hash=path(B,m)}
- d.append(row(btn('학생에게 열기',()=>save(true),'primary'),btn('전시 닫기',()=>save(false)),btn('미리 보기',()=>save(B.hallOpen,'hall')),btn('슬라이드',()=>save(B.hallOpen,'slide'))))
+ let d=popup('전시 만들기',s,img,optionPanel({el,btn},opt,()=>{}),h('걸 카드'),btn('모두 선택',()=>choices.forEach(x=>x.checked=true)),...cards.map((c,i)=>el('label','choice',choices[i],c.nick+' · '+(c.title||c.body||'사진').slice(0,45))))
+ async function save(open,m){await call('teacher.hall',{board:B.id,open,opt,hall:halls[s.selectedIndex],cards:cards.filter((c,i)=>choices[i].checked).map(c=>c.id)});d.close();await watch.now();if(m)location.hash=path(B,m)}
+ d.append(row(btn('학생에게 열기',()=>save(true),'primary'),btn('전시 닫기',()=>save(false)),btn('저장하고 전시장 보기',()=>save(B.hallOpen,'hall'))))
 }
 function printing(){
  let format=select('인쇄 형식',['A4 작품집','2장씩','4장씩']),by=select('이름 표시',['별명','학번 이름','이름 없음']),pages=el('div','pages')
