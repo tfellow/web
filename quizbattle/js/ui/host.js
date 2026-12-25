@@ -97,6 +97,8 @@ function keys(){
  addEventListener('keydown',e=>{
    if(!g||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
    if(!['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key))return
+   const big=document.querySelector('dialog.bigqr[open]')
+   if(big){e.preventDefault();big.close();return}
    if(document.querySelector('dialog[open]')||e.target.closest?.('input,select,textarea'))return
    const b=$('#next')||$('#go')||$('#end')||$('#skip');if(!b)return
    if(b.id==='end'&&Date.now()-podiumAt<5000||b.id==='skip'&&Date.now()-questionAt<2000)return
@@ -159,12 +161,12 @@ function lobby(){
  const url=new URL('index.html',new URL(g.joinUrl,location.href))
  url.searchParams.set('pin',g.pin)
  g.joinUrl=url.href
- frame(isGame()?g.settings.minutes+'분 · '+rules[g.mode]:'대기실',`<div class="lobby"><aside class="card join"><p>게임 PIN</p><h1>${g.pin}</h1>${qr(g.joinUrl)}
- <a href="${esc(g.joinUrl)}" target="_blank" rel="noopener">${esc(url.host+url.pathname+url.search)}</a>
- ${btn('copy','참여 링크 복사')}</aside>
+ frame(isGame()?g.settings.minutes+'분 · '+rules[g.mode]:'대기실',`<div class="lobby"><aside class="card join"><button id="qrBig" type="button" aria-label="QR 크게 보기">${qr(g.joinUrl)}</button>
+ <div class="row"><b>PIN ${g.pin}</b>${btn('copy','링크 복사')}</div></aside>
  <div class="card entrants"><header><h2>참여 학생 <em id="counter"></em></h2>${g.teams.length?'<div class="row">'+btn('shuffle','자동 섞기')+btn('sort','반·번호순')+'</div>':'<p>이름을 누르면 내보낼 수 있어요.</p>'}</header><div id="names"></div></div></div>`,
  `${isMock?'<input type="number" aria-label="가짜 학생 수" id="amount" min="1" max="35" value="12">'+btn('fake','가짜 학생 입장')+'<label><input id="bots" type="checkbox" '+(g.settings.bots?'checked':'')+'> 자동 답하기</label>':''}${whoPick(g.settings)}${isGame()?'':btn('prefs','게임 설정')}${btn('go','게임 시작 →','primary big')}`)
  on('#copy',async()=>{try{await navigator.clipboard.writeText(g.joinUrl);toast('참여 링크를 복사했어요.')}catch{prompt('참여 링크',g.joinUrl)}})
+ on('#qrBig',bigQr)
  on('#fake',()=>sim({action:'join',n:+$('#amount').value}));on('#bots',e=>{g.settings.bots=e.target.checked;save()})
  on('#prefs',()=>settings(g.settings,()=>{save();lobby()}))
  function arrange(list){list.forEach((p,i)=>p.team=i%g.teams.length);save();lobbyUpdate()}
@@ -181,8 +183,14 @@ function lobby(){
  }))
  named();paintNames();syncLobby()
 }
+// QR을 화면 가득 — 참여 인원은 옆에서 계속 바뀌어요. 아무 데나 누르거나 방향키·프리젠터로 닫아요.
+function bigQr(){
+ const d=pop(`${qr(g.joinUrl)}<div><p>참여 학생</p><h1 id="qrCount">${g.players.length}명</h1><p>PIN <b>${g.pin}</b></p><small>화면을 누르면 닫혀요</small></div>`,'bigqr')
+ d.addEventListener('click',()=>d.close())
+}
 function paintNames(newPlayer){
  $('#counter').textContent=g.players.length+'명'
+ if($('#qrCount'))$('#qrCount').textContent=g.players.length+'명'
  const badges=list=>list.map(p=>`<button draggable="true" class="${p===newPlayer?'arrived':''}" data-p="${g.players.indexOf(p)}"><span>${p.avatar}</span> ${nickBox(p.nickname)}</button>`).join('')
  const el=$('#names')
  el.className=g.teams.length?'groups':'badges'
