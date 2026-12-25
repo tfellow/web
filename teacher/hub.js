@@ -596,7 +596,10 @@ async function sbLoad() {
       hands: "Four Hands", curtain: "The Seven O'Clock Ghost", dance: "Our Five Minutes", night: "The Night Keys", words: "Somebody Else's Words", closed: "Case Closed",
       umbrella: "Under the Umbrella", author: "Jo March, Author", four: "Pictures by Amy", matches: "Two Matches", noname: "No Name", winter: "The Long Winter",
       ten: "Ten Years", truth: "Three Words", roses: "Ten Francs of Roses", glass: "Glass for Glass", cab: "The Man with the Blanket", after: "After the Last Line",
-      air: "Daughters of the Air", hello: "The Voice on the Rock", name: "Somebody Asked", witch: "The New Sea Witch", crown: "The Thank-You Crown", home: "Three Hundred Years of Evenings" };
+      air: "Daughters of the Air", hello: "The Voice on the Rock", name: "Somebody Asked", witch: "The New Sea Witch", crown: "The Thank-You Crown", home: "Three Hundred Years of Evenings",
+      bend: "The Bend in the Road", turns: "Turn by Turn", porch: "Well Now", hills: "The Blue Hills", shawl: "The Letter in October", eight: "Eight Listeners",
+      tears: "Poor Erik", queen: "The Queen of the Lake", train: "The Night Train North", own: "My Own Teacher", no: "The Shortest Word", box: "A Handle on Both Sides",
+      hill: "All But Number One", two: "Fifty-Two Sundays", yes: "Ten Thousand a Year", collins: "The Chair by the Window", never: "Never Wrong", door: "The Open Door" };
     const rows = await sbAll(() => c.from("sy_runs").select("id,email,story,level,ending,q_total,q_correct,created_at").order("created_at").order("id"));
     rows.forEach(r => addEvent({ e: r.email, a: "story", t: toMs(r.created_at), k: "story", unit: r.story + "." + r.ending, title: `이야기 결말 · ${EN[r.ending] || r.ending} (${r.level === "b" ? "B1" : "A2"})`,
       s: num(r.q_correct), n: num(r.q_total) || null, p: num(r.q_total) ? pct(r.q_correct, r.q_total) : null }));

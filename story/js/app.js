@@ -1,6 +1,6 @@
-import * as api from './api.js?v=3'
-import {Voice, shutter, knock, sol} from './voice.js?v=3'
-import {STORIES, strip} from './stories.js?v=3'
+import * as api from './api.js?v=4'
+import {Voice, shutter, knock, sol} from './voice.js?v=4'
+import {STORIES, strip} from './stories.js?v=4'
 
 export const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)]
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c])
@@ -81,6 +81,7 @@ function sky(c, kind) {
   const f = t => { if (!c.isConnected) return removeEventListener('resize', size); x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(255,248,232,.75)'
     if (kind === 'rain') { x.strokeStyle = 'rgba(200,222,226,.3)'; x.beginPath(); for (const p of P) { p.y += p.v; p.x -= p.v * .12; if (p.y > H) { p.y = -20; p.x = Math.random() * W * 1.1 } x.moveTo(p.x, p.y); x.lineTo(p.x - p.r * .12, p.y + p.r) } x.stroke(); return requestAnimationFrame(f) }
     if (kind === 'bubble') { x.strokeStyle = 'rgba(214,245,240,.55)'; x.lineWidth = 1; for (const p of P) { p.y -= p.v * (1 + p.r * .5); p.x += Math.sin(t / 700 + p.p) * .35; if (p.y < -8) { p.y = H + 8; p.x = Math.random() * W } x.beginPath(); x.arc(p.x, p.y, p.r * 1.9, 0, 7); x.stroke(); x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.arc(p.x - p.r * .6, p.y - p.r * .6, p.r * .4, 0, 7); x.fill() } return requestAnimationFrame(f) }
+    if (kind === 'seed') { x.strokeStyle = 'rgba(255,253,240,.6)'; x.lineWidth = .8; for (const p of P) { p.x += p.v * 1.1; p.y += Math.sin(t / 1100 + p.p) * .35 - .06; if (p.x > W + 8) { p.x = -8; p.y = Math.random() * H } if (p.y < -8) p.y = H; x.beginPath(); for (let a = -2; a < 3; a++) { x.moveTo(p.x, p.y); x.lineTo(p.x + Math.sin(a * .5) * p.r * 2.6, p.y - Math.cos(a * .5) * p.r * 2.6) } x.moveTo(p.x, p.y); x.lineTo(p.x, p.y + p.r * 2.4); x.stroke() } return requestAnimationFrame(f) }
     if (kind === 'ember') { for (const p of P) { p.y -= p.v * 1.5; p.x += Math.sin(t / 900 + p.p) * .5; if (p.y < -4) { p.y = H + 4; p.x = Math.random() * W } x.fillStyle = `rgba(255,${150 + p.r * 30 | 0},80,${Math.min(.85, p.y / H + .1)})`; x.beginPath(); x.arc(p.x, p.y, p.r * .8, 0, 7); x.fill() } return requestAnimationFrame(f) }
     for (const p of P) { p.y += p.v; p.x += Math.sin(t / 1400 + p.p) * .25; if (p.y > H) { p.y = -4; p.x = Math.random() * W } x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill() } requestAnimationFrame(f) }
   requestAnimationFrame(f)
@@ -99,7 +100,7 @@ function lineHtml(x, prev, chat) {
   const t = glossed(text(x), scene().g), ko = `<span class="k" ${koOn() ? '' : 'hidden'}>${esc(x.k)}</span>`, who = S.who[x.w]
   const tools = `<button class="kb" aria-label="한국어 뜻 보기">가</button>`
   if (x.w === 'X' || x.w === 'P') return `<div class="l plate ${x.w === 'P' ? 'pur' : ''}" data-i="${x.i}"><p>${t}</p>${ko}${tools}</div>`
-  if (x.w === 'A') return `<div class="l tannoy" data-i="${x.i}"><p>${t}</p>${ko}${tools}</div>`
+  if (x.w === 'A' && !who) return `<div class="l tannoy" data-i="${x.i}"><p>${t}</p>${ko}${tools}</div>`
   if (['me', 'b', 'v', 'q'].includes(x.w)) return `<div class="l msg ${x.w === 'me' ? 'mine' : ''}" data-i="${x.i}">${x.w !== 'me' && prev !== x.w ? `<b>${who[0]}</b>` : ''}<p>${t}</p>${ko}${tools}</div>`
   if (who) return `<div class="l say ${prev === x.w ? 'same' : ''}" data-i="${x.i}">${face(who)}<div><b>${who[0]}</b><p>${t}</p>${ko}</div>${tools}</div>`
   return `<div class="l nar" data-i="${x.i}"><p>${t}</p>${ko}${tools}</div>`
@@ -289,7 +290,7 @@ async function route() {
     if (STORIES[h]) { await open(h); return home() }
     const now = STORIES[api.pref.get('story', '')] ? api.pref.get('story', '') : Object.keys(STORIES)[0]
     if (h === 'read' && u) { await open(now); if (!save.run) return location.hash = '#/' + ID; run = save.run; return run.done ? endPage(false) : read() }
-    if (h === 'teacher' && u?.isAdmin) { await open(now); alive++; voice.stop(); document.body.className = 'teach'; stage.innerHTML = bar.innerHTML = ''; const m = await import('./teacher.js?v=3'); return await m.teacher(main) }
+    if (h === 'teacher' && u?.isAdmin) { await open(now); alive++; voice.stop(); document.body.className = 'teach'; stage.innerHTML = bar.innerHTML = ''; const m = await import('./teacher.js?v=4'); return await m.teacher(main) }
     shelf()
   } catch (e) { fail(e) }
 }

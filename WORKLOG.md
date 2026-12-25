@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-26 · Claude · **story (v4), myeverse, teacher (hub.js v56)** · (선생님 요청) MY Story Choice에 문학 작품 속 이야기 세 편 추가: 『빨간 머리 앤』 They Wanted a Boy(`anne`, 34장면), 『오페라의 유령』 He Called It Love(`phantom`, 25장면), 『오만과 편견』 I'm Never Wrong About People(`pride`, 23장면). 결말은 여섯씩, A2·B1, Kokoro 목소리 164개(45MB), 그림 88장. 세 작품의 표지·포스터 제목 자리를 얼굴이 가리지 않게 조정, 안내(guide.html)·첫 페이지 카드와 검색어·선생님 결말 이름·자료 수 세기 갱신. SQL 변경 없음 · 이 커밋
 - 2026-12-26 · Claude · **myeverse (stats.json)** · (선생님 요청) 자료 수 세기(tools/count-content.mjs)를 바로 돌려 첫 페이지 16번 카드를 이야기 5편 · 결말 30가지로 갱신. 다른 앱 숫자는 그대로 · (이 커밋)
 - 2026-12-26 · Claude · **books, myeverse (첫 페이지 전자책)** · (선생님 요청) MY Reading Passport **B2 학생용**과 **A1·A2·B1·B2 교사용** 플립북을 추가. 학생용 읽기·교과서에 B2 카드, 교사용 교사 도구에 교사용 교재 카드 4장(학생용과 같은 data-app, data-role만 teacher). 광고판·로그인판 링크는 첫 페이지에 남아 있지 않음 · 이 커밋
 - 2026-12-26 · Claude · **myeverse (qr-popup.js 새 파일, app v10, styles v13, index)** · (선생님 요청) **앱 번호를 누르면 큰 QR코드 창**: 교사용 목록에서는 로그인 없이, 학생용 목록에서는 선생님(관리자, is_admin) 계정으로 로그인했을 때만 번호가 단추가 돼요. 학생에게는 그대로 글자라서 누르면 앱이 열려요. QR 주소는 늘 학생용 주소이고(같은 앱의 학생용 카드에서 찾음), 교사용 카드만 있는 앱의 학생 주소가 따로 있으면 카드에 `data-qr`을 써요(지금은 MY Ballot Box). QR은 qr/qr-engine.js로 그려요. SQL 변경 없음 · 이 커밋

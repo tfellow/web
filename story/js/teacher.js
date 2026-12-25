@@ -1,6 +1,6 @@
-import * as api from './api.js?v=3'
-import {LV, esc, $$, $, open} from './app.js?v=3'
-import {STORIES} from './stories.js?v=3'
+import * as api from './api.js?v=4'
+import {LV, esc, $$, $, open} from './app.js?v=4'
+import {STORIES} from './stories.js?v=4'
 const day = t => new Date(t).toLocaleDateString('ko-KR', {month: 'numeric', day: 'numeric'})
 export async function teacher(root) {
   const {S, D} = await open(api.pref.get('story', 'fourth')), ENDS = S.ends
