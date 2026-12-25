@@ -517,6 +517,17 @@ dialog>p { font-size: 15px; color: var(--muted); margin: 16px 0 }
 .app-no { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); letter-spacing: 0 }
 .app-card .app-no { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; min-width: 36px; height: 30px; padding: 0 7px; border-radius: 10px; background: var(--tint); font-size: 17px }
 .app-card:has(.app-no) h5 { padding-right: 34px }
+/* 번호가 단추일 때 (qr-popup.js): 누르면 큰 QR코드가 떠요 */
+button.app-no { z-index: 1; cursor: pointer }
+.app-card button.app-no::before { content: ""; position: absolute; inset: -9px }
+button.app-no:hover { background: var(--accent); color: #fff }
+.qr-note { display: none }
+:is(.mv-teacher,.mv-teacher-list) .qr-note { display: block; color: var(--brand); font-weight: 600 }
+.qr-dialog { width: max-content; max-width: calc(100% - 16px); max-height: calc(100dvh - 12px); padding: clamp(12px,2vmin,24px) }
+.qr-dialog h2 { display: flex; align-items: center; gap: 12px; font-size: clamp(20px,3.6vmin,40px) }
+.qr-dialog h2 b { padding: .1em .45em; border-radius: .35em; background: var(--brand); color: #fff; font-variant-numeric: tabular-nums }
+.qr-dialog svg { display: block; width: min(100vw - 48px,max(220px,100dvh - 170px - 5vmin)); margin: 0 auto; fill: #101018 }
+.qr-dialog .qr-address { margin: 0; text-align: center; font-size: clamp(15px,2.6vmin,28px); font-weight: 700; color: var(--ink); overflow-wrap: anywhere }
 .group-band { padding: 3px 10px; border-radius: 9px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700 }
 .filter-band { margin-right: 6px; font-weight: 800; color: var(--brand) }
 .active>.filter-band { color: inherit }
@@ -545,6 +556,9 @@ dialog>p { font-size: 15px; color: var(--muted); margin: 16px 0 }
 #app-sections.compact .group-heading { margin-bottom: 8px }
 #app-sections.compact .app-card { grid-template: "no art title" auto "no art subtitle" auto / 28px 42px minmax(0,1fr); align-content: center; align-items: center; column-gap: 10px; min-height: 62px; padding: 8px 12px 8px 8px; border-radius: 15px; box-shadow: none }
 #app-sections.compact .app-no { position: static; grid-area: no; min-width: 0; height: auto; padding: 0; background: none; font-size: 18px }
+#app-sections.compact button.app-no { align-self: stretch; margin: -4px -4px -4px -4px; border-radius: 10px; background: var(--tint) }
+#app-sections.compact button.app-no::before { content: none }
+#app-sections.compact button.app-no:hover { background: var(--accent) }
 #app-sections.compact .app-art { width: 42px; height: 42px; border-radius: 11px }
 #app-sections.compact h5 { padding: 0; font-size: 15.5px; line-height: 1.25 }
 #app-sections.compact .app-subtitle { margin: 1px 0 0; align-self: start; font-size: 13px; font-weight: 500; color: var(--muted) }

@@ -13,9 +13,10 @@
 <link rel="apple-touch-icon" href="./icon-180.png">
 <meta name="apple-mobile-web-app-title" content="MYeVerse">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="stylesheet" href="../assets/themes/mv-theme.css?v=2"><link rel="stylesheet" href="./styles.css?v=12">
+<link rel="stylesheet" href="../assets/themes/mv-theme.css?v=2"><link rel="stylesheet" href="./styles.css?v=13">
 <script defer src="./layout.js?v=2"></script>
-<script defer src="./app.js?v=9"></script>
+<script defer src="./qr-popup.js?v=1"></script>
+<script defer src="./app.js?v=10"></script>
 <script defer src="./extras.js?v=3"></script>
 <script defer src="./stats.js?v=14"></script>
 <script defer src="../today/widget.js?v=2"></script><script defer src="../assets/themes/mv-theme.js?v=2"></script>
@@ -139,7 +140,7 @@
 <button type="button" class="filter topic-filter" data-filter="lessons" aria-pressed="false" hidden><span class="filter-band">40</span>영어 수업·과제</button>
 <button type="button" class="filter topic-filter" data-filter="hosting" aria-pressed="false" hidden><span class="filter-band">70</span>퀴즈·수업 진행</button>
 <button type="button" class="filter topic-filter" data-filter="management" aria-pressed="false" hidden><span class="filter-band">80</span>학급 활동</button></div></div></div>
- <div class="results-meta"><p id="result-count" role="status" aria-live="polite">학생용 · 전체 영역 · 19개 앱</p><p id="scope-note">로그인은 각 앱에서도 할 수 있어요.</p><div class="view-tools"><div class="view-switch" role="group" aria-label="보기 방식"><button type="button" data-view="compact" class="active" aria-pressed="true">간단히</button><button type="button" data-view="detail" aria-pressed="false">자세히</button></div><a class="sheet-button" id="sheet-link" href="./numbers.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>번호표</a></div></div>
+ <div class="results-meta"><p id="result-count" role="status" aria-live="polite">학생용 · 전체 영역 · 19개 앱</p><p id="scope-note">로그인은 각 앱에서도 할 수 있어요.</p><p class="qr-note">번호를 누르면 QR코드가 크게 나와요.</p><div class="view-tools"><div class="view-switch" role="group" aria-label="보기 방식"><button type="button" data-view="compact" class="active" aria-pressed="true">간단히</button><button type="button" data-view="detail" aria-pressed="false">자세히</button></div><a class="sheet-button" id="sheet-link" href="./numbers.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>번호표</a></div></div>
  <div id="app-sections" class="compact"><section class="domain-section" data-domain-section="english" data-role="student" aria-labelledby="domain-english">
  <h3 class="sr-only" id="domain-english">영어 학습</h3>
  <section class="app-group" data-group="start" data-topic="start" data-band="1~9" aria-labelledby="group-english-start"><div class="group-heading"><div><span class="group-band">1~9번</span><h4 id="group-english-start">매일·나 <span class="group-count">5</span></h4><p>매일 조금씩 공부하고, 나의 기록과 행성을 돌봐요.</p></div></div><div class="app-grid"><article class="app-card" data-app="daily" data-no="1" data-added="2026-12-23" data-role="student" data-domain="english" data-topic="start" data-search="영어 매일 공부 오늘의 공부 맞춤 수준 레벨 단어 읽기 연습 복습 출석 도장 별 보상 습관 MY Daily"><span class="app-no"><span class="sr-only">번호 </span>1</span>
@@ -484,7 +485,7 @@
   <p class="app-subtitle">QR코드 만들기</p><p class="app-description">주소를 붙여넣고 Enter만 누르면 QR이 나와요. 예쁘게 꾸미고, 전자칠판에 크게 띄우고, 인쇄하고, 보물찾기도 만들어요.</p>
   <div class="card-bottom"><span>도구 열기</span><a class="guide-link" data-app-launch href="https://tfellow.github.io/web/qr/guide.html">사용 설명서</a></div>
 </article>
-<article class="app-card" data-app="ballot-box" data-no="96" data-added="2026-12-19" data-role="teacher" data-domain="teacher" data-topic="tools" data-search="교사 학급 선거 투표 투표소 기기 한 대 코드 카드 로그인 없이 회장 부회장 개표 당선증 다른 학교 MY Ballot Box"><span class="app-no"><span class="sr-only">번호 </span>96</span>
+<article class="app-card" data-app="ballot-box" data-no="96" data-qr="https://tfellow.github.io/web/ballot/online/" data-added="2026-12-19" data-role="teacher" data-domain="teacher" data-topic="tools" data-search="교사 학급 선거 투표 투표소 기기 한 대 코드 카드 로그인 없이 회장 부회장 개표 당선증 다른 학교 MY Ballot Box"><span class="app-no"><span class="sr-only">번호 </span>96</span>
   <div class="card-top"><img class="app-art" src="./assets/ballot.jpg" width="112" height="112" loading="lazy" decoding="async" alt=""><span class="card-tag">로그인 없이 사용</span></div>
   <h5><a href="https://tfellow.github.io/web/ballot/">MY Ballot Box</a></h5>
   <p class="app-subtitle">우리 반 투표소</p><p class="app-description">계정 없이 쓰는 선거 앱이에요. 기기 한 대를 투표소로 돌려 쓰거나, 코드 카드로 각자 기기에서 투표해요.</p>

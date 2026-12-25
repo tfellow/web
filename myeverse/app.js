@@ -53,6 +53,7 @@ function filterApps() {
   });
   document.getElementById('result-count').textContent = `${audience === 'student' ? '학생용' : '교사용'} 앱 ${count}개`;
   document.getElementById('sheet-link').href = `./numbers.html${audience === 'teacher' ? '#teacher' : ''}`;
+  document.documentElement.classList.toggle('mv-teacher-list', audience === 'teacher');
   document.getElementById('scope-note').textContent = audience === 'teacher' ? '관리 기능은 각 앱에서 교사 인증 후 이용해요.' : '로그인은 각 앱에서도 할 수 있어요.';
   document.getElementById('empty-state').hidden = count !== 0;
   document.getElementById('reset-search').textContent = audience === 'student' ? '학생용 전체 앱 보기' : '교사용 전체 앱 보기';
@@ -127,6 +128,18 @@ function renderAccount() {
   logoutButton.hidden = !session;
   accountStatus.textContent = session ? `${session.user.email || 'Google 계정'} 계정으로 로그인했어요.` : '';
 }
+// 선생님(관리자)이면 학생용 목록의 번호도 QR 단추가 돼요 (qr-popup.js)
+let checkedUser = null;
+async function checkTeacher() {
+  const user = session?.user.id || '';
+  if (user === checkedUser) return;
+  checkedUser = user;
+  if (!user) { window.mvSetTeacher?.(false); return; }
+  const result = await authClient.rpc('is_admin');
+  if (checkedUser !== user) return;
+  if (result.error) { checkedUser = null; return; }
+  window.mvSetTeacher?.(result.data === true);
+}
 function loadScript(src) {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
@@ -142,7 +155,7 @@ async function getAuth() {
     authReady = (async () => {
       await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js');
       authClient = window.supabase.createClient(config.supabaseUrl, config.supabaseKey);
-      authClient.auth.onAuthStateChange((_event, nextSession) => { session = nextSession; renderAccount(); });
+      authClient.auth.onAuthStateChange((_event, nextSession) => { session = nextSession; renderAccount(); setTimeout(checkTeacher); }); // 이 안에서 바로 서버를 부르면 멈출 수 있어요
       const result = await authClient.auth.getSession();
       if (result.error) throw result.error;
       session = result.data.session;
