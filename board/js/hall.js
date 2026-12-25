@@ -365,7 +365,7 @@ export function openHall(ui, { back, start = {}, save, clean: bye }) {
     if (!W || !H) return
     const live = root.classList.contains('full'), up = root.classList.contains('awake')
     root.className = `hl scene${scene} v-${opt.view} f-${opt.frame}${live ? ' full' : ''}${up ? ' awake' : ''}`
-    root.style.backgroundImage = `url(assets/h${scene}${opt.view === 'one' && scene % 3 === 0 ? '' : 's'}.webp?v=5)`
+    root.style.backgroundImage = `url(assets/h${scene}s.webp?v=6)`
     if (opt.view === 'one') {
       if (rows.length) { rows = []; nodes.clear(); stage.replaceChildren() }
       if (scene === 2 && !stage.querySelector('.rope')) stage.prepend(el('i', 'rope'))

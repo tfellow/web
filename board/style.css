@@ -224,6 +224,10 @@ main:not(:has(*)){text-align:center;padding:26vh 20px;font-size:1.3rem;font-weig
 .scene3 .hold{display:none}
 .scene3 .hang{animation:hl-float 6s ease-in-out infinite alternate}
 .scene3 .slot:nth-child(even) .hang{animation-delay:-3.4s;animation-duration:7.2s}
+.v-flow.scene3 .hang,.v-two.scene3 .hang{animation:none}
+/* 옅은 배경에서는 진한 제목 */
+.scene0 .hl-title,.scene1 .hl-title{color:#4d3522;text-shadow:0 1px 0 #fff9,0 0 14px #fffaf0}
+.scene2 .hl-title{color:#46365f;text-shadow:0 1px 0 #fff9,0 0 14px #fff6}
 @keyframes hl-float{from{transform:translateY(7px)}to{transform:translateY(-7px)}}
 /* 메뉴와 보기 설정 */
 .hl-tools{flex:none;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;width:fit-content;max-width:96%;margin:4px auto 14px;padding:5px 10px;border-radius:34px;background:#fffdf4f0;box-shadow:0 5px 18px #2b170d59}
