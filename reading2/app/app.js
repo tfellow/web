@@ -5,7 +5,7 @@
   var SUPABASE_KEY = "sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF"; // 공개 키 (비밀 키는 절대 넣지 않음)
   var GOOGLE_CLIENT_ID = "359186883636-p0v5hfmvii2b91a4d9cccn5099bbsl0c.apps.googleusercontent.com";
   var SCHOOL_LABEL = "우리 학교";
-  var ASSET_V = "85"; // 파일을 고칠 때마다 index.html 과 여기 숫자를 같이 올려요
+  var ASSET_V = "86"; // 파일을 고칠 때마다 index.html 과 여기 숫자를 같이 올려요
   var BASE = window.APP_BASE || ""; // 미리보기용. 실제 사이트에서는 비어 있음
   var LIBS = {
     d3: "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
@@ -265,7 +265,26 @@
     "Madagascar": { map: "Madagascar", ko: "마다가스카르", iso: "MG", at: [46.7, -19.4] },
     "Bolivia": { map: "Bolivia", ko: "볼리비아", iso: "BO", at: [-64.7, -16.7] },
     "Costa Rica": { map: "Costa Rica", ko: "코스타리카", iso: "CR", at: [-84.2, 9.9] },
-    "Nepal": { map: "Nepal", ko: "네팔", iso: "NP", at: [84, 28.2] }
+    "Nepal": { map: "Nepal", ko: "네팔", iso: "NP", at: [84, 28.2] },
+    "Thailand": { map: "Thailand", ko: "태국", iso: "TH", at: [101, 15.5] },
+    "Greenland": { map: "Greenland", ko: "그린란드", iso: "GL", at: [-41, 72] },
+    "Bangladesh": { map: "Bangladesh", ko: "방글라데시", iso: "BD", at: [90.3, 23.8] },
+    "Tanzania": { map: "Tanzania", ko: "탄자니아", iso: "TZ", at: [34.8, -6.3] },
+    "Ecuador": { map: "Ecuador", ko: "에콰도르", iso: "EC", at: [-78.4, -1.4] },
+    "Slovenia": { map: "Slovenia", ko: "슬로베니아", iso: "SI", at: [14.9, 46.1] },
+    "Fiji": { map: "Fiji", ko: "피지", iso: "FJ", at: [178, -17.8] },
+    "Jordan": { map: "Jordan", ko: "요르단", iso: "JO", at: [36.5, 31.2] },
+    "Cambodia": { map: "Cambodia", ko: "캄보디아", iso: "KH", at: [105, 12.7] },
+    "Croatia": { map: "Croatia", ko: "크로아티아", iso: "HR", at: [16.4, 45.2] },
+    "Jamaica": { map: "Jamaica", ko: "자메이카", iso: "JM", at: [-77.3, 18.1] },
+    "Namibia": { map: "Namibia", ko: "나미비아", iso: "NA", at: [17.2, -22.1] },
+    "Malaysia": { map: "Malaysia", ko: "말레이시아", iso: "MY", at: [102.3, 3.9] },
+    "Rwanda": { map: "Rwanda", ko: "르완다", iso: "RW", at: [29.9, -2] },
+    "Oman": { map: "Oman", ko: "오만", iso: "OM", at: [56.1, 20.6] },
+    "Morocco": { map: "Morocco", ko: "모로코", iso: "MA", at: [-6.3, 31.9] },
+    "Papua New Guinea": { map: "Papua New Guinea", ko: "파푸아뉴기니", iso: "PG", at: [144.3, -6.5] },
+    "Estonia": { map: "Estonia", ko: "에스토니아", iso: "EE", at: [25.5, 58.7] },
+    "Kazakhstan": { map: "Kazakhstan", ko: "카자흐스탄", iso: "KZ", at: [67.3, 48.2] }
   };
   // 대륙 배지: 각 대륙에 첫 여권 도장을 찍으면 받아요 (지도 이름 → 대륙)
   var CONTINENTS = [
@@ -284,7 +303,11 @@
     "Mali": "AF", "Kenya": "AF", "Hungary": "EU", "Uruguay": "SA", "Lebanon": "AS", "Panama": "NA",
     "Indonesia": "AS", "Guatemala": "NA", "Bulgaria": "EU",
     "United Arab Emirates": "AS", "Bhutan": "AS", "Venezuela": "SA", "Taiwan": "AS", "Pakistan": "AS",
-    "Madagascar": "AF", "Bolivia": "SA", "Costa Rica": "NA", "Nepal": "AS"
+    "Madagascar": "AF", "Bolivia": "SA", "Costa Rica": "NA", "Nepal": "AS",
+    "Thailand": "AS", "Greenland": "NA", "Bangladesh": "AS", "Tanzania": "AF", "Ecuador": "SA", "Slovenia": "EU",
+    "Fiji": "OC", "Jordan": "AS", "Cambodia": "AS", "Croatia": "EU", "Jamaica": "NA", "Namibia": "AF",
+    "Malaysia": "AS", "Rwanda": "AF", "Oman": "AS", "Morocco": "AF", "Papua New Guinea": "OC", "Estonia": "EU",
+    "Kazakhstan": "AS"
   };
 
   var sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
