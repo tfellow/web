@@ -107,6 +107,25 @@ insert into public.pl_items (id, price) values
   ('hair.purple',4), ('hair.blue',4), ('hair.mint',4), ('pet.cat',12), ('pet.puppy',12), ('pet.rabbit',12), ('pet.hamster',12), ('pet.hedgehog',12),
   ('pet.turtle',12), ('pet.tuxcat',12), ('pet.poodle',12)
 on conflict (id) do nothing;
+-- 2026-12-26 새 모자·아래옷·목도리
+insert into public.pl_items (id, price) values
+  ('girl.hat.strawhat',3), ('girl.hat.fedora',3), ('girl.hat.newsboy',3), ('girl.hat.visor',3), ('girl.hat.pompom',3), ('girl.hat.trapper',3),
+  ('girl.hat.sailor',3), ('girl.hat.earmuffs',3), ('girl.hat.crown',6), ('girl.hat.flowercrown',5), ('girl.hat.bunny',3), ('girl.hat.catear',3),
+  ('girl.hat.santa',4), ('girl.hat.gradcap',4), ('girl.hat.witch',5), ('girl.hat.partyhat',3), ('girl.hat.gat',5), ('girl.hat.bokgeon',4),
+  ('girl.hat.ikseon',6), ('girl.hat.jokduri',6), ('girl.hat.ayam',4), ('girl.hat.baetssi',3), ('girl.hat.ribbonband',3), ('girl.hat.headscarf',3),
+  ('girl.neck.checkmuf',2), ('girl.neck.stripemuf',2), ('girl.neck.snood',2), ('girl.neck.furmuf',3), ('girl.neck.silk',2), ('girl.neck.neckerchief',2),
+  ('girl.neck.cable',2), ('girl.neck.shawl',3), ('girl.bottom.denimskirt',4), ('girl.bottom.tiered',4), ('girl.bottom.tutu',5), ('girl.bottom.button',4),
+  ('girl.bottom.sailorskirt',4), ('girl.bottom.bowskirt',4), ('girl.bottom.denimshorts',4), ('girl.bottom.culottes',4), ('girl.bottom.flare',4),
+  ('girl.bottom.widebelt',4), ('girl.bottom.overall',4), ('girl.bottom.tullelong',6), ('boy.hat.strawhat',3), ('boy.hat.fedora',3),
+  ('boy.hat.newsboy',3), ('boy.hat.visor',3), ('boy.hat.pompom',3), ('boy.hat.trapper',3), ('boy.hat.sailor',3), ('boy.hat.earmuffs',3),
+  ('boy.hat.crown',6), ('boy.hat.flowercrown',5), ('boy.hat.bunny',3), ('boy.hat.catear',3), ('boy.hat.santa',4), ('boy.hat.gradcap',4),
+  ('boy.hat.witch',5), ('boy.hat.partyhat',3), ('boy.hat.gat',5), ('boy.hat.bokgeon',4), ('boy.hat.ikseon',6), ('boy.hat.jokduri',6), ('boy.hat.ayam',4),
+  ('boy.hat.baetssi',3), ('boy.hat.ribbonband',3), ('boy.hat.headscarf',3), ('boy.neck.checkmuf',2), ('boy.neck.stripemuf',2), ('boy.neck.snood',2),
+  ('boy.neck.furmuf',3), ('boy.neck.silk',2), ('boy.neck.neckerchief',2), ('boy.neck.cable',2), ('boy.neck.shawl',3), ('boy.bottom.widejeans',4),
+  ('boy.bottom.checkpants',4), ('boy.bottom.corduroy',4), ('boy.bottom.sidestripe',4), ('boy.bottom.denimshorts',4), ('boy.bottom.cargoshorts',4),
+  ('boy.bottom.basket',4), ('boy.bottom.chino',4), ('boy.bottom.checkshorts',4), ('boy.bottom.sweatshorts',4), ('boy.bottom.beach',4),
+  ('boy.bottom.linen',4)
+on conflict (id) do nothing;
 
 -- MY Daily 배경 값도 낮춰요 (처음 값 그대로일 때만)
 update public.md_items m set price = v.n from (values ('snow',15,8),('cherry',20,10),('sea',25,12),('aurora',30,14),('library',40,16),('balloon',50,20)) v(id, o, n)

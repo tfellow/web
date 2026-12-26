@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-26 · Claude · **planet (parts2.json v9, dress.js v10, app.js v11, face/, supabase_stars.sql), assets/mv-face.js v3 (불러오는 모든 페이지의 숫자), daily, me, myeverse 버전 숫자** · (선생님 요청 "모자, 아래 옷, 목도리도 다양하게 만들어 줘") 새 모자 24가지, 목도리 8가지(남녀 모두), 아래옷 여 12·남 12가지. 높은 모자(마법사 모자 등)를 쓰면 위가 잘리지 않게 캐릭터를 조금 작게 그려요. 상점 값 88줄이 늘어서 **supabase_stars.sql 을 다시 실행해야** 상점에 보여요(다시 실행해도 안전). 그림 원본과 스크립트는 `★Claude★/MY Planet/2.0 작업`의 more_ref.py, add_more.py · 이 커밋
 - 2026-12-26 · Claude · **class123 (seats.js 2.5.2), seats (app.js·roster.js v3), 설명서 2곳** · (선생님 요청) 자리표 인쇄의 보는 방향 기본값을 학생용 → **교사용**으로. 예전 기본값이 저장된 반도 한 번만 바꾸고, 그 뒤에 고른 값은 지킴 · (이 커밋)
 - 2026-12-26 · Claude · **app (v76)** · (선생님 요청) MY Reading Passport에 가장 추천한 에피소드 26편: 곰돌이 푸 3, 빨간 머리 앤 3, 오즈의 마법사 2, 피터 팬 2, 작은 아씨들 2, 하이디 2, 삼국지 3(도원결의·삼고초려·빈 성), 세라·피노키오·세이렌·스크루지·폴리애나·톰 소여·산초·대왕오징어·코제트. 책 642 → **668권**(Pre-A1 73, A1 222, A2 207). books.js, themes.js, books/ 26개, guide.html(v76). 초안 ChatGPT(Codex), 정답 가리고 풀기 Antigravity 260/260, 검수·배포 Claude. DB books 668 / quiz_questions 6,680 확인 · 이 커밋
 - 2026-12-26 · Claude · **reading2 (v86)** · (선생님 요청) MY Knowledge Passport에 새 글 100편 추가, 400→500편(Pre-A1 15, A1 20, A2 33, B1 21, B2 11). 9편은 Codex, 91편은 Claude 초안, Antigravity가 퀴즈 1,000문항을 정답 없이 풀어 확인하고 Claude가 검토. 지도에 태국·그린란드·방글라데시·탄자니아·에콰도르·슬로베니아·피지·요르단·캄보디아·크로아티아·자메이카·나미비아·말레이시아·르완다·오만·모로코·파푸아뉴기니·에스토니아·카자흐스탄 추가, 설명서 숫자 갱신(500편, 89개 나라). 서버 r2_books 500·r2_quiz_questions 5000 확인. 관리표는 저장소 밖 `reading2/Knowledge Passport 관리.xlsx` · 이 커밋

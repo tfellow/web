@@ -112,7 +112,7 @@ function draw(){
   if(on&&!list.length){const p=para('아직 없어요. 별 상점에서 골라 보세요.');p.className='note';$('items').append(p)}
   if(tab==='hair'){$('ch').textContent=cur?`머리 색: ${HAIR[cur[0]][0]}`:'머리 색: 원래 색';$('cols').innerHTML='<p>머리카락 색만 바뀌어요. ‘원래 색’을 누르면 처음 색으로 돌아가요.</p>';return}
   if(tab==='pet'){$('ch').textContent=cur?`애완동물: ${PET[cur[0]][0]}`:'애완동물';$('cols').innerHTML='<p>애완동물은 오른발 옆에 앉아 있어요. 색은 바꿀 수 없어요.</p>';return}
-  if(cur&&fixed(g(),cur[0])){$('ch').textContent=NM[g()][cur[0]];$('cols').innerHTML='<p>교복은 색이 정해져 있어요. 양말과 신발, 다른 소품으로 꾸며 보세요.</p>';return}
+  if(cur&&fixed(g(),cur[0])){$('ch').textContent=NM[g()][cur[0]];$('cols').innerHTML='<p>색이 정해져 있어요. 다른 소품의 색을 바꿔서 어울리게 꾸며 보세요.</p>';return}
   $('ch').textContent=cur?`${NM[g()][cur[0]]} 색깔: ${COL[cur[1]][0]}`:'색깔';
   const ownC=cur&&locked()?mine(g(),tab,cur[0]):null;
   if(cur)COL.forEach(([n,h],i)=>{if(ownC&&mode==='mine'&&!ownC.includes(i))return;const b=btn($('cols'),'',i===cur[1],()=>{if(cur[1]!==i){cur[1]=i;change()}});b.style.background=h;b.setAttribute('aria-label',n+(ownC&&ownC.includes(i)?' (가진 색)':''));b.title=n;if(ownC&&ownC.length<COL.length&&ownC.includes(i))b.classList.add('mine')});
@@ -200,7 +200,7 @@ function wire(){
 let parts=null;
 window.PL={
   // 교사 화면도 그림이 필요해서 따로 불러요
-  ready:()=>parts||(parts=loadParts("parts2.json?v=8")),
+  ready:()=>parts||(parts=loadParts("parts2.json?v=9")),
   async start(o){
     api=o.api;$('loading').hidden=false;
     try{await window.PL.ready()}catch(e){console.warn(e);$('loading').textContent='그림을 불러오지 못했어요. 새로고침해 주세요.';return}

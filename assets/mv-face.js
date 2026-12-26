@@ -2,7 +2,7 @@
  * 어느 앱에서나 내 캐릭터의 얼굴(가슴 위)을 가볍게 보여 줘요. 옷 그림 전체(parts2.json, 4.4MB)를 받지 않고
  * planet/face/ 에서 그 캐릭터에 필요한 조각만 받아요 (한 명에 그림 3~8장, 모두 합쳐 100KB 이하).
  *
- * 쓰는 법: <script src="../assets/mv-face.js?v=2" defer></script> 를 넣고
+ * 쓰는 법: <script src="../assets/mv-face.js?v=3" defer></script> 를 넣고
  *   <mv-face look="pl:g0;top=cardigan.6;hat=beret.6"></mv-face>   크기는 글자 크기를 따라가요 (1.3em)
  *   <mv-face nick="상식요정" size="30"></mv-face>   닉네임만 쓰면 서버(pl_looks)에서 그 캐릭터를 찾아 그려요. size 는 px.
  *       캐릭터가 없으면 닉네임 첫 글자 동그라미가 나와요. quiet 를 붙이면 캐릭터가 없을 때 아무것도 안 나와요.
@@ -15,7 +15,7 @@
 (function(){
 "use strict";
 if(window.mvFace)return;
-const V=2,SIZE=240,BASE=new URL("../planet/face/",document.currentScript.src).href;
+const V=3,SIZE=240,BASE=new URL("../planet/face/",document.currentScript.src).href;
 const SLOTS=["top","one","tie","outer","neck","face","hat","hair"],ORDER=["one","top","tie","outer","HEAD","neck","face","hat"];
 const RE=/^pl:(g[0-9]|b[0-7])((?:;[a-z]{2,6}=[a-z0-9]{2,16}\.\d{1,2}){0,8})$/;
 let meta=null;
@@ -84,6 +84,8 @@ async function draw(s){
   for(const k in w)if(k!=="hair"){const it=I[w[k][0]];if(!it.none)jobs.push([k,n+"-"+w[k][0]]);if(it.e)jobs.push([k+"-e",n+"-"+w[k][0]+"-e"])}
   await Promise.all(jobs.map(([k,f])=>load(f).then(i=>A[k]=i)));
   const v=mk(SIZE,SIZE),x=ctx(v);x.imageSmoothingQuality="high";
+  // 높은 모자는 위가 잘리지 않게 조금 작게 그려요
+  const up=w.hat?-(I[w.hat[0]].up||0):0,sc=SIZE/(SIZE+up);if(up)x.setTransform(sc,0,0,sc,C.cx*(1-sc),up*sc);
   const ow=w.outer&&M.sleeved.includes(w.outer[0])&&A.outer?cover(A.outer,I[w.outer[0]],C.cx):null;
   if(ow)x.drawImage(cut(A.body,C.body[0],C.body[1],ow.body),0,0);else x.drawImage(A.body,C.body[0],C.body[1]);
   x.globalCompositeOperation="destination-out";
