@@ -1352,7 +1352,10 @@ function studentSummary(p, Mall, Mweek) {
   }
   const rewards = Object.values(state.hub.log || {}).filter(l => l.email === p.email && !l.skipped).sort((a, b) => b.t - a.t).slice(0, 10).map(l => ({ t: l.t, label: l.label, n: l.n }));
   const recent = evsOf(p.email).slice().sort((a, b) => b.t - a.t).slice(0, 15).map(e => ({ a: e.a, t: e.t, title: String(e.title || "").slice(0, 60), v: evValue(e) }));
-  return { name: p.name, grade: p.grade, cls: p.cls, no: p.no, apps, week, next, rewards, recent, last: x?.last || 0 };
+  // 발자국 달력(학생 페이지): 최근 5주 동안 날마다 마친 활동 수 (한국 날짜)
+  const days = {}, from = Date.now() - 35 * 864e5;
+  for (const e of evsOf(p.email)) if (+e.t >= from) { const k = new Date(+e.t + 324e5).toISOString().slice(0, 10); days[k] = (days[k] || 0) + 1; }
+  return { name: p.name, grade: p.grade, cls: p.cls, no: p.no, apps, week, next, rewards, recent, days, last: x?.last || 0 };
 }
 async function publishSummaries() {
   state.pub = { st: "load", at: state.pub.at, msg: "학생 페이지 자료를 올리는 중…" }; renderPub();

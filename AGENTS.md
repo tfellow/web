@@ -26,7 +26,7 @@ ChatGPT·Codex, Antigravity·Gemini, Claude 등 이 저장소에서 작업하는
 6. **Teacher Hub (`teacher/`)**:
    - `teacher/index.html`의 앱 원본 목록 `#launcher`에 알맞은 분류를 골라 한 줄 등록해요. `data-no`(앱 번호), `data-art`(카드 그림)를 넣고, 교사 화면이 있으면 "교사" 표시 링크(`a.sub`)를, 학생 화면은 `a.sub.st`로 달아요.
    - `teacher/hub.js`에서 학생 기록을 모아요: `APPS` 목록, `sbLoad()` 안의 불러오기, `cell()`, `studentSummary()`, `evValue()`, 그리고 두 군데의 `clearApps([...])` 목록.
-7. **학생 페이지 MY English Journey (`me/index.html`)**: `APPS` 목록과 앱별 기록 카드를 넣어요.
+7. **학생 페이지 MY English Journey (`me/me.js`)**: `APPS` 목록에 한 줄, 앱별 기록 문구 `REC`에 한 줄을 넣어요. 분야는 앱 번호의 십의 자리로 저절로 정해져요.
 8. **기록은 서버에 저장해요.** 학생 이메일과 함께 Supabase에 저장해야 Teacher Hub와 학생 페이지에 나와요. 브라우저(localStorage)에만 저장하면 안 돼요.
 9. **머리글 규칙**: 모든 페이지의 `</body>` 앞에 `<script src="../assets/myeverse-brand.js?v=3" defer></script>`를 넣어요 (폴더 깊이에 맞게 `../` 조정). 로고를 누르면 첫 페이지, 앱 이름을 누르면 앱 첫 화면으로 가요. 파비콘도 MYeVerse 로고를 써요.
 10. **개인정보처리방침 (`privacy.html`)**: 적용 앱 목록과 "처리 위탁 및 저장 위치" 표에 새 앱을 넣어요.

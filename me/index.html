@@ -4,310 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MY English Journey · 나의 영어 여정</title>
+<meta name="theme-color" content="#f5f0e6">
 <link rel="icon" href="../assets/myeverse/logo.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="me.css?v=1">
+<script>/* 고른 화면 테마를 처음부터 적용해요 (목록과 순서는 assets/themes/mv-theme.js 와 같게) */
+(function () { try { var L = localStorage, d = L.getItem("mv_design") || L.getItem("myrp_design") || L.getItem("mkp_design") || L.getItem("wa_design") || L.getItem("mv_design_default") || "";
+  if (/^(glass|bento|pop|clay|journal|midnight)$/.test(d)) document.documentElement.setAttribute("data-design", d); } catch (e) {} })();</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
-<style>
-:root {
-  --bg: #f5f0e6; --card: #fff; --paper: #fffcf6; --ink: #1c2233; --muted: #6a6f80; --line: #e6ddcb;
-  --navy: #1e3768; --navy-2: #2d5291; --navy-soft: #e8edf8; --gold: #c8962a; --gold-2: #e9c46a; --gold-soft: #f7ecd2;
-  --ok: #1f8a4c; --ok-soft: #dcf2e4; --warn: #b3261e;
-  --shadow: 0 1px 2px rgba(28,34,51,.05), 0 6px 18px rgba(28,34,51,.07);
-}
-* { box-sizing: border-box; }
-body { margin: 0 auto; max-width: 980px; padding: 0 16px 48px; background: var(--bg); color: var(--ink);
-  font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Malgun Gothic", sans-serif; line-height: 1.5; word-break: keep-all; }
-a { color: var(--navy-2); }
-.hidden { display: none !important; }
-.muted { color: var(--muted); } .small { font-size: 13px; }
-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand h1 { margin: 0; font-size: 21px; color: var(--navy); }
-.brand p { margin: 0; font-size: 13px; color: var(--muted); }
-.btn { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 8px 14px; min-height: 40px; font: inherit; font-weight: 600; cursor: pointer; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 16px; margin-bottom: 12px; }
-h2 { margin: 0 0 10px; font-size: 18px; color: var(--navy); }
-.hero { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; border: 0; }
-.hero h2 { color: #fff; font-size: 22px; margin: 0; }
-.hero .sub { opacity: .85; font-size: 14px; }
-.hero.has-me { display: grid; grid-template-columns: 1fr auto; column-gap: 18px; align-items: center; }
-.me-look { display: grid; justify-items: center; gap: 6px; color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
-.me-look canvas { height: 236px; width: auto; margin: -4px 0; }
-.me-look span { background: rgba(255,255,255,.16); border-radius: 999px; padding: 6px 12px; }
-.me-look:hover span { background: rgba(255,255,255,.28); }
-.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
-.hero-stats div { background: rgba(255,255,255,.12); border-radius: 14px; padding: 10px; text-align: center; }
-.hero-stats b { display: block; font-size: 24px; color: var(--gold-2); }
-.hero-stats span { font-size: 12px; opacity: .9; }
-.week { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-.week a { text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 14px; padding: 10px 6px; text-align: center; background: var(--paper); }
-.week a .i { font-size: 24px; display: block; filter: grayscale(1); opacity: .5; }
-.week a .n { font-size: 13px; font-weight: 600; display: block; line-height: 1.25; overflow-wrap: anywhere; }
-.week a .c { font-size: 12px; color: var(--muted); }
-.week a.on { background: var(--gold-soft); border-color: var(--gold-2); }
-.week a.on .i { filter: none; opacity: 1; }
-.week a.on .c { color: #7a5810; font-weight: 700; }
-.goal { margin: 10px 0; }
-.goal .t { display: flex; justify-content: space-between; font-size: 14px; gap: 8px; }
-.goal .bar { height: 10px; background: var(--navy-soft); border-radius: 999px; overflow: hidden; margin-top: 4px; }
-.goal .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-2)); border-radius: 999px; }
-.apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
-.app { border: 1px solid var(--line); border-radius: 16px; padding: 12px; background: var(--paper); display: flex; flex-direction: column; gap: 4px; }
-.app .h { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--navy); }
-.app .h a { font-size: 13px; font-weight: 600; white-space: nowrap; flex: none; margin-left: 8px; }
-.app .big { font-size: 20px; font-weight: 800; }
-.app .l { font-size: 13px; color: var(--muted); }
-.app.dim { opacity: .6; }
-ul.tl { list-style: none; padding: 0; margin: 0; }
-ul.tl li { display: grid; grid-template-columns: 74px 26px 1fr auto; gap: 6px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 14px; align-items: center; }
-ul.tl .d { color: var(--muted); font-size: 12px; }
-ul.tl .v { font-weight: 700; color: var(--navy-2); white-space: nowrap; }
-.center { text-align: center; padding: 30px 16px; }
-.err { color: var(--warn); }
-.teacher-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; background: var(--gold-soft); border: 1px solid var(--gold-2); border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; font-size: 14px; }
-.teacher-bar input { flex: 1 1 200px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; font: inherit; }
-@media (max-width: 560px) {
-  .week { grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .week a .n { font-size: 11px; }
-  .hero-stats b { font-size: 20px; }
-  .hero.has-me { column-gap: 8px; }
-  .hero.has-me .hero-stats { grid-template-columns: 1fr; gap: 6px; }
-  .hero.has-me .hero-stats div { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; padding: 6px 12px; }
-  .me-look canvas { height: 250px; margin-inline: -10px; }
-  ul.tl li { grid-template-columns: 1fr auto; }
-  ul.tl .d { grid-column: 1 / -1; }
-  ul.tl .ic { display: none; }
-}
-</style>
+<script src="me.js?v=1" type="module"></script>
 </head>
 <body>
+<svg class="defs" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M3 18.5h18M6.5 18.5a5.5 5.5 0 0 1 11 0M12 5.5v3M4.6 10.4l2 1.7M19.4 10.4l-2 1.7M7 21.5h10"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.2C10 4.7 7 4.2 3.5 4.5v13.3c3.500-.3 6.500.2 8.500 1.700 2-1.500 5-2 8.500-1.700V4.500C17 4.200 14 4.700 12 6.200zM12 6.200v13.300M6.500 8.300c1.200 0 2.200.2 3 .5M6.500 11.800c1.200 0 2.200.2 3 .5"/></symbol>
+  <symbol id="i-abc" viewBox="0 0 24 24"><path d="M3 18 7.500 6 12 18M4.500 14h6M20.500 10.500V18M20.500 14.200a3 3.600 0 1 1-6 0 3 3.600 0 0 1 6 0z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 1-4.500L16.200 4.300a1.800 1.800 0 0 1 2.500 0l1 1a1.800 1.800 0 0 1 0 2.500L8.500 19 4 20zM14.300 6.200l3.500 3.500M13 20h7"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3.500a3 3 0 0 1 3 3v4.500a3 3 0 0 1-6 0V6.500a3 3 0 0 1 3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500v3M8.500 20.500h7"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.700"/><path d="m15.600 8.400-2 5.200-5.200 2 2-5.200 5.200-2zM12 3.300v1.700M12 19v1.700M3.300 12H5M19 12h1.700"/></symbol>
+  <symbol id="i-pillar" viewBox="0 0 24 24"><path d="M3.500 9 12 4l8.500 5zM5 20h14M3.500 9h17M6.500 9v8.500M10.200 9v8.500M13.800 9v8.500M17.500 9v8.500M4.500 17.500h15"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 5.800a2 2 0 1 1 4 0V7h4a1 1 0 0 1 1 1v3.500h-1.200a2 2 0 1 0 0 4H19V19a1 1 0 0 1-1 1h-4v-1.200a2 2 0 1 0-4 0V20H6a1 1 0 0 1-1-1v-3.500h1.200a2 2 0 1 0 0-4H5V8a1 1 0 0 1 1-1h4z"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="m9 5.500 6.500 6.500L9 18.500"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3.500a8.500 8.500 0 1 0 0 17c1.400 0 2-.9 2-1.800 0-1.500-1.200-1.600-1.200-2.900 0-1 .8-1.700 1.900-1.700h2.300a3.500 3.500 0 0 0 3.500-3.500C20.500 6.500 16.700 3.500 12 3.500z"/><path d="M7.700 12.200h.01M9.500 8.200h.01M14 7.500h.01"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.700"/><path d="M9.600 9.600a2.500 2.500 0 1 1 3.600 2.200c-.8.400-1.200.9-1.200 1.800M12 16.600h.01"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4.500H6.500a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1H14M10 12h10M16.500 8.500 20 12l-3.500 3.500"/></symbol>
+</svg>
 <header>
   <div class="brand">
-    <img src="../assets/myeverse/logo.svg" alt="" width="40" height="40">
-    <div><h1>MY English Journey</h1><p>나의 영어 여정 · MYeVerse</p></div>
+    <img src="../assets/myeverse/logo.svg" alt="" width="42" height="42">
+    <div><h1>MY English Journey</h1><p>나의 영어 여정</p></div>
   </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="guide.html">사용 방법</a>
-  <button class="btn hidden" id="out">로그아웃</button></div>
+  <div class="tools"><button class="btn" type="button" data-mvtheme title="테마"><svg aria-hidden="true"><use href="#i-theme"/></svg><span>테마</span></button>
+  <a class="btn" href="guide.html" title="사용 방법"><svg aria-hidden="true"><use href="#i-help"/></svg><span>사용 방법</span></a>
+  <button class="btn hidden" id="out" type="button" title="로그아웃"><svg aria-hidden="true"><use href="#i-out"/></svg><span>로그아웃</span></button></div>
 </header>
 <div id="tbar"></div>
-<main id="main"><div class="card center muted">불러오는 중…</div></main>
-
-<script type="module">
-const GOOGLE_CLIENT_ID = "359186883636-p0v5hfmvii2b91a4d9cccn5099bbsl0c.apps.googleusercontent.com";
-const SB_URL = "https://jkxdhyvnrvsiokbbbjtu.supabase.co";
-const SB_KEY = "sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF";
-// 로그인 없는 체험 모드(?demo=1). 지금은 꺼 둠 — 다시 켜려면 true 로
-const DEMO_ENABLED = false;
-const DEMO = DEMO_ENABLED && new URLSearchParams(location.search).has("demo");
-const APPS = [
-  { id: "passport", name: "MY Reading Passport", icon: "📖", url: "../app/" },
-  { id: "knowledge", name: "MY Knowledge Passport", icon: "🔭", url: "../reading2/app/" },
-  { id: "metro", name: "MY Reading Metro", icon: "🚇", url: "../metro/" },
-  { id: "grammar", name: "MY Grammar", icon: "✏️", url: "../grammar/" },
-  { id: "quiz", name: "Quiz Queens", icon: "👑", url: "../quiz/" },
-  { id: "brainup", name: "MY Brain Up", icon: "🧠", url: "../brainup/" },
-  { id: "puzzle", name: "MY Puzzle Lab", icon: "🔬", url: "../puzzle/" },
-  { id: "vocab", name: "MY Word Forest", icon: "🌳", url: "../danuhsup/" },
-  { id: "cloze", name: "MY Cloze", icon: "🧩", url: "../cloze/" },
-  { id: "writing", name: "MY Writing Tutor", icon: "✍️", url: "../writing1/" },
-  { id: "pattern", name: "MY Pattern Writing", icon: "🧱", url: "../pattern/" },
-  { id: "cinquain", name: "MY Cinquain", icon: "🖼️", url: "../cinquain/" },
-  { id: "board", name: "MY Board", icon: "📌", url: "../board/" },
-  { id: "speaking", name: "MY Speaking", icon: "🎤", url: "../speaking/" },
-  { id: "story", name: "MY Story Choice", icon: "📸", url: "../story/" },
-  { id: "listen", name: "MY Listening", icon: "🎧", url: "../listening/" },
-  { id: "level", name: "MY Level Test", icon: "🧭", url: "../level/" },
-  { id: "vtest", name: "MY Vocab Test", icon: "🔠", url: "../vocab/" },
-  { id: "gtest", name: "MY Grammar Test", icon: "📐", url: "../grammartest/" },
-  { id: "kvtest", name: "MY Korean Vocab Test", icon: "🌲", url: "../korvocab/" },
-  { id: "basic", name: "MY Basic Test", icon: "🌱", url: "../basic/" },
-  { id: "steps", name: "MY Basic Steps", icon: "🪜", url: "../steps/" },
-  { id: "boost", name: "MY Basic Boost", icon: "🌿", url: "../boost/" },
-  { id: "xray", name: "MY Sentence X-ray", icon: "🩻", url: "../xray/" },
-  { id: "grammar2", name: "MY Grammar 2.0", icon: "🏠", url: "../grammar2/" },
-  { id: "lessonlab", name: "MY Lesson Lab", icon: "🧪", url: "../lessonlab/" },
-  { id: "escape", name: "MY Lesson Escape", icon: "🗝️", url: "../escape/" },
-  { id: "cexam", name: "MY Computer Exam", icon: "💻", url: "../computerexam/" },
-  { id: "history", name: "MY History Museum", icon: "🏛️", url: "../history/" },
-  { id: "hexam", name: "MY History Exam", icon: "📜", url: "../historyexam/" },
-  { id: "myarcade", name: "English Arcade 지난 기록", icon: "🎮", url: "../wordarcade/" },
-  { id: "wordrush", name: "Word Rush 지난 기록", icon: "🏁", url: "../wordarcade/" },
-  { id: "warcade", name: "MY Word Arcade", icon: "🕹️", url: "../wordarcade/" },
-  { id: "wquest", name: "MY Word Quest", icon: "🔤", url: "../wordquest/" },
-  { id: "sgym", name: "MY Sentence Gym", icon: "🏋️", url: "../sentence/" },
-  { id: "daily", name: "MY Daily", icon: "☀️", url: "../daily/" },
-  { id: "today", name: "MY Today", icon: "📅", url: "../today/" },
-  { id: "mtf", name: "MY Type Finder", icon: "🧩", url: "../mbti/" },
-  { id: "planet", name: "MY Planet", icon: "🪐", url: "../planet/" },
-  { id: "kahoot", name: "옛 MY Kahoot 기록", icon: "⚡", url: "" },
-  { id: "qbattle", name: "MY Quiz Battle", icon: "⚔️", url: "../quizbattle/" },
-  { id: "c123", name: "MY Class 으쓱", icon: "⭐", url: "" },
-];
-const APP = Object.fromEntries(APPS.map(a => [a.id, a]));
-const $ = s => document.querySelector(s);
-const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const KST = 9 * 3600e3, DAY = 864e5;
-const kday = ms => new Date(ms + KST).toISOString().slice(0, 10);
-function when(ms) {
-  if (!ms) return "";
-  const d = Math.floor((Date.parse(kday(Date.now()) + "T00:00:00+09:00") - Date.parse(kday(ms) + "T00:00:00+09:00")) / DAY);
-  return d <= 0 ? "오늘" : d === 1 ? "어제" : d < 7 ? d + "일 전" : kday(ms).slice(5).replace("-", "/");
-}
-let sb = null;
-const client = () => sb || (sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } }));
-
-function showLogin(msg) {
-  $("#main").innerHTML = `<div class="card center">
-    <h2>내 영어 기록을 한눈에 👀</h2>
-    <p class="muted">MY Reading Passport, MY Reading Metro, MY History Museum, MY Grammar, MY Word Forest, 영어 게임, MY Writing Tutor, MY Quiz Battle, MY Class 으쓱까지<br>여러 앱에서 쌓은 기록을 한곳에서 볼 수 있어요.</p>
-    ${msg ? `<p class="err">${esc(msg)}</p>` : ""}
-    <div id="gsi" style="display:flex;justify-content:center;margin-top:12px"></div>
-    <p class="small muted" style="margin-top:14px">학교 구글 계정(@smy.ms.kr)으로 로그인하세요.</p></div>`;
-  const draw = () => {
-    if (!window.google?.accounts?.id) return setTimeout(draw, 300);
-    google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: async r => {
-      const res = await client().auth.signInWithIdToken({ provider: "google", token: r.credential });
-      if (res.error) return showLogin("로그인하지 못했어요: " + res.error.message);
-      start();
-    } });
-    google.accounts.id.renderButton($("#gsi"), { theme: "filled_blue", size: "large", text: "signin_with", locale: "ko", shape: "pill" });
-  };
-  draw();
-}
-
-async function start() {
-  if (DEMO) return show(demoData(), "student@smy.ms.kr", Date.now() - 3600e3);
-  const c = client();
-  const { data } = await c.auth.getSession();
-  if (!data.session) return showLogin();
-  const email = data.session.user.email.toLowerCase();
-  $("#out").classList.remove("hidden");
-  $("#out").onclick = async () => { await c.auth.signOut(); location.reload(); };
-  let admin = false;
-  try { admin = !!(await c.rpc("is_admin")).data; } catch {}
-  if (!email.endsWith("@smy.ms.kr") && !admin) return showLogin("학교 계정(@smy.ms.kr)으로 로그인해 주세요. 지금: " + email);
-  if (admin) teacherBar();
-  const target = admin ? (new URLSearchParams(location.search).get("email") || "").toLowerCase() : email;
-  if (admin && !target) { $("#main").innerHTML = `<div class="card center muted">선생님 계정이에요. 위 칸에 학생 이메일을 넣으면 그 학생이 보는 화면을 미리 볼 수 있어요.</div>`; return; }
-  const r = await c.from("hub_summary").select("data,updated_at").eq("email", target).maybeSingle();
-  if (r.error) {
-    $("#main").innerHTML = `<div class="card center"><h2>곧 열려요 🛠️</h2><p class="muted">선생님이 이 페이지를 준비하고 있어요. 조금만 기다려 주세요.</p>${appLinks()}</div>`;
-    console.warn(r.error); return;
-  }
-  if (!r.data) {
-    $("#main").innerHTML = `<div class="card center"><h2>아직 모인 기록이 없어요 🌱</h2><p class="muted">아래 앱에서 공부하면 기록이 여기에 모여요.<br>(선생님이 기록을 모으는 시간에 맞춰 바뀌어요.)</p>${appLinks()}</div>`; return;
-  }
-  show(r.data.data || {}, target, Date.parse(r.data.updated_at));
-  showLook(target, admin);
-}
-// 맨 위에 서 있는 내 캐릭터 (MY Planet, 전신). 기록이 먼저 뜨고 그림은 나중에 와요
-const loadJs = src => new Promise((ok, no) => { const e = document.createElement("script"); e.src = src; e.onload = ok; e.onerror = no; document.head.append(e); });
-async function showLook(email, admin) {
-  const hero = $("#main .hero"); if (!hero) return;
-  try {
-    const r = await client().from("pl_avatars").select("chr,wear").eq("email", email).maybeSingle();
-    if (r.error) throw r.error;
-    const has = /^(g[0-9]|b[0-7])$/.test(r.data?.chr || "");
-    if (!has && admin) return;                         // 선생님 미리보기: 캐릭터가 없는 학생
-    const a = document.createElement("a"); a.className = "me-look"; a.href = "../planet/";
-    if (has) {
-      await loadJs("../planet/dress.js?v=9");
-      await window.eval("loadParts")("../planet/parts2.json?v=8");
-      const E = window.eval("({ render, cleanLook, CH, PAD, P })"), l = E.cleanLook(r.data), v = E.render(l.chr, null, l.wear, .6);
-      v.setAttribute("role", "img"); v.setAttribute("aria-label", "내 캐릭터"); a.append(v);
-    }
-    const t = document.createElement("span"); t.textContent = has ? "🪐 꾸미기" : "🪐 내 캐릭터 만들기"; if (!admin) a.append(t); else a.removeAttribute("href");
-    if (has) { const w = document.createElement("div"); w.append(...hero.childNodes); hero.append(w); hero.classList.add("has-me"); }
-    else { a.style.cssText = "justify-items:start;margin-top:12px"; }
-    hero.append(a);
-  } catch (e) { console.warn(e); }
-}
-function teacherBar() {
-  const cur = new URLSearchParams(location.search).get("email") || "";
-  $("#tbar").innerHTML = `<form class="teacher-bar" id="tf">👩‍🏫 선생님 미리보기 <input id="te" placeholder="학생 이메일 (예: 202610101@smy.ms.kr)" value="${esc(cur)}"><button class="btn">보기</button></form>`;
-  $("#tf").onsubmit = e => { e.preventDefault(); location.search = "?email=" + encodeURIComponent($("#te").value.trim()); };
-}
-const appLinks = () => `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px">${APPS.filter(a => a.url).map(a => `<a class="btn" style="text-decoration:none;color:inherit" href="${a.url}">${a.icon} ${a.name}</a>`).join("")}</div>`;
-
-function show(d, email, updated) {
-  const A = d.apps || {}, W = d.week || {};
-  const weekN = Object.keys(W).filter(k => k !== "c123").length;
-  const eussuk = A.c123?.e ?? 0;
-  const totalRewards = (d.rewards || []).reduce((s, r) => s + (r.n || 0), 0);
-  const appCard = (id, big, lines) => {
-    const a = APP[id], has = !!A[id];
-    return `<div class="app ${has ? "" : "dim"}"><div class="h"><span>${a.icon} ${a.name}</span>${a.url ? `<a href="${a.url}">열기 →</a>` : ""}</div>
-      ${has ? `<div class="big">${big}</div>${lines.filter(Boolean).map(l => `<div class="l">${l}</div>`).join("")}${A[id].last ? `<div class="l">마지막: ${when(A[id].last)}</div>` : ""}` : `<div class="l">아직 기록이 없어요. 시작해 볼까요?</div>`}</div>`;
-  };
-  const p = A.passport, g = A.grammar, q = A.quiz, v = A.vocab, c = A.cloze, w = A.writing, k = A.kahoot;
-  const cards = [
-    appCard("passport", p ? `🏅 ${p.medals}권` : "", [p && `금메달 ${p.gold}권 · 퀴즈 ${p.tries}번`]),
-    appCard("knowledge", A.knowledge ? `🏅 ${A.knowledge.medals}편` : "", [A.knowledge && `금메달 ${A.knowledge.gold}편 · 퀴즈 ${A.knowledge.tries}번`]),
-    appCard("metro", A.metro ? `🚇 ${A.metro.stations}역` : "", [A.metro && `퀴즈 ${A.metro.tries}번${A.metro.avg != null ? " · 평균 " + A.metro.avg + "%" : ""}`, A.metro && A.metro.perfect ? `💯 만점 ${A.metro.perfect}역` : "", A.metro && A.metro.summary ? `🧩 줄거리 완성 ${A.metro.summary}번` : ""]),
-    appCard("grammar", g ? `XP ${g.xp}` : "", [g && `단원 스탬프 ${g.stamps}개`, g && g.streak ? `🔥 연속 ${g.streak}일` : ""]),
-    appCard("quiz", q ? `XP ${q.xp}` : "", [q && `레벨 ${q.level} · ${q.answered}문제`, q && q.acc != null ? `정답률 ${q.acc}%` : ""]),
-    appCard("brainup", A.brainup ? `${A.brainup.pts}점` : "", [A.brainup && `${A.brainup.n}문제 · 정답률 ${A.brainup.acc}%`, A.brainup && A.brainup.enN ? `영어 문제 ${A.brainup.en}/${A.brainup.enN} 맞힘` : "", A.brainup && A.brainup.d10 ? `오늘의 10문제 완주 ${A.brainup.d10}번` : "", A.brainup && A.brainup.tiers != null ? `${A.brainup.queen ? ["", "🥉 브론즈 퀸", "🥈 실버 퀸", "🥇 골드 퀸", "👑 그랜드 브레인 퀸"][A.brainup.queen] + " · " : ""}배지 단계 ${A.brainup.tiers}/32` : ""]),
-    appCard("vocab", v ? `단어 ${v.learned}개` : "", [v && `XP ${v.xp} · 🔥 ${v.streak}일`, v && v.tests ? `단원 테스트 ${v.tests}번 · 평균 ${v.avg}%` : ""]),
-    appCard("cloze", c ? `${c.n}번 · 평균 ${c.avg}%` : "", [c && c.perfect ? `💯 만점 ${c.perfect}번` : ""]),
-    appCard("writing", w ? `${w.n}편 · 평균 ${w.avg}점` : "", [w && w.cefr ? `최근 수준 ${w.cefr}` : ""]),
-    appCard("pattern", A.pattern ? `🧱 4단계 끝낸 틀 ${A.pattern.done}개` : "", [A.pattern && A.pattern.tries ? `단계 ${A.pattern.tries}번${A.pattern.rate != null ? " · 한 번에 맞힘 " + A.pattern.rate + "%" : ""}` : "", A.pattern && A.pattern.writings ? `내가 쓴 영작 ${A.pattern.writings}개` : ""]),
-    appCard("speaking", A.speaking ? `${A.speaking.lines}줄 · 평균 ${A.speaking.avg}점` : "", [A.speaking && `말하기 ${A.speaking.n}번`]),
-    appCard("story", A.story ? `결말 ${A.story.ends}가지` : "", [A.story ? `${A.story.n}번 읽음` : "", A.story && A.story.acc != null ? `이해 문제 ${A.story.acc}%` : ""]),
-    appCard("listen", A.listen ? `${A.listen.q}문항 · ${A.listen.acc}%` : "", [A.listen && A.listen.exams ? `실전·기출 ${A.listen.exams}번 · 최고 ${A.listen.best}%` : ""]),
-    appCard("vtest", A.vtest ? `${Number(A.vtest.size || 0).toLocaleString()}단어` : "", [A.vtest && A.vtest.cefr ? `CEFR ${A.vtest.cefr}` : "", A.vtest && A.vtest.n > 1 ? `${A.vtest.n}번 응시` : ""]),
-    appCard("gtest", A.gtest ? `📐 ${A.gtest.label || ""}` : "", [A.gtest && A.gtest.score ? `문법 지수 ${A.gtest.score}` : "", A.gtest && A.gtest.items ? `${A.gtest.s}/${A.gtest.items} 맞힘` : "", A.gtest && A.gtest.n > 1 ? `${A.gtest.n}번 응시` : ""]),
-    appCard("kvtest", A.kvtest ? `🌲 ${A.kvtest.label || ""}` : "", [A.kvtest && A.kvtest.items ? `${A.kvtest.s}/${A.kvtest.items} 맞힘` : "", A.kvtest && A.kvtest.n > 1 ? `${A.kvtest.n}번 응시` : ""]),
-    appCard("level", A.level ? `${A.level.cefr === "A0" ? "Pre-A1" : A.level.cefr} ${A.level.sub || ""}` : "", [A.level && `Lexile ${A.level.lex < 0 ? "BR" + Math.abs(A.level.lex) : A.level.lex}L · AR ${A.level.ar}`, A.level && `어휘 약 ${Number(A.level.vsize || 0).toLocaleString()}단어`]),
-    appCard("basic", A.basic ? `🌱 ${A.basic.label || ""}` : "", [A.basic && A.basic.lex != null ? `Lexile ${A.basic.lex < 0 ? "BR" + Math.abs(A.basic.lex) : A.basic.lex}L${A.basic.ar != null ? " · AR " + A.basic.ar : ""}` : "", A.basic && A.basic.n > 1 ? `테스트 ${A.basic.n}번` : ""]),
-    appCard("steps", A.steps ? `🪜 ${A.steps.passed}유닛 통과` : "", [A.steps && A.steps.start ? `시작 유닛 ${A.steps.start}` : "", A.steps && A.steps.tests ? `🏁 마무리 테스트 ${A.steps.tests}단계 통과` : "", A.steps && A.steps.tries ? `퀴즈 ${A.steps.tries}번${A.steps.avg != null ? " · 평균 " + A.steps.avg + "%" : ""}` : "", A.steps && A.steps.wrong ? `📒 오답노트 ${A.steps.wrong}문제` : ""]),
-    appCard("boost", A.boost ? `🌿 ${A.boost.passed}개 주제 통과` : "", [A.boost && A.boost.diag ? `진단 검사지 ${A.boost.diag}` : "", A.boost && A.boost.tries ? `퀴즈 ${A.boost.tries}번${A.boost.avg != null ? " · 평균 " + A.boost.avg + "%" : ""}` : "", A.boost && A.boost.wrong ? `📒 오답노트 ${A.boost.wrong}문제` : ""]),
-    appCard("xray", A.xray ? `🩻 ${A.xray.passed}개 단원 통과` : "", [A.xray && A.xray.place ? `레벨 찾기 추천 ${A.xray.place}층` : "", A.xray && A.xray.tries ? `퀴즈 ${A.xray.tries}번${A.xray.avg != null ? " · 평균 " + A.xray.avg + "%" : ""}` : "", A.xray && A.xray.wrong ? `📒 오답노트 ${A.xray.wrong}문제` : ""]),
-    appCard("grammar2", A.grammar2 ? `🏠 70점 넘은 단원 ${A.grammar2.passed}개` : "", [A.grammar2 && A.grammar2.test ? `레벨 테스트 ${A.grammar2.test}` : "", A.grammar2 && A.grammar2.tries ? `문제 ${A.grammar2.tries}번${A.grammar2.avg != null ? " · 평균 " + A.grammar2.avg + "점" : ""}` : "", A.grammar2 && A.grammar2.units ? `푼 단원 ${A.grammar2.units}개` : ""]),
-    appCard("lessonlab", A.lessonlab ? `🧪 푼 세트 ${A.lessonlab.sets}개 · ⭐${A.lessonlab.stars}` : "", [A.lessonlab && A.lessonlab.tries ? `풀이 ${A.lessonlab.tries}번${A.lessonlab.avg != null ? " · 평균 " + A.lessonlab.avg + "점" : ""}` : "", A.lessonlab && A.lessonlab.wrong ? `📒 남은 오답 ${A.lessonlab.wrong}문항` : ""]),
-    appCard("escape", A.escape ? `🗝️ 탈출한 단원·난이도 ${A.escape.done}개 · ⭐${A.escape.stars}` : "", [A.escape && A.escape.tries ? `이번 기간 탈출 ${A.escape.tries}번` : "", A.escape && A.escape.acc != null ? `방 문제 정답률 ${A.escape.acc}%` : ""]),
-    appCard("cexam", A.cexam ? (A.cexam.exams ? `💻 모의고사 최고 ${A.cexam.best}점` : `💻 문제 풀이 ${A.cexam.n}번`) : "", [A.cexam && A.cexam.exams ? `모의고사 ${A.cexam.exams}번 · 합격선 넘음 ${A.cexam.pass}번` : "", A.cexam && A.cexam.q ? `푼 문제 ${A.cexam.q}개 · 정답률 ${A.cexam.acc}%` : ""]),
-    appCard("hexam", A.hexam ? `${A.hexam.n}문제` : "", [A.hexam ? `정답률 ${A.hexam.acc}%` : "", A.hexam && A.hexam.best != null ? `실전 최고 ${A.hexam.lv === "b" ? "기본" : "심화"} ${A.hexam.best}점${A.hexam.grade ? ` · ${A.hexam.grade}급` : ""}` : "", A.hexam && A.hexam.exams > 1 ? `실전 ${A.hexam.exams}번` : ""]),
-    appCard("history", A.history ? `🏛️ ${A.history.n}실` : "", [A.history && A.history.avg != null ? `퀴즈 평균 ${A.history.avg}%` : "", A.history && (A.history.puzzles || A.history.mastered) ? `퍼즐 ${A.history.puzzles}개 · 카드 ${A.history.mastered}장 익힘` : ""]),
-    appCard("puzzle", A.puzzle ? `⭐ 별 ${A.puzzle.stars}개` : "", [A.puzzle && A.puzzle.solved ? `맞힌 퍼즐 ${A.puzzle.solved}개` : "", A.puzzle && A.puzzle.n ? `퍼즐 ${A.puzzle.n}문제 · 정답률 ${A.puzzle.acc}%` : ""]),
-    appCard("mtf", A.mtf ? `🧩 ${A.mtf.type}` : "", [A.mtf && A.mtf.n > 1 ? `성격유형 탐험 ${A.mtf.n}번` : ""]),
-    appCard("planet", A.planet ? `🪐 ${A.planet.chr}` : "", [A.planet ? "내 캐릭터를 꾸몄어요" : ""]),
-    appCard("cinquain", A.cinquain ? `🖼️ 전시된 시 ${A.cinquain.shown}편` : "", [A.cinquain ? `전시회에 낸 시 ${A.cinquain.n}편` : ""]),
-    appCard("board", A.board ? `📌 붙인 카드 ${A.board.n}장` : "", [A.board ? `친구들에게 보이는 카드 ${A.board.shown}장` : ""]),
-    appCard("daily", A.daily ? `☀️ ${A.daily.days}일 공부했어요` : "", [A.daily && `모두 마친 날 ${A.daily.full}일 · 모은 별 ${A.daily.stars}개`]),
-    (() => { const g = A.today; return appCard("today", g ? `퀴즈 ${g.n}일${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : ""]); })(),
-    ...["warcade", "myarcade", "wordrush", "wquest", "sgym"].filter(id => A[id] || (id !== "myarcade" && id !== "wordrush")).map(id => { const g = A[id]; return appCard(id, g ? `${g.n}판${g.avg != null ? " · " + g.avg + "%" : ""}` : "", [g && g.q ? `${g.q}문제 풀이` : "", g && g.xp ? `+${g.xp} XP` : ""]); }),
-    (() => { const q = A.qbattle; return appCard("qbattle", q ? `${q.live}판 · ${q.acc ?? "-"}%` : "", [q && `🏆 3등 안 ${q.top3}번 · 10등 안 ${q.top10}번`, q && q.hw ? `과제 ${q.hw}개` : "", q && q.best ? `최고 ${q.best}등` : ""]); })(),
-    k && appCard("kahoot", k ? `${k.live}판 · ${k.acc ?? "-"}%` : "", [k && `🏆 3등 안 ${k.top3}번 · 10등 안 ${k.top10}번`, k && k.hw ? `과제 ${k.hw}개` : "", k && k.best ? `최고 ${k.best}등` : ""]),
-  ].join("");
-  const goals = (d.next || []).map(n => `<div class="goal"><div class="t"><span>${APP[n.app]?.icon || "🎯"} ${esc(n.label)}</span><span class="muted">${n.have}/${n.need} → ⭐${n.give}</span></div><div class="bar"><i style="width:${Math.round(n.have / n.need * 100)}%"></i></div></div>`).join("");
-  const recent = (d.recent || []).map(r => `<li><span class="d">${when(r.t)}</span><span class="ic">${APP[r.a]?.icon || ""}</span><span>${esc(r.title)}</span><span class="v">${esc(r.v)}</span></li>`).join("");
-  const rewards = (d.rewards || []).map(r => `<li><span class="d">${when(r.t)}</span><span class="ic">🎁</span><span>${esc(r.label)}</span><span class="v">⭐${r.n}</span></li>`).join("");
-  $("#main").innerHTML = `
-    <div class="card hero"><h2>${esc(d.name || email.split("@")[0])} 님의 영어 여정 ✨</h2>
-      <div class="sub">${d.grade ? `${d.grade}학년 ${d.cls}반 ${d.no}번 · ` : ""}${weekN ? `이번 주에 ${weekN}개 앱에서 공부했어요!` : "이번 주에도 한 걸음 걸어 볼까요?"}</div>
-      <div class="hero-stats"><div><b>${weekN}</b><span>이번 주 공부한 앱</span></div><div><b>⭐ ${eussuk}</b><span>받은 으쓱</span></div><div><b>${p?.medals ?? 0}</b><span>메달 받은 책</span></div></div></div>
-    <div class="card"><h2>📅 이번 주 활동</h2><div class="week">${APPS.filter(a => a.id !== "c123").map(a => `<a href="${a.url}" class="${W[a.id] ? "on" : ""}"><span class="i">${a.icon}</span><span class="n">${a.name}</span><div class="c">${W[a.id] ? (a.id === "grammar" || a.id === "brainup" || a.id === "puzzle" ? W[a.id] + "문제" : W[a.id] + "번") : "-"}</div></a>`).join("")}<a href="#" onclick="return false" class="${weekN >= 3 ? "on" : ""}"><span class="i">🏅</span><span class="n">3개 앱 도전</span><div class="c">${Math.min(weekN, 3)}/3</div></a></div></div>
-    ${goals ? `<div class="card"><h2>🎯 다음 으쓱까지</h2><p class="small muted" style="margin-top:-6px">조건을 채우면 선생님이 MY Class 으쓱을 줘요.</p>${goals}</div>` : ""}
-    <div class="card"><h2>📚 앱별 기록</h2><div class="apps">${cards}</div></div>
-    ${rewards ? `<div class="card"><h2>🎁 앱으로 받은 으쓱 <span class="small muted">${totalRewards}개</span></h2><ul class="tl">${rewards}</ul></div>` : ""}
-    ${recent ? `<div class="card"><h2>🕒 최근 기록</h2><ul class="tl">${recent}</ul></div>` : ""}
-    <p class="small muted" style="text-align:center">기록은 선생님이 모은 시각 기준이에요 · ${updated ? when(updated) + " " + new Date(updated + KST).toISOString().slice(11, 16) : ""}</p>`;
-}
-
-function demoData() {
-  const now = Date.now(), h = 3600e3;
-  return { name: "김하늘", grade: 1, cls: 3, no: 7,
-    apps: { passport: { tries: 14, medals: 9, gold: 3, last: now - 5 * h }, grammar: { xp: 820, stamps: 7, streak: 4, last: now - 26 * h },
-      quiz: { xp: 2400, level: 5, answered: 210, acc: 81, last: now - 50 * h }, brainup: { pts: 186, n: 142, acc: 78, days: 9, en: 31, enN: 40, d10: 4, tiers: 14, queen: 1, last: now - 3 * h }, vocab: { xp: 640, streak: 6, learned: 280, mastered: 120, tests: 5, avg: 88, last: now - 2 * h },
-      cloze: { n: 3, avg: 79, perfect: 1, last: now - 72 * h }, speaking: { n: 12, avg: 84, lines: 9, last: now - 4 * h }, level: { n: 1, cefr: "A2", sub: "상", lex: 640, ar: 3.9, vsize: 2300, last: now - 50 * h }, kahoot: { live: 6, hw: 2, acc: 75, top3: 1, top10: 4, best: 2, last: now - 30 * h }, c123: { e: 12, m: 1 } },
-    week: { passport: 3, grammar: 42, brainup: 35, vocab: 2, speaking: 6 },
-    next: [{ label: "독서 여권 메달 5권", have: 4, need: 5, give: 1, app: "passport" }, { label: "문법 스탬프 3개", have: 1, need: 3, give: 1, app: "grammar" }, { label: "Kahoot 3등 안", have: 0, need: 1, give: 1, app: "kahoot" }],
-    rewards: [{ t: now - 30 * h, label: "독서 여권 금메달", n: 1 }, { t: now - 100 * h, label: "독서 여권 메달 5권", n: 1 }],
-    recent: [{ a: "vocab", t: now - 2 * h, title: "중1 교과서 3과", v: "18/20" }, { a: "passport", t: now - 5 * h, title: "The Happy Prince", v: "🥇 10/10" }, { a: "kahoot", t: now - 30 * h, title: "Lesson 3 Review", v: "80% · 2/24등" }] };
-}
-start();
-</script>
+<main id="main"><section class="say"><p>기록을 불러오는 중이에요…</p></section></main>
+<script src="../assets/themes/mv-theme.js?v=1" defer></script>
 <script src="../assets/my-apps.js?v=35" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
