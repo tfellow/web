@@ -1415,7 +1415,8 @@ function renderConn() {
   const btn = $("#btnConnect");
   btn.dataset.st = ing ? "load" : off || bad ? "warn" : "ok";
   btn.title = "저장소 연결 상태";
-  const need = !DEMO && !ing && list.some(s => s.st === "off" || s.st === "err");
+  const miss = id => ["off", "err"].includes(state.src[id].st);
+  const need = !DEMO && !ing && (miss("sb") || (miss("fk") && ["home", "reward"].includes(state.tab)));   // MY Class만 빠졌으면 홈과 보상에서만 펼쳐요
   const open = state.connOpen ?? need;
   btn.setAttribute("aria-expanded", open);
   box.classList.toggle("hidden", !open);
@@ -1680,9 +1681,11 @@ function evValue(ev) {
   if (ev.n) return `${ev.s}/${ev.n}`;
   return "";
 }
+// 제목이 앱 이름으로 시작하면 이름을 두 번 쓰지 않아요
+const evText = (a, t) => !t ? a.name : String(t).startsWith(a.name.replace(/\(.*\)$/, "")) ? t : a.name + " · " + t;
 function evLine(ev, showWho, day) {
   const p = state.people.get(ev.e), a = APP[ev.a], v = plain(ev.a, evValue(ev));
-  return `<li><time>${day ? fmtWhen(ev.t) : clock(ev.t)}</time>${tile(a)}<span class="ev">${showWho ? `<button type="button" data-who="${esc(ev.e)}">${esc(p?.name || ev.e)}</button>` : ""}<small>${esc(a.name)}${ev.title ? " · " + esc(ev.title) : ""}</small></span><b>${v}</b></li>`;
+  return `<li><time>${day ? fmtWhen(ev.t) : clock(ev.t)}</time>${tile(a)}<span class="ev">${showWho ? `<button type="button" data-who="${esc(ev.e)}">${esc(p?.name || ev.e)}</button>` : ""}<small>${esc(evText(a, ev.title))}</small></span><b>${v}</b></li>`;
 }
 function feedDays(list, showWho) {
   const g = new Map(); list.forEach(e => { const k = kday(e.t); (g.get(k) || g.set(k, []).get(k)).push(e); });
@@ -1919,6 +1922,7 @@ function go(tab, push = true) {
   if (!TABS.includes(tab)) tab = "home";
   const moved = state.tab !== tab;
   state.tab = tab;
+  if (moved && !DEMO && state.src.sb.st === "ok") renderConn();
   if (push && moved) history.pushState(null, "", tab === "home" ? location.pathname + location.search : "#/" + tab);
   render();
   if (moved) scrollTo(0, 0);

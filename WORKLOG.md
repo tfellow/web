@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-26 · Claude · **teacher (hub.js v58)** · 새 디자인을 실제 기록으로 확인하며 두 가지 고침: 기록 줄에 앱 이름이 두 번 나오던 것(제목이 앱 이름으로 시작하면 한 번만), MY Class 저장소만 연결되지 않았을 때 연결 안내가 모든 화면을 차지하던 것(홈·보상에서만 펼침). **SQL 변경 없음** · 이 커밋
 - 2026-12-26 · Claude · **assets/mv-face.js·planet/face (새 파일), myeverse (app v11, styles v14), me, quizbattle (student.js v8, teacher.js v15), 안내 3곳, privacy** · (선생님 요청) **내 캐릭터 활용 1단계**: MY Planet 캐릭터가 첫 화면(로그인 단추·행성 옆), 나의 기록(온몸), MY Quiz Battle(대기실·순위·시상대·게임 3종)에 나옴. 다른 앱에서는 `mv-face.js`를 불러 `<mv-face look="…">`로 얼굴을 보여 줌(코드는 `mvFace.code({chr,wear})`). **옷·머리를 더하면 `★Claude★/MY Planet/2.0 작업/build_faces.py`로 planet/face를 다시 만들고 mv-face.js의 V를 올릴 것.** 표·SQL 변경 없음, teacher/는 건드리지 않음. 실제 로그인·갤럭시 탭 확인은 남음 · 이 커밋
 - 2026-12-26 · Claude(+Gemini 그림) · **teacher (hub.js v57, layout.js v4, hub.css v5, 새 파일 apps.js·themes.js·art/)**, AGENTS.md 6번 · (선생님 요청) **Teacher Hub 새 디자인**: 홈 화면(이번 주 학생 수·자주 쓰는 앱·최근 14일·챙길 일), 통합 찾기(`/`), 옆으로 열리는 학생 기록, 학생별 표 간단히/자세히, 첫 페이지와 같은 번호·분류의 앱 목록(전에 저장한 배치는 "내 배치"), 테마 6가지(기기마다 `hub.theme`에 저장, 학생 화면은 그대로). 기록 불러오기와 보상 계산은 바꾸지 않음, **SQL 변경 없음**. 앱 등록 방법은 teacher/README.md · 이 커밋
 - 2026-12-26 · Claude · **reading2 (v84)** · (선생님 요청) MY Knowledge Passport에 새 글 24편 추가, 376→400편(Pre-A1 9, A1 7, A2 5, B1 3). 10편은 Codex, 14편은 Claude 초안, Antigravity가 퀴즈 240문항을 정답 없이 풀어 확인하고 Claude가 검토. 지도에 마다가스카르·볼리비아·코스타리카·네팔 추가, 설명서 숫자 갱신(400편, 70개 나라). 서버 r2_books 400·r2_quiz_questions 4000 확인. 관리표는 저장소 밖 `reading2/Knowledge Passport 관리.xlsx` · 이 커밋
