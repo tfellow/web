@@ -83,6 +83,7 @@ async function check() {
   me.innerHTML = `${admin ? `<a class="who-teacher" href="#/teacher">교사</a>` : ""}<span class="who-name">${esc(name)}</span> <button type="button" class="who-out">로그아웃</button>`;
   me.querySelector(".who-out").addEventListener("click", signOut);
 
+  const call = async (f, a) => { const r = await client().rpc(f, a); if (r.error) throw r.error; return r.data; };
   const api = {
     async load() {
       const r = await client().from("pl_avatars").select("chr, wear").eq("user_id", s.user.id).maybeSingle();
@@ -92,7 +93,11 @@ async function check() {
     async save(look) {
       const r = await client().from("pl_avatars").upsert({ user_id: s.user.id, email, chr: look.chr, wear: look.wear }, { onConflict: "user_id" });
       if (r.error) throw r.error;
-    }
+    },
+    // 별과 상점 (supabase_stars.sql). home: 별·값·내 옷장, buy: 사기, bg: 행성 배경 고르기
+    home: () => call("pl_home"),
+    buy: (list, sum) => call("pl_buy", { p_list: list, p_sum: sum }),
+    bg: id => call("pl_bg", { p_id: id })
   };
   let started = false;
   const route = () => {

@@ -304,7 +304,7 @@ function record(){
 }
 function reward(){
  const g=goal(),owned=home.items.filter(i=>home.owned.includes(i.id))
- const footer=`${owned.length?`<hr><h2>받은 배경</h2>${owned.map(i=>`<div class="row"><b>${esc(i.name)}</b><button class="quiet" data-use="${home.items.indexOf(i)}" ${home.equip===i.id?'disabled':''}>${home.equip===i.id?'사용 중':'쓰기'}</button></div>`).join('')}${home.equip?'<button class="quiet" data-use="-1">처음 배경으로</button>':''}`:''}<hr><button class="quiet" data-go="today">오늘 공부하러 가기</button>`
+ const footer=`${owned.length?`<hr><h2>받은 배경</h2>${owned.map(i=>`<div class="row"><b>${esc(i.name)}</b><button class="quiet" data-use="${home.items.indexOf(i)}" ${home.equip===i.id?'disabled':''}>${home.equip===i.id?'사용 중':'쓰기'}</button></div>`).join('')}${home.equip?'<button class="quiet" data-use="-1">처음 배경으로</button>':''}`:''}<hr><p><a href="../planet/"><span lang="en">MY Planet</span> 별 상점</a>과 같은 별을 써요. 독서 여권, 단어숲 같은 다른 앱에서 공부해도 별이 모여요.</p><button class="quiet" data-go="today">오늘 공부하러 가기</button>`
  if(!receipt&&(!g||changing)){
   return `<section class="catalog"><h1>갖고 싶은 배경을 골라요</h1><p>고른 배경을 목표로 별을 모아요.</p>
   <div class="products">${home.items.map((item,i)=>`<button class="product" data-item="${i}" ${owned.includes(item)?'disabled':'aria-haspopup="dialog"'}><span class="scene">${art(esc('bg_'+encodeURIComponent(item.id)))}</span>${esc(item.name)}<span class="price">${owned.includes(item)?'받았어요':icon('star')+' 별 '+esc(item.price)+'개'}</span></button>`).join('')}</div>

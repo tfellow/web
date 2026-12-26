@@ -69,12 +69,14 @@ async function classPhoto(c,box){
 window.PL_TEACHER={async render(c){
   const T=document.getElementById("teacher");
   T.innerHTML=`<div class="t-top"><div><h2>🪐 MY Planet · 학생 캐릭터</h2><p class="t-note">학생이 저장한 캐릭터예요. 다른 앱의 순위표와 게시판에서는 닉네임 옆에 얼굴만 나와요.</p></div>
-    <div class="t-go"><button type="button" class="who-teacher" id="gpgo">📸 반 단체 사진</button><a class="who-teacher" href="#/">내 캐릭터 꾸미기</a></div></div>
+    <div class="t-go"><button type="button" class="who-teacher" id="stgo">⭐ 별과 상점</button><button type="button" class="who-teacher" id="gpgo">📸 반 단체 사진</button><a class="who-teacher" href="#/">내 캐릭터 꾸미기</a></div></div>
+    <section class="gp" id="st" aria-label="별과 상점" hidden></section>
     <section class="gp" id="gp" aria-label="반 단체 사진" hidden></section>
     <div class="t-top"><input type="search" id="tq" placeholder="이름, 닉네임, 학번, 캐릭터로 찾기" aria-label="찾기">
     <label class="opt"><input type="checkbox" id="tout"> 학교 계정이 아닌 학생도 들어오게 하기</label></div>
     <p class="t-note" id="tn">불러오는 중…</p><div class="grid" id="tg"></div>`;
   document.getElementById("gpgo").onclick=()=>classPhoto(c,document.getElementById("gp"));
+  document.getElementById("stgo").onclick=()=>window.PL_STARS(c,document.getElementById("st"));
   const out=document.getElementById("tout");
   try{const r=await c.from("pl_config").select("allow_outside").eq("id",1).maybeSingle();out.checked=!!(r.data&&r.data.allow_outside)}catch(e){console.warn(e)}
   out.onchange=async()=>{const r=await c.from("pl_config").update({allow_outside:out.checked}).eq("id",1);if(r.error){alert("바꾸지 못했어요: "+r.error.message);out.checked=!out.checked}};

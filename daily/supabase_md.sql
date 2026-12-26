@@ -2,6 +2,7 @@
 -- Supabase 대시보드 → SQL Editor → New query 에 통째로 붙여 넣고 Run. (여러 번 실행해도 안전해요)
 -- 다른 MYeVerse 앱과 같은 프로젝트·같은 로그인(is_admin, roster, profiles)을 써요. 이름은 모두 md_ 로 시작해요.
 -- 학생은 표에 직접 쓰지 못하고 아래 함수로만 기록해요. 별은 서버가 세어요 (하루 코너 수만큼, 최대 4개).
+-- ★ 2026-12-26부터 별 지갑은 MY Planet 과 하나예요. 이 파일을 다시 실행하면 md_stars 가 옛 셈으로 돌아가요. 꼭 이어서 planet/supabase_stars.sql 도 실행해 주세요.
 
 create table if not exists public.md_settings (
   key text primary key,

@@ -1,6 +1,7 @@
 /* MY Planet 2.0 · 캐릭터 꾸미기 화면 (Claude)
  * auth.js 가 로그인 뒤에 window.PL.start({ email, name, api }) 를 불러요.
  * api.load() → { chr: "g0"~"b7", wear } 또는 null (1.0 동물 캐릭터면 처음 모습으로 바꿔요),  api.save({ chr, wear }) → 서버 pl_avatars 에 저장.
+ * 별과 상점: api.home() 이 별·값·내 옷장을 줘요. 상점이 열리면 가진 옷만 저장되고, 안 산 옷은 '입어 보기'예요.
  * 바꾸면 1초 뒤 저절로 저장해요. 저장이 안 되면 다시 저장 버튼이 나와요.
  */
 let who='g0',tab='top',wear={},sex='girl';
@@ -8,45 +9,117 @@ let who='g0',tab='top',wear={},sex='girl';
 "use strict";
 const $=i=>document.getElementById(i);
 let api=null,timer=0,dirty=false,saving=false;
+// S = 서버가 준 별과 옷장 (없으면 예전처럼 모두 자유), mode = shop|mine, base = 마지막으로 저장할 수 있었던 모습, tryBg = 미리 보는 배경
+let S=null,mode='shop',base=null,tryBg=null,got=0;
+const clone=o=>JSON.parse(JSON.stringify(o)),shop=()=>!!S&&(S.open||S.admin),locked=()=>!!S&&S.open&&!S.admin,plain=t=>t==='hair'||t==='pet';
+const id=(G,t,k)=>(plain(t)?t:G+'.'+t)+'.'+k,price=(G,t,k)=>S.items[id(G,t,k)];
+// 가진 색 번호들. 기본 옷(값 0)은 모든 색
+const mine=(G,t,k)=>price(G,t,k)===0||S.admin?COL.map((_,i)=>i):S.own[id(G,t,k)]||[];
+const has=(G,t,k,c)=>!locked()||(plain(t)||fixed(G,k)?mine(G,t,k).length>0:mine(G,t,k).includes(c));
+const label=(G,t,k)=>t==='hair'?HAIR[k][0]+' 머리':t==='pet'?PET[k][0]:NM[G][k]||k;
+// 입어 보는 중인(아직 안 산) 것과 값. 이미 가진 옷의 다른 색은 별 1개
+const trying=()=>{if(!locked())return [];const G=CH[who].g,L=Object.entries(wear).filter(([t,[k,c]])=>!has(G,t,k,c)).map(([t,[k,c]])=>({t,i:id(G,t,k),c,n:label(G,t,k)+(plain(t)||fixed(G,k)?'':` (${COL[c][0]})`),p:mine(G,t,k).length?1:price(G,t,k),more:mine(G,t,k).length>0}));
+  const b=tryBg&&S.bgs.find(b=>b.id===tryBg);if(b)L.push({t:'bg',i:'bg.'+b.id,c:0,n:b.name,p:b.price});return L};
+const drop=()=>{if(locked()){const G=CH[who].g;for(const t in wear)if(!has(G,t,...wear[t]))delete wear[t]}};
 function btn(p,label,on,f){const b=document.createElement('button');b.type='button';if(label)b.append(label);b.classList.toggle('on',!!on);b.setAttribute('aria-pressed',!!on);b.onclick=f;p.append(b);return b}
 function status(t,err,retry){const s=$('saved');s.textContent=t;s.classList.toggle('err',!!err);if(retry){const b=document.createElement('button');b.type='button';b.textContent='다시 저장';b.onclick=save;s.append(b)}}
 async function save(){
   if(!api)return;clearTimeout(timer);
   if(saving){timer=setTimeout(save,600);return}
   saving=true;dirty=false;status('저장하는 중…');
-  try{await api.save({chr:who,wear});
+  try{await api.save(base);
     const t=new Date();status(`저장했어요 ✓ ${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}`)}
-  catch(e){console.warn(e);dirty=true;status('저장하지 못했어요. 인터넷을 확인해 주세요.',true,true)}
+  catch(e){console.warn(e);dirty=true;if(/PL_NOT_OWNED/.test(e.message||'')){dirty=false;await reload();drop();base=clone({chr:who,wear});draw();return status('상점이 열렸어요. 내 옷장에 있는 옷만 저장할 수 있어요.',true)}
+    status('저장하지 못했어요. 인터넷을 확인해 주세요.',true,true)}
   finally{saving=false}
 }
 // 바꿀 때마다 부르는 함수: 화면을 다시 그리고 1초 뒤 저장해요
-function change(){dirty=true;draw();clearTimeout(timer);timer=setTimeout(save,1000);status('바꾼 내용을 곧 저장해요')}
-const g=()=>CH[who].g;
+function change(){
+  if(trying().some(x=>x.t!=='bg')){draw();return status('입어 보는 중')}
+  base=clone({chr:who,wear});dirty=true;draw();clearTimeout(timer);timer=setTimeout(save,1000);status('바꾼 내용을 곧 저장해요')}
+// 안 산 것을 벗고 마지막으로 저장한 모습으로 돌아가요
+function takeOff(){tryBg=null;wear=CH[base.chr].g===CH[who].g?clone(base.wear):fitWear(who,clone(base.wear));drop();change()}
+async function reload(){try{S=await api.home();got=Date.now()}catch(e){console.warn(e)}}
+// 알림 창: 제목, 내용(글 또는 요소), 단추 [[이름, 할 일, 강조]]
+let back=null;
+function ask(t,body,btns){back=back||document.activeElement;$('askTitle').textContent=t;$('askBody').replaceChildren(body);$('askBtns').replaceChildren();
+  btns.forEach(([n,f,m])=>{const b=btn($('askBtns'),n,false,()=>{closeAsk();f&&f()});b.removeAttribute('aria-pressed');if(m)b.className='snap'});$('ask').hidden=false;$('askBtns').lastChild.focus()}
+function closeAsk(){$('ask').hidden=true;if(back&&back.isConnected)back.focus();back=null}
+const para=t=>{const p=document.createElement('p');p.textContent=t;return p};
+async function buy(L,sum){
+  status('사는 중이에요…');
+  try{S=await api.buy(L.map(x=>({i:x.i,c:x.c})),sum);got=Date.now();const b=L.find(x=>x.t==='bg');if(b){tryBg=null;await setBg(b.i.slice(3))}change();status('내 옷장에 넣었어요 ✓ 곧 저장해요')}
+  catch(e){console.warn(e);const m=e.message||'';await reload();draw();
+    ask('사지 못했어요',para(/PL_STARS/.test(m)?'별이 모자라요.':/PL_PRICE/.test(m)?'값이 바뀌었어요. 다시 확인해 주세요.':/PL_OWNED/.test(m)?'이미 내 옷장에 있어요.':/CLOSED/.test(m)?'지금은 상점이 닫혀 있어요.':'인터넷을 확인하고 다시 해 주세요. 별은 그대로예요.'),[['확인']])}
+}
+async function setBg(b){try{await api.bg(b);S.bg=b}catch(e){console.warn(e);status('배경을 바꾸지 못했어요. 인터넷을 확인해 주세요.',true)}draw()}
+// 밤하늘에는 지금까지 모은 별이 모두 보여요 (쓴 별도 그대로)
+let skyKey='';
+function stage(){
+  const b=tryBg||S&&S.bg,st=$('stage');st.classList.toggle('pic',!!b);st.style.backgroundImage=b?`url("../daily/img/bg_${b}.webp")`:'';
+  $('purse').hidden=!S;if(S){$('purse').textContent='⭐ '+S.stars;$('purse').setAttribute('aria-label',`남은 별 ${S.stars}개, 별 기록 보기`)}
+  const v=$('sky'),w=st.clientWidth,h=st.clientHeight,k=[w,h,S&&S.total,b].join();if(k===skyKey||!w)return;skyKey=k;v.width=w;v.height=h;if(!S||b)return;
+  const x=v.getContext('2d'),r=n=>{const s=Math.sin(n*127.1+11.7)*43758.5453;return s-Math.floor(s)};x.fillStyle='#fff';
+  for(let i=0;i<Math.min(S.total,600);i++){x.globalAlpha=.45+.55*r(i*3+2);x.fillStyle=i%7?'#fff':'#ffe08a';x.beginPath();x.arc(r(i*3)*w,r(i*3+1)*h*.5,.9+1.5*r(i*5+7),0,7);x.fill()}
+}
+function starBook(){
+  const d=document.createElement('div');d.className='book';const li=(a,b,c)=>{const r=document.createElement('li'),s=document.createElement('span'),t=document.createElement('b');s.textContent=a;t.textContent=b;r.append(s,t);c.append(r)};
+  d.append(para(`남은 별 ${S.stars}개 · 지금까지 모은 별 ${S.total}개`),para(`오늘 공부로 받은 별 ${S.today}개 (하루에 ${S.cap}개까지)`));
+  const h=(t,l)=>{const e=document.createElement('h3');e.textContent=t;const u=document.createElement('ul');d.append(e,u);l(u)};
+  if(S.recent.length)h('최근에 받은 별',u=>S.recent.forEach(r=>li(`${+r.day.slice(5,7)}/${+r.day.slice(8)} ${r.name}`,'+'+r.n,u)));
+  h('별을 받는 방법',u=>{S.rules.forEach(r=>li(r.name,r.rule,u));li('꾸준함 보너스','한 주에 3일 공부하면 3개',u)});
+  ask('⭐ 내 별',d,[['닫기']]);
+}
+function cart(){
+  const c=$('cart'),T=trying(),sum=T.reduce((a,x)=>a+x.p,0);c.hidden=!locked();c.classList.toggle('on',!!T.length);c.replaceChildren();if(!locked())return;
+  if(!T.length)return c.append(para(mode==='mine'?'한 번 산 것은 계속 내 옷장에 있어요. 언제 갈아입어도 별이 들지 않아요.':'마음에 드는 것을 눌러 먼저 입어 보세요. 입어 보기는 공짜예요.'));
+  const u=document.createElement('ul');T.forEach(x=>{const l=document.createElement('li');l.textContent=`${x.n} ⭐ ${x.p}${x.more?' · 색 더하기':''}`;u.append(l)});
+  const t=document.createElement('b');t.textContent=T.every(x=>x.t==='bg')?'미리 보는 중':'입어 보는 중 (사면 저장돼요)';const r=document.createElement('div');r.className='row';c.append(t,u,r);
+  const lack=sum-S.stars,b=btn(r,lack>0?`별 ${lack}개를 더 모으면 살 수 있어요`:`⭐ ${sum}개로 사기`,false,()=>ask(`별 ${sum}개로 살까요?`,para(`${T.map(x=>x.n).join(', ')}. 사고 나면 별이 ${S.stars-sum}개 남아요. 산 것은 계속 내 옷장에 있어요.`),[['더 생각할래요'],['살래요',()=>buy(T,sum),1]]));
+  b.className='buy';b.disabled=lack>0;b.removeAttribute('aria-pressed');btn(r,'원래대로',false,takeOff).removeAttribute('aria-pressed');
+}
+const g=()=>CH[who].g,FREE='지금은 모든 캐릭터와 옷을 자유롭게 고를 수 있어요. 기본 옷(반팔 티·반바지) 위에 입혀요. 바꾸면 저절로 저장돼요.';
 // 얼굴 고르기 단추에 쓸 작은 그림 (머리 쪽만)
 const faces={};
 function face(c,hk){const key=c+'/'+(hk||'');if(faces[key])return faces[key];const s=.3,v=render(c,null,hk?{hair:[hk,0]}:{},s),w=P.char[CH[c].g].w*s,t=mk(Math.round(w),Math.round(v.height*.27));t.getContext('2d').drawImage(v,-PAD*s,0);return faces[key]=t}
 function draw(){
-  render(who,$('big'));
+  render(who,$('big'));stage();const on=shop();
+  $('mode').hidden=!on;$('mode').replaceChildren();if(on)[['shop','🛍️ 별 상점'],['mine','🧺 내 옷장']].forEach(([k,n])=>btn($('mode'),n,k===mode,()=>{if(mode===k)return;mode=k;if(k==='mine'&&trying().length)takeOff();else draw()}));
+  $('freeMsg').textContent=!S?FREE:S.admin?'선생님 계정은 모든 옷을 바로 입을 수 있어요. 학생에게는 값이 붙은 옷이 상점에서 산 뒤에 저장돼요.'+(S.open?'':' 상점은 아직 닫혀 있어요.'):S.open?'가진 옷은 바꾸면 저절로 저장돼요. 기본 옷(반팔 티·반바지) 위에 입혀요.':FREE+' 모은 별은 별 상점이 열리면 쓸 수 있어요.';
   $('sex').replaceChildren();
   [['girl','👧 여자'],['boy','👦 남자']].forEach(([k,n])=>btn($('sex'),n,k===sex,()=>{sex=k;draw()}));
   $('who').replaceChildren();
-  for(const c in CH)if(CH[c].g===sex)btn($('who'),CH[c].n,c===who,()=>{if(who!==c){if(CH[c].g!==g())wear=fitWear(c,wear);who=c;change()}}).prepend(face(c,wear.hair&&wear.hair[0]));
+  for(const c in CH)if(CH[c].g===sex)btn($('who'),CH[c].n,c===who,()=>{if(who!==c){if(CH[c].g!==g()){wear=fitWear(c,wear);who=c;drop()}who=c;change()}}).prepend(face(c,wear.hair&&wear.hair[0]));
   $('tabs').replaceChildren();
   TAB.forEach(([k,n])=>{if(itemsOf(g(),k).length)btn($('tabs'),n,k===tab,()=>{tab=k;draw()})});
+  if(on)btn($('tabs'),'🌄 배경',tab==='bg',()=>{tab='bg';draw()});else if(tab==='bg')tab='top';
+  cart();if(tab==='bg')return drawBg();
   if(!itemsOf(g(),tab).length)tab='top';
   $('items').replaceChildren();$('cols').replaceChildren();
   const cur=wear[tab];
   btn($('items'),tab==='hair'?'원래 색':tab==='pet'?'없음':'안 입기',!cur,()=>{if(cur){delete wear[tab];change()}}).classList.add('none');
-  itemsOf(g(),tab).forEach(k=>{
-    const c=cur&&cur[0]===k?cur[1]:(DEF[k]??0);
-    const one=tab==='pet'||tab==='hair';
-    btn($('items'),tab==='hair'?HAIR[k][0]:tab==='pet'?PET[k][0]:NM[g()][k]||k,cur&&cur[0]===k,()=>{if(!cur||cur[0]!==k){puton(tab,[k,one?0:cur&&!fixed(g(),cur[0])?cur[1]:c]);change()}}).prepend(copy(tab==='hair'?face(who,k):look(g(),tab,k,c)))});
+  // 상점에 아직 값이 없는 새 옷은 숨기고, 내 옷장에서는 가진 것만 보여요
+  const list=itemsOf(g(),tab).filter(k=>!on||price(g(),tab,k)!==undefined&&(mode==='shop'||mine(g(),tab,k).length));
+  list.forEach(k=>{
+    const one=tab==='pet'||tab==='hair',own=on?mine(g(),tab,k):[];let c=cur&&cur[0]===k?cur[1]:(DEF[k]??0);if(locked()&&!one&&!(cur&&cur[0]===k)&&own.length&&!own.includes(c))c=own[0];
+    btn($('items'),tab==='hair'?HAIR[k][0]:tab==='pet'?PET[k][0]:NM[g()][k]||k,cur&&cur[0]===k,()=>{if(!cur||cur[0]!==k){puton(tab,[k,one?0:!locked()&&cur&&!fixed(g(),cur[0])?cur[1]:c]);change()}}).prepend(copy(tab==='hair'?face(who,k):look(g(),tab,k,c)));
+    if(on){const p=price(g(),tab,k),h=S.own[id(g(),tab,k)],s=document.createElement('span');s.className='tag'+(p&&!h?'':' have');s.textContent=!p?'기본':h?'내 옷장':'⭐ '+p;$('items').lastChild.append(s)}});
+  if(on&&!list.length){const p=para('아직 없어요. 별 상점에서 골라 보세요.');p.className='note';$('items').append(p)}
   if(tab==='hair'){$('ch').textContent=cur?`머리 색: ${HAIR[cur[0]][0]}`:'머리 색: 원래 색';$('cols').innerHTML='<p>머리카락 색만 바뀌어요. ‘원래 색’을 누르면 처음 색으로 돌아가요.</p>';return}
   if(tab==='pet'){$('ch').textContent=cur?`애완동물: ${PET[cur[0]][0]}`:'애완동물';$('cols').innerHTML='<p>애완동물은 오른발 옆에 앉아 있어요. 색은 바꿀 수 없어요.</p>';return}
   if(cur&&fixed(g(),cur[0])){$('ch').textContent=NM[g()][cur[0]];$('cols').innerHTML='<p>교복은 색이 정해져 있어요. 양말과 신발, 다른 소품으로 꾸며 보세요.</p>';return}
   $('ch').textContent=cur?`${NM[g()][cur[0]]} 색깔: ${COL[cur[1]][0]}`:'색깔';
-  if(cur)COL.forEach(([n,h],i)=>{const b=btn($('cols'),'',i===cur[1],()=>{if(cur[1]!==i){cur[1]=i;change()}});b.style.background=h;b.setAttribute('aria-label',n);b.title=n});
+  const ownC=cur&&locked()?mine(g(),tab,cur[0]):null;
+  if(cur)COL.forEach(([n,h],i)=>{if(ownC&&mode==='mine'&&!ownC.includes(i))return;const b=btn($('cols'),'',i===cur[1],()=>{if(cur[1]!==i){cur[1]=i;change()}});b.style.background=h;b.setAttribute('aria-label',n+(ownC&&ownC.includes(i)?' (가진 색)':''));b.title=n;if(ownC&&ownC.length<COL.length&&ownC.includes(i))b.classList.add('mine')});
   else $('cols').innerHTML='<p>먼저 위에서 하나를 골라 주세요.</p>';
+}
+// 행성 배경 (MY Daily 와 같은 배경). 눌러서 미리 보고, 가진 배경은 바로 써요
+function drawBg(){
+  $('items').replaceChildren();$('cols').replaceChildren();$('ch').textContent='행성 배경';const now=tryBg||S.bg,free=b=>S.admin||S.bgown.includes(b);
+  btn($('items'),'처음 배경',!now,()=>{tryBg=null;setBg(null)}).classList.add('none');
+  S.bgs.filter(b=>mode==='shop'||free(b.id)).forEach(b=>{const e=btn($('items'),b.name,now===b.id,()=>{if(free(b.id)){tryBg=null;setBg(b.id)}else if(S.open){tryBg=b.id;draw()}}),i=new Image;i.src=`../daily/img/bg_${b.id}.webp`;i.alt='';e.prepend(i);
+    const s=document.createElement('span');s.className='tag'+(S.bgown.includes(b.id)?' have':'');s.textContent=S.bgown.includes(b.id)?'내 옷장':'⭐ '+b.price;e.append(s)});
+  $('cols').append(para('배경은 MY Daily에서도 함께 써요.'));
 }
 // 📸 사진 찍기: 배경을 골라 내 캐릭터 사진을 PNG로 저장해요 (이 기기에만 저장, 서버에는 안 올려요)
 const BGS=[['🪐 우주 행성',(x,W,H)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#211a66');g.addColorStop(1,'#7b6bd6');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -81,14 +154,14 @@ function backdrop(x,W,H){
 let bg=0;
 function shot(){
   const W=720,H=960,v=$('shot');v.width=W;v.height=H;const x=v.getContext('2d');backdrop(x,W,H);
-  const c=render(who,null,wear,1),z=Math.min(860/c.height,(W-20)/c.width),w=c.width*z,h=c.height*z;
+  const l=trying().length?base:{chr:who,wear},c=render(l.chr,null,l.wear,1),z=Math.min(860/c.height,(W-20)/c.width),w=c.width*z,h=c.height*z;
   x.save();x.shadowColor='#0004';x.shadowBlur=14;x.shadowOffsetY=6;x.drawImage(c,(W-w)/2,H-h-34,w,h);x.restore();
   const t=new Date(),d=`${t.getFullYear()}.${t.getMonth()+1}.${t.getDate()}`;
   x.font='bold 24px Pretendard,sans-serif';x.textAlign='left';x.fillStyle='#fff';x.shadowColor='#0007';x.shadowBlur=6;x.fillText('🪐 MY Planet  ·  '+d,22,H-18);x.shadowBlur=0;
 }
 function openPhoto(){
   const top=$('bgs').scrollTop;$('bgs').replaceChildren();BGS.forEach(([n],i)=>btn($('bgs'),n,i===bg,()=>{bg=i;openPhoto()}));
-  $('bgs').scrollTop=top;$('shotMsg').textContent=SHOT_MSG;const first=$('photo').hidden;$('photo').hidden=false;shot();if(first)($('shotSave').disabled?$('shotClose'):$('shotSave')).focus();
+  $('bgs').scrollTop=top;$('shotMsg').textContent=(trying().some(x=>x.t!=='bg')?'아직 안 산 옷은 사진에 나오지 않아요. ':'')+SHOT_MSG;const first=$('photo').hidden;$('photo').hidden=false;shot();if(first)($('shotSave').disabled?$('shotClose'):$('shotSave')).focus();
 }
 function fileName(){const t=new Date(),p=n=>String(n).padStart(2,'0');return `MY-Planet-${t.getFullYear()}${p(t.getMonth()+1)}${p(t.getDate())}-${p(t.getHours())}${p(t.getMinutes())}.png`}
 function photoWire(){
@@ -108,12 +181,16 @@ function wire(){
   photoWire();
   $('off').onclick=()=>{const p=wear.pet,h=wear.hair;wear={};if(p)wear.pet=p;if(h)wear.hair=h;change()};
   $('snap').onclick=openPhoto;
-  $('rand').onclick=()=>{const r=n=>Math.floor(Math.random()*n),G=g(),pick=k=>{const l=itemsOf(G,k);if(l.length)puton(k,[l[r(l.length)],r(COL.length)])};
+  $('rand').onclick=()=>{const r=n=>Math.floor(Math.random()*n),G=g(),pick=k=>{const l=itemsOf(G,k).filter(i=>!locked()||mine(G,k,i).length);if(!l.length)return;const i=l[r(l.length)],o=locked()?mine(G,k,i):null;puton(k,[i,o?o[r(o.length)]:r(COL.length)])};
     const pet=wear.pet,hair=wear.hair;wear={};if(r(5)<1&&itemsOf(G,'one').length)pick('one');else{pick('top');pick('bottom')}if(r(10)<7)pick('socks');pick('shoes');if(pet)wear.pet=pet;if(hair)wear.hair=hair;
     if(!wear.one&&r(3)<1)pick('outer');if(wear.outer&&r(2))pick('tie');if(r(5)<2)pick('hat');if(r(10)<3)pick('face');if(r(5)<1)pick('neck');change()};
   // 저장하기 전에 창을 닫으면 알려 줘요
   window.addEventListener('beforeunload',e=>{if(dirty||saving){e.preventDefault();e.returnValue=''}});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)save()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)save();
+    // 다른 앱에서 공부하고 돌아오면 별을 새로 세요
+    else if(!document.hidden&&S&&!saving&&Date.now()-got>30000&&!$('app').hidden)reload().then(draw)});
+  $('purse').onclick=starBook;window.addEventListener('resize',()=>stage());
+  $('ask').addEventListener('click',e=>{if(e.target.id==='ask')closeAsk()});$('ask').addEventListener('keydown',e=>{if(e.key==='Escape')closeAsk()});
 }
 let parts=null;
 window.PL={
@@ -122,9 +199,9 @@ window.PL={
   async start(o){
     api=o.api;$('loading').hidden=false;
     try{await window.PL.ready()}catch(e){console.warn(e);$('loading').textContent='그림을 불러오지 못했어요. 새로고침해 주세요.';return}
-    let saved=null;try{saved=await api.load()}catch(e){console.warn(e)}
+    let saved=null;await Promise.all([api.load().then(r=>saved=r).catch(e=>console.warn(e)),api.home?reload():0]);
     const l=cleanLook(saved);
-    who=l.chr;wear=l.wear;sex=CH[who].g;
+    who=l.chr;wear=l.wear;sex=CH[who].g;drop();base=clone({chr:who,wear});
     $('loading').hidden=true;$('app').hidden=false;wire();draw();
     status(saved&&CH[saved.chr]?'저장된 캐릭터를 불러왔어요':saved?'MY Planet 2.0이에요! 새 캐릭터를 골라 꾸며 보세요':'처음이에요! 마음에 드는 친구를 골라 꾸며 보세요');
     window.ready=1;

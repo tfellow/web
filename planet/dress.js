@@ -34,7 +34,8 @@ const SLEEVED=['suitjk','suitopen','cardi'];
 const COL=[['남색','#3e4a7a'],['하늘','#7fb0e0'],['크림','#efe6d2'],['하양','#f7f5f0'],['회색','#8d9098'],['검정','#3a3940'],['빨강','#b9473f'],['카멜','#c08a55'],['노랑','#e6c35c'],['올리브','#7e8551'],['민트','#8ec8b4'],['분홍','#e6a1b3'],['보라','#9a87c8'],['갈색','#78553f']];
 // 처음 고를 때의 색
 const DEF={pantsuit:0,tweed:2,office:12,trench:7,hoodie:0,cardigan:6,blouse:3,sweat:4,denimjk:1,puffer:5,stripe:0,vest:0,pleats:4,longskirt:9,jeans:1,jogger:5,shirtdress:1,pinafore:0,hanbok:11,knitdress:2,blazer:0,summer:3,check:4,slacks:5,loafers:5,boots:13,mary:5,hightop:3,beret:6,bucket:2,cap:0,beanie:8,round:7,square:5,sunglass:5,cateye:6,halfrim:5,heart:11,scarf:6,shirt:3,varsity:0,cargo:9,dshirt:3,checkl:0,checks:1,slipper:4,tie:6,bowtie:6,suitjk:0,suitopen:4,cardi:7,suitvest:4,track:0,dress:5,phones:5,crew:3,knee:0,ankle:3,stripesock:0,tights:5,sneakers:3,sandal:7,runner:4,rainboots:8,three:0,double:4,tux:5,checksuit:13,turtle:7,longcoat:5,tailcoat:5,prince:3,ballgown:11,evening:6,party:12,lace:1,star:0,flower:10,velvet:13,royal:3,dangui:10,saekdong:6,flowerhb:11,baeja:12,dailyhb:0,wonsam:9,dopo:1,gonryong:6,kwaeja:0,cheollik:6,magoja:9,kkotsin:11,danghye:6,gomusin:3,furshoe:12,pumps:5,ribbonflat:2,strap:6,oxford:13,taesahye:5,mokhwa:5,jipsin:7,wingtip:13,monk:5,chelsea:7,tassel:13};
-const DEFAULT_LOOK={chr:'g0',wear:{top:['cardigan',6],bottom:['pleats',4],socks:['crew',3],shoes:['loafers',5]}};
+// 처음 모습은 기본 옷(공짜)으로만 입혀요. 상점이 열려 있으면 가진 옷만 저장되기 때문이에요
+const DEFAULT_LOOK={chr:'g0',wear:{top:['hoodie',0],bottom:['pleats',4],socks:['crew',3],shoes:['loafers',5]}};
 const puton=(t,v)=>{(OFF[t]||[]).forEach(k=>delete wear[k]);wear[t]=v;noClash(wear,t)};
 // 겹쳐 입을 수 없는 옷 정리: 방금 고른 칸(t)을 남기고, 저장된 꾸미기를 읽을 때는 겉옷과 윗옷을 남겨요
 function noClash(w,t){
