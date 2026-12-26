@@ -19,7 +19,7 @@
   const header=document.querySelector('header'), picker=document.getElementById('class-picker');
   const uploader=document.getElementById('import-file');
   const privacy='<p class="privacy">명단은 이 컴퓨터의 브라우저에만 저장돼요. 서버로 보내지 않아요.<br>함께 쓰는 컴퓨터라면 다 쓴 뒤 지워 주세요.</p>';
-  const keyName='my_seats_v1', backupKey='my_seats_v1_broken';
+  const keyName='my_seats_v1', backupKey='my_seats_v1_broken', sideKey='my_seats_roster_side';
   let state, baseline, broken=false, incoming, editor, audio;
 
   function playSound(type) {
@@ -845,7 +845,7 @@
   }
   function recall(val) {
     const s=(val[0]==='s'?db.saved:db.history)[+val.slice(1)];
-    dialog(esc(s.name||s.since),`<div class="seat-past">${sheet(s,{...printDefaults,style:'fresh',title:s.name||s.since,date:false},false)}</div>`,
+    dialog(esc(s.name||s.since),`<div class="seat-past">${sheet(s,{...printDefaults,roster:'none',style:'fresh',title:s.name||s.since,date:false},false)}</div>`,
       btn('saved','목록으로')+primary('restore','이 자리로 되살리기',val),'seat-wide');
   }
 
@@ -1251,5 +1251,13 @@
   midnight();setInterval(midnight,15000);
   document.addEventListener('visibilitychange',midnight);
   try { read(localStorage.getItem(keyName)); } catch {state=R.empty();warning(blocked);}
+  // 예전 기본값 '안 넣기'가 저장된 반은 새 기본값 '배치도 옆에'로 한 번만 바꿔요. 그 뒤에 고른 값은 그대로 둬요.
+  try {
+    if(!broken && localStorage.getItem(sideKey)===null) {
+      const old=state.classes.filter(c=>c.print.roster==='none');
+      old.forEach(c=>{c.print.roster='side';});
+      if(!old.length || persist()) localStorage.setItem(sideKey,'1');
+    }
+  } catch {}
   render();
 })();
