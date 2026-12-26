@@ -21,6 +21,8 @@ const label=(G,t,k)=>t==='hair'?HAIR[k][0]+' 머리':t==='pet'?PET[k][0]:NM[G][k
 const trying=()=>{if(!locked())return [];const G=CH[who].g,L=Object.entries(wear).filter(([t,[k,c]])=>!has(G,t,k,c)).map(([t,[k,c]])=>({t,i:id(G,t,k),c,n:label(G,t,k)+(plain(t)||fixed(G,k)?'':` (${COL[c][0]})`),p:mine(G,t,k).length?1:price(G,t,k),more:mine(G,t,k).length>0}));
   const b=tryBg&&S.bgs.find(b=>b.id===tryBg);if(b)L.push({t:'bg',i:'bg.'+b.id,c:0,n:b.name,p:b.price});return L};
 const drop=()=>{if(locked()){const G=CH[who].g;for(const t in wear)if(!has(G,t,...wear[t]))delete wear[t]}};
+// 넥타이를 고를 때 깃 있는 윗옷이 없으면, 가진 셔츠를 함께 입혀요
+const withShirt=()=>{const G=CH[who].g;if(wear.top||!P.item[G].dshirt)return;for(const k of COLLAR){const o=locked()?mine(G,'top',k):[DEF[k]??3];if(o.length){wear.top=[k,o.includes(DEF[k])?DEF[k]:o[0]];return}}};
 function btn(p,label,on,f){const b=document.createElement('button');b.type='button';if(label)b.append(label);b.classList.toggle('on',!!on);b.setAttribute('aria-pressed',!!on);b.onclick=f;p.append(b);return b}
 function status(t,err,retry){const s=$('saved');s.textContent=t;s.classList.toggle('err',!!err);if(retry){const b=document.createElement('button');b.type='button';b.textContent='다시 저장';b.onclick=save;s.append(b)}}
 async function save(){
@@ -107,7 +109,7 @@ function draw(){
   const list=itemsOf(g(),tab).filter(k=>!on||price(g(),tab,k)!==undefined&&(mode==='shop'||mine(g(),tab,k).length));
   list.forEach(k=>{
     const one=tab==='pet'||tab==='hair',own=on?mine(g(),tab,k):[];let c=cur&&cur[0]===k?cur[1]:(DEF[k]??0);if(locked()&&!one&&!(cur&&cur[0]===k)&&own.length&&!own.includes(c))c=own[0];
-    btn($('items'),tab==='hair'?HAIR[k][0]:tab==='pet'?PET[k][0]:NM[g()][k]||k,cur&&cur[0]===k,()=>{if(!cur||cur[0]!==k){puton(tab,[k,one?0:!locked()&&cur&&!fixed(g(),cur[0])?cur[1]:c]);change()}}).prepend(copy(tab==='hair'?face(who,k):look(g(),tab,k,c)));
+    btn($('items'),tab==='hair'?HAIR[k][0]:tab==='pet'?PET[k][0]:NM[g()][k]||k,cur&&cur[0]===k,()=>{if(!cur||cur[0]!==k){puton(tab,[k,one?0:!locked()&&cur&&!fixed(g(),cur[0])?cur[1]:c]);if(tab==='tie')withShirt();change()}}).prepend(copy(tab==='hair'?face(who,k):look(g(),tab,k,c)));
     if(on){const p=price(g(),tab,k),h=S.own[id(g(),tab,k)],s=document.createElement('span');s.className='tag'+(p&&!h?'':' have');s.textContent=!p?'기본':h?'내 옷장':'⭐ '+p;$('items').lastChild.append(s)}});
   if(on&&!list.length){const p=para('아직 없어요. 별 상점에서 골라 보세요.');p.className='note';$('items').append(p)}
   if(tab==='hair'){$('ch').textContent=cur?`머리 색: ${HAIR[cur[0]][0]}`:'머리 색: 원래 색';$('cols').innerHTML='<p>머리카락 색만 바뀌어요. ‘원래 색’을 누르면 처음 색으로 돌아가요.</p>';return}
@@ -188,7 +190,7 @@ function wire(){
   $('snap').onclick=openPhoto;
   $('rand').onclick=()=>{const r=n=>Math.floor(Math.random()*n),G=g(),pick=k=>{const l=itemsOf(G,k).filter(i=>!locked()||mine(G,k,i).length);if(!l.length)return;const i=l[r(l.length)],o=locked()?mine(G,k,i):null;puton(k,[i,o?o[r(o.length)]:r(COL.length)])};
     const pet=wear.pet,hair=wear.hair;wear={};if(r(5)<1&&itemsOf(G,'one').length)pick('one');else{pick('top');pick('bottom')}if(r(10)<7)pick('socks');pick('shoes');if(pet)wear.pet=pet;if(hair)wear.hair=hair;
-    if(!wear.one&&r(3)<1)pick('outer');if(wear.outer&&r(2))pick('tie');if(r(5)<2)pick('hat');if(r(10)<3)pick('face');if(r(5)<1)pick('neck');change()};
+    if(!wear.one&&r(3)<1)pick('outer');if(wear.outer&&wear.top&&COLLAR.includes(wear.top[0])&&r(2))pick('tie');if(r(5)<2)pick('hat');if(r(10)<3)pick('face');if(r(5)<1)pick('neck');change()};
   // 저장하기 전에 창을 닫으면 알려 줘요
   window.addEventListener('beforeunload',e=>{if(dirty||saving){e.preventDefault();e.returnValue=''}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)save();
@@ -200,7 +202,7 @@ function wire(){
 let parts=null;
 window.PL={
   // 교사 화면도 그림이 필요해서 따로 불러요
-  ready:()=>parts||(parts=loadParts("parts2.json?v=10")),
+  ready:()=>parts||(parts=loadParts("parts2.json?v=11")),
   async start(o){
     api=o.api;$('loading').hidden=false;
     try{await window.PL.ready()}catch(e){console.warn(e);$('loading').textContent='그림을 불러오지 못했어요. 새로고침해 주세요.';return}

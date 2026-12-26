@@ -1,6 +1,6 @@
 /* MY Planet 2.0 · 옷 입히기 엔진 (Claude)
  * 그림 조각은 parts2.json: char.girl / char.boy = { w, h, body(같은 몸 1장), heads(얼굴·머리카락, 여자 10 · 남자 8) },
- *   item.girl / item.boy = { 옷 이름: { s: 칸, x, y, d: 그림, e: 지우개(맨몸에서 지울 곳), z: 그림이 몇 배로 큰지(넥타이 3배), f: 1이면 색이 정해진 옷(교복) } }.
+ *   item.girl / item.boy = { 옷 이름: { s: 칸, x, y, d: 그림, e: 지우개(맨몸에서 지울 곳), z: 그림이 몇 배로 큰지(넥타이 3배), f: 1이면 색이 정해진 옷(교복), o: 때에 따라 덮는 그림 } }.
  * 옷은 파란색으로 그려 두고 dye()가 고른 색으로 바꿔요. 크림색 단추·줄무늬, 금색 단추는 그대로 남아요.
  * 그림 원본과 자르는 스크립트: ★Claude★/MY Planet/2.0 작업 (cut_chars.py, cut_items_fast.py, page3.html).
  * 2026-12-22: 머리 색(hair 칸, 11가지)도 바꿀 수 있어요. 몸은 맨발이고 양말(socks)·신발(shoes)을 따로 입어요. 애완동물은 parts2.json pet 에 (색 바꾸기 없음).
@@ -31,8 +31,10 @@ const ORDER=['socks','shoes','bottom','one','top','tie','outer','HEAD','neck','f
 const EYE={g0:[181,114],g1:[180.5,115],g2:[180.5,115],g3:[180.5,115],g4:[182.5,121],g5:[182,121],g6:[181,121],g7:[181,122],g8:[181,113],g9:[181,113],b0:[181,107],b1:[181,107],b2:[181,107.5],b3:[180,107],b4:[181.5,105.5],b5:[181,105.5],b6:[180.5,106],b7:[182,105]};
 // 함께 입을 수 없는 칸: 고르면 저절로 벗어요
 const OFF={one:['top','bottom','tie','outer'],top:['one'],bottom:['one'],tie:['one'],outer:['one']};
-// 윗옷 가운데 재킷·패딩처럼 걸치는 옷: 겉옷과 겹쳐 입을 수 없고, 앞이 잠긴 옷(NOTIE)에는 넥타이도 못 매요
-const JACKET=['denimjk','puffer','varsity','blazer','track'],NOTIE=['puffer','varsity','blazer','track'];
+// 윗옷 가운데 재킷·패딩처럼 걸치는 옷: 겉옷과 겹쳐 입을 수 없고, 앞이 잠긴 옷과 깃 없는 옷(NOTIE)에는 넥타이도 못 매요
+const JACKET=['denimjk','puffer','varsity','blazer','track'],NOTIE=['puffer','varsity','blazer','track','hoodie','sweat','denimjk'];
+// 넥타이를 매기 좋은 깃 있는 윗옷 (넥타이를 고르면 이 가운데 가진 옷을 함께 입혀요)
+const COLLAR=['dshirt','shirt','summer','checkl','checks','vest'];
 // 소매가 긴 겉옷: 안에 입은 옷이 소매·어깨 밖으로 나오지 않게 가려요
 const SLEEVED=['suitjk','suitopen','cardi'];
 const COL=[['남색','#3e4a7a'],['하늘','#7fb0e0'],['크림','#efe6d2'],['하양','#f7f5f0'],['회색','#8d9098'],['검정','#3a3940'],['빨강','#b9473f'],['카멜','#c08a55'],['노랑','#e6c35c'],['올리브','#7e8551'],['민트','#8ec8b4'],['분홍','#e6a1b3'],['보라','#9a87c8'],['갈색','#78553f']];
@@ -59,10 +61,11 @@ const loadImg=d=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerr
 const mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 const memo={};
 // 파란색으로 그린 부분만 고른 색으로 바꿔요
-function dye(g,k,c){
+// o=1 이면 덮는 그림(it.o)을 물들여요
+function dye(g,k,c,o){
   if(P.item[g][k].f)return P.item[g][k].img;
-  const id=g+k+c;if(memo[id])return memo[id];
-  const im=P.item[g][k].img,v=mk(im.width,im.height),x=v.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
+  const id=g+k+c+(o?'+':'');if(memo[id])return memo[id];
+  const im=(o?P.item[g][k].o:P.item[g][k]).img,v=mk(im.width,im.height),x=v.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
   const d=x.getImageData(0,0,v.width,v.height),a=d.data,t=[1,3,5].map(i=>parseInt(COL[c][1].substr(i,2),16));
   for(let i=0;i<a.length;i+=4){
     if(!a[i+3])continue;const r=a[i],gg=a[i+1],b=a[i+2],m=Math.min(1,Math.max(0,(b-r-10)/60));if(!m)continue;
@@ -99,7 +102,7 @@ function cover(g,k){
   return coverMemo[g+k]={
     top:make((x,y,d)=>d<50&&y<=hem),
     // 후드티 모자는 어깨 위로 나와도 돼요
-    hood:make((x,y,d)=>d<50&&y<=hem||d<74&&y<first[x]),
+    hood:make((x,y,d)=>d<50&&y<=hem||d<80&&y<first[x]&&y<196+(80-d)*.2),
     body:make((x,y,d)=>d<50||y>last[Math.min(r,Math.max(l,x))])};
 }
 // 모자 k 를 썼을 때 모자 위와 바로 옆으로 나온 머리카락을 지울 곳
@@ -138,6 +141,9 @@ function render(c,out,wr=wear,s=1){
     else if(L==='tie'&&wr.outer&&['suitjk','suitvest'].includes(wr.outer[0])){const i=dye(g,w[0],w[1]),z=it.z||1,h=Math.min(i.height/z,330-it.y);x.drawImage(i,0,0,i.width,h*z,it.x,it.y,i.width/z,h)}
     else if(L==='face'){const i=dye(g,w[0],w[1]),e=EYE[c]||EYE.g0;x.drawImage(i,e[0]+it.x,e[1]+it.y,i.width/it.z,i.height/it.z)}   // x,y는 눈 한가운데부터의 거리
     else{const i=dye(g,w[0],w[1]),z=it.z||1;x.drawImage(i,it.x,it.y,i.width/z,i.height/z)}
+    // 덮는 그림(o): 하복 셔츠에 그려진 넥타이는 다른 넥타이를 매면 가리고, 슬리퍼·샌들의 발가락은 양말을 신으면 양말 색으로 가려요
+    const u=it.o&&(L==='top'?wr.tie&&w[1]:L==='shoes'?wr.socks&&wr.socks[1]:undefined);
+    if(typeof u==='number')x.drawImage(dye(g,w[0],u,1),it.o.x,it.o.y);
   }
   // 애완동물은 오른발 옆 바닥에 앉아요
   const p=wr.pet&&P.pet[wr.pet[0]];
@@ -169,7 +175,7 @@ async function loadParts(url){
     (C.hair||[]).forEach(m=>j.push(loadImg(m.d).then(i=>{m.img=i;delete m.d})))}
   for(const g in P.item)for(const k in P.item[g]){const it=P.item[g][k];
     j.push(loadImg(it.d).then(i=>{it.img=i;delete it.d}));
-    if(it.e)j.push(loadImg(it.e.d).then(i=>{it.e.img=i;delete it.e.d}))}
+    for(const q of [it.e,it.o])if(q)j.push(loadImg(q.d).then(i=>{q.img=i;delete q.d}))}
   for(const k in P.pet||{}){const p=P.pet[k];j.push(loadImg(p.d).then(i=>{p.img=i;delete p.d}))}
   P.pet=P.pet||{};
   await Promise.all(j);
