@@ -156,6 +156,9 @@ body.theme-dark :is(#view-seats,.seat-modal) { --seat-accent:#9ecbff; color-sche
 .seat-meta b {padding:1px 6px;background:color-mix(in srgb,var(--seat-ink) 16%,#fffdf3);border-radius:6px;min-width:1.6em}
 .seat-meta em {font-style:normal;margin-left:auto}
 .seat-tiny .seat-meta {top:2px}
+.seat-face {position:absolute;left:50%;top:7%;transform:translateX(-50%);z-index:0;border:2px solid #fffdf3;margin:0!important}
+.seat-meta {z-index:1}
+.seat-note {margin:0;font-size:13px;line-height:1.5;opacity:.8;word-break:keep-all}
 .seat-tiny .seat-meta b {padding:0 4px}
 .seat-meta .seat-icon { width:1.15em;height:1.15em }
 .theme-dark .seat-meta {color:#fff3b6}

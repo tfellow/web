@@ -1,4 +1,4 @@
-import {el,stack,h,para,clean,fonts,scales,look,rgba} from './ui.js?v=3'
+import {el,stack,h,para,clean,fonts,scales,look,rgba} from './ui.js?v=4'
 export function pages(poems,title,mode=0,name=0){
  let root=el('div','prints'),count=[1,2,4,1][mode]
  function page(...items){root.append(el('section','sheet n'+count,items))}

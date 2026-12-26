@@ -372,3 +372,8 @@ body.lyo-noselect { user-select: none; -webkit-user-select: none; cursor: grabbi
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 @media print { .rail, .bar, .filters, .quick, .page-tools, .toast { display: none !important; } .shell { display: block; } .tbl { max-height: none; overflow: visible; } .card { box-shadow: none; } }
+/* MY Planet 캐릭터 얼굴 */
+mv-face { flex: none; }
+.who button:has(mv-face) { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 8px; text-align: left; } .who button mv-face { grid-row: 1 / 3; margin: 0; } .who button mv-face ~ b { align-self: end; } .who button mv-face ~ small { align-self: start; grid-column: 2; }
+.sheet-w { flex: 1; min-width: 0; }
+@media (max-width: 600px) { .sheet-h > mv-face { display: none; } }

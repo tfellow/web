@@ -75,9 +75,11 @@ export function picture(p,nick='',big=false){
  panel.style.fontFamily='"'+fonts[s.font]+'", '+(['Georgia','Rockwell','monospace','Comic Sans MS','Arial','Palatino Linotype','Trebuchet MS','Times New Roman'][s.font])+', serif'
  panel.style.setProperty('--scale',scales[s.font]);let art=img('a'+s.art+(big?'':'s'));if(big)art.loading='eager'
  let frame=el('div','frame f'+s.frame,art,panel)
- let fig=el('figure','',frame,el('figcaption','',p.title||p.lines[0]||'나의 첫 시',nick&&el('small','',nick)))
+ let fig=el('figure','',frame,el('figcaption','',p.title||p.lines[0]||'나의 첫 시',nick&&el('small','',face(nick),nick)))
  return fig
 }
+// 시인의 캐릭터 얼굴 (MY Planet). 캐릭터가 없으면 아무것도 안 나와요
+function face(nick){let x=el('mv-face');x.setAttribute('quiet','');x.setAttribute('nick',nick);x.style.fontSize='1.5em';return x}
 export const states={draft:'쓰는 중',wait:'확인 중',ok:'전시 중',back:'다시 다듬기'}
 export function empty(t){return box(owl(5),para(t))}
 export function entrance(slot){return el('section','hero',stack(el('b','','MY Cinquain'),el('h1','','다섯 줄 영시 전시관'),para('영어 낱말을 골라 나만의 시를 쓰고 작은 미술관에 걸어 봐요.'),slot),img('door','노을빛 미술관으로 초대하는 부엉이 모아'))}

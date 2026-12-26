@@ -1,4 +1,4 @@
-import {nav,main,el,box,stack,h,para,link,owl} from './ui.js?v=3'
+import {nav,main,el,box,stack,h,para,link,owl} from './ui.js?v=4'
 main.classList.add('stack')
 nav.append(link('입구','./'))
 import {me} from './api.js?v=2'
@@ -15,6 +15,7 @@ const faq=[
  ['음절 수가 다르면요?', '발음에 따라 달라져요. 낱말 옆의 +와 −로 직접 맞춰요.'],
  ['모양이 꼭 맞아야 하나요?', '다섯 줄을 모두 쓰면 모양이 조금 달라도 낼 수 있어요.'],
  ['내 시가 안 보여요.', '저장만 했다면 내 시집에서 전시회에 내기를 눌러요. 냈다면 확인 중인지 살펴봐요. 돌아온 시는 고치기를 눌러 다시 내요.'],
+ ['내 캐릭터 얼굴도 나와요?', 'MY Planet에서 캐릭터를 만들면 액자 이름표의 닉네임 앞에 얼굴이 나와요. 인쇄물과 그림 저장에는 닉네임만 나와요.'],
  ['도장은 누가 보나요?', '받은 도장은 글쓴이만 볼 수 있어요. 내가 찍은 도장을 다시 누르면 거둘 수 있어요.']
 ]
 const row=(tag,...cells)=>el('tr','',cells.map(c=>el(tag,'',c)))

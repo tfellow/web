@@ -50,6 +50,26 @@
     return c.widths.slice(split).concat(c.widths.slice(0,split)).join('·');
   }
   let cls, raw, db, roster, byId, signature, layout, scores, mode, panel, modal, popup, toastTimer;
+  // MY Planet 얼굴: 켰을 때만 서버에서 받아요 (이 브라우저에 MYeVerse 선생님 로그인이 있어야 해요)
+  let looks=null, looksNote='';
+  function loadLooks() {
+    if(looks || looksNote==='wait') return;
+    looksNote='wait';
+    Promise.resolve().then(()=>window.mvFace.rpc('pl_class_looks')).then(rows=>{
+      looks=new Map(rows.map(r=>[[r.g,r.c,String(r.name||'').trim()].join('|'),window.mvFace.code(r)]));looksNote='';
+    }).catch(e=>{
+      console.warn(e);
+      looksNote=e.code==='login'?'MYeVerse 첫 화면에서 선생님 계정으로 로그인한 뒤 새로고침해 주세요.':'얼굴을 불러오지 못했어요. 잠시 뒤 다시 켜 주세요.';
+    }).then(()=>{ if(current()&&!show) paint(); });
+  }
+  // 반 이름("1학년 3반", "2026-1-3")과 학생 이름이 모두 맞을 때만 얼굴을 보여요
+  function lookFor(p) {
+    if(!looks || !p) return '';
+    const n=String(cls.name||'').trim().replace(/^\d{4}\s*(?:년\s*)?[-./_\s]?\s*/,'');
+    const g=+cls.grade || +(n.match(/(\d)\s*학년/)||n.match(/^(\d)\s*-\s*\d+/)||[])[1];
+    const c=+(n.match(/(\d+)\s*반/)||n.match(/^\d\s*-\s*(\d+)/)||[])[1];
+    return looks.get([g,c,String(p.name||'').trim()].join('|'))||'';
+  }
   let selected, undo, redo, draft, pending, show, pairStart, ruleTab, full, drag, lastDay;
   const current = () => db.current;
   const build = s => E.buildLayout(s.config, s.n);
@@ -113,7 +133,7 @@
       saved:list(data.saved).map(restore).filter(Boolean).slice(0,12),
       rules:{pairs:pairs(r.pairs),apart:pairs(r.apart),front:remap(r.front),fair:r.fair!==false,
         recent:[0,1,2,3].includes(r.recent)?r.recent:2,balance:!!r.balance},
-      view:{numbers:true,points:false,instant:false,teacher:false,basis:'since',...data.view},
+      view:{numbers:true,points:false,faces:false,instant:false,teacher:false,basis:'since',...data.view},
       print,day:data.day,away:remap(data.away),exclude:!!data.exclude};
   }
   function persist() {
@@ -289,6 +309,7 @@
     if(!W || !H) return;
     const {rects,badges}=mapRoom(layout,W,H,{teacher:db.view.teacher});
     const s=current(), edit=mode==='edit';
+    if(db.view.faces) loadLooks();
     floor.innerHTML=badges.map(b=>`<div class="seat-zone" style="${box(b)};--seat-ink:${zoneColor(s,b.z)}">
       ${btn('zone',`<span>${esc(zoneName(s,b.z))}</span>${group?'<b></b>':''}`,b.z,'seat-tag')}</div>`).join('')+
       rects.map((r,i)=>{
@@ -298,10 +319,11 @@
           absences().includes(p?.id)?'seat-away':'',selected?.i===i?'seat-picked':''].join(' ');
         const label=(p?`${db.view.numbers?p.number+'번 ':''}${p.name}`:off?'꺼진 책상':'빈자리')+(fixed?' 고정':'');
         const inset=db.view.numbers || fixed || db.view.points, tiny=inset && r.h<62;
-        const size=Math.min(r.h*(tiny?.42:.49),r.w/(textUnits(p?.name||'빈자리')+.46),64);
+        const look=db.view.faces?lookFor(p):'', head=look?Math.round(Math.min(r.h*.56,r.w*.56)):0;
+        const size=Math.min(r.h*(look?.27:tiny?.42:.49),r.w/(textUnits(p?.name||'빈자리')+.46),64);
         return `<button type="button" class="seat-desk ${classes}${tiny?' seat-tiny':''}" data-act="desk" data-val="${i}" aria-label="${esc(label)}"
-          style="${box(r)};--seat-ink:${zoneColor(s,z)};--seat-size:${size}px;--seat-lift:${tiny?r.h*.3:inset?Math.min(9,r.h*.09):0}px;--seat-small:${tiny?10:Math.min(16,Math.max(10,r.h*.17))}px">
-          ${p?`<span class="seat-meta">${db.view.numbers?`<b>${esc(p.number)}</b>`:''}${fixed?icon('lock'):''}
+          style="${box(r)};--seat-ink:${zoneColor(s,z)};--seat-size:${size}px;--seat-lift:${look?r.h*.58:tiny?r.h*.3:inset?Math.min(9,r.h*.09):0}px;--seat-small:${tiny?10:Math.min(16,Math.max(10,r.h*.17))}px">
+          ${look?`<mv-face class="seat-face" look="${esc(look)}" size="${head}"></mv-face>`:''}${p?`<span class="seat-meta">${db.view.numbers?`<b>${esc(p.number)}</b>`:''}${fixed?icon('lock'):''}
           ${db.view.points?'<em></em>':''}</span><strong>${esc(p.name)}</strong>`:`<small>${off?(edit?'켜기 ＋':'사용 안 함'):'빈자리'}</small>`}</button>`;
       }).join('');
     refreshScores();
@@ -359,6 +381,8 @@
       ${tool('saved','book','저장한 배치와 지난 자리')}
       <h4>자리 카드</h4>
       ${toggle('numbers','번호 보이기',v.numbers)}${toggle('points','으쓱 점수 보이기',v.points)}
+      ${toggle('faces','캐릭터 얼굴 보이기',v.faces)}
+      ${v.faces?`<p class="seat-note">${looksNote==='wait'?'얼굴을 불러오고 있어요…':looksNote || 'MY Planet에서 만든 얼굴이에요. 얼굴을 보면 순위표의 닉네임이 누구인지 알 수 있어요. 학생들이 보는 칠판에서는 꺼 두는 게 좋아요.'}</p>`:''}
       ${toggle('instant','한 번에 바로 주기',v.instant)}
       ${tool('rewardUndo','undo','방금 준 점수 취소','',cls.history?.length?'':'disabled')}
       ${groups?`<h4>모둠 점수판</h4>
@@ -901,6 +925,7 @@
       else draft[key]=key==='recent'?+value:value;
       rulesPanel(true,!!modal.dataset.review);return;
     }
+    if(key==='faces' && looksNote!=='wait') looksNote='';
     if(key in db.view){ db.view[key]=value;persist();paint(); }
   }
   function onClick(e) {

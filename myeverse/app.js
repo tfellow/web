@@ -133,7 +133,7 @@ async function loadMine() {
   mineLoading = user;
   try { const saved = JSON.parse(localStorage.getItem(meKey)); if (saved?.id === user) mine = saved; } catch (_) {}
   try {
-    if (!window.mvFace) await loadScript('../assets/mv-face.js?v=1');
+    if (!window.mvFace) await loadScript('../assets/mv-face.js?v=2');
     renderMine();
     const [avatar, profile] = await Promise.all([
       authClient.from('pl_avatars').select('chr,wear').eq('user_id', user).maybeSingle(),

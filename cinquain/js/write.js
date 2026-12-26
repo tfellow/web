@@ -1,4 +1,4 @@
-import {user,prefix,el,box,stack,h,para,btn,link,img,owl,field,select,call,clean,picture,speak,arts,frames,fonts,scales,inks,aligns,say,palette,boxes} from './ui.js?v=3'
+import {user,prefix,el,box,stack,h,para,btn,link,img,owl,field,select,call,clean,picture,speak,arts,frames,fonts,scales,inks,aligns,say,palette,boxes} from './ui.js?v=4'
 import {topics,bank,feelings,senses} from './bank.js?v=2'
 import {check,makeIng,targets} from './poem.js?v=2'
 const patterns=['주인공을 한 단어로 불러 봐요.','어떤 모습인가요? 특징 두 가지를 골라요.','무엇을 하나요? 움직임 세 가지를 그려 봐요.','이것을 보면 어떤 기분이 드나요? 네 낱말로 표현해요.','주인공을 다른 이름으로 불러 봐요.']

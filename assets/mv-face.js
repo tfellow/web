@@ -2,8 +2,12 @@
  * 어느 앱에서나 내 캐릭터의 얼굴(가슴 위)을 가볍게 보여 줘요. 옷 그림 전체(parts2.json, 4.4MB)를 받지 않고
  * planet/face/ 에서 그 캐릭터에 필요한 조각만 받아요 (한 명에 그림 3~8장, 모두 합쳐 100KB 이하).
  *
- * 쓰는 법: <script src="../assets/mv-face.js?v=1" defer></script> 를 넣고
+ * 쓰는 법: <script src="../assets/mv-face.js?v=2" defer></script> 를 넣고
  *   <mv-face look="pl:g0;top=cardigan.6;hat=beret.6"></mv-face>   크기는 글자 크기를 따라가요 (1.3em)
+ *   <mv-face nick="상식요정" size="30"></mv-face>   닉네임만 쓰면 서버(pl_looks)에서 그 캐릭터를 찾아 그려요. size 는 px.
+ *       캐릭터가 없으면 닉네임 첫 글자 동그라미가 나와요. quiet 를 붙이면 캐릭터가 없을 때 아무것도 안 나와요.
+ *       화면에 이미 보이는 닉네임에만 써요. 학생이 보는 화면에서는 실명·학번 옆에 쓰지 않아요 (닉네임의 주인이 드러나요).
+ *       교사 화면의 "닉네임 · 이름 · 학번"(who_label) 글자를 그대로 넣어도 돼요.
  *   mvFace.code({chr, wear})  저장된 캐릭터(pl_avatars 한 줄) → look 글자
  *   mvFace.is(글자)           캐릭터 글자인지 (이모지와 구별할 때)
  * 그림을 새로 만들려면: ★Claude★/MY Planet/2.0 작업/build_faces.py (parts2.json 을 바꿀 때마다 다시 돌리고 V 를 올려요)
@@ -11,9 +15,9 @@
 (function(){
 "use strict";
 if(window.mvFace)return;
-const V=1,SIZE=240,BASE=new URL("../planet/face/",document.currentScript.src).href;
+const V=2,SIZE=240,BASE=new URL("../planet/face/",document.currentScript.src).href;
 const SLOTS=["top","one","tie","outer","neck","face","hat","hair"],ORDER=["one","top","tie","outer","HEAD","neck","face","hat"];
-const RE=/^pl:([gb][0-7])((?:;[a-z]{2,6}=[a-z0-9]{2,16}\.\d{1,2}){0,8})$/;
+const RE=/^pl:(g[0-9]|b[0-7])((?:;[a-z]{2,6}=[a-z0-9]{2,16}\.\d{1,2}){0,8})$/;
 let meta=null;
 const getMeta=()=>meta||(meta=fetch(BASE+"meta.json?v="+V).then(r=>{if(!r.ok)throw new Error("face "+r.status);return r.json()}).catch(e=>{meta=null;throw e}));
 const imgs={};
@@ -23,7 +27,7 @@ const ctx=v=>v.getContext("2d",{willReadFrequently:true});
 const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
 
 function code(o){
-  if(!o||!/^[gb][0-7]$/.test(o.chr))return "";
+  if(!o||!/^(g[0-9]|b[0-7])$/.test(o.chr))return "";
   const w=o.wear&&typeof o.wear==="object"?o.wear:{};
   const s="pl:"+o.chr+SLOTS.filter(k=>Array.isArray(w[k])&&/^[a-z0-9]{2,16}$/.test(w[k][0])).map(k=>`;${k}=${w[k][0]}.${Math.max(0,w[k][1]|0)}`).join("");
   return RE.test(s)?s:"pl:"+o.chr;
@@ -99,19 +103,67 @@ async function draw(s){
 const done={},doing={};
 const url=s=>done[s]?Promise.resolve(done[s]):doing[s]||(doing[s]=draw(s).then(v=>done[s]=v.toDataURL("image/webp",.9)).finally(()=>delete doing[s]));
 
+// 닉네임 → 얼굴 글자. 한꺼번에 모아서 물어보고, 이 화면을 여는 동안 기억해요
+const SB="https://jkxdhyvnrvsiokbbbjtu.supabase.co",KEY="sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF",STORE="sb-jkxdhyvnrvsiokbbbjtu-auth-token"; // 공개 키
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let lib=null;
+async function token(){
+  // 앱의 로그인을 그대로 써요. 시간이 지난 로그인은 앱이 새로 받을 때까지 조금 기다려요
+  for(let i=0;i<6;i++){
+    let s=null;try{s=JSON.parse(localStorage.getItem(STORE))}catch(e){}
+    if(!s||!s.access_token)return "";
+    if(s.expires_at*1000>Date.now()+10000)return s.access_token;
+    await wait(500);
+  }
+  // Supabase 를 쓰지 않는 앱(MY Class)에서는 여기서 새로 받아요
+  if(!window.supabase)await (lib||(lib=new Promise((ok,no)=>{const j=document.createElement("script");j.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js";j.onload=ok;j.onerror=()=>{lib=null;no(new Error("supabase"))};document.head.append(j)})));
+  const r=await window.supabase.createClient(SB,KEY,{auth:{autoRefreshToken:false,detectSessionInUrl:false}}).auth.getSession();
+  return r.data&&r.data.session?r.data.session.access_token:"";
+}
+async function rpc(fn,args){
+  const t=await token();if(!t)throw Object.assign(new Error("login"),{code:"login"});
+  const r=await fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify(args||{})});
+  if(!r.ok)throw new Error(fn+" "+r.status);return r.json();
+}
+const known=new Map();let asking=null,queue=new Set();
+function lookOf(n){
+  if(known.has(n))return Promise.resolve(known.get(n));
+  queue.add(n);
+  return (asking||(asking=wait(40).then(async()=>{
+    const all=[...queue];queue=new Set();asking=null;
+    for(let i=0;i<all.length;i+=300){const p=all.slice(i,i+300),m=await window.mvFace.rpc("pl_looks",{p_names:p});p.forEach(k=>known.set(k,m[k]||""))}
+  }))).then(()=>known.get(n)||"");
+}
+
 const st=document.createElement("style");
-st.textContent="mv-face{display:inline-block;flex:none;width:1.3em;height:1.3em;vertical-align:-.3em;border-radius:50%;background:#e6e0ff 50% 20%/112% no-repeat;box-shadow:inset 0 0 0 1px #0001}";
+st.textContent="mv-face{display:inline-block;position:relative;flex:none;width:1.3em;height:1.3em;vertical-align:-.3em;border-radius:50%;background:#e6e0ff 50% 20%/112% no-repeat;box-shadow:inset 0 0 0 1px #0001}"
+  +"mv-face[nick]{vertical-align:middle;margin-right:.4em}mv-face[quiet]:not([on]){display:none}"
+  +"mv-face[letter]::before{content:attr(letter);position:absolute;inset:0;display:grid;place-items:center;font:700 calc(var(--mvf,1.3em)*.46)/1 Pretendard,'Malgun Gothic',sans-serif;color:#6355b5}"
+  +"@media print{mv-face{print-color-adjust:exact;-webkit-print-color-adjust:exact}mv-face[letter]{display:none}}";
 document.head.prepend(st);
 customElements.define("mv-face",class extends HTMLElement{
-  static get observedAttributes(){return ["look"]}
-  connectedCallback(){if(!this.hasAttribute("role")&&!this.hasAttribute("aria-hidden"))this.setAttribute("aria-hidden","true");this.show()}
+  static get observedAttributes(){return ["look","nick"]}
+  connectedCallback(){
+    if(!this.hasAttribute("role")&&!this.hasAttribute("aria-hidden"))this.setAttribute("aria-hidden","true");
+    const z=+this.getAttribute("size");if(z){this.style.width=this.style.height=z+"px";this.style.setProperty("--mvf",z+"px");if(z>=48)this.style.margin="0"}
+    this.show();
+  }
   attributeChangedCallback(){if(this.isConnected)this.show()}
   show(){
-    const s=this.getAttribute("look")||"";
-    if(!RE.test(s)){this.style.backgroundImage="";return}
-    if(done[s]){this.style.backgroundImage=`url(${done[s]})`;return}
-    url(s).then(u=>{if(this.getAttribute("look")===s)this.style.backgroundImage=`url(${u})`}).catch(e=>console.warn(e));
+    const s=this.getAttribute("look")||"",n=(this.getAttribute("nick")||"").trim();
+    if(RE.test(s))return this.paint(s,()=>this.getAttribute("look")===s);
+    this.style.backgroundImage="";this.removeAttribute("on");
+    if(!n)return;
+    const same=()=>(this.getAttribute("nick")||"").trim()===n,none=()=>{if(same()&&!this.hasAttribute("quiet"))this.setAttribute("letter",[...n][0])};
+    if(known.get(n))return this.paint(known.get(n),same);
+    if(known.has(n))return none();
+    lookOf(n).then(l=>{if(!same())return;if(RE.test(l))this.paint(l,same);else none()}).catch(e=>{if(e.code!=="login")console.warn(e);none()});
+  }
+  paint(s,same){
+    const put=u=>{if(!same())return;this.removeAttribute("letter");this.setAttribute("on","");this.style.backgroundImage=`url(${u})`};
+    if(done[s])return put(done[s]);
+    url(s).then(put).catch(e=>console.warn(e));
   }
 });
-window.mvFace={code,url,draw,is:s=>RE.test(s||""),size:SIZE};
+window.mvFace={code,url,draw,rpc,is:s=>RE.test(s||""),size:SIZE};
 })();

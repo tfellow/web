@@ -222,6 +222,7 @@ select { border: 1px solid var(--line); border-radius: 10px; padding: 5px 8px; b
 .board li.top3 { background: linear-gradient(90deg, var(--gold-soft), transparent); border-radius: 10px; }
 .board .rk { width: 30px; text-align: center; font-weight: 800; font-size: 1.05rem; }
 .board .nm { flex: 1; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 480px) { .board li { gap: 6px; } .board .nm { display: flex; align-items: center; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; } .board .nm mv-face { flex: none; } .board li.me .nm::after { margin-left: .3em; flex: none; } } /* 얼굴이 생겨도 닉네임이 잘리지 않게 */
 .board li.me .nm::after { content: " (나)"; color: var(--navy); font-weight: 800; }
 .board .ms { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: .9rem; }
 

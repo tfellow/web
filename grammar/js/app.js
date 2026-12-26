@@ -77,9 +77,11 @@
     $("#chips").innerHTML = '<span class="chip fire" title="연속 학습">🔥 ' + (S.me.last_day === MG.kstDate() || S.me.last_day === MG.kstDate(Date.now() - 864e5) ? S.me.streak : 0) + "일</span>" +
       '<span class="chip lv">' + li.title.em + " Lv." + li.lv + "</span>" +
       '<span class="chip gold hide-sm">⭐ ' + S.me.xp + " XP</span>" +
-      '<button class="avatar-btn" id="avbtn" title="내 정보">' + esc((S.me.nickname || "?").slice(0, 1)) + "</button>";
+      '<button class="avatar-btn" id="avbtn" title="내 정보" aria-label="내 정보">' + myFace(36) + "</button>";
     $("#avbtn").onclick = function () { location.hash = "#/me"; };
   }
+  // 내 캐릭터 얼굴 (없으면 닉네임 첫 글자)
+  function myFace(px) { return S.me.nickname ? '<mv-face nick="' + esc(S.me.nickname) + '" size="' + px + '"></mv-face>' : "?"; }
   function setNav(h) {
     $$("[data-nav]").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-nav") === h); });
   }
@@ -488,7 +490,7 @@
   function rankList(rows, offset) {
     return '<ol class="rank-list">' + rows.map(function (r, i) {
       var t = MG.titleOf(r.level);
-      return '<li class="' + (r.is_me ? "me" : "") + '"><span class="no">' + ((offset || 0) + i + 1) + '</span><span class="grow"><b>' + esc(r.nickname) + "</b> " + (r.is_me ? '<span class="tag brand">나</span>' : "") +
+      return '<li class="' + (r.is_me ? "me" : "") + '"><span class="no">' + ((offset || 0) + i + 1) + '</span>' + '<mv-face nick="' + esc(r.nickname) + '" size="34"></mv-face>' + '<span class="grow"><b>' + esc(r.nickname) + "</b> " + (r.is_me ? '<span class="tag brand">나</span>' : "") +
         '<br><span class="small muted">' + t.em + " Lv." + r.level + (r.grade ? " · " + r.grade + "학년" : "") + '</span></span><b class="num">' + r.xp + " XP</b></li>";
     }).join("") + "</ol>";
   }
@@ -515,7 +517,7 @@
       $("#rk").innerHTML = '<div class="podium">' + order.map(function (r, i) {
         if (!r) return "<div></div>";
         var place = [2, 1, 3][i];
-        return '<div class="pod p' + place + '"><div class="medal">' + ["🥇", "🥈", "🥉"][place - 1] + "</div><b>" + esc(r.nickname) + "</b><span>" + r.xp + " XP</span></div>";
+        return '<div class="pod p' + place + '"><div class="medal">' + ["🥇", "🥈", "🥉"][place - 1] + "</div>" + '<mv-face nick="' + esc(r.nickname) + '" size="52"></mv-face>' + "<b>" + esc(r.nickname) + "</b><span>" + r.xp + " XP</span></div>";
       }).join("") + "</div>" + rankList(rows.slice(3), 3) +
         (rows.some(function (r) { return r.is_me; }) ? "" : '<p class="small muted mt">내 닉네임이 아직 50위 안에 없어요. 조금만 더 풀면 올라갈 수 있어요!</p>');
     } catch (e) { $("#rk").innerHTML = '<p class="err">' + esc(e.message) + "</p>"; }
@@ -528,7 +530,7 @@
     Object.keys(S.prog).forEach(function (k) { var p = S.prog[k]; r += p.right_n; w += p.wrong_n; if (p.right_n > 0) solved++; });
     var weak = weakTopics().slice(0, 4);
     $app.innerHTML =
-      '<div class="card"><div class="row gap wrap between"><div class="row gap"><div class="avatar-btn" style="width:64px;height:64px;font-size:1.6rem;display:grid;place-items:center">' + esc((S.me.nickname || "?").slice(0, 1)) + "</div>" +
+      '<div class="card"><div class="row gap wrap between"><div class="row gap"><div class="avatar-btn" style="width:64px;height:64px;font-size:1.6rem;display:grid;place-items:center">' + myFace(60) + "</div>" +
       '<div><h2 style="margin:0">' + esc(S.me.nickname || "닉네임 없음") + "</h2>" +
       '<div class="muted small">' + esc(S.me.real_name || "") + (S.me.grade ? " · " + S.me.grade + "학년 " + (S.me.class_no || "?") + "반 " + (S.me.student_no || "?") + "번" : "") + "</div>" +
       '<div class="small">' + li.title.em + " " + esc(li.title.en) + " · Lv." + li.lv + "</div></div></div>" +

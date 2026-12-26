@@ -17,7 +17,7 @@
       el.className = "";
       el.innerHTML = (d.me ? "<p>내 순위 <b>" + d.me.rank + "위</b> · " + WA.num(d.me.score) + '점 <span class="muted small">(' + d.n + "명 중)</span></p>" : "") +
         (d.top.length ? '<div class="tbl-wrap"><table class="tbl"><tr><th>순위</th><th>이름</th><th>점수</th><th>판</th></tr>' + d.top.map(function (r) {
-          return "<tr" + (r.me ? ' class="rank-me"' : "") + "><td>" + (medal[r.rank] || r.rank) + "</td><td>" + esc(r.name) + (r.me ? " (나)" : "") + "</td><td><b>" + WA.num(r.score) + "</b></td><td>" + r.plays + "</td></tr>";
+          return "<tr" + (r.me ? ' class="rank-me"' : "") + "><td>" + (medal[r.rank] || r.rank) + "</td><td>" + '<mv-face nick="' + esc(r.name) + '" size="28"></mv-face>' + esc(r.name) + (r.me ? " (나)" : "") + "</td><td><b>" + WA.num(r.score) + "</b></td><td>" + r.plays + "</td></tr>";
         }).join("") + "</table></div>" : '<p class="center muted">아직 기록이 없어요. 첫 주인공이 되어 보세요!</p>');
     }).catch(function (e) { var el = $("#rk"); if (my === seq && el) { el.className = "err"; el.textContent = WA.errMsg(e); } });
   };

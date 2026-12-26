@@ -637,9 +637,10 @@ async function sbLoad() {
   try { // MY Planet (나의 행성) — 학생마다 저장한 캐릭터 1줄. 마지막 저장 = 이벤트 1개
     const PLN = { mouse: "쥐", ox: "소", tiger: "호랑이", rabbit: "토끼", dragon: "용", snake: "뱀", snake2: "똬리 뱀", horse: "말", sheep: "양", monkey: "원숭이", rooster: "닭", dog: "개", pig: "돼지", girl: "사람", girl2: "사람 2" };
     // MY Planet 2.0 (2026-12-22): g0~g7 여자, b0~b7 남자 (머리 모양)
-    ["긴 생머리", "단발", "포니테일", "숏컷", "반묶음 웨이브", "땋은 머리", "앞머리 단발", "똥머리"].forEach((n, i) => PLN["g" + i] = "여자 · " + n);
+    ["긴 생머리", "단발", "포니테일", "숏컷", "반묶음 웨이브", "땋은 머리", "앞머리 단발", "똥머리", "선생님 (웨이브)", "선생님 (올림머리)"].forEach((n, i) => PLN["g" + i] = "여자 · " + n);
     ["투블럭", "쉼표 머리", "짧은 머리", "곱슬 파마", "가르마 앞머리", "덥수룩 머리", "올린 머리", "선생님"].forEach((n, i) => PLN["b" + i] = "남자 · " + n);
-    const rows = await sbAll(() => c.from("pl_avatars").select("email,chr,updated_at").order("updated_at"));
+    const rows = await sbAll(() => c.from("pl_avatars").select("email,chr,wear,updated_at").order("updated_at"));
+    state.looks = new Map(rows.map(r => [String(r.email).toLowerCase(), window.mvFace?.code(r) || ""]));
     rows.forEach(r => addEvent({ e: r.email, a: "planet", t: toMs(r.updated_at), k: "save", title: "나의 행성 · 캐릭터 저장 (" + (PLN[r.chr] || r.chr) + ")", chr: PLN[r.chr] || r.chr }));
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/pl_avatars/.test(e.message || "")) warn("나의 행성", e); }
 
@@ -1614,7 +1615,7 @@ function viewStudents(people, M, all) {
   else if (dir < 0) list.reverse();
   state.list = list.map(p => p.email);
   const h = (k, t, cls = "") => `<th class="${cls}" aria-sort="${key === k ? (dir > 0 ? "descending" : "ascending") : "none"}"><button type="button" class="sort ${key === k ? "on" : ""}" data-sort="${k}">${t}${key === k ? `<i>${(k === "no" || k === "name" ? dir < 0 : dir > 0) ? "↓" : "↑"}</i>` : ""}</button></th>`;
-  const name = p => `<th scope="row" class="stick who"><button type="button" data-who="${esc(p.email)}"><b>${esc(p.name || p.email.split("@")[0])}</b><small>${tagOf(p)}${p.nick ? ` · ${esc(p.nick)}` : ""}${p.roster ? "" : " · 명단 밖"}</small></button></th>`;
+  const name = p => `<th scope="row" class="stick who"><button type="button" data-who="${esc(p.email)}">${face(p, 36)}<b>${esc(p.name || p.email.split("@")[0])}</b><small>${tagOf(p)}${p.nick ? ` · ${esc(p.nick)}` : ""}${p.roster ? "" : " · 명단 밖"}</small></button></th>`;
   const last = p => `<td class="last">${fmtWhen(M.get(p.email)?.last)}</td>`;
   const body = list.map(p => {
     const mine = actApps.get(p.email);
@@ -1626,6 +1627,12 @@ function viewStudents(people, M, all) {
   const seg = `<div class="seg"><button type="button" data-stu="simple" class="${full ? "" : "on"}" aria-pressed="${!full}">간단히</button><button type="button" data-stu="full" class="${full ? "on" : ""}" aria-pressed="${full}">자세히</button></div>`;
   return pageHead(`학생별 기록 <span>${list.length}명</span>`, full ? `색칠한 칸은 ${periodLabel()}에 활동한 앱이에요. 이름을 누르면 그 학생의 모든 기록이 열려요.` : `이름을 누르면 그 학생의 모든 기록이 열려요. 머리글을 누르면 차례가 바뀌어요.`, findBox() + seg + appPop(apps) + csvBtn())
     + (list.length ? `<div class="card flush"><div class="tbl"><table class="t-stu ${full ? "full" : "simple"}"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div></div>` : `<div class="empty">찾는 학생이 없어요.</div>`);
+}
+
+// 학생의 MY Planet 캐릭터 얼굴 (assets/mv-face.js). 캐릭터가 없으면 이름 첫 글자
+function face(p, px) {
+  const l = state.looks?.get(p.email);
+  return `<mv-face size="${px}" ${l ? `look="${esc(l)}"` : `letter="${esc([...(p.name || p.email)][0])}"`}></mv-face>`;
 }
 
 // ---------- 관심 필요 ----------
@@ -1798,7 +1805,7 @@ function openStudent(email) {
   const dow = (new Date(today0() + KST).getUTCDay() + 6) % 7, days = 35 + dow + 1, d = daily([p], days), a = d.per.get(email) || Array(days).fill(0), on = a.filter(Boolean).length;
   const cal = a.map((n, i) => { const k = kday(d.first + i * DAY); return `<i class="l${lvl(n)}" data-tip="${dayText(k)}|${n ? n + "건 활동" : "활동 없음"}"></i>`; }).join("");
   const li = state.list || [], at = li.indexOf(email);
-  $("#modalBody").innerHTML = `<div class="sheet-h"><div><h2 id="sheetName">${esc(p.name || email.split("@")[0])}${p.nick ? `<small>${esc(p.nick)}</small>` : ""}</h2>
+  $("#modalBody").innerHTML = `<div class="sheet-h">${face(p, 60)}<div class="sheet-w"><h2 id="sheetName">${esc(p.name || email.split("@")[0])}${p.nick ? `<small>${esc(p.nick)}</small>` : ""}</h2>
       <p>${p.grade ? `${clsName(p.grade, p.cls)} ${p.no ?? "?"}번 · ` : ""}${esc(email)}${p.roster ? "" : " · 명단에 없음"}</p></div>
       <div class="sheet-n">${at >= 0 && li.length > 1 ? `<button type="button" class="ico" data-step="${esc(li[at - 1] || "")}" ${at ? "" : "disabled"} aria-label="앞 학생" title="앞 학생">${svg("prev")}</button><span>${at + 1}/${li.length}</span><button type="button" class="ico" data-step="${esc(li[at + 1] || "")}" ${at < li.length - 1 ? "" : "disabled"} aria-label="다음 학생" title="다음 학생">${svg("next")}</button>` : ""}<button type="button" class="ico" id="modalX" aria-label="닫기">${svg("x")}</button></div></div>
     <div class="sheet-b">

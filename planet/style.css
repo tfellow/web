@@ -85,3 +85,12 @@ h2{font-size:17px;margin:4px 0 8px}
 .bgs .on{background:#4b3fa8;border-color:#4b3fa8;color:#fff}
 .photo-card .act{margin-top:0;padding-top:0;border-top:0}
 @media(max-height:700px){.photo-card{width:min(360px,100%)}}
+/* 반 단체 사진 */
+.t-go{display:flex;flex-wrap:wrap;gap:8px}
+button.who-teacher{border:0;font:inherit;font-weight:800;min-height:44px;cursor:pointer}a.who-teacher{display:inline-flex;align-items:center;min-height:44px}
+#teacher .gp{background:#f5f2ff;border-radius:20px;padding:14px;margin-bottom:16px}
+.gp-set{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px;font-size:15px}
+.gp-set select,.gp-set input:not([type=checkbox]),.gp-set button{min-height:44px;border-radius:12px;border:2px solid #ded7f7;background:#fff;color:inherit;padding:0 12px;font:inherit;max-width:100%}
+.gp-set input:not([type=checkbox]){width:10em}#teacher .gp-set label.opt{background:#fff}
+.gp-set .opt input{width:20px;height:20px}.gp-set button{font-weight:700;cursor:pointer}.gp-set button.go{background:#5b45c9;border-color:#5b45c9;color:#fff}.gp-set button:disabled{opacity:.5}
+.gp canvas{display:block;width:100%;height:auto;border-radius:14px}

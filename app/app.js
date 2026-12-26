@@ -5,7 +5,7 @@
   var SUPABASE_KEY = "sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF"; // 공개 키 (비밀 키는 절대 넣지 않음)
   var GOOGLE_CLIENT_ID = "359186883636-p0v5hfmvii2b91a4d9cccn5099bbsl0c.apps.googleusercontent.com";
   var SCHOOL_LABEL = "우리 학교";
-  var ASSET_V = "74"; // 파일을 고칠 때마다 index.html 과 여기 숫자를 같이 올려요
+  var ASSET_V = "75"; // 파일을 고칠 때마다 index.html 과 여기 숫자를 같이 올려요
   var BASE = window.APP_BASE || ""; // 미리보기용. 실제 사이트에서는 비어 있음
   var LIBS = {
     d3: "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
@@ -144,7 +144,7 @@
     var body = rows ? want.map(function (w) {
       var r = rows.filter(function (x) { return x.kind === w[0]; })[0];
       return '<div class="hof-row' + (r && r.is_me ? " me" : "") + '"><span class="hof-k">' + hofLabel(w[0], r ? r.period : w[1]) + "</span>" +
-        (r ? '<span class="hof-n">' + esc(r.nickname) + (r.is_me ? " (나)" : "") + '</span><span class="hof-d">' + hofDate(r.achieved_at) + "</span>" +
+        (r ? '<span class="hof-n">' + '<mv-face nick="' + esc(r.nickname) + '" size="26"></mv-face>' + esc(r.nickname) + (r.is_me ? " (나)" : "") + '</span><span class="hof-d">' + hofDate(r.achieved_at) + "</span>" +
           (r.is_me ? '<button class="btn gold small hof-cert" data-k="' + w[0] + '">🎓 인증서</button>' : "<span></span>")
           : '<span class="hof-n muted">아직 없어요 · 첫 주인공이 되어 보세요!</span><span></span><span></span>') + "</div>";
     }).join("") : '<p class="muted">불러오는 중…</p>';
@@ -470,7 +470,7 @@
     $who.innerHTML =
       '<div class="whoinfo"><span class="badge ' + (isSchool ? "school" : "external") + '">' + (isSchool ? SCHOOL_LABEL : "외부 이용자") + "</span>" +
       (state.isAdmin ? '<span class="badge gold">교사</span>' : "") +
-      '<b class="nick">' + esc(p.nickname || "") + "</b></div>" +
+      (p.nickname ? '<mv-face nick="' + esc(p.nickname) + '" size="28" quiet></mv-face>' : "") + '<b class="nick">' + esc(p.nickname || "") + "</b></div>" +
       '<div class="whobtn"><a class="btn ghost small guide-link" href="guide.html" target="_blank" rel="noopener">📘 설명서</a><button class="btn ghost small" id="nickbtn">✏️ 닉네임</button><button class="btn ghost small" id="designbtn">🎨 디자인</button>' +
       (state.isAdmin ? '<button class="btn ghost small" id="goteacher">👩‍🏫 교사 화면</button>' : "") +
       '<button class="btn ghost small" id="signout">로그아웃</button></div>';
@@ -898,7 +898,7 @@
       (board.length
         ? "<ol>" + board.map(function (r, i) {
             var rk = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1;
-            return '<li class="' + (i < 3 ? "top3 " : "") + (r.nickname === nick ? "me" : "") + '"><span class="rk">' + rk + '</span><span class="nm">' + esc(r.nickname) + '</span><span class="ms">🥇' + r.gold + " 🥈" + r.silver + " 🥉" + r.bronze + " ⭐" + r.stars + "</span></li>";
+            return '<li class="' + (i < 3 ? "top3 " : "") + (r.nickname === nick ? "me" : "") + '"><span class="rk">' + rk + '</span><span class="nm">' + '<mv-face nick="' + esc(r.nickname) + '" size="30"></mv-face>' + esc(r.nickname) + '</span><span class="ms">🥇' + r.gold + " 🥈" + r.silver + " 🥉" + r.bronze + " ⭐" + r.stars + "</span></li>";
           }).join("") + "</ol>"
         : '<p class="muted">아직 순위가 없어요. 첫 메달의 주인공이 되어 보세요!</p>') +
       '<p class="muted" style="margin-top:10px">금 → 은 → 동 → ⭐ 순으로 정렬돼요. 순위에는 닉네임만 보여요.' + (isSchool ? "" : " (외부 이용자는 순위에 나오지 않아요.)") + "</p>" +

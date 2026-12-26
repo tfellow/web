@@ -86,10 +86,12 @@ function card(c,big=false,plain=false){
  if(!v&&!big&&!hall&&(c.body?.length>110||c.body?.split('\n').length>8))x.append(badge('더 보기'))
  for(let f of c.files||[])if(f.kind==='file'){let url=api.driveLink(f),t=((!publicView&&f.name)||f.ext.toUpperCase())+' · '+Math.ceil(f.size/1024)+'KB';x.append(url?a(t,url,'chip',true):badge(t))}
  try{let u=new URL(c.link);if(['https:','http:'].includes(u.protocol))x.append(a('↗ '+u.hostname,u.href,'chip',true))}catch{}
- x.append(el('footer','',c.teacher?'선생님':c.nick,teacher&&names&&!publicView&&c.name?' · '+c.name+' · '+c.number:'',s.sticker?pic('s'+(s.sticker-1),'sticker'):null))
+ x.append(el('footer','',el('span','by',face(c.nick),c.teacher?'선생님':c.nick),teacher&&names&&!publicView&&c.name?c.name+' · '+c.number:'',s.sticker?pic('s'+(s.sticker-1),'sticker'):null))
  if(!big&&!plain){x.tabIndex=0;x.onclick=e=>{if(!e.target.closest('a,button'))show(c.id)};x.onkeydown=e=>{if(e.key==='Enter'&&e.target===x)show(c.id)}}
  return x
 }
+// 내 캐릭터 얼굴 (MY Planet). 캐릭터가 없으면 아무것도 안 나온다
+function face(nick){let x=el('mv-face');x.setAttribute('quiet','');x.setAttribute('nick',nick||'');x.style.fontSize='1.45em';return x}
 function feedback(c){return div(c.reason&&p('돌려받은 이유 · '+c.reason),c.comment&&p('선생님의 한마디 · '+c.comment),...words.map((w,i)=>c.stamps?.[i+1]?badge(w+' × '+c.stamps[i+1]):null))}
 
 // 전시장: 걸고 움직이는 일은 모두 hall.js가 한다

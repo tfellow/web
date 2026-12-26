@@ -294,8 +294,8 @@ export async function rank(main) {
     const top = list.slice(0, 3);
     main.querySelector('#rk').innerHTML = `
       ${myRank ? `<div class="panel me-rank"><b>${myRank}위</b><span>/ ${list.length}명</span><span class="muted">${myRank === 1 ? '1등이에요! 👑' : `${esc(list[myRank - 2]?.name)}님까지 ${(list[myRank - 2]?.[metric] || 0) - (list[myRank - 1]?.[metric] || 0)}${unit}`}</span></div>` : ''}
-      <div class="podium">${[1, 0, 2].map(i => top[i] ? `<div class="pd p${i + 1} ${top[i].me ? 'me' : ''}"><span class="medal">${['🥇', '🥈', '🥉'][i]}</span><b>${esc(top[i].name)}</b><small>${(top[i][metric] || 0).toLocaleString()}${unit}</small><div class="pillar"></div></div>` : '<div></div>').join('')}</div>
-      <ol class="rlist">${list.slice(3, 50).map((x, i) => `<li class="${x.me ? 'me' : ''}"><span class="rn">${i + 4}</span><b>${esc(x.name)}</b><span class="rv">${(x[metric] || 0).toLocaleString()}${unit}</span></li>`).join('')}</ol>`;
+      <div class="podium">${[1, 0, 2].map(i => top[i] ? `<div class="pd p${i + 1} ${top[i].me ? 'me' : ''}"><span class="medal">${['🥇', '🥈', '🥉'][i]}</span><mv-face nick="${esc(top[i].name)}" size="52"></mv-face><b>${esc(top[i].name)}</b><small>${(top[i][metric] || 0).toLocaleString()}${unit}</small><div class="pillar"></div></div>` : '<div></div>').join('')}</div>
+      <ol class="rlist">${list.slice(3, 50).map((x, i) => `<li class="${x.me ? 'me' : ''}"><span class="rn">${i + 4}</span><mv-face nick="${esc(x.name)}" size="32"></mv-face><b>${esc(x.name)}</b><span class="rv">${(x[metric] || 0).toLocaleString()}${unit}</span></li>`).join('')}</ol>`;
   };
   main.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { scope = b.dataset.s; main.querySelectorAll('[data-s]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
   main.querySelectorAll('[data-mt]').forEach(b => b.onclick = () => { metric = b.dataset.mt; main.querySelectorAll('[data-mt]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
