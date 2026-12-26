@@ -16,7 +16,7 @@
   const shapes = [[2,2,2],[2,3,2],[3,3],[2,2],[1,1,1,1,1]];
   const starters = [{widths:shapes[0]}, {widths:shapes[1]}, {type:'groups',size:4}, {type:'groups',size:3}];
   const defaults = { type:'rows', widths:[2,2,2], solo:'join', remainder:'even', size:4, rows:0 };
-  const printDefaults = {style:'fresh', side:'student', portrait:false, numbers:true, roster:'side',
+  const printDefaults = {style:'fresh', side:'teacher', portrait:false, numbers:true, roster:'side',
     checks:0, title:'', date:true, groups:true, hide:true};
   const icons = {
     dice:'M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3 M8 8h.3m7.4 0h.3m-4 4h.3M8 16h.3m7.4 0h.3',
@@ -127,8 +127,9 @@
     const pairs = a => list(a).filter(p=>Array.isArray(p)&&remap(p.slice(0,2)).length===2)
       .map(([a,b,k])=>[ids.get(a),ids.get(b),k==='far'?'far':'mate']);
     const print={...printDefaults,...data.print};
-    // 예전 기본값 '안 넣기'가 저장된 반은 새 기본값 '배치도 옆에'로 한 번만 바꿔요. 그 뒤에 고른 값은 그대로 둬요.
-    if(print.v!==2){ if(print.roster==='none') print.roster='side'; print.v=2; }
+    // 예전 기본값(명렬표 안 넣기, 학생용)이 저장된 반은 새 기본값(배치도 옆에, 교사용)으로 한 번만 바꿔요. 그 뒤에 고른 값은 그대로 둬요.
+    if(!(print.v>=2) && print.roster==='none') print.roster='side';
+    if(!(print.v>=3)){ if(print.side==='student') print.side='teacher'; print.v=3; }
     print.title=typeof print.title==='string'?print.title.slice(0,36):'';
     print.checks=Number.isInteger(print.checks)&&print.checks>=0&&print.checks<=5?print.checks:0;
     return {version:1,current:restore(data.current),history:list(data.history).map(restore).filter(Boolean).slice(0,10),

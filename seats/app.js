@@ -1251,12 +1251,15 @@
   midnight();setInterval(midnight,15000);
   document.addEventListener('visibilitychange',midnight);
   try { read(localStorage.getItem(keyName)); } catch {state=R.empty();warning(blocked);}
-  // 예전 기본값 '안 넣기'가 저장된 반은 새 기본값 '배치도 옆에'로 한 번만 바꿔요. 그 뒤에 고른 값은 그대로 둬요.
+  // 예전 기본값(명렬표 안 넣기, 학생용)이 저장된 반은 새 기본값(배치도 옆에, 교사용)으로 한 번만 바꿔요. 그 뒤에 고른 값은 그대로 둬요.
   try {
-    if(!broken && localStorage.getItem(sideKey)===null) {
-      const old=state.classes.filter(c=>c.print.roster==='none');
-      old.forEach(c=>{c.print.roster='side';});
-      if(!old.length || persist()) localStorage.setItem(sideKey,'1');
+    const step=Number(localStorage.getItem(sideKey));
+    if(!broken && step<2) {
+      for(const {print:p} of state.classes) {
+        if(step<1 && p.roster==='none') p.roster='side';
+        if(p.side==='student') p.side='teacher';
+      }
+      if(!state.classes.length || persist()) localStorage.setItem(sideKey,'2');
     }
   } catch {}
   render();

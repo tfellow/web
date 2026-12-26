@@ -183,7 +183,7 @@
   }
 
   function empty() { return {version:1,active:0,dark:false,sound:true,classes:[]}; }
-  const printDefaults = {style:'fresh',side:'student',portrait:false,numbers:true,roster:'side',
+  const printDefaults = {style:'fresh',side:'teacher',portrait:false,numbers:true,roster:'side',
     checks:0,title:'',date:true,groups:true,hide:true};
   function newClass(name) {
     return {name,students:[],current:null,history:[],saved:[],away:[],day:'',exclude:false,
