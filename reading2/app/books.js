@@ -1145,6 +1145,19 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "upside-down-thermometer",
+  "title": "The Upside-Down Thermometer",
+  "titleKo": "거꾸로 된 온도계: 섭씨 이야기",
+  "country": "Sweden",
+  "emoji": "🌡️",
+  "color": "#1F5A7A",
+  "cefr": "A1",
+  "words": 130,
+  "places": [
+   "Sweden"
+  ]
+ },
+ {
   "id": "venus-flytrap",
   "title": "The Plant That Eats Insects",
   "titleKo": "벌레를 먹는 식물, 파리지옥",
@@ -1886,6 +1899,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "one-geun-of-meat",
+  "title": "How Heavy Is One Geun?",
+  "titleKo": "한 근은 얼마나 무거울까? 한국의 옛 단위",
+  "country": "South Korea",
+  "emoji": "⚖️",
+  "color": "#7A4A1F",
+  "cefr": "A1",
+  "words": 132,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
   "id": "painted-beehives-of-slovenia",
   "title": "Painted Beehives of Slovenia",
   "titleKo": "슬로베니아의 그림 그린 벌통",
@@ -2545,6 +2571,20 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "why-is-it-86-degrees",
+  "title": "Why Is It 86 Degrees at the Beach?",
+  "titleKo": "해변이 86도라고? 화씨 이야기",
+  "country": "United States",
+  "emoji": "🏖️",
+  "color": "#8A3B1E",
+  "cefr": "A2",
+  "words": 167,
+  "places": [
+   "United States",
+   "Poland"
+  ]
+ },
+ {
   "id": "why-is-the-sky-blue-a2",
   "title": "Why Is the Sky Blue?",
   "titleKo": "하늘은 왜 파랄까요?",
@@ -2783,6 +2823,21 @@ window.BOOKS = [
   "words": 170,
   "places": [
    "Peru"
+  ]
+ },
+ {
+  "id": "measured-by-thumbs-and-feet",
+  "title": "Measured by Thumbs and Feet",
+  "titleKo": "엄지와 발로 재던 시절: 야드파운드법의 유래",
+  "country": "United Kingdom",
+  "emoji": "👣",
+  "color": "#5B4A8A",
+  "cefr": "A2",
+  "words": 166,
+  "places": [
+   "United Kingdom",
+   "Italy",
+   "United States"
   ]
  },
  {
@@ -3860,6 +3915,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "absolute-zero-kelvin",
+  "title": "Absolute Zero: The Coldest Number",
+  "titleKo": "절대 영도: 가장 차가운 온도와 절대 온도 이야기",
+  "country": "United Kingdom",
+  "emoji": "🥶",
+  "color": "#23406E",
+  "cefr": "B1",
+  "words": 247,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
   "id": "alexander-fleming-and-penicillin",
   "title": "Alexander Fleming and Penicillin",
   "titleKo": "알렉산더 플레밍과 페니실린",
@@ -4317,6 +4385,20 @@ window.BOOKS = [
   "words": 229,
   "places": [
    "Czechia"
+  ]
+ },
+ {
+  "id": "ruler-made-from-the-earth",
+  "title": "A Ruler Made from the Earth",
+  "titleKo": "지구로 만든 자: 미터법의 유래",
+  "country": "France",
+  "emoji": "📏",
+  "color": "#2F5D3A",
+  "cefr": "B1",
+  "words": 248,
+  "places": [
+   "France",
+   "Spain"
   ]
  },
  {
@@ -5620,6 +5702,19 @@ window.BOOKS = [
   "cefr": "B2",
   "words": 370,
   "places": []
+ },
+ {
+  "id": "spacecraft-lost-by-a-unit-mistake",
+  "title": "The Spacecraft Lost to a Unit Mistake",
+  "titleKo": "단위 실수로 잃어버린 우주선",
+  "country": "United States",
+  "emoji": "🛰️",
+  "color": "#7A2E2E",
+  "cefr": "B2",
+  "words": 383,
+  "places": [
+   "United States"
+  ]
  },
  {
   "id": "conquistadors",
