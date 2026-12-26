@@ -10800,5 +10800,590 @@ window.BOOKS = [
   "places": [
    "United States"
   ]
+ },
+ {
+  "id": "the-lark-and-her-young-ones",
+  "title": "The Lark and Her Young Ones",
+  "titleKo": "종달새와 새끼들",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🐦",
+  "color": "#536C39",
+  "cefr": "A0",
+  "lexile": "약 410L",
+  "words": 97,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "the-lions-share",
+  "title": "The Lion’s Share",
+  "titleKo": "사자의 몫",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🦁",
+  "color": "#88502C",
+  "cefr": "A0",
+  "lexile": "약 400L",
+  "words": 98,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "ariadne-and-the-thread",
+  "title": "Ariadne and the Thread",
+  "titleKo": "아리아드네의 실",
+  "author": "Greek Myth",
+  "authorKo": "그리스 로마 신화",
+  "country": "Greece",
+  "emoji": "🧶",
+  "color": "#814964",
+  "cefr": "A1",
+  "lexile": "약 470L",
+  "words": 175,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "park-hyeokgeose-founder-of-silla",
+  "title": "Park Hyeokgeose, Founder of Silla",
+  "titleKo": "신라의 시조 박혁거세",
+  "author": "Korean Myth",
+  "authorKo": "한국 신화",
+  "country": "South Korea",
+  "emoji": "🥚",
+  "color": "#605184",
+  "cefr": "A1",
+  "lexile": "약 500L",
+  "words": 176,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-daughter-in-law-who-passed-wind",
+  "title": "The Daughter-in-Law Who Passed Wind",
+  "titleKo": "방귀쟁이 며느리",
+  "author": "Korean Folktale",
+  "authorKo": "한국 전래동화",
+  "country": "South Korea",
+  "emoji": "🍐",
+  "color": "#74612D",
+  "cefr": "A1",
+  "lexile": "약 480L",
+  "words": 161,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-foolish-old-man-who-moved-the-mountains",
+  "title": "The Foolish Old Man Who Moved the Mountains",
+  "titleKo": "우공이산",
+  "author": "Chinese Folktale",
+  "authorKo": "중국 민담",
+  "country": "China",
+  "emoji": "⛰️",
+  "color": "#38645E",
+  "cefr": "A1",
+  "lexile": "약 500L",
+  "words": 176,
+  "places": [
+   "China"
+  ]
+ },
+ {
+  "id": "the-gordian-knot",
+  "title": "The Gordian Knot",
+  "titleKo": "고르디우스의 매듭",
+  "author": "Greek Legend",
+  "authorKo": "그리스 전설",
+  "country": "Turkey",
+  "emoji": "🪢",
+  "color": "#705336",
+  "cefr": "A1",
+  "lexile": "약 490L",
+  "words": 175,
+  "places": [
+   "Turkey",
+   "Greece"
+  ]
+ },
+ {
+  "id": "the-rabbits-judgment",
+  "title": "The Rabbit’s Judgment",
+  "titleKo": "토끼의 재판",
+  "author": "Korean Folktale",
+  "authorKo": "한국 전래동화",
+  "country": "South Korea",
+  "emoji": "🐇",
+  "color": "#356553",
+  "cefr": "A1",
+  "lexile": "약 450L",
+  "words": 159,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-wolf-and-the-seven-little-goats",
+  "title": "The Wolf and the Seven Little Goats",
+  "titleKo": "늑대와 일곱 마리 아기 염소",
+  "author": "Brothers Grimm",
+  "authorKo": "그림 형제",
+  "country": "Germany",
+  "emoji": "🐐",
+  "color": "#405D74",
+  "cefr": "A1",
+  "lexile": "약 480L",
+  "words": 165,
+  "places": [
+   "Germany"
+  ]
+ },
+ {
+  "id": "tom-thumb",
+  "title": "Tom Thumb",
+  "titleKo": "엄지 동자",
+  "author": "Brothers Grimm",
+  "authorKo": "그림 형제",
+  "country": "Germany",
+  "emoji": "👍",
+  "color": "#795039",
+  "cefr": "A1",
+  "lexile": "약 490L",
+  "words": 174,
+  "places": [
+   "Germany"
+  ]
+ },
+ {
+  "id": "why-cats-and-dogs-are-enemies",
+  "title": "Why Cats and Dogs Are Enemies",
+  "titleKo": "개와 고양이는 왜 원수가 되었을까",
+  "author": "Korean Folktale",
+  "authorKo": "한국 전래동화",
+  "country": "South Korea",
+  "emoji": "🐈",
+  "color": "#365F76",
+  "cefr": "A1",
+  "lexile": "약 480L",
+  "words": 178,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "admiral-yi-sun-sin",
+  "title": "Admiral Yi Sun-sin",
+  "titleKo": "이순신 장군",
+  "author": "History",
+  "authorKo": "한국 역사",
+  "country": "South Korea",
+  "emoji": "⚓",
+  "color": "#285570",
+  "cefr": "A2",
+  "lexile": "약 620L",
+  "words": 235,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "cupid-and-psyche",
+  "title": "Cupid and Psyche",
+  "titleKo": "큐피드와 프시케",
+  "author": "Apuleius",
+  "authorKo": "아풀레이우스",
+  "country": "Italy",
+  "emoji": "🏹",
+  "color": "#80465F",
+  "cefr": "A2",
+  "lexile": "약 615L",
+  "words": 241,
+  "places": [
+   "Italy",
+   "Greece"
+  ]
+ },
+ {
+  "id": "five-children-and-it",
+  "title": "Five Children and It",
+  "titleKo": "다섯 아이들과 모래 요정",
+  "author": "Edith Nesbit",
+  "authorKo": "이디스 네스빗",
+  "country": "United Kingdom",
+  "emoji": "🪽",
+  "color": "#765332",
+  "cefr": "A2",
+  "lexile": "약 590L",
+  "words": 215,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "gauche-the-cellist",
+  "title": "Gauche the Cellist",
+  "titleKo": "첼로 켜는 고슈",
+  "author": "Kenji Miyazawa",
+  "authorKo": "미야자와 겐지",
+  "country": "Japan",
+  "emoji": "🎻",
+  "color": "#694F79",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 242,
+  "places": [
+   "Japan"
+  ]
+ },
+ {
+  "id": "kashtanka",
+  "title": "Kashtanka",
+  "titleKo": "카시탄카",
+  "author": "Anton Chekhov",
+  "authorKo": "안톤 체호프",
+  "country": "Russia",
+  "emoji": "🐕",
+  "color": "#89492E",
+  "cefr": "A2",
+  "lexile": "약 570L",
+  "words": 207,
+  "places": [
+   "Russia"
+  ]
+ },
+ {
+  "id": "lian-po-and-lin-xiangru",
+  "title": "Lian Po and Lin Xiangru",
+  "titleKo": "염파와 인상여",
+  "author": "Sima Qian",
+  "authorKo": "사마천",
+  "country": "China",
+  "emoji": "🐅",
+  "color": "#306558",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 235,
+  "places": [
+   "China"
+  ]
+ },
+ {
+  "id": "peach-blossom-spring",
+  "title": "Peach Blossom Spring",
+  "titleKo": "도화원기",
+  "author": "Tao Yuanming",
+  "authorKo": "도연명",
+  "country": "China",
+  "emoji": "🌸",
+  "color": "#904F66",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 226,
+  "places": [
+   "China"
+  ]
+ },
+ {
+  "id": "queen-seondeok",
+  "title": "Queen Seondeok",
+  "titleKo": "선덕여왕",
+  "author": "History",
+  "authorKo": "한국 역사",
+  "country": "South Korea",
+  "emoji": "🔭",
+  "color": "#40527C",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 206,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "seodong-and-princess-seonhwa",
+  "title": "Seodong and Princess Seonhwa",
+  "titleKo": "서동과 선화공주",
+  "author": "Korean Folktale",
+  "authorKo": "한국 전래동화",
+  "country": "South Korea",
+  "emoji": "👑",
+  "color": "#775032",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 220,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "snow-white-and-rose-red",
+  "title": "Snow-White and Rose-Red",
+  "titleKo": "흰눈이와 빨간 장미",
+  "author": "Brothers Grimm",
+  "authorKo": "그림 형제",
+  "country": "Germany",
+  "emoji": "🐻",
+  "color": "#78415C",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 229,
+  "places": [
+   "Germany"
+  ]
+ },
+ {
+  "id": "the-boy-who-drew-cats",
+  "title": "The Boy Who Drew Cats",
+  "titleKo": "고양이를 그린 소년",
+  "author": "Lafcadio Hearn",
+  "authorKo": "라프카디오 헌",
+  "country": "Japan",
+  "emoji": "🐈",
+  "color": "#38566B",
+  "cefr": "A2",
+  "lexile": "약 580L",
+  "words": 235,
+  "places": [
+   "Japan"
+  ]
+ },
+ {
+  "id": "the-celebrated-jumping-frog-of-calaveras-county",
+  "title": "The Celebrated Jumping Frog of Calaveras County",
+  "titleKo": "캘러베러스 군의 유명한 뜀뛰기 개구리",
+  "author": "Mark Twain",
+  "authorKo": "마크 트웨인",
+  "country": "United States",
+  "emoji": "🐸",
+  "color": "#356447",
+  "cefr": "A2",
+  "lexile": "약 580L",
+  "words": 212,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "the-judgment-of-paris",
+  "title": "The Judgment of Paris",
+  "titleKo": "파리스의 심판",
+  "author": "Greek Myth",
+  "authorKo": "그리스 로마 신화",
+  "country": "Greece",
+  "emoji": "🍎",
+  "color": "#874634",
+  "cefr": "A2",
+  "lexile": "약 580L",
+  "words": 206,
+  "places": [
+   "Greece",
+   "Turkey"
+  ]
+ },
+ {
+  "id": "the-king-of-the-golden-river",
+  "title": "The King of the Golden River",
+  "titleKo": "황금강의 임금님",
+  "author": "John Ruskin",
+  "authorKo": "존 러스킨",
+  "country": "United Kingdom",
+  "emoji": "🏞️",
+  "color": "#30665B",
+  "cefr": "A2",
+  "lexile": "약 615L",
+  "words": 225,
+  "places": [
+   "United Kingdom",
+   "Austria"
+  ]
+ },
+ {
+  "id": "the-mandarin-oranges",
+  "title": "The Mandarin Oranges",
+  "titleKo": "귤",
+  "author": "Ryunosuke Akutagawa",
+  "authorKo": "아쿠타가와 류노스케",
+  "country": "Japan",
+  "emoji": "🍊",
+  "color": "#955027",
+  "cefr": "A2",
+  "lexile": "약 590L",
+  "words": 229,
+  "places": [
+   "Japan"
+  ]
+ },
+ {
+  "id": "the-star-child",
+  "title": "The Star-Child",
+  "titleKo": "별아이",
+  "author": "Oscar Wilde",
+  "authorKo": "오스카 와일드",
+  "country": "Ireland",
+  "emoji": "🌟",
+  "color": "#474D83",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 237,
+  "places": [
+   "Ireland",
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "the-story-of-the-yangban",
+  "title": "The Story of the Yangban",
+  "titleKo": "양반전",
+  "author": "Park Ji-won",
+  "authorKo": "박지원",
+  "country": "South Korea",
+  "emoji": "📜",
+  "color": "#426657",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 238,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-wild-swans",
+  "title": "The Wild Swans",
+  "titleKo": "백조 왕자",
+  "author": "Hans Christian Andersen",
+  "authorKo": "한스 크리스티안 안데르센",
+  "country": "Denmark",
+  "emoji": "🦢",
+  "color": "#38647A",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 217,
+  "places": [
+   "Denmark"
+  ]
+ },
+ {
+  "id": "beowulf",
+  "title": "Beowulf",
+  "titleKo": "베오울프",
+  "author": "Anonymous (Old English)",
+  "authorKo": "작자 미상 (고대 영어)",
+  "country": "Denmark",
+  "emoji": "⚔️",
+  "color": "#405873",
+  "cefr": "B1",
+  "lexile": "약 820L",
+  "words": 270,
+  "places": [
+   "Denmark",
+   "Sweden",
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "dr-heideggers-experiment",
+  "title": "Dr. Heidegger’s Experiment",
+  "titleKo": "하이데거 박사의 실험",
+  "author": "Nathaniel Hawthorne",
+  "authorKo": "너새니얼 호손",
+  "country": "United States",
+  "emoji": "🥀",
+  "color": "#804056",
+  "cefr": "B1",
+  "lexile": "약 830L",
+  "words": 273,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "silver-blaze",
+  "title": "Silver Blaze",
+  "titleKo": "실버 블레이즈",
+  "author": "Arthur Conan Doyle",
+  "authorKo": "아서 코넌 도일",
+  "country": "United Kingdom",
+  "emoji": "🐎",
+  "color": "#534877",
+  "cefr": "B1",
+  "lexile": "약 850L",
+  "words": 270,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "the-green-door",
+  "title": "The Green Door",
+  "titleKo": "초록색 문",
+  "author": "O. Henry",
+  "authorKo": "오 헨리",
+  "country": "United States",
+  "emoji": "🚪",
+  "color": "#226456",
+  "cefr": "B1",
+  "lexile": "약 810L",
+  "words": 292,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "the-lost-world",
+  "title": "The Lost World",
+  "titleKo": "잃어버린 세계",
+  "author": "Arthur Conan Doyle",
+  "authorKo": "아서 코넌 도일",
+  "country": "United Kingdom",
+  "emoji": "🦕",
+  "color": "#286052",
+  "cefr": "B1",
+  "lexile": "약 840L",
+  "words": 265,
+  "places": [
+   "United Kingdom",
+   "Brazil"
+  ]
+ },
+ {
+  "id": "the-tale-of-heo-saeng",
+  "title": "The Tale of Heo Saeng",
+  "titleKo": "허생전",
+  "author": "Park Ji-won",
+  "authorKo": "박지원",
+  "country": "South Korea",
+  "emoji": "🌾",
+  "color": "#466340",
+  "cefr": "B1",
+  "lexile": "약 865L",
+  "words": 301,
+  "places": [
+   "South Korea",
+   "Japan"
+  ]
+ },
+ {
+  "id": "up-from-slavery",
+  "title": "Up from Slavery",
+  "titleKo": "노예에서 자유로",
+  "author": "Booker T. Washington",
+  "authorKo": "부커 T. 워싱턴",
+  "country": "United States",
+  "emoji": "📚",
+  "color": "#77502F",
+  "cefr": "B1",
+  "lexile": "약 830L",
+  "words": 277,
+  "places": [
+   "United States"
+  ]
  }
 ];
