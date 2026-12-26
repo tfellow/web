@@ -6,6 +6,9 @@
 //   Supabase (tfellow-web)       : 독서 여권, MY Grammar, 단어숲·MY Cloze·AI 영작문(2026-11 Firestore 에서 이전), Quiz Queens(구글 시트, Supabase 로그인으로 확인)
 //   (Firebase cloze-a8e6c 는 2026-11 부터 옛 기록 보관용이라 Hub 가 연결하지 않아요)
 //   Firebase my-kahoot-smy (RTDB) : MY Kahoot, MY Class Plus, 보상 규칙·지급 기록
+import { LIST, numTile, noOf, appOf, quickRow, match, isFav, esc, svg } from "./apps.js?v=1";
+import { openThemes } from "./themes.js?v=1";
+
 const FB_VER = "10.12.2";
 const TEACHERS = ["tfellow@gmail.com", "tfellow@smy.ms.kr", "engwords@smy.ms.kr", "hist1026@gmail.com"];
 const SCHOOL = "@smy.ms.kr";
@@ -109,7 +112,6 @@ const DEFAULT_RULES = [
 const DEMO_ENABLED = false;
 const DEMO = DEMO_ENABLED && new URLSearchParams(location.search).has("demo");
 const $ = s => document.querySelector(s);
-const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const low = s => String(s || "").toLowerCase().trim();
 const isTeacher = e => TEACHERS.includes(low(e));
 const toList = v => Array.isArray(v) ? v.filter(Boolean) : (v && typeof v === "object" ? Object.values(v).filter(Boolean) : []);
@@ -172,10 +174,13 @@ const state = {
   snap: {},               // app → Map(email → 누적 값)
   gCache: new Map(),      // 문법 기간 통계 (서버 계산): "from-to" → Map(email → {...})
   f: { grade: "", cls: "", period: "week", from: "", to: "", q: "" },
-  tab: "class",
+  tab: "home",
   sort: { key: "no", dir: 1 },
   hidden: new Set(load("hub.hidden", [])),
-  idleDays: 7,
+  idleDays: load("hub.idleDays", 7),
+  onlyActive: load("hub.onlyActive", true),   // 표에 기록이 있는 앱만
+  stuMode: load("hub.stuMode", "simple"),     // 학생별: simple | full
+  classes: [], list: [], popOpen: false, openRule: "", booting: false, loadedAt: 0,
   hub: { rules: {}, granted: {}, log: {}, hidden: {} }, hubLoaded: false,
   c123Map: new Map(),     // email → {ck, cid, sid, cname}
   pub: { st: "", at: 0, msg: "" },
@@ -683,7 +688,7 @@ async function sbLoad() {
     });
   } catch (e) { warn("Quiz Queens", e); }
 
-  S.st = "ok"; renderConn(); await ensureGrammar(); render(); maybePublish();
+  S.st = "ok"; state.loadedAt = Date.now(); renderConn(); render(); await ensureGrammar(); render(); maybePublish();
 }
 async function ensureGrammar(range = periodRange()) {
   if (DEMO || state.src.sb.st !== "ok") return null;
@@ -800,7 +805,7 @@ async function fkLoad(f) {
   try { await readC123(); } catch (e) { warn("MY Class", e); }
   try { await loadHub(); } catch (e) { warn("보상 설정", e); }
 
-  S.st = "ok"; renderConn(); render(); maybePublish();
+  S.st = "ok"; state.loadedAt = Date.now(); renderConn(); render(); maybePublish();
 }
 async function readC123() {
   if (DEMO) return;
@@ -864,13 +869,13 @@ function isReal(p, M) {
 }
 // 테스트 계정 숨기기/다시 보이기 (보상 설정과 같은 곳에 저장)
 async function setHidden(email, hide) {
-  if (!DEMO && state.src.fk.st !== "ok") return toast("숨기기는 Firebase (Kahoot)를 연결해야 저장돼요.");
+  if (!DEMO && state.src.fk.st !== "ok") return toast("숨기기는 MY Class와 보상을 연결해야 저장돼요.");
   const k = ekey(email);
   state.hub.hidden ||= {};
   if (hide) state.hub.hidden[k] = email; else delete state.hub.hidden[k];
   if (!DEMO) { try { await RT.D.set(RT.D.ref(RT.db, `${HUB_PATH}/hidden/${k}`), hide ? email : null); } catch (e) { return toast("저장 실패: " + e.message); } }
   toast(hide ? "숨겼어요. 표·보상·학생 페이지에서 빠져요." : "다시 보이게 했어요.");
-  $("#modal").classList.add("hidden"); render(); maybePublish(true);
+  if (!$("#sheet").classList.contains("hidden")) history.back(); render(); maybePublish(true);
 }
 function visiblePeople(M) {
   const f = state.f, q = low(f.q);
@@ -1377,164 +1382,264 @@ async function publishSummaries() {
 function renderPub() {
   const el = document.getElementById("pubBox"); if (!el) return;
   const s = state.pub;
-  const chip = { ok: `<span class="chip ok">✅ 올림</span>`, load: `<span class="chip load">⏳ 올리는 중</span>`, err: `<span class="chip err">⚠️ 오류</span>` }[s.st] || `<span class="chip off">대기</span>`;
-  el.innerHTML = `<div class="src-h"><b>📤 학생 페이지</b>${chip}</div>
-    <div class="apps">학생이 <a href="../me/" target="_blank">MY English Journey</a>에서 자기 기록을 봐요. 두 저장소(Supabase, Kahoot)가 모두 연결되면 자동으로 올려요.</div>
-    ${s.msg ? `<div class="${s.st === "err" ? "err-msg" : "small muted"}">${esc(s.msg)}${s.at && s.st === "ok" ? " · " + fmtWhen(s.at) : ""}</div>` : ""}
-    <div><button class="btn sm navy" id="btnPub" ${["sb", "fk"].some(id => state.src[id].st !== "ok") ? "disabled" : ""}>지금 올리기</button></div>`;
+  const chip = { ok: `<span class="chip ok">올림</span>`, load: `<span class="chip load">올리는 중</span>`, err: `<span class="chip err">오류</span>` }[s.st] || `<span class="chip off">대기</span>`;
+  el.innerHTML = `<div class="src-h"><b>학생 페이지</b><small>MY English Journey</small>${chip}</div>
+    <p>학생이 <a href="../me/" target="_blank" rel="noopener">MY English Journey</a>에서 자기 기록을 봐요. 두 저장소가 모두 연결되면 저절로 올려요.</p>
+    ${s.msg ? `<p class="${s.st === "err" ? "err-msg" : ""}">${esc(s.msg)}${s.at && s.st === "ok" ? " · " + fmtWhen(s.at) : ""}</p>` : ""}
+    <div class="src-a"><button type="button" class="btn sm" id="btnPub" ${["sb", "fk"].some(id => state.src[id].st !== "ok") ? "disabled" : ""}>지금 올리기</button></div>`;
   const b = document.getElementById("btnPub"); if (b) b.onclick = () => maybePublish(true);
 }
 
 // ======================================================================
 //  화면
 // ======================================================================
+const TABS = ["home", "apps", "class", "students", "idle", "feed", "reward"];
+const WD = ["일", "월", "화", "수", "목", "금", "토"];
+const dayText = d => { const x = new Date(kstart(d) + KST); return `${x.getUTCMonth() + 1}월 ${x.getUTCDate()}일 ${WD[x.getUTCDay()]}요일`; };
+const clock = ms => new Date(ms + KST).toISOString().slice(11, 16);
+const tagOf = p => p.grade && p.cls ? `${p.grade}-${p.cls}-${p.no ?? "?"}` : "";
+const clsName = (g, c) => `${g}학년 ${c}반`;
+APPS.forEach(a => { a.no = a.id === "myarcade" || a.id === "wordrush" ? "" : noOf(a.url); });
+const tile = a => numTile(a);
+// 번호 타일이 앱을 알려 주니, 값 앞에 붙은 앱 그림글자는 빼요 (⭐ 으쓱은 그대로)
+const plain = (id, html) => id === "c123" ? html : String(html).split(APP[id].icon + " ").join("").split(APP[id].icon).join("");
+const busy = () => state.booting || Object.values(state.src).some(s => s.st === "load");
+
+// ---------- 저장소 연결 ----------
 function renderConn() {
   const box = $("#conn");
-  if (DEMO) { box.innerHTML = `<div class="demo-banner">🧪 체험 모드예요. 가상의 학생 기록으로 화면을 보여 줘요. 보상 지급도 이 화면 안에서만 해 볼 수 있어요. 실제 기록은 <a href="./">이 주소</a>에서 선생님 계정으로 연결하면 보여요.</div>`; return; }
+  const list = Object.keys(SOURCES).map(id => state.src[id]);
+  const bad = list.some(s => s.st === "err" || s.warn?.length), off = list.some(s => s.st === "off"), ing = !DEMO && busy();
+  const ok = DEMO || list.every(s => s.st === "ok");
+  $("#connNow").textContent = DEMO ? "체험 모드" : ing ? "불러오는 중" : off ? "연결하기" : bad ? "확인 필요" : state.loadedAt ? clock(state.loadedAt) + " 기준" : "연결됨";
+  const btn = $("#btnConnect");
+  btn.dataset.st = ing ? "load" : off || bad ? "warn" : "ok";
+  btn.title = "저장소 연결 상태";
+  const need = !DEMO && !ing && list.some(s => s.st === "off" || s.st === "err");
+  const open = state.connOpen ?? need;
+  btn.setAttribute("aria-expanded", open);
+  box.classList.toggle("hidden", !open);
+  document.body.classList.toggle("is-busy", ing);
+  if (!open && ok) { box.innerHTML = `<div id="pubBox"></div>`; return; }
+  if (DEMO) { box.innerHTML = `<div class="src"><b>체험 모드</b><p>가상의 학생 기록으로 화면을 보여 줘요. 보상 지급도 이 화면 안에서만 해 볼 수 있어요.</p></div>`; return; }
+  if (box.querySelector("#gsi-sb iframe") && state.src.sb.st === "off" && box.dataset.sb === "off" && box.dataset.fk === state.src.fk.st) return; // 구글 단추를 다시 그리지 않아요
+  box.dataset.sb = state.src.sb.st; box.dataset.fk = state.src.fk.st;
   box.innerHTML = Object.entries(SOURCES).map(([id, d]) => {
     const S = state.src[id];
-    const chip = { ok: `<span class="chip ok">✅ 연결됨</span>`, load: `<span class="chip load">⏳ 불러오는 중</span>`, err: `<span class="chip err">⚠️ 오류</span>`, off: `<span class="chip off">연결 안 됨</span>` }[S.st];
+    const chip = { ok: `<span class="chip ok">연결됨</span>`, load: `<span class="chip load">불러오는 중</span>`, err: `<span class="chip err">오류</span>`, off: `<span class="chip off">연결 안 됨</span>` }[S.st];
     let act = "";
-    if (S.st === "off" || S.st === "err") act = id === "sb" ? `<div id="gsi-sb" class="gsi-slot"></div><button class="btn sm navy" data-conn="sb">Google로 연결</button>`
-      : `<button class="btn sm navy" data-conn="${id}">Google로 연결</button>`;
-    if (S.st === "ok") act = `<span class="small muted">${esc(S.email || "")}</span> <button class="btn sm" data-out="${id}">로그아웃</button>`;
-    return `<div class="card src"><div class="src-h"><b>${d.name}</b>${chip}</div><div class="apps">${d.desc}${id === "sb" && S.roster ? ` · 명단 ${S.roster}명` : ""}</div>
-      ${S.err ? `<div class="err-msg">${esc(S.err)}</div>` : ""}
-      ${(S.warn || []).map(w => `<div class="err-msg">일부 못 읽음 · ${esc(w)}</div>`).join("")}
-      <div>${act}</div></div>`;
-  }).join("") + `<div class="card src" id="pubBox"></div>`;
+    if (S.st === "off" || S.st === "err") act = id === "sb" ? `<div id="gsi-sb" class="gsi-slot"></div><button type="button" class="btn main" data-conn="sb">Google로 연결</button>` : `<button type="button" class="btn main" data-conn="${id}">Google로 연결</button>`;
+    if (S.st === "ok") act = `<span class="muted">${esc(S.email || "")}</span> <button type="button" class="btn sm" data-out="${id}">로그아웃</button>`;
+    return `<div class="src"><div class="src-h"><b>${id === "sb" ? "학습 앱 기록" : "MY Class와 보상"}</b><small>${d.name}</small>${chip}</div>
+      ${S.st === "ok" ? "" : `<p>${id === "sb" ? "독서 여권, 단어숲, 문법, 매일 공부 등 대부분의 앱 기록이 여기에 있어요." : "으쓱 기록과 보상 규칙, 옛 Kahoot 기록이 여기에 있어요."}</p>`}
+      ${id === "sb" && S.roster ? `<p>학생 명단 ${S.roster}명</p>` : ""}
+      ${S.err ? `<p class="err-msg">${esc(S.err)}</p>` : ""}${(S.warn || []).map(w => `<p class="err-msg">일부를 못 읽었어요 · ${esc(w)}</p>`).join("")}
+      <div class="src-a">${act}</div></div>`;
+  }).join("") + `<div class="src" id="pubBox"></div>`;
   renderPub();
   box.querySelectorAll("[data-conn]").forEach(b => b.onclick = () => {
     const id = b.dataset.conn;
-    if (id === "sb") { b.remove(); showGsi(); toast("위의 Google 버튼을 눌러 선생님 계정으로 로그인하세요."); }
+    if (id === "sb") { b.remove(); showGsi(); toast("Google 단추를 눌러 선생님 계정으로 로그인하세요."); }
     else fbStart(id, true, "");
   });
   box.querySelectorAll("[data-out]").forEach(b => b.onclick = async () => {
     const id = b.dataset.out;
-    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "listen", "story", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "board", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "daily", "today", "mtf", "puzzle"]); renderConn(); render(); }
+    if (id === "sb") { await sbClient().auth.signOut(); state.src.sb = { st: "off" }; clearApps(APPS.filter(a => a.src === "sb").map(a => a.id)); renderConn(); render(); }
     else fbSignOut(id);
   });
 }
 
+// ---------- 반 · 기간 고르기 ----------
+const SEG = [["today", "오늘"], ["week", "이번 주"], ["month", "이번 달"], ["all", "전체"]], MORE = [["7d", "최근 7일"], ["30d", "최근 30일"], ["custom", "날짜 고르기"]];
 function renderFilters(M) {
-  const real = [...state.people.values()].filter(p => isReal(p, M));
-  const grades = [...new Set(real.map(p => p.grade).filter(Boolean))].sort();
-  const g = $("#fGrade"), c = $("#fClass");
-  g.innerHTML = `<option value="">전체</option>` + grades.map(x => `<option value="${x}" ${state.f.grade == x ? "selected" : ""}>${x}학년</option>`).join("");
-  const classes = [...new Set(real.filter(p => !state.f.grade || p.grade === +state.f.grade).map(p => p.cls).filter(Boolean))].sort((a, b) => a - b);
-  if (state.f.cls && !classes.includes(+state.f.cls)) state.f.cls = "";
-  c.innerHTML = `<option value="">전체</option>` + classes.map(x => `<option value="${x}" ${state.f.cls == x ? "selected" : ""}>${x}반</option>`).join("");
-  $("#appToggles").innerHTML = APPS.map(a => `<label><input type="checkbox" data-app="${a.id}" ${state.hidden.has(a.id) ? "" : "checked"}> ${a.icon} ${a.name}</label>`).join("");
-  $("#appToggles").querySelectorAll("input").forEach(i => i.onchange = () => {
-    i.checked ? state.hidden.delete(i.dataset.app) : state.hidden.add(i.dataset.app);
-    save("hub.hidden", [...state.hidden]); render();
-  });
+  const real = [...state.people.values()].filter(p => isReal(p, M)), f = state.f;
+  const cl = new Map();
+  real.forEach(p => { if (p.grade && p.cls) (cl.get(p.grade) || cl.set(p.grade, new Set()).get(p.grade)).add(p.cls); });
+  if (f.cls && !cl.get(+f.grade)?.has(+f.cls)) f.cls = "";
+  state.classes = [...cl.entries()].sort((a, b) => a[0] - b[0]).map(([g, s]) => [g, [...s].sort((a, b) => a - b)]);
+  const b = (g, c, t) => { const on = String(f.grade) === String(g) && String(f.cls) === String(c); return `<button type="button" data-g="${g}" data-c="${c}" class="${on ? "on" : ""}" aria-pressed="${on}">${t}</button>`; };
+  $("#whoStrip").innerHTML = state.classes.length ? b("", "", "전체") + state.classes.map(([g, s]) => `<span class="who-g">${b(g, "", g + "학년")}${s.map(c => b(g, c, c + "반")).join("")}</span>`).join("") : "";
+  $("#periodSeg").innerHTML = SEG.map(([v, t]) => `<button type="button" data-p="${v}" class="${f.period === v ? "on" : ""}" aria-pressed="${f.period === v}">${t}</button>`).join("");
+  const more = MORE.some(([v]) => v === f.period);
+  $("#fPeriod").innerHTML = `<option value="">다른 기간</option>` + MORE.map(([v, t]) => `<option value="${v}" ${f.period === v ? "selected" : ""}>${t}</option>`).join("");
+  $("#fPeriod").classList.toggle("on", more);
+  $("#customRange").classList.toggle("hidden", f.period !== "custom");
+  $(".when").classList.toggle("hidden", ["idle", "reward"].includes(state.tab));   // 이 두 화면은 기간과 상관없어요
+  $("#fFrom").value = f.from; $("#fTo").value = f.to;
 }
+async function setPeriod(p, from, to) {
+  state.f.period = p; if (from !== undefined) { state.f.from = from; state.f.to = to; }
+  render(); await ensureGrammar(); render();
+}
+const whoLabel = () => state.f.cls ? clsName(state.f.grade, state.f.cls) : state.f.grade ? state.f.grade + "학년" : "";
 
+// ---------- 하루하루의 활동 (그래프와 달력에 써요) ----------
+const today0 = () => kstart(kday(Date.now()));
+function daily(people, days) { // {per: email → [날짜별 활동 수], sum: 날짜별 활동 학생 수, first: 첫날(ms)}
+  const first = today0() - (days - 1) * DAY, per = new Map(people.map(p => [p.email, null])), show = new Set(shownApps().map(a => a.id));
+  const sum = Array(days).fill(0), n = Array(days).fill(0);
+  for (const e of state.events) {
+    if (e.t < first || !per.has(e.e) || !show.has(e.a)) continue;
+    const i = Math.floor((e.t - first) / DAY); if (i >= days) continue;
+    let a = per.get(e.e); if (!a) per.set(e.e, a = Array(days).fill(0));
+    if (!a[i]++) sum[i]++; n[i]++;
+  }
+  return { per, sum, n, first };
+}
+const lvl = n => !n ? 0 : n < 3 ? 1 : n < 8 ? 2 : 3;
+const dots = a => `<span class="dots" role="img" aria-label="최근 ${a.length}일 가운데 ${a.filter(Boolean).length}일 활동">${a.map(n => `<i class="l${lvl(n)}"></i>`).join("")}</span>`;
+
+// ---------- 그리기 ----------
 function render() {
   matchC123();
   const M = aggregate();
   renderFilters(M);
-  const people = visiblePeople(M);
-  const apps = shownApps().filter(a => loadedApps().includes(a));
-  renderKpis(people, M, apps);
+  const people = visiblePeople(M), apps = shownApps().filter(a => loadedApps().includes(a));
   const pend = state.hubLoaded || DEMO ? pendingList(aggregate([0, Infinity])) : [];
-  document.querySelectorAll("#tabs button").forEach(b => {
-    b.classList.toggle("on", b.dataset.tab === state.tab);
-    if (b.dataset.tab === "reward") b.innerHTML = `🎁 보상${pend.length ? ` <span class="badge">${pend.length}</span>` : ""}`;
-  });
-  const v = $("#view");
-  if (state.tab === "reward") { v.innerHTML = viewReward(pend, M); bindView(); bindReward(pend); return; }
-  if (!state.people.size) {
-    v.innerHTML = `<div class="card empty">${DEMO ? "체험 자료를 만드는 중…" : "위에서 저장소를 하나 이상 연결하면 학생 기록이 여기에 모여요.<br><span class='small'>(같은 주소의 독서 여권·단어숲·Cloze에 이미 로그인했다면 자동으로 연결돼요.)</span>"}</div>`;
-    return;
-  }
-  if (state.tab === "class") v.innerHTML = viewClass(people, M, apps);
-  else if (state.tab === "students") v.innerHTML = viewStudents(people, M, apps);
-  else if (state.tab === "idle") v.innerHTML = viewIdle(people, M);
-  else v.innerHTML = viewFeed(people);
-  bindView();
+  const bd = $("#rewardBadge"); bd.textContent = pend.length > 99 ? "99+" : pend.length; bd.classList.toggle("hidden", !pend.length);
+  document.querySelectorAll("#tabs button").forEach(b => { const on = b.dataset.tab === state.tab; b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); });
+  const isApps = state.tab === "apps", v = $("#view");
+  $("#apps").classList.toggle("hidden", !isApps); v.classList.toggle("hidden", isApps);
+  $("#filters").classList.toggle("hidden", isApps || !state.classes.length);
+  state.list = [];
+  if (isApps) return;
+  const keep = document.activeElement?.id === "fQ" ? document.activeElement.selectionStart : null;
+  if (state.tab === "home") v.innerHTML = viewHome(people, M, apps, pend);
+  else if (state.tab === "reward") { v.innerHTML = viewReward(pend, M); bindReward(pend); }
+  else if (!state.people.size) v.innerHTML = busy() ? `<div class="wait"><span></span>학생 기록을 불러오고 있어요.</div>` : `<div class="empty">위쪽 <b>연결하기</b>를 눌러 선생님 계정으로 연결하면 학생 기록이 여기에 모여요.</div>`;
+  else v.innerHTML = { class: viewClass, students: viewStudents, idle: viewIdle, feed: viewFeed }[state.tab](people, M, apps);
+  if (keep !== null) { const q = $("#fQ"); if (q) { q.focus(); q.setSelectionRange(keep, keep); } }
 }
+const pageHead = (title, note, tools = "") => `<div class="page-head"><div><h2>${title}</h2>${note ? `<p>${note}</p>` : ""}</div><div class="page-tools">${tools}</div></div>`;
+const findBox = () => `<label class="find"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="fQ" type="search" value="${esc(state.f.q)}" placeholder="이름 · 닉네임" autocomplete="off" aria-label="학생 찾기"></label>`;
+const csvBtn = () => `<button type="button" class="btn" data-act="csv">${svg("down")}엑셀(CSV)</button>`;
+const forWho = () => [whoLabel(), periodLabel()].filter(Boolean).join(" · ");
 
-function renderKpis(people, M, apps) {
+// ---------- 홈 ----------
+function viewHome(people, M, apps, pend) {
   const act = people.filter(p => apps.some(a => isActive(M.get(p.email), a.id)));
-  let total = 0; const per = {};
-  for (const p of people) { const x = M.get(p.email); if (!x) continue; for (const a of apps) { const s = x.apps[a.id]; const n = a.id === "grammar" ? (s?.attempts || 0) : (s?.n || 0); total += n; if (isActive(x, a.id)) per[a.id] = (per[a.id] || 0) + 1; } }
-  const top = Object.entries(per).sort((a, b) => b[1] - a[1])[0];
-  const idleN = people.filter(p => { const l = M.get(p.email)?.last || 0; return Date.now() - l > state.idleDays * DAY; }).length;
-  $("#kpis").innerHTML = [
-    ["학생", people.length + "명", state.f.grade ? `${state.f.grade}학년${state.f.cls ? " " + state.f.cls + "반" : ""}` : "명단 + 기록 있는 학생"],
-    [periodLabel() + " 활동 학생", act.length + "명", people.length ? pct(act.length, people.length) + "%" : ""],
-    [periodLabel() + " 활동 수", total.toLocaleString(), "퀴즈·테스트·제출 (문법은 문제 수)"],
-    ["가장 많이 쓴 앱", top ? APP[top[0]].icon + " " + APP[top[0]].name : "—", top ? top[1] + "명 활동" : ""],
-    [`${state.idleDays}일 넘게 쉼`, idleN + "명", "모든 앱 기준"],
-  ].map(([k, v, s]) => `<div class="card kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
+  const per = new Map(); let total = 0;
+  for (const p of people) { const x = M.get(p.email); if (!x) continue; for (const a of apps) { const s = x.apps[a.id]; total += a.id === "grammar" ? (s?.attempts || 0) : (s?.n || 0); if (isActive(x, a.id)) per.set(a.id, (per.get(a.id) || 0) + 1); } }
+  const idleN = people.filter(p => Date.now() - (M.get(p.email)?.last || 0) > state.idleDays * DAY).length;
+  const has = people.length > 0, day = dayText(kday(Date.now())), when = state.f.period === "all" ? "지금까지" : periodLabel();
+  const hero = `<section class="hero"><div class="hero-t"><p>${day}</p>
+      <h2>${has ? (act.length ? `${when} ${act.length}명이<br>공부했어요` : `${when}에는<br>아직 활동이 없어요`) : busy() ? "학생 기록을<br>불러오고 있어요" : "선생님 계정을<br>연결해 주세요"}</h2>
+      ${has ? `<dl><div><dt>${whoLabel() || "모든 학생"}</dt><dd>${people.length}명</dd></div><div><dt>참여율</dt><dd>${pct(act.length, people.length)}%</dd></div><div><dt>활동</dt><dd>${total.toLocaleString()}건</dd></div></dl>` : ""}</div></section>`;
+  if (!has) return hero + quickRow();
+
+  // 챙길 일
+  const waits = {}; for (const e of state.events) if (e.st === "wait" && state.people.has(e.e)) waits[e.a] = (waits[e.a] || 0) + 1;
+  const todo = [
+    ...Object.entries(waits).map(([id, n]) => { const a = appOf(APP[id].url); return `<li><a href="${esc(a?.teacher || APP[id].url)}" target="_blank" rel="noopener"><b>${n}</b><span>확인을 기다리는 작품<small>${esc(a?.name || APP[id].name)}에서 확인해요</small></span>${svg("next")}</a></li>`; }),
+    pend.length ? `<li><button type="button" data-tab="reward"><b>${pend.length}</b><span>으쓱 지급을 기다려요<small>${new Set(pend.map(x => x.p.email)).size}명이 보상 기준을 채웠어요</small></span>${svg("next")}</button></li>` : "",
+    idleN ? `<li><button type="button" data-tab="idle"><b>${idleN}</b><span>${state.idleDays}일 넘게 쉬고 있어요<small>${whoLabel() || "모든 학생"} 가운데</small></span>${svg("next")}</button></li>` : "",
+  ].filter(Boolean);
+
+  // 최근 14일
+  const d = daily(people, 14), max = Math.max(4, ...d.sum), top = d.sum.indexOf(Math.max(...d.sum));
+  const cols = d.sum.map((n, i) => {
+    const k = kday(d.first + i * DAY), x = new Date(d.first + i * DAY + KST), w = x.getUTCDay(), last = i === 13;
+    return `<button type="button" class="col${w === 0 || w === 6 ? " we" : ""}${last ? " now" : ""}" data-day="${k}" data-tip="${dayText(k)}|${n}명 활동 · ${d.n[i].toLocaleString()}건" aria-label="${dayText(k)} ${n}명 활동">
+      <span class="col-v">${i === top || last ? n : ""}</span><i style="--v:${(n / max).toFixed(3)}"></i><small>${x.getUTCDate()}<em>${WD[w]}</em></small></button>`;
+  }).join("");
+
+  const rows = classRows(people, M, apps).filter(r => r.k !== "기타").map(r => `<li><button type="button" data-cls="${r.k}" data-tip="${r.label}|${r.n}명 가운데 ${r.any}명 활동"><span>${r.label}</span><span class="track"><i style="width:${pct(r.any, r.n)}%"></i></span><b>${pct(r.any, r.n)}%</b></button></li>`).join("");
+  const use = [...per].filter(([id]) => id !== "c123").sort((a, b) => b[1] - a[1]).slice(0, 8), um = use[0]?.[1] || 1;
+  const tops = use.map(([id, n]) => `<li><button type="button" data-app="${id}" data-tip="${esc(APP[id].name)}|${n}명 활동">${tile(APP[id])}<span>${esc(APP[id].name)}</span><span class="track"><i style="width:${n / um * 100}%"></i></span><b>${n}명</b></button></li>`).join("");
+  const who = new Set(people.map(p => p.email)), vis = new Set(shownApps().map(a => a.id));
+  const news = state.events.filter(e => who.has(e.e) && vis.has(e.a)).sort((a, b) => b.t - a.t).slice(0, 7);
+  return `${hero}${quickRow()}
+  <div class="grid">
+    <section class="card g7"><h3>최근 14일 활동 학생</h3><p class="note">막대를 누르면 그날의 기록을 볼 수 있어요.</p><div class="cols" style="--max:${max}">${cols}</div></section>
+    <section class="card g5"><h3>챙길 일</h3>${todo.length ? `<ul class="todo">${todo.join("")}</ul>` : `<p class="empty">지금 챙길 일이 없어요.</p>`}</section>
+    <section class="card g4"><h3>반별 참여율 <small>${periodLabel()}</small></h3><ul class="rank">${rows}</ul></section>
+    <section class="card g4"><h3>많이 쓴 앱 <small>${periodLabel()}</small></h3>${tops ? `<ul class="rank app-rank">${tops}</ul>` : `<p class="empty">이 기간에는 기록이 없어요.</p>`}</section>
+    <section class="card g4"><h3>방금 올라온 기록 <button type="button" class="lnk" data-tab="feed">모두 보기</button></h3>${news.length ? `<ul class="feed mini">${news.map(e => evLine(e, true, true)).join("")}</ul>` : `<p class="empty">아직 기록이 없어요.</p>`}</section>
+  </div>`;
 }
 
-function viewClass(people, M, apps) {
+// ---------- 표에 보여 줄 앱 ----------
+function tableApps(people, M, apps) {
+  const n = new Map(apps.map(a => [a.id, people.filter(p => isActive(M.get(p.email), a.id)).length]));
+  const sum = a => a.cumulative && people.some(p => state.snap[a.id].has(p.email));
+  return apps.filter(a => !state.onlyActive || n.get(a.id) || sum(a)).sort((a, b) => (a.id === "c123") - (b.id === "c123") || n.get(b.id) - n.get(a.id) || (+a.no || 999) - (+b.no || 999));
+}
+function appPop(list) {
+  const all = APPS.slice().sort((a, b) => (+a.no || 999) - (+b.no || 999));
+  return `<details class="pop" id="appPop" ${state.popOpen ? "open" : ""}><summary class="btn">${svg("cols")}보여 줄 앱 <b>${list.length}</b></summary><div class="pop-b">
+    <label class="sw"><input type="checkbox" id="onlyActive" ${state.onlyActive ? "checked" : ""}><span></span>기록이 있는 앱만 보기</label>
+    <div class="pop-a"><button type="button" class="lnk" data-allapps="1">모두 고르기</button><button type="button" class="lnk" data-allapps="0">모두 빼기</button></div>
+    <div class="pop-l">${all.map(a => `<label><input type="checkbox" data-app-on="${a.id}" ${state.hidden.has(a.id) ? "" : "checked"}>${tile(a)}<span>${esc(a.name)}</span></label>`).join("")}</div></div></details>`;
+}
+const th = a => `<span class="th-app">${tile(a)}<span>${esc(a.name)}</span></span>`;
+
+// ---------- 반별 ----------
+function classRows(people, M, apps) {
   const groups = new Map();
   for (const p of people) { const k = p.grade && p.cls ? `${p.grade}-${p.cls}` : "기타"; (groups.get(k) || groups.set(k, []).get(k)).push(p); }
-  const keys = [...groups.keys()].sort((a, b) => a === "기타" ? 1 : b === "기타" ? -1 : a.localeCompare(b, undefined, { numeric: true }));
-  const rows = keys.map(k => {
-    const list = groups.get(k), n = list.length;
-    const anyAct = list.filter(p => apps.some(a => isActive(M.get(p.email), a.id))).length;
-    const cells = apps.map(a => {
-      const c = list.filter(p => isActive(M.get(p.email), a.id)).length;
-      if (a.id === "c123") { const t = list.reduce((s, p) => s + (state.snap.c123.get(p.email)?.e || 0), 0); return `<td class="c"><span class="m">⭐${t}</span><span class="sub">1인 ${n ? (t / n).toFixed(1) : 0}</span></td>`; }
-      return `<td class="c"><div class="pc"><div class="bar"><i style="width:${pct(c, n) || 0}%"></i></div><span>${c}/${n}</span></div></td>`;
-    }).join("");
-    const label = k === "기타" ? "학년·반 미확인" : `${k.split("-")[0]}학년 ${k.split("-")[1]}반`;
-    return `<tr class="clickable" data-cls="${k}"><td class="name sticky-col">${label}</td><td class="num">${n}</td>
-      <td class="c"><div class="pc"><div class="bar gold"><i style="width:${pct(anyAct, n) || 0}%"></i></div><span>${anyAct}/${n}</span></div></td>${cells}</tr>`;
+  return [...groups.keys()].sort((a, b) => a === "기타" ? 1 : b === "기타" ? -1 : a.localeCompare(b, undefined, { numeric: true })).map(k => {
+    const list = groups.get(k);
+    return { k, list, n: list.length, label: k === "기타" ? "학년·반 미확인" : clsName(...k.split("-")), any: list.filter(p => apps.some(a => isActive(M.get(p.email), a.id))).length };
+  });
+}
+function viewClass(people, M, all) {
+  const apps = tableApps(people, M, all), rows = classRows(people, M, all);
+  const cells = (list, n) => apps.map(a => {
+    if (a.id === "c123") { const t = list.reduce((s, p) => s + (state.snap.c123.get(p.email)?.e || 0), 0); return `<td class="heat"><b>⭐${t.toLocaleString()}</b><small>1인 ${n ? (t / n).toFixed(1) : 0}</small></td>`; }
+    const c = list.filter(p => isActive(M.get(p.email), a.id)).length, q = pct(c, n) || 0;
+    return `<td class="heat ${q > 52 ? "hi" : ""} ${c ? "" : "zero"}" style="--h:${q}" data-tip="${esc(a.name)}|${n}명 가운데 ${c}명 (${q}%)">${c ? `<b>${q}%</b><small>${c}명</small>` : "·"}</td>`;
   }).join("");
-  return `<div class="card panel"><h2>반별 요약 · ${periodLabel()}</h2>
-    <p class="note">막대는 ${periodLabel()}에 그 앱을 쓴 학생 비율이에요. 반을 누르면 그 반 학생 표로 가요. MY Class은 누적 으쓱 합계예요.</p>
-    <div class="tbl-wrap"><table><thead><tr><th class="sticky-col">반</th><th>인원</th><th>한 앱 이상</th>${apps.map(a => `<th>${a.icon} ${a.name}</th>`).join("")}</tr></thead>
-    <tbody>${rows}</tbody></table></div></div>`;
+  const line = (r, cls = "") => `<tr class="${cls}" ${cls || r.k === "기타" ? "" : `data-cls="${r.k}" tabindex="0" role="button" aria-label="${r.label} 학생 보기"`}><th scope="row" class="stick">${r.label}<small>${r.n}명</small></th>
+    <td class="any"><span class="track"><i style="width:${pct(r.any, r.n) || 0}%"></i></span><b>${pct(r.any, r.n) || 0}%</b></td>${cells(r.list, r.n)}</tr>`;
+  const sum = rows.length > 1 ? line({ k: "", label: whoLabel() || "전체", list: people, n: people.length, any: rows.reduce((s, r) => s + r.any, 0) }, "sum") : "";
+  return pageHead("반별 요약", `${forWho()}에 앱을 쓴 학생의 비율이에요. 색이 진할수록 많이 썼어요. 반을 누르면 학생 기록으로 가요.`, appPop(apps) + csvBtn())
+    + `<div class="card flush"><div class="tbl"><table class="t-class"><thead><tr><th class="stick">반</th><th>한 앱 이상</th>${apps.map(a => `<th>${th(a)}</th>`).join("")}</tr></thead><tbody>${sum}${rows.map(r => line(r)).join("")}</tbody></table></div></div>
+    <p class="note">MY Class는 지금까지 쌓인 으쓱의 합계예요.</p>`;
 }
 
-function viewStudents(people, M, apps) {
-  const { key, dir } = state.sort;
-  const cellsOf = new Map(people.map(p => [p.email, Object.fromEntries(apps.map(a => [a.id, cell(a.id, p.email, M.get(p.email))]))]));
-  const actN = p => apps.filter(a => isActive(M.get(p.email), a.id)).length;
-  let list = sortPeople(people.slice());
+// ---------- 학생별 ----------
+function viewStudents(people, M, all) {
+  const apps = tableApps(people, M, all), full = state.stuMode === "full";
+  let { key, dir } = state.sort;
+  const d = daily(people, 14), zero = Array(14).fill(0), daysN = p => (d.per.get(p.email) || zero).filter(Boolean).length;
+  const cells = full || !["no", "name", "last", "act", "days"].includes(key) ? new Map(people.map(p => [p.email, Object.fromEntries(all.map(a => [a.id, cell(a.id, p.email, M.get(p.email))]))])) : null;
+  const actApps = new Map(people.map(p => [p.email, apps.filter(a => isActive(M.get(p.email), a.id))]));
+  const list = sortPeople(people.slice());
   if (key === "name") list.sort((a, b) => dir * (a.name || "").localeCompare(b.name || "", "ko"));
   else if (key === "last") list.sort((a, b) => dir * ((M.get(b.email)?.last || 0) - (M.get(a.email)?.last || 0)));
-  else if (key === "act") list.sort((a, b) => dir * (actN(b) - actN(a)));
-  else if (key !== "no" && cellsOf.get(list[0]?.email)?.[key]) list.sort((a, b) => dir * (cellsOf.get(b.email)[key].main - cellsOf.get(a.email)[key].main));
+  else if (key === "act") list.sort((a, b) => dir * (actApps.get(b.email).length - actApps.get(a.email).length));
+  else if (key === "days") list.sort((a, b) => dir * (daysN(b) - daysN(a)));
+  else if (key !== "no" && cells?.get(list[0]?.email)?.[key]) list.sort((a, b) => dir * (cells.get(b.email)[key].main - cells.get(a.email)[key].main));
   else if (dir < 0) list.reverse();
-  const ar = k => key === k ? `<span class="arrow">${dir > 0 ? "▼" : "▲"}</span>` : "";
-  const head = `<tr><th class="sort sticky-col" data-sort="no">학생 ${ar("no")}</th><th class="sort" data-sort="act">활동 앱 ${ar("act")}</th>
-    ${apps.map(a => `<th class="sort" data-sort="${a.id}">${a.icon} ${a.name}${a.cumulative ? " <span class='small'>(누적)</span>" : ""} ${ar(a.id)}</th>`).join("")}
-    <th class="sort" data-sort="last">마지막 활동 ${ar("last")}</th></tr>`;
+  state.list = list.map(p => p.email);
+  const h = (k, t, cls = "") => `<th class="${cls}" aria-sort="${key === k ? (dir > 0 ? "descending" : "ascending") : "none"}"><button type="button" class="sort ${key === k ? "on" : ""}" data-sort="${k}">${t}${key === k ? `<i>${(k === "no" || k === "name" ? dir < 0 : dir > 0) ? "↓" : "↑"}</i>` : ""}</button></th>`;
+  const name = p => `<th scope="row" class="stick who"><button type="button" data-who="${esc(p.email)}"><b>${esc(p.name || p.email.split("@")[0])}</b><small>${tagOf(p)}${p.nick ? ` · ${esc(p.nick)}` : ""}${p.roster ? "" : " · 명단 밖"}</small></button></th>`;
+  const last = p => `<td class="last">${fmtWhen(M.get(p.email)?.last)}</td>`;
   const body = list.map(p => {
-    const cs = cellsOf.get(p.email), x = M.get(p.email);
-    const tag = p.grade && p.cls ? `${p.grade}-${p.cls}-${p.no ?? "?"}` : "";
-    return `<tr><td class="name sticky-col"><button data-who="${esc(p.email)}">${esc(p.name || p.email.split("@")[0])}</button> <span class="small muted">${tag}${p.nick ? ` ${esc(p.nick)}` : ""}</span>${p.roster ? "" : ` <span class="small muted" title="독서 여권 명단에 없는 학생">·명단 밖</span>`}</td>
-      <td class="num">${actN(p)}</td>
-      ${apps.map(a => { const c = cs[a.id]; return `<td class="c ${c.on ? "on" : ""} ${c.main < 0 ? "none" : ""}">${c.html}</td>`; }).join("")}
-      <td class="small">${fmtWhen(x?.last)}</td></tr>`;
+    const mine = actApps.get(p.email);
+    if (!full) return `<tr>${name(p)}<td class="c-dots">${dots(d.per.get(p.email) || zero)}</td><td class="c-apps">${mine.length ? `<b>${mine.length}</b><span class="nos">${mine.slice(0, 9).map(a => `<span title="${esc(a.name)}">${tile(a)}</span>`).join("")}${mine.length > 9 ? `<em>+${mine.length - 9}</em>` : ""}</span>` : `<span class="muted">—</span>`}</td><td class="num">${state.snap.c123.has(p.email) ? "⭐" + state.snap.c123.get(p.email).e : "—"}</td>${last(p)}</tr>`;
+    return `<tr>${name(p)}<td class="num">${mine.length}</td>${apps.map(a => { const c = cells.get(p.email)[a.id]; return `<td class="c ${c.on ? "on" : ""} ${c.main < 0 ? "none" : ""}">${plain(a.id, c.html)}</td>`; }).join("")}${last(p)}</tr>`;
   }).join("");
-  return `<div class="card panel"><h2>학생별 · ${periodLabel()} <span class="small muted">${list.length}명</span></h2>
-    <p class="note">노란 칸 = ${periodLabel()}에 활동함. 머리글을 누르면 정렬돼요. 이름을 누르면 그 학생의 모든 기록을 볼 수 있어요.</p>
-    <div class="tbl-wrap"><table><thead>${head}</thead><tbody>${body}</tbody></table></div></div>`;
+  const head = full ? `${h("no", "학생", "stick")}${h("act", "활동 앱")}${apps.map(a => h(a.id, th(a))).join("")}${h("last", "마지막 활동")}`
+    : `${h("no", "학생", "stick")}${h("days", "최근 14일")}${h("act", `${periodLabel()} 쓴 앱`)}${h("c123", "으쓱")}${h("last", "마지막 활동")}`;
+  const seg = `<div class="seg"><button type="button" data-stu="simple" class="${full ? "" : "on"}" aria-pressed="${!full}">간단히</button><button type="button" data-stu="full" class="${full ? "on" : ""}" aria-pressed="${full}">자세히</button></div>`;
+  return pageHead(`학생별 기록 <span>${list.length}명</span>`, full ? `색칠한 칸은 ${periodLabel()}에 활동한 앱이에요. 이름을 누르면 그 학생의 모든 기록이 열려요.` : `이름을 누르면 그 학생의 모든 기록이 열려요. 머리글을 누르면 차례가 바뀌어요.`, findBox() + seg + appPop(apps) + csvBtn())
+    + (list.length ? `<div class="card flush"><div class="tbl"><table class="t-stu ${full ? "full" : "simple"}"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div></div>` : `<div class="empty">찾는 학생이 없어요.</div>`);
 }
 
+// ---------- 관심 필요 ----------
 function viewIdle(people, M) {
-  const lim = Date.now() - state.idleDays * DAY;
-  const groups = new Map();
+  const lim = Date.now() - state.idleDays * DAY, groups = new Map();
   sortPeople(people.slice()).forEach(p => {
     const l = M.get(p.email)?.last || 0; if (l > lim) return;
-    const k = p.grade && p.cls ? `${p.grade}학년 ${p.cls}반` : "학년·반 미확인";
-    (groups.get(k) || groups.set(k, []).get(k)).push(p);
+    const k = p.grade && p.cls ? clsName(p.grade, p.cls) : "학년·반 미확인";
+    (groups.get(k) || groups.set(k, []).get(k)).push(p); state.list.push(p.email);
   });
-  const sel = [3, 7, 14, 30].map(d => `<option value="${d}" ${d === state.idleDays ? "selected" : ""}>${d}일</option>`).join("");
-  const cards = [...groups.entries()].map(([k, list]) => `<div class="card panel idle-cls"><h3>${k}<span class="small muted">${list.length}명</span></h3><ul>
-    ${list.map(p => { const x = M.get(p.email); const used = APPS.filter(a => x?.lastApp[a.id]).map(a => a.icon).join(""); return `<li><span><button data-who="${esc(p.email)}">${esc(p.name || p.email)}</button> <span class="muted">${p.no ? p.no + "번" : ""}${p.nick ? ` ${esc(p.nick)}` : ""}</span></span><span class="muted">${x?.last ? fmtWhen(x.last) + " " + used : "기록 없음"}</span></li>`; }).join("")}
-  </ul></div>`).join("");
-  return `<div class="card panel"><h2>관심 필요 · <select id="idleSel">${sel}</select> 넘게 어느 앱에서도 활동이 없는 학생</h2>
-    <p class="note">"기록 없음"은 연결된 앱 어디에도 기록이 없는 학생이에요. 기간 필터와 상관없이 오늘 기준으로 계산해요.</p></div>
-    ${cards ? `<div class="idle-grid">${cards}</div>` : `<div class="card empty">모두 ${state.idleDays}일 안에 활동했어요 👏</div>`}`;
+  const seg = `<div class="seg">${[3, 7, 14, 30].map(n => `<button type="button" data-idle="${n}" class="${n === state.idleDays ? "on" : ""}" aria-pressed="${n === state.idleDays}">${n}일</button>`).join("")}</div>`;
+  const cards = [...groups].map(([k, list]) => `<section class="card idle"><h3>${k} <small>${list.length}명</small><button type="button" class="lnk" data-copy="${esc(list.map(p => p.name || p.email).join(", "))}">${svg("copy")}이름 복사</button></h3><ul>
+    ${list.map(p => { const x = M.get(p.email); return `<li><button type="button" data-who="${esc(p.email)}"><b>${esc(p.name || p.email)}</b><small>${p.no ? p.no + "번" : ""}${p.nick ? ` · ${esc(p.nick)}` : ""}</small></button><span class="${x?.last ? "" : "never"}">${x?.last ? Math.floor((Date.now() - x.last) / DAY) + "일째" : "기록 없음"}</span></li>`; }).join("")}</ul></section>`).join("");
+  return pageHead(`관심 필요 <span>${state.list.length}명</span>`, `${state.idleDays}일 넘게 어느 앱에서도 활동이 없는 학생이에요. 오늘을 기준으로 세요.`, findBox() + seg)
+    + (cards ? `<div class="idle-grid">${cards}</div>` : `<div class="empty">모두 ${state.idleDays}일 안에 활동했어요.</div>`);
 }
 
 const lvTxt = l => (l.cefr === "A0" ? "Pre-A1" : l.cefr || "") + (l.sub ? " " + l.sub : "");
@@ -1575,73 +1680,73 @@ function evValue(ev) {
   if (ev.n) return `${ev.s}/${ev.n}`;
   return "";
 }
-function evLine(ev, showWho) {
-  const p = state.people.get(ev.e), a = APP[ev.a];
-  return `<li><span class="t">${kday(ev.t).slice(5).replace("-", "/")} ${new Date(ev.t + KST).toISOString().slice(11, 16)}</span><span class="ic">${a.icon}</span>
-    <span>${showWho ? `<button class="who" data-who="${esc(ev.e)}">${esc(p?.name || ev.e)}</button> · ` : ""}<span class="muted">${a.name}</span> ${esc(ev.title || "")}</span>
-    <span class="val">${evValue(ev)}</span></li>`;
+function evLine(ev, showWho, day) {
+  const p = state.people.get(ev.e), a = APP[ev.a], v = plain(ev.a, evValue(ev));
+  return `<li><time>${day ? fmtWhen(ev.t) : clock(ev.t)}</time>${tile(a)}<span class="ev">${showWho ? `<button type="button" data-who="${esc(ev.e)}">${esc(p?.name || ev.e)}</button>` : ""}<small>${esc(a.name)}${ev.title ? " · " + esc(ev.title) : ""}</small></span><b>${v}</b></li>`;
+}
+function feedDays(list, showWho) {
+  const g = new Map(); list.forEach(e => { const k = kday(e.t); (g.get(k) || g.set(k, []).get(k)).push(e); });
+  const now = kday(Date.now());
+  return [...g].map(([k, l]) => `<h4>${k === now ? "오늘 · " : ""}${dayText(k)}</h4><ul class="feed">${l.map(e => evLine(e, showWho)).join("")}</ul>`).join("");
 }
 function viewFeed(people) {
-  const [a, b] = periodRange();
-  const who = new Set(people.map(p => p.email)), apps = new Set(shownApps().map(x => x.id));
+  const [a, b] = periodRange(), who = new Set(people.map(p => p.email)), apps = new Set(shownApps().map(x => x.id));
   const list = state.events.filter(e => who.has(e.e) && apps.has(e.a) && e.t >= a && e.t < b).sort((x, y) => y.t - x.t);
-  return `<div class="card panel"><h2>최근 활동 · ${periodLabel()} <span class="small muted">${list.length}건${list.length > 300 ? " 중 최근 300건" : ""}</span></h2>
-    <p class="note">문법은 문제 하나하나 대신 스탬프만, Quiz Queens·MY Class은 누적 기록이라 여기에 나오지 않아요.</p>
-    ${list.length ? `<ul class="feed">${list.slice(0, 300).map(e => evLine(e, true)).join("")}</ul>` : `<div class="empty">이 기간에는 기록이 없어요.</div>`}</div>`;
+  state.list = sortPeople(people.slice()).map(p => p.email);
+  return pageHead(`최근 활동 <span>${list.length.toLocaleString()}건</span>`, `${forWho()}의 기록이에요.${list.length > 300 ? " 가장 최근 300건을 보여 줘요." : ""} 문법은 스탬프만 나오고, Quiz Queens와 MY Class는 합계만 있어서 나오지 않아요.`, findBox())
+    + (list.length ? `<div class="card">${feedDays(list.slice(0, 300), true)}</div>` : `<div class="empty">이 기간에는 기록이 없어요.</div>`);
 }
 
+// ---------- 보상 ----------
 function viewReward(pend, M) {
-  if (!DEMO && state.src.fk.st !== "ok") return `<div class="card empty">보상 규칙과 지급 기록은 Kahoot·MY Class 저장소에 있어요. 위에서 <b>Firebase (Kahoot)</b>를 먼저 연결해 주세요.</div>`;
-  if (!state.hubLoaded && !DEMO) return `<div class="card empty">보상 설정을 불러오는 중…</div>`;
+  if (!DEMO && state.src.fk.st !== "ok") return pageHead("보상", "앱에서 공부한 만큼 MY Class의 으쓱을 줘요.") + `<div class="empty">${busy() ? "보상 설정을 불러오고 있어요." : "보상 규칙과 지급 기록은 MY Class 저장소에 있어요. 위쪽 <b>연결하기</b>에서 <b>MY Class와 보상</b>을 연결해 주세요."}</div>`;
+  if (!state.hubLoaded && !DEMO) return `<div class="wait"><span></span>보상 설정을 불러오고 있어요.</div>`;
   const f = state.f;
-  const show = pend.filter(it => (!f.grade || it.p.grade === +f.grade) && (!f.cls || it.p.cls === +f.cls) && (!f.q || low(it.p.name).includes(low(f.q))));
-  const metricOpts = cur => Object.entries(METRICS).map(([k, m]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${APP[m.app].icon} ${m.name}</option>`).join("");
+  const show = pend.filter(it => (!f.grade || it.p.grade === +f.grade) && (!f.cls || it.p.cls === +f.cls) && (!f.q || low(it.p.name).includes(low(f.q)) || low(it.p.nick).includes(low(f.q))));
+  const metricOpts = cur => Object.entries(METRICS).map(([k, m]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${APP[m.app].no ? APP[m.app].no + " · " : ""}${m.name}</option>`).join("");
   const rules = rulesSorted().map(([id, r]) => {
     const m = METRICS[r.metric] || {}, ready = loadedApps().some(a => a.id === m.app);
-    return `<tr data-rid="${id}" class="${r.on ? "" : "off"}">
-      <td><label class="switch"><input type="checkbox" data-f="on" ${r.on ? "checked" : ""}><span></span></label></td>
-      <td><input data-f="label" value="${esc(r.label || "")}" maxlength="30" class="in w-label"></td>
-      <td><select data-f="metric" class="in">${metricOpts(r.metric)}</select>${ready ? "" : `<div class="small err-msg">이 앱 저장소가 아직 연결 안 됨</div>`}</td>
-      <td>${m.min !== undefined ? `<input data-f="min" type="number" min="0" max="100" value="${num(r.min)}" class="in w-num"> <span class="small muted">${m.minUnit}</span>` : `<span class="muted">—</span>`}</td>
-      <td><input data-f="every" type="number" min="1" value="${num(r.every) || 1}" class="in w-num"> <span class="small muted">${m.unit || ""}마다</span></td>
-      <td>⭐ <input data-f="give" type="number" min="1" max="10" value="${num(r.give) || 1}" class="in w-num"></td>
-      <td><select data-f="grade" class="in"><option value="">전 학년</option>${[1, 2, 3].map(g => `<option value="${g}" ${r.grade == g ? "selected" : ""}>${g}학년</option>`).join("")}</select></td>
-      <td><input data-f="since" type="date" value="${esc(r.since || "")}" class="in"></td>
-      <td><button class="btn sm" data-del="${id}" title="규칙 지우기">🗑️</button></td></tr>`;
+    return `<li data-rid="${id}" class="rule ${r.on ? "" : "off"}">
+      <div class="rule-h"><label class="sw" title="켜기·끄기"><input type="checkbox" data-f="on" ${r.on ? "checked" : ""} aria-label="${esc(r.label || m.name)} 켜기"><span></span></label>
+        <div><b>${esc(r.label || m.name)}</b><small>${esc(ruleText(r))} · ${r.grade ? r.grade + "학년" : "전 학년"}${r.since ? ` · ${esc(r.since.slice(5).replace("-", "/"))}부터` : ""}</small>${ready ? "" : `<small class="err-msg">이 앱의 저장소가 아직 연결되지 않았어요</small>`}</div>
+        <button type="button" class="btn sm" data-edit="${id}" aria-expanded="${state.openRule === id}">${state.openRule === id ? "접기" : "고치기"}</button></div>
+      ${state.openRule === id ? `<div class="rule-f">
+        <label>이름 <small>MY Class 카드 제목</small><input data-f="label" value="${esc(r.label || "")}" maxlength="30" class="in"></label>
+        <label>기준<select data-f="metric" class="in">${metricOpts(r.metric)}</select></label>
+        ${m.min !== undefined ? `<label>점수 조건 <small>${m.minUnit}</small><input data-f="min" type="number" min="0" max="100" value="${num(r.min)}" class="in"></label>` : ""}
+        <label>몇 ${m.unit || "번"}마다<input data-f="every" type="number" min="1" value="${num(r.every) || 1}" class="in"></label>
+        <label>으쓱 개수<input data-f="give" type="number" min="1" max="10" value="${num(r.give) || 1}" class="in"></label>
+        <label>대상<select data-f="grade" class="in"><option value="">전 학년</option>${[1, 2, 3].map(g => `<option value="${g}" ${r.grade == g ? "selected" : ""}>${g}학년</option>`).join("")}</select></label>
+        <label>시작일<input data-f="since" type="date" value="${esc(r.since || "")}" class="in"></label>
+        <button type="button" class="btn sm warn" data-del="${id}">규칙 지우기</button></div>` : ""}</li>`;
   }).join("");
   const byStu = new Map();
   show.forEach(it => (byStu.get(it.p.email) || byStu.set(it.p.email, []).get(it.p.email)).push(it));
-  const pendRows = sortPeople([...byStu.keys()].map(e => state.people.get(e))).map(p => byStu.get(p.email).map((it, i) => `
-    <tr><td><input type="checkbox" class="pk" data-i="${pend.indexOf(it)}" ${it.target ? "checked" : ""}></td>
-      <td class="name">${i ? `<span class="muted">${esc(p.name || p.email)}</span>` : `<button data-who="${esc(p.email)}">${esc(p.name || p.email)}</button>`} <span class="small muted">${p.grade ? `${p.grade}-${p.cls}-${p.no}` : ""}</span></td>
-      <td>${esc(it.r.label || METRICS[it.r.metric].name)}<span class="sub small muted" style="display:block">${it.count}${METRICS[it.r.metric].unit} 달성 · 이미 ${it.got}개 받음</span></td>
-      <td class="num"><b>⭐${it.n}</b></td>
-      <td class="small">${it.target ? esc(it.target.cname) : `<span class="err-msg">${c123Why(p)}</span>`}</td></tr>`).join("")).join("");
+  const order = sortPeople([...byStu.keys()].map(e => state.people.get(e))); state.list = order.map(p => p.email);
+  const pendRows = order.map(p => `<li><button type="button" class="pw" data-who="${esc(p.email)}"><b>${esc(p.name || p.email)}</b><small>${tagOf(p)}</small></button><div>${byStu.get(p.email).map(it => `
+      <label class="pk-l"><input type="checkbox" class="pk" data-i="${pend.indexOf(it)}" ${it.target ? "checked" : ""}><span>${esc(it.r.label || METRICS[it.r.metric].name)}<small>${it.count}${METRICS[it.r.metric].unit} 달성${it.got ? `, 지금까지 ${it.got}개 받음` : ""}${it.target ? "" : ` · <em class="err-msg">${c123Why(p)}</em>`}</small></span><b>⭐${it.n}</b></label>`).join("")}</div></li>`).join("");
   const logs = Object.values(state.hub.log || {}).sort((a, b) => b.t - a.t).slice(0, 60);
-  return `<div class="card panel"><h2>🎁 보상 규칙</h2>
-    <p class="note">켜진 규칙의 기준을 채운 학생이 아래 <b>지급 대기함</b>에 모여요. 선생님이 [지급]을 눌러야 MY Class에 으쓱이 들어가요(자동으로 들어가지 않아요).
-    <b>시작일</b> 이전의 기록은 세지 않아요. 예전 기록까지 인정하려면 시작일을 앞으로 당기세요. 같은 기록으로 두 번 받지 않아요.</p>
-    <div class="tbl-wrap"><table class="rules"><thead><tr><th>켜기</th><th>이름 (MY Class 카드 제목)</th><th>기준</th><th>점수 조건</th><th>몇 번마다</th><th>으쓱</th><th>대상</th><th>시작일</th><th></th></tr></thead>
-    <tbody>${rules}</tbody></table></div>
-    <div style="margin-top:8px"><button class="btn sm" id="addRule">＋ 규칙 추가</button></div></div>
-  <div class="card panel"><h2>📥 지급 대기함 <span class="small muted">${show.length}건${show.length !== pend.length ? ` (필터 밖 ${pend.length - show.length}건)` : ""}</span></h2>
-    ${show.length ? `<div class="pend-actions"><label><input type="checkbox" id="pkAll" checked> 모두 선택</label>
-      <button class="btn gold" id="btnGrant">⭐ 선택한 학생에게 지급</button><button class="btn" id="btnSkip">지급하지 않고 넘기기</button></div>
-      <div class="tbl-wrap"><table><thead><tr><th></th><th>학생</th><th>규칙</th><th>으쓱</th><th>MY Class 반</th></tr></thead><tbody>${pendRows}</tbody></table></div>`
-      : `<div class="empty">${Object.values(state.hub.rules).some(r => r.on) ? "지금은 받을 학생이 없어요." : "켜진 규칙이 없어요. 위에서 규칙을 켜 보세요."}</div>`}
-    ${state.c123Unmatched?.length ? `<details class="note"><summary>MY Class 학생 중 명단과 못 맞춘 ${state.c123Unmatched.length}명</summary>${state.c123Unmatched.map(esc).join(", ")}<br>MY Class의 반 이름을 "2026-1-3"이나 "1학년 3반"처럼, 학생 이름을 명단과 똑같이 맞추면 연결돼요.</details>` : ""}
-    ${state.c123Classes?.length ? `<details class="note"><summary>MY Class 반 ${state.c123Classes.length}개를 이렇게 읽었어요</summary>${state.c123Classes.map(c => `${esc(c.nm || "(이름 없음)")} → ${c.g && c.cl ? `${c.g}학년 ${c.cl}반` : "<b>학년·반 못 읽음</b>"} (${c.n}명)`).join("<br>")}</details>` : (state.c123Raw ? `<p class="note err-msg">MY Class에 반이 하나도 없어요.</p>` : `<p class="note err-msg">MY Class 자료를 아직 못 불러왔어요. 위 🔌 연결에서 Firebase(Kahoot)를 연결해 주세요.</p>`)}
-  </div>
-  ${Object.keys(state.hub.hidden || {}).length ? `<div class="card panel"><h2>🙈 숨긴 계정 <span class="small muted">${Object.keys(state.hub.hidden).length}개</span></h2>
-    <p class="note">테스트 계정처럼 숨긴 계정은 표, 보상, 학생 페이지에서 빠져요.</p><ul class="feed">${Object.values(state.hub.hidden).map(e => { const p = state.people.get(e); return `<li><span class="t"></span><span class="ic">🙈</span><span><b>${esc(p?.name || "")}</b> ${esc(e)}</span><span><button class="btn sm" data-unhide="${esc(e)}">다시 보이기</button></span></li>`; }).join("")}</ul></div>` : ""}
-  <div class="card panel"><h2>🧾 지급 기록 <span class="small muted">최근 ${logs.length}건</span></h2>
-    ${logs.length ? `<ul class="feed">${logs.map(l => `<li><span class="t">${kday(l.t).slice(5).replace("-", "/")} ${new Date(l.t + KST).toISOString().slice(11, 16)}</span><span class="ic">${l.skipped ? "⏭️" : "🎁"}</span><span><b>${esc(l.name || l.email)}</b> · ${esc(l.label)}</span><span class="val">${l.skipped ? "넘김" : "⭐" + l.n}</span></li>`).join("")}</ul>` : `<div class="empty">아직 지급한 기록이 없어요.</div>`}</div>`;
+  const hid = Object.values(state.hub.hidden || {}), onN = Object.values(state.hub.rules).filter(r => r.on).length;
+  return pageHead("보상", "규칙의 기준을 채운 학생이 지급 대기함에 모여요. 선생님이 [지급]을 눌러야 MY Class에 으쓱이 들어가요.", findBox()) + `
+  <div class="grid">
+  <section class="card g7"><h3>지급 대기함 <small>${show.length}건${show.length !== pend.length ? ` · 다른 반 ${pend.length - show.length}건` : ""}</small></h3>
+    ${show.length ? `<div class="pend-a"><label><input type="checkbox" id="pkAll" checked> 모두 고르기</label><button type="button" class="btn" id="btnSkip">지급하지 않고 넘기기</button><button type="button" class="btn main" id="btnGrant">고른 학생에게 지급</button></div><ul class="pend">${pendRows}</ul>`
+      : `<p class="empty">${onN ? "지금은 받을 학생이 없어요." : "켜진 규칙이 없어요. 규칙을 하나 켜 보세요."}</p>`}
+    ${state.c123Unmatched?.length ? `<details class="more"><summary>MY Class 학생 중 명단과 못 맞춘 ${state.c123Unmatched.length}명</summary><p>${state.c123Unmatched.map(esc).join(", ")}</p><p>MY Class의 반 이름을 "2026-1-3"이나 "1학년 3반"처럼, 학생 이름을 명단과 똑같이 맞추면 연결돼요.</p></details>` : ""}
+    ${state.c123Classes?.length ? `<details class="more"><summary>MY Class 반 ${state.c123Classes.length}개를 이렇게 읽었어요</summary><p>${state.c123Classes.map(c => `${esc(c.nm || "(이름 없음)")} → ${c.g && c.cl ? clsName(c.g, c.cl) : "<b>학년·반을 못 읽음</b>"} (${c.n}명)`).join("<br>")}</p></details>` : `<p class="note err-msg">${state.c123Raw ? "MY Class에 반이 하나도 없어요." : "MY Class 자료를 아직 못 불러왔어요. 새로고침을 눌러 주세요."}</p>`}
+  </section>
+  <section class="card g5"><h3>보상 규칙 <small>${onN}개 켜짐</small><button type="button" class="lnk" id="addRule">규칙 추가</button></h3><ul class="rules">${rules}</ul>
+    <p class="note">시작일보다 앞선 기록은 세지 않아요. 예전 기록까지 인정하려면 시작일을 앞으로 당기세요. 같은 기록으로 두 번 받지 않아요.</p></section>
+  <section class="card ${hid.length ? "g7" : "g12"}"><h3>지급 기록 <small>최근 ${logs.length}건</small></h3>
+    ${logs.length ? `<ul class="feed log">${logs.map(l => `<li><time>${kday(l.t).slice(5).replace("-", "/")} ${clock(l.t)}</time><span class="ev"><strong>${esc(l.name || l.email)}</strong><small>${esc(l.label)}</small></span><b>${l.skipped ? "넘김" : "⭐" + l.n}</b></li>`).join("")}</ul>` : `<p class="empty">아직 지급한 기록이 없어요.</p>`}</section>
+  ${hid.length ? `<section class="card g5"><h3>숨긴 계정 <small>${hid.length}개</small></h3><p class="note">테스트 계정처럼 숨긴 계정은 표, 보상, 학생 페이지에서 빠져요.</p><ul class="feed log">${hid.map(e => `<li><span class="ev"><strong>${esc(state.people.get(e)?.name || "")}</strong><small>${esc(e)}</small></span><button type="button" class="btn sm" data-unhide="${esc(e)}">다시 보이기</button></li>`).join("")}</ul></section>` : ""}
+  </div>`;
 }
 function bindReward(pend) {
   const v = $("#view");
-  v.querySelectorAll("tr[data-rid]").forEach(tr => {
-    const id = tr.dataset.rid;
-    tr.querySelectorAll("[data-f]").forEach(inp => inp.onchange = async () => {
+  v.querySelectorAll("[data-rid]").forEach(row => {
+    const id = row.dataset.rid;
+    row.querySelectorAll("[data-f]").forEach(inp => inp.onchange = async () => {
       const r = { ...state.hub.rules[id] }, k = inp.dataset.f;
       r[k] = inp.type === "checkbox" ? inp.checked : inp.type === "number" ? num(inp.value) : inp.value;
       if (k === "metric") { const m = METRICS[r.metric]; r.min = m.min ?? 0; if (!r.label || Object.values(METRICS).some(x => r.label === x.name)) r.label = m.name; }
@@ -1650,6 +1755,7 @@ function bindReward(pend) {
       render();
     });
   });
+  v.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => { state.openRule = state.openRule === b.dataset.edit ? "" : b.dataset.edit; render(); });
   v.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
     if (!confirm("이 규칙을 지울까요? (이미 지급한 기록은 남아요)")) return;
     await saveRule(b.dataset.del, null); render();
@@ -1657,7 +1763,7 @@ function bindReward(pend) {
   const add = $("#addRule"); if (add) add.onclick = async () => {
     const id = "r_" + uid();
     await saveRule(id, { metric: "passport_medal", every: 1, give: 1, label: METRICS.passport_medal.name, on: false, since: kday(Date.now()), grade: "", order: Object.keys(state.hub.rules).length });
-    render();
+    state.openRule = id; render(); $(`[data-rid="${id}"]`)?.scrollIntoView({ block: "center" });
   };
   v.querySelectorAll("[data-unhide]").forEach(b => b.onclick = () => setHidden(b.dataset.unhide, false));
   const all = $("#pkAll"); if (all) all.onchange = () => v.querySelectorAll(".pk").forEach(c => c.checked = all.checked);
@@ -1676,40 +1782,78 @@ function bindReward(pend) {
   };
 }
 
+// ---------- 학생 한 명 (오른쪽에서 열리는 창) ----------
+let sheetFrom = null;
 function openStudent(email) {
   const p = state.people.get(email); if (!p) return;
-  const M = aggregate(), x = M.get(email);
-  const cards = APPS.filter(a => loadedApps().includes(a)).map(a => {
-    const c = cell(a.id, email, x);
-    return `<div class="app-card ${c.main < 0 ? "dim" : ""}"><div class="h">${a.icon} ${a.name}</div><div>${c.html.replace(/class="sub"/g, 'class="l" style="display:block"')}</div>
-      <div class="l">마지막: ${fmtWhen(x?.lastApp[a.id])}</div></div>`;
-  }).join("");
+  const M = aggregate(), x = M.get(email), wrap = $("#sheet"), fresh = wrap.classList.contains("hidden");
+  const mine = APPS.filter(a => loadedApps().includes(a)).map(a => ({ a, c: cell(a.id, email, x), last: x?.lastApp[a.id] || 0 }));
+  const has = mine.filter(m => m.c.main >= 0 || m.last).sort((a, b) => b.last - a.last), none = mine.filter(m => !has.includes(m));
   const evs = evsOf(email).slice().sort((a, b) => b.t - a.t);
   const rw = Object.values(state.hub.log || {}).filter(l => l.email === email && !l.skipped).sort((a, b) => b.t - a.t);
-  $("#modalBody").innerHTML = `<h2>${esc(p.name || email)}${p.nick ? ` <span class="small muted">${esc(p.nick)}</span>` : ""}</h2>
-    <div class="muted">${p.grade ? `${p.grade}학년 ${p.cls}반 ${p.no ?? "?"}번 · ` : ""}${esc(email)}${p.roster ? "" : " · 독서 여권 명단에 없음"}</div>
-    <div style="margin-top:6px"><button class="btn sm" id="btnHide">🙈 테스트 계정이라 숨기기</button></div>
-    <p class="note">카드의 숫자는 ${periodLabel()} 기준이고, "누적"은 지금까지 전체예요.</p>
-    <div class="app-cards">${cards}</div>
-    ${rw.length ? `<p class="note">🎁 앱 연동 보상: ${rw.slice(0, 8).map(l => `${esc(l.label)} ⭐${l.n} (${kday(l.t).slice(5)})`).join(" · ")}</p>` : ""}
-    <h3 style="margin:8px 0 4px;color:var(--navy)">전체 기록 <span class="small muted">${evs.length}건</span></h3>
-    ${evs.length ? `<ul class="feed">${evs.slice(0, 200).map(e => evLine(e, false)).join("")}</ul>` : `<div class="empty">아직 기록이 없어요.</div>`}`;
-  $("#btnHide").onclick = () => { if (confirm(`${p.name || email} (${email}) 계정을 숨길까요? 나중에 🎁 보상 탭 아래에서 다시 보이게 할 수 있어요.`)) setHidden(email, true); };
-  $("#modal").classList.remove("hidden");
+  // 달력: 이번 주까지 6주 (월요일부터)
+  const dow = (new Date(today0() + KST).getUTCDay() + 6) % 7, days = 35 + dow + 1, d = daily([p], days), a = d.per.get(email) || Array(days).fill(0), on = a.filter(Boolean).length;
+  const cal = a.map((n, i) => { const k = kday(d.first + i * DAY); return `<i class="l${lvl(n)}" data-tip="${dayText(k)}|${n ? n + "건 활동" : "활동 없음"}"></i>`; }).join("");
+  const li = state.list || [], at = li.indexOf(email);
+  $("#modalBody").innerHTML = `<div class="sheet-h"><div><h2 id="sheetName">${esc(p.name || email.split("@")[0])}${p.nick ? `<small>${esc(p.nick)}</small>` : ""}</h2>
+      <p>${p.grade ? `${clsName(p.grade, p.cls)} ${p.no ?? "?"}번 · ` : ""}${esc(email)}${p.roster ? "" : " · 명단에 없음"}</p></div>
+      <div class="sheet-n">${at >= 0 && li.length > 1 ? `<button type="button" class="ico" data-step="${esc(li[at - 1] || "")}" ${at ? "" : "disabled"} aria-label="앞 학생" title="앞 학생">${svg("prev")}</button><span>${at + 1}/${li.length}</span><button type="button" class="ico" data-step="${esc(li[at + 1] || "")}" ${at < li.length - 1 ? "" : "disabled"} aria-label="다음 학생" title="다음 학생">${svg("next")}</button>` : ""}<button type="button" class="ico" id="modalX" aria-label="닫기">${svg("x")}</button></div></div>
+    <div class="sheet-b">
+      <section class="stu-top"><div class="cal-w"><div class="cal" role="img" aria-label="최근 6주 가운데 ${on}일 활동">${cal}</div><div class="cal-d">${["월", "", "수", "", "금", "", "일"].map(t => `<span>${t}</span>`).join("")}</div></div>
+        <dl><div><dt>최근 6주</dt><dd>${on}일</dd></div><div><dt>모든 기록</dt><dd>${evs.length.toLocaleString()}건</dd></div><div><dt>마지막 활동</dt><dd>${fmtWhen(x?.last)}</dd></div>${state.snap.c123.has(email) ? `<div><dt>으쓱</dt><dd>⭐${state.snap.c123.get(email).e}</dd></div>` : ""}</dl></section>
+      <h3>앱별 기록 <small>활동 수와 점수는 ${periodLabel()} 기준</small></h3>
+      ${has.length ? `<div class="cards">${has.map(({ a, c, last }) => `<div class="mini">${tile(a)}<div><h4>${esc(a.name)}</h4><div class="mv">${c.main < 0 ? `<span class="sub">이 기간에는 없음</span>` : plain(a.id, c.html)}</div>${last ? `<small>마지막 ${fmtWhen(last)}</small>` : ""}</div></div>`).join("")}</div>` : `<p class="empty">아직 기록이 없어요.</p>`}
+      ${none.length ? `<details class="more"><summary>아직 안 쓴 앱 ${none.length}개</summary><p>${none.map(m => esc(m.a.name)).join(", ")}</p></details>` : ""}
+      ${rw.length ? `<h3>받은 보상 <small>${rw.length}건</small></h3><p class="rw">${rw.slice(0, 8).map(l => `<span>${esc(l.label)} <b>⭐${l.n}</b> ${kday(l.t).slice(5).replace("-", "/")}</span>`).join("")}</p>` : ""}
+      <h3>모든 기록 <small>${evs.length > 200 ? `${evs.length.toLocaleString()}건 중 최근 200건` : evs.length + "건"}</small></h3>
+      ${evs.length ? feedDays(evs.slice(0, 200), false) : ""}
+      <p class="sheet-f"><button type="button" class="lnk" id="btnHide">테스트 계정이라 숨기기</button></p>
+    </div>`;
+  $("#btnHide").onclick = () => { if (confirm(`${p.name || email} (${email}) 계정을 숨길까요? 나중에 보상 화면 아래에서 다시 보이게 할 수 있어요.`)) setHidden(email, true); };
+  $("#modalX").onclick = () => history.back();
+  wrap.querySelector(".sheet").scrollTop = 0;
+  if (fresh) { sheetFrom = document.activeElement; wrap.classList.remove("hidden"); document.body.classList.add("lock"); history.pushState({ sheet: 1 }, ""); $("#modalX").focus(); }
+}
+function closeStudent() {
+  if ($("#sheet").classList.contains("hidden")) return;
+  $("#sheet").classList.add("hidden"); document.body.classList.remove("lock"); hideTip();
+  if (sheetFrom?.isConnected) sheetFrom.focus({ preventScroll: true });
 }
 
-function bindView() {
-  const v = $("#view");
-  v.querySelectorAll("[data-who]").forEach(b => b.onclick = e => { e.stopPropagation(); openStudent(b.dataset.who); });
-  v.querySelectorAll("th[data-sort]").forEach(th => th.onclick = () => {
-    const k = th.dataset.sort; state.sort = { key: k, dir: state.sort.key === k ? -state.sort.dir : 1 }; render();
-  });
-  v.querySelectorAll("tr[data-cls]").forEach(tr => tr.onclick = () => {
-    const k = tr.dataset.cls; if (k === "기타") return;
-    const [g, c] = k.split("-"); state.f.grade = g; state.f.cls = c; state.tab = "students"; render();
-  });
-  const idle = $("#idleSel"); if (idle) idle.onchange = () => { state.idleDays = +idle.value; render(); };
+// ---------- 통합 찾기 (/ 또는 Ctrl+K) ----------
+let seekAt = 0;
+function openSeek() { const b = $("#seekBox"); if (b.open) return; $("#seekQ").value = ""; drawSeek(); b.showModal(); $("#seekQ").focus(); }
+function drawSeek() {
+  const q = low($("#seekQ").value), out = [];
+  const app = a => ({ g: "앱", html: `${tile(a)}<span><b>${esc(a.name)}</b><small>${esc(a.sub)}</small></span>`, attr: `data-href="${esc(a.go)}" data-open="${esc(a.id)}"` });
+  const M = state.people.size && q ? aggregate([0, 0]) : null;
+  if (!q) [...LIST.values()].filter(a => isFav(a.id)).forEach(a => out.push(app(a)));
+  else {
+    const ap = [...LIST.values()].filter(a => match(a, q)).slice(0, 6).map(app), m = q.match(/^(\d)\s*(?:학년|-|\s)\s*(\d{1,2})\s*반?$/), st = [];
+    if (m && state.classes.some(([g, s]) => g === +m[1] && s.includes(+m[2]))) st.push({ g: "반", html: `<span class="no em">${m[1]}-${m[2]}</span><span><b>${clsName(m[1], m[2])}</b><small>학생 기록 보기</small></span>`, attr: `data-cls="${m[1]}-${m[2]}"` });
+    if (M) sortPeople([...state.people.values()].filter(p => isReal(p, M) && (low(p.name).includes(q) || low(p.nick).includes(q) || p.email.startsWith(q) || tagOf(p).startsWith(q.replace(/\s/g, ""))))).slice(0, 8)
+      .forEach(p => st.push({ g: "학생", html: `<span class="no em">${p.grade && p.cls ? `${p.grade}-${p.cls}` : "·"}</span><span><b>${esc(p.name || p.email)}</b><small>${tagOf(p)}${p.nick ? " · " + esc(p.nick) : ""}</small></span>`, attr: `data-who="${esc(p.email)}"` }));
+    out.push(...(/^\d+$/.test(q) ? [...ap, ...st] : [...st, ...ap]));
+  }
+  seekAt = 0; let g = "";
+  $("#seekList").innerHTML = out.map((o, i) => `${o.g !== g ? `<h4>${(g = o.g) === "앱" && !q ? "자주 쓰는 앱" : g}</h4>` : ""}<button type="button" role="option" class="${i ? "" : "at"}" aria-selected="${!i}" ${o.attr}>${o.html}</button>`).join("") || `<p class="empty">맞는 학생이나 앱이 없어요.</p>`;
 }
+function moveSeek(n) {
+  const l = [...$("#seekList").querySelectorAll("button")]; if (!l.length) return;
+  seekAt = (seekAt + n + l.length) % l.length;
+  l.forEach((b, i) => { b.classList.toggle("at", i === seekAt); b.setAttribute("aria-selected", i === seekAt); }); l[seekAt].scrollIntoView({ block: "nearest" });
+}
+
+// ---------- 말풍선 ----------
+function showTip(el) {
+  const [t, s] = el.dataset.tip.split("|"), tip = $("#tip"), r = el.getBoundingClientRect();
+  tip.innerHTML = `<b></b><span></span>`; tip.firstChild.textContent = t; tip.lastChild.textContent = s || "";
+  tip.classList.remove("hidden");
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px";
+  tip.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + "px";
+}
+function hideTip() { $("#tip").classList.add("hidden"); }
 
 function exportCsv() {
   const M = aggregate(), people = sortPeople(visiblePeople(M)), apps = shownApps().filter(a => loadedApps().includes(a));
@@ -1771,16 +1915,22 @@ function buildDemo() {
 // ======================================================================
 //  시작
 // ======================================================================
+function go(tab, push = true) {
+  if (!TABS.includes(tab)) tab = "home";
+  const moved = state.tab !== tab;
+  state.tab = tab;
+  if (push && moved) history.pushState(null, "", tab === "home" ? location.pathname + location.search : "#/" + tab);
+  render();
+  if (moved) scrollTo(0, 0);
+}
+const tabOf = () => (location.hash.match(/^#\/(\w+)/) || [])[1] || "home";
 function bindTop() {
-  $("#tabs").onclick = e => { const b = e.target.closest("button[data-tab]"); if (!b) return; state.tab = b.dataset.tab; save("hub.tab", state.tab); render(); };
-  $("#fGrade").onchange = e => { state.f.grade = e.target.value; state.f.cls = ""; render(); };
-  $("#fClass").onchange = e => { state.f.cls = e.target.value; render(); };
-  $("#fPeriod").onchange = async e => { state.f.period = e.target.value; $("#customRange").classList.toggle("hidden", state.f.period !== "custom"); await ensureGrammar(); render(); };
-  $("#fFrom").onchange = async e => { state.f.from = e.target.value; await ensureGrammar(); render(); };
-  $("#fTo").onchange = async e => { state.f.to = e.target.value; await ensureGrammar(); render(); };
-  let qT; $("#fQ").oninput = e => { clearTimeout(qT); qT = setTimeout(() => { state.f.q = e.target.value; render(); }, 200); };
-  $("#btnCsv").onclick = exportCsv;
-  $("#btnConnect").onclick = () => { $("#conn").scrollIntoView({ behavior: "smooth" }); if (!DEMO && state.src.sb.st !== "ok") showGsi(); };
+  $("#periodSeg").onclick = e => { const b = e.target.closest("[data-p]"); if (b) setPeriod(b.dataset.p); };
+  $("#fPeriod").onchange = e => { const v = e.target.value, t = kday(Date.now()); if (!v) return renderFilters(aggregate()); v === "custom" ? setPeriod(v, state.f.from || t.slice(0, 8) + "01", state.f.to || t) : setPeriod(v); };
+  $("#fFrom").onchange = e => setPeriod("custom", e.target.value, state.f.to);
+  $("#fTo").onchange = e => setPeriod("custom", state.f.from, e.target.value);
+  $("#whoStrip").onclick = e => { const b = e.target.closest("[data-g]"); if (!b) return; state.f.grade = b.dataset.g; state.f.cls = b.dataset.c; render(); };
+  $("#btnConnect").onclick = () => { state.connOpen = $("#conn").classList.contains("hidden"); renderConn(); if (state.connOpen && !DEMO && !state.booting && state.src.sb.st === "off") showGsi(); };
   $("#btnReload").onclick = () => {
     if (DEMO) return toast("체험 모드에서는 새로 불러올 기록이 없어요.");
     state.pub.at = 0;
@@ -1788,20 +1938,71 @@ function bindTop() {
     if (state.src.fk.st === "ok") fkLoad(fbApps.fk);
     toast("모든 앱의 기록을 다시 불러와요.");
   };
-  $("#modalX").onclick = () => $("#modal").classList.add("hidden");
-  $("#modal").onclick = e => { if (e.target.id === "modal") $("#modal").classList.add("hidden"); };
-  document.addEventListener("keydown", e => { if (e.key === "Escape") $("#modal").classList.add("hidden"); });
+  let qT, ime = false;
+  const v = $("#view");
+  const typed = e => { if (e.target.id !== "fQ" || ime) return; const s = e.target.value; clearTimeout(qT); qT = setTimeout(() => { state.f.q = s; render(); }, 220); };
+  v.addEventListener("compositionstart", () => { ime = true; clearTimeout(qT); });     // 한글을 조합하는 동안에는 다시 그리지 않아요
+  v.addEventListener("compositionend", e => { ime = false; typed(e); });
+  v.addEventListener("input", typed);
+  v.addEventListener("change", e => {
+    const t = e.target;
+    if (t.id === "onlyActive") { state.onlyActive = t.checked; save("hub.onlyActive", t.checked); }
+    else if (t.dataset.appOn) { t.checked ? state.hidden.delete(t.dataset.appOn) : state.hidden.add(t.dataset.appOn); save("hub.hidden", [...state.hidden]); }
+    else return;
+    state.popOpen = true; const y = v.querySelector(".pop-l")?.scrollTop; render(); const l = v.querySelector(".pop-l"); if (l) l.scrollTop = y;
+  });
+  document.addEventListener("click", e => {
+    const q = s => e.target.closest(s); let b;
+    if (state.popOpen !== undefined) { const p = q("#appPop"); if (p) state.popOpen = q("summary") ? !p.open : true; else if (state.popOpen) { state.popOpen = false; const o = $("#appPop"); if (o) o.open = false; } }
+    if ((b = q("[data-close]"))) return b.closest("dialog").close();
+    if (e.target.tagName === "DIALOG") { const r = e.target.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.target.close(); return; }
+    if (e.target.id === "sheet") return history.back();
+    if ((b = q("#seekList button"))) { $("#seekBox").close(); if (b.dataset.href) window.open(b.dataset.href, "_blank", "noopener"); }
+    if ((b = q("[data-step]"))) return b.dataset.step && openStudent(b.dataset.step);
+    if ((b = q("[data-who]"))) return openStudent(b.dataset.who);
+    if ((b = q("[data-tab]"))) return go(b.dataset.tab);
+    if ((b = q("[data-cls]"))) { const [g, c] = b.dataset.cls.split("-"); state.f.grade = g; state.f.cls = c; return go("students"); }
+    if ((b = q("[data-day]"))) { const d = b.dataset.day; setPeriod(d === kday(Date.now()) ? "today" : "custom", d, d); return go("feed"); }
+    if ((b = q("[data-app]"))) { state.stuMode = "full"; state.sort = { key: b.dataset.app, dir: 1 }; return go("students"); }
+    if ((b = q("[data-sort]"))) { const k = b.dataset.sort; state.sort = { key: k, dir: state.sort.key === k ? -state.sort.dir : 1 }; return render(); }
+    if ((b = q("[data-stu]"))) { state.stuMode = b.dataset.stu; save("hub.stuMode", state.stuMode); if (!["no", "name", "last", "act", "days", "c123"].includes(state.sort.key) && state.stuMode === "simple") state.sort = { key: "no", dir: 1 }; return render(); }
+    if ((b = q("[data-idle]"))) { state.idleDays = +b.dataset.idle; save("hub.idleDays", state.idleDays); return render(); }
+    if ((b = q("[data-allapps]"))) { state.hidden = new Set(b.dataset.allapps === "1" ? [] : APPS.map(a => a.id)); save("hub.hidden", [...state.hidden]); state.popOpen = true; return render(); }
+    if ((b = q("[data-copy]"))) return navigator.clipboard.writeText(b.dataset.copy).then(() => toast("이름을 복사했어요."), () => toast("복사하지 못했어요."));
+    if ((b = q("[data-act]"))) return { csv: exportCsv, theme: openThemes, seek: openSeek }[b.dataset.act]?.();
+  });
+  $("#seekQ").oninput = drawSeek;
+  $("#seekQ").onkeydown = e => {
+    if (e.isComposing) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); moveSeek(1); } else if (e.key === "ArrowUp") { e.preventDefault(); moveSeek(-1); }
+    else if (e.key === "Enter") { e.preventDefault(); $("#seekList .at")?.click(); }
+  };
+  document.addEventListener("keydown", e => {
+    const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName);
+    if ((e.key === "/" && !typing) || (low(e.key) === "k" && (e.ctrlKey || e.metaKey))) { e.preventDefault(); openSeek(); }
+    if (e.key === "Escape" && !$("#sheet").classList.contains("hidden") && !document.querySelector("dialog[open]")) history.back();
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr[data-cls]")) { e.preventDefault(); e.target.click(); }
+    if (e.key === "Tab" && !$("#sheet").classList.contains("hidden")) { // 학생 창 안에서만 돌아요
+      const l = [...$("#sheet").querySelectorAll("button:not([disabled]),a[href],summary")].filter(x => x.offsetParent); if (!l.length) return;
+      if (e.shiftKey && document.activeElement === l[0]) { e.preventDefault(); l.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === l.at(-1)) { e.preventDefault(); l[0].focus(); }
+    }
+  });
+  document.addEventListener("mouseover", e => { const t = e.target.closest?.("[data-tip]"); t ? showTip(t) : hideTip(); });
+  document.addEventListener("focusin", e => { const t = e.target.closest?.("[data-tip]"); t && t.matches(":focus-visible") ? showTip(t) : hideTip(); });
+  addEventListener("scroll", hideTip, { passive: true, capture: true });
+  addEventListener("popstate", e => { if (!e.state?.sheet) closeStudent(); const t = tabOf(); if (t !== state.tab) go(t, false); });
 }
 
-state.tab = load("hub.tab", "class");
+state.tab = TABS.includes(tabOf()) ? tabOf() : "home";
+state.booting = !DEMO;
 bindTop();
 renderConn();
-if (DEMO) { buildDemo(); render(); window.__hub = { state, aggregate, rangeOf, studentSummary }; }
+if (DEMO) { buildDemo(); state.loadedAt = Date.now(); renderConn(); render(); window.__hub = { state, aggregate, rangeOf, studentSummary, render }; }
 else {
   render();
   // 이미 로그인된 저장소는 바로 불러와요 (팝업 없이)
-  sbStart(false).catch(e => { state.src.sb = { st: "err", err: e.message }; renderConn(); });
-  fbStart("fk", false);
+  Promise.allSettled([
+    sbStart(false).catch(e => { state.src.sb = { st: "err", err: e.message }; }),
+    fbStart("fk", false),
+  ]).then(() => { state.booting = false; renderConn(); render(); });
 }
-// 앱 바로가기 상자: 접고 펼친 상태를 기억해요
-{ const l = document.getElementById("launcher"); if (l) { l.open = load("hub.launcher", true); l.addEventListener("toggle", () => save("hub.launcher", l.open)); } }

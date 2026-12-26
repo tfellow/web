@@ -2,7 +2,10 @@
 // 앱 바로가기(Teacher Hub)와 첫 페이지(myeverse)의 카테고리 이름·순서와 앱 카드 위치를 바꿔요.
 // 저장: Supabase mv_layouts (id 'hub' = 이 화면, 'front' = 첫 페이지). 저장은 교사(is_admin)만 돼요.
 // 표 만들기: teacher/supabase_layouts.sql
+// Teacher Hub 화면은 apps.js 가 그려요 (번호순 / 내 배치). 여기서 저장한 배치가 "내 배치"예요.
 // 카드 정보는 HTML에서 읽어요. 그래서 새 앱 카드를 HTML에 넣으면 저장된 배치에 없어도 원래 칸에 저절로 나와요.
+
+import { setLayout } from "./apps.js?v=1";
 
 const SB_URL = "https://jkxdhyvnrvsiokbbbjtu.supabase.co";
 const SB_KEY = "sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF"; // 공개 키
@@ -12,6 +15,7 @@ const ID_RE = /^[\w-]{1,40}$/;
 
 const launcher = document.getElementById("launcher");
 const links = launcher?.querySelector(".links");
+const editorAt = document.getElementById("appsEditor"), sec = document.getElementById("apps");
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -45,7 +49,7 @@ async function saveLayout(id, data) {
   }
 }
 const errText = e => ({
-  "login": "저장하려면 위쪽 🔌 연결에서 교사 계정으로 Supabase(독서 여권)에 로그인해 주세요.",
+  "login": "저장하려면 위쪽 연결 단추에서 학습 앱 기록에 선생님 계정으로 로그인해 주세요.",
   "not-admin": "이 계정은 교사(관리자) 계정이 아니라서 저장할 수 없어요.",
   "no-table": "배치를 저장할 표(mv_layouts)가 아직 없어요. teacher/supabase_layouts.sql 을 실행해 주세요.",
 }[e.message] || "저장하지 못했어요: " + e.message);
@@ -73,6 +77,9 @@ function readHubDefault() {
   return { v: 1, groups };
 }
 // 기본 칸 id 는 HTML 순서(d-0, d-1 …)지만, 이름으로도 맞춰 봐요 (HTML 에 칸이 끼어들어도 안 섞이게)
+// 2026-12-26에 기본 칸이 앱 번호 분류로 바뀌었어요. 그전에 저장한 배치에는 예전 이름이 남아 있어서 이어 줘요.
+const OLD = { "매일 · 나": "문법 · 쓰기 · 말하기", "읽기 · 교과서": "읽기", "단어 · 게임": "단어 · 게임", "문법": "문법 · 쓰기 · 말하기", "말하기 · 쓰기": "문법 · 쓰기 · 말하기",
+  "레벨 · 기초": "읽기", "다른 교과": "읽기", "퀴즈 · 퍼즐": "퀴즈", "학급": "수업 도구", "교사 도구": "수업 도구", "사이트": "수업 도구" };
 function normHub(lay, def) {
   if (!lay || !Array.isArray(lay.groups)) return clone(def);
   const seen = new Set();
@@ -83,30 +90,18 @@ function normHub(lay, def) {
   for (const dg of def.groups) for (const a of dg.apps) {
     if (seen.has(a)) continue;
     seen.add(a);
-    let tg = groups.find(g => g.src === dg.name) || groups.find(g => g.id === dg.id && !g.src);
+    let tg = groups.find(g => g.src === dg.name) || groups.find(g => g.src && g.src === OLD[dg.name]) || groups.find(g => g.id === dg.id && !g.src);
     if (!tg) {
-      tg = groups.find(g => g.id === "new");
-      if (!tg) { tg = { id: "new", name: "새로 추가된 앱", apps: [] }; groups.push(tg); }
+      tg = { id: "n" + dg.id, name: dg.name, src: dg.name, apps: [] }; groups.push(tg);
     }
     tg.apps.push(a);
   }
   return { v: 1, groups };
 }
-function applyHub(m) {
-  const frag = document.createDocumentFragment();
-  for (const g of m.groups) {
-    if (!g.apps.length) continue;
-    const h = document.createElement("div");
-    h.className = "lk-group";
-    h.textContent = g.name;
-    frag.append(h);
-    g.apps.forEach(id => frag.append(hubEls.get(id)));
-  }
-  links.replaceChildren(frag);
-}
+function applyHub(m) { setLayout(m); }
 function hubItem(id) {
   const el = hubEls.get(id);
-  return { name: el.querySelector("a")?.textContent.trim() || id, sub: el.querySelector(".small")?.textContent.trim() || "" };
+  return { name: (el.dataset.no ? el.dataset.no + " · " : "") + (el.querySelector("a")?.textContent.trim().replace(/^\p{Extended_Pictographic}\S*\s+/u, "") || id), sub: el.querySelector(".small")?.textContent.trim() || "" };
 }
 
 // ---------------- 첫 페이지 (myeverse/index.html 을 읽어서) ----------------
@@ -191,7 +186,7 @@ function groupHtml(g, scope, info, front) {
     <div class="lyo-ghead">
       <input class="lyo-name" value="${esc(g.name)}" maxlength="30" aria-label="카테고리 이름">
       ${front ? `<input class="lyo-desc" value="${esc(g.desc || "")}" maxlength="80" placeholder="설명 (첫 페이지 카테고리 아래에 보여요)" aria-label="카테고리 설명">` : ""}
-      <span class="lyo-gbtns"><button type="button" class="btn sm" data-act="up" title="위로">↑</button><button type="button" class="btn sm" data-act="down" title="아래로">↓</button><button type="button" class="btn sm" data-act="del" title="카테고리 지우기">🗑</button></span>
+      <span class="lyo-gbtns"><button type="button" class="btn sm" data-act="up" title="위로">↑</button><button type="button" class="btn sm" data-act="down" title="아래로">↓</button><button type="button" class="btn sm" data-act="del" title="카테고리 지우기">✕</button></span>
     </div>
     <div class="lyo-grid" data-scope="${scope}">${g.apps.map(a => chipHtml(a, info(a))).join("")}</div>
   </div>`;
@@ -262,7 +257,6 @@ async function loadTarget(t) {
 
 function openEditor() {
   if (ui) return;
-  launcher.open = true;
   ui = document.createElement("div");
   ui.className = "lyo";
   ui.innerHTML = `
@@ -272,13 +266,13 @@ function openEditor() {
       <span class="lyo-sp"></span>
       <button type="button" class="btn sm" data-act="reset">기본 배치로</button>
       <button type="button" class="btn sm" data-act="cancel">닫기</button>
-      <button type="button" class="btn sm gold" data-act="save">💾 저장</button>
+      <button type="button" class="btn sm main" data-act="save">저장</button>
     </div>
     <p class="small muted lyo-help">카드를 끌어서 다른 칸이나 다른 순서로 옮겨요 (손가락으로도 돼요). 카테고리 이름은 눌러서 고치고, ↑↓로 순서를 바꿔요. 빈 카테고리는 화면에 안 보여요.</p>
     <div class="lyo-status small"></div>
     <div class="lyo-board"></div>`;
-  links.classList.add("hidden");
-  links.before(ui);
+  sec.classList.add("editing");
+  editorAt.append(ui);
   ui.addEventListener("click", onClick);
   ui.addEventListener("input", () => { dirty = true; });
   ui.addEventListener("pointerdown", onDown);
@@ -288,7 +282,7 @@ function closeEditor() {
   if (!ui) return;
   ui.remove();
   ui = null;
-  links.classList.remove("hidden");
+  sec.classList.remove("editing");
   applyHub(hubModel);
 }
 const leaveOk = () => !dirty || confirm("저장하지 않은 바꾼 내용이 있어요. 버릴까요?");
@@ -326,7 +320,7 @@ async function onClick(e) {
     if (!confirm("처음(HTML) 배치로 되돌릴까요? 저장을 눌러야 적용돼요.")) return;
     renderBoard(target === "hub" ? clone(HUB_DEFAULT) : normFront(null, frontDef));
     dirty = true;
-    status("기본 배치를 불러왔어요. 💾 저장을 눌러야 적용돼요.");
+    status("기본 배치를 불러왔어요. 저장을 눌러야 적용돼요.");
   } else if (act === "cancel") {
     if (leaveOk()) closeEditor();
   } else if (act === "save") {
@@ -435,12 +429,6 @@ if (launcher && links) {
     if (!ui) applyHub(m);
   }).catch(() => {});
 
-  const sum = launcher.querySelector("summary");
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "btn sm lyo-open";
-  btn.textContent = "✏️ 배치 편집";
-  btn.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); ui ? (leaveOk() && closeEditor()) : openEditor(); });
-  sum.append(btn);
+  document.getElementById("btnLayout").addEventListener("click", () => { ui ? (leaveOk() && closeEditor()) : openEditor(); });
   window.addEventListener("beforeunload", e => { if (ui && dirty) { e.preventDefault(); e.returnValue = ""; } });
 }

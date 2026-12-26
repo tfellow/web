@@ -2,141 +2,182 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MY Teacher Hub · 통합 교사 현황</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#221a4a">
 <link rel="icon" href="../assets/myeverse/logo.svg">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("hub.theme"))||"universe"}catch(e){document.documentElement.dataset.theme="universe"}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="hub.css?v=4">
+<link rel="stylesheet" href="hub.css?v=5">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <img src="../assets/myeverse/logo.svg" alt="" width="40" height="40">
-    <div>
-      <h1>MY Teacher Hub</h1>
-      <p>통합 교사 현황 · MYeVerse</p>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><circle cx="16.75" cy="16.75" r="3.25"/></symbol>
+  <symbol id="i-class" viewBox="0 0 24 24"><path d="M4 20h16M6.5 16.5v-5M12 16.5V5M17.5 16.5V9"/></symbol>
+  <symbol id="i-students" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 19.5c.6-3.4 3-5.2 6.200-5.200s5.600 1.800 6.200 5.200M15.500 5.300a3.500 3.500 0 0 1 0 6.400M17.300 14.600c2.100.6 3.500 2.200 3.900 4.900"/></symbol>
+  <symbol id="i-idle" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.400-7.500-10A4.200 4.200 0 0 1 12 7.300 4.200 4.200 0 0 1 19.500 10c0 5.600-7.500 10-7.500 10Z"/></symbol>
+  <symbol id="i-feed" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></symbol>
+  <symbol id="i-reward" viewBox="0 0 24 24"><path d="m12 4 2.400 5 5.500.700-4 3.800 1 5.500-4.900-2.700L7.100 19l1-5.500-4-3.800L9.600 9 12 4Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.800" cy="10.800" r="6.300"/><path d="m15.500 15.500 4.500 4.500"/></symbol>
+  <symbol id="i-reload" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300M19.800 4v4h-4"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3.800a8.200 8.200 0 1 0 0 16.400c1.500 0 2-1 1.600-2.100-.5-1.300.2-2.500 1.700-2.500h2.100c1.700 0 2.800-1.300 2.800-3.200 0-4.700-3.700-8.600-8.200-8.600Z"/><circle cx="8" cy="10.500" r=".9"/><circle cx="12" cy="7.800" r=".9"/><circle cx="16" cy="10.200" r=".9"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 4v4M15 4v4M6.500 8h11v3a5.500 5.500 0 0 1-11 0V8ZM12 16.500V20.500"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.800 12 15.300l4.500-4.500M4.500 19.500h15"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.500v2.500M20 14v2.500M14 20h2.500M20 19.500v.5h-1"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.400 5 5.500.700-4 3.800 1 5.500-4.900-2.700L7.100 19l1-5.500-4-3.800L9.600 9 12 4Z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.500 19.500 5.500 15 15.700 4.800a1.700 1.700 0 0 1 2.400 0l1.100 1.100a1.700 1.700 0 0 1 0 2.400L9 18.500l-4.500 1Z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.500 6-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-cols" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11" height="11" rx="2"/><path d="M15.500 5.500a1.500 1.500 0 0 0-1.500-1H6.500a2 2 0 0 0-2 2V14a1.500 1.500 0 0 0 1 1.500"/></symbol>
+</defs></svg>
+
+<div class="shell">
+  <aside class="rail">
+    <header class="brand">
+      <img src="../assets/myeverse/logo.svg" alt="" width="40" height="40">
+      <div class="brand-text"><h1>MY Teacher Hub</h1><p>통합 교사 현황</p></div>
+    </header>
+    <nav class="nav" id="tabs" aria-label="화면">
+      <button type="button" data-tab="home"><svg><use href="#i-home"/></svg><span>홈</span></button>
+      <button type="button" data-tab="apps"><svg><use href="#i-apps"/></svg><span>앱<i> 목록</i></span></button>
+      <button type="button" data-tab="class"><svg><use href="#i-class"/></svg><span>반별<i> 요약</i></span></button>
+      <button type="button" data-tab="students"><svg><use href="#i-students"/></svg><span>학생<i>별 기록</i></span></button>
+      <button type="button" data-tab="idle"><svg><use href="#i-idle"/></svg><span>관심<i> 필요</i></span></button>
+      <button type="button" data-tab="feed"><svg><use href="#i-feed"/></svg><span>최근<i> 활동</i></span></button>
+      <button type="button" data-tab="reward"><svg><use href="#i-reward"/></svg><span>보상</span><b class="badge hidden" id="rewardBadge"></b></button>
+    </nav>
+    <button type="button" class="rail-theme" data-act="theme"><span class="rail-art" aria-hidden="true"></span><span><small>화면 테마</small><b id="themeNow"></b></span></button>
+  </aside>
+
+  <div class="stage">
+    <div class="bar">
+      <button type="button" class="seek" data-act="seek"><svg><use href="#i-search"/></svg><span>학생 이름, 앱 이름이나 번호로 찾기</span><kbd>/</kbd></button>
+      <div class="bar-tools">
+        <button type="button" class="pill" id="btnConnect" aria-expanded="false" aria-controls="conn"><i class="dot"></i><span id="connNow">확인 중</span></button>
+        <button type="button" class="ico" id="btnReload" title="모든 앱의 기록 다시 불러오기" aria-label="새로고침"><svg><use href="#i-reload"/></svg></button>
+        <button type="button" class="ico" data-act="theme" title="화면 테마" aria-label="화면 테마"><svg><use href="#i-theme"/></svg></button>
+      </div>
     </div>
-  </div>
-  <div class="top-actions">
-    <button id="btnConnect" class="btn ghost">🔌 연결</button>
-    <button id="btnReload" class="btn ghost">🔄 새로고침</button>
-    <button id="btnCsv" class="btn gold">⬇️ CSV</button>
-  </div>
-</header>
 
-<details class="card launcher" id="launcher" open>
-  <summary>🔗 앱 바로가기 <span class="small muted">(새 탭으로 열려요)</span></summary>
-  <div class="links">
-    <div class="lk-group">읽기</div>
-    <div class="lk"><a href="../level/" target="_blank" rel="noopener">🧭 MY Level Test</a><a class="sub" href="../level/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">레벨 테스트</span></div>
-    <div class="lk"><a href="../vocab/" target="_blank" rel="noopener">🔠 MY Vocab Test</a><a class="sub" href="../vocab/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">어휘 레벨 테스트</span></div>
-    <div class="lk"><a href="../grammartest/" target="_blank" rel="noopener">📐 MY Grammar Test</a><a class="sub" href="../grammartest/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">문법 레벨 테스트</span></div>
-    <div class="lk"><a href="../korvocab/" target="_blank" rel="noopener">🌲 MY Korean Vocab Test</a><a class="sub" href="../korvocab/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">말숲 · 한국어 어휘 테스트</span></div>
-    <div class="lk"><a href="../basic/" target="_blank" rel="noopener">🌱 MY Basic Test</a><a class="sub" href="../basic/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">기초 레벨 테스트</span></div>
-    <div class="lk"><a href="../steps/" target="_blank" rel="noopener">🪜 MY Basic Steps</a><a class="sub" href="../steps/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">기초 영어 단계 학습</span></div>
-    <div class="lk"><a href="../boost/" target="_blank" rel="noopener">🌿 MY Basic Boost</a><a class="sub" href="../boost/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">기초학력 다지기</span></div>
-    <div class="lk"><a href="../xray/" target="_blank" rel="noopener">🩻 MY Sentence X-ray</a><a class="sub" href="../xray/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">품사·문장성분·절</span></div>
-    <div class="lk"><a href="../grammar2/" target="_blank" rel="noopener">🏠 MY Grammar 2.0</a><a class="sub" href="../grammar2/#teacher" target="_blank" rel="noopener">교사</a><span class="small muted">중고등 문법의 집</span></div>
-    <div class="lk"><a href="../lessonlab/" target="_blank" rel="noopener">🧪 MY Lesson Lab</a><a class="sub" href="../lessonlab/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">교과서 단원 워크북</span></div>
-    <div class="lk"><a href="../escape/" target="_blank" rel="noopener">🗝️ MY Lesson Escape</a><a class="sub" href="../escape/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">교과서 방탈출</span></div>
-    <div class="lk"><a href="../story/" target="_blank" rel="noopener">📸 MY Story Choice</a><a class="sub" href="../story/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">선택형 영어 이야기</span></div>
-    <div class="lk"><a href="../app/" target="_blank" rel="noopener">📖 MY Reading Passport</a><a class="sub" href="../app/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">독서 여권</span></div>
-    <div class="lk"><a href="../reading2/app/" target="_blank" rel="noopener">🔭 MY Knowledge Passport</a><a class="sub" href="../reading2/app/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">지식 여권</span></div>
-    <div class="lk"><a href="../metro/" target="_blank" rel="noopener">🚇 MY Reading Metro</a><a class="sub" href="../metro/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">교과서 메트로</span></div>
-    <div class="lk"><a href="../computerexam/" target="_blank" rel="noopener">💻 MY Computer Exam</a><a class="sub" href="../computerexam/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">컴활 2급 필기</span></div>
-    <div class="lk"><a href="../history/" target="_blank" rel="noopener">🏛️ MY History Museum</a><a class="sub" href="../history/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">역사 박물관</span></div>
-    <div class="lk"><a href="../historyexam/" target="_blank" rel="noopener">📜 MY History Exam</a><a class="sub" href="../historyexam/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">한국사능력검정 대비</span></div>
-    <div class="lk-group">문법 · 쓰기 · 말하기</div>
-    <div class="lk"><a href="../grammar/" target="_blank" rel="noopener">✏️ MY Grammar</a><a class="sub" href="../grammar/admin.html" target="_blank" rel="noopener">교사</a><span class="small muted">영어 문법 학습실</span></div>
-    <div class="lk"><a href="../writing1/" target="_blank" rel="noopener">✍️ MY Writing Tutor</a><a class="sub" href="../writing1/" target="_blank" rel="noopener" title="교사 계정으로 로그인하면 교사 대시보드가 열려요">교사</a><span class="small muted">AI 영작문 튜터</span></div>
-    <div class="lk"><a href="../pattern/" target="_blank" rel="noopener">🧱 MY Pattern Writing</a><a class="sub" href="../pattern/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">패턴 작문</span></div>
-    <div class="lk"><a href="../cinquain/teacher.html" target="_blank" rel="noopener">🖼️ MY Cinquain</a><a class="sub" href="../cinquain/teacher.html" target="_blank" rel="noopener">교사</a><a class="sub st" href="../cinquain/" target="_blank" rel="noopener">학생</a><span class="small muted">다섯 줄 영시 전시관</span></div>
-    <div class="lk"><a href="../board/teacher.html" target="_blank" rel="noopener">📌 MY Board</a><a class="sub" href="../board/teacher.html" target="_blank" rel="noopener">교사</a><a class="sub st" href="../board/" target="_blank" rel="noopener">학생</a><span class="small muted">모두의 담벼락 · 전시</span></div>
-    <div class="lk"><a href="../speaking/" target="_blank" rel="noopener">🎤 MY Speaking</a><a class="sub" href="../speaking/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">말하기 연습</span></div>
-    <div class="lk"><a href="../listening/" target="_blank" rel="noopener">🎧 MY Listening</a><a class="sub" href="../listening/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">영어 듣기 유형·실전·기출</span></div>
-    <div class="lk"><a href="../sentence/" target="_blank" rel="noopener">🏋️ MY Sentence Gym</a><a class="sub" href="../sentence/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">교과서 문장 체육관</span></div>
-    <div class="lk"><a href="../daily/#/teacher" target="_blank" rel="noopener">☀️ MY Daily</a><a class="sub" href="../daily/#/teacher" target="_blank" rel="noopener">교사</a><a class="sub st" href="../daily/" target="_blank" rel="noopener">학생</a><span class="small muted">매일 17분 맞춤 공부</span></div>
-    <div class="lk"><a href="../today/" target="_blank" rel="noopener">📅 MY Today</a><a class="sub" href="../today/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">오늘의 영어 · 학교 일정</span></div>
-    <div class="lk"><a href="../puzzle/" target="_blank" rel="noopener">🔬 MY Puzzle Lab</a><a class="sub" href="../puzzle/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">두뇌 퍼즐 연구소</span></div>
-    <div class="lk"><a href="../mbti/" target="_blank" rel="noopener">🧩 MY Type Finder</a><a class="sub" href="../mbti/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">나의 성격유형 탐험</span></div>
-    <div class="lk"><a href="../planet/#/teacher" target="_blank" rel="noopener">🪐 MY Planet</a><a class="sub" href="../planet/#/teacher" target="_blank" rel="noopener">교사</a><a class="sub st" href="../planet/" target="_blank" rel="noopener">학생</a><span class="small muted">나의 행성 · 캐릭터 꾸미기</span></div>
-    <div class="lk-group">단어 · 게임</div>
-    <div class="lk"><a href="../danuhsup/" target="_blank" rel="noopener">🌳 MY Word Forest</a><a class="sub" href="../danuhsup/#admin" target="_blank" rel="noopener">교사</a><span class="small muted">단어숲</span></div>
-    <div class="lk"><a href="../wordarcade/" target="_blank" rel="noopener">🕹️ MY Word Arcade</a><a class="sub" href="../wordarcade/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">교과서 단어 게임</span></div>
-    <div class="lk"><a href="../wordquest/" target="_blank" rel="noopener">🔤 MY Word Quest</a><a class="sub" href="../wordquest/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">단계별 단어 퀘스트 게임</span></div>
-    <div class="lk-group">퀴즈</div>
-    <div class="lk"><a href="../brainup/" target="_blank" rel="noopener">🧠 MY Brain Up</a><a class="sub" href="../brainup/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">랜덤 상식 퀴즈</span></div>
-    <div class="lk"><a href="../quiz/" target="_blank" rel="noopener">👑 Quiz Queens</a><a class="sub" href="../quiz/" target="_blank" rel="noopener" title="앱 위쪽 [관리자] 탭을 눌러요">교사</a><span class="small muted">룰렛 상식 퀴즈</span></div>
-    <div class="lk"><a href="../quizbattle/teacher.html" target="_blank" rel="noopener">⚔️ MY Quiz Battle</a><a class="sub" href="../quizbattle/teacher.html" target="_blank" rel="noopener">교사</a><a class="sub st" href="../quizbattle/" target="_blank" rel="noopener">학생</a><span class="small muted">실시간 퀴즈 대결 · 팀전·게임 모드</span></div>
-    <div class="lk"><a href="../quizshow/" target="_blank" rel="noopener">🎬 MY Quiz Show</a><span class="small muted">예술제 퀴즈쇼</span></div>
-    <div class="lk-group">수업 도구</div>
-    <div class="lk"><a href="../cloze/" target="_blank" rel="noopener">🧩 MY Cloze</a><a class="sub" href="../cloze/" target="_blank" rel="noopener">교사</a><a class="sub st" href="../cloze/play.html" target="_blank" rel="noopener">학생</a><span class="small muted">빈칸·문장 순서 테스트</span></div>
-    <div class="lk"><a href="../class123/" target="_blank" rel="noopener">⭐ MY Class</a><a class="sub" href="../class123/" target="_blank" rel="noopener">교사</a><span class="small muted">학급 경영 · 수업 관리 · 자리 배치</span></div>
-    <div class="lk"><a href="../seats/" target="_blank" rel="noopener">🪑 MY Seats</a><span class="small muted">자리 바꾸기 · 로그인 없이 사용</span></div>
-    <div class="lk"><a href="../qr/" target="_blank" rel="noopener">🔳 MY QR</a><span class="small muted">QR코드 만들기 · 로그인 없이 사용</span></div>
-    <div class="lk"><a href="../manito/teacher.html" target="_blank" rel="noopener">💌 MY Manito</a><a class="sub" href="../manito/teacher.html" target="_blank" rel="noopener">교사</a><a class="sub st" href="../manito/" target="_blank" rel="noopener">학생</a><span class="small muted">비밀 친구(마니또) 행사</span></div>
-    <div class="lk"><a href="../classtoday/teacher.html" target="_blank" rel="noopener">🪟 MY Class Today</a><a class="sub" href="../classtoday/teacher.html" target="_blank" rel="noopener">교사</a><a class="sub st" href="../classtoday/" target="_blank" rel="noopener">학생</a><span class="small muted">우리 반 오늘 · 알림장·시간표·급식·전자칠판</span></div>
-    <div class="lk"><a href="../lunch/" target="_blank" rel="noopener">🍚 오늘의 급식</a><span class="small muted">학교 급식 보기 · 로그인 없이 사용</span></div>
-    <div class="lk"><a href="../rolling/teacher.html" target="_blank" rel="noopener">💝 MY Rolling Paper</a><a class="sub" href="../rolling/teacher.html" target="_blank" rel="noopener">교사</a><a class="sub st" href="../rolling/" target="_blank" rel="noopener">학생</a><span class="small muted">우리 반 롤링페이퍼 · 학교 계정</span></div>
-    <div class="lk"><a href="../vote/teacher.html" target="_blank" rel="noopener">🗳️ MY Class Vote</a><a class="sub" href="../vote/teacher.html" target="_blank" rel="noopener">교사</a><a class="sub st" href="../vote/" target="_blank" rel="noopener">학생</a><span class="small muted">우리 반 선거 · 학교 계정</span></div>
-    <div class="lk"><a href="../ballot/" target="_blank" rel="noopener">📮 MY Ballot Box</a><a class="sub" href="../ballot/online/teacher.html" target="_blank" rel="noopener">교사</a><a class="sub st" href="../ballot/online/" target="_blank" rel="noopener">학생</a><span class="small muted">우리 반 투표소 · 로그인 없이</span></div>
-    <div class="lk"><a href="../textbook/" target="_blank" rel="noopener">📘 영어 교과서 수업실</a><a class="sub" href="../textbook/admin.html" target="_blank" rel="noopener">교사</a><span class="small muted">전자칠판 수업 자료</span></div>
-    <div class="lk"><a href="../me/" target="_blank" rel="noopener">🧭 MY English Journey</a><span class="small muted">학생 기록 페이지</span></div>
-    <div class="lk"><a href="../" target="_blank" rel="noopener">🏠 MYeVerse</a><span class="small muted">첫 페이지</span></div>
-  </div>
-</details>
+    <section id="conn" class="conn hidden" aria-label="저장소 연결"></section>
 
-<section id="conn" class="conn"></section>
+    <section class="filters" id="filters" aria-label="보고 싶은 반과 기간">
+      <div class="who-strip" id="whoStrip"></div>
+      <div class="when">
+        <div class="seg" id="periodSeg"></div>
+        <select id="fPeriod" class="in" aria-label="다른 기간"></select>
+        <span id="customRange" class="hidden"><input type="date" id="fFrom" class="in" aria-label="시작 날짜"> <span class="muted">부터</span> <input type="date" id="fTo" class="in" aria-label="끝 날짜"></span>
+      </div>
+    </section>
 
-<section class="filters card">
-  <label>학년 <select id="fGrade"></select></label>
-  <label>반 <select id="fClass"></select></label>
-  <label>기간
-    <select id="fPeriod">
-      <option value="today">오늘</option>
-      <option value="week" selected>이번 주</option>
-      <option value="7d">최근 7일</option>
-      <option value="month">이번 달</option>
-      <option value="30d">최근 30일</option>
-      <option value="all">전체</option>
-      <option value="custom">직접 선택</option>
-    </select>
-  </label>
-  <span id="customRange" class="hidden">
-    <input type="date" id="fFrom"> ~ <input type="date" id="fTo">
-  </span>
-  <label class="grow">검색 <input id="fQ" type="search" placeholder="이름 · 이메일"></label>
-  <details class="appsel">
-    <summary>표시할 앱</summary>
-    <div id="appToggles"></div>
-  </details>
-</section>
+    <main id="view" tabindex="-1"></main>
 
-<section id="kpis" class="kpis"></section>
-
-<nav class="tabs" id="tabs">
-  <button data-tab="class" class="on">📊 반별 요약</button>
-  <button data-tab="students">👤 학생별</button>
-  <button data-tab="idle">😴 관심 필요</button>
-  <button data-tab="feed">🕒 최근 활동</button>
-  <button data-tab="reward">🎁 보상</button>
-</nav>
-
-<main id="view"></main>
-
-<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
-  <div class="modal-box">
-    <button class="modal-x" id="modalX" aria-label="닫기">✕</button>
-    <div id="modalBody"></div>
+    <section id="apps" class="hidden" aria-label="앱 목록">
+      <div class="page-head">
+        <div><h2>앱 목록</h2><p>번호를 누르면 학생이 찍을 QR코드가 크게 떠요. 별을 누르면 홈의 자주 쓰는 앱에 들어가요.</p></div>
+        <div class="page-tools"><label class="find"><svg><use href="#i-search"/></svg><input id="appQ" type="search" placeholder="앱 이름이나 번호" autocomplete="off" aria-label="앱 찾기"></label><div class="seg" id="appsMode"><button type="button" data-mode="no">번호순</button><button type="button" data-mode="my">내 배치</button></div>
+          <button type="button" class="btn" id="btnLayout"><svg><use href="#i-edit"/></svg>배치 편집</button></div>
+      </div>
+      <div class="bands" id="appBands"></div>
+      <div id="appsEditor"></div>
+      <div id="appsBoard"></div>
+    </section>
   </div>
 </div>
-<div id="toast" class="toast hidden"></div>
 
-<script type="module" src="hub.js?v=56"></script>
-<script type="module" src="layout.js?v=3"></script>
+<!-- 앱 목록의 원본이에요. 화면은 apps.js가 이 목록을 읽어 그려요.
+     새 앱: 번호 분류(lk-group) 안에 <div class="lk" data-no="번호" data-art="myeverse/assets 의 그림 이름"> 한 줄을 넣어요.
+     첫 링크 = 앱, class="sub" = 교사 화면, class="sub st" = 학생 화면. data-main="이름"을 쓰면 첫 링크 단추가 따로 보여요. -->
+<div id="launcher" hidden>
+  <div class="links">
+    <div class="lk-group" data-band="1">매일 · 나</div>
+    <div class="lk" data-no="1" data-art="daily.jpg"><a href="../daily/#/teacher" target="_blank" rel="noopener">☀️ MY Daily</a><a class="sub" href="../daily/#/teacher" target="_blank" rel="noopener">교사</a><a class="sub st" href="../daily/" target="_blank" rel="noopener">학생</a><span class="small muted">매일 17분 맞춤 공부</span></div>
+    <div class="lk" data-no="2" data-art="today.jpg"><a href="../today/" target="_blank" rel="noopener">📅 MY Today</a><a class="sub" href="../today/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">오늘의 영어 · 학교 일정</span></div>
+    <div class="lk" data-no="3" data-art="journey.jpg"><a href="../me/" target="_blank" rel="noopener">🧭 MY English Journey</a><span class="small muted">학생 기록 페이지</span></div>
+    <div class="lk" data-no="4" data-art="planet.jpg?v=2"><a href="../planet/#/teacher" target="_blank" rel="noopener">🪐 MY Planet</a><a class="sub" href="../planet/#/teacher" target="_blank" rel="noopener">교사</a><a class="sub st" href="../planet/" target="_blank" rel="noopener">학생</a><span class="small muted">나의 행성 · 캐릭터 꾸미기</span></div>
+    <div class="lk" data-no="5" data-art="type-finder.jpg"><a href="../mbti/" target="_blank" rel="noopener">🧩 MY Type Finder</a><a class="sub" href="../mbti/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">나의 성격유형 탐험</span></div>
+    <div class="lk-group" data-band="10">읽기 · 교과서</div>
+    <div class="lk" data-no="11" data-art="reading-passport.jpg"><a href="../app/" target="_blank" rel="noopener">📖 MY Reading Passport</a><a class="sub" href="../app/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">독서 여권</span></div>
+    <div class="lk" data-no="12" data-art="knowledge-passport.jpg"><a href="../reading2/app/" target="_blank" rel="noopener">🔭 MY Knowledge Passport</a><a class="sub" href="../reading2/app/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">지식 여권</span></div>
+    <div class="lk" data-no="13" data-art="reading-metro.jpg"><a href="../metro/" target="_blank" rel="noopener">🚇 MY Reading Metro</a><a class="sub" href="../metro/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">교과서 메트로</span></div>
+    <div class="lk" data-no="14" data-art="textbook.jpg"><a href="../lessonlab/" target="_blank" rel="noopener">🧪 MY Lesson Lab</a><a class="sub" href="../lessonlab/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">교과서 단원 워크북</span></div>
+    <div class="lk" data-no="15" data-art="lesson-escape.jpg"><a href="../escape/" target="_blank" rel="noopener">🗝️ MY Lesson Escape</a><a class="sub" href="../escape/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">교과서 방탈출</span></div>
+    <div class="lk" data-no="16" data-art="story.jpg"><a href="../story/" target="_blank" rel="noopener">📸 MY Story Choice</a><a class="sub" href="../story/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">선택형 영어 이야기</span></div>
+    <div class="lk-group" data-band="20">단어 · 게임</div>
+    <div class="lk" data-no="21" data-art="word-forest.jpg"><a href="../danuhsup/" target="_blank" rel="noopener">🌳 MY Word Forest</a><a class="sub" href="../danuhsup/#admin" target="_blank" rel="noopener">교사</a><span class="small muted">단어숲</span></div>
+    <div class="lk" data-no="22" data-art="word-arcade.jpg?v=2"><a href="../wordarcade/" target="_blank" rel="noopener">🕹️ MY Word Arcade</a><a class="sub" href="../wordarcade/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">교과서 단어 게임</span></div>
+    <div class="lk" data-no="23" data-art="word-quest.jpg"><a href="../wordquest/" target="_blank" rel="noopener">🔤 MY Word Quest</a><a class="sub" href="../wordquest/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">단계별 단어 퀘스트 게임</span></div>
+    <div class="lk" data-no="24" data-art="sentence-gym.jpg"><a href="../sentence/" target="_blank" rel="noopener">🏋️ MY Sentence Gym</a><a class="sub" href="../sentence/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">교과서 문장 체육관</span></div>
+    <div class="lk-group" data-band="30">문법</div>
+    <div class="lk" data-no="31" data-art="grammar.jpg"><a href="../grammar/" target="_blank" rel="noopener">✏️ MY Grammar</a><a class="sub" href="../grammar/admin.html" target="_blank" rel="noopener">교사</a><span class="small muted">영어 문법 학습실</span></div>
+    <div class="lk" data-no="32" data-art="grammar.jpg"><a href="../grammar2/" target="_blank" rel="noopener">🏠 MY Grammar 2.0</a><a class="sub" href="../grammar2/#teacher" target="_blank" rel="noopener">교사</a><span class="small muted">중고등 문법의 집</span></div>
+    <div class="lk" data-no="33" data-art="grammar.jpg"><a href="../xray/" target="_blank" rel="noopener">🩻 MY Sentence X-ray</a><a class="sub" href="../xray/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">품사·문장성분·절</span></div>
+    <div class="lk-group" data-band="40">말하기 · 쓰기</div>
+    <div class="lk" data-no="41" data-art="speaking.jpg"><a href="../speaking/" target="_blank" rel="noopener">🎤 MY Speaking</a><a class="sub" href="../speaking/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">말하기 연습</span></div>
+    <div class="lk" data-no="42" data-art="writing.jpg"><a href="../writing1/" target="_blank" rel="noopener">✍️ MY Writing Tutor</a><a class="sub" href="../writing1/" target="_blank" rel="noopener" title="교사 계정으로 로그인하면 교사 대시보드가 열려요">교사</a><span class="small muted">AI 영작문 튜터</span></div>
+    <div class="lk" data-no="43" data-art="pattern-writing.jpg"><a href="../pattern/" target="_blank" rel="noopener">🧱 MY Pattern Writing</a><a class="sub" href="../pattern/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">패턴 작문</span></div>
+    <div class="lk" data-no="44" data-art="cinquain.jpg"><a href="../cinquain/teacher.html" target="_blank" rel="noopener">🖼️ MY Cinquain</a><a class="sub" href="../cinquain/teacher.html" target="_blank" rel="noopener">교사</a><a class="sub st" href="../cinquain/" target="_blank" rel="noopener">학생</a><span class="small muted">다섯 줄 영시 전시관</span></div>
+    <div class="lk" data-no="45" data-art="cloze.jpg"><a href="../cloze/" target="_blank" rel="noopener">🧩 MY Cloze</a><a class="sub" href="../cloze/" target="_blank" rel="noopener">교사</a><a class="sub st" href="../cloze/play.html" target="_blank" rel="noopener">학생</a><span class="small muted">빈칸·문장 순서 테스트</span></div>
+    <div class="lk" data-no="46" data-art="listening.jpg"><a href="../listening/" target="_blank" rel="noopener">🎧 MY Listening</a><a class="sub" href="../listening/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">영어 듣기 유형·실전·기출</span></div>
+    <div class="lk" data-no="47" data-art="board.jpg"><a href="../board/teacher.html" target="_blank" rel="noopener">📌 MY Board</a><a class="sub" href="../board/teacher.html" target="_blank" rel="noopener">교사</a><a class="sub st" href="../board/" target="_blank" rel="noopener">학생</a><span class="small muted">모두의 담벼락 · 전시</span></div>
+    <div class="lk-group" data-band="50">레벨 · 기초</div>
+    <div class="lk" data-no="51" data-art="level-test.jpg"><a href="../level/" target="_blank" rel="noopener">🧭 MY Level Test</a><a class="sub" href="../level/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">레벨 테스트</span></div>
+    <div class="lk" data-no="52" data-art="vocab-test.jpg"><a href="../vocab/" target="_blank" rel="noopener">🔠 MY Vocab Test</a><a class="sub" href="../vocab/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">어휘 레벨 테스트</span></div>
+    <div class="lk" data-no="53" data-art="grammar.jpg"><a href="../grammartest/" target="_blank" rel="noopener">📐 MY Grammar Test</a><a class="sub" href="../grammartest/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">문법 레벨 테스트</span></div>
+    <div class="lk" data-no="54" data-art="level-test.jpg"><a href="../basic/" target="_blank" rel="noopener">🌱 MY Basic Test</a><a class="sub" href="../basic/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">기초 레벨 테스트</span></div>
+    <div class="lk" data-no="55" data-art="grammar.jpg"><a href="../steps/" target="_blank" rel="noopener">🪜 MY Basic Steps</a><a class="sub" href="../steps/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">기초 영어 단계 학습</span></div>
+    <div class="lk" data-no="56" data-art="grammar.jpg"><a href="../boost/" target="_blank" rel="noopener">🌿 MY Basic Boost</a><a class="sub" href="../boost/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">기초학력 다지기</span></div>
+    <div class="lk-group" data-band="60">다른 교과</div>
+    <div class="lk" data-no="61" data-art="history.jpg"><a href="../history/" target="_blank" rel="noopener">🏛️ MY History Museum</a><a class="sub" href="../history/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">역사 박물관</span></div>
+    <div class="lk" data-no="62" data-art="history-exam.jpg"><a href="../historyexam/" target="_blank" rel="noopener">📜 MY History Exam</a><a class="sub" href="../historyexam/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">한국사능력검정 대비</span></div>
+    <div class="lk" data-no="63" data-art="korean-vocab-test.jpg"><a href="../korvocab/" target="_blank" rel="noopener">🌲 MY Korean Vocab Test</a><a class="sub" href="../korvocab/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">말숲 · 한국어 어휘 테스트</span></div>
+    <div class="lk" data-no="64" data-art="computer-exam.jpg"><a href="../computerexam/" target="_blank" rel="noopener">💻 MY Computer Exam</a><a class="sub" href="../computerexam/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">컴활 2급 필기</span></div>
+    <div class="lk" data-no="65" data-art="quiz-show.jpg"><a href="../quizshow/" target="_blank" rel="noopener">🎬 MY Quiz Show</a><span class="small muted">예술제 퀴즈쇼</span></div>
+    <div class="lk-group" data-band="70">퀴즈 · 퍼즐</div>
+    <div class="lk" data-no="71" data-art="brain-up.jpg"><a href="../brainup/" target="_blank" rel="noopener">🧠 MY Brain Up</a><a class="sub" href="../brainup/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">랜덤 상식 퀴즈</span></div>
+    <div class="lk" data-no="72" data-art="puzzle-lab.jpg"><a href="../puzzle/" target="_blank" rel="noopener">🔬 MY Puzzle Lab</a><a class="sub" href="../puzzle/#/teacher" target="_blank" rel="noopener">교사</a><span class="small muted">두뇌 퍼즐 연구소</span></div>
+    <div class="lk" data-no="73" data-art="quiz-queens.jpg"><a href="../quiz/" target="_blank" rel="noopener">👑 Quiz Queens</a><a class="sub" href="../quiz/" target="_blank" rel="noopener" title="앱 위쪽 [관리자] 탭을 눌러요">교사</a><span class="small muted">룰렛 상식 퀴즈</span></div>
+    <div class="lk" data-no="74" data-art="quiz-battle.jpg"><a href="../quizbattle/teacher.html" target="_blank" rel="noopener">⚔️ MY Quiz Battle</a><a class="sub" href="../quizbattle/teacher.html" target="_blank" rel="noopener">교사</a><a class="sub st" href="../quizbattle/" target="_blank" rel="noopener">학생</a><span class="small muted">실시간 퀴즈 대결 · 팀전·게임 모드</span></div>
+    <div class="lk-group" data-band="80">학급</div>
+    <div class="lk" data-no="81" data-art="classtoday.jpg"><a href="../classtoday/teacher.html" target="_blank" rel="noopener">🪟 MY Class Today</a><a class="sub" href="../classtoday/teacher.html" target="_blank" rel="noopener">교사</a><a class="sub st" href="../classtoday/" target="_blank" rel="noopener">학생</a><span class="small muted">우리 반 오늘 · 알림장·시간표·급식·전자칠판</span></div>
+    <div class="lk" data-no="82" data-art="lunch.jpg"><a href="../lunch/" target="_blank" rel="noopener">🍚 오늘의 급식</a><span class="small muted">학교 급식 보기 · 로그인 없이 사용</span></div>
+    <div class="lk" data-no="83" data-art="vote.jpg"><a href="../vote/teacher.html" target="_blank" rel="noopener">🗳️ MY Class Vote</a><a class="sub" href="../vote/teacher.html" target="_blank" rel="noopener">교사</a><a class="sub st" href="../vote/" target="_blank" rel="noopener">학생</a><span class="small muted">우리 반 선거 · 학교 계정</span></div>
+    <div class="lk" data-no="84" data-art="manito.jpg"><a href="../manito/teacher.html" target="_blank" rel="noopener">💌 MY Manito</a><a class="sub" href="../manito/teacher.html" target="_blank" rel="noopener">교사</a><a class="sub st" href="../manito/" target="_blank" rel="noopener">학생</a><span class="small muted">비밀 친구(마니또) 행사</span></div>
+    <div class="lk" data-no="85" data-art="rolling.jpg"><a href="../rolling/teacher.html" target="_blank" rel="noopener">💝 MY Rolling Paper</a><a class="sub" href="../rolling/teacher.html" target="_blank" rel="noopener">교사</a><a class="sub st" href="../rolling/" target="_blank" rel="noopener">학생</a><span class="small muted">우리 반 롤링페이퍼 · 학교 계정</span></div>
+    <div class="lk-group" data-band="90">교사 도구</div>
+    <div class="lk" data-no="92" data-art="classroom.jpg"><a href="../class123/" target="_blank" rel="noopener">⭐ MY Class</a><a class="sub" href="../class123/" target="_blank" rel="noopener">교사</a><span class="small muted">학급 경영 · 수업 관리 · 자리 배치</span></div>
+    <div class="lk" data-no="93" data-art="textbook.jpg" data-main="수업실"><a href="../textbook/" target="_blank" rel="noopener">📘 영어 교과서 수업실</a><a class="sub" href="../textbook/admin.html" target="_blank" rel="noopener">교사</a><span class="small muted">전자칠판 수업 자료</span></div>
+    <div class="lk" data-no="94" data-art="seats.jpg"><a href="../seats/" target="_blank" rel="noopener">🪑 MY Seats</a><span class="small muted">자리 바꾸기 · 로그인 없이 사용</span></div>
+    <div class="lk" data-no="95" data-art="qr.jpg"><a href="../qr/" target="_blank" rel="noopener">🔳 MY QR</a><span class="small muted">QR코드 만들기 · 로그인 없이 사용</span></div>
+    <div class="lk" data-no="96" data-art="ballot.jpg" data-main="투표소"><a href="../ballot/" target="_blank" rel="noopener">📮 MY Ballot Box</a><a class="sub" href="../ballot/online/teacher.html" target="_blank" rel="noopener">교사</a><a class="sub st" href="../ballot/online/" target="_blank" rel="noopener">학생</a><span class="small muted">우리 반 투표소 · 로그인 없이</span></div>
+    <div class="lk-group" data-band="book">교재 · 전자책</div>
+    <div class="lk" data-art="book-a1-teacher.jpg" data-tag="A1"><a href="../books/passport-a1-teacher/" target="_blank" rel="noopener">📗 MY Reading Passport A1</a><a class="sub" href="../books/passport-a1-teacher/" target="_blank" rel="noopener">교사</a><a class="sub st" href="../books/passport-a1/" target="_blank" rel="noopener">학생</a><span class="small muted">독서 여권 교재 A1</span></div>
+    <div class="lk" data-art="book-a2-teacher.jpg" data-tag="A2"><a href="../books/passport-a2-teacher/" target="_blank" rel="noopener">📗 MY Reading Passport A2</a><a class="sub" href="../books/passport-a2-teacher/" target="_blank" rel="noopener">교사</a><a class="sub st" href="../books/passport-a2/" target="_blank" rel="noopener">학생</a><span class="small muted">독서 여권 교재 A2</span></div>
+    <div class="lk" data-art="book-b1-teacher.jpg" data-tag="B1"><a href="../books/passport-b1-teacher/" target="_blank" rel="noopener">📗 MY Reading Passport B1</a><a class="sub" href="../books/passport-b1-teacher/" target="_blank" rel="noopener">교사</a><a class="sub st" href="../books/passport-b1/" target="_blank" rel="noopener">학생</a><span class="small muted">독서 여권 교재 B1</span></div>
+    <div class="lk" data-art="book-b2-teacher.jpg" data-tag="B2"><a href="../books/passport-b2-teacher/" target="_blank" rel="noopener">📗 MY Reading Passport B2</a><a class="sub" href="../books/passport-b2-teacher/" target="_blank" rel="noopener">교사</a><a class="sub st" href="../books/passport-b2/" target="_blank" rel="noopener">학생</a><span class="small muted">독서 여권 교재 B2</span></div>
+    <div class="lk" data-art="book-open22.jpg"><a href="../books/open22/" target="_blank" rel="noopener">📘 22번 앱을 여세요</a><span class="small muted">전자책</span></div>
+    <div class="lk" data-art="book-lecture.jpg"><a href="../books/lecture/" target="_blank" rel="noopener">📘 AI와 함께 수업 앱 만들기</a><span class="small muted">연수 강의안</span></div>
+    <div class="lk" data-art="book-report.jpg"><a href="../books/report/" target="_blank" rel="noopener">📘 MYeVerse 구축·운영</a><span class="small muted">사례 보고서</span></div>
+    <div class="lk-group" data-band="site">사이트</div>
+    <div class="lk"><a href="../" target="_blank" rel="noopener">🏠 MYeVerse</a><span class="small muted">첫 페이지</span></div>
+  </div>
+</div>
+
+<div id="sheet" class="sheet-wrap hidden"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName"><div id="modalBody"></div></div></div>
+<dialog id="seekBox" class="seek-box" aria-label="찾기"><div class="seek-in"><svg><use href="#i-search"/></svg><input id="seekQ" type="search" autocomplete="off" placeholder="학생 이름·닉네임, 앱 이름·번호" aria-label="찾을 말"><button type="button" class="ico" data-close aria-label="닫기"><svg><use href="#i-x"/></svg></button></div><div id="seekList" role="listbox"></div></dialog>
+<dialog id="themeBox" class="box" aria-labelledby="themeT"></dialog>
+<dialog id="qrBox" class="box qr-box" aria-labelledby="qrT"></dialog>
+<div id="tip" class="tip hidden" role="status"></div>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script type="module" src="hub.js?v=57"></script>
+<script type="module" src="layout.js?v=4"></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

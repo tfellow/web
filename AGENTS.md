@@ -24,7 +24,7 @@ ChatGPT·Codex, Antigravity·Gemini, Claude 등 이 저장소에서 작업하는
 4. **학생 로그인**: 기본은 학교 계정(@smy.ms.kr)만이에요. 다른 이메일을 허용하는 설정은 만들되, **처음에는 꺼 둬요.**
 5. **교사 화면**: 주소로 바로 열 수 있게 만들어요 (예: `#/teacher` 또는 `admin.html`).
 6. **Teacher Hub (`teacher/`)**:
-   - `teacher/index.html` 앱 바로가기에 등록하고, 교사 화면이 있으면 "교사" 표시 링크를 달아요.
+   - `teacher/index.html`의 앱 원본 목록 `#launcher`에 알맞은 분류를 골라 한 줄 등록해요. `data-no`(앱 번호), `data-art`(카드 그림)를 넣고, 교사 화면이 있으면 "교사" 표시 링크(`a.sub`)를, 학생 화면은 `a.sub.st`로 달아요.
    - `teacher/hub.js`에서 학생 기록을 모아요: `APPS` 목록, `sbLoad()` 안의 불러오기, `cell()`, `studentSummary()`, `evValue()`, 그리고 두 군데의 `clearApps([...])` 목록.
 7. **학생 페이지 MY English Journey (`me/index.html`)**: `APPS` 목록과 앱별 기록 카드를 넣어요.
 8. **기록은 서버에 저장해요.** 학생 이메일과 함께 Supabase에 저장해야 Teacher Hub와 학생 페이지에 나와요. 브라우저(localStorage)에만 저장하면 안 돼요.
