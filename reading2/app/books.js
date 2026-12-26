@@ -26,6 +26,16 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "two-socks-one-pair",
+  "title": "Two Socks, One Pair",
+  "titleKo": "양말 두 짝이 한 켤레",
+  "emoji": "🧦",
+  "color": "#3B4A7A",
+  "cefr": "A0",
+  "words": 83,
+  "places": []
+ },
+ {
   "id": "about-insects",
   "title": "About Insects",
   "titleKo": "곤충에 대해",
@@ -142,6 +152,19 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "ring-tailed-lemurs",
+  "title": "Ring-Tailed Lemurs",
+  "titleKo": "줄무늬 꼬리를 가진 여우원숭이",
+  "country": "Madagascar",
+  "emoji": "🐒",
+  "color": "#365243",
+  "cefr": "A0",
+  "words": 80,
+  "places": [
+   "Madagascar"
+  ]
+ },
+ {
   "id": "shadows",
   "title": "Shadows",
   "titleKo": "그림자",
@@ -150,6 +173,19 @@ window.BOOKS = [
   "cefr": "A0",
   "words": 79,
   "places": []
+ },
+ {
+  "id": "slow-sloths",
+  "title": "Slow, Slow Sloths",
+  "titleKo": "느릿느릿 나무늘보",
+  "country": "Costa Rica",
+  "emoji": "🦥",
+  "color": "#3F5A36",
+  "cefr": "A0",
+  "words": 84,
+  "places": [
+   "Costa Rica"
+  ]
  },
  {
   "id": "some-kinds-of-dinosaurs",
@@ -180,6 +216,19 @@ window.BOOKS = [
   "cefr": "A0",
   "words": 82,
   "places": []
+ },
+ {
+  "id": "uyuni-salt-mirror",
+  "title": "A Giant Mirror Made of Salt",
+  "titleKo": "소금으로 만든 거대한 하늘 거울",
+  "country": "Bolivia",
+  "emoji": "🪞",
+  "color": "#245071",
+  "cefr": "A0",
+  "words": 76,
+  "places": [
+   "Bolivia"
+  ]
  },
  {
   "id": "wash-your-hands",
@@ -215,6 +264,16 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "winter-sleepers",
+  "title": "Winter Sleepers",
+  "titleKo": "겨울잠을 자는 동물들",
+  "emoji": "🦔",
+  "color": "#5A4636",
+  "cefr": "A0",
+  "words": 77,
+  "places": []
+ },
+ {
   "id": "your-body",
   "title": "Your Body",
   "titleKo": "여러분의 몸",
@@ -232,6 +291,16 @@ window.BOOKS = [
   "color": "#1B2A4A",
   "cefr": "A0",
   "words": 84,
+  "places": []
+ },
+ {
+  "id": "comet-star-with-a-tail",
+  "title": "A Star with a Tail?",
+  "titleKo": "꼬리가 달린 별일까?",
+  "emoji": "☄️",
+  "color": "#2B3A67",
+  "cefr": "A0",
+  "words": 90,
   "places": []
  },
  {
@@ -348,6 +417,16 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "popcorn-pop",
+  "title": "Pop! Goes the Corn",
+  "titleKo": "펑! 팝콘은 어떻게 터질까요?",
+  "emoji": "🍿",
+  "color": "#714121",
+  "cefr": "A0",
+  "words": 79,
+  "places": []
+ },
+ {
   "id": "railroads",
   "title": "Railroads",
   "titleKo": "철도",
@@ -462,6 +541,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "dol-hareubang",
+  "title": "Jeju's Stone Grandfathers",
+  "titleKo": "돌하르방: 제주의 돌 할아버지",
+  "country": "South Korea",
+  "emoji": "🗿",
+  "color": "#3E4448",
+  "cefr": "A0",
+  "words": 86,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
   "id": "dubai",
   "title": "Dubai",
   "titleKo": "두바이",
@@ -548,6 +640,29 @@ window.BOOKS = [
   "color": "#4f8a3c",
   "cefr": "A0",
   "words": 71,
+  "places": []
+ },
+ {
+  "id": "school-lunch-korea",
+  "title": "School Lunch in Korea",
+  "titleKo": "한국의 학교 급식",
+  "country": "South Korea",
+  "emoji": "🍱",
+  "color": "#67402F",
+  "cefr": "A0",
+  "words": 77,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "inside-a-passport",
+  "title": "What Is Inside a Passport?",
+  "titleKo": "여권 안에는 무엇이 있을까?",
+  "emoji": "🛂",
+  "color": "#213F65",
+  "cefr": "A1",
+  "words": 111,
   "places": []
  },
  {
@@ -809,6 +924,19 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "venus-flytrap",
+  "title": "The Plant That Eats Insects",
+  "titleKo": "벌레를 먹는 식물, 파리지옥",
+  "country": "United States",
+  "emoji": "🪴",
+  "color": "#6B2F3A",
+  "cefr": "A1",
+  "words": 121,
+  "places": [
+   "United States"
+  ]
+ },
+ {
   "id": "why-do-we-have-seasons",
   "title": "Why Do We Have Seasons?",
   "titleKo": "왜 계절이 있을까요?",
@@ -823,6 +951,16 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "why-we-sneeze",
+  "title": "Achoo! Why Do We Sneeze?",
+  "titleKo": "에취! 재채기는 왜 할까?",
+  "emoji": "🤧",
+  "color": "#305849",
+  "cefr": "A1",
+  "words": 112,
+  "places": []
+ },
+ {
   "id": "yawning",
   "title": "Yawning",
   "titleKo": "하품",
@@ -830,6 +968,16 @@ window.BOOKS = [
   "color": "#4a3a7a",
   "cefr": "A1",
   "words": 116,
+  "places": []
+ },
+ {
+  "id": "solar-eclipse",
+  "title": "When the Day Turns Dark",
+  "titleKo": "낮이 어두워지는 날, 일식",
+  "emoji": "🌑",
+  "color": "#2E2F4F",
+  "cefr": "A1",
+  "words": 119,
   "places": []
  },
  {
@@ -1233,6 +1381,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "snowflake-man",
+  "title": "The Snowflake Man",
+  "titleKo": "눈송이 사진가 윌슨 벤틀리",
+  "country": "United States",
+  "emoji": "❄️",
+  "color": "#344A67",
+  "cefr": "A1",
+  "words": 115,
+  "places": [
+   "United States"
+  ]
+ },
+ {
   "id": "cherry-blossoms-in-japan",
   "title": "Cherry Blossoms in Japan",
   "titleKo": "일본의 벚꽃",
@@ -1313,6 +1474,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "nepal-flag",
+  "title": "Nepal's Two-Triangle Flag",
+  "titleKo": "네팔의 특별한 두 삼각형 국기",
+  "country": "Nepal",
+  "emoji": "🇳🇵",
+  "color": "#752F43",
+  "cefr": "A1",
+  "words": 112,
+  "places": [
+   "Nepal"
+  ]
+ },
+ {
   "id": "olympic-sports",
   "title": "Olympic Sports",
   "titleKo": "올림픽 종목",
@@ -1376,6 +1550,19 @@ window.BOOKS = [
   "words": 117,
   "places": [
    "Nigeria"
+  ]
+ },
+ {
+  "id": "tangram-seven-pieces",
+  "title": "Seven Pieces, Many Pictures",
+  "titleKo": "일곱 조각으로 만드는 수많은 그림",
+  "country": "China",
+  "emoji": "🧩",
+  "color": "#7A3B2E",
+  "cefr": "A1",
+  "words": 126,
+  "places": [
+   "China"
   ]
  },
  {
@@ -1508,6 +1695,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "spotlight-effect",
+  "title": "Is Everyone Looking at Me?",
+  "titleKo": "모두 나만 쳐다보는 것 같을 때",
+  "country": "United States",
+  "emoji": "🔦",
+  "color": "#4B3A6B",
+  "cefr": "A2",
+  "words": 155,
+  "places": [
+   "United States"
+  ]
+ },
+ {
   "id": "why-do-we-use-money",
   "title": "Why Do We Use Money?",
   "titleKo": "우리는 왜 돈을 쓸까요?",
@@ -1584,6 +1784,16 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "dogs-and-chocolate",
+  "title": "Why Dogs Can't Eat Chocolate",
+  "titleKo": "개는 왜 초콜릿을 먹으면 안 될까?",
+  "emoji": "🐶",
+  "color": "#593D35",
+  "cefr": "A2",
+  "words": 157,
+  "places": []
+ },
+ {
   "id": "emperor-penguins",
   "title": "Emperor Penguins",
   "titleKo": "황제펭귄",
@@ -1617,6 +1827,16 @@ window.BOOKS = [
   "color": "#6a3a7a",
   "cefr": "A2",
   "words": 159,
+  "places": []
+ },
+ {
+  "id": "honeycomb-six-sides",
+  "title": "Why Are Honeycomb Cells Six-Sided?",
+  "titleKo": "벌집의 방은 왜 육각형일까?",
+  "emoji": "🐝",
+  "color": "#8A5A12",
+  "cefr": "A2",
+  "words": 165,
   "places": []
  },
  {
@@ -1782,6 +2002,20 @@ window.BOOKS = [
    "United States",
    "Russia",
    "South Korea"
+  ]
+ },
+ {
+  "id": "northern-lights",
+  "title": "Dancing Lights in the Sky",
+  "titleKo": "하늘에서 춤추는 빛, 오로라",
+  "country": "Norway",
+  "emoji": "🌌",
+  "color": "#1F5A54",
+  "cefr": "A2",
+  "words": 161,
+  "places": [
+   "Norway",
+   "Iceland"
   ]
  },
  {
@@ -2251,6 +2485,19 @@ window.BOOKS = [
   "color": "#354C3E",
   "cefr": "A2",
   "words": 163,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "kim-man-deok",
+  "title": "Kim Man-deok: The Merchant Who Saved Jeju",
+  "titleKo": "김만덕: 전 재산으로 제주를 구한 여성 상인",
+  "country": "South Korea",
+  "emoji": "🌾",
+  "color": "#6A3D4F",
+  "cefr": "A2",
+  "words": 170,
   "places": [
    "South Korea"
   ]
@@ -2726,6 +2973,16 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "same-birthday-classroom",
+  "title": "Two Birthdays in One Classroom",
+  "titleKo": "우리 반에 생일이 같은 친구가 있을까?",
+  "emoji": "🎂",
+  "color": "#493960",
+  "cefr": "B1",
+  "words": 242,
+  "places": []
+ },
+ {
   "id": "the-loch-ness-monster",
   "title": "The Loch Ness Monster",
   "titleKo": "네스호의 괴물",
@@ -2774,6 +3031,16 @@ window.BOOKS = [
   "places": [
    "South Korea"
   ]
+ },
+ {
+  "id": "cpr-with-a-beat",
+  "title": "Save a Life with a Beat",
+  "titleKo": "노래 박자로 생명을 구해요",
+  "emoji": "❤️",
+  "color": "#7A2E3A",
+  "cefr": "B1",
+  "words": 261,
+  "places": []
  },
  {
   "id": "dodo-birds",
@@ -3051,6 +3318,20 @@ window.BOOKS = [
   "words": 232,
   "places": [
    "Greece"
+  ]
+ },
+ {
+  "id": "beard-and-window-tax",
+  "title": "A Tax on Beards and Windows",
+  "titleKo": "수염과 창문에 매긴 세금",
+  "country": "Russia",
+  "emoji": "🧔",
+  "color": "#5B4030",
+  "cefr": "B1",
+  "words": 258,
+  "places": [
+   "Russia",
+   "United Kingdom"
   ]
  },
  {

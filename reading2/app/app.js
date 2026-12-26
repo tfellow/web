@@ -5,7 +5,7 @@
   var SUPABASE_KEY = "sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF"; // 공개 키 (비밀 키는 절대 넣지 않음)
   var GOOGLE_CLIENT_ID = "359186883636-p0v5hfmvii2b91a4d9cccn5099bbsl0c.apps.googleusercontent.com";
   var SCHOOL_LABEL = "우리 학교";
-  var ASSET_V = "83"; // 파일을 고칠 때마다 index.html 과 여기 숫자를 같이 올려요
+  var ASSET_V = "84"; // 파일을 고칠 때마다 index.html 과 여기 숫자를 같이 올려요
   var BASE = window.APP_BASE || ""; // 미리보기용. 실제 사이트에서는 비어 있음
   var LIBS = {
     d3: "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
@@ -261,7 +261,11 @@
     "Bhutan": { map: "Bhutan", ko: "부탄", iso: "BT", at: [90.4, 27.5] },
     "Venezuela": { map: "Venezuela", ko: "베네수엘라", iso: "VE", at: [-66.6, 7.1] },
     "Taiwan": { map: "Taiwan", ko: "대만", iso: "TW", at: [121, 23.7] },
-    "Pakistan": { map: "Pakistan", ko: "파키스탄", iso: "PK", at: [69.3, 30.4] }
+    "Pakistan": { map: "Pakistan", ko: "파키스탄", iso: "PK", at: [69.3, 30.4] },
+    "Madagascar": { map: "Madagascar", ko: "마다가스카르", iso: "MG", at: [46.7, -19.4] },
+    "Bolivia": { map: "Bolivia", ko: "볼리비아", iso: "BO", at: [-64.7, -16.7] },
+    "Costa Rica": { map: "Costa Rica", ko: "코스타리카", iso: "CR", at: [-84.2, 9.9] },
+    "Nepal": { map: "Nepal", ko: "네팔", iso: "NP", at: [84, 28.2] }
   };
   // 대륙 배지: 각 대륙에 첫 여권 도장을 찍으면 받아요 (지도 이름 → 대륙)
   var CONTINENTS = [
@@ -279,7 +283,8 @@
     "Peru": "SA", "Iraq": "AS", "Mongolia": "AS", "Vietnam": "AS", "Philippines": "AS", "Australia": "OC", "New Zealand": "OC",
     "Mali": "AF", "Kenya": "AF", "Hungary": "EU", "Uruguay": "SA", "Lebanon": "AS", "Panama": "NA",
     "Indonesia": "AS", "Guatemala": "NA", "Bulgaria": "EU",
-    "United Arab Emirates": "AS", "Bhutan": "AS", "Venezuela": "SA", "Taiwan": "AS", "Pakistan": "AS"
+    "United Arab Emirates": "AS", "Bhutan": "AS", "Venezuela": "SA", "Taiwan": "AS", "Pakistan": "AS",
+    "Madagascar": "AF", "Bolivia": "SA", "Costa Rica": "NA", "Nepal": "AS"
   };
 
   var sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
