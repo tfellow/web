@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-26 · Claude · **app (v74)** · (선생님 요청) MY Reading Passport에 유명 고전의 에피소드 30편: 곰돌이 푸 5, 빨간 머리 앤 3, 앨리스 3, 피노키오 2, 톰 소여 2와 피터 팬·오즈·올리버·비밀의 화원·작은 아씨들·하이디·블랙 뷰티·걸리버·돈키호테·토드·오디세우스·레 미제라블·로빈슨 크루소·삼국지·서유기 한 장면씩 (Pre-A1 9 · A1 14 · A2 7, 모두 642권). 모두 저작권이 끝난 원작. 28편은 공개된 원문과 대조. 초안 Codex, 정답 가리고 풀기(300문항 모두 일치)·문장 검토 Antigravity, 검수·서버·배포 Claude. books·quiz_questions에 추가 SQL 실행 완료(642권 6,420문항, 10문항이 아닌 책 0). 학생 실제 로그인 확인은 남음
 - 2026-12-26 · Claude · **app (v73)** · (선생님 요청) MY Reading Passport에 새 책 40권: 미국·영국·캐나다·아일랜드 어린이 필독 동화와 전설 24권, 이솝우화 16권 (Pre-A1 15 · A1 23 · A2 2, 모두 612권). 초안 Codex, 정답 가리고 풀기·문장 검토 Antigravity, 검수·서버·배포 Claude. books·quiz_questions에 추가 SQL 실행 완료(612권·6,120문항 확인), guide.html 권수 맞춤 · (이 커밋)
 - 2026-12-26 · Claude · **story (v4), myeverse, teacher (hub.js v56)** · (선생님 요청) MY Story Choice에 문학 작품 속 이야기 세 편 추가: 『빨간 머리 앤』 They Wanted a Boy(`anne`, 34장면), 『오페라의 유령』 He Called It Love(`phantom`, 25장면), 『오만과 편견』 I'm Never Wrong About People(`pride`, 23장면). 결말은 여섯씩, A2·B1, Kokoro 목소리 164개(45MB), 그림 88장. 세 작품의 표지·포스터 제목 자리를 얼굴이 가리지 않게 조정, 안내(guide.html)·첫 페이지 카드와 검색어·선생님 결말 이름·자료 수 세기 갱신. SQL 변경 없음 · 이 커밋
 - 2026-12-26 · Claude · **myeverse (stats.json)** · (선생님 요청) 자료 수 세기(tools/count-content.mjs)를 바로 돌려 첫 페이지 16번 카드를 이야기 5편 · 결말 30가지로 갱신. 다른 앱 숫자는 그대로 · (이 커밋)

@@ -9902,5 +9902,487 @@ window.BOOKS = [
   "places": [
    "United Kingdom"
   ]
+ },
+ {
+  "id": "eeyore-loses-his-tail",
+  "title": "Eeyore Loses His Tail",
+  "titleKo": "꼬리를 잃어버린 이요르",
+  "author": "A. A. Milne",
+  "authorKo": "A. A. 밀른",
+  "country": "United Kingdom",
+  "emoji": "🫏",
+  "color": "#595C81",
+  "cefr": "A0",
+  "lexile": "약 380L",
+  "words": 101,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "mary-and-the-secret-key",
+  "title": "Mary and the Secret Key",
+  "titleKo": "메리와 비밀 화원의 열쇠",
+  "author": "Frances Hodgson Burnett",
+  "authorKo": "프랜시스 호지슨 버넷",
+  "country": "United Kingdom",
+  "emoji": "🔑",
+  "color": "#396B50",
+  "cefr": "A0",
+  "lexile": "약 390L",
+  "words": 104,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "oliver-asks-for-more",
+  "title": "Oliver Asks for More",
+  "titleKo": "한 그릇 더 달라고 한 올리버",
+  "author": "Charles Dickens",
+  "authorKo": "찰스 디킨스",
+  "country": "United Kingdom",
+  "emoji": "🥣",
+  "color": "#495D72",
+  "cefr": "A0",
+  "lexile": "약 410L",
+  "words": 107,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "peter-pans-lost-shadow",
+  "title": "Peter Pan’s Lost Shadow",
+  "titleKo": "그림자를 잃어버린 피터 팬",
+  "author": "J. M. Barrie",
+  "authorKo": "J. M. 배리",
+  "country": "United Kingdom",
+  "emoji": "🪡",
+  "color": "#34685D",
+  "cefr": "A0",
+  "lexile": "약 400L",
+  "words": 101,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "pinocchios-long-nose",
+  "title": "Pinocchio’s Long Nose",
+  "titleKo": "길어진 피노키오의 코",
+  "author": "Carlo Collodi",
+  "authorKo": "카를로 콜로디",
+  "country": "Italy",
+  "emoji": "🪵",
+  "color": "#86503F",
+  "cefr": "A0",
+  "lexile": "약 410L",
+  "words": 101,
+  "places": [
+   "Italy"
+  ]
+ },
+ {
+  "id": "pooh-and-piglet-follow-the-tracks",
+  "title": "Pooh and Piglet Follow the Tracks",
+  "titleKo": "발자국을 따라간 푸와 피글렛",
+  "author": "A. A. Milne",
+  "authorKo": "A. A. 밀른",
+  "country": "United Kingdom",
+  "emoji": "🐾",
+  "color": "#416581",
+  "cefr": "A0",
+  "lexile": "약 400L",
+  "words": 100,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "pooh-and-the-bees",
+  "title": "Pooh and the Bees",
+  "titleKo": "푸와 벌꿀 나무",
+  "author": "A. A. Milne",
+  "authorKo": "A. A. 밀른",
+  "country": "United Kingdom",
+  "emoji": "🐝",
+  "color": "#86601F",
+  "cefr": "A0",
+  "lexile": "약 390L",
+  "words": 98,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "pooh-gets-stuck",
+  "title": "Pooh Gets Stuck",
+  "titleKo": "토끼 굴에 끼인 푸",
+  "author": "A. A. Milne",
+  "authorKo": "A. A. 밀른",
+  "country": "United Kingdom",
+  "emoji": "🍯",
+  "color": "#855338",
+  "cefr": "A0",
+  "lexile": "약 370L",
+  "words": 97,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "the-secret-of-the-wizard-of-oz",
+  "title": "The Secret of the Wizard of Oz",
+  "titleKo": "오즈의 마법사의 비밀",
+  "author": "L. Frank Baum",
+  "authorKo": "L. 프랭크 바움",
+  "country": "United States",
+  "emoji": "🎈",
+  "color": "#4D547D",
+  "cefr": "A0",
+  "lexile": "약 410L",
+  "words": 110,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "a-mad-tea-party",
+  "title": "A Mad Tea Party",
+  "titleKo": "앨리스와 이상한 다과회",
+  "author": "Lewis Carroll",
+  "authorKo": "루이스 캐럴",
+  "country": "United Kingdom",
+  "emoji": "🫖",
+  "color": "#665384",
+  "cefr": "A1",
+  "lexile": "약 490L",
+  "words": 169,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "alice-and-humpty-dumpty",
+  "title": "Alice and Humpty Dumpty",
+  "titleKo": "앨리스와 험프티 덤프티",
+  "author": "Lewis Carroll",
+  "authorKo": "루이스 캐럴",
+  "country": "United Kingdom",
+  "emoji": "🥚",
+  "color": "#535D89",
+  "cefr": "A1",
+  "lexile": "약 470L",
+  "words": 154,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "anne-breaks-her-slate",
+  "title": "Anne Breaks Her Slate",
+  "titleKo": "석판을 깨뜨린 앤",
+  "author": "Lucy Maud Montgomery",
+  "authorKo": "루시 모드 몽고메리",
+  "country": "Canada",
+  "emoji": "📝",
+  "color": "#81505B",
+  "cefr": "A1",
+  "lexile": "약 480L",
+  "words": 154,
+  "places": [
+   "Canada"
+  ]
+ },
+ {
+  "id": "annes-green-hair",
+  "title": "Anne’s Green Hair",
+  "titleKo": "초록 머리가 된 앤",
+  "author": "Lucy Maud Montgomery",
+  "authorKo": "루시 모드 몽고메리",
+  "country": "Canada",
+  "emoji": "🪞",
+  "color": "#376856",
+  "cefr": "A1",
+  "lexile": "약 460L",
+  "words": 165,
+  "places": [
+   "Canada"
+  ]
+ },
+ {
+  "id": "annes-strange-cake",
+  "title": "Anne’s Strange Cake",
+  "titleKo": "앤의 이상한 케이크",
+  "author": "Lucy Maud Montgomery",
+  "authorKo": "루시 모드 몽고메리",
+  "country": "Canada",
+  "emoji": "🍰",
+  "color": "#895367",
+  "cefr": "A1",
+  "lexile": "약 470L",
+  "words": 158,
+  "places": [
+   "Canada"
+  ]
+ },
+ {
+  "id": "black-beauty-and-the-broken-bridge",
+  "title": "Black Beauty and the Broken Bridge",
+  "titleKo": "블랙 뷰티와 끊어진 다리",
+  "author": "Anna Sewell",
+  "authorKo": "애나 슈얼",
+  "country": "United Kingdom",
+  "emoji": "🐎",
+  "color": "#405A72",
+  "cefr": "A1",
+  "lexile": "약 490L",
+  "words": 160,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "don-quixote-and-the-windmills",
+  "title": "Don Quixote and the Windmills",
+  "titleKo": "풍차와 싸운 돈키호테",
+  "author": "Miguel de Cervantes",
+  "authorKo": "미겔 데 세르반테스",
+  "country": "Spain",
+  "emoji": "🐴",
+  "color": "#865337",
+  "cefr": "A1",
+  "lexile": "약 480L",
+  "words": 149,
+  "places": [
+   "Spain"
+  ]
+ },
+ {
+  "id": "eeyores-birthday",
+  "title": "Eeyore’s Birthday",
+  "titleKo": "이요르의 생일",
+  "author": "A. A. Milne",
+  "authorKo": "A. A. 밀른",
+  "country": "United Kingdom",
+  "emoji": "🎈",
+  "color": "#426780",
+  "cefr": "A1",
+  "lexile": "약 450L",
+  "words": 155,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "gulliver-in-the-land-of-giants",
+  "title": "Gulliver in the Land of Giants",
+  "titleKo": "거인 나라에 간 걸리버",
+  "author": "Jonathan Swift",
+  "authorKo": "조너선 스위프트",
+  "country": "Ireland",
+  "emoji": "⛵",
+  "color": "#316773",
+  "cefr": "A1",
+  "lexile": "약 500L",
+  "words": 164,
+  "places": [
+   "Ireland",
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "heidi-and-the-white-rolls",
+  "title": "Heidi and the White Rolls",
+  "titleKo": "하이디와 하얀 빵",
+  "author": "Johanna Spyri",
+  "authorKo": "요하나 슈피리",
+  "country": "Switzerland",
+  "emoji": "🧺",
+  "color": "#486B51",
+  "cefr": "A1",
+  "lexile": "약 460L",
+  "words": 156,
+  "places": [
+   "Switzerland",
+   "Germany"
+  ]
+ },
+ {
+  "id": "pinocchio-in-the-land-of-toys",
+  "title": "Pinocchio in the Land of Toys",
+  "titleKo": "장난감 나라에 간 피노키오",
+  "author": "Carlo Collodi",
+  "authorKo": "카를로 콜로디",
+  "country": "Italy",
+  "emoji": "🫏",
+  "color": "#806035",
+  "cefr": "A1",
+  "lexile": "약 480L",
+  "words": 161,
+  "places": [
+   "Italy"
+  ]
+ },
+ {
+  "id": "the-march-sisters-christmas",
+  "title": "The March Sisters’ Christmas",
+  "titleKo": "네 자매의 크리스마스 아침",
+  "author": "Louisa May Alcott",
+  "authorKo": "루이자 메이 올콧",
+  "country": "United States",
+  "emoji": "🎁",
+  "color": "#386552",
+  "cefr": "A1",
+  "lexile": "약 460L",
+  "words": 160,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "the-queens-croquet-game",
+  "title": "The Queen’s Croquet Game",
+  "titleKo": "하트 여왕의 크로케 경기",
+  "author": "Lewis Carroll",
+  "authorKo": "루이스 캐럴",
+  "country": "United Kingdom",
+  "emoji": "🦩",
+  "color": "#8B3E52",
+  "cefr": "A1",
+  "lexile": "약 500L",
+  "words": 165,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "tom-sawyer-and-the-fence",
+  "title": "Tom Sawyer and the Fence",
+  "titleKo": "톰 소여의 울타리 칠하기",
+  "author": "Mark Twain",
+  "authorKo": "마크 트웨인",
+  "country": "United States",
+  "emoji": "🖌️",
+  "color": "#52694A",
+  "cefr": "A1",
+  "lexile": "약 470L",
+  "words": 160,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "odysseus-and-the-cyclops",
+  "title": "Odysseus and the Cyclops",
+  "titleKo": "오디세우스와 외눈박이 거인",
+  "author": "Homer",
+  "authorKo": "호메로스",
+  "country": "Greece",
+  "emoji": "🐏",
+  "color": "#345975",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 213,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "robinson-crusoe-and-the-footprint",
+  "title": "Robinson Crusoe and the Footprint",
+  "titleKo": "로빈슨 크루소와 발자국",
+  "author": "Daniel Defoe",
+  "authorKo": "대니얼 디포",
+  "country": "United Kingdom",
+  "emoji": "👣",
+  "color": "#35676A",
+  "cefr": "A2",
+  "lexile": "약 580L",
+  "words": 219,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "the-bishops-candlesticks",
+  "title": "The Bishop’s Candlesticks",
+  "titleKo": "주교의 은촛대",
+  "author": "Victor Hugo",
+  "authorKo": "빅토르 위고",
+  "country": "France",
+  "emoji": "🕯️",
+  "color": "#795342",
+  "cefr": "A2",
+  "lexile": "약 590L",
+  "words": 212,
+  "places": [
+   "France"
+  ]
+ },
+ {
+  "id": "the-monkey-king-steals-the-peaches",
+  "title": "The Monkey King Steals the Peaches",
+  "titleKo": "천상의 복숭아를 훔친 손오공",
+  "author": "Wu Cheng’en",
+  "authorKo": "오승은",
+  "country": "China",
+  "emoji": "🍑",
+  "color": "#864D57",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 228,
+  "places": [
+   "China"
+  ]
+ },
+ {
+  "id": "toads-great-escape",
+  "title": "Toad’s Great Escape",
+  "titleKo": "두꺼비 토드의 감옥 탈출",
+  "author": "Kenneth Grahame",
+  "authorKo": "케네스 그레이엄",
+  "country": "United Kingdom",
+  "emoji": "🚂",
+  "color": "#386452",
+  "cefr": "A2",
+  "lexile": "약 590L",
+  "words": 216,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "tom-and-becky-in-the-cave",
+  "title": "Tom and Becky in the Cave",
+  "titleKo": "동굴에 갇힌 톰과 베키",
+  "author": "Mark Twain",
+  "authorKo": "마크 트웨인",
+  "country": "United States",
+  "emoji": "🕯️",
+  "color": "#405579",
+  "cefr": "A2",
+  "lexile": "약 580L",
+  "words": 234,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "zhuge-liang-borrows-arrows",
+  "title": "Zhuge Liang Borrows Arrows",
+  "titleKo": "제갈량의 화살 빌리기",
+  "author": "Luo Guanzhong",
+  "authorKo": "나관중",
+  "country": "China",
+  "emoji": "🏹",
+  "color": "#485D78",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 233,
+  "places": [
+   "China"
+  ]
  }
 ];
