@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#2c2480">
   <title>MY Planet · 나의 행성</title>
   <link rel="icon" href="../assets/myeverse/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header class="site-header">
@@ -28,6 +28,8 @@
       </section>
       <section class="panel">
         <div class="mode" id="mode" hidden></div>
+        <div id="cons" hidden></div>
+        <div id="closet">
         <div class="tabs" id="tabs"></div>
         <div id="items"></div>
         <h2 id="ch">색깔</h2>
@@ -35,6 +37,7 @@
         <div class="cart" id="cart" aria-live="polite" hidden></div>
         <div class="act"><button type="button" id="rand">🎲 아무거나 입히기</button><button type="button" id="off">모두 벗기</button><button type="button" id="snap" class="snap">📸 사진 찍기</button></div>
         <p class="free" id="freeMsg">지금은 모든 캐릭터와 옷을 자유롭게 고를 수 있어요. 기본 옷(반팔 티·반바지) 위에 입혀요. 바꾸면 저절로 저장돼요.</p>
+        </div>
       </section>
     </main>
   </div>
@@ -53,10 +56,12 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
   <script src="dress.js?v=9" defer></script>
-  <script src="app.js?v=9" defer></script>
+  <script src="sky-data.js?v=1" defer></script>
+  <script src="sky.js?v=1" defer></script>
+  <script src="app.js?v=10" defer></script>
   <script src="teacher.js?v=5" defer></script>
-  <script src="stars.js?v=1" defer></script>
-  <script src="auth.js?v=2" defer></script>
+  <script src="stars.js?v=2" defer></script>
+  <script src="auth.js?v=3" defer></script>
   <script src="../assets/my-apps.js?v=35" defer></script>
   <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>

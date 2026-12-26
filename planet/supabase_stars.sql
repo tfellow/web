@@ -43,6 +43,22 @@ create table if not exists public.pl_stars (
   by_email text,                                    -- 선생님 별을 준 사람
   primary key (user_id, key)
 );
+-- 별자리: 별을 하나씩 순서대로 켜요. 별 하나 = price 개. 별의 위치와 이야기는 화면(sky-data.js)에 있고 여기에는 별 수만 있어요
+create table if not exists public.pl_cons (
+  id text primary key, stars int not null check (stars between 1 and 40), price int not null default 1 check (price between 0 and 50), sort int not null
+);
+insert into public.pl_cons (id, stars, sort) select v.id, v.n, v.s from (values
+  ('dipper',7,1), ('orion',8,2), ('cassiopeia',5,3), ('littledipper',7,4), ('cygnus',6,5), ('lyra',5,6), ('aquila',7,7), ('pegasus',8,8),
+  ('aries',4,9), ('taurus',8,10), ('gemini',11,11), ('cancer',5,12), ('leo',9,13), ('virgo',12,14), ('libra',6,15), ('scorpius',14,16),
+  ('sagittarius',8,17), ('capricornus',9,18), ('aquarius',10,19), ('pisces',15,20)) v(id, n, s) on conflict (id) do nothing;
+create table if not exists public.pl_lit (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  con     text not null references public.pl_cons(id),
+  n       int not null check (n > 0),               -- 켠 별 수
+  price   int not null default 0 check (price >= 0), -- 지금까지 쓴 별
+  at      timestamptz not null default now(),       -- 마지막으로 켠 때
+  primary key (user_id, con)
+);
 create index if not exists pl_stars_day_idx on public.pl_stars (user_id, day);
 create table if not exists public.pl_star_apps (
   app text primary key, name text not null, rule text not null, sort int not null, is_on boolean not null default false
@@ -97,7 +113,7 @@ update public.md_items m set price = v.n from (values ('snow',15,8),('cherry',20
  where m.id = v.id and m.price = v.o;
 
 do $$ declare t text; begin
-  foreach t in array array['pl_items','pl_own','pl_stars','pl_star_apps'] loop
+  foreach t in array array['pl_items','pl_own','pl_stars','pl_star_apps','pl_cons','pl_lit'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on public.%I from anon, authenticated', t);
   end loop;
@@ -190,6 +206,7 @@ create or replace function public.pl_balance(p_user uuid) returns int
 language sql stable security definer set search_path = public as $$
   select (coalesce((select sum(n) from pl_stars where user_id = p_user), 0)
         - coalesce((select sum(price) from pl_own where user_id = p_user), 0)
+        - coalesce((select sum(price) from pl_lit where user_id = p_user), 0)
         - coalesce((select sum(price) from md_owned where user_id = p_user), 0))::int $$;
 
 -- MY Daily 의 별도 같은 지갑을 써요 (전에는 MY Daily 코너만 셌어요)
@@ -255,6 +272,8 @@ begin
     'bgs', coalesce((select jsonb_agg(jsonb_build_object('id', id, 'name', name, 'price', price) order by sort) from md_items where active), '[]'),
     'bgown', coalesce((select jsonb_agg(item order by at) from md_owned where user_id = u), '[]'),
     'bg', (select equip from md_users where user_id = u),
+    'lit', coalesce((select jsonb_object_agg(con, n) from pl_lit where user_id = u), '{}'),
+    'sky', coalesce((select jsonb_agg(l.con order by l.at desc) from pl_lit l join pl_cons c on c.id = l.con where l.user_id = u and l.n >= c.stars), '[]'),
     'rules', (select jsonb_agg(jsonb_build_object('name', name, 'rule', rule) order by sort) from pl_star_apps where is_on),
     'recent', coalesce((select jsonb_agg(jsonb_build_object('name', pl_star_name(app, note, key), 'n', n, 'day', day) order by day desc, at desc, key)
       from (select * from pl_stars where user_id = u and n <> 0 order by day desc, at desc, key limit 12) s), '[]'));
@@ -289,6 +308,26 @@ begin
   end loop;
   if tot is distinct from p_sum then raise exception 'PL_PRICE'; end if;
   if tot > bal then raise exception 'PL_STARS'; end if;
+  return pl_home();
+end $$;
+
+-- 별자리의 다음 별 켜기. p_n = 켜고 난 뒤의 별 수. 이미 켠 별이면(두 번 눌림·다시 보냄) 별을 쓰지 않고 그대로 돌려줘요
+create or replace function public.pl_light(p_con text, p_n int) returns jsonb
+language plpgsql volatile security definer set search_path = public as $$
+declare u uuid := auth.uid(); c pl_cons; k int; p int; adm boolean := public.is_admin();
+begin
+  if u is null or not public.pl_allowed() then raise exception 'PL_CLOSED'; end if;
+  if not adm and not (select shop_open from pl_config where id = 1) then raise exception 'PL_SHOP_CLOSED'; end if;
+  select * into c from pl_cons where id = p_con;
+  if c.id is null or p_n is null or p_n not between 1 and c.stars then raise exception 'PL_BAD'; end if;
+  perform pl_settle(u);  -- 여기서 잠가요
+  k := coalesce((select n from pl_lit where user_id = u and con = p_con), 0);
+  if p_n <= k then return pl_home(); end if;
+  if p_n <> k + 1 then raise exception 'PL_BAD'; end if;
+  p := case when adm then 0 else c.price end;
+  if p > pl_balance(u) then raise exception 'PL_STARS'; end if;
+  insert into pl_lit (user_id, con, n, price) values (u, p_con, 1, p)
+    on conflict (user_id, con) do update set n = pl_lit.n + 1, price = pl_lit.price + excluded.price, at = now();
   return pl_home();
 end $$;
 
@@ -342,6 +381,7 @@ begin
     'stars', coalesce((select jsonb_agg(jsonb_build_object('key', case when app = 'teacher' then key end, 'name', pl_star_name(app, note, key), 'n', n, 'day', day) order by day desc, at desc, key)
       from (select * from pl_stars where user_id = u and n <> 0 order by day desc, at desc, key limit 60) s), '[]'),
     'own', coalesce((select jsonb_agg(jsonb_build_object('i', item, 'c', color, 'p', price, 'day', (at at time zone 'Asia/Seoul')::date) order by at desc) from pl_own where user_id = u), '[]'),
+    'sky', coalesce((select jsonb_agg(jsonb_build_object('i', 'sky.' || l.con, 'n', l.n, 'p', l.price, 'day', (l.at at time zone 'Asia/Seoul')::date) order by l.at desc) from pl_lit l where l.user_id = u), '[]'),
     'bgs', coalesce((select jsonb_agg(jsonb_build_object('i', 'bg.' || o.item, 'name', m.name, 'p', o.price, 'day', (o.at at time zone 'Asia/Seoul')::date) order by o.at desc)
       from md_owned o join md_items m on m.id = o.item where o.user_id = u), '[]'));
 end $$;
@@ -382,6 +422,8 @@ begin
     update md_users set equip = null where user_id = u and equip = substr(p_item, 4);
     return;
   end if;
+  -- 별자리는 켠 별을 모두 끄고 쓴 별을 돌려줘요
+  if p_item like 'sky.%' then delete from pl_lit where user_id = u and con = substr(p_item, 5) and price > 0; return; end if;
   select price into p from pl_own where user_id = u and item = p_item and color = p_color;
   if p is null or p = 0 then raise exception 'PL_BAD'; end if;
   if p > 1 and exists (select 1 from pl_own where user_id = u and item = p_item and color <> p_color) then raise exception 'PL_COLOR_FIRST'; end if;
@@ -412,7 +454,7 @@ begin
 end $$;
 
 do $$ declare f text; begin
-  foreach f in array array['pl_home()','pl_buy(jsonb,int)','pl_bg(text)','pl_star_list()','pl_star_count(text[])','pl_star_one(text)','pl_star_give(text[],int,text)',
+  foreach f in array array['pl_home()','pl_buy(jsonb,int)','pl_bg(text)','pl_light(text,int)','pl_star_list()','pl_star_count(text[])','pl_star_one(text)','pl_star_give(text[],int,text)',
     'pl_star_cancel(text,text)','pl_refund(text,text,int)','pl_star_app_set(text,boolean)','pl_shop_set(boolean)'] loop
     execute 'revoke all on function public.' || f || ' from public, anon';
     execute 'grant execute on function public.' || f || ' to authenticated';

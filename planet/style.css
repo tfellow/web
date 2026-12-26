@@ -124,3 +124,22 @@ button.who-teacher{border:0;font:inherit;font-weight:800;min-height:44px;cursor:
 .st-name{border:0;background:none;text-align:left;padding:6px 0;min-height:44px;width:100%;line-height:1.35}
 .st-detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:6px 28px;padding:4px 0 12px}.st-detail h4{margin:6px 0}.st-detail ul{list-style:none;margin:0;padding:0;max-height:320px;overflow:auto}.st-detail li{display:flex;gap:10px;align-items:center;min-height:36px;border-bottom:1px solid #f0ecfb}.st-detail li span{flex:1}
 @media(max-width:560px){.st-wrap th,.st-wrap td{padding:6px 5px}}
+/* 🌌 별자리 */
+.mode{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
+#cons h2{margin:16px 0 8px;font-size:18px}#cons h2 small{font-size:15px;color:#5f5888}
+.s-lead{margin:0;line-height:1.55;word-break:keep-all}
+.s-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.s-card{border:2px solid #3a2f8f;background:linear-gradient(#171452,#2c2480);color:#fff8e8;border-radius:18px;padding:8px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;word-break:keep-all}
+.s-card.done{border-color:#ffc53d}.s-card svg,.s-pic svg:last-child{display:block;width:100%;height:auto}
+.s-card b{font-size:16px}.s-card i{font-style:normal;font-size:14px;color:#d9d3ff}.s-card span{font-size:14px;color:#ffd9ec}.s-card em{font-style:normal;font-weight:800;font-size:15px;color:#ffe08a}
+#cons line,.s-pic line{stroke:#a79df0;stroke-width:1.5;stroke-dasharray:3 5;opacity:.65}#cons line.on,.s-pic line.on{stroke:#ffdf7e;stroke-width:2.2;stroke-dasharray:none;opacity:1}
+.s-dot{fill:#b9b0ee;opacity:.8}.s-dot.on{fill:#fff2bf;opacity:1}.s-glow{fill:url(#skyGlow)}.s-art{opacity:.6}
+.s-next{fill:none;stroke:#ffe08a;stroke-width:2;animation:sNext 1.6s ease-in-out infinite}@keyframes sNext{50%{opacity:.25}}
+.s-pic{background:linear-gradient(#171452,#2c2480);border-radius:18px;padding:6px;max-width:400px;margin:0 auto}.s-pic.fresh .s-art{animation:sArt 1.6s ease-out}@keyframes sArt{from{opacity:0}}
+.s-one .s-msg{margin:10px 0;text-align:center;font-weight:800}.s-one .act{margin:0 0 4px;padding:0;border:0;justify-content:center}.s-one .act button:disabled{opacity:.6}
+.s-story h3{margin:14px 0 6px;font-size:20px;font-family:"Playfair Display",Georgia,serif}.s-text p{margin:0 0 6px;font-size:17px;line-height:1.6}.s-text .ko{font-size:15px;color:#5f5888;margin-bottom:12px}.s-note{color:#5f5888;font-size:15px}
+.s-words{list-style:none;margin:10px 0 0;padding:10px 14px;background:#f5f2ff;border-radius:14px;font-size:15px}.s-words li{padding:3px 0}.s-words b{color:#4b3fa8;margin-right:6px}
+@media(max-width:760px){.skymode #stage{position:relative;top:0}.skymode #sex,.skymode #who{display:none}#stage:before{width:170%;height:76%;aspect-ratio:auto;bottom:-34%}.mode button{font-size:16px;padding:0 4px}}
+@media(prefers-reduced-motion:reduce){.s-next,.s-pic.fresh .s-art{animation:none}}
+#stage .saved{max-width:calc(100% - 124px);word-break:keep-all}
+.s-card svg,.s-pic svg{overflow:visible}

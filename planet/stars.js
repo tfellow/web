@@ -5,7 +5,7 @@
 (function(){
 "use strict";
 const el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k);return e};
-const itemName=i=>{const [a,b,c]=i.split(".");return a==="hair"?(HAIR[b]||[b])[0]+" 머리":a==="pet"?(PET[b]||[b])[0]:((NM[a]||{})[c]||c)+(a==="boy"?" (남자)":" (여자)")};
+const itemName=i=>{const [a,b,c]=i.split(".");return a==="sky"?PL_SKY.name(b)+" 별자리":a==="hair"?(HAIR[b]||[b])[0]+" 머리":a==="pet"?(PET[b]||[b])[0]:((NM[a]||{})[c]||c)+(a==="boy"?" (남자)":" (여자)")};
 const day=d=>`${+d.slice(5,7)}/${+d.slice(8)}`;
 const ERR={PL_COLOR_FIRST:"이 옷에 더한 색을 먼저 되돌려 주세요.",PL_BAD:"되돌릴 수 없는 것이에요.",PL_NOT_ADMIN:"선생님 계정만 할 수 있어요."};
 window.PL_STARS=async(c,box)=>{
@@ -45,8 +45,8 @@ window.PL_STARS=async(c,box)=>{
     if(!o){host.textContent="아직 한 번도 로그인하지 않은 학생이에요.";return}
     const S=el("ul"),W=el("ul");
     o.stars.forEach(s=>{const l=el("li","",el("span","",day(s.day)+" "+s.name),el("b","","+"+s.n));if(s.key)l.append(btn("취소",async()=>{if(!confirm(`‘${s.name}’ 별 ${s.n}개를 취소할까요?`))return;await rpc("pl_star_cancel",{p_email:r.email,p_key:s.key});await reload();say("선생님 별을 취소했어요.")}));S.append(l)});
-    [...o.bgs.map(b=>({...b,name:b.name+" (배경)"})),...o.own.map(i=>({...i,name:itemName(i.i)+(/^(hair|pet)\./.test(i.i)||!COL[i.c]?"":" · "+COL[i.c][0])}))].forEach(i=>{const l=el("li","",el("span","",day(i.day)+" "+i.name),el("b","",i.p?"⭐ "+i.p:"선물"));
-      if(i.p)l.append(btn("되돌리기",async()=>{if(!confirm(`${i.name}: 옷장에서 빼고 별 ${i.p}개를 돌려줄까요?`))return;await rpc("pl_refund",{p_email:r.email,p_item:i.i,p_color:i.c||0});await reload();say("되돌렸어요. 별을 돌려줬어요.")}));W.append(l)});
+    [...(o.sky||[]).map(s=>({...s,name:itemName(s.i)+` (별 ${s.n}/${PL_SKY.size(s.i.slice(4))})`})),...o.bgs.map(b=>({...b,name:b.name+" (배경)"})),...o.own.map(i=>({...i,name:itemName(i.i)+(/^(hair|pet)\./.test(i.i)||!COL[i.c]?"":" · "+COL[i.c][0])}))].forEach(i=>{const l=el("li","",el("span","",day(i.day)+" "+i.name),el("b","",i.p?"⭐ "+i.p:i.i.startsWith("sky.")?"공짜":"선물"));
+      if(i.p)l.append(btn("되돌리기",async()=>{if(!confirm(`${i.name}: ${i.i.startsWith("sky.")?"켠 별을 모두 끄고":"옷장에서 빼고"} 별 ${i.p}개를 돌려줄까요?`))return;await rpc("pl_refund",{p_email:r.email,p_item:i.i,p_color:i.c||0});await reload();say("되돌렸어요. 별을 돌려줬어요.")}));W.append(l)});
     host.replaceChildren(el("div","",el("h4","",`받은 별 (모두 ${o.total}개)`),S),el("div","",el("h4","","내 옷장"),W.children.length?W:"아직 없어요."));
     r.left=o.left;r.total=o.total;
   }

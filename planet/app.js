@@ -9,7 +9,7 @@ let who='g0',tab='top',wear={},sex='girl';
 "use strict";
 const $=i=>document.getElementById(i);
 let api=null,timer=0,dirty=false,saving=false;
-// S = 서버가 준 별과 옷장 (없으면 예전처럼 모두 자유), mode = shop|mine, base = 마지막으로 저장할 수 있었던 모습, tryBg = 미리 보는 배경
+// S = 서버가 준 별과 옷장 (없으면 예전처럼 모두 자유), mode = shop|mine|sky(별자리, sky.js), base = 마지막으로 저장할 수 있었던 모습, tryBg = 미리 보는 배경
 let S=null,mode='shop',base=null,tryBg=null,got=0;
 const clone=o=>JSON.parse(JSON.stringify(o)),shop=()=>!!S&&(S.open||S.admin),locked=()=>!!S&&S.open&&!S.admin,plain=t=>t==='hair'||t==='pet';
 const id=(G,t,k)=>(plain(t)?t:G+'.'+t)+'.'+k,price=(G,t,k)=>S.items[id(G,t,k)];
@@ -42,9 +42,11 @@ function takeOff(){tryBg=null;wear=CH[base.chr].g===CH[who].g?clone(base.wear):f
 async function reload(){try{S=await api.home();got=Date.now()}catch(e){console.warn(e)}}
 // 알림 창: 제목, 내용(글 또는 요소), 단추 [[이름, 할 일, 강조]]
 let back=null;
-function ask(t,body,btns){back=back||document.activeElement;$('askTitle').textContent=t;$('askBody').replaceChildren(body);$('askBtns').replaceChildren();
+function ask(t,body,btns,ret){back=back||ret||document.activeElement;$('askTitle').textContent=t;$('askBody').replaceChildren(body);$('askBtns').replaceChildren();
   btns.forEach(([n,f,m])=>{const b=btn($('askBtns'),n,false,()=>{closeAsk();f&&f()});b.removeAttribute('aria-pressed');if(m)b.className='snap'});$('ask').hidden=false;$('askBtns').lastChild.focus()}
-function closeAsk(){$('ask').hidden=true;if(back&&back.isConnected)back.focus();back=null}
+function closeAsk(){$('ask').hidden=true;window.speechSynthesis&&speechSynthesis.cancel();if(typeof back==='string')back=document.querySelector(back);if(back&&back.isConnected)back.focus();back=null}
+// 별자리의 별 켜기. 실패하면 새로 읽은 별 상태를 오류에 붙여 줘요
+async function light(c,n){try{S=await api.light(c,n);got=Date.now();draw();return S}catch(e){await reload();draw();e.S=S;throw e}}
 const para=t=>{const p=document.createElement('p');p.textContent=t;return p};
 async function buy(L,sum){
   status('사는 중이에요…');
@@ -58,9 +60,10 @@ let skyKey='';
 function stage(){
   const b=tryBg||S&&S.bg,st=$('stage');st.classList.toggle('pic',!!b);st.style.backgroundImage=b?`url("../daily/img/bg_${b}.webp")`:'';
   $('purse').hidden=!S;if(S){$('purse').textContent='⭐ '+S.stars;$('purse').setAttribute('aria-label',`남은 별 ${S.stars}개, 별 기록 보기`)}
-  const v=$('sky'),w=st.clientWidth,h=st.clientHeight,k=[w,h,S&&S.total,b].join();if(k===skyKey||!w)return;skyKey=k;v.width=w;v.height=h;if(!S||b)return;
+  const v=$('sky'),w=st.clientWidth,h=st.clientHeight,sk=S&&S.sky||[],k=[w,h,S&&S.total,b,sk.slice(0,2)].join();if(k===skyKey||!w)return;skyKey=k;v.width=w;v.height=h;if(!S||b)return;
   const x=v.getContext('2d'),r=n=>{const s=Math.sin(n*127.1+11.7)*43758.5453;return s-Math.floor(s)};x.fillStyle='#fff';
   for(let i=0;i<Math.min(S.total,600);i++){x.globalAlpha=.45+.55*r(i*3+2);x.fillStyle=i%7?'#fff':'#ffe08a';x.beginPath();x.arc(r(i*3)*w,r(i*3+1)*h*.5,.9+1.5*r(i*5+7),0,7);x.fill()}
+  x.globalAlpha=1;PL_SKY.stage(x,w,h,sk,()=>{skyKey='';stage()});
 }
 function starBook(){
   const d=document.createElement('div');d.className='book';const li=(a,b,c)=>{const r=document.createElement('li'),s=document.createElement('span'),t=document.createElement('b');s.textContent=a;t.textContent=b;r.append(s,t);c.append(r)};
@@ -84,7 +87,9 @@ const faces={};
 function face(c,hk){const key=c+'/'+(hk||'');if(faces[key])return faces[key];const s=.3,v=render(c,null,hk?{hair:[hk,0]}:{},s),w=P.char[CH[c].g].w*s,t=mk(Math.round(w),Math.round(v.height*.27));t.getContext('2d').drawImage(v,-PAD*s,0);return faces[key]=t}
 function draw(){
   render(who,$('big'));stage();const on=shop();
-  $('mode').hidden=!on;$('mode').replaceChildren();if(on)[['shop','🛍️ 별 상점'],['mine','🧺 내 옷장']].forEach(([k,n])=>btn($('mode'),n,k===mode,()=>{if(mode===k)return;mode=k;if(k==='mine'&&trying().length)takeOff();else draw()}));
+  const sky=!!(S&&S.lit);if(mode==='sky'&&!sky||mode==='mine'&&!on)mode='shop';
+  $('mode').hidden=!on&&!sky;$('mode').replaceChildren();[...(on?[['shop','🛍️ 별 상점'],['mine','🧺 내 옷장']]:[['shop','👕 꾸미기']]),...(sky?[['sky','🌌 별자리']]:[])].forEach(([k,n])=>btn($('mode'),n,k===mode,()=>{if(mode===k)return;mode=k;if(k==='mine'&&trying().length)takeOff();else draw()}));
+  document.body.classList.toggle('skymode',mode==='sky');$('closet').hidden=mode==='sky';$('cons').hidden=mode!=='sky';if(mode==='sky')PL_SKY.grid($('cons'),S,{ask,light});
   $('freeMsg').textContent=!S?FREE:S.admin?'선생님 계정은 모든 옷을 바로 입을 수 있어요. 학생에게는 값이 붙은 옷이 상점에서 산 뒤에 저장돼요.'+(S.open?'':' 상점은 아직 닫혀 있어요.'):S.open?'가진 옷은 바꾸면 저절로 저장돼요. 기본 옷(반팔 티·반바지) 위에 입혀요.':FREE+' 모은 별은 별 상점이 열리면 쓸 수 있어요.';
   $('sex').replaceChildren();
   [['girl','👧 여자'],['boy','👦 남자']].forEach(([k,n])=>btn($('sex'),n,k===sex,()=>{sex=k;draw()}));
@@ -190,7 +195,7 @@ function wire(){
     // 다른 앱에서 공부하고 돌아오면 별을 새로 세요
     else if(!document.hidden&&S&&!saving&&Date.now()-got>30000&&!$('app').hidden)reload().then(draw)});
   $('purse').onclick=starBook;window.addEventListener('resize',()=>stage());
-  $('ask').addEventListener('click',e=>{if(e.target.id==='ask')closeAsk()});$('ask').addEventListener('keydown',e=>{if(e.key==='Escape')closeAsk()});
+  $('ask').addEventListener('click',e=>{if(e.target.id==='ask')closeAsk()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
 }
 let parts=null;
 window.PL={
@@ -203,7 +208,7 @@ window.PL={
     const l=cleanLook(saved);
     who=l.chr;wear=l.wear;sex=CH[who].g;drop();base=clone({chr:who,wear});
     $('loading').hidden=true;$('app').hidden=false;wire();draw();
-    status(saved&&CH[saved.chr]?'저장된 캐릭터를 불러왔어요':saved?'MY Planet 2.0이에요! 새 캐릭터를 골라 꾸며 보세요':'처음이에요! 마음에 드는 친구를 골라 꾸며 보세요');
+    status(saved&&CH[saved.chr]?'저장된 캐릭터를 불러왔어요':saved?'MY Planet 2.0이에요! 새 캐릭터를 골라 꾸며 보세요':'처음이에요! 골라서 꾸며 보세요');
     window.ready=1;
   }
 };

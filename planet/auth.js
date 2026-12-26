@@ -97,7 +97,8 @@ async function check() {
     // 별과 상점 (supabase_stars.sql). home: 별·값·내 옷장, buy: 사기, bg: 행성 배경 고르기
     home: () => call("pl_home"),
     buy: (list, sum) => call("pl_buy", { p_list: list, p_sum: sum }),
-    bg: id => call("pl_bg", { p_id: id })
+    bg: id => call("pl_bg", { p_id: id }),
+    light: (con, n) => call("pl_light", { p_con: con, p_n: n }) // 별자리의 다음 별 켜기 (n = 켜고 난 뒤의 수)
   };
   let started = false;
   const route = () => {
