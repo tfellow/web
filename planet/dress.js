@@ -21,6 +21,10 @@ const HAIR={black:['검정','#3b302c'],dark:['흑갈색','#553828'],brown:['갈�
 const PET={cat:['치즈 고양이',150],tuxcat:['턱시도 고양이',155],puppy:['강아지',150],poodle:['푸들',150],rabbit:['토끼',130],hamster:['햄스터',72],hedgehog:['고슴도치',72],turtle:['거북이',66]};
 // 캔버스 양옆 여백 (오른쪽 발 옆에 애완동물이 앉아요)
 const PAD=50;
+// 캔버스 위쪽 여백: 높은 모자가 들어갈 자리예요. 어떤 모자를 써도 캐릭터 크기와 자리가 똑같아요
+const TOP=52;
+// 머리 위를 덮지 않는 모자(띠·왕관·귀마개 등). 나머지 모자는 모자 위로 나온 머리카락을 지워요
+const OPEN=['visor','earmuffs','phones','flowercrown','crown','bunny','catear','partyhat','jokduri','baetssi','ribbonband'];
 // 그리는 순서 (뒤에 있을수록 위에 보여요)
 const ORDER=['socks','shoes','bottom','one','top','tie','outer','HEAD','neck','face','hat'];
 // 캐릭터마다 두 눈의 한가운데 (안경을 눈에 맞춰 씌워요)
@@ -98,14 +102,24 @@ function cover(g,k){
     hood:make((x,y,d)=>d<50&&y<=hem||d<74&&y<first[x]),
     body:make((x,y,d)=>d<50||y>last[Math.min(r,Math.max(l,x))])};
 }
+// 모자 k 를 썼을 때 모자 위와 바로 옆으로 나온 머리카락을 지울 곳
+const trimMemo={};
+function trim(g,k){
+  if(trimMemo[g+k])return trimMemo[g+k];
+  const W=P.char[g].w,H=220,it=P.item[g][k],z=it.z||1,o=mk(W,H+TOP),q=o.getContext('2d',{willReadFrequently:true});q.drawImage(it.img,it.x,it.y+TOP,it.img.width/z,it.img.height/z);
+  const A=q.getImageData(0,0,W,H+TOP).data,f=[];for(let x=0;x<W;x++){f[x]=-1;for(let y=0;y<H+TOP;y++)if(A[(y*W+x)*4+3]>150){f[x]=y;break}
+    // 마법사 모자는 휘어진 끝 아래의 빈 곳도 챙 바로 위까지 지워요
+    if(k==='witch'&&f[x]>=0){let y=H+TOP-1;while(A[(y*W+x)*4+3]<=150)y--;while(y>0&&A[(y*W+x)*4+3]>150)y--;f[x]=y+1}}
+  const l=f.findIndex(v=>v>=0)+3,r=W-4-[...f].reverse().findIndex(v=>v>=0),m=mk(W,H),c=m.getContext('2d'),D=c.createImageData(W,H);
+  for(let x=0;x<W;x++){const n=(x<l?f[l]+(l-x)*.8:x>r?f[r]+(x-r)*.8:f[x]<0?-TOP:f[x])+2-TOP;for(let y=0;y<H&&y<n+1;y++)D.data[(y*W+x)*4+3]=255*Math.min(1,Math.max(0,n-y+.5))}
+  c.putImageData(D,0,0);return trimMemo[g+k]=m;
+}
 // 그림 im 에서 m 에 해당하는 곳만 남겨요
 function cut(C,im,ix,iy,m){const v=mk(C.w,C.h),x=v.getContext('2d');x.drawImage(im,ix,iy);x.globalCompositeOperation='destination-in';x.drawImage(m,0,0);return v}
 function render(c,out,wr=wear,s=1){
   const ch=CH[c]||CH.g0,g=ch.g,C=P.char[g],v=out||mk(1,1);
-  v.width=Math.round((C.w+2*PAD)*s);v.height=Math.round(C.h*s);
-  // 마법사 모자처럼 높은 모자는 위가 잘리지 않게 캐릭터를 조금 작게 그려요 (발 자리는 그대로)
-  const hat=wr.hat&&P.item[g][wr.hat[0]],q=hat&&hat.y<4?C.h/(C.h+4-hat.y):1;
-  const x=v.getContext('2d');x.clearRect(0,0,v.width,v.height);x.setTransform(s*q,0,0,s*q,(PAD+C.cx*(1-q))*s,C.h*s*(1-q));
+  v.width=Math.round((C.w+2*PAD)*s);v.height=Math.round((C.h+TOP)*s);
+  const x=v.getContext('2d');x.clearRect(0,0,v.width,v.height);x.setTransform(s,0,0,s,PAD*s,TOP*s);
   const ow=wr.outer&&SLEEVED.includes(wr.outer[0])&&P.item[g][wr.outer[0]]?cover(g,wr.outer[0]):null;
   x.imageSmoothingQuality='high';
   x.drawImage(ow?cut(C,C.body.img,0,0,ow.body):C.body.img,0,0);
@@ -114,7 +128,10 @@ function render(c,out,wr=wear,s=1){
   for(const t in wr){const it=t!=='pet'&&P.item[g][wr[t][0]];if(it&&it.e)x.drawImage(it.e.img,it.e.x,it.e.y)}
   x.globalCompositeOperation='source-over';
   for(const L of ORDER){
-    if(L==='HEAD'){x.drawImage(wr.hair&&HAIR[wr.hair[0]]?hairHead(c,wr.hair[0]):C.heads[ch.h].img,0,0);continue}
+    if(L==='HEAD'){
+      let i=wr.hair&&HAIR[wr.hair[0]]?hairHead(c,wr.hair[0]):C.heads[ch.h].img;const k=wr.hat&&wr.hat[0];
+      if(k&&P.item[g][k]&&!OPEN.includes(k)){const t=mk(C.w,C.h),y=t.getContext('2d');y.drawImage(i,0,0);y.globalCompositeOperation='destination-out';y.drawImage(trim(g,k),0,0);i=t}
+      x.drawImage(i,0,0);continue}
     const w=wr[L],it=w&&P.item[g][w[0]];if(!it)continue;
     if(L==='top'&&ow)x.drawImage(cut(C,dye(g,w[0],w[1]),it.x,it.y,w[0]==='hoodie'?ow.hood:ow.top),0,0);
     // 앞이 잠긴 겉옷 아래로 넥타이 끝이 나오지 않게 윗부분만 그려요

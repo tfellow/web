@@ -2,7 +2,7 @@
  * 어느 앱에서나 내 캐릭터의 얼굴(가슴 위)을 가볍게 보여 줘요. 옷 그림 전체(parts2.json, 4.4MB)를 받지 않고
  * planet/face/ 에서 그 캐릭터에 필요한 조각만 받아요 (한 명에 그림 3~8장, 모두 합쳐 100KB 이하).
  *
- * 쓰는 법: <script src="../assets/mv-face.js?v=3" defer></script> 를 넣고
+ * 쓰는 법: <script src="../assets/mv-face.js?v=4" defer></script> 를 넣고
  *   <mv-face look="pl:g0;top=cardigan.6;hat=beret.6"></mv-face>   크기는 글자 크기를 따라가요 (1.3em)
  *   <mv-face nick="상식요정" size="30"></mv-face>   닉네임만 쓰면 서버(pl_looks)에서 그 캐릭터를 찾아 그려요. size 는 px.
  *       캐릭터가 없으면 닉네임 첫 글자 동그라미가 나와요. quiet 를 붙이면 캐릭터가 없을 때 아무것도 안 나와요.
@@ -15,7 +15,7 @@
 (function(){
 "use strict";
 if(window.mvFace)return;
-const V=3,SIZE=240,BASE=new URL("../planet/face/",document.currentScript.src).href;
+const V=4,SIZE=240,DOWN=36,BASE=new URL("../planet/face/",document.currentScript.src).href;
 const SLOTS=["top","one","tie","outer","neck","face","hat","hair"],ORDER=["one","top","tie","outer","HEAD","neck","face","hat"];
 const RE=/^pl:(g[0-9]|b[0-7])((?:;[a-z]{2,6}=[a-z0-9]{2,16}\.\d{1,2}){0,8})$/;
 let meta=null;
@@ -75,6 +75,16 @@ function cover(im,it,cx){
   const make=ok=>{const m=mk(SIZE,SIZE),z=ctx(m),D=z.createImageData(SIZE,SIZE);for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++)if(on(x,y)||ok(x,y,Math.abs(x-cx)))D.data[(y*SIZE+x)*4+3]=255;z.putImageData(D,0,0);return m};
   return {top:make((x,y,d)=>d<50),hood:make((x,y,d)=>d<50||d<74&&y<first[x]),body:make((x,y,d)=>d<50||y>last[Math.min(r,Math.max(l,x))])};
 }
+// 모자 위로 나온 머리카락을 지울 곳 (dress.js 의 trim)
+function trim(im,it,k){
+  const T=80,H=220,z=it.z||1,o=mk(SIZE,H+T),q=ctx(o);q.drawImage(im,it.x,it.y+T,im.width/z,im.height/z);
+  const A=q.getImageData(0,0,SIZE,H+T).data,on=(x,y)=>A[(y*SIZE+x)*4+3]>150,f=[];
+  for(let x=0;x<SIZE;x++){f[x]=-1;for(let y=0;y<H+T;y++)if(on(x,y)){f[x]=y;break}
+    if(k==="witch"&&f[x]>=0){let y=H+T-1;while(!on(x,y))y--;while(y>0&&on(x,y))y--;f[x]=y+1}}
+  const l=f.findIndex(v=>v>=0)+3,r=SIZE-4-[...f].reverse().findIndex(v=>v>=0),m=mk(SIZE,SIZE),c=ctx(m),D=c.createImageData(SIZE,SIZE);
+  for(let x=0;x<SIZE;x++){const n=(x<l?f[l]+(l-x)*.8:x>r?f[r]+(x-r)*.8:f[x]<0?-T:f[x])+2-T;for(let y=0;y<SIZE&&y<n+1;y++)D.data[(y*SIZE+x)*4+3]=255*Math.min(1,Math.max(0,n-y+.5))}
+  c.putImageData(D,0,0);return m;
+}
 function cut(im,x0,y0,m){const v=mk(SIZE,SIZE),x=ctx(v);x.drawImage(im,x0,y0);x.globalCompositeOperation="destination-in";x.drawImage(m,0,0);return v}
 
 async function draw(s){
@@ -84,15 +94,20 @@ async function draw(s){
   for(const k in w)if(k!=="hair"){const it=I[w[k][0]];if(!it.none)jobs.push([k,n+"-"+w[k][0]]);if(it.e)jobs.push([k+"-e",n+"-"+w[k][0]+"-e"])}
   await Promise.all(jobs.map(([k,f])=>load(f).then(i=>A[k]=i)));
   const v=mk(SIZE,SIZE),x=ctx(v);x.imageSmoothingQuality="high";
-  // 높은 모자는 위가 잘리지 않게 조금 작게 그려요
-  const up=w.hat?-(I[w.hat[0]].up||0):0,sc=SIZE/(SIZE+up);if(up)x.setTransform(sc,0,0,sc,C.cx*(1-sc),up*sc);
+  // 얼굴 크기는 모자와 상관없이 같아요. 모자가 높으면 그림을 아래로 내려서 모자 위가 보이게 해요 (마법사 모자 끝은 살짝 잘려요)
+  x.setTransform(1,0,0,1,0,w.hat?Math.min(DOWN,-(I[w.hat[0]].up||0)):0);
   const ow=w.outer&&M.sleeved.includes(w.outer[0])&&A.outer?cover(A.outer,I[w.outer[0]],C.cx):null;
   if(ow)x.drawImage(cut(A.body,C.body[0],C.body[1],ow.body),0,0);else x.drawImage(A.body,C.body[0],C.body[1]);
   x.globalCompositeOperation="destination-out";
   for(const k in w)if(A[k+"-e"]){const e=I[w[k][0]].e;x.drawImage(A[k+"-e"],e[0],e[1])}
   x.globalCompositeOperation="source-over";
   for(const k of ORDER){
-    if(k==="HEAD"){const p=C.heads[L.h];if(w.hair)x.drawImage(hairHead(A.head,p,A.hair,C.hair[L.h],M.hair[w.hair]),0,0);else x.drawImage(A.head,p[0],p[1]);continue}
+    if(k==="HEAD"){
+      const p=C.heads[L.h];let i=w.hair?hairHead(A.head,p,A.hair,C.hair[L.h],M.hair[w.hair]):null;
+      if(w.hat&&A.hat&&!M.open.includes(w.hat[0])){
+        if(!i){i=mk(SIZE,SIZE);ctx(i).drawImage(A.head,p[0],p[1])}
+        const y=ctx(i);y.globalCompositeOperation="destination-out";y.drawImage(trim(A.hat,I[w.hat[0]],w.hat[0]),0,0)}
+      if(i)x.drawImage(i,0,0);else x.drawImage(A.head,p[0],p[1]);continue}
     if(!w[k]||!A[k])continue;
     const it=I[w[k][0]],i=it.f?A[k]:dye(A[k],M.col[w[k][1]]),z=it.z||1;
     if(k==="top"&&ow)x.drawImage(cut(i,it.x,it.y,w.top[0]==="hoodie"?ow.hood:ow.top),0,0);

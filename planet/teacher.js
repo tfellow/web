@@ -26,9 +26,9 @@ function drawClass(v,bg,people,title,names){
     const foot=base-(R-1-r)*up,room=GW-150,gap=Math.min(H*(R===1?.36:.31),room/Math.max(row.length,1)),x0=GW/2-gap*(row.length-1)/2;
     const spot=row.map((p,i)=>({p,cx:x0+gap*i}));
     spot.forEach(({p,cx})=>{x.fillStyle="#2b1f4a2e";x.beginPath();x.ellipse(cx,foot-H*.012,H*.12,H*.02,0,0,7);x.fill();
-      const C=P.char[CH[p.chr].g],c=render(p.chr,null,p.wear,1),z=H/c.height;x.drawImage(c,cx-(PAD+C.cx)*z,foot-H,c.width*z,H);c.width=c.height=0});
+      const C=P.char[CH[p.chr].g],c=render(p.chr,null,p.wear,1),z=H/C.h;x.drawImage(c,cx-(PAD+C.cx)*z,foot-c.height*z,c.width*z,c.height*z);c.width=c.height=0});
     if(names)spot.forEach(({p,cx})=>{const t=p.nick;if(!t)return;let s=24;x.font=`bold ${s}px Pretendard,"Malgun Gothic",sans-serif`;let w=x.measureText(t).width;const max=gap-22;if(w>max){s=Math.max(13,s*max/w);x.font=`bold ${s}px Pretendard,"Malgun Gothic",sans-serif`;w=Math.min(max,x.measureText(t).width)}
-      const y=foot-H*.735;x.fillStyle="#ffffffec";rr(x,cx-w/2-9,y-s*.75,w+18,s*1.5,s*.75);x.fill();x.fillStyle="#2f2a52";x.textAlign="center";x.textBaseline="middle";x.fillText(t,cx,y+1,max)});
+      const y=foot-H*.79;x.fillStyle="#ffffffec";rr(x,cx-w/2-9,y-s*.75,w+18,s*1.5,s*.75);x.fill();x.fillStyle="#2f2a52";x.textAlign="center";x.textBaseline="middle";x.fillText(t,cx,y+1,max)});
   });
   x.textBaseline="alphabetic";x.shadowColor="#0008";x.shadowBlur=10;x.fillStyle="#fff";
   if(title){x.textAlign="center";let s=66;x.font=`800 ${s}px Pretendard,"Malgun Gothic",sans-serif`;const w=x.measureText(title).width;if(w>GW-160){s*=(GW-160)/w;x.font=`800 ${s}px Pretendard,"Malgun Gothic",sans-serif`}x.fillText(title,GW/2,90)}

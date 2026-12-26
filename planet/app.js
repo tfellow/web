@@ -84,7 +84,7 @@ function cart(){
 const g=()=>CH[who].g,FREE='지금은 모든 캐릭터와 옷을 자유롭게 고를 수 있어요. 기본 옷(반팔 티·반바지) 위에 입혀요. 바꾸면 저절로 저장돼요.';
 // 얼굴 고르기 단추에 쓸 작은 그림 (머리 쪽만)
 const faces={};
-function face(c,hk){const key=c+'/'+(hk||'');if(faces[key])return faces[key];const s=.3,v=render(c,null,hk?{hair:[hk,0]}:{},s),w=P.char[CH[c].g].w*s,t=mk(Math.round(w),Math.round(v.height*.27));t.getContext('2d').drawImage(v,-PAD*s,0);return faces[key]=t}
+function face(c,hk){const key=c+'/'+(hk||'');if(faces[key])return faces[key];const s=.3,v=render(c,null,hk?{hair:[hk,0]}:{},s),w=P.char[CH[c].g].w*s,t=mk(Math.round(w),Math.round(P.char[CH[c].g].h*s*.27));t.getContext('2d').drawImage(v,-PAD*s,-TOP*s);return faces[key]=t}
 function draw(){
   render(who,$('big'));stage();const on=shop();
   const sky=!!(S&&S.lit);if(mode==='sky'&&!sky||mode==='mine'&&!on)mode='shop';
@@ -159,7 +159,7 @@ function backdrop(x,W,H){
 let bg=0;
 function shot(){
   const W=720,H=960,v=$('shot');v.width=W;v.height=H;const x=v.getContext('2d');backdrop(x,W,H);
-  const l=trying().length?base:{chr:who,wear},c=render(l.chr,null,l.wear,1),z=Math.min(860/c.height,(W-20)/c.width),w=c.width*z,h=c.height*z;
+  const l=trying().length?base:{chr:who,wear},c=render(l.chr,null,l.wear,1),z=Math.min(898/c.height,(W-20)/c.width),w=c.width*z,h=c.height*z;
   x.save();x.shadowColor='#0004';x.shadowBlur=14;x.shadowOffsetY=6;x.drawImage(c,(W-w)/2,H-h-34,w,h);x.restore();
   const t=new Date(),d=`${t.getFullYear()}.${t.getMonth()+1}.${t.getDate()}`;
   x.font='bold 24px Pretendard,sans-serif';x.textAlign='left';x.fillStyle='#fff';x.shadowColor='#0007';x.shadowBlur=6;x.fillText('🪐 MY Planet  ·  '+d,22,H-18);x.shadowBlur=0;
@@ -200,7 +200,7 @@ function wire(){
 let parts=null;
 window.PL={
   // 교사 화면도 그림이 필요해서 따로 불러요
-  ready:()=>parts||(parts=loadParts("parts2.json?v=9")),
+  ready:()=>parts||(parts=loadParts("parts2.json?v=10")),
   async start(o){
     api=o.api;$('loading').hidden=false;
     try{await window.PL.ready()}catch(e){console.warn(e);$('loading').textContent='그림을 불러오지 못했어요. 새로고침해 주세요.';return}
