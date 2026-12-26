@@ -1,4 +1,4 @@
-import {esc} from './shared.js'
+import {face} from './face.js'
 
 export const ship=avatar=>`<div class="ship"><div class="jet"></div><svg viewBox="0 0 80 100" aria-hidden="true">
 <path fill="#309fff" stroke="#91f8ff" stroke-width="2" d="M23 50Q2 65 7 94L25 81H55L73 94Q78 65 57 50Z"/>
@@ -7,7 +7,7 @@ export const ship=avatar=>`<div class="ship"><div class="jet"></div><svg viewBox
 <path fill="#faffff" d="M40 1Q7 28 22 82H46Q61 29 40 1Z"/>
 <path fill="#ff5771" d="M40 1Q29 10 24 23Q40 17 56 23Q51 10 40 1ZM20 72H60L58 82Q40 88 22 82Z"/>
 <circle cx="40" cy="47" r="21" fill="#123360" stroke="#529ddd" stroke-width="4"/>
-<circle cx="40" cy="47" r="18" fill="#214779" stroke="#85efff" stroke-width="2"/></svg><span>${esc(avatar)||'✦'}</span></div>`
+<circle cx="40" cy="47" r="18" fill="#214779" stroke="#85efff" stroke-width="2"/></svg><span>${face(avatar)||'✦'}</span></div>`
 
 export const chest=`<svg class="chest" viewBox="0 0 120 100" aria-hidden="true">
 <ellipse cx="60" cy="91" rx="56" ry="8" fill="#12071966"/>

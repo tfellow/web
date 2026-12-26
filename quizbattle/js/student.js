@@ -1,13 +1,17 @@
 import * as api from './api.js'
 import * as audio from './audio/engine.js'
 import {avatars} from './data.js'
+import {face} from './ui/face.js'
 import {app,$,$$,esc,login,logout,logo,brand,connect,on,each,fmt,pop,toast,count,confetti,button,tick,sim,showClues} from './ui/shared.js'
 import {opened} from './game/hint.js'
 import {ask} from './ui/question.js'
 import {arcadeStudent} from './ui/arcade-student.js'
 const {player}=api
 const me=await login(false)
-let avatar=sessionStorage.qb_avatar||avatars[(me?.studentNum||1)-1],game,off,team,last,clock,poll,sfx=sessionStorage.qb_fx==='1',current
+// MY Planet에서 만든 내 캐릭터가 있으면 그 얼굴로, 없거나 동물을 골랐으면 동물로 참여해요
+// 인터넷이 느려도 2초 넘게 기다리지 않아요
+const mine=me&&window.mvFace?window.mvFace.code(await Promise.race([player.look?.().catch(()=>null),new Promise(r=>setTimeout(r,2000))])):''
+let avatar=(sessionStorage.qb_avatar?.startsWith('pl:')?'':sessionStorage.qb_avatar)||mine||avatars[(me?.studentNum||1)-1]||avatars[0],game,off,team,last,clock,poll,sfx=sessionStorage.qb_fx==='1',current
 audio.configure({music:false,sfx})
 let joining,asked,session
 const pin=new URLSearchParams(location.search).get('pin')||sessionStorage.qb_pin
@@ -16,15 +20,16 @@ function home(){
  session?.close();session=null
  clearInterval(clock);clearInterval(poll);off?.();game=team=last=null;sessionStorage.removeItem('qb_pin')
  app.innerHTML=`<section class="home stack"><header>${logo}${connect()}${button('fx',sfx?'🔊':'🔇','flat')}</header>
- <section class="card profile spread"><button id="avatar" aria-label="아바타 바꾸기">${avatar}</button><div class="grow"><h2>${esc(me.nickname)}</h2><p>${esc(me.name)} · ${me.grade}학년 ${me.classNum}반 ${me.studentNum}번</p></div>${button('out','나가기','flat')}</section>
+ <section class="card profile spread"><button id="avatar" aria-label="아바타 바꾸기">${face(avatar)}</button><div class="grow"><h2>${esc(me.nickname)}</h2><p>${esc(me.name)} · ${me.grade}학년 ${me.classNum}반 ${me.studentNum}번</p></div>${button('out','나가기','flat')}</section>
  <nav class="row">${button('live','퀴즈 배틀','grow accent')}${button('hw','과제','grow')}</nav>
  <div id="area" class="stack"><div id="games" class="stack"></div><form class="card stack"><label>게임 PIN<input inputmode="numeric" pattern="[0-9]{6}" placeholder="숫자 6자리" maxlength="6" required></label><button class="primary big">참여하기</button></form></div>
  <footer>${brand}<a href="guide.html">사용 방법 ↗</a>${api.isMock?button('net','연결 테스트','flat'):''}</footer></section>`
  on('#fx',e=>{sfx=!sfx;sessionStorage.qb_fx=+sfx;e.target.textContent=sfx?'🔊':'🔇';audio.configure({sfx});audio.sound('join')})
  on('#net',()=>sim({action:'network'}));on('#out',logout)
  on('#avatar',()=>{
-   const d=pop('<h2>아바타 선택</h2><div class="avatars">'+avatars.map(a=>`<button>${a}</button>`).join('')+'</div>')
-   each('.avatars button',b=>{sessionStorage.qb_avatar=avatar=b.textContent;$('#avatar').textContent=avatar;d.close()})
+   const list=[...(mine?[mine]:[]),...avatars]
+   const d=pop(`<h2>아바타 선택</h2>${mine?'':'<a class="planet" href="../planet/">🪐 MY Planet에서 내 캐릭터 만들기</a>'}<div class="avatars">`+list.map(a=>`<button class="${a===mine?'mine':''}">${face(a)}${a===mine?'<b>내 캐릭터</b>':''}</button>`).join('')+'</div>')
+   each('.avatars button',(b,i)=>{avatar=list[i];if(avatar===mine)sessionStorage.removeItem('qb_avatar');else sessionStorage.qb_avatar=avatar;$('#avatar').innerHTML=face(avatar);d.close()})
  })
  on('#live',home)
  on('#hw',async()=>{
@@ -54,7 +59,7 @@ async function join(pin){
  finally{joining=false}
 }
 function stage(html,theme=''){
- app.innerHTML=`<div class="stage ${theme}"><header>${brand}${connect()}</header><section>${html}</section><footer>${avatar} ${esc(me.nickname)} <span>${team?team.avatar+' '+esc(team.name):esc(game.title)}</span></footer></div>`
+ app.innerHTML=`<div class="stage ${theme}"><header>${brand}${connect()}</header><section>${html}</section><footer>${face(avatar)} ${esc(me.nickname)} <span>${team?team.avatar+' '+esc(team.name):esc(game.title)}</span></footer></div>`
  if(team&&!theme)$('.stage').style.background=`linear-gradient(transparent,${team.color}70)`
 }
 function hearts(){return last?.hearts!=null?(last.hearts?'❤️'.repeat(last.hearts):'관전'):''}
@@ -69,11 +74,11 @@ function receive(m){
  case 'lobby':{
    const p=m.players?.find(p=>p.uid===me.uid)
    team=m.teams?.find(t=>t.id===p?.team)
-   stage(`<div class="portrait">${avatar}</div><h1>${esc(me.nickname)}</h1><h2>${team?team.avatar+' '+esc(team.name):'곧 시작해요'}</h2><p>${esc(game.title)}${team?' · 곧 시작해요':''}</p>${button('exit','대기실 나가기')}`)
+   stage(`<div class="portrait">${face(avatar)}</div><h1>${esc(me.nickname)}</h1><h2>${team?team.avatar+' '+esc(team.name):'곧 시작해요'}</h2><p>${esc(game.title)}${team?' · 곧 시작해요':''}</p>${button('exit','대기실 나가기')}`)
    on('#exit',async()=>{await player.leave(game.gameId);home()});break
  }
  case 'countdown':case 'discuss':
-   stage(`<div class="portrait">${team?.avatar||avatar}</div><h2>${m.qIndex+1} / ${m.total}</h2><h1>${m.type==='discuss'?'팀과 상의해요':'준비하세요!'}</h1><p>${hearts()}</p>`);break
+   stage(`<div class="portrait">${team?.avatar||face(avatar)}</div><h2>${m.qIndex+1} / ${m.total}</h2><h1>${m.type==='discuss'?'팀과 상의해요':'준비하세요!'}</h1><p>${hearts()}</p>`);break
  case 'question':{
    if(m.submitted){waiting();break}
    const key=game.gameId+':'+m.qIndex
@@ -113,11 +118,11 @@ function personal(q,i){
  if(q.options&&q.type!=='truefalse'){const order=mix(q.options.map((_,k)=>k));return {q:{...q,options:order.map(k=>q.options[k])},back:a=>Number.isInteger(a)?order[a]:a}}
  return same
 }
-function waiting(){clearInterval(clock);stage(`<div class="portrait">${avatar}</div><h1>답했어요!</h1><h2>다른 친구를 기다려요</h2>`)}
+function waiting(){clearInterval(clock);stage(`<div class="portrait">${face(avatar)}</div><h1>답했어요!</h1><h2>다른 친구를 기다려요</h2>`)}
 function result(r,silent=false){
  const poll=r.correct===null
  if(!poll&&!silent)audio.sound(r.correct?'right':'wrong')
- stage(`<div class="portrait">${r.correct?'🎉':avatar}</div><h1>${poll?'참여 완료':r.correct?'정답이에요!':'아쉬워요'}</h1>
+ stage(`<div class="portrait">${r.correct?'🎉':face(avatar)}</div><h1>${poll?'참여 완료':r.correct?'정답이에요!':'아쉬워요'}</h1>
  ${!r.correct&&!poll?`<h2>정답 · ${esc(r.correctText)}</h2>`:''}
  <h1>+<span id="pts">0</span>점</h1><h2>${r.rank}위 · ${fmt(r.total)}점</h2>
  <p>${r.rank>1?'앞사람과 '+fmt(r.gap)+'점':'현재 선두예요'} ${r.streak>1?'🔥 '+r.streak+'연속':''}</p>
@@ -127,7 +132,7 @@ function result(r,silent=false){
 function finish(end){
  sessionStorage.removeItem('qb_pin')
  const rank=last?.teamRank||last?.rank,win=rank<=3&&last?.hearts!==0
- stage(`<div class="portrait">${win?'🏆':avatar}</div><h2>${end?'게임 종료':'시상식'}</h2>
+ stage(`<div class="portrait">${win?'🏆':face(avatar)}</div><h2>${end?'게임 종료':'시상식'}</h2>
  <h1>${last?.teamRank?'우리 팀 ':''}${rank?rank+'위':'수고했어요!'}</h1>
  <h2>${fmt(last?.total)}점 · 정답 ${last?.correctCount||0}개</h2>
  <p>${hearts()} ${last?.teamRank?'개인 '+last.rank+'위':''}</p>${button('back','처음으로','primary big')}`)

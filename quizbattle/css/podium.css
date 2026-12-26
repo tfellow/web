@@ -5,3 +5,4 @@ dialog.ranking{width:96vw;max-width:none;max-height:94dvh;padding:2.4vh 2vw}dial
 .honors b:has(nk-box),.ranklist b:has(nk-box){display:flex;align-items:center;gap:.4em;flex:1}
 .ranklist b:not(:has(nk-box)),.honors b:not(:has(nk-box)){flex:none}.ranklist small,.honors small{white-space:normal;line-height:1.15;min-width:0}
 .step .who nk-box,.step .who{text-align:center}
+.face mv-face{display:block;width:12vh;height:12vh;margin:0 auto .7vh}

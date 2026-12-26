@@ -31,6 +31,11 @@ h2 { margin: 0 0 10px; font-size: 18px; color: var(--navy); }
 .hero { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; border: 0; }
 .hero h2 { color: #fff; font-size: 22px; margin: 0; }
 .hero .sub { opacity: .85; font-size: 14px; }
+.hero.has-me { display: grid; grid-template-columns: 1fr auto; column-gap: 18px; align-items: center; }
+.me-look { display: grid; justify-items: center; gap: 6px; color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
+.me-look canvas { height: 236px; width: auto; margin: -4px 0; }
+.me-look span { background: rgba(255,255,255,.16); border-radius: 999px; padding: 6px 12px; }
+.me-look:hover span { background: rgba(255,255,255,.28); }
 .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
 .hero-stats div { background: rgba(255,255,255,.12); border-radius: 14px; padding: 10px; text-align: center; }
 .hero-stats b { display: block; font-size: 24px; color: var(--gold-2); }
@@ -66,6 +71,10 @@ ul.tl .v { font-weight: 700; color: var(--navy-2); white-space: nowrap; }
   .week { grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .week a .n { font-size: 11px; }
   .hero-stats b { font-size: 20px; }
+  .hero.has-me { column-gap: 8px; }
+  .hero.has-me .hero-stats { grid-template-columns: 1fr; gap: 6px; }
+  .hero.has-me .hero-stats div { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; padding: 6px 12px; }
+  .me-look canvas { height: 250px; margin-inline: -10px; }
   ul.tl li { grid-template-columns: 1fr auto; }
   ul.tl .d { grid-column: 1 / -1; }
   ul.tl .ic { display: none; }
@@ -190,6 +199,29 @@ async function start() {
     $("#main").innerHTML = `<div class="card center"><h2>아직 모인 기록이 없어요 🌱</h2><p class="muted">아래 앱에서 공부하면 기록이 여기에 모여요.<br>(선생님이 기록을 모으는 시간에 맞춰 바뀌어요.)</p>${appLinks()}</div>`; return;
   }
   show(r.data.data || {}, target, Date.parse(r.data.updated_at));
+  showLook(target, admin);
+}
+// 맨 위에 서 있는 내 캐릭터 (MY Planet, 전신). 기록이 먼저 뜨고 그림은 나중에 와요
+const loadJs = src => new Promise((ok, no) => { const e = document.createElement("script"); e.src = src; e.onload = ok; e.onerror = no; document.head.append(e); });
+async function showLook(email, admin) {
+  const hero = $("#main .hero"); if (!hero) return;
+  try {
+    const r = await client().from("pl_avatars").select("chr,wear").eq("email", email).maybeSingle();
+    if (r.error) throw r.error;
+    const has = /^[gb][0-7]$/.test(r.data?.chr || "");
+    if (!has && admin) return;                         // 선생님 미리보기: 캐릭터가 없는 학생
+    const a = document.createElement("a"); a.className = "me-look"; a.href = "../planet/";
+    if (has) {
+      await loadJs("../planet/dress.js?v=7");
+      await window.eval("loadParts")("../planet/parts2.json?v=7");
+      const E = window.eval("({ render, cleanLook, CH, PAD, P })"), l = E.cleanLook(r.data), v = E.render(l.chr, null, l.wear, .6);
+      v.setAttribute("role", "img"); v.setAttribute("aria-label", "내 캐릭터"); a.append(v);
+    }
+    const t = document.createElement("span"); t.textContent = has ? "🪐 꾸미기" : "🪐 내 캐릭터 만들기"; if (!admin) a.append(t); else a.removeAttribute("href");
+    if (has) { const w = document.createElement("div"); w.append(...hero.childNodes); hero.append(w); hero.classList.add("has-me"); }
+    else { a.style.cssText = "justify-items:start;margin-top:12px"; }
+    hero.append(a);
+  } catch (e) { console.warn(e); }
 }
 function teacherBar() {
   const cur = new URLSearchParams(location.search).get("email") || "";

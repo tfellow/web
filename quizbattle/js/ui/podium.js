@@ -1,11 +1,12 @@
 import {whoBox,whoText,whoPick,button,on,$,esc,fmt,confetti,count,pop} from './shared.js'
 import {play,sound} from '../audio/engine.js'
+import {face} from './face.js'
 export function podium({g,rows,frame,name,named,finish}){
  const unit=g.mode==='arcade-tower'?'층':'점'
  const star=p=>g.players.find(v=>v.team===p.id&&v.nickname===p.mvp)
  const mvp=p=>p.mvp?'MVP · '+(star(p)?`<span data-mvp="${p.id}">${esc(whoText(star(p),g.settings))}</span>`:esc(p.mvp)):''
- const item=p=>`<div class="row"><em>${p.rank}위</em> <b>${p.avatar} ${p.email?whoBox(p,g.settings):name(p)}</b><small>${mvp(p)}</small><strong class="end">${fmt(p.score)}${p.email?'점':unit}</strong></div>`
- const block=p=>p?`<div class="step place${p.rank}"><div class="star">${p.rank===1?'👑':''}</div><div class="face">${p.avatar}</div><h2>${p.email?whoBox(p,g.settings,0):name(p)}</h2><div class="plinth"><strong>${p.rank===1?'🏆 ':''}${p.rank}위</strong><b><span>0</span>${unit}</b>${mvp(p)?'<small>'+mvp(p)+'</small>':''}</div></div>`:''
+ const item=p=>`<div class="row"><em>${p.rank}위</em> <b>${face(p.avatar)} ${p.email?whoBox(p,g.settings):name(p)}</b><small>${mvp(p)}</small><strong class="end">${fmt(p.score)}${p.email?'점':unit}</strong></div>`
+ const block=p=>p?`<div class="step place${p.rank}"><div class="star">${p.rank===1?'👑':''}</div><div class="face">${face(p.avatar)}</div><h2>${p.email?whoBox(p,g.settings,0):name(p)}</h2><div class="plinth"><strong>${p.rank===1?'🏆 ':''}${p.rank}위</strong><b><span>0</span>${unit}</b>${mvp(p)?'<small>'+mvp(p)+'</small>':''}</div></div>`:''
  play(null)
  frame('시상식',`<div class="ceremony"><div class="beams"></div><div class="winners">${[rows[1],rows[0],rows[2]].map(block).join('')}</div>
  <section class="honors">${rows.slice(3,10).map(item).join('')}</section></div>`,

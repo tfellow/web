@@ -116,18 +116,80 @@ const config = {
   supabaseKey: 'sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF',
   googleClientId: '359186883636-p0v5hfmvii2b91a4d9cccn5099bbsl0c.apps.googleusercontent.com'
 };
+// 내 캐릭터(MY Planet)와 닉네임: 로그인하면 단추·로그인 창·행성 옆에 보여요 (../assets/mv-face.js)
+const meKey = 'mv.me';
+let mine = null; // { id, nick, look } look 이 ''이면 아직 캐릭터가 없어요
+let mineLoading = '';
+const makeFace = look => { const face = document.createElement('mv-face'); face.setAttribute('look', look); return face; };
+async function loadMine() {
+  const user = session?.user.id || '';
+  if (!user) {
+    // 다른 앱에서 로그아웃했을 때도 이 기기에 남은 닉네임과 캐릭터를 지워요
+    mine = null; mineLoading = '';
+    try { localStorage.removeItem(meKey); } catch (_) {}
+    return;
+  }
+  if (mineLoading === user) return;
+  mineLoading = user;
+  try { const saved = JSON.parse(localStorage.getItem(meKey)); if (saved?.id === user) mine = saved; } catch (_) {}
+  try {
+    if (!window.mvFace) await loadScript('../assets/mv-face.js?v=1');
+    renderMine();
+    const [avatar, profile] = await Promise.all([
+      authClient.from('pl_avatars').select('chr,wear').eq('user_id', user).maybeSingle(),
+      authClient.from('profiles').select('nickname').eq('id', user).maybeSingle()
+    ]);
+    if (mineLoading !== user) return;
+    if (avatar.error || profile.error) throw avatar.error || profile.error;
+    mine = { id: user, nick: profile.data?.nickname || '', look: window.mvFace.code(avatar.data) };
+    try { localStorage.setItem(meKey, JSON.stringify(mine)); } catch (_) {}
+    renderMine();
+  } catch (error) { if (mineLoading === user) mineLoading = ''; console.warn(error); }
+}
+function renderMine() {
+  renderAccount();
+  const ready = !!(session && mine?.id === session.user.id && window.mvFace);
+  // 로그인 창: 큰 얼굴, 닉네임, 꾸미기 단추
+  const card = document.getElementById('account-me');
+  card.hidden = !ready;
+  // 첫 화면 행성 옆: 누르면 꾸미기로 가요
+  const universe = document.querySelector('.universe');
+  let bubble = document.getElementById('my-face');
+  if (!ready) { bubble?.remove(); return; }
+  const words = mine.look ? '내 캐릭터 꾸미기' : '내 캐릭터 만들기';
+  card.querySelector('.account-face').replaceChildren(mine.look ? makeFace(mine.look) : '🪐');
+  card.querySelector('strong').textContent = mine.nick || '반가워요!';
+  card.querySelector('a').textContent = words;
+  if (!bubble) {
+    // 행성 그림은 꾸밈이라 화면 낭독기가 건너뛰게 두고, 캐릭터 링크만 읽게 해요
+    [...universe.children].forEach(child => child.setAttribute('aria-hidden', 'true'));
+    universe.removeAttribute('aria-hidden');
+    bubble = Object.assign(document.createElement('a'), { id: 'my-face', className: 'my-face', href: '../planet/' });
+    universe.append(bubble);
+  }
+  const tag = document.createElement('span');
+  tag.textContent = mine.look ? mine.nick || '나' : '캐릭터 만들기';
+  bubble.replaceChildren(mine.look ? makeFace(mine.look) : Object.assign(document.createElement('i'), { textContent: '🪐' }), tag);
+  bubble.setAttribute('aria-label', mine.nick ? `${mine.nick}, ${words}` : words);
+}
 function renderAccount() {
-  // 로그인하면 이메일의 앞부분(@ 앞)만 보여요. 전체 이메일은 단추를 누르면 나와요.
-  const accountName = session ? (session.user.email || '').split('@')[0] || '내 계정' : '';
+  // 로그인하면 얼굴과 닉네임이 보여요. 닉네임이 없으면 이메일의 앞부분(@ 앞). 전체 이메일은 단추를 누르면 나와요.
+  const known = session && mine?.id === session.user.id ? mine : null;
+  const accountName = session ? known?.nick || (session.user.email || '').split('@')[0] || '내 계정' : '';
   const label = document.createElement('span');
   label.textContent = accountName || '로그인';
-  accountButton.replaceChildren(label);
+  const face = known?.look && window.mvFace ? [makeFace(known.look)] : [];
+  accountButton.classList.toggle('has-face', face.length > 0);
+  accountButton.replaceChildren(...face, label);
   if (accountName) accountButton.setAttribute('aria-label', `내 계정 ${accountName}`);
   else accountButton.removeAttribute('aria-label');
   googleButton.hidden = !!session;
   logoutButton.hidden = !session;
   accountStatus.textContent = session ? `${session.user.email || 'Google 계정'} 계정으로 로그인했어요.` : '';
 }
+function refreshMine() { loadMine(); if (!session) renderMine(); }
+// 캐릭터를 꾸미고 '뒤로'로 돌아오면 새 모습으로 바꿔요
+window.addEventListener('pageshow', event => { if (event.persisted && session) { mineLoading = ''; loadMine(); } });
 // 선생님(관리자)이면 학생용 목록의 번호도 QR 단추가 돼요 (qr-popup.js)
 let checkedUser = null;
 async function checkTeacher() {
@@ -155,7 +217,7 @@ async function getAuth() {
     authReady = (async () => {
       await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js');
       authClient = window.supabase.createClient(config.supabaseUrl, config.supabaseKey);
-      authClient.auth.onAuthStateChange((_event, nextSession) => { session = nextSession; renderAccount(); setTimeout(checkTeacher); }); // 이 안에서 바로 서버를 부르면 멈출 수 있어요
+      authClient.auth.onAuthStateChange((_event, nextSession) => { session = nextSession; renderAccount(); setTimeout(checkTeacher); setTimeout(refreshMine); }); // 이 안에서 바로 서버를 부르면 멈출 수 있어요
       const result = await authClient.auth.getSession();
       if (result.error) throw result.error;
       session = result.data.session;
@@ -206,7 +268,7 @@ logoutButton.addEventListener('click', async () => {
     const result = await client.auth.signOut({ scope: 'local' });
     if (result.error) throw result.error;
     if (window.google?.accounts?.id) window.google.accounts.id.disableAutoSelect();
-    session = null; renderAccount();
+    session = null; mine = null; renderMine();
     accountStatus.textContent = '이 브라우저의 공통 로그인에서 로그아웃했어요. 별도 로그인을 쓰는 앱은 해당 앱에서도 로그아웃해 주세요.';
     await prepareGoogle();
   } catch (_) {

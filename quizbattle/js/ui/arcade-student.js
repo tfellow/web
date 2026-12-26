@@ -3,6 +3,7 @@ import {modes,types} from '../data.js'
 import {deck,rules,timeLeft} from '../game/arcade.js'
 import {app,$,on,button,esc,fmt,connect,toast,confetti,fit} from './shared.js'
 import {art,blocks,scenery} from './arcade-art.js'
+import {face} from './face.js'
 import {ask} from './question.js'
 import {sound} from '../audio/engine.js'
 
@@ -17,12 +18,12 @@ export function arcadeStudent({game,me,avatar,personal,home}){
  }
  function stage(content){
    app.innerHTML=`<div class="arcadeStage ${mode}">${scenery(mode)}<header><b>${modes[mode]}</b>${connect()}</header>
-     <section>${content}</section><footer>${esc(avatar)} ${esc(me.nickname)}<span>${esc(game.title)}</span></footer></div>`
+     <section>${content}</section><footer>${face(avatar)} ${esc(me.nickname)}<span>${esc(game.title)}</span></footer></div>`
    if(team)app.firstChild.style.setProperty('--team',team.color)
  }
  function lobby(){
    stage(`<div class="preview">${art(mode,avatar)}</div><h1>${modes[mode]}</h1>
-     <p>${minutes?minutes+'분 · ':''}${rules[mode]}</p><h2>${esc(avatar)} ${esc(me.nickname)}</h2>
+     <p>${minutes?minutes+'분 · ':''}${rules[mode]}</p><h2>${face(avatar)} ${esc(me.nickname)}</h2>
      ${tower?`<b class="myTeam">${teamInfo()}</b>`:''}<p>곧 시작해요</p>${button('exit','대기실 나가기')}`)
    on('#exit',async()=>{await player.leave(id);home()})
  }
@@ -35,7 +36,7 @@ export function arcadeStudent({game,me,avatar,personal,home}){
    if(end){sessionStorage.removeItem('qb_pin');sessionStorage.removeItem(key)}
    const celebrate=phase!=='podium'&&(rank?.teamRank||rank?.rank)<=3
    close();phase='podium'
-   stage(`<div class="portrait">${celebrate?'🏆':esc(avatar)}</div><h2>${end?'게임 종료':'시상식'}</h2>
+   stage(`<div class="portrait">${celebrate?'🏆':face(avatar)}</div><h2>${end?'게임 종료':'시상식'}</h2>
    ${rank?`<h1>${tower?'우리 팀 '+rank.teamRank+'위':rank.rank+'위'}</h1>
    <h2>${tower?'개인 '+rank.rank+'위 · ':''}${fmt(rank.total)}점</h2><p>정답 ${rank.correctCount}개</p>`:'<h1>수고했어요!</h1>'}
    ${button('back','처음으로','primary big')}`)

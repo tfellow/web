@@ -31,3 +31,5 @@
 .brickwork i:last-child:before{content:"";position:absolute;left:0;top:-.12em;width:100%;height:.15em;clip-path:polygon(15% 0,84% 0,100% 100%,0 100%);background:color-mix(in srgb,var(--team),white 50%)}
 .drop .brickwork i:last-child{animation:build .44s ease-in}
 @keyframes build{from{transform:translateY(-18vh);opacity:.1}75%{transform:translateY(0)}88%{transform:translateY(-8px)}}
+/* 로켓 창문에는 MY Planet 캐릭터의 얼굴만 크게 */
+.ship mv-face{width:1.36em;height:1.36em;background-size:178%;background-position:50% 24%}

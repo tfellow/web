@@ -44,6 +44,9 @@ button:disabled { cursor: wait }
 .account-button::before { flex: none }
 .account-button span { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .account-button:hover { background: #e5dfff }
+.account-button.has-face { padding-left: 6px }
+.account-button.has-face::before { display: none }
+.account-button mv-face { width: 34px; height: 34px }
 
 /* 하늘과 행성 */
 .sky {
@@ -99,6 +102,13 @@ button:disabled { cursor: wait }
 .label-read .icon path:first-child { fill: #e4dcff }
 .label-play .icon path:first-child { fill: #b4f2d9 }
 .label-create .icon path:first-child { fill: #ffe1ae }
+/* 로그인하면 행성 옆에 떠 있는 내 캐릭터 (MY Planet) */
+.my-face { position: absolute; left: 5%; bottom: 0; width: 1em; display: grid; grid-template-columns: 1em; justify-items: center; font-size: clamp(76px,7.6vw,116px); line-height: 1; text-decoration: none }
+.my-face mv-face,.my-face i { width: 1em; height: 1em; border: 4px solid #fff; background-color: #dcd5ff; border-radius: 50%; box-shadow: 0 9px 24px #44338b36 }
+.my-face i { display: grid; place-items: center; font-size: .5em; width: 2em; height: 2em; font-style: normal }
+.my-face span { max-width: min(170px,38vw); margin-top: -13px; z-index: 1; padding: 5px 13px; font-size: 14px; line-height: 1.35; font-weight: 700; color: #fff; background: var(--brand); border-radius: 2em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.my-face:hover mv-face,.my-face:hover i { box-shadow: 0 9px 28px #44338b66 }
+.my-face:focus-visible { outline: 3px solid var(--brand); outline-offset: 5px; border-radius: 24px }
 
 /* 오늘의 활동 */
 .today { position: relative; margin-top: -62px }
@@ -274,6 +284,11 @@ dialog::backdrop { background: #201b4966; backdrop-filter: blur(4px) }
 .close-button { width: 44px; height: 44px; flex: none; font-size: 28px; border-radius: 50%; background: var(--paper) }
 dialog>p { font-size: 15px; color: var(--muted); margin: 16px 0 }
 #google-button { min-height: 44px; margin-top: 22px }
+#google-button[hidden],.account-me[hidden] { display: none }
+.account-me { display: flex; align-items: center; gap: 16px; padding: 12px 14px; background: var(--tint); border-radius: 18px }
+.account-me strong { display: block; margin-bottom: 7px; font-size: 19px; overflow-wrap: anywhere }
+.account-face { flex: none; display: grid; place-items: center; width: 92px; height: 92px; font-size: 48px; background: #dcd5ff; border-radius: 50% }
+.account-face mv-face { width: 100%; height: 100% }
 #account-status,.account-note,.privacy-link { font-size: 14px }
 .privacy-link { display: inline-block; color: var(--brand); padding: 10px 0 }
 

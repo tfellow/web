@@ -289,6 +289,8 @@ export const host = {
 /* ---------- 라이브 게임: 학생 ---------- */
 const answered = new Set()
 export const player = {
+  // MY Planet에 저장한 내 캐릭터 { chr, wear } (없으면 null)
+  async look() { const r = await (await client()).from('pl_avatars').select('chr,wear').eq('user_id', me.uid).maybeSingle(); if (r.error) throw r.error; return r.data },
   async openGames() { if (!me) await loadMe(); return me ? rpc('qb_open_games') : [] },
   async join(pin, {avatar} = {}) {
     const r = await rpc('qb_join', {p_pin: String(pin).trim(), p_avatar: avatar || null})

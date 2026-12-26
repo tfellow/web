@@ -1,0 +1,117 @@
+/* MYeVerse 공용 · MY Planet 캐릭터 얼굴 (Claude, 2026-12-26)
+ * 어느 앱에서나 내 캐릭터의 얼굴(가슴 위)을 가볍게 보여 줘요. 옷 그림 전체(parts2.json, 4.4MB)를 받지 않고
+ * planet/face/ 에서 그 캐릭터에 필요한 조각만 받아요 (한 명에 그림 3~8장, 모두 합쳐 100KB 이하).
+ *
+ * 쓰는 법: <script src="../assets/mv-face.js?v=1" defer></script> 를 넣고
+ *   <mv-face look="pl:g0;top=cardigan.6;hat=beret.6"></mv-face>   크기는 글자 크기를 따라가요 (1.3em)
+ *   mvFace.code({chr, wear})  저장된 캐릭터(pl_avatars 한 줄) → look 글자
+ *   mvFace.is(글자)           캐릭터 글자인지 (이모지와 구별할 때)
+ * 그림을 새로 만들려면: ★Claude★/MY Planet/2.0 작업/build_faces.py (parts2.json 을 바꿀 때마다 다시 돌리고 V 를 올려요)
+ */
+(function(){
+"use strict";
+if(window.mvFace)return;
+const V=1,SIZE=240,BASE=new URL("../planet/face/",document.currentScript.src).href;
+const SLOTS=["top","one","tie","outer","neck","face","hat","hair"],ORDER=["one","top","tie","outer","HEAD","neck","face","hat"];
+const RE=/^pl:([gb][0-7])((?:;[a-z]{2,6}=[a-z0-9]{2,16}\.\d{1,2}){0,8})$/;
+let meta=null;
+const getMeta=()=>meta||(meta=fetch(BASE+"meta.json?v="+V).then(r=>{if(!r.ok)throw new Error("face "+r.status);return r.json()}).catch(e=>{meta=null;throw e}));
+const imgs={};
+const load=n=>imgs[n]||(imgs[n]=new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>{delete imgs[n];no(new Error("face "+n))};i.src=BASE+n+".webp?v="+V}));
+const mk=(w,h)=>Object.assign(document.createElement("canvas"),{width:w,height:h});
+const ctx=v=>v.getContext("2d",{willReadFrequently:true});
+const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+
+function code(o){
+  if(!o||!/^[gb][0-7]$/.test(o.chr))return "";
+  const w=o.wear&&typeof o.wear==="object"?o.wear:{};
+  const s="pl:"+o.chr+SLOTS.filter(k=>Array.isArray(w[k])&&/^[a-z0-9]{2,16}$/.test(w[k][0])).map(k=>`;${k}=${w[k][0]}.${Math.max(0,w[k][1]|0)}`).join("");
+  return RE.test(s)?s:"pl:"+o.chr;
+}
+// 글자를 풀고, 없는 옷이나 함께 입을 수 없는 옷은 버려요
+function parse(s,M){
+  const m=RE.exec(s||"");if(!m)return null;
+  const g=m[1][0]==="g"?"girl":"boy",w={};
+  for(const p of m[2].split(";").filter(Boolean)){
+    const [k,v]=p.split("="),[n,c]=v.split(".");
+    if(k==="hair"){if(M.hair[n])w.hair=n;continue}
+    const it=M[g].item[n];if(it&&it.s===k&&+c<M.col.length)w[k]=[n,+c];
+  }
+  if(w.one)for(const k of M.off.one)delete w[k];
+  if(w.outer&&w.top&&M.jacket.includes(w.top[0]))delete w.top;
+  if(w.tie&&w.top&&M.notie.includes(w.top[0]))delete w.tie;
+  return {g,n:g[0],h:+m[1][1],chr:m[1],w};
+}
+// 파란색으로 그린 부분만 고른 색으로 (planet/dress.js 의 dye 와 같은 셈)
+function dye(im,hex){
+  const v=mk(im.width,im.height),x=ctx(v);x.drawImage(im,0,0);
+  const d=x.getImageData(0,0,v.width,v.height),a=d.data,t=rgb(hex);
+  for(let i=0;i<a.length;i+=4){
+    if(!a[i+3])continue;const r=a[i],q=a[i+1],b=a[i+2],m=Math.min(1,Math.max(0,(b-r-10)/60));if(!m)continue;
+    const s=(r*.3+q*.5+b*.2)/138,base=Math.min(r,q,b)*.9;
+    for(let j=0;j<3;j++){const n=s<=1?t[j]*(.1+.9*s):t[j]+(255-t[j])*Math.min(1,(s-1)*1.1);a[i+j]=n*m+(1-m)*Math.min(a[i+j],base+30)}
+  }
+  x.putImageData(d,0,0);return v;
+}
+function hairHead(head,hp,mask,H,hex){
+  const v=mk(SIZE,SIZE),x=ctx(v);x.drawImage(head,hp[0],hp[1]);
+  const m=mk(SIZE,SIZE),y=ctx(m);y.drawImage(mask,H[0],H[1]);
+  const M=y.getImageData(0,0,SIZE,SIZE).data,D=x.getImageData(0,0,SIZE,SIZE),d=D.data,T=rgb(hex);
+  for(let i=0;i<d.length;i+=4){const a=M[i]*M[i+3]/65025;if(!a)continue;
+    const f=(.3*d[i]+.59*d[i+1]+.11*d[i+2])/H[2];
+    for(let j=0;j<3;j++){const t=T[j],o=f<=1?t*f:t+(255-t)*Math.min(1,(f-1)*.32);d[i+j]=d[i+j]*(1-a)+Math.min(255,o)*a}}
+  x.putImageData(D,0,0);return v;
+}
+// 소매가 긴 겉옷을 입었을 때 안쪽 옷과 맨몸이 보여도 되는 곳 (dress.js 의 cover)
+function cover(im,it,cx){
+  const o=mk(SIZE,SIZE),q=ctx(o);q.drawImage(im,it.x,it.y);
+  const A=q.getImageData(0,0,SIZE,SIZE).data,on=(x,y)=>A[(y*SIZE+x)*4+3]>230,first=[],last=[];
+  for(let x=0;x<SIZE;x++){first[x]=last[x]=-1;for(let y=0;y<SIZE;y++)if(on(x,y)){if(first[x]<0)first[x]=y;last[x]=y}}
+  const l=last.findIndex(v=>v>=0),r=SIZE-1-[...last].reverse().findIndex(v=>v>=0);
+  const make=ok=>{const m=mk(SIZE,SIZE),z=ctx(m),D=z.createImageData(SIZE,SIZE);for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++)if(on(x,y)||ok(x,y,Math.abs(x-cx)))D.data[(y*SIZE+x)*4+3]=255;z.putImageData(D,0,0);return m};
+  return {top:make((x,y,d)=>d<50),hood:make((x,y,d)=>d<50||d<74&&y<first[x]),body:make((x,y,d)=>d<50||y>last[Math.min(r,Math.max(l,x))])};
+}
+function cut(im,x0,y0,m){const v=mk(SIZE,SIZE),x=ctx(v);x.drawImage(im,x0,y0);x.globalCompositeOperation="destination-in";x.drawImage(m,0,0);return v}
+
+async function draw(s){
+  const M=await getMeta(),L=parse(s,M);if(!L)throw new Error("face look");
+  const C=M[L.g],I=C.item,w=L.w,n=L.n,A={},jobs=[["body",n+"-body"],["head",n+"-head"+L.h]];
+  if(w.hair)jobs.push(["hair",n+"-hair"+L.h]);
+  for(const k in w)if(k!=="hair"){const it=I[w[k][0]];if(!it.none)jobs.push([k,n+"-"+w[k][0]]);if(it.e)jobs.push([k+"-e",n+"-"+w[k][0]+"-e"])}
+  await Promise.all(jobs.map(([k,f])=>load(f).then(i=>A[k]=i)));
+  const v=mk(SIZE,SIZE),x=ctx(v);x.imageSmoothingQuality="high";
+  const ow=w.outer&&M.sleeved.includes(w.outer[0])&&A.outer?cover(A.outer,I[w.outer[0]],C.cx):null;
+  if(ow)x.drawImage(cut(A.body,C.body[0],C.body[1],ow.body),0,0);else x.drawImage(A.body,C.body[0],C.body[1]);
+  x.globalCompositeOperation="destination-out";
+  for(const k in w)if(A[k+"-e"]){const e=I[w[k][0]].e;x.drawImage(A[k+"-e"],e[0],e[1])}
+  x.globalCompositeOperation="source-over";
+  for(const k of ORDER){
+    if(k==="HEAD"){const p=C.heads[L.h];if(w.hair)x.drawImage(hairHead(A.head,p,A.hair,C.hair[L.h],M.hair[w.hair]),0,0);else x.drawImage(A.head,p[0],p[1]);continue}
+    if(!w[k]||!A[k])continue;
+    const it=I[w[k][0]],i=it.f?A[k]:dye(A[k],M.col[w[k][1]]),z=it.z||1;
+    if(k==="top"&&ow)x.drawImage(cut(i,it.x,it.y,w.top[0]==="hoodie"?ow.hood:ow.top),0,0);
+    else if(k==="face"){const e=M.eye[L.chr];x.drawImage(i,e[0]+it.x,e[1]+it.y,i.width/z,i.height/z)}
+    else x.drawImage(i,it.x,it.y,i.width/z,i.height/z);
+  }
+  return v;
+}
+// 한 번 그린 얼굴은 기억해 둬요 (순위표가 다시 그려져도 깜박이지 않아요)
+const done={},doing={};
+const url=s=>done[s]?Promise.resolve(done[s]):doing[s]||(doing[s]=draw(s).then(v=>done[s]=v.toDataURL("image/webp",.9)).finally(()=>delete doing[s]));
+
+const st=document.createElement("style");
+st.textContent="mv-face{display:inline-block;flex:none;width:1.3em;height:1.3em;vertical-align:-.3em;border-radius:50%;background:#e6e0ff 50% 20%/112% no-repeat;box-shadow:inset 0 0 0 1px #0001}";
+document.head.prepend(st);
+customElements.define("mv-face",class extends HTMLElement{
+  static get observedAttributes(){return ["look"]}
+  connectedCallback(){if(!this.hasAttribute("role")&&!this.hasAttribute("aria-hidden"))this.setAttribute("aria-hidden","true");this.show()}
+  attributeChangedCallback(){if(this.isConnected)this.show()}
+  show(){
+    const s=this.getAttribute("look")||"";
+    if(!RE.test(s)){this.style.backgroundImage="";return}
+    if(done[s]){this.style.backgroundImage=`url(${done[s]})`;return}
+    url(s).then(u=>{if(this.getAttribute("look")===s)this.style.backgroundImage=`url(${u})`}).catch(e=>console.warn(e));
+  }
+});
+window.mvFace={code,url,draw,is:s=>RE.test(s||""),size:SIZE};
+})();

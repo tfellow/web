@@ -14,7 +14,7 @@
 | 앱마다 있는 로그인·관리자 확인 코드 | 각 앱의 `config.js`, `sb.js`, `auth*.js`, 로그인 부분 |
 | 데이터베이스(Supabase) | 각 앱의 `*.sql`, 표 이름, 저장 방식 |
 | 공용 닉네임 | `profiles.nickname` 하나 (`teacher/supabase_nickname.sql`). 새 앱은 닉네임을 따로 만들지 말고 이것을 읽고, 바꿀 때는 `set_nickname`을 써요. 실명·학번은 서버가 막아요 (`nick_bad`) |
-| 공용 파일 | `assets/` 전체 (`my-apps.js` 앱 서랍, `myeverse-brand.js`, 로고) |
+| 공용 파일 | `assets/` 전체 (`my-apps.js` 앱 서랍, `myeverse-brand.js`, 로고, `mv-face.js` MY Planet 캐릭터 얼굴) |
 | 교사·학생 기록 모음 | `teacher/` (Teacher Hub), `me/` (MY English Journey) |
 | 사이트 문서 | `index.html`, `privacy.html`, `AGENTS.md`, `TEAM.md` |
 

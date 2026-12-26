@@ -9,6 +9,7 @@ import {correctText,publicQuestion} from '../game/judge.js'
 import {buildReport,answerLabel} from '../game/report.js'
 import {asQuiz,opened,seen} from '../game/hint.js'
 import * as audio from '../audio/engine.js'
+import {face} from './face.js'
 import {nickBox,app,$,$$,on,each,button as btn,esc,fmt,toast,pop,fit,connect,sim,timer,tick,tiles,picture,logo,count,clueBox,showClues,secs,whoBox,whoText,whoPick,onWho} from './shared.js'
 import {defaults,settings,persist} from './settings.js'
 import {qr} from './qr.js'
@@ -191,7 +192,7 @@ function bigQr(){
 function paintNames(newPlayer){
  $('#counter').textContent=g.players.length+'명'
  if($('#qrCount'))$('#qrCount').textContent=g.players.length+'명'
- const badges=list=>list.map(p=>`<button draggable="true" class="${p===newPlayer?'arrived':''}" data-p="${g.players.indexOf(p)}"><span>${p.avatar}</span> ${nickBox(p.nickname)}</button>`).join('')
+ const badges=list=>list.map(p=>`<button draggable="true" class="${p===newPlayer?'arrived':''}" data-p="${g.players.indexOf(p)}"><span>${face(p.avatar)}</span> ${nickBox(p.nickname)}</button>`).join('')
  const el=$('#names')
  el.className=g.teams.length?'groups':'badges'
  el.dataset.teams=g.teams.length
@@ -320,7 +321,7 @@ async function board(){
    const move=diff>0?'up':diff<0?'down':''
    return `<div class="card rank" style="--steps:${Math.max(-5,Math.min(diff,5))}">
      <em>${p.rank}</em><small class="${move}">${diff?(diff>0?'▲ ':'▼ ')+Math.abs(diff):'–'}</small>
-     <span class="avatar">${p.avatar}</span>${p.email?`<b>${whoBox(p,g.settings,0)}</b>`:`<b class="fit">${name(p)}</b>`}
+     <span class="avatar">${face(p.avatar)}</span>${p.email?`<b>${whoBox(p,g.settings,0)}</b>`:`<b class="fit">${name(p)}</b>`}
      <span class="streak">${p.streak>=2?'🔥 '+p.streak:''}</span>
      <strong>+${fmt(p.points)}</strong><b>${fmt(p.score)}점</b>
    </div>`
@@ -330,7 +331,7 @@ async function board(){
    html=`<div class="lanes">${track(rows,Math.max(target,rows[0]?.score||0)).map(p=>`<div class="row flight" style="--from:${Math.max(-9,Math.min(9,(p.prevRank||p.rank)-p.rank))*112}%"><b>${p.rank}. ${name(p)}</b><div class="lane"><i style="--x:${p.position}%;--old:${p.before}%">🚀</i></div><em>${fmt(p.score)}</em></div>`).join('')}</div>`
  }else if(g.mode==='tug'){
    html=`<section class="tug"><header>${g.teams.slice().sort((a,b)=>a.id-b.id).map(t=>`<div><strong>${t.avatar}</strong><h2>${esc(t.name)}</h2></div>`).join('')}</header><div class="rope"><i style="--x:${50+g.rope/2}%;--old:${50+g.oldRope/2}%"></i></div><h2>${g.rope===0?'팽팽해요':esc(rows[0].name)+' '+Math.abs(Math.round(g.rope))+'% 우세'}</h2></section>`
- }else if(g.mode==='survival')html=`<div class="hearts">${g.players.map(p=>`<div class="card ${!p.hearts?'muted':''}">${p.avatar} ${name(p)}<br>${p.hearts?'❤️'.repeat(p.hearts):'관전'}</div>`).join('')}</div>`
+ }else if(g.mode==='survival')html=`<div class="hearts">${g.players.map(p=>`<div class="card ${!p.hearts?'muted':''}">${face(p.avatar)} ${name(p)}<br>${p.hearts?'❤️'.repeat(p.hearts):'관전'}</div>`).join('')}</div>`
  frame(info(),`<div class="board"><h1>${heading[g.mode]}</h1>${html}</div>`,(g.teams.length?'':whoPick(g.settings))+btn('next',last()?'시상식 →':'다음 문제 →','primary big'))
  named();advance(proceed)
 }

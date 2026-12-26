@@ -1,5 +1,6 @@
 import {whoBox,app,$,esc,button,fmt,connect} from './shared.js'
 import {modes} from '../data.js'
+import {face} from './face.js'
 import {standings} from '../game/arcade-report.js'
 import {art,ship,chest,blocks,scenery} from './arcade-art.js'
 export {art}
@@ -30,9 +31,9 @@ export function mountBoard(g,name){
  }else if(tower){
    field.innerHTML=g.teams.map(t=>`<section class="site" style="--team:${t.color}">
      <div class="build"><div class="brickwork"></div><div class="roof"><strong></strong><b>${t.avatar} ${name(t)}</b></div></div>
-     <div class="island"></div><div class="crew">${g.players.filter(p=>p.team===t.id).map(p=>`<span title="${name(p)}">${esc(p.avatar)}</span>`).join('')}</div></section>`).join('')
+     <div class="island"></div><div class="crew">${g.players.filter(p=>p.team===t.id).map(p=>`<span title="${name(p)}">${face(p.avatar)}</span>`).join('')}</div></section>`).join('')
  }else{
-   field.innerHTML=g.players.map(p=>`<div class="vault">${chest}<b>${esc(p.avatar)} ${whoBox(p,s,2)}</b><strong></strong></div>`).join('')
+   field.innerHTML=g.players.map(p=>`<div class="vault">${chest}<b>${face(p.avatar)} ${whoBox(p,s,2)}</b><strong></strong></div>`).join('')
  }
  const nodes=[...field.querySelectorAll(rocket?'.pilot':tower?'.site':'.vault')]
  const ids=new Map(g.players.map((p,i)=>[p.email,i]))
@@ -52,7 +53,7 @@ export function mountBoard(g,name){
    }
    const max=Math.max(12,players[0].progress.fuel)
    $('#leaders').innerHTML=players.slice(0,tower?5:10).map((p,i)=>
-     `<div><em>${i+1}</em><span>${esc(p.avatar)}</span><b>${whoBox(p,s)}</b><strong>${fmt(p.progress[metric])}</strong></div>`).join('')
+     `<div><em>${i+1}</em><span>${face(p.avatar)}</span><b>${whoBox(p,s)}</b><strong>${fmt(p.progress[metric])}</strong></div>`).join('')
    if(tower){
      const peak=Math.max(10,teams[0].floors)
      for(const t of teams){
