@@ -10384,5 +10384,421 @@ window.BOOKS = [
   "places": [
    "China"
   ]
+ },
+ {
+  "id": "dorothy-meets-the-scarecrow",
+  "title": "Dorothy Meets the Scarecrow",
+  "titleKo": "허수아비를 만난 도로시",
+  "author": "L. Frank Baum",
+  "authorKo": "L. 프랭크 바움",
+  "country": "United States",
+  "emoji": "🌽",
+  "color": "#536731",
+  "cefr": "A0",
+  "lexile": "약 400L",
+  "words": 99,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "pooh-invents-a-game-on-the-bridge",
+  "title": "Pooh Invents a Game on the Bridge",
+  "titleKo": "푸의 나뭇가지 놀이",
+  "author": "A. A. Milne",
+  "authorKo": "A. A. 밀른",
+  "country": "United Kingdom",
+  "emoji": "🌉",
+  "color": "#366761",
+  "cefr": "A0",
+  "lexile": "약 405L",
+  "words": 108,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "the-children-learn-to-fly",
+  "title": "The Children Learn to Fly",
+  "titleKo": "하늘을 나는 아이들",
+  "author": "J. M. Barrie",
+  "authorKo": "J. M. 배리",
+  "country": "United Kingdom",
+  "emoji": "✨",
+  "color": "#485486",
+  "cefr": "A0",
+  "lexile": "약 375L",
+  "words": 101,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "the-cowardly-lion",
+  "title": "The Cowardly Lion",
+  "titleKo": "겁쟁이 사자",
+  "author": "L. Frank Baum",
+  "authorKo": "L. 프랭크 바움",
+  "country": "United States",
+  "emoji": "🦁",
+  "color": "#865032",
+  "cefr": "A0",
+  "lexile": "약 395L",
+  "words": 104,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "tigger-comes-for-breakfast",
+  "title": "Tigger Comes for Breakfast",
+  "titleKo": "아침을 먹으러 온 티거",
+  "author": "A. A. Milne",
+  "authorKo": "A. A. 밀른",
+  "country": "United Kingdom",
+  "emoji": "🐯",
+  "color": "#88522F",
+  "cefr": "A0",
+  "lexile": "약 380L",
+  "words": 97,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "anne-at-the-train-station",
+  "title": "Anne at the Train Station",
+  "titleKo": "기차역에서 기다리는 앤",
+  "author": "Lucy Maud Montgomery",
+  "authorKo": "루시 모드 몽고메리",
+  "country": "Canada",
+  "emoji": "🚂",
+  "color": "#376353",
+  "cefr": "A1",
+  "lexile": "약 490L",
+  "words": 151,
+  "places": [
+   "Canada"
+  ]
+ },
+ {
+  "id": "annes-puffed-sleeves",
+  "title": "Anne’s Puffed Sleeves",
+  "titleKo": "소매가 봉긋한 앤의 원피스",
+  "author": "Lucy Maud Montgomery",
+  "authorKo": "루시 모드 몽고메리",
+  "country": "Canada",
+  "emoji": "👗",
+  "color": "#764866",
+  "cefr": "A1",
+  "lexile": "약 480L",
+  "words": 150,
+  "places": [
+   "Canada"
+  ]
+ },
+ {
+  "id": "claras-first-steps",
+  "title": "Clara’s First Steps",
+  "titleKo": "클라라의 첫걸음",
+  "author": "Johanna Spyri",
+  "authorKo": "요하나 슈피리",
+  "country": "Switzerland",
+  "emoji": "🌼",
+  "color": "#4B6441",
+  "cefr": "A1",
+  "lexile": "약 460L",
+  "words": 150,
+  "places": [
+   "Switzerland"
+  ]
+ },
+ {
+  "id": "heidi-meets-her-grandfather",
+  "title": "Heidi Meets Her Grandfather",
+  "titleKo": "할아버지를 만난 하이디",
+  "author": "Johanna Spyri",
+  "authorKo": "요하나 슈피리",
+  "country": "Switzerland",
+  "emoji": "🏔️",
+  "color": "#416350",
+  "cefr": "A1",
+  "lexile": "약 470L",
+  "words": 162,
+  "places": [
+   "Switzerland"
+  ]
+ },
+ {
+  "id": "jo-sells-her-hair",
+  "title": "Jo Sells Her Hair",
+  "titleKo": "머리카락을 판 조",
+  "author": "Louisa May Alcott",
+  "authorKo": "루이자 메이 올콧",
+  "country": "United States",
+  "emoji": "✂️",
+  "color": "#794751",
+  "cefr": "A1",
+  "lexile": "약 470L",
+  "words": 143,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "peter-pan-and-captain-hook",
+  "title": "Peter Pan and Captain Hook",
+  "titleKo": "피터 팬과 후크 선장",
+  "author": "J. M. Barrie",
+  "authorKo": "J. M. 배리",
+  "country": "United Kingdom",
+  "emoji": "🏴‍☠️",
+  "color": "#345675",
+  "cefr": "A1",
+  "lexile": "약 480L",
+  "words": 158,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "piglet-meets-a-heffalump",
+  "title": "Piglet Meets a Heffalump",
+  "titleKo": "피글렛과 헤팔럼프 함정",
+  "author": "A. A. Milne",
+  "authorKo": "A. A. 밀른",
+  "country": "United Kingdom",
+  "emoji": "🍯",
+  "color": "#885323",
+  "cefr": "A1",
+  "lexile": "약 460L",
+  "words": 151,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "pinocchio-inside-the-giant-shark",
+  "title": "Pinocchio Inside the Giant Shark",
+  "titleKo": "거대한 상어 배 속의 피노키오",
+  "author": "Carlo Collodi",
+  "authorKo": "카를로 콜로디",
+  "country": "Italy",
+  "emoji": "🦈",
+  "color": "#236574",
+  "cefr": "A1",
+  "lexile": "약 470L",
+  "words": 161,
+  "places": [
+   "Italy"
+  ]
+ },
+ {
+  "id": "sara-and-the-hungry-girl",
+  "title": "Sara and the Hungry Girl",
+  "titleKo": "빵을 나눠 준 세라",
+  "author": "Frances Hodgson Burnett",
+  "authorKo": "프랜시스 호지슨 버넷",
+  "country": "United Kingdom",
+  "emoji": "🥯",
+  "color": "#895439",
+  "cefr": "A1",
+  "lexile": "약 450L",
+  "words": 168,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "scrooges-christmas-morning",
+  "title": "Scrooge’s Christmas Morning",
+  "titleKo": "스크루지의 크리스마스 아침",
+  "author": "Charles Dickens",
+  "authorKo": "찰스 디킨스",
+  "country": "United Kingdom",
+  "emoji": "🎄",
+  "color": "#386449",
+  "cefr": "A1",
+  "lexile": "약 480L",
+  "words": 170,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "the-glad-game",
+  "title": "The Glad Game",
+  "titleKo": "폴리애나의 기쁨 놀이",
+  "author": "Eleanor H. Porter",
+  "authorKo": "엘리너 H. 포터",
+  "country": "United States",
+  "emoji": "🪟",
+  "color": "#795376",
+  "cefr": "A1",
+  "lexile": "약 470L",
+  "words": 171,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "the-song-of-the-sirens",
+  "title": "The Song of the Sirens",
+  "titleKo": "세이렌의 노래",
+  "author": "Homer",
+  "authorKo": "호메로스",
+  "country": "Greece",
+  "emoji": "⛵",
+  "color": "#365D81",
+  "cefr": "A1",
+  "lexile": "약 490L",
+  "words": 162,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "amy-falls-through-the-ice",
+  "title": "Amy Falls Through the Ice",
+  "titleKo": "얼음에 빠진 에이미",
+  "author": "Louisa May Alcott",
+  "authorKo": "루이자 메이 올콧",
+  "country": "United States",
+  "emoji": "⛸️",
+  "color": "#42667F",
+  "cefr": "A2",
+  "lexile": "약 590L",
+  "words": 242,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "anne-saves-minnie-may",
+  "title": "Anne Saves Minnie May",
+  "titleKo": "미니 메이를 살린 앤",
+  "author": "Lucy Maud Montgomery",
+  "authorKo": "루시 모드 몽고메리",
+  "country": "Canada",
+  "emoji": "❄️",
+  "color": "#38665C",
+  "cefr": "A2",
+  "lexile": "약 580L",
+  "words": 226,
+  "places": [
+   "Canada"
+  ]
+ },
+ {
+  "id": "cosette-and-the-water-bucket",
+  "title": "Cosette and the Water Bucket",
+  "titleKo": "코제트와 무거운 물통",
+  "author": "Victor Hugo",
+  "authorKo": "빅토르 위고",
+  "country": "France",
+  "emoji": "🪣",
+  "color": "#63577C",
+  "cefr": "A2",
+  "lexile": "약 585L",
+  "words": 230,
+  "places": [
+   "France"
+  ]
+ },
+ {
+  "id": "sancho-panza-rules-an-island",
+  "title": "Sancho Panza Rules an Island",
+  "titleKo": "섬을 다스린 산초",
+  "author": "Miguel de Cervantes",
+  "authorKo": "미겔 데 세르반테스",
+  "country": "Spain",
+  "emoji": "🪙",
+  "color": "#795536",
+  "cefr": "A2",
+  "lexile": "약 615L",
+  "words": 230,
+  "places": [
+   "Spain"
+  ]
+ },
+ {
+  "id": "the-attack-of-the-giant-squid",
+  "title": "The Attack of the Giant Squid",
+  "titleKo": "대왕오징어와의 싸움",
+  "author": "Jules Verne",
+  "authorKo": "쥘 베른",
+  "country": "France",
+  "emoji": "🦑",
+  "color": "#245F68",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 243,
+  "places": [
+   "France"
+  ]
+ },
+ {
+  "id": "the-empty-city",
+  "title": "The Empty City",
+  "titleKo": "빈 성에서 거문고를 탄 제갈량",
+  "author": "Luo Guanzhong",
+  "authorKo": "나관중",
+  "country": "China",
+  "emoji": "🎶",
+  "color": "#385A74",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 231,
+  "places": [
+   "China"
+  ]
+ },
+ {
+  "id": "the-oath-in-the-peach-garden",
+  "title": "The Oath in the Peach Garden",
+  "titleKo": "복숭아밭의 약속(도원결의)",
+  "author": "Luo Guanzhong",
+  "authorKo": "나관중",
+  "country": "China",
+  "emoji": "🌸",
+  "color": "#87465F",
+  "cefr": "A2",
+  "lexile": "약 580L",
+  "words": 235,
+  "places": [
+   "China"
+  ]
+ },
+ {
+  "id": "three-visits-to-the-cottage",
+  "title": "Three Visits to the Cottage",
+  "titleKo": "세 번 찾아간 초가집(삼고초려)",
+  "author": "Luo Guanzhong",
+  "authorKo": "나관중",
+  "country": "China",
+  "emoji": "🏡",
+  "color": "#426450",
+  "cefr": "A2",
+  "lexile": "약 590L",
+  "words": 238,
+  "places": [
+   "China"
+  ]
+ },
+ {
+  "id": "tom-sawyers-own-funeral",
+  "title": "Tom Sawyer’s Own Funeral",
+  "titleKo": "자기 장례식에 나타난 톰 소여",
+  "author": "Mark Twain",
+  "authorKo": "마크 트웨인",
+  "country": "United States",
+  "emoji": "🔔",
+  "color": "#515E80",
+  "cefr": "A2",
+  "lexile": "약 605L",
+  "words": 223,
+  "places": [
+   "United States"
+  ]
  }
 ];
