@@ -10903,15 +10903,15 @@ window.BOOKS = [
   "titleKo": "고르디우스의 매듭",
   "author": "Greek Legend",
   "authorKo": "그리스 전설",
-  "country": "Turkey",
+  "country": "Greece",
   "emoji": "🪢",
   "color": "#705336",
   "cefr": "A1",
   "lexile": "약 490L",
   "words": 175,
   "places": [
-   "Turkey",
-   "Greece"
+   "Greece",
+   "Turkey"
   ]
  },
  {
@@ -11276,16 +11276,16 @@ window.BOOKS = [
   "titleKo": "베오울프",
   "author": "Anonymous (Old English)",
   "authorKo": "작자 미상 (고대 영어)",
-  "country": "Denmark",
+  "country": "United Kingdom",
   "emoji": "⚔️",
   "color": "#405873",
   "cefr": "B1",
   "lexile": "약 820L",
   "words": 270,
   "places": [
+   "United Kingdom",
    "Denmark",
-   "Sweden",
-   "United Kingdom"
+   "Sweden"
   ]
  },
  {
