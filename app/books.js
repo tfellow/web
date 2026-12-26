@@ -9257,5 +9257,650 @@ window.BOOKS = [
   "places": [
    "South Korea"
   ]
+ },
+ {
+  "id": "a-visit-from-st-nicholas",
+  "title": "A Visit from St. Nicholas",
+  "titleKo": "성 니콜라스의 방문",
+  "author": "Clement Clarke Moore",
+  "authorKo": "클레멘트 클라크 무어",
+  "country": "United States",
+  "emoji": "🛷",
+  "color": "#863E4C",
+  "cefr": "A0",
+  "lexile": "약 400L",
+  "words": 91,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "caps-for-sale",
+  "title": "Caps for Sale",
+  "titleKo": "모자 사세요!",
+  "author": "Esphyr Slobodkina",
+  "authorKo": "에스퍼 슬로보드키나",
+  "country": "United States",
+  "emoji": "🐒",
+  "color": "#85512E",
+  "cefr": "A0",
+  "lexile": "약 370L",
+  "words": 91,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "corduroy",
+  "title": "Corduroy",
+  "titleKo": "꼬마 곰 코듀로이",
+  "author": "Don Freeman",
+  "authorKo": "돈 프리먼",
+  "country": "United States",
+  "emoji": "🧸",
+  "color": "#356451",
+  "cefr": "A0",
+  "lexile": "약 390L",
+  "words": 105,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "curious-george",
+  "title": "Curious George",
+  "titleKo": "호기심 많은 조지",
+  "author": "H. A. Rey and Margret Rey",
+  "authorKo": "H. A. 레이, 마거릿 레이",
+  "country": "United States",
+  "emoji": "🎈",
+  "color": "#346482",
+  "cefr": "A0",
+  "lexile": "약 405L",
+  "words": 99,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "hercules-and-the-wagon-driver",
+  "title": "Hercules and the Wagon Driver",
+  "titleKo": "헤라클레스와 마부",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🛞",
+  "color": "#705541",
+  "cefr": "A0",
+  "lexile": "약 405L",
+  "words": 83,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "how-the-camel-got-his-hump",
+  "title": "How the Camel Got His Hump",
+  "titleKo": "낙타 등에 혹이 생긴 이유",
+  "author": "Rudyard Kipling",
+  "authorKo": "러디어드 키플링",
+  "country": "United Kingdom",
+  "emoji": "🐪",
+  "color": "#81542B",
+  "cefr": "A0",
+  "lexile": "약 410L",
+  "words": 97,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "the-astronomer-and-the-well",
+  "title": "The Astronomer and the Well",
+  "titleKo": "우물에 빠진 천문학자",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🌠",
+  "color": "#404e79",
+  "cefr": "A0",
+  "lexile": "약 385L",
+  "words": 84,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "the-dog-the-rooster-and-the-fox",
+  "title": "The Dog, the Rooster, and the Fox",
+  "titleKo": "개와 수탉과 여우",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🐕",
+  "color": "#775139",
+  "cefr": "A0",
+  "lexile": "약 410L",
+  "words": 87,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "the-fox-and-the-cat",
+  "title": "The Fox and the Cat",
+  "titleKo": "여우와 고양이",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🦊",
+  "color": "#93482f",
+  "cefr": "A0",
+  "lexile": "약 370L",
+  "words": 81,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "the-little-engine-that-could",
+  "title": "The Little Engine That Could",
+  "titleKo": "넌 할 수 있어, 꼬마 기관차",
+  "author": "Watty Piper",
+  "authorKo": "와티 파이퍼",
+  "country": "United States",
+  "emoji": "🚂",
+  "color": "#345B87",
+  "cefr": "A0",
+  "lexile": "약 380L",
+  "words": 95,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "the-rooster-and-the-jewel",
+  "title": "The Rooster and the Jewel",
+  "titleKo": "수탉과 보석",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🐓",
+  "color": "#805029",
+  "cefr": "A0",
+  "lexile": "약 395L",
+  "words": 81,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "the-tale-of-tom-kitten",
+  "title": "The Tale of Tom Kitten",
+  "titleKo": "톰 키튼 이야기",
+  "author": "Beatrix Potter",
+  "authorKo": "베아트릭스 포터",
+  "country": "United Kingdom",
+  "emoji": "🐈",
+  "color": "#675280",
+  "cefr": "A0",
+  "lexile": "약 420L",
+  "words": 99,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "the-tiger-who-came-to-tea",
+  "title": "The Tiger Who Came to Tea",
+  "titleKo": "간식을 먹으러 온 호랑이",
+  "author": "Judith Kerr",
+  "authorKo": "주디스 커",
+  "country": "United Kingdom",
+  "emoji": "🐅",
+  "color": "#914D31",
+  "cefr": "A0",
+  "lexile": "약 365L",
+  "words": 97,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "the-travelers-and-the-plane-tree",
+  "title": "The Travelers and the Plane Tree",
+  "titleKo": "나그네들과 플라타너스",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🌳",
+  "color": "#386550",
+  "cefr": "A0",
+  "lexile": "약 390L",
+  "words": 82,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "the-vain-jackdaw",
+  "title": "The Vain Jackdaw",
+  "titleKo": "깃털을 빌린 까마귀",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🪶",
+  "color": "#42626c",
+  "cefr": "A0",
+  "lexile": "약 420L",
+  "words": 83,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "androcles-and-the-lion",
+  "title": "Androcles and the Lion",
+  "titleKo": "안드로클레스와 사자",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🦁",
+  "color": "#80512E",
+  "cefr": "A1",
+  "lexile": "약 490L",
+  "words": 137,
+  "places": [
+   "Greece",
+   "Italy"
+  ]
+ },
+ {
+  "id": "dick-whittington-and-his-cat",
+  "title": "Dick Whittington and His Cat",
+  "titleKo": "딕 휘팅턴과 고양이",
+  "author": "English Folktale",
+  "authorKo": "영국 민담",
+  "country": "United Kingdom",
+  "emoji": "🐈",
+  "color": "#465680",
+  "cefr": "A1",
+  "lexile": "약 500L",
+  "words": 156,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "finn-mccool-and-the-giants-causeway",
+  "title": "Finn McCool and the Giant’s Causeway",
+  "titleKo": "핀 매쿨과 거인의 둑길",
+  "author": "Irish Legend",
+  "authorKo": "아일랜드 전설",
+  "country": "Ireland",
+  "emoji": "🪨",
+  "color": "#406462",
+  "cefr": "A1",
+  "lexile": "약 480L",
+  "words": 146,
+  "places": [
+   "Ireland",
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "greyfriars-bobby",
+  "title": "Greyfriars Bobby",
+  "titleKo": "충견 그레이프라이어스 바비",
+  "author": "Scottish Legend",
+  "authorKo": "스코틀랜드 전설",
+  "country": "United Kingdom",
+  "emoji": "🐕",
+  "color": "#65547B",
+  "cefr": "A1",
+  "lexile": "약 490L",
+  "words": 145,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "john-henry",
+  "title": "John Henry",
+  "titleKo": "존 헨리",
+  "author": "American Folktale",
+  "authorKo": "미국 민담",
+  "country": "United States",
+  "emoji": "🔨",
+  "color": "#704C40",
+  "cefr": "A1",
+  "lexile": "약 490L",
+  "words": 149,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "johnny-appleseed",
+  "title": "Johnny Appleseed",
+  "titleKo": "조니 애플시드",
+  "author": "American Legend",
+  "authorKo": "미국 전설",
+  "country": "United States",
+  "emoji": "🍎",
+  "color": "#854538",
+  "cefr": "A1",
+  "lexile": "약 450L",
+  "words": 139,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "madeline",
+  "title": "Madeline",
+  "titleKo": "씩씩한 마들린느",
+  "author": "Ludwig Bemelmans",
+  "authorKo": "루드비히 베멀먼즈",
+  "country": "United States",
+  "emoji": "🌷",
+  "color": "#815065",
+  "cefr": "A1",
+  "lexile": "약 470L",
+  "words": 146,
+  "places": [
+   "United States",
+   "France"
+  ]
+ },
+ {
+  "id": "make-way-for-ducklings",
+  "title": "Make Way for Ducklings",
+  "titleKo": "아기 오리들한테 길을 비켜 주세요",
+  "author": "Robert McCloskey",
+  "authorKo": "로버트 매클로스키",
+  "country": "United States",
+  "emoji": "🦆",
+  "color": "#346754",
+  "cefr": "A1",
+  "lexile": "약 460L",
+  "words": 144,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "paul-bunyan-and-babe-the-blue-ox",
+  "title": "Paul Bunyan and Babe the Blue Ox",
+  "titleKo": "폴 버니언과 푸른 황소 베이브",
+  "author": "American Folktale",
+  "authorKo": "미국 민담",
+  "country": "United States",
+  "emoji": "🐂",
+  "color": "#375E80",
+  "cefr": "A1",
+  "lexile": "약 490L",
+  "words": 157,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "robin-hood-and-the-golden-arrow",
+  "title": "Robin Hood and the Golden Arrow",
+  "titleKo": "로빈 후드와 황금 화살",
+  "author": "English Legend",
+  "authorKo": "영국 전설",
+  "country": "United Kingdom",
+  "emoji": "🏹",
+  "color": "#30634E",
+  "cefr": "A1",
+  "lexile": "약 460L",
+  "words": 150,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "the-donkey-and-the-load-of-salt",
+  "title": "The Donkey and the Load of Salt",
+  "titleKo": "소금을 진 당나귀",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🧂",
+  "color": "#386579",
+  "cefr": "A1",
+  "lexile": "약 470L",
+  "words": 141,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "the-elephants-child",
+  "title": "The Elephant’s Child",
+  "titleKo": "코끼리 코가 길어진 이유",
+  "author": "Rudyard Kipling",
+  "authorKo": "러디어드 키플링",
+  "country": "United Kingdom",
+  "emoji": "🐘",
+  "color": "#46637A",
+  "cefr": "A1",
+  "lexile": "약 480L",
+  "words": 163,
+  "places": [
+   "United Kingdom",
+   "South Africa"
+  ]
+ },
+ {
+  "id": "the-farmer-and-his-sons",
+  "title": "The Farmer and His Sons",
+  "titleKo": "농부와 세 아들",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🍇",
+  "color": "#644D77",
+  "cefr": "A1",
+  "lexile": "약 480L",
+  "words": 137,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "the-fox-without-a-tail",
+  "title": "The Fox Without a Tail",
+  "titleKo": "꼬리 잘린 여우",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🦊",
+  "color": "#924A35",
+  "cefr": "A1",
+  "lexile": "약 470L",
+  "words": 140,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "the-frogs-who-wanted-a-king",
+  "title": "The Frogs Who Wanted a King",
+  "titleKo": "임금님을 원한 개구리들",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🐸",
+  "color": "#356247",
+  "cefr": "A1",
+  "lexile": "약 480L",
+  "words": 136,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "the-horse-and-the-loaded-donkey",
+  "title": "The Horse and the Loaded Donkey",
+  "titleKo": "말과 짐 진 당나귀",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🐴",
+  "color": "#655044",
+  "cefr": "A1",
+  "lexile": "약 460L",
+  "words": 137,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "the-miser-and-his-gold",
+  "title": "The Miser and His Gold",
+  "titleKo": "구두쇠와 금덩이",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🪙",
+  "color": "#785921",
+  "cefr": "A1",
+  "lexile": "약 470L",
+  "words": 140,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "the-paper-bag-princess",
+  "title": "The Paper Bag Princess",
+  "titleKo": "종이 봉지 공주",
+  "author": "Robert Munsch",
+  "authorKo": "로버트 먼치",
+  "country": "Canada",
+  "emoji": "🐉",
+  "color": "#694879",
+  "cefr": "A1",
+  "lexile": "약 460L",
+  "words": 147,
+  "places": [
+   "Canada"
+  ]
+ },
+ {
+  "id": "the-story-of-ferdinand",
+  "title": "The Story of Ferdinand",
+  "titleKo": "꽃을 좋아하는 소 페르디난드",
+  "author": "Munro Leaf",
+  "authorKo": "먼로 리프",
+  "country": "United States",
+  "emoji": "🐂",
+  "color": "#806037",
+  "cefr": "A1",
+  "lexile": "약 470L",
+  "words": 149,
+  "places": [
+   "United States",
+   "Spain"
+  ]
+ },
+ {
+  "id": "the-sword-in-the-stone",
+  "title": "The Sword in the Stone",
+  "titleKo": "바위에 꽂힌 칼",
+  "author": "Arthurian Legend",
+  "authorKo": "아서왕 전설",
+  "country": "United Kingdom",
+  "emoji": "⚔️",
+  "color": "#435879",
+  "cefr": "A1",
+  "lexile": "약 480L",
+  "words": 165,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "the-tailor-of-gloucester",
+  "title": "The Tailor of Gloucester",
+  "titleKo": "글로스터의 재봉사",
+  "author": "Beatrix Potter",
+  "authorKo": "베아트릭스 포터",
+  "country": "United Kingdom",
+  "emoji": "🧵",
+  "color": "#8B4050",
+  "cefr": "A1",
+  "lexile": "약 500L",
+  "words": 170,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "the-travelers-and-the-bear",
+  "title": "The Travelers and the Bear",
+  "titleKo": "곰을 만난 두 친구",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🐻",
+  "color": "#615443",
+  "cefr": "A1",
+  "lexile": "약 460L",
+  "words": 141,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "the-wolf-and-the-house-dog",
+  "title": "The Wolf and the House Dog",
+  "titleKo": "늑대와 집개",
+  "author": "Aesop",
+  "authorKo": "이솝",
+  "country": "Greece",
+  "emoji": "🐺",
+  "color": "#465976",
+  "cefr": "A1",
+  "lexile": "약 460L",
+  "words": 140,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
+  "id": "the-reluctant-dragon",
+  "title": "The Reluctant Dragon",
+  "titleKo": "싸우기 싫은 용",
+  "author": "Kenneth Grahame",
+  "authorKo": "케네스 그레이엄",
+  "country": "United Kingdom",
+  "emoji": "🐉",
+  "color": "#386660",
+  "cefr": "A2",
+  "lexile": "약 595L",
+  "words": 217,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "the-story-of-doctor-dolittle",
+  "title": "The Story of Doctor Dolittle",
+  "titleKo": "둘리틀 박사 이야기",
+  "author": "Hugh Lofting",
+  "authorKo": "휴 로프팅",
+  "country": "United Kingdom",
+  "emoji": "🦜",
+  "color": "#31686a",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 211,
+  "places": [
+   "United Kingdom"
+  ]
  }
 ];
