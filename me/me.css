@@ -153,6 +153,8 @@ span.pic { display: grid; place-items: center; font-size: 26px; }
 .tl span:not(.pic) { flex: 1; min-width: 0; } .tl b, .tl small { display: block; line-height: 1.35; } .tl b { font-weight: 600; } .tl small { color: var(--ink-2); } .tl em { max-width: 46%; text-align: right; font-weight: 700; font-size: 14px; color: var(--ac-ink); font-variant-numeric: tabular-nums; }
 .stamp { margin-top: 22px; text-align: center; font-size: 13.5px; color: var(--ink-2); } [data-design="journal"] .stamp { color: #4b4636; }
 
+@media (min-width: 1021px) { .log.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 1020px) {
   .go-l { grid-template-columns: 1fr 1fr; } .nots { grid-template-columns: repeat(3, minmax(0, 1fr)); } .recs { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; }

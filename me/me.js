@@ -217,7 +217,7 @@ function show(d, email, updated) {
   </div></section>
   ${goOn()}
   ${fresh ? `<p class="fresh">앱에서 공부하면 기록이 여기에 모여요. 선생님이 기록을 모으는 시간에 맞춰 바뀌어요.</p>`
-    : `<nav class="jump" aria-label="이 쪽의 차례"><a href="#week">이번 주</a><a href="#map">여정 지도</a><a href="#level">영어 레벨</a><a href="#log">발자국</a></nav><div class="two" id="week">${week()}${goals()}</div>`}
+    : `<nav class="jump" aria-label="이 쪽의 차례"><a href="#week">이번 주</a><a href="#map">여정 지도</a><a href="#level">영어 레벨</a>${logName() ? `<a href="#log">${logName()}</a>` : ""}</nav><div class="two" id="week">${week()}${goals()}</div>`}
   <section id="map" class="map">${mapHead()}<div id="land"></div></section>
   ${fresh ? "" : `<section id="level" class="panel">${level()}</section>${log()}`}
   <p class="stamp">${updated ? `${when(updated)} ${clock(updated)}에 모은 기록이에요. 방금 한 공부는 선생님이 다시 모은 뒤에 나와요.` : ""}</p>`;
@@ -301,9 +301,11 @@ function level() {
     : `<a class="lane go-test" href="${APP[id].url}"><span>${id === "writing" ? "아직 쓴 글이 없어요" : "아직 테스트를 안 봤어요"}</span><b>${id === "writing" ? "영작하러 가기" : "테스트 보기"}</b></a>`}</div>`).join("")}</div>`;
 }
 
+// 달력이 아직 없으면 최근 기록이 먼저 나오고, 가운데 단추 이름도 그에 맞춰요
+const logName = () => calendar() ? "발자국" : recent() ? "최근 기록" : rewards() ? "받은 으쓱" : "";
 function log() {
-  const L = calendar() + rewards(), R = recent();
-  return L || R ? `<div id="log" class="log ${L && R ? "" : "one"}">${L ? `<div>${L}</div>` : ""}${R ? `<div>${R}</div>` : ""}</div>` : "";
+  const C = calendar(), side = C + rewards(), R = recent(), P = (C ? [side, R] : [R, side]).filter(Boolean);
+  return P.length ? `<div id="log" class="log ${P.length < 2 ? "one" : C ? "" : "flip"}">${P.map(x => `<div>${x}</div>`).join("")}</div>` : "";
 }
 // 발자국: 활동을 마친 날 (허브가 days 를 올린 뒤부터 나와요)
 function calendar() {

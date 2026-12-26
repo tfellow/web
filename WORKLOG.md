@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-26 · Claude · **me (me.js v2, me.css v2, 안내문)** · (선생님 승인 "바꿔줘") 발자국 달력이 아직 없는 학생에게는 가운데 단추가 '발자국' 대신 **'최근 기록'**으로 나오고, 최근 기록이 받은 으쓱보다 먼저 나와요. 달력이 생기면 저절로 '발자국'으로 바뀌어요.
 - 2026-12-26 · Claude · **class123 (seats.js 2.5.1), seats (app.js·roster.js v2), 설명서 2곳** · (선생님 요청) 자리표 인쇄의 명렬표 기본값을 '안 넣기' → **'배치도 옆에'**로. 예전 기본값이 저장된 반도 한 번만 바꾸고, 그 뒤에 고른 값은 지킴 · (이 커밋)
 - 2026-12-26 · Claude(+Gemini 그림) · **me (새 디자인: index.html, 새 파일 me.js·me.css·demo.js·art/ 7장, 안내문), teacher (hub.js v60)** · (선생님 승인 "올려줘") **MY English Journey 새 화면**: 길 풍경 위 내 캐릭터와 인사, 이어서 하기(최근 앱 4개), 이번 주(3개 앱 도전), 다음 으쓱까지(가까운 순), 여정 지도(여덟 분야를 누르면 그곳 기록만), 영어 레벨(CEFR 한 표), 발자국 달력(5주), 최근 기록. 공용 테마 7가지(`assets/themes/mv-theme.js`)를 그대로 따라요. 앱을 더할 때는 `me/me.js`의 `APPS`와 `REC`에 한 줄씩 넣어요. `studentSummary`에 `days`(최근 35일, 한국 날짜별 활동 수)를 더했어요. Teacher Hub에서 기록을 모아야 달력이 나와요. SQL 변경 없음.
 - 2026-12-26 · Claude · **planet (sky.js·sky-data.js·sky/ 그림 20개 새 파일, supabase_stars.sql, app.js v10, stars.js v2, auth v3, style v7), 안내문, privacy** · (선생님 요청 "별자리 20개도 만들어 줘") **🌌 별자리**: 별 164개를 하나씩(별 1개씩) 순서대로 켜고, 다 켜면 그림과 짧은 영어 이야기(한국어 뜻·낱말 3개·듣기)가 열려요. 켜기는 서버 `pl_light`, 기록은 `pl_lit`. 상점이 닫혀 있으면 보기만 돼요. 이야기는 `★Claude★/MY Planet/별 상점 시안/sky_build.py`에서 고치고 다시 만들어요. Windows에서 `con`은 쓸 수 없는 이름이라 폴더 이름이 `sky`예요 · 이 커밋
