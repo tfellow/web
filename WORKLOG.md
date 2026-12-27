@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-27 · Claude · **6번 MY Second Try 등록**: myeverse(학생·교사 카드, assets/retry.jpg), assets/my-apps.js(불러오는 모든 페이지 v36), qr(apps.js v4), teacher(hub.js v62 `retry`: 표 rt_days, 다시 푼 날 1일 = 기록 1개), me(me.js v10), privacy, TEAM.md · (선생님 요청) 첫 화면과 메뉴에 넣음. **학생에게는 아직 닫혀 있음(rt_settings.open=false)**: 선생님이 교사 화면 설정에서 엶
 - 2026-12-27 · Claude(+Codex 화면·그림) · **retry (새 앱 MY Second Try · 오답 모아 풀기, v1)**, TEAM.md · (선생님 요청) Reading Passport·Knowledge Passport·MY Grammar·MY Brain Up에서 어제까지 틀린 문제를 모아 다시 풀기: 맞히면 3일 뒤 한 번 더, 또 맞히면 졸업(종이비행기), 틀리면 다음 날. 다른 앱의 점수·메달·XP는 바꾸지 않음. 표 rt_settings·rt_state·rt_days와 함수 15개(`retry/supabase_rt.sql`, 실행함). **아직 첫 화면·메뉴에 넣지 않았고 교사만 쓸 수 있음(rt_settings.open=false)**: 선생님 로그인 시험 뒤 등록 예정
 - 2026-12-27 · Claude(+Codex CSS 초안) · **boost (css v4), grammar (css v4), grammar2 (unit.css v2, unit.js v3, auth v2), pattern (css v3, auth v3), puzzle (style v4, dist)**, myeverse(테마 앱 목록 한 줄) · (선생님 요청) 공용 화면 테마 7종을 MY Basic Boost, MY Grammar, MY Grammar 2.0, MY Pattern Writing, MY Puzzle Lab에도 넣었어요. 한 앱에서 고르면 다른 앱도 같은 테마로 열려요. 테마를 고르지 않으면 원래 모습 그대로예요. 설명서에 ‘화면 테마’ 추가. SQL 변경 없음 · 이 커밋
 - 2026-12-27 · Claude · **planet (parts2.json v15, dress.js v14, app.js v17, face/, guide.html, supabase_stars.sql)**, assets/mv-face.js v9 (불러오는 모든 페이지의 숫자), daily, me, myeverse 버전 숫자 · (선생님 요청) 우리 학교 동복·하복·겨울 체육복·여름 체육복을 상의와 하의로도 나눠 넣었어요(남녀 16벌, 기본 옷). 윗옷·아래옷 칸에서도 학교 옷이 맨 앞에 나와요. **올릴 때 `supabase_stars.sql`의 새 가격 16줄을 Supabase에 넣어야 해요** · 이 커밋

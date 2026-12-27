@@ -61,6 +61,7 @@ const APPS = [
   { id: "wquest", name: "단어 퀘스트", icon: "🔤", src: "sb", url: "../wordquest/" },
   { id: "sgym", name: "문장 체육관", icon: "🏋️", src: "sb", url: "../sentence/" },
   { id: "daily", name: "매일 공부", icon: "☀️", src: "sb", url: "../daily/" },
+  { id: "retry", name: "오답 다시 풀기", icon: "✈️", src: "sb", url: "../retry/" },
   { id: "today", name: "오늘의 영어", icon: "📅", src: "sb", url: "../today/" },
   { id: "mtf", name: "성격유형", icon: "🧩", src: "sb", url: "../mbti/" },
   { id: "planet", name: "나의 행성", icon: "🪐", src: "sb", url: "../planet/" },
@@ -70,7 +71,7 @@ const APPS = [
 ];
 const APP = Object.fromEntries(APPS.map(a => [a.id, a]));
 const SOURCES = {
-  sb: { name: "Supabase", desc: "독서 여권 · 지식 여권 · 리딩 메트로 · 문법 · 문법 2.0 · 단어숲 · Cloze · 영작문 · 패턴 작문 · Quiz Queens · Brain Up · 두뇌 퍼즐 · 말하기 · 듣기 · 이야기 선택 · 레벨 테스트 · 한국어 어휘 · 기초 테스트 · 기초 학습 · 컴활 필기 · 역사 박물관 · English Arcade · Word Rush · Word Arcade · 문장 체육관 · 매일 공부 · 오늘의 영어 · 학생 명단" },
+  sb: { name: "Supabase", desc: "독서 여권 · 지식 여권 · 리딩 메트로 · 문법 · 문법 2.0 · 단어숲 · Cloze · 영작문 · 패턴 작문 · Quiz Queens · Brain Up · 두뇌 퍼즐 · 말하기 · 듣기 · 이야기 선택 · 레벨 테스트 · 한국어 어휘 · 기초 테스트 · 기초 학습 · 컴활 필기 · 역사 박물관 · English Arcade · Word Rush · Word Arcade · 문장 체육관 · 매일 공부 · 오답 다시 풀기 · 오늘의 영어 · 학생 명단" },
   fk: { name: "Firebase (Kahoot)", desc: "Kahoot · MY Class · 보상" },
 };
 
@@ -268,7 +269,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "listen", "story", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "board", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "daily", "today", "mtf", "puzzle"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "listen", "story", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "board", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "daily", "retry", "today", "mtf", "puzzle"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -625,6 +626,12 @@ async function sbLoad() {
       addEvent({ e: r.email, a: "daily", t, k: "day", title: "매일 공부 · " + ks.map(k => KN[k]).join("·") + " 완료", s: ks.length, n: r.steps.length });
     });
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || ""))) warn("매일 공부", e); }
+
+  try { // MY Second Try (오답 다시 풀기) — 다시 푼 날 1일 = 이벤트 1개 (s 맞힘 · n 푼 문제 · done 졸업)
+    const rows = await sbAll(() => c.from("rt_days").select("email,day,n,ok,done,last_at").order("day").order("user_id"));
+    rows.forEach(r => addEvent({ e: r.email, a: "retry", t: toMs(r.last_at), k: "day", title: `오답 다시 풀기 · ${num(r.n)}문제 가운데 ${num(r.ok)}개 맞힘${num(r.done) ? ` · 졸업 ${num(r.done)}개` : ""}`,
+      s: num(r.ok), n: num(r.n), done: num(r.done) }));
+  } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || ""))) warn("오답 다시 풀기", e); }
 
   try { // MY Today — 하루 퀴즈 1번 = 이벤트 1개
     const rows = await sbAll(() => c.from("td_quiz").select("id,email,day,n,ok,created_at").order("id"));
@@ -1028,6 +1035,11 @@ function cell(id, email, x) {
       const d = dailySum(s.items);
       return { main: d.days, on, html: `<span class="m">☀️ ${d.days}일</span><span class="sub">모두 마침 ${d.full}일 · 별 ${d.stars}</span>`, csv: `${d.days}일 / 모두 마침 ${d.full}일 / 별 ${d.stars}` };
     }
+    case "retry": { // 고른 기간에 다시 푼 문제, 맞힌 비율, 졸업한 문제
+      if (!s) return x?.lastApp[id] ? { ...none, html: `<span class="sub">${fmtWhen(x.lastApp[id])}</span>`, main: 0 } : none;
+      const d = rtSum(s.items);
+      return { main: d.n, on, html: `<span class="m">✈️ ${d.n}문제</span><span class="sub">맞힘 ${d.acc}% · 졸업 ${d.done}</span>`, csv: `${d.n}문제 / 맞힘 ${d.acc}% / 졸업 ${d.done}` };
+    }
     case "cinquain": { // 고른 기간에 낸 시와 그중 전시된 시
       if (!s) return x?.lastApp[id] ? { ...none, html: `<span class="sub">${fmtWhen(x.lastApp[id])}</span>`, main: 0 } : none;
       const shown = s.items.filter(e => e.st === "ok").length;
@@ -1278,6 +1290,8 @@ const lnSum = l => { const x = l.filter(e => e.mode !== "type"), q = l.reduce((t
   return { n: l.length, q, acc: q ? pct(l.reduce((t, e) => t + num(e.s), 0), q) : 0, exams: x.length, best: x.length ? Math.max(...x.map(e => num(e.p))) : null }; };
 // MY Daily 요약: 공부한 날, 모두 마친 날, 모은 별 (쓴 별은 빼지 않아요)
 const dailySum = l => ({ days: l.length, full: l.filter(e => e.s === e.n).length, stars: l.reduce((t, e) => t + num(e.s), 0) });
+// MY Second Try 요약: 다시 푼 날, 푼 문제, 맞힌 문제, 졸업한 문제
+const rtSum = l => { const f = k => l.reduce((t, e) => t + num(e[k]), 0), n = f("n"), ok = f("s"); return { days: l.length, n, ok, acc: n ? pct(ok, n) : 0, done: f("done") }; };
 // MY Computer Exam 요약: 실전 모의고사 횟수·최고 점수·합격선 넘은 횟수, 푼 문제와 정답률
 const ceSum = l => { const x = l.filter(e => e.mode === "exam"), q = l.reduce((t, e) => t + num(e.n), 0), ok = l.reduce((t, e) => t + num(e.s), 0);
   return { n: l.length, exams: x.length, best: x.length ? Math.max(...x.map(e => num(e.score))) : null, pass: x.filter(e => e.pass).length, q, acc: q ? pct(ok, q) : 0 }; };
@@ -1327,6 +1341,7 @@ function studentSummary(p, Mall, Mweek) {
   const tf = items("mtf").slice().sort((a, b) => b.t - a.t); if (tf.length) apps.mtf = { n: tf.length, type: tf[0].type, last: tf[0].t };
   const pl = items("planet").slice().sort((a, b) => b.t - a.t); if (pl.length) apps.planet = { chr: pl[0].chr, last: pl[0].t };
   const dl = items("daily"); if (dl.length) apps.daily = { ...dailySum(dl), last: last("daily") };
+  const rt = items("retry"); if (rt.length) apps.retry = { ...rtSum(rt), last: last("retry") };
   const cq = items("cinquain"); if (cq.length) apps.cinquain = { n: cq.length, shown: cq.filter(e => e.st === "ok").length, last: last("cinquain") };
   const bd = items("board"); if (bd.length) apps.board = { n: bd.length, shown: bd.filter(e => e.st === "ok").length, last: last("board") };
   const lt = items("level").slice().sort((a, b) => b.t - a.t); if (lt.length) apps.level = { n: lt.length, cefr: lt[0].cefr, sub: lt[0].sub, lex: lt[0].lex, ar: lt[0].ar, vsize: lt[0].vsize, last: lt[0].t };
@@ -1666,6 +1681,7 @@ function evValue(ev) {
   if (ev.a === "speaking") return `🎤 ${ev.s}점`;
   if (ev.a === "metro") return ev.k === "summary" ? "🧩 완성" : `🚇 ${ev.s}/${ev.n}`;
   if (ev.a === "daily") return `☀️ ${ev.s}/${ev.n}${ev.s === ev.n ? " ⭐" : ""}`;
+  if (ev.a === "retry") return `✈️ ${ev.s}/${ev.n}${ev.s === ev.n ? " ⭐" : ""}`;
   if (ev.a === "today") return `📅 ${ev.s}/${ev.n}${ev.s === ev.n ? " ⭐" : ""}`;
   if (ev.a === "sentence2") return `📝 ${ev.s}/${ev.n}`;
   if (ev.a === "cexam") return ev.mode === "exam" ? `💻 ${ev.score}점${ev.pass ? " 합격선 넘음" : ""}` : `💻 ${ev.s}/${ev.n}`;
