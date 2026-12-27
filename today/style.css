@@ -74,7 +74,7 @@ button, input[type="date"] {
   min-width: 44px;
   min-height: 44px;
   max-width: 100%;
-  border: 1px solid #aba0e9;
+  border: 1px solid var(--control-line, #aba0e9);
   border-radius: .7rem;
   padding: .45rem .7rem;
   color: var(--ink);
@@ -85,7 +85,7 @@ button, input[type="date"] {
 button { cursor: pointer; font-weight: 650; touch-action: manipulation; }
 button:disabled { cursor: default; opacity: .55; }
 button[aria-pressed="true"], #today[aria-current="date"] {
-  color: white;
+  color: var(--on-navy, white);
   background: var(--primary);
   border-color: var(--primary);
 }
@@ -142,5 +142,62 @@ button[aria-pressed="true"], #today[aria-current="date"] {
 .voice-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
 .voice-row > span { min-width: 4.5rem; font-weight: 700; }
 .voice-row small { color: var(--muted); font-weight: 500; }
-.voice-row select { min-height: 44px; flex: 1 1 14rem; max-width: 100%; border: 1px solid #aba0e9; border-radius: .7rem; padding: .4rem .6rem; font: inherit; background: var(--paper); color: var(--ink); }
+.voice-row select { min-height: 44px; flex: 1 1 14rem; max-width: 100%; border: 1px solid var(--control-line, #aba0e9); border-radius: .7rem; padding: .4rem .6rem; font: inherit; background: var(--paper); color: var(--ink); }
 .voice-note { color: var(--muted); font-size: .88rem; }
+
+/* ---------- 화면 테마 (assets/themes/mv-theme.css 와 함께 써요. 기본 모습에는 영향이 없어요) ---------- */
+html[data-design]{color-scheme:light;--td-muted:var(--muted);--td-paper:var(--paper);--primary:var(--navy);--lavender:var(--navy-soft);--lime:var(--ok-soft);--background:var(--bg);--control-line:var(--muted)}
+html:not([data-design]) .mvt-ov{--navy:#5644cb;--navy-2:#5644cb;--paper:#fff;--muted:#565574;--line:#b0b4cc;--ink:#211d43}
+.mvt-box .btn{min-height:44px;padding:8px 14px;font:inherit;font-weight:700;color:var(--navy);background:var(--paper);border:1px solid var(--navy);cursor:pointer}
+.mvt-box .btn.navy{background:var(--navy);color:var(--on-navy,#fff)}
+html[data-design] :focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+html[data-design] :is(.card,.td-tview .td-card){background:var(--card);box-shadow:var(--shadow)}
+html[data-design="glass"] :is(.card,.td-tview .td-card){border-color:#ffffffdb;border-radius:24px}
+html[data-design="glass"] :is(.td-btn:not(.danger),.td-tab.on,button[aria-pressed=true]:not(.mvt),#today[aria-current=date]){background:linear-gradient(#08788a,#00586e);color:#fff}
+html[data-design="bento"] :is(.card,.td-tview .td-card,.td-btn,.td-choice,.td-tab,.date-controls button,.card-actions button,.answer-button){border-radius:14px}
+html[data-design="bento"] :is(.card-flow>.card):nth-child(3n+1){background:#edf6ff}
+html[data-design="bento"] :is(.card-flow>.card):nth-child(3n+2){background:#e4faee}
+html[data-design="bento"] :is(.card-flow>.card):nth-child(3n){background:#fff7d8}
+html[data-design="pop"] :is(.card,.td-tview .td-card,.td-btn,.td-choice,.td-tab,.date-controls button,.card-actions button,.answer-button){border:2px solid #171514;box-shadow:2px 2px 0 #171514}
+html[data-design="pop"] :is(.td-btn:not(.danger),.td-tab.on,button[aria-pressed=true]:not(.mvt),#today[aria-current=date]){background:#ffe63d;color:#171514}
+html[data-design="clay"] :is(.card,.td-tview .td-card){border-color:transparent;border-radius:26px}
+html[data-design="clay"] :is(.td-btn,.td-choice,.td-tab,.date-controls button,.card-actions button,.answer-button){border-color:transparent;border-radius:999px;box-shadow:inset 2px 3px 4px #ffffffa8,inset -2px -4px 5px #7e344b1c,0 3px 6px #8f4b611c}
+html[data-design="clay"] :is(.td-btn:not(.danger),.td-tab.on,button[aria-pressed=true]:not(.mvt),#today[aria-current=date]){box-shadow:inset 2px 3px 4px #ffffff55,inset -2px -4px 5px #3d102055,0 3px 6px #8f4b611c}
+html[data-design="journal"] :is(.card,.td-tview .td-card,.td-btn,.td-choice,.td-tab,.date-controls button,.card-actions button,.answer-button){border-radius:6px}
+
+.account [data-mvtheme]{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:0;background:transparent;color:var(--primary)}
+@media(max-width:479px){
+ .account [data-mvtheme] span{display:none}
+ .account:has([data-mvtheme]){gap:4px}
+}
+html[data-design] .site-header{background:var(--solid)}
+html[data-design] .date-card{box-shadow:var(--shadow)}
+html[data-design="glass"] .date-card{border-radius:24px;border-color:#ffffffdb}
+html[data-design="pop"] .date-card{border:2px solid #171514}
+html[data-design="clay"] .date-card{border-radius:26px;border-color:transparent}
+html[data-design] .site-header .brand h1{font-family:inherit;font-weight:700}
+@media(max-width:480px){html[data-design="journal"] .card-header h2{font-size:1.04rem;letter-spacing:-.02em}}
+html[data-design] .date-heading .sub,html[data-design] .status{color:var(--ink)}
+html[data-design] .answer{border-color:var(--ok)}
+html[data-design] :is(input,select,textarea){background:var(--field,#fff);color:var(--ink);border-color:var(--muted)}
+html[data-design] .td-form>*{min-width:0}
+html[data-design] .td-form :is(input,select,textarea){min-width:0;max-width:100%}
+html[data-design] .td-btn:hover{filter:none;text-decoration:underline}
+html[data-design] .td-btn.sm{min-height:40px}
+html[data-design] .td-table tr.past,html[data-design] button:disabled{opacity:1;color:var(--muted)}
+html[data-design] .td-choice.right{color:var(--ok);border-color:var(--ok)}
+html[data-design] .td-choice.wrong{color:var(--warn);border-color:var(--warn)}
+html[data-design] .td-grid span.full{color:var(--ok)}
+html[data-design] .td-grid span.done{box-shadow:inset 0 0 0 1px var(--navy)}
+html[data-design] .td-grid span.today{color:var(--navy)}
+html[data-design] .td-btn.danger{color:var(--on-warn,#fff)}
+html[data-design="journal"] .td-tview>.muted{color:var(--ink)}
+html[data-design] button:disabled:not(.td-choice){background:var(--paper);color:var(--muted);border-color:var(--muted)}
+html[data-design] .td-grid span.done:not(.full){color:var(--navy)}
+html[data-design] .td-tview .td-card{overflow-x:auto}
+html[data-design] .td-form{grid-template-columns:minmax(0,1fr)}
+@media print{
+ html[data-design]:root{color-scheme:light;--bg:white;--card:white;--paper:white;--solid:white;--ink:#111;--muted:#333;--navy:#222;--on-navy:white;--navy-soft:#eee;--hero-c:white;--gold-soft:#eee;--ok:#164a28;--ok-soft:#eee;--warn:#842019;--warn-soft:#eee;--field:white;--off:white;--off-ink:#333;--shadow:none;--gold-ink:#333;--navy-2:#222;--gold-2:#eee}
+ html[data-design]:root body :is(.study,.intro,.hero,.primary,button,.td-btn,.td-dday,.days .blue,.dot,main .card){background:white;color:#111;box-shadow:none}
+ [data-mvtheme],.mvt-ov{display:none}
+}

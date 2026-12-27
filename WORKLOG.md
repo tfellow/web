@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-27 · Claude(+Codex CSS 초안) · **danuhsup (source 포함 새로 빌드, guide.css v2), writing1 (styles v4, app v9), lessonlab (css v3, auth v3), daily (css v3), today (style v3, server.css v2), retry (css v2)**, myeverse(테마 앱 목록 한 줄) · (선생님 요청) 공용 화면 테마 7종을 단어숲, Writing Tutor, Lesson Lab, Daily, Today, Second Try에도 넣었어요. 한 앱에서 고르면 다른 앱도 같은 테마로 보이고, 테마를 고르지 않은 원래 모습은 머리글의 🎨 단추 말고 그대로예요. 단어숲은 테마를 고르면 기기 다크 모드보다 테마가 먼저이고, 서비스 워커(sw.js)가 테마 파일도 저장해 인터넷이 없어도 보여요. 단어숲 빌드(build.mjs)는 `../app/designs/` 그림 주소를 그대로 두어요. 함께 고친 것: 휴대폰에서 옆으로 넘치던 Writing Tutor 화면과 단어숲 챌린지 날짜 칸, Lesson Lab의 좁은 머리글. 로그인·저장·채점 코드와 SQL 변경 없음 · 이 커밋
 - 2026-12-27 · Claude · **teacher: 학년도 구별, 기타 반** (hub.js v64, record.js·record-data.js v2), README · (선생님 요청) 학번 앞 네 자리(학년도)가 지금 명단과 다른 옛 계정은 명단과 표에서 빠져요(기록은 그대로). 지금 학년도 = 명단에 가장 많은 학년도라서 명단을 새 학년으로 바꾸면 저절로 바뀌어요. 규칙에 맞지 않는 학교 계정은 **기타** 반에 모이고, 전체 수·비율·보상·학생 페이지에는 넣지 않아요 · (이 커밋)
 - 2026-12-27 · Claude · **AGENTS.md 16번 (새 항목 "화면 테마 준비")** · (선생님 요청) 새 공부 앱은 처음부터 공용 테마 7종을 입힐 수 있게 만들기: 색 변수 이름, 연결 방법, 공개 전 확인, 테마를 넣지 않는 앱. ★Antigravity★·★ChatGPT★ 폴더의 규칙 사본도 저장소와 같게 맞춤 · 이 커밋
 - 2026-12-27 · Claude(+Codex 화면) · **teacher: 근거 모음 새 화면** `#/record` (record.js·record.css 화면과 A4 인쇄, record-data.js 자료, hub.js v63, hub.css v7), README · (선생님 요청) 학생 한 명이 한 학년 동안 한 일, 읽은 책 `제목(저자)`, 쓴 글과 작품을 사실만 모아 인쇄(한 명·반 전체)하고 엑셀(CSV)로 받기. 문장은 만들지 않아요. 새로 저장하는 자료 없음, SQL 없음. **새 앱을 넣으면 record-data.js의 `ROWS`에 한 줄**, 학생이 글을 쓰는 앱이면 `loadExtras`에도 넣어요. 안내 상자의 쪽수는 2026학년도 기재요령 기준이라 해마다 확인해요 · (이 커밋)

@@ -2,7 +2,7 @@
 :root{--v:#5644cb;--ink:#211d43;--muted:#565574;--lav:#efecff;--line:#e2e0f3;--lime:#c2ec91}
 body{margin:0;background:#fafaff;color:var(--ink);font:16px/1.55 'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 button{font:inherit;font-weight:700;color:inherit;cursor:pointer;border:none;background:transparent;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;border-radius:14px}
-button:hover{background:#e6e2ff}
+button:hover{background:var(--navy-soft,#e6e2ff)}
 :focus-visible{outline:3px solid #3267d9;outline-offset:3px}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -55,8 +55,8 @@ section>p:first-child{margin:0;font-weight:600}
 .calendar :is(td,th){padding:0;font-weight:400;vertical-align:top}
 .day{margin:auto;display:grid;justify-items:center;gap:4px;width:90%;padding:5px 0;border-radius:16px;font-size:14px;min-height:68px}
 .day .art{width:34px;height:34px}
-.day .art:not(.loaded){background:var(--v);color:white;border-radius:50%}
-.now{background:#e6f7d4;color:var(--ink);font-weight:800}
+.day .art:not(.loaded){background:var(--v);color:var(--on-navy,white);border-radius:50%}
+.now{background:var(--ok-soft,#e6f7d4);color:var(--ink);font-weight:800}
 .light .art{opacity:.46}
 .press .art{animation:stamp .48s ease-out}
 @keyframes stamp{0%{transform:scale(2.4) rotate(-22deg);opacity:0}65%{transform:scale(.84);opacity:1}100%{transform:scale(1)}}
@@ -67,7 +67,7 @@ li{display:flex;gap:16px;position:relative;padding:0 0 24px}
 li:last-child{padding-bottom:0}
 li:not(:last-child):before{content:'';position:absolute;left:16px;top:24px;bottom:-10px;width:2px;background:var(--line)}
 .dot{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--lav);font-weight:bold;color:var(--v);position:relative;margin-top:7px}
-.active .dot,.primary{color:white;background:var(--v)}
+.active .dot,.primary{color:var(--on-navy,white);background:var(--v)}
 .item{flex:1;min-width:0}
 .item p{margin:0;font-size:15px}
 .item .pattern,.item .meaning{display:inline}
@@ -79,14 +79,14 @@ li:not(:last-child):before{content:'';position:absolute;left:16px;top:24px;botto
 .finished .row{min-height:44px}
 .finished h3{font-size:16px}
 .primary{width:100%;min-height:52px;margin-top:16px;font-size:17px}
-.primary:hover{background:#4231af}
+.primary:hover{background:var(--navy-2,#4231af)}
 .primary+small{text-align:center;margin-top:12px}
 .pick,.option{width:100%;justify-content:flex-start;text-align:left;margin-top:6px;padding:9px 10px}
 .pick{gap:12px;border:1px solid transparent;font-size:15px}
 .pick small{font-weight:400}
 .pick svg,.option svg{margin-left:auto;color:var(--v)}
 .pick[aria-pressed=false] svg{visibility:hidden}
-.pick[aria-pressed=true]{border-color:var(--v);background:#f6f5ff}
+.pick[aria-pressed=true]{border-color:var(--v);background:var(--navy-soft,#f6f5ff)}
 .kind{flex:none;padding:4px 9px}
 hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 .earned{margin-bottom:20px}
@@ -157,8 +157,8 @@ h1:focus{outline:none}
 .setting>div{gap:4px}
 .setting button,.setting select{font:inherit;color:var(--v);background:var(--lav);border:0;border-radius:14px;min-height:48px;min-width:48px;font-weight:bold;padding:0 12px}
 .setting button:not([aria-pressed]){font-size:21px}
-.setting button:hover{background:#ddd8ff}
-.setting [aria-pressed=true]{background:var(--v);color:white}
+.setting button:hover{background:var(--navy-soft,#ddd8ff)}
+.setting [aria-pressed=true]{background:var(--v);color:var(--on-navy,white)}
 .setting output{min-width:44px;text-align:center;font-weight:bold}
 .teacher p:empty{margin:0}
 #limit,#saved{color:var(--v);font-weight:bold}
@@ -172,7 +172,7 @@ a:hover{text-decoration:underline}
 .gate{grid-column:1/-1;margin:6vh auto;text-align:center;max-width:550px}
 .gate h1{font-size:24px;margin:18px 0}
 #login{display:grid;justify-content:center}
-#notice:not(:empty),#problem:not(:empty){background:#fff2ed;color:#822617;padding:12px;border-radius:16px;margin:12px auto;max-width:94%}
+#notice:not(:empty),#problem:not(:empty){background:var(--warn-soft,#fff2ed);color:var(--warn,#822617);padding:12px;border-radius:16px;margin:12px auto;max-width:94%}
 #notice:not(:empty){position:sticky;top:0;z-index:3;width:560px;box-shadow:0 4px 20px #211d4320}
 #notice button,#problem button{width:auto}
 body[aria-busy=true] button:disabled{opacity:.64;cursor:progress}
@@ -189,7 +189,7 @@ dialog:has(.scene){width:min(600px,94%)}
 .teacher .row{flex-wrap:wrap}
 .teacher .tabs{justify-content:center;background:white;border-radius:18px;padding:6px}
 .tabs button{flex:1}
-.tabs [aria-pressed=true],.teacher [data-filter][aria-pressed=true]{background:var(--v);color:white}
+.tabs [aria-pressed=true],.teacher [data-filter][aria-pressed=true]{background:var(--v);color:var(--on-navy,white)}
 .teacher label{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .teacher label.setting{display:flex}
 .teacher select{font:inherit;color:var(--ink);min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 8px;max-width:100%;background:white}
@@ -199,12 +199,12 @@ dialog:has(.scene){width:min(600px,94%)}
 .scroll{overflow:auto;max-height:66vh;border:1px solid var(--line);border-radius:16px;background:white}
 .scroll table{border-collapse:separate;border-spacing:0;white-space:nowrap;min-width:100%;font-size:14px;text-align:center}
 .scroll :is(th,td){padding:8px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.scroll th{background:#f6f5ff;position:sticky}
+.scroll th{background:var(--navy-soft,#f6f5ff);position:sticky}
 .scroll thead th{top:0;z-index:2}
 .scroll tr>:nth-child(2){left:0;box-shadow:2px 0 4px #211d4310}
 .scroll thead th:nth-child(2){z-index:3}
-.scroll .partial{background:#ffefd7}
-.scroll .full{background:#def6e2}
+.scroll .partial{background:var(--gold-soft,#ffefd7)}
+.scroll .full{background:var(--ok-soft,#def6e2)}
 .guide h2{margin:24px 0 10px;font-size:21px}
 .guide h3{margin-top:18px}
 @media(max-width:740px){
@@ -225,3 +225,73 @@ dialog:has(.scene){width:min(600px,94%)}
  .item .row{gap:6px;flex-wrap:wrap}
 }
 
+
+/* ---------- 화면 테마 (assets/themes/mv-theme.css 와 함께 써요. 기본 모습에는 영향이 없어요) ---------- */
+html[data-design]{color-scheme:light;--v:var(--navy);--lav:var(--navy-soft);--lime:var(--ok-soft)}
+html:not([data-design]) .mvt-ov{--navy:#5644cb;--navy-2:#5644cb;--paper:#fff;--muted:#565574;--line:#b0b4cc;--ink:#211d43}
+.mvt-box .btn{min-height:44px;padding:8px 14px;font:inherit;font-weight:700;color:var(--navy);background:var(--paper);border:1px solid var(--navy);cursor:pointer}
+.mvt-box .btn.navy{background:var(--navy);color:var(--on-navy,#fff)}
+html[data-design] :focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+html[data-design] :is(.study,.product){background:var(--card);box-shadow:var(--shadow)}
+html[data-design="glass"] :is(.study,.product){border-color:#ffffffdb;border-radius:24px}
+html[data-design="glass"] :is(.primary,.setting button[aria-pressed=true],.tabs button[aria-pressed=true],.teacher [data-filter][aria-pressed=true],nav button[aria-current]){background:linear-gradient(#08788a,#00586e);color:#fff}
+html[data-design="bento"] :is(.study,.product,.primary,.pick,.option,.setting button){border-radius:14px}
+html[data-design="bento"] :is(.product:enabled):nth-child(3n+1){background:#edf6ff}
+html[data-design="bento"] :is(.product:enabled):nth-child(3n+2){background:#e4faee}
+html[data-design="bento"] :is(.product:enabled):nth-child(3n){background:#fff7d8}
+html[data-design="pop"] :is(.study,.product,.primary,.pick,.option,.setting button){border:2px solid #171514;box-shadow:2px 2px 0 #171514}
+html[data-design="pop"] :is(.primary,.setting button[aria-pressed=true],.tabs button[aria-pressed=true],.teacher [data-filter][aria-pressed=true],nav button[aria-current]){background:#ffe63d;color:#171514}
+html[data-design="clay"] :is(.study,.product){border-color:transparent;border-radius:26px}
+html[data-design="clay"] :is(.primary,.pick,.option,.setting button){border-color:transparent;border-radius:999px;box-shadow:inset 2px 3px 4px #ffffffa8,inset -2px -4px 5px #7e344b1c,0 3px 6px #8f4b611c}
+html[data-design="clay"] :is(.primary,.setting button[aria-pressed=true],.tabs button[aria-pressed=true],.teacher [data-filter][aria-pressed=true],nav button[aria-current]){box-shadow:inset 2px 3px 4px #ffffff55,inset -2px -4px 5px #3d102055,0 3px 6px #8f4b611c}
+html[data-design="journal"] :is(.study,.product,.primary,.pick,.option,.setting button){border-radius:6px}
+
+.bar [data-mvtheme]{min-width:40px}
+@media(max-width:440px){
+ .bar:has(#admin:not([hidden]))>*{min-width:40px;white-space:nowrap}
+ .bar:has(#admin:not([hidden])) #stars svg{display:none}
+ .bar:has(#admin:not([hidden])){gap:1px}
+}
+html[data-design] :is(header,nav,dialog,.reload,.teacher .tabs,.scroll){background:var(--solid)}
+html[data-design] .scroll td:not(.partial,.full){background:var(--solid)}
+html[data-design] .teacher select{background:var(--field,#fff);border-color:var(--muted)}
+html[data-design] .star{stroke:#794908}
+html[data-design="midnight"] .star{stroke:var(--gold-ink)}
+html[data-design] .light .art.loaded{outline:1px dashed var(--v);border-radius:50%}
+html[data-design] body[aria-busy=true] button:disabled{opacity:1}
+html[data-design] .light .art:not(.loaded){background:var(--paper);color:var(--v);outline:1px dashed var(--v)}
+html[data-design] .product:disabled{background:var(--lav)}
+html[data-design] .product:enabled:hover{background:var(--lav);border-color:var(--v)}
+html[data-design] .setting button[aria-pressed=true]:hover{background-color:var(--v)}
+html[data-design="pop"] .setting button[aria-pressed=true]:hover{background:#ffe63d}
+html[data-design] :is(.pick,.option,.setting button,.product:disabled){outline:1px solid var(--muted);outline-offset:-1px}
+html[data-design] .pick[aria-pressed=true]{outline:2px solid var(--v)}
+html[data-design="pop"] .pick[aria-pressed=true]{background:#ffe63d}
+html[data-design] body button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+html[data-design] .today .study{background-color:var(--hero-c)}
+html[data-design="glass"] .today .study{background:linear-gradient(165deg,#e2faffe6,#ffffffec 50%,#fff0e5e0)}
+html[data-design="clay"] .today .study{background:linear-gradient(150deg,#ffd3da,#ffe6cf 55%,#e6deff)}
+html[data-design="journal"] .today .study{border-bottom:6px solid;border-image:repeating-linear-gradient(-55deg,#b44637 0 13px,#fff5dc 13px 22px,#2b5068 22px 35px,#fff5dc 35px 44px) 6}
+html[data-design] body[aria-busy=true]::before{background:var(--v)}
+html[data-design] progress::-webkit-progress-bar{background:var(--track,var(--line))}
+html[data-design] progress::-webkit-progress-value{background:var(--navy)}
+html[data-design] .today .study :is(p,small,.finished){color:var(--ink)}
+html[data-design] .dot{outline:1px solid var(--v)}
+html[data-design] .now{outline:2px solid var(--ok)}
+/* 달력은 배경 그림 위에 바로 놓이지 않게 바탕을 깔아요 */
+html[data-design] main>section:not(.study)>.calendar,html[data-design] main .week>.calendar{background:var(--card);border-radius:16px;padding:0 4px}
+html[data-design="journal"] .calendar small{color:var(--ink)}
+html[data-design] .scroll .partial{color:var(--gold-ink)}
+html[data-design] .scroll .full{color:var(--ok)}
+html[data-design] .setting select{border:1px solid var(--muted);background:var(--field,#fff);color:var(--ink)}
+html[data-design] .teacher .tabs button[aria-pressed=true]:hover{background-color:var(--v)}
+html[data-design="pop"] .teacher .tabs button[aria-pressed=true]:hover{background:#ffe63d}
+html[data-design] main>section:not(.study) :is(p,small){color:var(--ink)}
+html[data-design] .teacher [data-filter][aria-pressed=true]:hover{background-color:var(--navy)}
+html[data-design="pop"] .teacher [data-filter][aria-pressed=true]:hover{background:#ffe63d}
+@media print{
+ html[data-design]:root{color-scheme:light;--bg:white;--card:white;--paper:white;--solid:white;--ink:#111;--muted:#333;--navy:#222;--on-navy:white;--navy-soft:#eee;--hero-c:white;--gold-soft:#eee;--ok:#164a28;--ok-soft:#eee;--warn:#842019;--warn-soft:#eee;--field:white;--off:white;--off-ink:#333;--shadow:none;--gold-ink:#333;--navy-2:#222;--gold-2:#eee}
+ html[data-design]:root body :is(.study,.intro,.hero,.primary,button,.td-btn,.td-dday,.days .blue,.dot,main .card){background:white;color:#111;box-shadow:none}
+ [data-mvtheme],.mvt-ov{display:none}
+}
+html[data-design="journal"] main .week small{color:var(--ink)}

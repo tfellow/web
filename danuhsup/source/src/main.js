@@ -54,6 +54,7 @@ function shell(kind, active) {
       <header class="topbar">
         <div class="brand"><img class="mv-logo" src="../assets/myeverse/logo.svg" alt="" width="40" height="40"><div class="brand-titles"><b class="brand-title" lang="en">${esc(APP.appTitle)}</b><span class="sub">${esc(APP.appName)}${kind === 'teacher' ? '<span class="pill">교사</span>' : ''}${S.store.mode === 'demo' ? '<span class="pill demo" title="이 기기에만 저장되는 체험 모드">체험</span>' : ''}</span></div></div>
         <div class="top-stats" id="topStats"></div>
+        <button class="mvt-btn" type="button" data-mvtheme aria-label="화면 테마">🎨</button>
       </header>
       <nav class="tabs" aria-label="메뉴">${tabs}</nav>
       <main id="main" class="main"></main>`;

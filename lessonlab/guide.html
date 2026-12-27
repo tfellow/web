@@ -9,7 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="app.css?v=1">
+  <link rel="stylesheet" href="app.css?v=3">
+<link rel="stylesheet" href="../assets/themes/mv-theme.css?v=3">
+<script>/* 고른 화면 테마를 처음부터 적용해요 (목록과 순서는 assets/themes/mv-theme.js 와 같게) */
+(function () { try { var L = localStorage, d = L.getItem("mv_design") || L.getItem("myrp_design") || L.getItem("mkp_design") || L.getItem("wa_design") || L.getItem("mv_design_default") || "";
+  if (/^(glass|bento|pop|clay|journal|midnight)$/.test(d)) document.documentElement.setAttribute("data-design", d); } catch (e) {} })();</script>
 </head>
 <body>
   <a class="skip-link" href="#guide">본문 바로가기</a>
@@ -19,6 +23,7 @@
         <img src="../assets/myeverse/logo.svg" alt="" width="38" height="38">
         <span><strong>MY Lesson Lab</strong><small>교과서 단원 워크북 · MYeVerse</small></span>
       </a>
+      <button class="button button-quiet" type="button" data-mvtheme aria-label="화면 테마">🎨<span>테마</span></button>
       <a class="button button-quiet guide-link" href="index.html#/">워크북 <span aria-hidden="true">↗</span></a>
     </div>
   </div>
@@ -56,9 +61,14 @@
         <span class="step-number" aria-hidden="true">7</span>
         <div><h2>선생님 메뉴</h2><p>교사 계정으로 로그인하면 위쪽 ‘교사’ 메뉴에서 학생별 학습 현황과 단원별 현황(평균 점수·풀이 횟수)을 볼 수 있어요. 단원의 ‘세트별 통계’를 누르면 세트마다 푼 학생, 평균 점수, 많이 틀린 문항과 학생별 점수를 확인하고 CSV로 내려받을 수 있어요.</p></div>
       </section>
+      <section class="panel guide-step">
+        <span class="step-number" aria-hidden="true">8</span>
+        <div><h2>🎨 화면 테마</h2><p><b>🎨 테마</b>: 위쪽 단추로 화면 모습 7가지 중 하나를 고를 수 있어요. 고른 테마는 이 기기의 다른 MY 앱에도 함께 적용돼요. 고르지 않으면 선생님이 정한 기본 테마가 보여요.</p></div>
+      </section>
     </div>
     <a class="button button-primary" href="index.html#/">워크북 시작하기 <span aria-hidden="true">→</span></a>
   </main>
+<script src="../assets/themes/mv-theme.js?v=1" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

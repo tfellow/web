@@ -7,9 +7,53 @@
 <link rel="icon" href="../assets/myeverse/logo.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="../assets/guide.css?v=1">
+<link rel="stylesheet" href="../assets/themes/mv-theme.css?v=3">
+<script>/* 고른 화면 테마를 처음부터 적용해요 (목록과 순서는 assets/themes/mv-theme.js 와 같게) */
+(function () { try { var L = localStorage, d = L.getItem("mv_design") || L.getItem("myrp_design") || L.getItem("mkp_design") || L.getItem("wa_design") || L.getItem("mv_design_default") || "";
+  if (/^(glass|bento|pop|clay|journal|midnight)$/.test(d)) document.documentElement.setAttribute("data-design", d); } catch (e) {} })();</script>
+<style>
+/* ---------- 화면 테마 (assets/themes/mv-theme.css 와 함께 써요. 기본 모습에는 영향이 없어요) ---------- */
+.mvt-btn { min-width: 40px; min-height: 40px; margin-left: auto; border: 1px solid currentColor; border-radius: 12px; background: transparent; color: inherit; font-size: 18px; cursor: pointer; }
+html:not([data-design]) .mvt-ov {
+  --navy: #1e3768; --navy-2: #1e3768; --ink: #211c36; --muted: #514966;
+  --solid: #fff; --paper: #fff; --line: var(--muted);
+}
+.mvt-box .btn { min-height: 42px; padding: 8px 14px; border: 1px solid var(--muted); border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; }
+.mvt-box .btn.navy { background: var(--navy); color: var(--on-navy, #fff); }
+.mvt-box .btn[hidden] { display: none; }
+html[data-design] { color-scheme: light; }
+html[data-design="midnight"] { color-scheme: dark; }
+html[data-design] body :focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+html[data-design] body :is(input,select,textarea) { border-color: var(--muted); background-color: var(--field, #fff); color: var(--ink); }
+html[data-design] ::placeholder { color: var(--muted); opacity: 1; }
+@media print {
+  [data-mvtheme], .mvt-ov { display: none; }
+  html[data-design] body { color-scheme: light; --ink: #111; --muted: #333; --navy: #111; --ok: #111; --warn: #111; --paper: white; --solid: white; }
+  html[data-design] body, html[data-design] :is(body, #app) * { color: #111; background: transparent; box-shadow: none; text-shadow: none; }
+}
+html[data-design] body, html[data-design] .lead { color: var(--ink); }
+html[data-design] header, html[data-design] .go { background: var(--navy); color: var(--on-navy, #fff); }
+html[data-design] header a { color: inherit; }
+html[data-design] header :focus-visible { outline-color: currentColor; }
+html[data-design] section { background: var(--card); border-color: var(--line); }
+html[data-design] h2 { color: var(--navy); }
+@media (max-width: 430px) { header { gap: 5px; padding-inline: 8px; font-size: 14px; } }
+html[data-design] section { box-shadow: var(--shadow); }
+html[data-design="glass"] section { border-color: #ffffffdb; border-radius: 24px; }
+html[data-design="glass"] body .go { background: linear-gradient(#08788a,#00586e); color: #fff; border-color: transparent; }
+html[data-design="bento"] :is(section,.mvt-btn) { border-radius: 12px; box-shadow: none; }
+html[data-design="bento"] section:nth-child(3n+1) { background: #edf6ff; }
+html[data-design="bento"] section:nth-child(3n+2) { background: #e4faee; }
+html[data-design="bento"] section:nth-child(3n) { background: #fff7d8; }
+html[data-design="pop"] :is(section,.mvt-btn) { border: 2px solid #171514; box-shadow: var(--shadow); }
+html[data-design="pop"] body .go { background: #ffe63d; color: #171514; border-color: #171514; }
+html[data-design="clay"] section { border-color: transparent; border-radius: 26px; }
+html[data-design="clay"] .mvt-btn { border-radius: 999px; box-shadow: inset 2px 3px 4px #ffffff55, inset -2px -4px 5px #3d102055, 0 3px 6px #8f4b611c; }
+html[data-design="journal"] :is(section,.mvt-btn) { border-radius: 6px; }
+</style>
 </head>
 <body>
-<header><a href="./"><img src="../assets/myeverse/logo.svg" alt="" width="36" height="36">MY Writing Tutor</a><a href="./">앱으로 돌아가기</a></header>
+<header><a href="./"><img src="../assets/myeverse/logo.svg" alt="" width="36" height="36">MY Writing Tutor</a><button class="mvt-btn" type="button" data-mvtheme aria-label="화면 테마">🎨</button><a href="./">앱으로 돌아가기</a></header>
 <main>
 <h1>MY Writing Tutor 사용 방법</h1>
 <p class="lead">영어 문장을 쓰면 AI가 고칠 점과 모범 답안을 알려 줘요.</p>
@@ -37,8 +81,13 @@
 <li>AI도 틀릴 때가 있어요. 이상하면 선생님께 물어보세요.</li>
 </ul>
 </section>
+<section id="theme">
+<h2>🎨 화면 테마</h2>
+<p><b>🎨 테마</b>: 위쪽 단추로 화면 모습 7가지 중 하나를 고를 수 있어요. 고른 테마는 이 기기의 다른 MY 앱에도 함께 적용돼요. 고르지 않으면 선생님이 정한 기본 테마가 보여요.</p>
+</section>
 <a class="go" href="./">MY Writing Tutor 열기</a>
 </main>
 <script src="../assets/my-apps.js?v=36" defer></script>
+<script src="../assets/themes/mv-theme.js?v=1" defer></script>
 </body>
 </html>

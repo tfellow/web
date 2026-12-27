@@ -50,26 +50,26 @@
 
   /* ---------- 화면 조각 ---------- */
   const css = `
-.ll-login{max-width:560px;margin:40px auto;padding:28px;border-radius:22px;background:#fff;box-shadow:0 10px 30px rgba(86,68,203,.12);text-align:center}
-.ll-login h2{margin:.2em 0;font-size:28px}.ll-login p{color:#5b5675}.ll-login .err{color:#c62828;font-weight:700}
+.ll-login{max-width:560px;margin:40px auto;padding:28px;border-radius:22px;background:var(--card, #fff);box-shadow:0 10px 30px rgba(86,68,203,.12);text-align:center}
+.ll-login h2{margin:.2em 0;font-size:28px}.ll-login p{color:var(--ll-muted, #5b5675)}.ll-login .err{color:var(--warn, #c62828);font-weight:700}
 .ll-login #gsi{display:flex;justify-content:center;min-height:44px;margin:18px 0 8px}
 .top-inner .guide-link{margin-left:auto}
 .ll-who{margin-left:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.ll-who a,.ll-who button{color:inherit;background:rgba(86,68,203,.1);border:0;border-radius:99px;padding:6px 12px;font-size:14px;text-decoration:none;cursor:pointer;min-height:36px;font-family:inherit}
-.ll-who a:hover,.ll-who button:hover{background:rgba(86,68,203,.2)}
-.ll-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d1640;color:#fff;padding:10px 16px;border-radius:12px;z-index:90;max-width:92vw;font-size:15px}
+.ll-who a,.ll-who button{color:inherit;background:var(--navy-soft,rgba(86,68,203,.1));border:0;border-radius:99px;padding:6px 12px;font-size:14px;text-decoration:none;cursor:pointer;min-height:36px;font-family:inherit}
+.ll-who a:hover,.ll-who button:hover{background:var(--paper,rgba(86,68,203,.2))}
+.ll-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy, #1d1640);color:var(--on-navy,#fff);padding:10px 16px;border-radius:12px;z-index:90;max-width:92vw;font-size:15px}
 .ll-t{max-width:1100px;margin:18px auto;padding:0 16px}.ll-t h2{margin:0 0 6px}.ll-t .between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.ll-t .card{background:#fff;border-radius:18px;padding:16px 18px;margin:14px 0;box-shadow:0 6px 20px rgba(86,68,203,.08)}
-.ll-t table{border-collapse:collapse;width:100%;font-size:14px}.ll-t th,.ll-t td{border-bottom:1px solid #e6e1fa;padding:7px 8px;text-align:left;vertical-align:top}
-.ll-t th{background:#f6f3ff;position:sticky;top:0;white-space:nowrap}.ll-t td:first-child{white-space:nowrap}.ll-t .num{text-align:right;font-variant-numeric:tabular-nums}
-.ll-t .scroll{overflow:auto;max-height:70vh;border:1px solid #e6e1fa;border-radius:14px}
-.ll-t button.link{background:none;border:0;color:#5644cb;font-weight:700;cursor:pointer;padding:0;text-align:left;font:inherit}
-.ll-t .btn{background:#5644cb;color:#fff;border:0;border-radius:12px;padding:9px 14px;font:inherit;cursor:pointer;min-height:40px}
-.ll-t .btn.ghost{background:#efeaff;color:#5644cb}
-.ll-t label{display:flex;gap:8px;align-items:center}.ll-t .note{color:#6b6685;font-size:14px}
-.ll-t input[type=search]{min-height:40px;border:1px solid #d8d0ff;border-radius:10px;padding:0 10px;width:min(320px,100%);font:inherit}
-.ll-t .gtabs{display:flex;gap:6px}.ll-t .gtabs button{border:0;border-radius:99px;padding:6px 14px;background:#efeaff;color:#5644cb;font:inherit;cursor:pointer;min-height:36px}
-.ll-t .gtabs button[aria-pressed=true]{background:#5644cb;color:#fff}`;
+.ll-t .card{background:var(--card, #fff);border-radius:18px;padding:16px 18px;margin:14px 0;box-shadow:0 6px 20px rgba(86,68,203,.08)}
+.ll-t table{border-collapse:collapse;width:100%;font-size:14px}.ll-t th,.ll-t td{border-bottom:1px solid var(--line, #e6e1fa);padding:7px 8px;text-align:left;vertical-align:top}
+.ll-t th{background:var(--solid, #f6f3ff);position:sticky;top:0;white-space:nowrap}.ll-t td:first-child{white-space:nowrap}.ll-t .num{text-align:right;font-variant-numeric:tabular-nums}
+.ll-t .scroll{overflow:auto;max-height:70vh;border:1px solid var(--line, #e6e1fa);border-radius:14px}
+.ll-t button.link{background:none;border:0;color:var(--navy, #5644cb);font-weight:700;cursor:pointer;padding:0;text-align:left;font:inherit}
+.ll-t .btn{background:var(--navy, #5644cb);color:var(--on-navy,#fff);border:0;border-radius:12px;padding:9px 14px;font:inherit;cursor:pointer;min-height:40px}
+.ll-t .btn.ghost{background:var(--navy-soft, #efeaff);color:var(--navy, #5644cb)}
+.ll-t label{display:flex;gap:8px;align-items:center}.ll-t .note{color:var(--ll-muted, #6b6685);font-size:14px}
+.ll-t input[type=search]{min-height:40px;border:1px solid var(--ll-muted, #d8d0ff);border-radius:10px;padding:0 10px;width:min(320px,100%);font:inherit}
+.ll-t .gtabs{display:flex;gap:6px}.ll-t .gtabs button{border:0;border-radius:99px;padding:6px 14px;background:var(--navy-soft, #efeaff);color:var(--navy, #5644cb);font:inherit;cursor:pointer;min-height:36px}
+.ll-t .gtabs button[aria-pressed=true]{background:var(--navy, #5644cb);color:var(--on-navy,#fff)}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   function toast(msg) {
     let t = $(".ll-toast"); if (!t) { t = document.createElement("div"); t.className = "ll-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }

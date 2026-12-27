@@ -10,7 +10,7 @@ const js = r.outputFiles.find(f => f.path.endsWith('.js')).text;
 fs.mkdirSync('dist/assets', { recursive: true });
 for (const f of r.outputFiles) if (!f.path.endsWith('.js')) fs.writeFileSync('dist/assets/' + path.basename(f.path), f.contents);
 const demoJs = (await esbuild.build({ ...base, loader: { '.json': 'json', '.webp': 'dataurl' } })).outputFiles[0].text;
-const css = (await esbuild.build({ entryPoints: ['src/styles.css'], bundle: true, minify: true, write: false })).outputFiles[0].text;
+const css = (await esbuild.build({ entryPoints: ['src/styles.css'], bundle: true, minify: true, write: false, external: ['../app/designs/*'] /* 다른 MY 앱과 함께 쓰는 테마 그림: 주소 그대로 */ })).outputFiles[0].text;
 fs.writeFileSync('dist/app.js', js); fs.writeFileSync('dist/app.css', css);
 fs.copyFileSync('index.html', 'dist/index.html');
 for (const f of fs.readdirSync('public')) fs.copyFileSync('public/' + f, 'dist/' + f);

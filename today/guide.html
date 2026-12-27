@@ -15,7 +15,37 @@ h2{font-size:1.2rem;margin:26px 0 6px;color:#5644cb}
 section{background:#fff;border:1px solid #e5dffc;border-radius:16px;padding:6px 18px 14px;margin-top:14px}
 li{margin:4px 0}
 .btn{display:inline-block;margin-top:16px;background:#5644cb;color:#fff;border-radius:999px;padding:10px 20px;text-decoration:none;font-weight:700}
+
+/* ---------- 화면 테마 (assets/themes/mv-theme.css 와 함께 써요. 기본 모습에는 영향이 없어요) ---------- */
+html[data-design]{color-scheme:light;}
+html:not([data-design]) .mvt-ov{--navy:#5644cb;--navy-2:#5644cb;--paper:#fff;--muted:#565574;--line:#b0b4cc;--ink:#211d43}
+.mvt-box .btn{min-height:44px;padding:8px 14px;font:inherit;font-weight:700;color:var(--navy);background:var(--paper);border:1px solid var(--navy);cursor:pointer}
+.mvt-box .btn.navy{background:var(--navy);color:var(--on-navy,#fff)}
+html[data-design] :focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+html[data-design] section{background:var(--card);box-shadow:var(--shadow)}
+html[data-design="glass"] section{border-color:#ffffffdb;border-radius:24px}
+html[data-design="glass"] main .btn{background:linear-gradient(#08788a,#00586e);color:#fff}
+html[data-design="bento"] :is(section,main .btn){border-radius:14px}
+html[data-design="bento"] section:nth-child(3n+1){background:#edf6ff}
+html[data-design="bento"] section:nth-child(3n+2){background:#e4faee}
+html[data-design="bento"] section:nth-child(3n){background:#fff7d8}
+html[data-design="pop"] :is(section,main .btn){border:2px solid #171514;box-shadow:2px 2px 0 #171514}
+html[data-design="clay"] section{border-color:transparent;border-radius:26px}
+html[data-design="clay"] main .btn{border-color:transparent;border-radius:999px}
+html[data-design="clay"] main .btn{box-shadow:inset 2px 3px 4px #ffffff55,inset -2px -4px 5px #3d102055,0 3px 6px #8f4b611c}
+html[data-design="journal"] :is(section,main .btn){border-radius:6px}
+
+html[data-design] body{color:var(--ink)}
+html[data-design] h2{color:var(--navy)}
+html[data-design] main .btn{background-color:var(--navy);color:var(--on-navy,#fff)}
+html[data-design="pop"] main .btn{background:#ffe63d;color:var(--ink)}
+html[data-design] :where(section){border-color:var(--line)}
+@media print{html[data-design]:root{color-scheme:light;--ink:#111;--navy:#222;--card:white;--shadow:none}html[data-design]:root main .btn{background:white;color:#111}}
 </style>
+<link rel="stylesheet" href="../assets/themes/mv-theme.css?v=3">
+<script>/* 고른 화면 테마를 처음부터 적용해요 (목록과 순서는 assets/themes/mv-theme.js 와 같게) */
+(function () { try { var L = localStorage, d = L.getItem("mv_design") || L.getItem("myrp_design") || L.getItem("mkp_design") || L.getItem("wa_design") || L.getItem("mv_design_default") || "";
+  if (/^(glass|bento|pop|clay|journal|midnight)$/.test(d)) document.documentElement.setAttribute("data-design", d); } catch (e) {} })();</script>
 </head>
 <body>
 <main>
@@ -71,8 +101,14 @@ li{margin:4px 0}
 </ul>
 </section>
 
+<section>
+<h2>🎨 화면 테마</h2>
+<p><b>🎨 테마</b>: 위쪽 단추로 화면 모습 7가지 중 하나를 고를 수 있어요. 고른 테마는 이 기기의 다른 MY 앱에도 함께 적용돼요. 고르지 않으면 선생님이 정한 기본 테마가 보여요.</p>
+</section>
+
 <a class="btn" href="./">MY Today 열기 →</a>
 </main>
+<script src="../assets/themes/mv-theme.js?v=1" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

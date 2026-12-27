@@ -6,7 +6,11 @@
 <meta name="robots" content="noindex">
 <title>MY Daily · 사용 안내</title>
 <link rel="icon" href="../assets/myeverse/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="../assets/themes/mv-theme.css?v=3">
+<script>/* 고른 화면 테마를 처음부터 적용해요 (목록과 순서는 assets/themes/mv-theme.js 와 같게) */
+(function () { try { var L = localStorage, d = L.getItem("mv_design") || L.getItem("myrp_design") || L.getItem("mkp_design") || L.getItem("wa_design") || L.getItem("mv_design_default") || "";
+  if (/^(glass|bento|pop|clay|journal|midnight)$/.test(d)) document.documentElement.setAttribute("data-design", d); } catch (e) {} })();</script>
 </head>
 <body>
 <header><div class="bar">
@@ -42,6 +46,8 @@
 <p>카카오톡 같은 앱 안에서 열린 화면에서는 설치할 수 없어요. 크롬이나 사파리에서 다시 열어 주세요.</p>
 <p>설치한 앱에서는 읽기와 다지기가 새 탭이 아니라 같은 창에서 열려요. 다 마치면 뒤로 가기나 위쪽의 ✕를 눌러 돌아와요.</p>
 <hr>
+<h2>🎨 화면 테마</h2>
+<p><b>🎨 테마</b>: 위쪽 단추로 화면 모습 7가지 중 하나를 고를 수 있어요. 고른 테마는 이 기기의 다른 MY 앱에도 함께 적용돼요. 고르지 않으면 선생님이 정한 기본 테마가 보여요.</p>
 <h2>선생님께</h2>
 <p>교사 계정으로 로그인하고 머리글의 ‘교사’를 누르세요. 현황에서 반과 기간을 골라 출석과 직접 표시한 기록을 확인하고 <span lang="en">CSV</span>로 받을 수 있어요. 현황을 열면 돌아오지 않은 학생의 끝낸 공부도 찾아서 보여 줘요. ‘아직 안 한 학생만 보기’는 오늘 기준이에요.</p>
 <p>오늘 화면 아래의 ‘선생님용 수준 고르기’에서 수준을 고르면 레벨 테스트 없이 그 수준의 학생 화면을 볼 수 있어요. 고를 때마다 선생님의 오늘 공부만 처음부터 다시 시작되고, 학생에게는 보이지 않아요.</p>
@@ -50,6 +56,7 @@
 </section>
 </main>
 <script src="../assets/my-apps.js?v=36" defer></script>
+<script src="../assets/themes/mv-theme.js?v=1" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

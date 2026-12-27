@@ -13,6 +13,7 @@ export function renderLogin(root, store) {
   const hw = pool.length ? pool[Math.floor(Math.random() * pool.length)] : { word: 'aquarium', pos: 'n.', ko: '수족관' };
   root.innerHTML = `
   <div class="login">
+    <button class="mvt-btn" type="button" data-mvtheme aria-label="화면 테마">🎨</button>
     <section class="login-hero">
       ${mascot('cheer', 128, 'bob')}
       <h1>${esc(APP.appName)}</h1>
@@ -90,7 +91,9 @@ export function renderProfileSetup(root, store, user, done) {
   const em = String(user.email || '').match(/^\d{4}(\d)(\d{2})(\d{2})@/);
   if (!sid && em) sid = em[1] + em[2] + em[3];
   const g = sid ? sid[0] : 2, c = sid ? +sid.slice(1, 3) : 1, n = sid ? +sid.slice(3, 5) : '';
-  root.innerHTML = `<div class="login"><section class="login-box" style="margin:auto">
+  root.innerHTML = `<div class="login">
+    <button class="mvt-btn" type="button" data-mvtheme aria-label="화면 테마">🎨</button>
+    <section class="login-box" style="margin:auto">
     <form class="card form" id="pf">
       <h2>처음 오셨네요! 정보를 알려 주세요</h2>
       <p class="muted">선생님이 반별 기록을 확인할 때 사용해요.</p>

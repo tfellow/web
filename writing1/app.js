@@ -963,16 +963,16 @@ function buildWordByWordDiffHtml(studentText, bestCandidate, chunkAnalysis = [],
     .join("");
 
   return `
-    <div style="font-size: 0.78rem; color: #64748b; margin-bottom: 0.35rem;">
+    <div style="font-size: 0.78rem; color: var(--muted, #64748b); margin-bottom: 0.35rem;">
       🔎 <strong>단어별 1:1 어순·형태 대조:</strong>
-      <span style="color:#b91c1c;text-decoration:line-through;margin-left:0.35rem;">취소선(빨강)=오류·어순이탈</span>
-      <span style="color:#15803d;font-weight:700;margin-left:0.35rem;">+초록색=올바른 위치·보완어</span>
-      <span style="color:#334155;margin-left:0.35rem;">회색=정확히 일치</span>
+      <span style="color:var(--warn, #b91c1c);text-decoration:line-through;margin-left:0.35rem;">취소선(빨강)=오류·어순이탈</span>
+      <span style="color:var(--ok, #15803d);font-weight:700;margin-left:0.35rem;">+초록색=올바른 위치·보완어</span>
+      <span style="color:var(--ink, #334155);margin-left:0.35rem;">회색=정확히 일치</span>
     </div>
     <div class="diff-tokens-line">${tokensHtml}</div>
     ${
       chunksHtml
-        ? `<div style="font-size: 0.78rem; color: #64748b; margin-bottom: 0.3rem;">🧩 <strong>구문 블록(Chunk Slot) 달성 진단:</strong></div><div class="chunk-slots-wrap">${chunksHtml}</div>`
+        ? `<div style="font-size: 0.78rem; color: var(--muted, #64748b); margin-bottom: 0.3rem;">🧩 <strong>구문 블록(Chunk Slot) 달성 진단:</strong></div><div class="chunk-slots-wrap">${chunksHtml}</div>`
         : ""
     }
   `;
@@ -2860,23 +2860,23 @@ function updateGeminiConfigUI() {
   if (pill) {
     if (geminiApiKey && geminiAiEnabled) {
       pill.textContent = "🤖 Gemini AI 하이브리드 가동 중 ▾";
-      pill.style.background = "#dcfce7";
-      pill.style.color = "#15803d";
-      pill.style.borderColor = "#86efac";
+      pill.style.background = "var(--ok-soft, #dcfce7)";
+      pill.style.color = "var(--ok, #15803d)";
+      pill.style.borderColor = "var(--ok, #86efac)";
     } else {
       pill.textContent = "🤖 Gemini AI & 보안 명렬표 설정 ▾";
-      pill.style.background = "#eff6ff";
-      pill.style.color = "#1d4ed8";
-      pill.style.borderColor = "#bfdbfe";
+      pill.style.background = "var(--navy-soft, #eff6ff)";
+      pill.style.color = "var(--navy, #1d4ed8)";
+      pill.style.borderColor = "var(--navy-2, #bfdbfe)";
     }
   }
   if (vaultStatus) {
     if (STUDENT_ROSTER.length > 0) {
       vaultStatus.textContent = `✅ 교사 전용 저장소에 ${STUDENT_ROSTER.length}명 등록됨`;
-      vaultStatus.style.color = "#15803d";
+      vaultStatus.style.color = "var(--ok, #15803d)";
     } else {
       vaultStatus.textContent = "⚠️ 미등록 (오른쪽 버튼으로 '학번 이름' 목록 파일을 올려 주세요)";
-      vaultStatus.style.color = "#b45309";
+      vaultStatus.style.color = "var(--gold-ink, #b45309)";
     }
   }
 }
@@ -3216,10 +3216,10 @@ function renderTeacherPromptsTable() {
       const sMeta = getStrictnessMeta(p.strictness || "standard");
       const maxAtt = p.maxAttempts === undefined || p.maxAttempts === null ? 1 : Number(p.maxAttempts);
       const activeBadge = isActive
-        ? `<div style="font-size:0.7rem;color:#16a34a;font-weight:700;margin-top:2px;">공개중</div>`
-        : `<div style="font-size:0.7rem;color:#94a3b8;font-weight:600;margin-top:2px;">비공개(대기)</div>`;
+        ? `<div style="font-size:0.7rem;color:var(--ok, #16a34a);font-weight:700;margin-top:2px;">공개중</div>`
+        : `<div style="font-size:0.7rem;color:var(--muted, #94a3b8);font-weight:600;margin-top:2px;">비공개(대기)</div>`;
       const limitBadge = `<span class="badge-cefr" style="background:${
-        Number(p.timeLimitSec) > 0 ? "#fef3c7;color:#b45309" : "#f1f5f9;color:#475569"
+        Number(p.timeLimitSec) > 0 ? "var(--gold-soft, #fef3c7);color:var(--gold-ink, #b45309)" : "var(--paper, #f1f5f9);color:var(--muted, #475569)"
       }">${formatLimitLabel(p.timeLimitSec)}</span><br/><span class="strictness-pill ${
         sMeta.mode
       }" style="margin-top:4px;font-size:0.7rem;padding:1px 6px;">${
@@ -3229,10 +3229,10 @@ function renderTeacherPromptsTable() {
       }" style="margin-top:3px;font-size:0.68rem;padding:1px 6px;">${formatMaxAttemptsLabel(maxAtt)}</span>`;
 
       const rowStyle = isEditingThis
-        ? "background: #eff6ff; outline: 2px solid #3b82f6;"
+        ? "background: var(--navy-soft, #eff6ff); outline: 2px solid var(--navy, #3b82f6);"
         : isActive
         ? ""
-        : "opacity: 0.62; background: #f8fafc;";
+        : "opacity: 0.62; background: var(--paper, #f8fafc);";
 
       return `
         <tr style="${rowStyle}">
@@ -3242,15 +3242,15 @@ function renderTeacherPromptsTable() {
       } title="체크하면 해당 학년/반 학생 화면에 즉시 공개됩니다" />
             ${activeBadge}
           </td>
-          <td><strong>${gradeLabel}</strong><br/><span style="font-size:0.78rem;color:#2563eb;font-weight:600;">${classLabel}</span></td>
+          <td><strong>${gradeLabel}</strong><br/><span style="font-size:0.78rem;color:var(--navy, #2563eb);font-weight:600;">${classLabel}</span></td>
           <td>${limitBadge}</td>
           <td><strong>${p.title}</strong></td>
           <td><strong>${p.koreanPrompt}</strong></td>
           <td>${p.targetGrammar || "-"}</td>
           <td>${p.referenceAnswer || "-"}</td>
           <td style="white-space: nowrap;">
-            <button type="button" class="btn btn-outline btn-edit-prompt" data-id="${p.id}" style="padding: 0.3rem 0.55rem; font-size: 0.8rem; margin-right: 0.25rem; color: #2563eb; border-color: #93c5fd;">✏️ 수정</button>
-            <button type="button" class="btn btn-outline btn-delete-prompt" data-id="${p.id}" style="padding: 0.3rem 0.55rem; font-size: 0.8rem; color: #dc2626; border-color: #fca5a5;">🗑️ 삭제</button>
+            <button type="button" class="btn btn-outline btn-edit-prompt" data-id="${p.id}" style="padding: 0.3rem 0.55rem; font-size: 0.8rem; margin-right: 0.25rem; color: var(--navy, #2563eb); border-color: var(--navy-2, #93c5fd);">✏️ 수정</button>
+            <button type="button" class="btn btn-outline btn-delete-prompt" data-id="${p.id}" style="padding: 0.3rem 0.55rem; font-size: 0.8rem; color: var(--warn, #dc2626); border-color: var(--warn, #fca5a5);">🗑️ 삭제</button>
           </td>
         </tr>
       `;
@@ -3933,7 +3933,7 @@ function renderEvaluationResult(evalResult, mode, targetGrammar) {
       rubricBox.classList.remove("hidden");
       rubricBox.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.45rem;">
-          <div style="font-weight: 700; color: #1e293b;">📏 4대 영역 정밀 채점 내역 (총 ${evalResult.score}점 / 100점 만점)</div>
+          <div style="font-weight: 700; color: var(--ink, #1e293b);">📏 4대 영역 정밀 채점 내역 (총 ${evalResult.score}점 / 100점 만점)</div>
           <span class="strictness-pill ${sMode}">${sLabel}</span>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.4rem;">
@@ -4003,13 +4003,13 @@ function renderLocalStudentHistory(records) {
       const isForced = Boolean(d.forcedTimeout) || String(d.topic || "").includes("시간초과");
       const modeBadge = d.mode === "korean_prompt" ? "🇰🇷제시문" : "📝자유";
       const forcedTag = isForced
-        ? `<br/><span style="display:inline-block;margin-top:3px;background:#fee2e2;color:#b91c1c;font-weight:700;padding:2px 6px;border-radius:4px;font-size:0.74rem;">🚨 ⏰ 시간초과 강제발송</span>`
-        : `<br/><span style="display:inline-block;margin-top:3px;background:#dcfce7;color:#15803d;font-weight:600;padding:2px 6px;border-radius:4px;font-size:0.74rem;">✅ 정상제출</span>`;
+        ? `<br/><span style="display:inline-block;margin-top:3px;background:var(--warn-soft, #fee2e2);color:var(--warn, #b91c1c);font-weight:700;padding:2px 6px;border-radius:4px;font-size:0.74rem;">🚨 ⏰ 시간초과 강제발송</span>`
+        : `<br/><span style="display:inline-block;margin-top:3px;background:var(--ok-soft, #dcfce7);color:var(--ok, #15803d);font-weight:600;padding:2px 6px;border-radius:4px;font-size:0.74rem;">✅ 정상제출</span>`;
       const promptDisplay = d.koreanPrompt
-        ? `<strong>${escapeHtml(d.topic)}</strong><br/><span style="font-size:0.82rem;color:#475569;">"${escapeHtml(d.koreanPrompt)}"</span>`
+        ? `<strong>${escapeHtml(d.topic)}</strong><br/><span style="font-size:0.82rem;color:var(--muted, #475569);">"${escapeHtml(d.koreanPrompt)}"</span>`
         : `<strong>${escapeHtml(d.topic)}</strong>`;
       return `
-      <tr style="${isForced ? "background:#fff5f5;" : ""}">
+      <tr style="${isForced ? "background:var(--warn-soft, #fff5f5);" : ""}">
         <td>${escapeHtml(d.submittedTimeStr || d.dateString || "-")}</td>
         <td>${modeBadge}${forcedTag}</td>
         <td>${promptDisplay}</td>
@@ -4234,7 +4234,7 @@ function applyTeacherFilters() {
 
   document.getElementById("stat-total-roster").textContent = `${targetRoster.length}명`;
   document.getElementById("stat-submitted-students").textContent = `${uniqueSubmittedIds.size}명`;
-  document.getElementById("stat-total-submissions").innerHTML = `${filtered.length}건 <span style="font-size:0.85rem;color:#dc2626;">(강제발송 ${forcedCount}건)</span>`;
+  document.getElementById("stat-total-submissions").innerHTML = `${filtered.length}건 <span style="font-size:0.85rem;color:var(--warn, #dc2626);">(강제발송 ${forcedCount}건)</span>`;
   document.getElementById("stat-avg-score").textContent = `${avgScore}점`;
 
   renderTeacherTable(filtered);
@@ -4254,13 +4254,13 @@ function renderTeacherTable(submissions) {
       const modeBadge = d.mode === "korean_prompt" ? "🇰🇷제시문" : "📝자유";
       const isForced = isForcedSubmissionRecord(d);
       const statusBadge = isForced
-        ? `<span style="display:inline-block;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;font-weight:800;padding:4px 8px;border-radius:6px;font-size:0.78rem;white-space:nowrap;">🚨 ⏰ 시간초과 강제발송</span>`
-        : `<span style="display:inline-block;background:#dcfce7;color:#15803d;border:1px solid #86efac;font-weight:700;padding:4px 8px;border-radius:6px;font-size:0.78rem;white-space:nowrap;">✅ 시간 내 정상제출</span>`;
+        ? `<span style="display:inline-block;background:var(--warn-soft, #fee2e2);color:var(--warn, #b91c1c);border:1px solid var(--warn, #fca5a5);font-weight:800;padding:4px 8px;border-radius:6px;font-size:0.78rem;white-space:nowrap;">🚨 ⏰ 시간초과 강제발송</span>`
+        : `<span style="display:inline-block;background:var(--ok-soft, #dcfce7);color:var(--ok, #15803d);border:1px solid var(--ok, #86efac);font-weight:700;padding:4px 8px;border-radius:6px;font-size:0.78rem;white-space:nowrap;">✅ 시간 내 정상제출</span>`;
       const promptInfo = d.koreanPrompt
-        ? `<strong>${escapeHtml(d.topic)}</strong><br/><span style="font-size:0.82rem;color:#475569;">"${escapeHtml(d.koreanPrompt)}"</span>`
+        ? `<strong>${escapeHtml(d.topic)}</strong><br/><span style="font-size:0.82rem;color:var(--muted, #475569);">"${escapeHtml(d.koreanPrompt)}"</span>`
         : `<strong>${escapeHtml(d.topic)}</strong>`;
       return `
-      <tr style="${isForced ? "background-color: #fff5f5;" : ""}">
+      <tr style="${isForced ? "background-color: var(--warn-soft, #fff5f5);" : ""}">
         <td style="white-space:nowrap;">${escapeHtml(d.submittedTimeStr || d.dateString || "-")}</td>
         <td>${statusBadge}</td>
         <td><strong>${escapeHtml(d.studentId || "-")}</strong></td>
@@ -4269,7 +4269,7 @@ function renderTeacherTable(submissions) {
         <td>${modeBadge}</td>
         <td>${promptInfo}</td>
         <td>${escapeHtml(d.originalContent || "-")}</td>
-        <td><strong>${escapeHtml(d.score)}점</strong><br/><span style="font-size:0.8rem;color:#2563eb;">(의미 ${escapeHtml(d.meaningAccuracy ?? d.score)}%)</span></td>
+        <td><strong>${escapeHtml(d.score)}점</strong><br/><span style="font-size:0.8rem;color:var(--navy, #2563eb);">(의미 ${escapeHtml(d.meaningAccuracy ?? d.score)}%)</span></td>
         <td>${escapeHtml(d.overallComment)}</td>
       </tr>
     `;

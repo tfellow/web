@@ -5,11 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>단어숲 교사 설명서</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="guide.css?v=2">
+<link rel="stylesheet" href="../../assets/themes/mv-theme.css?v=3">
+<script>/* 고른 화면 테마를 처음부터 적용해요 (목록과 순서는 assets/themes/mv-theme.js 와 같게) */
+(function () { try { var L = localStorage, d = L.getItem("mv_design") || L.getItem("myrp_design") || L.getItem("mkp_design") || L.getItem("wa_design") || L.getItem("mv_design_default") || "";
+  if (/^(glass|bento|pop|clay|journal|midnight)$/.test(d)) document.documentElement.setAttribute("data-design", d); } catch (e) {} })();</script>
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo">🌲</div><div><h1>단어숲 교사 설명서</h1></div></header>
+<header><div class="logo">🌲</div><div><h1>단어숲 교사 설명서</h1></div><button class="mvt-btn" type="button" data-mvtheme aria-label="화면 테마">🎨</button></header>
 <p class="sub">학생 학습 현황 보기, 테스트 결과 확인, 단어장 추가 방법</p>
 <a class="back" href="../">← 단어숲으로 돌아가기</a> · <a class="back" href="student.html">학생 설명서 보기</a>
 
@@ -25,6 +29,7 @@
 <li><a href="#rules">학습 규칙 (암기 기준 등)</a></li>
 <li><a href="#class">수업에서 활용하기</a></li>
 <li><a href="#admin">관리·문제 해결</a></li>
+<li><a href="#theme">🎨 화면 테마</a></li>
 </ol></nav>
 
 <section id="start">
@@ -212,8 +217,14 @@
 </ul>
 </section>
 
+<section id="theme">
+<h2>🎨 화면 테마</h2>
+<p><b>🎨 테마</b>: 위쪽 단추로 화면 모습 7가지 중 하나를 고를 수 있어요. 고른 테마는 이 기기의 다른 MY 앱에도 함께 적용돼요. 고르지 않으면 선생님이 정한 기본 테마가 보여요.</p>
+</section>
+
 <footer>마지막 업데이트: 2026-11-21</footer>
 </div>
+<script src="../../assets/themes/mv-theme.js?v=1" defer></script>
 <script src="../../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

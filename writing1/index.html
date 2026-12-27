@@ -6,7 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MY Writing Tutor & 교사 대시보드</title>
 <link rel="icon" href="../app/icon-192.png" type="image/png">
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
+<link rel="stylesheet" href="../assets/themes/mv-theme.css?v=3">
+<script>/* 고른 화면 테마를 처음부터 적용해요 (목록과 순서는 assets/themes/mv-theme.js 와 같게) */
+(function () { try { var L = localStorage, d = L.getItem("mv_design") || L.getItem("myrp_design") || L.getItem("mkp_design") || L.getItem("wa_design") || L.getItem("mv_design_default") || "";
+  if (/^(glass|bento|pop|clay|journal|midnight)$/.test(d)) document.documentElement.setAttribute("data-design", d); } catch (e) {} })();</script>
   <!-- Chart.js (교사 대시보드 통계 시각화용) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG" crossorigin="anonymous"></script>
 </head>
@@ -20,7 +24,8 @@
     </div>
     <div id="user-status" class="user-status" style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
       <span id="user-info-text">로그인이 필요합니다</span>
-      <button id="btn-teacher-toggle-view" class="btn btn-outline hidden" style="border-color: #3b82f6; color: #1d4ed8; font-size: 0.84rem; padding: 0.45rem 0.85rem;">✍️ 학생 화면으로 채점 테스트</button>
+      <button id="btn-teacher-toggle-view" class="btn btn-outline hidden" style="border-color: var(--navy, #3b82f6); color: var(--navy, #1d4ed8); font-size: 0.84rem; padding: 0.45rem 0.85rem;">✍️ 학생 화면으로 채점 테스트</button>
+      <button class="btn btn-outline" type="button" data-mvtheme aria-label="화면 테마" style="font-size:.84rem;padding:.45rem .85rem">🎨<span> 테마</span></button>
       <a class="btn btn-outline" href="guide.html" style="font-size:.84rem;padding:.45rem .85rem">사용 방법</a>
       <div id="btn-login" class="gsi-slot"></div>
       <button id="btn-logout" class="btn btn-outline hidden">로그아웃</button>
@@ -39,7 +44,7 @@
         </p>
         <div class="hero-action">
           <div id="btn-hero-login" class="gsi-slot gsi-hero">로그인 버튼을 불러오는 중…</div>
-          <p class="muted-note" style="margin-top:0.5rem;font-size:0.85rem;color:#64748b;">🔑 Google 학교 계정(@smy.ms.kr)으로 로그인하세요</p>
+          <p class="muted-note" style="margin-top:0.5rem;font-size:0.85rem;color:var(--muted, #64748b);">🔑 Google 학교 계정(@smy.ms.kr)으로 로그인하세요</p>
         </div>
       </div>
 
@@ -89,7 +94,7 @@
             <li>로그인 창이 열리지 않는 경우 브라우저 주소창 우측의 <strong>팝업 차단 해제</strong>를 허용해 주세요.</li>
           </ul>
         </div>
-        <div class="notice-box" style="background: #f8fafc; border-left-color: #10b981; color: #065f46;">
+        <div class="notice-box" style="background: var(--paper, #f8fafc); border-left-color: var(--ok, #10b981); color: var(--ok, #065f46);">
           <strong>🔒 학생 개인정보 보호 안내</strong>
           <p style="margin: 0.4rem 0 0 0; font-size: 0.88rem; line-height: 1.6;">
             작성한 영작문에 포함된 학생 성명, 학번, 이메일, 연락처 등 개인정보는 외부 전송 전 자동으로 비식별화(마스킹)되어 안전하게 보호됩니다.
@@ -195,7 +200,7 @@
               <div class="score-badge" id="badge-meaning">의미 전달력: <strong id="res-meaning">-</strong>%</div>
               <div class="score-badge">CEFR 등급: <strong id="res-cefr">-</strong></div>
             </div>
-            <div id="res-rubric-breakdown" class="rubric-breakdown-box" style="margin-bottom: 0.75rem; padding: 0.65rem 0.85rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.5rem; font-size: 0.84rem; color: #334155;"></div>
+            <div id="res-rubric-breakdown" class="rubric-breakdown-box" style="margin-bottom: 0.75rem; padding: 0.65rem 0.85rem; background: var(--paper, #f8fafc); border: 1px solid var(--line, #e2e8f0); border-radius: 0.5rem; font-size: 0.84rem; color: var(--ink, #334155);"></div>
             <div id="res-target-status" class="target-status-banner hidden"></div>
             <div class="result-section">
               <h3>✅ 학생 문장 교정 (Corrected Text)</h3>
@@ -250,7 +255,7 @@
       <!-- [신규] 교사용 한국어 제시문 과제 출제 및 관리 카드 -->
       <div class="card prompt-manager-card">
         <h2>🇰🇷➡️🇺🇸 교사 한국어 제시문 영작 과제 출제 & 실시간 공개(체크) 관리</h2>
-        <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 1rem;">
+        <p style="font-size: 0.9rem; color: var(--muted, #64748b); margin-bottom: 1rem;">
           과제를 미리 여러 개 만들어 두고 <strong>[학생 공개] 체크박스(☑️)</strong>를 켜면 해당 학년·반 학생 화면에 즉시 나타나며, <strong>제한시간(분)</strong>이 끝나면 학생이 그 시점까지 작성한 내용이 자동 강제 제출됩니다.
         </p>
         <div id="editing-prompt-banner" class="target-status-banner pass hidden" style="margin-bottom: 0.75rem;">
@@ -264,27 +269,27 @@
             <span id="gemini-status-pill" class="ai-status-pill">🤖 Gemini AI 연동 설정 ▾</span>
           </summary>
           <div class="ai-engine-config-body">
-            <p style="margin: 0 0 0.5rem 0; font-size: 0.84rem; color: #334155;">
+            <p style="margin: 0 0 0.5rem 0; font-size: 0.84rem; color: var(--ink, #334155);">
               💡 기본 상태에서도 <strong>어순 블록(Chunk) 매칭 + 단어별 1:1 비교 + LanguageTool 영문법 엔진(2초 타임아웃/중복감점 방지)</strong>이 100% 무료로 작동합니다.<br/>
               추가로 <strong>Google Gemini AI (LLM) 실시간 심층 첨삭</strong>까지 결합하려면 아래에 Gemini API 키를 입력해 저장하세요. (한도 초과나 네트워크 지연 시에도 0.01초 만에 내장 정밀 엔진으로 자동 전환됩니다.)
             </p>
             <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
-              <input type="password" id="input-gemini-api-key" placeholder="Google Gemini API Key 입력 (AQ.Ab... 또는 AIza...)" style="flex: 1; min-width: 240px; padding: 0.45rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 0.4rem; font-size: 0.85rem;" />
+              <input type="password" id="input-gemini-api-key" placeholder="Google Gemini API Key 입력 (AQ.Ab... 또는 AIza...)" style="flex: 1; min-width: 240px; padding: 0.45rem 0.65rem; border: 1px solid var(--line, #cbd5e1); border-radius: 0.4rem; font-size: 0.85rem;" />
               <label class="checkbox-inline" style="font-size: 0.85rem;">
                 <input type="checkbox" id="chk-enable-gemini-ai" checked />
                 <span>Gemini AI 하이브리드 채점 활성화</span>
               </label>
               <button type="button" id="btn-save-gemini-config" class="btn btn-primary" style="padding: 0.42rem 0.85rem; font-size: 0.84rem;">💾 AI 설정 저장 (클라우드 동기화)</button>
             </div>
-            <hr style="border: 0; border-top: 1px dashed #cbd5e1; margin: 0.75rem 0;" />
+            <hr style="border: 0; border-top: 1px dashed var(--line, #cbd5e1); margin: 0.75rem 0;" />
             <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between;">
-              <div style="font-size: 0.83rem; color: #334155;">
+              <div style="font-size: 0.83rem; color: var(--ink, #334155);">
                 🔒 <strong>학생 명렬표 (교사 전용 저장소):</strong>
-                <span id="roster-vault-status-text" style="font-weight: 700; color: #15803d;">확인 중...</span>
+                <span id="roster-vault-status-text" style="font-weight: 700; color: var(--ok, #15803d);">확인 중...</span>
               </div>
               <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;">
                 <input type="file" id="input-roster-file" accept=".csv,.txt,text/plain,text/csv" hidden />
-                <button type="button" id="btn-sync-secure-roster" class="btn btn-outline" style="padding: 0.4rem 0.75rem; font-size: 0.82rem; border-color: #10b981; color: #047857;">📤 명렬표 파일 올리기 (학번 이름, 교사 전용)</button>
+                <button type="button" id="btn-sync-secure-roster" class="btn btn-outline" style="padding: 0.4rem 0.75rem; font-size: 0.82rem; border-color: var(--ok, #10b981); color: var(--ok, #047857);">📤 명렬표 파일 올리기 (학번 이름, 교사 전용)</button>
               </div>
             </div>
           </div>
@@ -462,7 +467,8 @@
     </section>
   </main>
 
-  <script type="module" src="./app.js?v=8"></script>
+  <script type="module" src="./app.js?v=9"></script>
+<script src="../assets/themes/mv-theme.js?v=1" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 <script src="../assets/my-apps.js?v=36" data-hide-when="#timer-control-bar:not(.hidden)" defer></script>
 </body>
