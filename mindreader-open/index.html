@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko" data-app="mindreader-open">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a33">
+<title>MY Mind Reader · 마음을 읽는 스무고개</title>
+<link rel="icon" type="image/svg+xml" href="assets/myeverse/logo.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="core/style.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <div class="bar-in">
+    <a class="brand" href="#/">
+      <img src="assets/myeverse/logo.svg" alt="MYeVerse" width="32" height="32">
+      <span>
+        <span class="brand-name">MYeVerse</span>
+        <span class="brand-sub">MY Mind Reader · 공개판</span>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="주 메뉴">
+      <a href="#/" data-r="/">게임</a>
+      <a href="#/custom" data-r="/custom">내 단어 넣기</a>
+      <a href="#/classroom" data-r="/classroom">교실 모드</a>
+      <a href="#/records" data-r="/records">내 기록</a>
+    </nav>
+    <div class="bar-right">
+      <button type="button" class="icon-btn" id="sound-btn" aria-label="효과음 켜고 끄기" title="효과음 켜고 끄기"></button>
+      <a class="btn sm soft" href="guide.html" target="_blank" rel="noopener">사용법</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1"></main>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<div id="print-root" class="print-only" aria-hidden="true"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "@core/": "./core/"
+  }
+}
+</script>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MY Word Games · 로그인 없는 영어 단어 게임</title>
+<meta name="description" content="영영풀이로 노는 영어 단어 게임 5종. 로그인도 가입도 없이 누구나 바로 해요. 내 단어로 만든 게임을 링크로 나누고 인쇄할 수 있어요.">
+<meta property="og:title" content="MY Word Games · 로그인 없는 영어 단어 게임">
+<meta property="og:description" content="워드 서치, 크로스워드, 행맨, 단어 주사위, 스무고개. 로그인 없이 바로 시작해요.">
+<meta property="og:image" content="https://tfellow.github.io/web/myeverse/assets/wordgames.jpg">
+<meta property="og:url" content="https://tfellow.github.io/web/wordgames/">
+<link rel="icon" href="../assets/myeverse/logo.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#f4f3ec;--card:#fffefa;--ink:#17303a;--muted:#4b5f66;--line:#d3d8cf;--deep:#123b46;--gold:#ffcf59;--on:#fffdf3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+header{max-width:1080px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:10px}
+header a{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:800;font-size:19px;text-decoration:none}
+main{max-width:1080px;margin:auto;padding:0 20px 56px}
+.top{background:var(--deep);color:var(--on);border-radius:22px;padding:34px 36px;margin-bottom:26px}
+.top h1{font-size:clamp(30px,4.6vw,46px);line-height:1.15;letter-spacing:-.03em;margin:0 0 10px}
+.top p{margin:0;font-size:18px;max-width:36em}
+.game{display:grid;grid-template-columns:168px minmax(0,1fr) auto;gap:22px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.game:first-of-type{border-top:0}
+.game img{width:168px;height:168px;border-radius:20px;display:block}
+.game h2{margin:0;font-size:25px;letter-spacing:-.02em}
+.game small{display:block;font-size:16px;font-weight:700;color:var(--muted);margin:2px 0 6px}
+.game p{margin:0;max-width:34em}
+.go{display:flex;flex-direction:column;gap:8px;min-width:168px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;text-decoration:none}
+.btn.main{background:var(--gold);border-color:var(--gold);color:#132e2e;font-size:18px}
+.btn:hover{border-color:var(--ink)}
+a:focus-visible{outline:3px solid #c2571a;outline-offset:3px}
+.tips{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 28px;margin-top:22px}
+.tips h2{margin:0 0 8px;font-size:22px}
+.tips ul{margin:0;padding-left:1.2em}
+.tips li{margin:6px 0}
+@media(max-width:760px){.top{padding:24px 20px}.game{grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start}.game img{width:104px;height:104px;border-radius:16px}.game h2{font-size:21px}.go{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.go .btn{flex:1 1 40%}.go .main{flex-basis:100%}.tips{padding:20px 18px}}
+</style>
+</head>
+<body>
+<header><a href="./"><img src="../assets/myeverse/logo.svg" alt="MYeVerse" width="38" height="38"><b class="brand-title">MY Word Games</b></a></header>
+<main>
+  <section class="top"><h1>영어 단어 게임 5종</h1><p>로그인도 가입도 없이 바로 시작해요. 한국어 뜻만 보지 않고, 쉬운 영어 풀이를 읽으며 단어를 떠올려요.</p></section>
+
+  <section class="game"><img src="../myeverse/assets/wordsearch.jpg" alt="우주 비행사 여우가 글자판을 들고 있어요" width="168" height="168"><div><h2>MY Word Search</h2><small>낱말 찾기</small><p>영어 풀이를 읽고, 글자판에 숨은 단어를 쭉 그어 찾아요.</p></div><div class="go"><a class="btn main" href="../wordsearch-open/">시작하기</a><a class="btn" href="../wordsearch-open/index.html#/custom">내 단어로 만들기</a></div></section>
+  <section class="game"><img src="../myeverse/assets/crossword.jpg" alt="연필을 든 펭귄이 낱말 퍼즐을 풀어요" width="168" height="168"><div><h2>MY Crossword</h2><small>가로세로 낱말 퍼즐</small><p>한 단어를 풀면 다음 단어의 힌트가 생겨요. 매일 새 퍼즐이 하나씩 나와요.</p></div><div class="go"><a class="btn main" href="../crossword-open/">시작하기</a><a class="btn" href="../crossword-open/index.html#/custom">내 단어로 만들기</a></div></section>
+  <section class="game"><img src="../myeverse/assets/hangman.jpg" alt="고양이가 열기구를 타고 있어요" width="168" height="168"><div><h2>MY Hangman</h2><small>낱말 구조대</small><p>글자를 골라 단어를 맞히고, 열기구에 탄 고양이 나비를 구해요. 두 팀이 겨루는 교실 모드도 있어요.</p></div><div class="go"><a class="btn main" href="../hangman-open/">시작하기</a><a class="btn" href="../hangman-open/index.html#/custom">내 단어로 만들기</a></div></section>
+  <section class="game"><img src="../myeverse/assets/worddice.jpg" alt="글자가 적힌 주사위 아홉 개" width="168" height="168"><div><h2>MY Word Dice</h2><small>글자판 낱말 찾기</small><p>글자 주사위를 굴려, 붙어 있는 글자를 이어 영어 단어를 만들어요.</p></div><div class="go"><a class="btn main" href="../worddice-open/">시작하기</a><a class="btn" href="../worddice-open/index.html#/custom">내 단어로 만들기</a></div></section>
+  <section class="game"><img src="../myeverse/assets/mindreader.jpg" alt="안경 쓴 부엉이 루미" width="168" height="168"><div><h2>MY Mind Reader</h2><small>마음을 읽는 스무고개</small><p>머릿속에 떠올린 단어를 부엉이 루미가 영어 질문으로 맞혀요. 거꾸로 내가 루미의 단어를 맞힐 수도 있어요.</p></div><div class="go"><a class="btn main" href="../mindreader-open/">시작하기</a><a class="btn" href="../mindreader-open/index.html#/custom">내 단어로 만들기</a></div></section>
+
+  <section class="tips" id="how"><h2>선생님께</h2><ul>
+    <li>‘내 단어로 만들기’에 단어와 뜻을 붙여 넣으면 우리 반 단어로 게임이 만들어져요. 엑셀에서 복사한 표도 돼요.</li>
+    <li>링크를 복사해 학생에게 보내면 같은 단어로 놀 수 있어요. 단어는 주소 안에만 담기고 서버로 보내지 않아요.</li>
+    <li>종이로 풀 수 있게 A4로 인쇄할 수 있어요.</li>
+    <li>기록은 쓰는 기기에만 남아요. 이름이나 이메일을 묻지 않아요.</li>
+  </ul></section>
+</main>
+<script src="../assets/myeverse-brand.js?v=3" defer></script>
+</body>
+</html>

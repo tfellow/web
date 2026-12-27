@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-28 · Claude(+Codex 게임 3종, Antigravity 게임 2종) · **98번 MY Word Games (새 앱, 로그인 없는 단어 게임 5종 v1)**: wordgames/index.html, wordsearch-open, crossword-open, hangman-open, worddice-open, mindreader-open, myeverse(교사 카드, assets 그림 6장), qr(apps.js v5), teacher 바로가기, privacy, TEAM.md · (선생님 요청) 영영풀이로 노는 낱말 찾기·가로세로 퍼즐·행맨·글자판·스무고개. 내 단어 넣기, 링크 나누기, 인쇄. 서버로 보내는 것 없음, 기록은 기기에만. 같은 게임의 로그인 버전(25~29번)은 표(wg_*)를 만든 뒤에 올릴 예정
 - 2026-12-27 · Claude(+Codex CSS 초안) · **danuhsup (source 포함 새로 빌드, guide.css v2), writing1 (styles v4, app v9), lessonlab (css v3, auth v3), daily (css v3), today (style v3, server.css v2), retry (css v2)**, myeverse(테마 앱 목록 한 줄) · (선생님 요청) 공용 화면 테마 7종을 단어숲, Writing Tutor, Lesson Lab, Daily, Today, Second Try에도 넣었어요. 한 앱에서 고르면 다른 앱도 같은 테마로 보이고, 테마를 고르지 않은 원래 모습은 머리글의 🎨 단추 말고 그대로예요. 단어숲은 테마를 고르면 기기 다크 모드보다 테마가 먼저이고, 서비스 워커(sw.js)가 테마 파일도 저장해 인터넷이 없어도 보여요. 단어숲 빌드(build.mjs)는 `../app/designs/` 그림 주소를 그대로 두어요. 함께 고친 것: 휴대폰에서 옆으로 넘치던 Writing Tutor 화면과 단어숲 챌린지 날짜 칸, Lesson Lab의 좁은 머리글. 로그인·저장·채점 코드와 SQL 변경 없음 · 이 커밋
 - 2026-12-27 · Claude · **teacher: 학년도 구별, 기타 반** (hub.js v64, record.js·record-data.js v2), README · (선생님 요청) 학번 앞 네 자리(학년도)가 지금 명단과 다른 옛 계정은 명단과 표에서 빠져요(기록은 그대로). 지금 학년도 = 명단에 가장 많은 학년도라서 명단을 새 학년으로 바꾸면 저절로 바뀌어요. 규칙에 맞지 않는 학교 계정은 **기타** 반에 모이고, 전체 수·비율·보상·학생 페이지에는 넣지 않아요 · (이 커밋)
 - 2026-12-27 · Claude · **AGENTS.md 16번 (새 항목 "화면 테마 준비")** · (선생님 요청) 새 공부 앱은 처음부터 공용 테마 7종을 입힐 수 있게 만들기: 색 변수 이름, 연결 방법, 공개 전 확인, 테마를 넣지 않는 앱. ★Antigravity★·★ChatGPT★ 폴더의 규칙 사본도 저장소와 같게 맞춤 · 이 커밋

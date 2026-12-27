@@ -41,6 +41,7 @@
 | `seats/` | MY Seats (로그인 없는 자리 바꾸기, 자료는 브라우저에만) | Codex+Claude | Claude |
 | `lunch/` | 오늘의 급식 (나이스 급식 조회, 로그인·서버 저장 없음, 학교 3곳 선택) | Codex+Claude | Claude |
 | `schoollunch/` | MY School Lunch (전국 학교 급식, 로그인·서버 저장 없음. 학교 목록 `schools.js`는 `tools/make_schools.py`로 만들고 해마다 3월에 새로 만듦) | Claude | Claude |
+| `wordgames/index.html`, `wordsearch-open/`, `crossword-open/`, `hangman-open/`, `worddice-open/`, `mindreader-open/` | MY Word Games (로그인 없는 단어 게임 5종과 모음 페이지, 서버 저장 없음) | Codex (낱말 찾기·가로세로 퍼즐·낱말 구조대) + Antigravity (글자판 낱말 찾기·스무고개) | Claude (올린 뒤로는 저장소가 원본. 만들 때 폴더: `★ChatGPT★/단어 게임`, `★Antigravity★/단어 게임`, 지시문 `★Claude★/단어 게임 5종`) |
 | `qr/` | MY QR (로그인 없는 QR코드 만들기, 자료는 브라우저에만) | Codex+Claude | Claude |
 | `manito/` | MY Manito (비밀 친구 행사, 방 코드로 입장·학교 계정은 선택, 표 mn_*) | Codex (화면·그림, 작업 폴더 `★ChatGPT★/영어 학습 게임/manito`) | Codex · 서버(`js/api.js`, `supabase_mn.sql`)는 Claude. 공개 전에 마니또가 누구인지 학생 화면으로 절대 보내지 않아요 |
 | `classtoday/` | MY Class Today (학급 알림판: 학생·교사·전자칠판, 학교 계정 로그인, 표 ct_*) | Codex (화면·그림, 작업 폴더 `★ChatGPT★/영어 학습 게임/classtoday`) | Codex · 서버(`js/api.js`, `js/auth.js`, Edge Function `classtoday`, `supabase_ct.sql`)는 Claude. 칠판·학생 응답에 다른 학생의 이름·이메일·확인 여부를 절대 넣지 않아요. 캘린더 비공개 주소는 저장소·로그·응답에 남기지 않아요 |
