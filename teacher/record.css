@@ -1,0 +1,133 @@
+/* 생활기록부 근거 모음 · 화면과 A4 인쇄 */
+.rec-view [hidden], #rec-batch, .rec-mobile { display:none }
+.rec-view :is(button,label,summary,input[type=search]) { min-height:40px }
+.rec-view label, .rec-row, .rec-heading, .rec-months, .rec-entry {
+  display:flex; align-items:center; gap:6px;
+}
+.rec-row, .rec-heading, .rec-months, .rec-entry { flex-wrap:wrap; gap:6px 12px }
+.rec-view label, .rec-guide summary { cursor:pointer }
+.rec-view :focus-visible { outline:3px solid var(--ac); outline-offset:2px }
+.rec-actions .btn { padding:0 12px }
+.rec-tools, .rec-guide, .rec-list { padding:10px 16px }
+.rec-tools .find { flex:1 1 155px; min-width:0; max-width:260px }
+.rec-tools .find input { width:100% }
+.rec-options { border-top:1px solid var(--line); margin-top:9px; padding-top:5px; gap:0 17px; font-size:14px }
+.rec-guide { margin:10px 0 16px; padding-block:4px; font-size:14px }
+.rec-guide summary { padding:9px 0; font-weight:700 }
+.rec-guide small { display:inline-block; font-weight:400; color:var(--ink-2); margin-left:8px }
+.rec-guide ul { list-style:disc; padding:0 0 9px 21px; line-height:1.7 }
+#rec-warn:not(:empty), #rec-error { color:var(--warn); margin-bottom:8px }
+#rec-progress { background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:var(--r); text-align:center }
+#rec-progress::backdrop { background:#0006 }
+#rec-progress button { margin-top:14px }
+.rec-layout { display:grid; grid-template-columns:clamp(206px,18vw,260px) minmax(0,1fr); gap:18px; align-items:start }
+.rec-list { padding:9px; position:sticky; top:74px; max-height:calc(100vh - 86px); overflow:auto }
+.rec-list .rec-row { padding:4px 6px 10px; justify-content:space-between }
+.rec-list .chip { background:var(--well); color:var(--ink-2) }
+#rec-roster { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px }
+#rec-roster button { display:flex; align-items:center; gap:5px; font-size:14px; border-radius:var(--r-s); padding:2px 4px }
+#rec-roster small { min-width:2ch; text-align:right; font-variant-numeric:tabular-nums }
+#rec-roster button:hover { background:var(--well) }
+#rec-roster button[aria-current=true] { background:var(--ac); color:var(--on-ac); font-weight:700 }
+#rec-preview { min-width:0 }
+.rec-paper {
+  --ac:#305b82; --ink-2:#545d67; --line:#d6dbe0;
+  table-layout:fixed; color:#1d2630; background:white; color-scheme:light;
+  padding:clamp(20px,3vw,50px); max-width:880px; margin:auto;
+  border:1px solid #d8dce0; box-shadow:0 3px 14px #12192612;
+  font-size:15px; line-height:1.55; overflow-wrap:anywhere;
+}
+.rec-paper tr > td { padding:0; height:auto; vertical-align:top; background:white !important }
+.rec-paper small, .rec-extra, .rec-paper label { color:var(--ink-2); font-size:13px }
+.rec-heading { justify-content:space-between; border-bottom:2px solid; padding-bottom:10px; font-size:22px }
+.rec-stats { margin:14px 0 5px }
+.rec-stats small, .rec-line span small, .rec-caution { display:block }
+.rec-months { font-size:13px; gap:3px 20px }
+.rec-empty { text-align:center; padding:90px 0; color:var(--ink-2) }
+.rec-paper section { margin-top:26px }
+.rec-paper h3 { font-size:1.23em; padding-bottom:5px; border-bottom:1px solid }
+.rec-paper section > h4 { margin:13px 0 3px; color:#334b63 }
+.rec-line {
+  display:grid; grid-template-columns:minmax(0,2fr) minmax(0,.65fr) minmax(0,1.3fr) 138px; gap:8px;
+  width:100%; align-items:center; border-top:1px solid var(--line);
+  position:relative; padding:7px 20px 7px 0; font-size:0.95em;
+}
+.rec-line > small { text-align:right; white-space:nowrap }
+.rec-line[aria-expanded]::after {
+  content:""; position:absolute; right:5px; width:6px; height:6px;
+  border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg);
+}
+.rec-line[aria-expanded=true]::after { transform:rotate(225deg) }
+.rec-items { margin:0 0 9px 6px; padding-left:12px; border-left:2px solid var(--line); font-size:.94em }
+.rec-items p { padding:3px 0 }
+.rec-entry { justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--line) }
+.rec-caution { margin-top:8px }
+.rec-paper .lnk { color:var(--ac) }
+.rec-work { padding:15px 0; border-bottom:1px solid var(--line) }
+.rec-intro .rec-row { justify-content:space-between }
+.rec-intro h4 { font-size:1.13em }
+.rec-intro h4 small { margin-right:6px }
+.rec-extra { white-space:pre-wrap; margin-top:5px }
+.rec-body { white-space:pre-wrap; word-break:normal; font:18px/1.62 Georgia,"Times New Roman",serif; margin:12px 0 }
+.rec-poem { margin-left:6%; line-height:1.8 }
+.rec-off { padding:3px 0 }
+.rec-off h4 { color:#68727e; font-weight:400 }
+.rec-off > :not(.rec-intro), .rec-off .rec-intro > :not(.rec-row) { display:none }
+.rec-rule { height:32px; border-bottom:1px solid #899098 }
+@media screen {
+  .rec-line:hover:is(button) { background:#f2f5f8 }
+  .rec-paper tbody td { padding-bottom:20px }
+  .rec-paper:has(.rec-empty) tbody td { height:72vh }
+}
+@media screen and (max-width:899px) {
+  .rec-layout { display:block }
+  .rec-list { display:none }
+  .rec-mobile { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:8px; margin-bottom:10px }
+}
+@media screen and (max-width:720px), screen and (min-width:1000px) and (max-width:1140px) {
+  .rec-line { grid-template-columns:minmax(0,1fr) auto; gap:4px }
+  .rec-line > small { grid-column:1/-1; text-align:left }
+  .rec-line span:nth-child(3) { grid-column:1/-1 }
+}
+@media screen and (max-width:540px) {
+  .rec-actions { display:grid; grid-template-columns:1fr 1fr; width:100%; gap:6px }
+  .rec-actions .btn { padding:0 5px; font-size:14px }
+  .rec-tools, .rec-guide, .rec-paper { padding:12px }
+  .rec-tools .seg { width:100% }
+  .rec-tools .seg button { flex:1; text-align:center }
+  .rec-guide small { margin:4px 0 0 }
+  .rec-stats { font-size:14px }
+  .rec-entry { display:block }
+  .rec-entry small { display:block }
+}
+@page rec-sheet { size:A4 portrait; margin:13mm }
+@media print {
+  body.rec-print { page:rec-sheet; margin:0; background:white; color:black }
+  body.rec-print :is(.shell,.stage,#view,.rec-layout) { display:block; padding:0; margin:0; width:100%; max-width:none; min-height:0 }
+  body.rec-print :is(.rail,.bar,.rec-ui,.rec-off,.rec-mobile,.rec-list),
+  body.rec-print .rec-view > :not(.rec-layout,#rec-batch),
+  body.rec-print .rec-bulk .rec-layout,
+  body.rec-print .rec-paper section:has(> .rec-work):not(:has(> .rec-work:not(.rec-off))) { display:none !important }
+  body.rec-print .rec-bulk #rec-batch { display:block }
+  body.rec-print .rec-paper + .rec-paper { break-before:page }
+  body.rec-print .rec-paper { width:100%; max-width:none; border:none; padding:0; margin:0; box-shadow:none; font:10pt/1.38 "Malgun Gothic",sans-serif }
+  body.rec-print .rec-paper * { color:black !important; background:white !important; border-color:#555; min-height:0 }
+  .rec-paper thead { display:table-header-group; break-inside:avoid }
+  .rec-paper :is(small,.rec-months,.rec-extra) { font-size:8.5pt }
+  .rec-heading { font-size:14pt; padding:0 0 2mm }
+  .rec-stats { margin:2mm 0 }
+  .rec-paper section { margin-top:4mm }
+  .rec-paper section > h4 { margin:2mm 0 0 }
+  .rec-paper :is(h3,h4,.rec-intro) { break-after:avoid; break-inside:avoid }
+  .rec-paper :is(.rec-work,.rec-line,.rec-entry,.rec-items p,section:has(.rec-rule)) { break-inside:avoid }
+  .rec-line { padding:1mm 0; font-size:10pt }
+  .rec-line[aria-expanded]::after { display:none }
+  .rec-entry { padding:1mm 0 }
+  .rec-books { columns:2; column-gap:8mm }
+  .rec-books .rec-entry { flex-wrap:nowrap; gap:3mm; font-size:9.5pt }
+  .rec-books small { flex:none }
+  .rec-work { padding:3mm 0 }
+  .rec-body { font-size:11pt; line-height:1.45; margin:2mm 0; orphans:3; widows:3 }
+  .rec-poem { margin-left:6% }
+  .rec-rule { height:9mm }
+}

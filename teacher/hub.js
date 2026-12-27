@@ -1415,7 +1415,7 @@ function renderPub() {
 // ======================================================================
 //  화면
 // ======================================================================
-const TABS = ["home", "apps", "class", "students", "idle", "feed", "reward"];
+const TABS = ["home", "apps", "class", "students", "record", "idle", "feed", "reward"];
 const WD = ["일", "월", "화", "수", "목", "금", "토"];
 const dayText = d => { const x = new Date(kstart(d) + KST); return `${x.getUTCMonth() + 1}월 ${x.getUTCDate()}일 ${WD[x.getUTCDay()]}요일`; };
 const clock = ms => new Date(ms + KST).toISOString().slice(11, 16);
@@ -1521,15 +1521,18 @@ function render() {
   const pend = state.hubLoaded || DEMO ? pendingList(aggregate([0, Infinity])) : [];
   const bd = $("#rewardBadge"); bd.textContent = pend.length > 99 ? "99+" : pend.length; bd.classList.toggle("hidden", !pend.length);
   document.querySelectorAll("#tabs button").forEach(b => { const on = b.dataset.tab === state.tab; b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); });
-  const isApps = state.tab === "apps", v = $("#view");
+  const isApps = state.tab === "apps", isRec = state.tab === "record", v = $("#view");
   $("#apps").classList.toggle("hidden", !isApps); v.classList.toggle("hidden", isApps);
-  $("#filters").classList.toggle("hidden", isApps || !state.classes.length);
+  $("#filters").classList.toggle("hidden", isApps || isRec || !state.classes.length);
   state.list = [];
+  if (isRec && state.src.sb.st === "ok" && state.people.size) return void openRecord(v, M);
+  if (isRec && rec && state.src.sb.st === "load") return;   // 다시 불러오는 동안에는 보던 종이를 그대로 둬요
+  closeRecord();
   if (isApps) return;
   const keep = document.activeElement?.id === "fQ" ? document.activeElement.selectionStart : null;
   if (state.tab === "home") v.innerHTML = viewHome(people, M, apps, pend);
   else if (state.tab === "reward") { v.innerHTML = viewReward(pend, M); bindReward(pend); }
-  else if (!state.people.size) v.innerHTML = busy() ? `<div class="wait"><span></span>학생 기록을 불러오고 있어요.</div>` : `<div class="empty">위쪽 <b>연결하기</b>를 눌러 선생님 계정으로 연결하면 학생 기록이 여기에 모여요.</div>`;
+  else if (isRec || !state.people.size) v.innerHTML = busy() ? `<div class="wait"><span></span>학생 기록을 불러오고 있어요.</div>` : `<div class="empty">위쪽 <b>연결하기</b>를 눌러 선생님 계정으로 연결하면 학생 기록이 여기에 모여요.</div>`;
   else v.innerHTML = { class: viewClass, students: viewStudents, idle: viewIdle, feed: viewFeed }[state.tab](people, M, apps);
   if (keep !== null) { const q = $("#fQ"); if (q) { q.focus(); q.setSelectionRange(keep, keep); } }
 }
@@ -1537,6 +1540,38 @@ const pageHead = (title, note, tools = "") => `<div class="page-head"><div><h2>$
 const findBox = () => `<label class="find"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="fQ" type="search" value="${esc(state.f.q)}" placeholder="이름 · 닉네임" autocomplete="off" aria-label="학생 찾기"></label>`;
 const csvBtn = () => `<button type="button" class="btn" data-act="csv">${svg("down")}엑셀(CSV)</button>`;
 const forWho = () => [whoLabel(), periodLabel()].filter(Boolean).join(" · ");
+
+// ---------- 생활기록부 근거 모음 (화면 record.js, 자료 record-data.js: 이 화면을 처음 열 때 불러와요) ----------
+let rec = null, recStart = null;   // rec = { at 기록을 불러온 때, ui, x 작품 본문과 이름표, warns }
+function closeRecord() { if (!rec) return; const r = rec; rec = null; r.ui?.destroy(); $("#view").innerHTML = ""; }
+async function openRecord(v, M) {
+  if (rec?.at === state.loadedAt) return;
+  const me = rec ||= { warns: [] }, at = me.at = state.loadedAt, stale = () => rec !== me || me.at !== at;   // 그사이 다른 화면으로 갔거나 기록을 다시 불러왔어요
+  if (!me.ui) v.innerHTML = `<div class="wait"><span></span>쓴 글과 작품을 모으고 있어요.</div>`;
+  try {
+    if (!$("#recCss")) { const l = document.createElement("link"); l.id = "recCss"; l.rel = "stylesheet"; l.href = "record.css?v=1"; await new Promise(r => { l.onload = l.onerror = r; document.head.append(l); }); }
+    const [ui, data] = await Promise.all([import("./record.js?v=1"), import("./record-data.js?v=1")]);
+    const x = await data.loadExtras({ c: sbClient(), all: sbAll, toMs });
+    if (stale()) return;
+    x.by = new Map(); x.works.forEach(w => (x.by.get(w.e) || x.by.set(w.e, []).get(w.e)).push(w)); me.x = x;
+    me.warns.splice(0, Infinity, ...(state.src.sb.warn || []).map(w => w.split(":")[0]), ...x.warns, ...(state.src.fk.st === "ok" ? [] : ["옛 Kahoot"]));
+    if (me.ui) return me.ui.refresh();
+    const get = async (email, r) => {
+      const range = [kstart(r.from), kstart(r.to) + DAY], g = await ensureGrammar(range);
+      return data.makeRecord({ ...me.x, evs: evsOf(email), range, grammar: g?.get(email), works: me.x.by.get(email) || [] });
+    };
+    const students = sortPeople([...state.people.values()].filter(p => p.grade && p.cls && isReal(p, M))).map(p => ({ email: p.email, name: p.name || p.email.split("@")[0], nick: p.nick, grade: p.grade, cls: p.cls, no: p.no }));
+    const today = kday(Date.now()), y = +today.slice(0, 4) - (today.slice(5, 7) < "03" ? 1 : 0);   // 학년은 3월 1일부터
+    const csv = async (list, r) => {
+      const all = []; for (const s of list) all.push({ student: s, rec: await get(s.email, r) });
+      const a = document.createElement("a"), c = list[0]; a.href = URL.createObjectURL(new Blob([data.makeCsv(all, r)], { type: "text/csv;charset=utf-8" }));
+      a.download = `근거모음_${c.grade}-${c.cls}_${today}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    };
+    v.innerHTML = "";
+    me.ui = ui.mountRecord(v, { students, get, csv, toast, warns: me.warns, start: recStart || { grade: state.f.grade, cls: state.f.cls }, range: { from: `${y}-03-01`, to: today, preset: "year" },
+      onPick: s => { recStart = { grade: s.grade, cls: s.cls, email: s.email }; } });   // 다른 화면에 갔다 와도 보던 학생이 나와요
+  } catch (e) { console.warn("근거 모음", e); if (!stale() && !me.ui) { rec = null; v.innerHTML = `<div class="empty">근거 모음을 열지 못했어요. 인터넷을 확인하고 위의 새로고침을 눌러 주세요.</div>`; } }
+}
 
 // ---------- 홈 ----------
 function viewHome(people, M, apps, pend) {
@@ -1839,9 +1874,10 @@ function openStudent(email) {
       ${rw.length ? `<h3>받은 보상 <small>${rw.length}건</small></h3><p class="rw">${rw.slice(0, 8).map(l => `<span>${esc(l.label)} <b>⭐${l.n}</b> ${kday(l.t).slice(5).replace("-", "/")}</span>`).join("")}</p>` : ""}
       <h3>모든 기록 <small>${evs.length > 200 ? `${evs.length.toLocaleString()}건 중 최근 200건` : evs.length + "건"}</small></h3>
       ${evs.length ? feedDays(evs.slice(0, 200), false) : ""}
-      <p class="sheet-f"><button type="button" class="lnk" id="btnHide">테스트 계정이라 숨기기</button></p>
+      <p class="sheet-f"><button type="button" class="lnk" id="btnRec">생활기록부 근거 모음 보기</button> <button type="button" class="lnk" id="btnHide">테스트 계정이라 숨기기</button></p>
     </div>`;
   $("#btnHide").onclick = () => { if (confirm(`${p.name || email} (${email}) 계정을 숨길까요? 나중에 보상 화면 아래에서 다시 보이게 할 수 있어요.`)) setHidden(email, true); };
+  $("#btnRec").onclick = () => { recStart = { grade: p.grade, cls: p.cls, email }; closeRecord(); history.back(); setTimeout(() => state.tab === "record" ? render() : go("record"), 60); };
   $("#modalX").onclick = () => history.back();
   wrap.querySelector(".sheet").scrollTop = 0;
   if (fresh) { sheetFrom = document.activeElement; wrap.classList.remove("hidden"); document.body.classList.add("lock"); history.pushState({ sheet: 1 }, ""); $("#modalX").focus(); }

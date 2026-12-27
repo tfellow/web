@@ -349,7 +349,7 @@ body.lyo-noselect { user-select: none; -webkit-user-select: none; cursor: grabbi
 @media (max-width: 999px) {
   .shell { display: block; } .stage { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
   .rail { position: static; height: auto; padding: 12px clamp(16px, 2.4vw, 34px); overflow: visible; } .brand { padding: 0; } .brand img { width: 34px; height: 34px; } .rail-theme { display: none; }
-  .nav { position: fixed; inset: auto 0 0; z-index: 40; grid-template-columns: repeat(7, 1fr); gap: 0; padding: 5px 4px calc(5px + env(safe-area-inset-bottom)); background: var(--rail); box-shadow: 0 -8px 26px rgb(0 0 0 / .16); }
+  .nav { position: fixed; inset: auto 0 0; z-index: 40; grid-template-columns: repeat(8, 1fr); gap: 0; padding: 5px 4px calc(5px + env(safe-area-inset-bottom)); background: var(--rail); box-shadow: 0 -8px 26px rgb(0 0 0 / .16); }
   .nav button { flex-direction: column; justify-content: center; gap: 2px; min-height: 54px; padding: 0; font-size: 12.5px; letter-spacing: -.02em; } .nav button i { display: none; } .nav .badge { position: absolute; top: 3px; left: calc(50% + 1px); margin: 0; min-width: 19px; padding: 0 5px; font-size: 12px; line-height: 18px; }
   .toast { bottom: calc(84px + env(safe-area-inset-bottom)); } .tbl { max-height: none; } thead th { position: static; } thead .stick { position: sticky !important; }
 }
