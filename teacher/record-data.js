@@ -162,7 +162,7 @@ export async function loadExtras({ c, all, toMs }) {
 const q = s => { s = String(s ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
 export function makeCsv(list, range) {
   const head = ["학년", "반", "번호", "이름", "활동한 날", "가장 길게 이어서 한 날", "읽은 책 수", "읽은 책 (제목(저자))", ...AREAS.map(a => a[1]), "쓴 글과 작품 수", "쓴 글과 작품"];
-  const rows = list.map(({ student: s, rec: r }) => [s.grade, s.cls, s.no, s.name, r.active.days, r.active.streak, r.books.length, r.books.map(bookText).join(", "),
+  const rows = list.map(({ student: s, rec: r }) => [s.room || s.grade, s.room ? "" : s.cls, s.room ? "" : s.no, s.name, r.active.days, r.active.streak, r.books.length, r.books.map(bookText).join(", "),
     ...AREAS.map(([id]) => (r.areas.find(a => a.id === id)?.facts || []).map(f => `${f.what} ${f.value}${f.note ? ` (${f.note})` : ""}`).join("\n")),
     r.works.length, r.works.map(w => `[${w.d} ${w.kind}] ${w.title}\n${w.text}`).join("\n\n")]);
   return "\ufeff" + [[`생활기록부 근거 모음 ${range.from} ~ ${range.to}`], head, ...rows].map(r => r.map(q).join(",")).join("\r\n");

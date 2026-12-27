@@ -181,7 +181,7 @@ const state = {
   idleDays: load("hub.idleDays", 7),
   onlyActive: load("hub.onlyActive", true),   // 표에 기록이 있는 앱만
   stuMode: load("hub.stuMode", "simple"),     // 학생별: simple | full
-  classes: [], list: [], popOpen: false, openRule: "", booting: false, loadedAt: 0,
+  classes: [], etc: new Set(), list: [], popOpen: false, openRule: "", booting: false, loadedAt: 0,
   hub: { rules: {}, granted: {}, log: {}, hidden: {} }, hubLoaded: false,
   c123Map: new Map(),     // email → {ck, cid, sid, cname}
   pub: { st: "", at: 0, msg: "" },
@@ -195,7 +195,7 @@ function toast(msg) { const el = $("#toast"); el.textContent = msg; el.classList
 // ---------- 학생 명단 ----------
 // 실제 학생 = 독서 여권 명단(roster, 약 180명)에 있는 학생 + 어느 앱이든 실제 기록이 있는 학교 계정.
 // 다른 앱의 명단(Kahoot, writing1 등)에는 연습용 가짜 학생이 섞여 있어서 이름·학번을 채우는 데만 써요.
-// 학교 이메일 9자리 = 입학연도(4) + 학년(1) + 반(2) + 번호(2)  예) 202610101 → 1학년 1반 1번
+// 학교 이메일 9자리 = 학년도(4) + 학년(1) + 반(2) + 번호(2), 학년도마다 새 계정을 받아요  예) 202610101 → 1학년 1반 1번
 function fromEmail(email) {
   const m = low(email).match(/^(\d{4})(\d)(\d{2})(\d{2})@smy\.ms\.kr$/);
   return m ? { grade: +m[2], cls: +m[3], no: +m[4] } : {};
@@ -861,23 +861,41 @@ function matchC123() {
 // ======================================================================
 // 실제 학생: 명단에 있거나(약 180명) 어느 앱이든 실제 기록이 있는 학교 계정
 const isHidden = e => Object.values(state.hub.hidden || {}).includes(e);
-// 명단 밖 계정은 다음 두 가지를 모두 만족해야 학생으로 봐요 (테스트·교직원 계정 걸러내기)
+// 명단 밖 계정은 다음 세 가지를 모두 만족해야 학생으로 봐요 (테스트·교직원 계정 걸러내기)
 //   1) 이메일이 학번 9자리 (예: 202610101@smy.ms.kr) — englee@ 같은 계정은 빠져요
 //   2) 명단을 불러왔다면, 그 학년·반이 명단에 실제로 있는 반 — 2학년 10반처럼 없는 반은 빠져요
-let rosterCls = null, rosterN = -1;
+//   3) 학번의 학년도(앞 네 자리)가 지금 명단의 학년도와 같음 — 지난 학년도의 옛 계정은 빠져요 (기록은 그대로 있어요)
+//      지금 학년도 = 명단에 가장 많은 학년도라서, 명단을 새 학년으로 바꾸면 저절로 바뀌어요
+let rosterCls = null, rosterYear = "", rosterN = -1;
+const yearOf = email => (email.match(/^(\d{4})\d{5}@smy\.ms\.kr$/) || [])[1] || "";
 function rosterClasses() {
   const n = state.people.size;
-  if (rosterN !== n) { rosterN = n; rosterCls = new Set([...state.people.values()].filter(p => p.roster && p.grade && p.cls).map(p => p.grade + "-" + p.cls)); }
+  if (rosterN !== n) {
+    rosterN = n;
+    const list = [...state.people.values()].filter(p => p.roster), years = {};
+    rosterCls = new Set(list.filter(p => p.grade && p.cls).map(p => p.grade + "-" + p.cls));
+    list.forEach(p => { const y = yearOf(p.email); if (y) years[y] = (years[y] || 0) + 1; });
+    rosterYear = Object.keys(years).sort((a, b) => years[b] - years[a] || b - a)[0] || "";
+  }
   return rosterCls;
 }
 function isReal(p, M) {
   if (isHidden(p.email)) return false;
   if (p.roster) return true;
   if (!((M.get(p.email)?.last || 0) > 0)) return false;
-  if (!/^\d{9}@smy\.ms\.kr$/.test(p.email)) return false;
+  if (!yearOf(p.email)) return false;
   const rc = rosterClasses();
-  return !rc.size || rc.has(p.grade + "-" + p.cls);
+  return !rc.size || (rc.has(p.grade + "-" + p.cls) && !otherYear(p));
 }
+const otherYear = p => { const y = yearOf(p.email); return !p.roster && !!y && !!rosterYear && y !== rosterYear; };
+// '기타' 반: 기록은 있는데 위 규칙에 맞지 않는 학교 계정(학번이 아니거나 명단에 없는 반)과, 명단에 학년·반이 비어 있는 학생이에요.
+// 진짜 학생이 말없이 빠지지 않게 따로 모아 두고, 전체 수·비율·보상·학생 페이지에는 넣지 않아요. 다른 학년도의 옛 학번은 여기에도 넣지 않아요.
+function isEtc(p, M) {
+  if (isHidden(p.email) || !rosterClasses().size) return false;
+  if (isReal(p, M)) return !(p.grade && p.cls);
+  return (M.get(p.email)?.last || 0) > 0 && !otherYear(p);
+}
+const isOld = (p, M) => rosterClasses().size > 0 && !isHidden(p.email) && (M.get(p.email)?.last || 0) > 0 && otherYear(p);
 // 테스트 계정 숨기기/다시 보이기 (보상 설정과 같은 곳에 저장)
 async function setHidden(email, hide) {
   if (!DEMO && state.src.fk.st !== "ok") return toast("숨기기는 MY Class와 보상을 연결해야 저장돼요.");
@@ -888,10 +906,10 @@ async function setHidden(email, hide) {
   toast(hide ? "숨겼어요. 표·보상·학생 페이지에서 빠져요." : "다시 보이게 했어요.");
   if (!$("#sheet").classList.contains("hidden")) history.back(); render(); maybePublish(true);
 }
-function visiblePeople(M) {
+function visiblePeople(M, etc = state.f.grade === "etc") {
   const f = state.f, q = low(f.q);
-  return [...state.people.values()].filter(p => isReal(p, M) &&
-    (!f.grade || p.grade === +f.grade) && (!f.cls || p.cls === +f.cls) &&
+  return [...state.people.values()].filter(p => (etc ? isEtc(p, M) : isReal(p, M) &&
+    (!f.grade || p.grade === +f.grade) && (!f.cls || p.cls === +f.cls)) &&
     (!q || low(p.name).includes(q) || low(p.nick).includes(q) || p.email.includes(q)));
 }
 function aggregate(range = periodRange()) {
@@ -1479,9 +1497,11 @@ function renderFilters(M) {
   const cl = new Map();
   real.forEach(p => { if (p.grade && p.cls) (cl.get(p.grade) || cl.set(p.grade, new Set()).get(p.grade)).add(p.cls); });
   if (f.cls && !cl.get(+f.grade)?.has(+f.cls)) f.cls = "";
+  state.etc = new Set([...state.people.values()].filter(p => isEtc(p, M)).map(p => p.email));
+  if (f.grade === "etc" && !state.etc.size) f.grade = "";
   state.classes = [...cl.entries()].sort((a, b) => a[0] - b[0]).map(([g, s]) => [g, [...s].sort((a, b) => a - b)]);
   const b = (g, c, t) => { const on = String(f.grade) === String(g) && String(f.cls) === String(c); return `<button type="button" data-g="${g}" data-c="${c}" class="${on ? "on" : ""}" aria-pressed="${on}">${t}</button>`; };
-  $("#whoStrip").innerHTML = state.classes.length ? b("", "", "전체") + state.classes.map(([g, s]) => `<span class="who-g">${b(g, "", g + "학년")}${s.map(c => b(g, c, c + "반")).join("")}</span>`).join("") : "";
+  $("#whoStrip").innerHTML = state.classes.length ? b("", "", "전체") + state.classes.map(([g, s]) => `<span class="who-g">${b(g, "", g + "학년")}${s.map(c => b(g, c, c + "반")).join("")}</span>`).join("") + (state.etc.size ? `<span class="who-g">${b("etc", "", "기타")}</span>` : "") : "";
   $("#periodSeg").innerHTML = SEG.map(([v, t]) => `<button type="button" data-p="${v}" class="${f.period === v ? "on" : ""}" aria-pressed="${f.period === v}">${t}</button>`).join("");
   const more = MORE.some(([v]) => v === f.period);
   $("#fPeriod").innerHTML = `<option value="">다른 기간</option>` + MORE.map(([v, t]) => `<option value="${v}" ${f.period === v ? "selected" : ""}>${t}</option>`).join("");
@@ -1494,7 +1514,7 @@ async function setPeriod(p, from, to) {
   state.f.period = p; if (from !== undefined) { state.f.from = from; state.f.to = to; }
   render(); await ensureGrammar(); render();
 }
-const whoLabel = () => state.f.cls ? clsName(state.f.grade, state.f.cls) : state.f.grade ? state.f.grade + "학년" : "";
+const whoLabel = () => state.f.grade === "etc" ? "기타" : state.f.cls ? clsName(state.f.grade, state.f.cls) : state.f.grade ? state.f.grade + "학년" : "";
 
 // ---------- 하루하루의 활동 (그래프와 달력에 써요) ----------
 const today0 = () => kstart(kday(Date.now()));
@@ -1550,7 +1570,7 @@ async function openRecord(v, M) {
   if (!me.ui) v.innerHTML = `<div class="wait"><span></span>쓴 글과 작품을 모으고 있어요.</div>`;
   try {
     if (!$("#recCss")) { const l = document.createElement("link"); l.id = "recCss"; l.rel = "stylesheet"; l.href = "record.css?v=1"; await new Promise(r => { l.onload = l.onerror = r; document.head.append(l); }); }
-    const [ui, data] = await Promise.all([import("./record.js?v=1"), import("./record-data.js?v=1")]);
+    const [ui, data] = await Promise.all([import("./record.js?v=2"), import("./record-data.js?v=2")]);
     const x = await data.loadExtras({ c: sbClient(), all: sbAll, toMs });
     if (stale()) return;
     x.by = new Map(); x.works.forEach(w => (x.by.get(w.e) || x.by.set(w.e, []).get(w.e)).push(w)); me.x = x;
@@ -1560,16 +1580,16 @@ async function openRecord(v, M) {
       const range = [kstart(r.from), kstart(r.to) + DAY], g = await ensureGrammar(range);
       return data.makeRecord({ ...me.x, evs: evsOf(email), range, grammar: g?.get(email), works: me.x.by.get(email) || [] });
     };
-    const students = sortPeople([...state.people.values()].filter(p => p.grade && p.cls && isReal(p, M))).map(p => ({ email: p.email, name: p.name || p.email.split("@")[0], nick: p.nick, grade: p.grade, cls: p.cls, no: p.no }));
+    const students = [...sortPeople([...state.people.values()].filter(p => isReal(p, M) && !state.etc.has(p.email))), ...sortPeople([...state.people.values()].filter(p => state.etc.has(p.email)))].map(p => ({ email: p.email, room: state.etc.has(p.email) ? "기타" : "", name: p.name || p.email.split("@")[0], nick: p.nick, grade: p.grade, cls: p.cls, no: p.no }));
     const today = kday(Date.now()), y = +today.slice(0, 4) - (today.slice(5, 7) < "03" ? 1 : 0);   // 학년은 3월 1일부터
     const csv = async (list, r) => {
       const all = []; for (const s of list) all.push({ student: s, rec: await get(s.email, r) });
       const a = document.createElement("a"), c = list[0]; a.href = URL.createObjectURL(new Blob([data.makeCsv(all, r)], { type: "text/csv;charset=utf-8" }));
-      a.download = `근거모음_${c.grade}-${c.cls}_${today}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      a.download = `근거모음_${c.room || c.grade + "-" + c.cls}_${today}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     };
     v.innerHTML = "";
-    me.ui = ui.mountRecord(v, { students, get, csv, toast, warns: me.warns, start: recStart || { grade: state.f.grade, cls: state.f.cls }, range: { from: `${y}-03-01`, to: today, preset: "year" },
-      onPick: s => { recStart = { grade: s.grade, cls: s.cls, email: s.email }; } });   // 다른 화면에 갔다 와도 보던 학생이 나와요
+    me.ui = ui.mountRecord(v, { students, get, csv, toast, warns: me.warns, start: recStart || { grade: state.f.grade, cls: state.f.cls, room: state.f.grade === "etc" ? "기타" : "" }, range: { from: `${y}-03-01`, to: today, preset: "year" },
+      onPick: s => { recStart = { email: s.email }; } });   // 다른 화면에 갔다 와도 보던 학생이 나와요
   } catch (e) { console.warn("근거 모음", e); if (!stale() && !me.ui) { rec = null; v.innerHTML = `<div class="empty">근거 모음을 열지 못했어요. 인터넷을 확인하고 위의 새로고침을 눌러 주세요.</div>`; } }
 }
 
@@ -1634,25 +1654,26 @@ const th = a => `<span class="th-app">${tile(a)}<span>${esc(a.name)}</span></spa
 // ---------- 반별 ----------
 function classRows(people, M, apps) {
   const groups = new Map();
-  for (const p of people) { const k = p.grade && p.cls ? `${p.grade}-${p.cls}` : "기타"; (groups.get(k) || groups.set(k, []).get(k)).push(p); }
+  for (const p of people) { const k = state.etc.has(p.email) ? "기타" : `${p.grade}-${p.cls}`; (groups.get(k) || groups.set(k, []).get(k)).push(p); }
   return [...groups.keys()].sort((a, b) => a === "기타" ? 1 : b === "기타" ? -1 : a.localeCompare(b, undefined, { numeric: true })).map(k => {
     const list = groups.get(k);
-    return { k, list, n: list.length, label: k === "기타" ? "학년·반 미확인" : clsName(...k.split("-")), any: list.filter(p => apps.some(a => isActive(M.get(p.email), a.id))).length };
+    return { k, list, n: list.length, label: k === "기타" ? k : clsName(...k.split("-")), any: list.filter(p => apps.some(a => isActive(M.get(p.email), a.id))).length };
   });
 }
 function viewClass(people, M, all) {
-  const apps = tableApps(people, M, all), rows = classRows(people, M, all);
+  const apps = tableApps(people, M, all), rows = classRows(state.f.grade ? people : [...new Set([...people, ...visiblePeople(M, true)])], M, all);
+  const old = state.f.grade ? 0 : [...state.people.values()].filter(p => isOld(p, M)).length;
   const cells = (list, n) => apps.map(a => {
     if (a.id === "c123") { const t = list.reduce((s, p) => s + (state.snap.c123.get(p.email)?.e || 0), 0); return `<td class="heat"><b>⭐${t.toLocaleString()}</b><small>1인 ${n ? (t / n).toFixed(1) : 0}</small></td>`; }
     const c = list.filter(p => isActive(M.get(p.email), a.id)).length, q = pct(c, n) || 0;
     return `<td class="heat ${q > 52 ? "hi" : ""} ${c ? "" : "zero"}" style="--h:${q}" data-tip="${esc(a.name)}|${n}명 가운데 ${c}명 (${q}%)">${c ? `<b>${q}%</b><small>${c}명</small>` : "·"}</td>`;
   }).join("");
-  const line = (r, cls = "") => `<tr class="${cls}" ${cls || r.k === "기타" ? "" : `data-cls="${r.k}" tabindex="0" role="button" aria-label="${r.label} 학생 보기"`}><th scope="row" class="stick">${r.label}<small>${r.n}명</small></th>
+  const line = (r, cls = "") => `<tr class="${cls}" ${cls ? "" : `data-cls="${r.k === "기타" ? "etc-" : r.k}" tabindex="0" role="button" aria-label="${r.label} 학생 보기"`}><th scope="row" class="stick">${r.label}<small>${r.n}명</small></th>
     <td class="any"><span class="track"><i style="width:${pct(r.any, r.n) || 0}%"></i></span><b>${pct(r.any, r.n) || 0}%</b></td>${cells(r.list, r.n)}</tr>`;
-  const sum = rows.length > 1 ? line({ k: "", label: whoLabel() || "전체", list: people, n: people.length, any: rows.reduce((s, r) => s + r.any, 0) }, "sum") : "";
+  const sum = rows.length > 1 ? line({ k: "", label: whoLabel() || "전체", list: people, n: people.length, any: people.filter(p => all.some(a => isActive(M.get(p.email), a.id))).length }, "sum") : "";
   return pageHead("반별 요약", `${forWho()}에 앱을 쓴 학생의 비율이에요. 색이 진할수록 많이 썼어요. 반을 누르면 학생 기록으로 가요.`, appPop(apps) + csvBtn())
     + `<div class="card flush"><div class="tbl"><table class="t-class"><thead><tr><th class="stick">반</th><th>한 앱 이상</th>${apps.map(a => `<th>${th(a)}</th>`).join("")}</tr></thead><tbody>${sum}${rows.map(r => line(r)).join("")}</tbody></table></div></div>
-    <p class="note">MY Class는 지금까지 쌓인 으쓱의 합계예요.</p>`;
+    <p class="note">MY Class는 지금까지 쌓인 으쓱의 합계예요.${rows.some(r => r.k === "기타") ? " 기타는 학번 규칙에 맞지 않거나 명단에 없는 반의 계정이에요. 전체에는 넣지 않았어요." : ""}${old ? ` 다른 학년도 학번 계정 ${old}개는 뺐어요.` : ""}</p>`;
 }
 
 // ---------- 학생별 ----------
@@ -1899,8 +1920,8 @@ function drawSeek() {
   else {
     const ap = [...LIST.values()].filter(a => match(a, q)).slice(0, 6).map(app), m = q.match(/^(\d)\s*(?:학년|-|\s)\s*(\d{1,2})\s*반?$/), st = [];
     if (m && state.classes.some(([g, s]) => g === +m[1] && s.includes(+m[2]))) st.push({ g: "반", html: `<span class="no em">${m[1]}-${m[2]}</span><span><b>${clsName(m[1], m[2])}</b><small>학생 기록 보기</small></span>`, attr: `data-cls="${m[1]}-${m[2]}"` });
-    if (M) sortPeople([...state.people.values()].filter(p => isReal(p, M) && (low(p.name).includes(q) || low(p.nick).includes(q) || p.email.startsWith(q) || tagOf(p).startsWith(q.replace(/\s/g, ""))))).slice(0, 8)
-      .forEach(p => st.push({ g: "학생", html: `<span class="no em">${p.grade && p.cls ? `${p.grade}-${p.cls}` : "·"}</span><span><b>${esc(p.name || p.email)}</b><small>${tagOf(p)}${p.nick ? " · " + esc(p.nick) : ""}</small></span>`, attr: `data-who="${esc(p.email)}"` }));
+    if (M) sortPeople([...state.people.values()].filter(p => (isReal(p, M) || state.etc.has(p.email)) && (low(p.name).includes(q) || low(p.nick).includes(q) || p.email.startsWith(q) || tagOf(p).startsWith(q.replace(/\s/g, ""))))).slice(0, 8)
+      .forEach(p => st.push({ g: "학생", html: `<span class="no em">${state.etc.has(p.email) ? "기타" : `${p.grade}-${p.cls}`}</span><span><b>${esc(p.name || p.email)}</b><small>${tagOf(p)}${p.nick ? " · " + esc(p.nick) : ""}</small></span>`, attr: `data-who="${esc(p.email)}"` }));
     out.push(...(/^\d+$/.test(q) ? [...ap, ...st] : [...st, ...ap]));
   }
   seekAt = 0; let g = "";

@@ -3,7 +3,7 @@ const mounted = new WeakMap()
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c =>
   ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c])
 const join = (list, render) => list.map(render).join('')
-const room = s => s.grade + '-' + s.cls
+const room = s => s.room || s.grade + '-' + s.cls
 const bookName = b => (b.titleKo || b.title) + (b.authorKo || b.author ? '(' + (b.authorKo || b.author) + ')' : '')
 const span = (a,b) => [...new Set([a,b].filter(Boolean))].join(' ~ ')
 // 같은 해면 뒤 날짜의 해를 빼서 한 줄에 들어가게 해요
@@ -118,7 +118,7 @@ export function mountRecord(root, api) {
     const section = (name,content) => `<section><h3>${name}</h3>${content}</section>`
     return `<table class="rec-paper" role="presentation">
       <thead><tr><td><div class="rec-heading">
-        <strong>${esc(s.grade)}학년 ${esc(s.cls)}반 ${esc(s.no)}번　${esc(s.name)}</strong>
+        <strong>${s.room ? esc(s.room) : `${esc(s.grade)}학년 ${esc(s.cls)}반 ${esc(s.no)}번`}　${esc(s.name)}</strong>
         <small>${esc(span(range.from,range.to))}</small>
       </div></td></tr></thead>
       <tbody><tr><td>
@@ -150,8 +150,8 @@ export function mountRecord(root, api) {
   function roster() {
     const pos = matches.indexOf(student)
     el('count').textContent = matches.length+'명'
-    el('roster').innerHTML = join(matches,(s,i)=>`<button data-rec-index="${i}" aria-current="${i===pos}" tabindex="${i===pos?0:-1}"><small>${esc(s.no)}</small> ${esc(s.name)}</button>`)
-    el('select').innerHTML = join(matches,s=>`<option>${esc(s.no)}번 ${esc(s.name)}</option>`)
+    el('roster').innerHTML = join(matches,(s,i)=>`<button data-rec-index="${i}" aria-current="${i===pos}" tabindex="${i===pos?0:-1}"><small>${s.room ? '' : esc(s.no)}</small> ${esc(s.name)}</button>`)
+    el('select').innerHTML = join(matches,s=>`<option>${s.room ? '' : esc(s.no)+'번 '}${esc(s.name)}</option>`)
     el('select').selectedIndex = pos
     el('prev').disabled = pos <= 0
     el('next').disabled = pos < 0 || pos >= matches.length-1
