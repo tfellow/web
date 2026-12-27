@@ -3,6 +3,16 @@
 // places: 여권 도장 후보 나라. 첫 번째가 글의 대표 나라(기본값). Supabase r2_books.places 와 같게 맞춰요.
 window.BOOKS = [
  {
+  "id": "a-bird-on-one-leg",
+  "title": "A Bird on One Leg",
+  "titleKo": "한 다리로 서 있는 새",
+  "emoji": "🦩",
+  "color": "#B34B6B",
+  "cefr": "A0",
+  "words": 86,
+  "places": []
+ },
+ {
   "id": "days-of-the-week",
   "title": "The Seven Days of the Week",
   "titleKo": "일주일의 일곱 요일",
@@ -413,6 +423,16 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "red-planet-with-two-moons",
+  "title": "A Red Planet with Two Moons",
+  "titleKo": "달이 두 개인 붉은 행성",
+  "emoji": "🔴",
+  "color": "#8E3A20",
+  "cefr": "A0",
+  "words": 88,
+  "places": []
+ },
+ {
   "id": "saturn-and-its-icy-rings",
   "title": "Saturn and Its Icy Rings",
   "titleKo": "토성과 얼음 고리",
@@ -463,6 +483,19 @@ window.BOOKS = [
   "words": 83,
   "places": [
    "United States"
+  ]
+ },
+ {
+  "id": "shoes-made-of-wood",
+  "title": "Shoes Made of Wood",
+  "titleKo": "나무로 만든 신발",
+  "country": "Netherlands",
+  "emoji": "👞",
+  "color": "#A2591C",
+  "cefr": "A0",
+  "words": 86,
+  "places": [
+   "Netherlands"
   ]
  },
  {
@@ -682,6 +715,16 @@ window.BOOKS = [
   "places": [
    "China"
   ]
+ },
+ {
+  "id": "how-a-paper-clip-holds-on",
+  "title": "How a Paper Clip Holds On",
+  "titleKo": "클립은 어떻게 종이를 붙잡을까?",
+  "emoji": "📎",
+  "color": "#4A5F78",
+  "cefr": "A0",
+  "words": 88,
+  "places": []
  },
  {
   "id": "open-and-close-a-zipper",
@@ -1055,6 +1098,16 @@ window.BOOKS = [
   "places": [
    "Vanuatu"
   ]
+ },
+ {
+  "id": "a-book-has-an-address",
+  "title": "A Book Has an Address",
+  "titleKo": "도서관 책에도 주소가 있어요",
+  "emoji": "📚",
+  "color": "#3B5E3A",
+  "cefr": "A0",
+  "words": 88,
+  "places": []
  },
  {
   "id": "lost-and-found-box",
@@ -1445,6 +1498,16 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "small-fish-and-its-stinging-home",
+  "title": "A Small Fish and Its Stinging Home",
+  "titleKo": "따가운 집에 사는 작은 물고기",
+  "emoji": "🐠",
+  "color": "#C25A1A",
+  "cefr": "A1",
+  "words": 120,
+  "places": []
+ },
+ {
   "id": "the-amazon-rainforest",
   "title": "The Amazon Rainforest",
   "titleKo": "아마존 열대 우림",
@@ -1662,6 +1725,16 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "star-that-helps-you-find-north",
+  "title": "The Star That Helps You Find North",
+  "titleKo": "북쪽을 알려 주는 별",
+  "emoji": "⭐",
+  "color": "#1F2E55",
+  "cefr": "A1",
+  "words": 130,
+  "places": []
+ },
+ {
   "id": "the-sun-is-a-star",
   "title": "The Sun Is a Star",
   "titleKo": "태양은 별이에요",
@@ -1719,6 +1792,19 @@ window.BOOKS = [
   "words": 134,
   "places": [
    "South Korea"
+  ]
+ },
+ {
+  "id": "letters-on-thin-pieces-of-wood",
+  "title": "Letters on Thin Pieces of Wood",
+  "titleKo": "얇은 나뭇조각에 쓴 편지",
+  "country": "United Kingdom",
+  "emoji": "💌",
+  "color": "#5D4A2B",
+  "cefr": "A1",
+  "words": 123,
+  "places": [
+   "United Kingdom"
   ]
  },
  {
@@ -2058,6 +2144,16 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "ball-inside-a-pen",
+  "title": "The Ball Inside a Pen",
+  "titleKo": "펜 끝에 숨은 작은 공",
+  "emoji": "🖊️",
+  "color": "#2C4C8C",
+  "cefr": "A1",
+  "words": 129,
+  "places": []
+ },
+ {
   "id": "cool-cellphones",
   "title": "Cool Cellphones",
   "titleKo": "멋진 휴대폰",
@@ -2105,6 +2201,19 @@ window.BOOKS = [
   "words": 126,
   "places": [
    "Germany",
+   "United States"
+  ]
+ },
+ {
+  "id": "snowy-ride-and-the-windshield-wiper",
+  "title": "A Snowy Ride and the Windshield Wiper",
+  "titleKo": "눈 오는 날 탄생한 자동차 와이퍼",
+  "country": "United States",
+  "emoji": "🌨️",
+  "color": "#3F5F86",
+  "cefr": "A1",
+  "words": 132,
+  "places": [
    "United States"
   ]
  },
@@ -2453,6 +2562,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "living-on-floating-reed-islands",
+  "title": "Living on Floating Reed Islands",
+  "titleKo": "갈대로 만든 페루의 떠다니는 섬",
+  "country": "Peru",
+  "emoji": "🌾",
+  "color": "#7C6A1E",
+  "cefr": "A1",
+  "words": 121,
+  "places": [
+   "Peru"
+  ]
+ },
+ {
   "id": "nepal-flag",
   "title": "Nepal's Two-Triangle Flag",
   "titleKo": "네팔의 특별한 두 삼각형 국기",
@@ -2738,6 +2860,19 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "sports-day-in-japan",
+  "title": "Sports Day in Japan",
+  "titleKo": "일본 학교의 운동회",
+  "country": "Japan",
+  "emoji": "🎽",
+  "color": "#B8322E",
+  "cefr": "A1",
+  "words": 114,
+  "places": [
+   "Japan"
+  ]
+ },
+ {
   "id": "three-money-jars",
   "title": "My Three Money Jars",
   "titleKo": "나의 용돈 저금통 세 개",
@@ -2759,6 +2894,16 @@ window.BOOKS = [
   "places": [
    "United States"
   ]
+ },
+ {
+  "id": "guess-my-number-in-seven-questions",
+  "title": "Guess My Number in Seven Questions",
+  "titleKo": "질문 일곱 번으로 내 숫자를 맞혀 봐",
+  "emoji": "🤔",
+  "color": "#2B5B6E",
+  "cefr": "A2",
+  "words": 162,
+  "places": []
  },
  {
   "id": "how-time-zones-work",
@@ -2820,6 +2965,16 @@ window.BOOKS = [
   "places": [
    "Germany"
   ]
+ },
+ {
+  "id": "other-price-of-a-movie-ticket",
+  "title": "The Other Price of a Movie Ticket",
+  "titleKo": "영화표에 적히지 않은 또 하나의 값",
+  "emoji": "🎟️",
+  "color": "#7B3B52",
+  "cefr": "A2",
+  "words": 166,
+  "places": []
  },
  {
   "id": "paper-that-keeps-its-shape",
@@ -3257,6 +3412,26 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "why-ears-pop-on-a-plane",
+  "title": "Why Do My Ears Pop on a Plane?",
+  "titleKo": "비행기에서 귀가 왜 먹먹할까?",
+  "emoji": "✈️",
+  "color": "#3A6690",
+  "cefr": "A2",
+  "words": 165,
+  "places": []
+ },
+ {
+  "id": "why-fingers-wrinkle-in-water",
+  "title": "Why Do Fingers Wrinkle in Water?",
+  "titleKo": "물속에서 손가락은 왜 쪼글쪼글해질까?",
+  "emoji": "🖐️",
+  "color": "#8A5A3A",
+  "cefr": "A2",
+  "words": 158,
+  "places": []
+ },
+ {
   "id": "why-is-it-86-degrees",
   "title": "Why Is It 86 Degrees at the Beach?",
   "titleKo": "해변이 86도라고? 화씨 이야기",
@@ -3278,6 +3453,16 @@ window.BOOKS = [
   "color": "#2a5a8a",
   "cefr": "A2",
   "words": 168,
+  "places": []
+ },
+ {
+  "id": "why-waiting-feels-so-long",
+  "title": "Why Does Waiting Feel So Long?",
+  "titleKo": "기다릴 때는 왜 시간이 더디게 갈까?",
+  "emoji": "⌛",
+  "color": "#5B4A72",
+  "cefr": "A2",
+  "words": 171,
   "places": []
  },
  {
@@ -3352,6 +3537,20 @@ window.BOOKS = [
   "cefr": "A2",
   "words": 170,
   "places": []
+ },
+ {
+  "id": "spacecraft-that-touched-an-asteroid",
+  "title": "The Spacecraft That Touched an Asteroid",
+  "titleKo": "소행성에 살짝 닿은 탐사선",
+  "country": "Japan",
+  "emoji": "🛰️",
+  "color": "#2F2F4F",
+  "cefr": "A2",
+  "words": 159,
+  "places": [
+   "Japan",
+   "Australia"
+  ]
  },
  {
   "id": "the-eye-of-jupiter",
@@ -3940,6 +4139,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "money-you-can-wash-by-mistake",
+  "title": "Money You Can Wash by Mistake",
+  "titleKo": "물에 젖지 않는 플라스틱 지폐",
+  "country": "Australia",
+  "emoji": "💵",
+  "color": "#2E6B4F",
+  "cefr": "A2",
+  "words": 160,
+  "places": [
+   "Australia"
+  ]
+ },
+ {
   "id": "music-made-from-oil-drums",
   "title": "Music Made from Oil Drums",
   "titleKo": "오일 드럼으로 만든 악기",
@@ -4087,6 +4299,16 @@ window.BOOKS = [
   "places": [
    "South Korea"
   ]
+ },
+ {
+  "id": "why-the-microwave-plate-turns",
+  "title": "Why Does the Plate in a Microwave Turn?",
+  "titleKo": "전자레인지 안의 접시는 왜 돌까?",
+  "emoji": "🍲",
+  "color": "#6A3F2A",
+  "cefr": "A2",
+  "words": 163,
+  "places": []
  },
  {
   "id": "yellow-blocks-on-the-sidewalk",
@@ -4812,6 +5034,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "where-trevi-fountain-coins-go",
+  "title": "Where Do Trevi Fountain’s Coins Go?",
+  "titleKo": "트레비 분수에 던진 동전의 행방",
+  "country": "Italy",
+  "emoji": "⛲",
+  "color": "#2A6F85",
+  "cefr": "A2",
+  "words": 163,
+  "places": [
+   "Italy"
+  ]
+ },
+ {
   "id": "worry-dolls",
   "title": "Worry Dolls of Guatemala",
   "titleKo": "과테말라의 걱정 인형",
@@ -5527,6 +5762,19 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "helicopter-in-the-thin-air-of-mars",
+  "title": "A Helicopter in the Thin Air of Mars",
+  "titleKo": "화성의 희박한 공기 속을 난 헬리콥터",
+  "country": "United States",
+  "emoji": "🚁",
+  "color": "#8C3B1F",
+  "cefr": "B1",
+  "words": 260,
+  "places": [
+   "United States"
+  ]
+ },
+ {
   "id": "telescope-on-the-moon",
   "title": "Telescope on the Moon",
   "titleKo": "달 위의 망원경",
@@ -5588,6 +5836,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "diary-that-saw-a-great-fire",
+  "title": "The Diary That Saw a Great Fire",
+  "titleKo": "런던 대화재를 지켜본 일기장",
+  "country": "United Kingdom",
+  "emoji": "🔥",
+  "color": "#7A3420",
+  "cefr": "B1",
+  "words": 266,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
   "id": "eiffel-tower",
   "title": "The Eiffel Tower",
   "titleKo": "에펠탑",
@@ -5613,6 +5874,20 @@ window.BOOKS = [
   "places": [
    "United Kingdom",
    "China"
+  ]
+ },
+ {
+  "id": "how-an-indian-game-became-chess",
+  "title": "How an Ancient Indian Game Became Chess",
+  "titleKo": "고대 인도 놀이에서 시작된 체스",
+  "country": "India",
+  "emoji": "♞",
+  "color": "#5A3A22",
+  "cefr": "B1",
+  "words": 254,
+  "places": [
+   "India",
+   "Iran"
   ]
  },
  {
@@ -6006,6 +6281,20 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "catching-drinking-water-from-fog",
+  "title": "Catching Drinking Water from Fog",
+  "titleKo": "사막의 안개로 식수를 모으는 그물",
+  "country": "Chile",
+  "emoji": "🌫️",
+  "color": "#2C5F78",
+  "cefr": "B1",
+  "words": 264,
+  "places": [
+   "Chile",
+   "Peru"
+  ]
+ },
+ {
   "id": "design-for-everyone-universal-design",
   "title": "Design for Everyone: Universal Design",
   "titleKo": "모두를 위한 디자인: 유니버설 디자인",
@@ -6018,6 +6307,19 @@ window.BOOKS = [
    "United States",
    "Japan",
    "South Korea"
+  ]
+ },
+ {
+  "id": "dishwasher-built-to-save-fine-plates",
+  "title": "The Dishwasher Built to Save Fine Plates",
+  "titleKo": "귀한 접시를 지키려고 만든 식기세척기",
+  "country": "United States",
+  "emoji": "🍽️",
+  "color": "#35506B",
+  "cefr": "B1",
+  "words": 272,
+  "places": [
+   "United States"
   ]
  },
  {
@@ -6061,6 +6363,16 @@ window.BOOKS = [
   "places": [
    "United States"
   ]
+ },
+ {
+  "id": "how-headphones-make-noise-disappear",
+  "title": "How Headphones Make Noise Disappear",
+  "titleKo": "헤드폰은 어떻게 소음을 줄일까?",
+  "emoji": "🎧",
+  "color": "#3D4270",
+  "cefr": "B1",
+  "words": 261,
+  "places": []
  },
  {
   "id": "natures-best-ideas",
@@ -6114,6 +6426,19 @@ window.BOOKS = [
    "Germany",
    "South Korea",
    "China"
+  ]
+ },
+ {
+  "id": "tiny-crystals-that-keep-time",
+  "title": "The Tiny Crystals That Keep Your Watch on Time",
+  "titleKo": "손목시계 속 작은 수정의 비밀",
+  "country": "Japan",
+  "emoji": "⌚",
+  "color": "#4A4A2E",
+  "cefr": "B1",
+  "words": 254,
+  "places": [
+   "Japan"
   ]
  },
  {
@@ -6848,6 +7173,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "how-one-new-jacket-makes-everything-old",
+  "title": "How One New Jacket Makes Everything Look Old",
+  "titleKo": "새 물건 하나가 소비를 부르는 디드로 효과",
+  "country": "France",
+  "emoji": "🧥",
+  "color": "#7A2E3A",
+  "cefr": "B2",
+  "words": 378,
+  "places": [
+   "France"
+  ]
+ },
+ {
   "id": "should-the-internet-ever-forget",
   "title": "Should the Internet Ever Forget?",
   "titleKo": "인터넷에서 잊힐 권리와 알 권리",
@@ -6881,6 +7219,19 @@ window.BOOKS = [
    "Egypt",
    "United Kingdom",
    "South Korea"
+  ]
+ },
+ {
+  "id": "who-looks-after-a-shared-sea",
+  "title": "Who Looks After a Shared Sea?",
+  "titleKo": "모두의 바다는 누가 돌볼까?",
+  "country": "Turkey",
+  "emoji": "🎣",
+  "color": "#17506B",
+  "cefr": "B2",
+  "words": 406,
+  "places": [
+   "Turkey"
   ]
  },
  {
@@ -7102,6 +7453,16 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "when-a-number-changes-your-guess",
+  "title": "When a Number Changes Your Guess",
+  "titleKo": "먼저 본 숫자가 내 추측을 바꾼다면?",
+  "emoji": "🎡",
+  "color": "#6A3D7C",
+  "cefr": "B2",
+  "words": 404,
+  "places": []
+ },
+ {
   "id": "where-the-worlds-apples-began",
   "title": "Where the World's Apples Began",
   "titleKo": "카자흐스탄: 전 세계 사과의 고향인 야생 숲",
@@ -7113,6 +7474,16 @@ window.BOOKS = [
   "places": [
    "Kazakhstan"
   ]
+ },
+ {
+  "id": "why-you-cannot-tickle-yourself",
+  "title": "Why Can’t You Tickle Yourself Easily?",
+  "titleKo": "스스로 간지럼을 태우기 어려운 이유",
+  "emoji": "🪶",
+  "color": "#8A4B2A",
+  "cefr": "B2",
+  "words": 404,
+  "places": []
  },
  {
   "id": "yellow-dust-storms",
@@ -7139,6 +7510,19 @@ window.BOOKS = [
   "cefr": "B2",
   "words": 379,
   "places": []
+ },
+ {
+  "id": "how-gps-finds-you",
+  "title": "How GPS Finds You Without Seeing You",
+  "titleKo": "GPS는 나를 보지 않고 어떻게 위치를 찾을까?",
+  "country": "United States",
+  "emoji": "📍",
+  "color": "#234A7D",
+  "cefr": "B2",
+  "words": 393,
+  "places": [
+   "United States"
+  ]
  },
  {
   "id": "james-webb-telescope",
@@ -7695,6 +8079,16 @@ window.BOOKS = [
   "places": [
    "Norway"
   ]
+ },
+ {
+  "id": "ship-that-lays-the-internet",
+  "title": "The Ship That Lays the Internet on the Ocean Floor",
+  "titleKo": "바다 밑에 인터넷을 까는 배",
+  "emoji": "🚢",
+  "color": "#0F4C5C",
+  "cefr": "B2",
+  "words": 409,
+  "places": []
  },
  {
   "id": "the-internet",
