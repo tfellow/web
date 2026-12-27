@@ -194,7 +194,7 @@
 }
 .pz-hidden_word-tap { gap: 8px 12px; }
 .pz-hidden_word-group { max-width: 100%; gap: 3px; }
-.pz-hidden_word-tile { padding: 2px 4px; width: 44px; background: white; font-size: 1.15rem; }
+.pz-hidden_word-tile { padding: 2px 4px; width: 44px; background: var(--pz-mix, white); font-size: 1.15rem; }
 .pz-hidden_word-selected { border-color: var(--pz-accent); background: var(--pz-fill); }
 .pz-hidden_word-found { background: var(--pz-accent2); color: var(--pz-ink); font-weight: 800; }
 .pz-hidden_word-tile.pz-hidden_word-found { border-color: var(--pz-ok); }

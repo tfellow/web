@@ -71,14 +71,14 @@ function drawTL() {
     const draw = () => {
       const W = box.clientWidth, H = box.clientHeight, y = H * .58, x = k => 14 + (W - 28) * (POS[k] ?? .5);
       let h = `<line x1="8" y1="${y}" x2="${W - 8}" y2="${y}" stroke="currentColor" stroke-width="2" opacity=".5"/><polygon points="${W - 8},${y} ${W - 18},${y - 6} ${W - 18},${y + 6}" fill="currentColor" opacity=".5"/>`;
-      h += `<text x="${x("past")}" y="${H - 6}" text-anchor="middle" opacity=".7">과거</text><text x="${x("now")}" y="${H - 6}" text-anchor="middle" font-weight="700">지금</text><text x="${x("future")}" y="${H - 6}" text-anchor="middle" opacity=".7">미래</text><line x1="${x("now")}" y1="${y - 10}" x2="${x("now")}" y2="${y + 10}" stroke="#5644cb" stroke-width="3"/>`;
+      h += `<text x="${x("past")}" y="${H - 6}" text-anchor="middle" opacity=".7">과거</text><text x="${x("now")}" y="${H - 6}" text-anchor="middle" font-weight="700">지금</text><text x="${x("future")}" y="${H - 6}" text-anchor="middle" opacity=".7">미래</text><line x1="${x("now")}" y1="${y - 10}" x2="${x("now")}" y2="${y + 10}" style="stroke:var(--navy,#5644cb)" stroke-width="3"/>`;
       (d.spans || []).forEach((p, i) => {
         const a = x(p.from), b = x(p.to), yy = y - 18 - i * 22;
-        h += `<rect x="${Math.min(a, b)}" y="${yy - 5}" width="${Math.abs(b - a)}" height="10" rx="5" fill="#5644cb" opacity=".85"/><text x="${(a + b) / 2}" y="${yy - 10}" text-anchor="middle" font-weight="700">${esc(p.label)}</text>`;
+        h += `<rect x="${Math.min(a, b)}" y="${yy - 5}" width="${Math.abs(b - a)}" height="10" rx="5" style="fill:var(--navy,#5644cb)" opacity=".85"/><text x="${(a + b) / 2}" y="${yy - 10}" text-anchor="middle" font-weight="700">${esc(p.label)}</text>`;
       });
       (d.marks || []).forEach((m, i) => {
         const xx = x(m.at);
-        h += `<circle cx="${xx}" cy="${y}" r="7" fill="#c2ec91" stroke="#1d1640" stroke-width="2"/><text x="${Math.max(50, Math.min(W - 50, xx))}" y="${y + 28 + (i % 2) * 18 * (d.marks.length > 2)}" text-anchor="middle">${esc(m.label)}</text>`;
+        h += `<circle cx="${xx}" cy="${y}" r="7" style="fill:var(--gold-2,#c2ec91);stroke:#1d1640" stroke-width="2"/><text x="${Math.max(50, Math.min(W - 50, xx))}" y="${y + 28 + (i % 2) * 18 * (d.marks.length > 2)}" text-anchor="middle">${esc(m.label)}</text>`;
       });
       s.style.color = getComputedStyle(box).color; s.innerHTML = h;
     };

@@ -7,18 +7,24 @@
 <title>MY Grammar 2.0 설명서</title>
 <link rel="icon" href="../assets/myeverse/logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Outfit:wght@400;600&display=swap">
-<link rel="stylesheet" href="unit.css?v=1">
+<link rel="stylesheet" href="unit.css?v=2">
+<link rel="stylesheet" href="../assets/themes/mv-theme.css?v=1">
+<script>/* 고른 화면 테마를 처음부터 적용해요 (목록과 순서는 assets/themes/mv-theme.js 와 같게) */
+(function () { try { var L = localStorage, d = L.getItem("mv_design") || L.getItem("myrp_design") || L.getItem("mkp_design") || L.getItem("wa_design") || L.getItem("mv_design_default") || "";
+  if (/^(glass|bento|pop|clay|journal|midnight)$/.test(d)) document.documentElement.setAttribute("data-design", d); } catch (e) {} })();</script>
 <style>
 .gd section{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:18px 20px;margin:16px 0}
 .gd h2{margin:0 0 8px;font-size:22px}.gd h3{margin:12px 0 4px;font-size:17px}.gd p,.gd li{margin:6px 0}
 .gd .toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.gd .toc a{padding:8px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:inherit;background:var(--bg)}
 .gd .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.gd .types div{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg)}
+html[data-design] .gd :is(.toc a,.types div){background:var(--paper)}
+html[data-design] .gd .toc a:hover{background:var(--mark)}
 </style>
 </head>
 <body>
-<div class="top"><a class="brand" href="./"><img src="../assets/myeverse/logo.svg" alt="" width="32" height="32"><span class="brand-text"><b>MY Grammar 2.0 설명서</b><small>중고등 문법의 집 · MYeVerse</small></span></a><nav class="tl2"><a href="./#course-1">공부하러 가기</a></nav></div>
+<div class="top"><a class="brand" href="./"><img src="../assets/myeverse/logo.svg" alt="" width="32" height="32"><span class="brand-text"><b>MY Grammar 2.0 설명서</b><small>중고등 문법의 집 · MYeVerse</small></span></a><button class="theme-pick" type="button" data-mvtheme aria-label="화면 테마">🎨<span> 테마</span></button><nav class="tl2"><a href="./#course-1">공부하러 가기</a></nav></div>
 <main class="wrap gd">
-<nav class="toc" aria-label="설명서 목차"><a href="#login">로그인</a><a href="#house">문법의 집</a><a href="#unit">단원 공부</a><a href="#quiz">문제 풀기</a><a href="#types">문제 유형</a><a href="#test">레벨 테스트</a><a href="#record">내 기록</a></nav>
+<nav class="toc" aria-label="설명서 목차"><a href="#login">로그인</a><a href="#house">문법의 집</a><a href="#unit">단원 공부</a><a href="#quiz">문제 풀기</a><a href="#types">문제 유형</a><a href="#test">레벨 테스트</a><a href="#record">내 기록</a><a href="#theme">🎨 화면 테마</a></nav>
 <section id="login"><h2>로그인</h2><p>학교 구글 계정(@smy.ms.kr)으로 로그인해요. 다른 MYeVerse 앱에서 로그인했다면 바로 열려요.</p><p>푼 문제의 점수는 내 계정에 저장돼요. 다른 기기에서 로그인해도 이어서 볼 수 있어요.</p></section>
 <section id="house"><h2>문법의 집</h2><p>문법 하나(예: 시제, to부정사, 관계사)가 집 한 채예요. 학년은 층이에요. <b>1층 중1 · 2층 중2 · 3층 중3 · 4층 고등</b>으로 올라가요.</p>
 <ul><li><b>학년 코스</b>: 내 학년 층을 골라 단원을 차례대로 공부해요. 단원 옆 막대 세 칸은 기본·응용·도전 문제의 결과예요. 초록은 70점 이상, 노랑은 70점 아래예요.</li>
@@ -42,8 +48,10 @@
 <section id="test"><h2>레벨 테스트</h2><p class="note">문법 레벨 테스트는 따로 된 앱 <a href="../grammartest/">MY Grammar Test</a>로 옮겼어요. 위쪽 <b>레벨 테스트</b> 메뉴를 누르면 그 앱이 열려요. 결과의 복습 단원을 누르면 다시 이 앱의 단원으로 와요.</p><p>내 학년을 고르고 30문항을 풀어요. 맞히면 조금 어려운 문제가, 틀리면 조금 쉬운 문제가 나와요. 모르는 문제는 찍지 말고 <b>모르겠어요</b>를 눌러요.</p>
 <p>결과로 <b>층과 학년 수준(하·중·상)</b>, 주제별 집 그림(잘함·보통·다시 보기), 먼저 공부할 단원 8개, 틀린 문제와 해설을 보여 줘요. 결과는 앞뒤 한 단계쯤 차이가 날 수 있어요.</p></section>
 <section id="record"><h2>내 기록</h2><p>점수와 레벨 테스트 결과는 선생님 화면과 <a href="../me/">MY English Journey</a>에 나와요. 인터넷이 끊겨도 이 기기에 두었다가 다음에 다시 저장해요.</p></section>
+<section id="theme"><h2>🎨 화면 테마</h2><p><b>🎨 테마</b>: 위쪽 단추로 화면 모습 7가지 중 하나를 고를 수 있어요. 고른 테마는 이 기기의 다른 MY 앱에도 함께 적용돼요. 고르지 않으면 선생님이 정한 기본 테마가 보여요.</p></section>
 </main>
 <script src="../assets/my-apps.js?v=35" defer></script>
+<script src="../assets/themes/mv-theme.js?v=1" defer></script>
 <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

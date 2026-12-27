@@ -6,7 +6,11 @@
   <meta name="theme-color" content="#5644cb">
   <title>MY Puzzle Lab · 두뇌 퍼즐 연구소</title>
   <link rel="icon" href="../assets/myeverse/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="dist/puzzle.css?v=0d6dabb7">
+  <link rel="stylesheet" href="dist/puzzle.css?v=6718ed6d">
+<link rel="stylesheet" href="../assets/themes/mv-theme.css?v=1">
+<script>/* 고른 화면 테마를 처음부터 적용해요 (목록과 순서는 assets/themes/mv-theme.js 와 같게) */
+(function () { try { var L = localStorage, d = L.getItem("mv_design") || L.getItem("myrp_design") || L.getItem("mkp_design") || L.getItem("wa_design") || L.getItem("mv_design_default") || "";
+  if (/^(glass|bento|pop|clay|journal|midnight)$/.test(d)) document.documentElement.setAttribute("data-design", d); } catch (e) {} })();</script>
 </head>
 <body>
   <header class="site-header">
@@ -16,6 +20,7 @@
       <p class="sub" lang="ko">두뇌 퍼즐 연구소</p>
     </div>
     <a class="guide-link" href="guide.html" lang="ko">사용 안내</a>
+    <button class="guide-link" type="button" data-mvtheme aria-label="화면 테마">🎨<span> 테마</span></button>
     <div id="who" class="who" lang="ko"></div>
   </header>
   <main>
@@ -29,6 +34,7 @@
   <script src="dist/data.js?v=c0b4fbb1" defer></script>
   <script src="dist/puzzle.js?v=bbdaa15b" defer></script>
   <script src="../assets/my-apps.js?v=35" defer></script>
+  <script src="../assets/themes/mv-theme.js?v=1" defer></script>
   <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

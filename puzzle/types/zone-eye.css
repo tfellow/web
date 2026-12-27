@@ -8,9 +8,9 @@
   --pz-e6: #306ad0;
   --pz-e7: #8a51b9;
   --pz-e8: #f3a7d3;
-  --pz-eye-picked-fill: color-mix(in srgb, var(--pz-accent) 14%, white);
-  --pz-eye-ok-fill: color-mix(in srgb, var(--pz-ok) 16%, white);
-  --pz-eye-no-fill: color-mix(in srgb, var(--pz-no) 14%, white);
+  --pz-eye-picked-fill: color-mix(in srgb, var(--pz-accent) 14%, var(--pz-mix, white));
+  --pz-eye-ok-fill: color-mix(in srgb, var(--pz-ok) 16%, var(--pz-mix, white));
+  --pz-eye-no-fill: color-mix(in srgb, var(--pz-no) 14%, var(--pz-mix, white));
 }
 
 .pz-eye-icon {
@@ -113,7 +113,7 @@
 .pz-spot_difference-board { touch-action: pan-y pinch-zoom; }
 .pz-spot_difference-frame { stroke: var(--pz-line); stroke-width: 2; }
 .pz-spot_difference-room { fill: var(--pz-soft); }
-.pz-spot_difference-garden { fill: color-mix(in srgb, var(--pz-accent2) 21%, white); }
+.pz-spot_difference-garden { fill: color-mix(in srgb, var(--pz-accent2) 21%, var(--pz-mix, white)); }
 .pz-spot_difference-decor { fill: none; stroke: var(--pz-line); stroke-width: 1.5; }
 .pz-spot_difference-slot[role="button"] { cursor: pointer; }
 .pz-spot_difference-slot[aria-disabled="true"] { cursor: default; }
@@ -180,7 +180,7 @@
 }
 
 .pz-memory-ready {
-  color: white;
+  color: var(--on-navy, white);
   background: var(--pz-accent);
   animation: pz-memory-pulse 1.05s var(--pz-memory-duration) ease-out 2;
 }
@@ -260,7 +260,7 @@
 
 .pz-eye-preview-main { max-width: 920px; margin: auto; padding: 16px; }
 .pz-eye-preview-grid { display: grid; gap: 14px; }
-.pz-eye-preview-row { padding: 12px; border: 1px solid var(--pz-line); border-radius: 14px; background: white; }
+.pz-eye-preview-row { padding: 12px; border: 1px solid var(--pz-line); border-radius: 14px; background: var(--pz-mix, white); }
 .pz-eye-preview-heading { margin: 0 0 6px; font-size: 1.05rem; }
 .pz-eye-preview-colors { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
 .pz-eye-preview-sample { display: grid; justify-items: center; gap: 2px; margin: 0; font-size: 0.88rem; }

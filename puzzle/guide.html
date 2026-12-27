@@ -6,7 +6,11 @@
   <meta name="theme-color" content="#5644cb">
   <title>사용 안내 · MY Puzzle Lab</title>
   <link rel="icon" href="../assets/myeverse/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="../assets/themes/mv-theme.css?v=1">
+<script>/* 고른 화면 테마를 처음부터 적용해요 (목록과 순서는 assets/themes/mv-theme.js 와 같게) */
+(function () { try { var L = localStorage, d = L.getItem("mv_design") || L.getItem("myrp_design") || L.getItem("mkp_design") || L.getItem("wa_design") || L.getItem("mv_design_default") || "";
+  if (/^(glass|bento|pop|clay|journal|midnight)$/.test(d)) document.documentElement.setAttribute("data-design", d); } catch (e) {} })();</script>
   <style>
     .guide { display: grid; gap: 16px; }
     .guide section { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
@@ -25,6 +29,7 @@
       <h1 lang="en"><a href="./">MY Puzzle Lab</a></h1>
       <p class="sub">사용 안내 · 두뇌 퍼즐 연구소</p>
     </div>
+    <button class="guide-link" type="button" data-mvtheme aria-label="화면 테마">🎨<span> 테마</span></button>
   </header>
   <main class="guide">
     <section>
@@ -81,8 +86,13 @@
       <h2>📒 기록</h2>
       <p>푼 문제, 맞힌 문제, 별, 연속 출석일이 학교 계정으로 저장돼요. 다른 기기에서 로그인해도 이어서 할 수 있어요. 선생님은 학생별·퍼즐별 기록을 볼 수 있어요. 문제 내용은 저장하지 않아요.</p>
     </section>
+    <section>
+      <h2>🎨 화면 테마</h2>
+      <p><b>🎨 테마</b>: 위쪽 단추로 화면 모습 7가지 중 하나를 고를 수 있어요. 고른 테마는 이 기기의 다른 MY 앱에도 함께 적용돼요. 고르지 않으면 선생님이 정한 기본 테마가 보여요.</p>
+    </section>
     <a class="back" href="./">퍼즐 풀러 가기</a>
   </main>
+  <script src="../assets/themes/mv-theme.js?v=1" defer></script>
   <script src="../assets/myeverse-brand.js?v=3" defer></script>
 </body>
 </html>

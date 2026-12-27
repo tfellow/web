@@ -41,7 +41,7 @@ button { font: inherit; }
 .gate-emoji { font-size: 3rem; line-height: 1; }
 .gate-card h2 { font-size: 1.5rem; color: var(--deep); }
 .gate-card p { color: var(--muted); }
-.gate-msg { color: #b3261e !important; font-weight: 600; }
+.gate-msg { color: var(--warn, #b3261e) !important; font-weight: 600; }
 .gate-btn { min-height: 44px; }
 @media (max-width: 520px) {
   .site-header { flex-wrap: wrap; row-gap: 6px; padding-top: 14px; }
@@ -59,7 +59,7 @@ button { font: inherit; }
 .pz-btn:hover:not(:disabled) { border-color: var(--primary); }
 .pz-btn:disabled { color: #8b85a0; background: #f4f2f8; cursor: default; }
 .pz-primary, .pz-next { background: var(--primary); border-color: var(--primary); color: #fff; }
-.pz-primary:hover, .pz-next:hover { background: var(--deep) !important; }
+.pz-primary:hover, .pz-next:hover { background: var(--pz-hover, var(--deep)) !important; }
 
 /* 홈 */
 .pz-hero { padding: 18px 20px; border-radius: 22px; background: linear-gradient(120deg, #5644cb, #7a5cf0); color: #fff; box-shadow: 0 10px 30px #5644cb33; }
@@ -201,3 +201,158 @@ button { font: inherit; }
 .pz-ko-btn { background: #fff; }
 
 .pz-finish-sub { color: var(--muted); font-size: .95rem; margin-top: -4px; }
+
+/* ---------- 화면 테마 (assets/themes/mv-theme.css 와 함께 써요. 기본 모습에는 영향이 없어요) ---------- */
+button[data-mvtheme] { min-width: 40px; min-height: 40px; border: 0; background: transparent; cursor: pointer; white-space: nowrap; }
+.guide-link + [data-mvtheme] { margin-left: 0; }
+@media (max-width: 760px) {
+  .site-header:has([data-mvtheme]) { flex-wrap: wrap; }
+  .guide-link + [data-mvtheme] span { display: none; }
+}
+@media (max-width: 400px) {
+  .site-header:has(.guide-link + [data-mvtheme]) { column-gap: 5px; }
+}
+@media (max-width: 355px) { .site-header:has(.guide-link + [data-mvtheme]) h1 { font-size: 1.15rem; } }
+html:not([data-design]) .mvt-ov { --navy: var(--primary); --navy-2: var(--deep); }
+.mvt-foot .btn { min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--navy); background: var(--paper); color: var(--navy); cursor: pointer; }
+.mvt-foot .btn.navy { background: var(--navy); color: var(--on-navy, #fff); font-weight: 700; }
+.mvt-box .mvt:not(.on) { border-color: var(--muted); }
+@media print {
+  [data-mvtheme], .mvt-ov { display: none; }
+  html[data-design] body { --ink: #231d3d; --muted: #5d5775; --line: #ddd7ef; --paper: #fff; color: var(--ink); color-scheme: light; }
+}
+
+@media screen {
+html[data-design] {
+  color-scheme: light;
+  --primary: var(--navy); --deep: var(--navy); --lime: var(--ok-soft); --lav: var(--navy-soft);
+  --pz-ink: #10121b; --pz-line: #687181; --pz-fill: var(--navy-soft); --pz-soft: var(--paper);
+  --pz-accent: var(--navy); --pz-accent2: var(--ok-soft); --pz-warn: var(--gold-ink);
+  --pz-ok: var(--ok); --pz-no: var(--warn);
+  --pz-c1: #8471e0; --pz-c2: #d6533c; --pz-c3: #108e82; --pz-c4: #a97400;
+  --pz-edge: var(--line); --pz-control: var(--muted); --pz-radius: 16px; --pz-button: 14px;
+  --pz-action: var(--navy); --pz-label: var(--on-navy, #fff); --pz-hover: var(--navy-2);
+  --pz-hero: var(--hero-c);
+}
+html[data-design="glass"] {
+  --pz-radius: 24px; --pz-edge: #ffffffdb;
+  --pz-action: linear-gradient(#08788a,#00586e);
+  --pz-hero: linear-gradient(165deg,#e2faffe6,#ffffffec 50%,#fff0e5e0);
+}
+html[data-design="bento"] { --pz-button: 12px; }
+html[data-design="pop"] {
+  --pz-edge: #171514; --pz-control: #171514; --pz-action: #ffe63d; --pz-label: #171514;
+  --pz-hover: #fff5b6; --pz-raised: 2px 2px 0 #171514;
+}
+html[data-design="clay"] {
+  --pz-radius: 26px; --pz-button: 999px; --pz-edge: transparent;
+  --pz-hero: linear-gradient(150deg,#ffd3da,#ffe6cf 55%,#e6deff);
+  --pz-raised: inset 2px 3px 4px #ffffffa8, inset -2px -4px 5px #7e344b1c, 0 3px 6px #8f4b611c;
+}
+html[data-design="journal"] {
+  --pz-radius: 6px; --pz-button: 6px; --pz-edge: #b0986e99;
+  --pz-hero: url(../../app/designs/journal/fibres.svg), linear-gradient(125deg,#e4ecdc,#fff6dc 50%,#f5e6c6);
+}
+html[data-design="midnight"] {
+  color-scheme: dark;
+  --pz-ink: #fff; --pz-line: #97acc9; --pz-mix: #0e1829;
+  --pz-c1: #9479ea; --pz-c2: #e45e54; --pz-c3: #169c8c; --pz-c4: #bd8500;
+  --pz-hero: linear-gradient(#16243bcc,#16243bcc), radial-gradient(ellipse at 85% 62%,#15434f,transparent 60%), #16243b;
+}
+
+/* 배경 그림 위의 작은 글씨 */
+html[data-design] :is(.site-header,.pz-crumb,.pz-round-head,.pz-esc-head,.tc-top,.tc-filters,.tc-sum,.pz-bt-week,.pz-lead,.pz-h2) {
+  color: var(--ink);
+  --muted: var(--ink);
+}
+html[data-design] :is(.pz-zone,.pz-type,.pz-level,.pz-card,.pz-daily,.pz-finish,.gate-card,.pz-esc-room,.pz-esc-intro,.pz-esc-lock,.pz-esc-card,.pz-esc-door,.pz-bt-row,.pz-bt-rules,.pz-bt-last,.tc-body,.guide :where(section),.pz-hero,.pz-bt-mine,.pz-esc-status) {
+  background: var(--card); color: var(--ink); border-color: var(--pz-edge); border-radius: var(--pz-radius); box-shadow: var(--shadow);
+}
+html[data-design="bento"] :is(.pz-zone,.pz-type,.pz-level,.pz-esc-room,.pz-esc-lock,.pz-bt-row,.guide :where(section)):nth-child(3n+1) { background: #edf6ff; }
+html[data-design="bento"] :is(.pz-zone,.pz-type,.pz-level,.pz-esc-room,.pz-esc-lock,.pz-bt-row,.guide :where(section)):nth-child(3n+2) { background: #e4faee; }
+html[data-design="bento"] :is(.pz-zone,.pz-type,.pz-level,.pz-esc-room,.pz-esc-lock,.pz-bt-row,.guide :where(section)):nth-child(3n) { background: #fff7d8; }
+html[data-design="pop"] :is(.pz-zone,.pz-type,.pz-level,.pz-card,.pz-daily,.pz-finish,.gate-card,.pz-esc-room,.pz-esc-intro,.pz-esc-lock,.pz-esc-card,.pz-esc-door,.pz-bt-row,.pz-bt-rules,.pz-bt-last,.tc-body,.guide :where(section),.pz-hero,.pz-bt-mine,.pz-esc-status) { border: 2px solid #171514; }
+html[data-design] body :is(.pz-hero,.pz-bt-mine,.pz-esc-status) { background: var(--pz-hero); }
+html[data-design="journal"] body :is(.pz-hero,.pz-bt-mine,.pz-esc-status) {
+  border-bottom: 6px solid;
+  border-image: repeating-linear-gradient(-55deg,#b44637 0 13px,#fff5dc 13px 22px,#2b5068 22px 35px,#fff5dc 35px 44px) 6;
+}
+html[data-design] .pz-visual_scanning-dim:not(.pz-eye-incorrect):not(.pz-eye-picked) { opacity: .78; }
+html[data-design] .pz-stat small { opacity: 1; }
+html[data-design] :is(.pz-stat,.pz-bt-medal,.pz-bt-champ,.pz-esc-door-code span) { background: var(--solid); border-color: var(--line); }
+html[data-design] :is(.pz-bt-mine small,.pz-bt-me,.pz-daily small,.pz-ko-help) { color: var(--ink); }
+html[data-design] .pz-daily { background: var(--lime); }
+html[data-design] .pz-escape-card { background: var(--lav); }
+html[data-design] :is(.pz-battle-card,.pz-bt-last,.pz-bt-rival,.pz-esc-got,.pz-esc-card.is-got,.pz-esc-door.is-ready,.pz-esc-lock.is-open .pz-esc-lock-state,.pz-bt-row.is-top) { background: var(--gold-soft); color: var(--gold-ink); border-color: var(--pz-edge); }
+html[data-design] .pz-esc-note figcaption { color: #674c11; }
+html[data-design] body .pz-bt-row.is-me { border-color: var(--navy); outline: 2px solid var(--navy); }
+html[data-design] :is(.pz-bar,.pz-bt-bar,.pz-dots i,.pz-lvdots i) { background: var(--track, var(--line)); }
+html[data-design] .pz-bt-bar i { background: var(--gold-ink); }
+html[data-design] .pz-bt-row.is-me .pz-bt-bar i { background: var(--navy); }
+html[data-design] .pz-dots i.now { background: var(--navy); box-shadow: 0 0 0 3px var(--lav); }
+html[data-design] .pz-dots i.ok { background: var(--ok); }
+html[data-design] .pz-dots i.no { background: var(--warn); }
+html[data-design] .pz-lvdots i.open { background: var(--solid); }
+html[data-design] .pz-lvdots i.s1 { background: color-mix(in srgb,var(--navy) 30%,var(--solid)); }
+html[data-design] .pz-lvdots i.s2 { background: color-mix(in srgb,var(--navy) 65%,var(--solid)); }
+html[data-design] .pz-lvdots i.s3 { background: var(--navy); }
+
+/* 버튼과 풀이 상태 */
+html[data-design] :is(.pz-btn,.pz-choice,.pz-go,.pz-bt-tab,.tc-tabs button,.guide-link,.who-out,.who-teacher,.gate-out,.guide .back) {
+  background: var(--solid); color: var(--ink); border-color: var(--pz-control);
+  border-radius: var(--pz-button); box-shadow: var(--pz-raised, none);
+}
+html[data-design] :is(.guide-link,.who-teacher,.who-out) { min-height: 40px; }
+html[data-design] :is(.guide-link,.who-teacher) { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+html[data-design="clay"] :is(.pz-btn,.pz-go,.pz-bt-tab,.tc-tabs button,.guide-link,.who-out,.who-teacher,.gate-out) { border-color: transparent; }
+html[data-design="pop"] :is(.pz-btn,.pz-go,.pz-bt-tab,.tc-tabs button,.guide-link,.who-out,.who-teacher,.gate-out,.guide .back) { border: 2px solid #171514; }
+html[data-design] body :is(.pz-primary,.pz-next,.pz-go,.pz-memory-ready,.pz-bt-tab.is-on,.tc-tabs button.on,.who-teacher,.guide .back) {
+  background: var(--pz-action); color: var(--pz-label); border-color: var(--navy);
+}
+html[data-design] :is(.pz-q-tag,.tc-table th,.guide-link:hover,.pz-choice:hover:enabled,.pz-level:hover) { background: var(--lav); color: var(--ink); }
+html[data-design] :is(.pz-hints,.pz-esc-diff.is-done small) { color: var(--gold-ink); }
+html[data-design] body .pz-btn.pz-hint-btn { background: var(--gold-soft); color: var(--gold-ink); }
+html[data-design] body :is(button.pz-btn:disabled,.pz-level.is-lock) { --pz-hover: var(--off,var(--paper)); background: var(--off,var(--paper)); color: var(--off-ink); border-color: var(--muted); }
+html[data-design] body :is(.pz-daily.is-done,.pz-esc-diff.is-done,.pz-esc-lock:disabled,.pz-result.ok,.tc-easy) { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+html[data-design] :is(.pz-result.no,.tc-hard,.pz-esc-miss) { background: var(--warn-soft); color: var(--warn); }
+html[data-design] body .pz-choice.is-picked { border-color: var(--warn); background: var(--warn-soft); }
+html[data-design] body .pz-choice.is-answer { border-color: var(--ok); background: var(--ok-soft); }
+html[data-design] :is(.pz-input,.tc-filters select,.tc-filters input,.pz-esc-diff) { background: var(--field,#fff); color: var(--ink); border-color: var(--muted); }
+html[data-design] input::placeholder { color: var(--muted); opacity: 1; }
+html[data-design] body :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+html[data-design] :is(.pz-type,.pz-zone,.pz-level,.pz-choice,.pz-esc-lock,.pz-esc-diff,.pz-btn):hover:not(:disabled) { outline: 2px solid var(--navy); }
+html[data-design] .tc-wrap { grid-template-columns: minmax(0,1fr); }
+html[data-design] .tc-tabs { flex-wrap: wrap; }
+@media (max-width: 400px) {
+  html[data-design] .site-header .guide-link { padding-inline: 5px; }
+}
+html[data-design] .pz-bt-rules summary { min-height: 40px; }
+
+/* 연구소 색 띠와 그림 단서 */
+html[data-design] .pz-zone:not(.zone-eye) { border-top: 5px solid var(--zone-edge, var(--pz-edge)); }
+html[data-design] .zone-number { --zone-edge: #5644cb; }
+html[data-design] .zone-logic { --zone-edge: #1f9e8f; }
+html[data-design] .zone-figure { --zone-edge: #e0573d; }
+html[data-design] .zone-word { --zone-edge: #f0b429; }
+html[data-design] .zone-quiz { --zone-edge: #2f7fd6; }
+html[data-design] .zone-wit { --zone-edge: #d64f9a; }
+html[data-design] :is(.pz-crossword-meaning,.pz-anagram-meaning,.pz-anagram-tile:disabled) { color: var(--ink); }
+html[data-design="midnight"] .pz-eye-icon:not(.pz-eye-outline,.pz-eye-shadow) {
+  --pz-ink: #080f1e;
+  filter: drop-shadow(0 0 1px #fff);
+}
+html[data-design] .pz-maze_path-star > text { fill: var(--solid); }
+html[data-design] .pz-maze_path-exit > rect { fill: var(--warn-soft); stroke: var(--warn); }
+html[data-design] .pz-maze_path-start > rect { stroke: var(--ok); }
+html[data-design] .pz-cube_net-face-1 { fill: color-mix(in srgb,var(--pz-c1) 42%,var(--pz-soft)); }
+html[data-design] .pz-cube_net-face-2 { fill: color-mix(in srgb,var(--pz-c2) 42%,var(--pz-soft)); }
+
+/* 그림 보기가 둥근 단추 밖으로 나가지 않게, 남은 문제 점이 바탕에 묻히지 않게 */
+html[data-design="clay"]:root body .pz-card .pz-choice { border-radius: 20px; }
+html[data-design="glass"] .pz-dots i:not(.now,.ok,.no) { background: #6f96b3; }
+html[data-design="journal"] .pz-dots i:not(.now,.ok,.no) { background: #a5875a; }
+/* 크로스워드 판: 어두운 테마에서 판이 하얗게 뜨지 않게 */
+html[data-design="midnight"] .pz-crossword-board { background: #040913; }
+/* 글꼴이 넓은 테마에서 휴대폰 머리글이 한 줄에 들어가게 */
+@media (max-width: 420px) { html[data-design="journal"]:root body .site-header h1 { font-size: min(1.2rem, 5.2vw); } }
+}

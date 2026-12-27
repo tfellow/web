@@ -131,3 +131,53 @@ progress { width: 100%; height: 14px; accent-color: var(--purple); margin-bottom
 .sort-first { color: var(--purple); font-weight: 800; }
 .ans { font-weight: 700; }
 @media (max-width: 560px) { .match { gap: 8px; } .mcol .btn { font-size: .98rem; } }
+
+/* ---------- 화면 테마 (assets/themes/mv-theme.css 와 함께 써요. 기본 모습에는 영향이 없어요) ---------- */
+.mvt-foot .btn[hidden] { display: none; }
+@media print {
+  [data-mvtheme], .mvt-ov { display: none; }
+  html[data-design] body { color-scheme: light; --ink: #111; --muted: #333; --card: #fff; --paper: #fff; --paper2: #fff; --shadow: none; }
+  html[data-design] body :is(.card,.card *,nav a,.chips *,.brand,.brand *,h1,h2,.muted) { color: #111; background: transparent; box-shadow: none; text-shadow: none; }
+}
+
+.top-r { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 560px) {
+  header.top { position: relative; }
+  .top-r > [data-mvtheme] { position: absolute; right: 0; top: 16px; }
+  .top-r:has(#nav:not(:empty)) { flex-basis: 100%; justify-content: flex-start; }
+  .top-r .tl { display: none; }
+}
+html:not([data-design]) .mvt-ov { --navy: var(--purple); --navy-2: var(--purple); }
+
+html[data-design] { color-scheme: light; --purple: var(--navy); --soft: var(--navy-soft); --orange: var(--gold-ink); }
+html[data-design] :is(.navy,.btn[aria-pressed="true"],.kk-n) { color: var(--on-navy, #fff); }
+html[data-design] .kk-n { background: var(--navy); }
+html[data-design] :is(.pill,.cnt) { color: var(--navy); }
+html[data-design] :is(.stars,.pill.gold,.kk-tip) { color: var(--gold-ink); }
+html[data-design] .err { color: var(--warn); }
+html[data-design] :focus-visible { outline-color: var(--navy); }
+html[data-design] :is(.btn,.opt,.tile-u,.spk,select,input):where(:not(:hover)) { border-color: var(--muted); }
+html[data-design] :is(select,.spk,input):hover { border-color: var(--navy); }
+html[data-design] input { background: var(--field, #fff); color: var(--ink); }
+html[data-design] button:disabled { opacity: 1; }
+html[data-design] .btn:disabled:not([aria-pressed="true"],.mcol *,.correct,.incorrect) { background: var(--off, #eee); color: var(--off-ink); }
+html[data-design] .mcol .btn:is(.m0,.m1,.m2,.m3,.m4) { color: #171514; border-color: #46413e; }
+html[data-design="midnight"] .mcol .btn:is(.m0,.m1,.m2,.m3,.m4) { border-color: var(--ink); }
+html[data-design] body :is(.correct,.mcol .btn.correct) { color: var(--ok); background: var(--ok-soft); border-color: var(--ok); }
+html[data-design] body :is(.incorrect,.mcol .btn.incorrect) { color: var(--warn); background: var(--warn-soft); border-color: var(--warn); }
+html[data-design] .opt.selected:not(.correct,.incorrect) { border-color: var(--navy); }
+
+html[data-design="glass"] :is(.brand p,main > .note) { color: var(--ink); }
+html[data-design="glass"] .tile-u { background: var(--card); border-radius: 24px; box-shadow: var(--shadow); }
+html[data-design="glass"] .btn[aria-pressed="true"] { background: linear-gradient(#08788a,#00586e); }
+html[data-design="bento"] .card { border-radius: 14px; }
+html[data-design="bento"] :is(.tile-u,.card:not(.hero)):nth-child(3n+1) { background: #edf6ff; }
+html[data-design="bento"] :is(.tile-u,.card:not(.hero)):nth-child(3n+2) { background: #e4faee; }
+html[data-design="bento"] :is(.tile-u,.card:not(.hero)):nth-child(3n) { background: #fff7d8; }
+html[data-design="pop"] body :is(.btn.navy:not(:disabled),.btn[aria-pressed="true"],.opt.selected:not(.correct,.incorrect)) { background: #ffe63d; color: #171514; }
+html[data-design="pop"] :is(.tile-u,.opt) { border-width: 2px; box-shadow: 2px 2px 0 #171514; }
+html[data-design="clay"] .tile-u { border-color: transparent; border-radius: 26px; box-shadow: var(--shadow); }
+html[data-design="clay"] .btn[aria-pressed="true"] { box-shadow: inset 2px 3px 4px #ffffff55, inset -2px -4px 5px #3d102055, 0 3px 6px #8f4b611c; }
+html[data-design="journal"] :is(.tile-u,.opt) { border-radius: 6px; }
+html[data-design="journal"] .note:not(.card *) { color: #483d2d; }
+@media (max-width: 420px) { html:is([data-design="pop"],[data-design="journal"]) body.guide header.top h1 { font-size: 1.08rem; } }
