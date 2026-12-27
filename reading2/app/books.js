@@ -36,6 +36,26 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "read-it-backward",
+  "title": "Read It Backward!",
+  "titleKo": "거꾸로 읽어 봐요!",
+  "emoji": "🔤",
+  "color": "#414675",
+  "cefr": "A0",
+  "words": 81,
+  "places": []
+ },
+ {
+  "id": "sand-in-a-glass",
+  "title": "Sand in a Glass",
+  "titleKo": "유리병 속의 모래",
+  "emoji": "⏳",
+  "color": "#644B30",
+  "cefr": "A0",
+  "words": 77,
+  "places": []
+ },
+ {
   "id": "secret-of-a-die",
   "title": "The Secret of a Die",
   "titleKo": "주사위에 숨은 비밀",
@@ -67,6 +87,19 @@ window.BOOKS = [
   "cefr": "A0",
   "words": 83,
   "places": []
+ },
+ {
+  "id": "a-koala-is-not-a-bear",
+  "title": "A Koala Is Not a Bear",
+  "titleKo": "코알라는 곰이 아니에요",
+  "country": "Australia",
+  "emoji": "🐨",
+  "color": "#305746",
+  "cefr": "A0",
+  "words": 90,
+  "places": [
+   "Australia"
+  ]
  },
  {
   "id": "about-insects",
@@ -185,6 +218,16 @@ window.BOOKS = [
   "color": "#2f6b3a",
   "cefr": "A0",
   "words": 69,
+  "places": []
+ },
+ {
+  "id": "little-bumps-when-i-am-cold",
+  "title": "Little Bumps When I Am Cold",
+  "titleKo": "추우면 피부에 작은 돌기가 돋아요",
+  "emoji": "🥶",
+  "color": "#28566A",
+  "cefr": "A0",
+  "words": 84,
   "places": []
  },
  {
@@ -857,6 +900,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "dolls-inside-a-doll",
+  "title": "Dolls Inside a Doll",
+  "titleKo": "인형 속의 인형, 마트료시카",
+  "country": "Russia",
+  "emoji": "🪆",
+  "color": "#703B50",
+  "cefr": "A0",
+  "words": 79,
+  "places": [
+   "Russia"
+  ]
+ },
+ {
   "id": "dubai",
   "title": "Dubai",
   "titleKo": "두바이",
@@ -1034,6 +1090,16 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "draw-a-house-without-lifting",
+  "title": "Can You Draw a House Without Lifting Your Pencil?",
+  "titleKo": "연필을 떼지 않고 집을 그릴 수 있을까?",
+  "emoji": "✏️",
+  "color": "#7A3B1E",
+  "cefr": "A1",
+  "words": 130,
+  "places": []
+ },
+ {
   "id": "fold-it-again",
   "title": "Fold It Again! How Paper Doubles",
   "titleKo": "접고 또 접으면 몇 겹이 될까?",
@@ -1041,6 +1107,16 @@ window.BOOKS = [
   "color": "#284F68",
   "cefr": "A1",
   "words": 123,
+  "places": []
+ },
+ {
+  "id": "how-heavy-is-a-diamond",
+  "title": "How Heavy Is a Diamond?",
+  "titleKo": "다이아몬드는 얼마나 무거울까?",
+  "emoji": "💎",
+  "color": "#1e3a5f",
+  "cefr": "A1",
+  "words": 131,
   "places": []
  },
  {
@@ -1065,6 +1141,16 @@ window.BOOKS = [
   "places": [
    "Lesotho"
   ]
+ },
+ {
+  "id": "one-cake-two-friends",
+  "title": "One Cake, Two Friends",
+  "titleKo": "케이크 하나를 공평하게 나누려면?",
+  "emoji": "🎂",
+  "color": "#A8456B",
+  "cefr": "A1",
+  "words": 124,
+  "places": []
  },
  {
   "id": "strange-jobs",
@@ -1100,6 +1186,26 @@ window.BOOKS = [
   "color": "#763F42",
   "cefr": "A1",
   "words": 118,
+  "places": []
+ },
+ {
+  "id": "why-are-there-ten-bowling-pins",
+  "title": "Why Are There Ten Bowling Pins?",
+  "titleKo": "볼링핀 열 개로 만든 삼각형",
+  "emoji": "🎳",
+  "color": "#2B3E50",
+  "cefr": "A1",
+  "words": 126,
+  "places": []
+ },
+ {
+  "id": "why-do-cats-have-whiskers",
+  "title": "Why Do Cats Have Whiskers?",
+  "titleKo": "고양이 수염은 어디에 쓸까?",
+  "emoji": "🐱",
+  "color": "#3D314A",
+  "cefr": "A1",
+  "words": 123,
   "places": []
  },
  {
@@ -1459,6 +1565,16 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "why-do-i-have-a-belly-button",
+  "title": "Why Do I Have a Belly Button?",
+  "titleKo": "배꼽은 왜 있을까?",
+  "emoji": "👶",
+  "color": "#653D50",
+  "cefr": "A1",
+  "words": 120,
+  "places": []
+ },
+ {
   "id": "why-do-we-have-seasons",
   "title": "Why Do We Have Seasons?",
   "titleKo": "왜 계절이 있을까요?",
@@ -1480,6 +1596,16 @@ window.BOOKS = [
   "color": "#1D5C7A",
   "cefr": "A1",
   "words": 121,
+  "places": []
+ },
+ {
+  "id": "why-pine-cones-open-and-close",
+  "title": "Why Do Pine Cones Open and Close?",
+  "titleKo": "솔방울이 열리고 닫히는 이유",
+  "emoji": "🌰",
+  "color": "#305340",
+  "cefr": "A1",
+  "words": 117,
   "places": []
  },
  {
@@ -2196,6 +2322,20 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "does-a-dog-say-woof-or-meong",
+  "title": "Does a Dog Say Woof or Meong?",
+  "titleKo": "강아지는 우프 할까, 멍멍 할까?",
+  "country": "South Korea",
+  "emoji": "🐶",
+  "color": "#4A3528",
+  "cefr": "A1",
+  "words": 126,
+  "places": [
+   "South Korea",
+   "United Kingdom"
+  ]
+ },
+ {
   "id": "goryeo-celadon",
   "title": "Goryeo Celadon: Pottery the Color of Jade",
   "titleKo": "고려청자: 비취빛을 담은 도자기",
@@ -2644,6 +2784,19 @@ window.BOOKS = [
   "cefr": "A2",
   "words": 160,
   "places": []
+ },
+ {
+  "id": "nine-numbers-one-magic-square",
+  "title": "Nine Numbers, One Magic Square",
+  "titleKo": "아홉 숫자로 만드는 마방진",
+  "country": "China",
+  "emoji": "🔢",
+  "color": "#7A2E2E",
+  "cefr": "A2",
+  "words": 167,
+  "places": [
+   "China"
+  ]
  },
  {
   "id": "number-in-every-circle",
@@ -3125,6 +3278,16 @@ window.BOOKS = [
   "color": "#2a5a8a",
   "cefr": "A2",
   "words": 168,
+  "places": []
+ },
+ {
+  "id": "how-far-is-a-year-of-light",
+  "title": "How Far Is a Year of Light?",
+  "titleKo": "빛이 일 년 동안 가는 거리는?",
+  "emoji": "🌟",
+  "color": "#1C2F5C",
+  "cefr": "A2",
+  "words": 170,
   "places": []
  },
  {
@@ -3886,6 +4049,33 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "theremin-music-in-thin-air",
+  "title": "The Theremin: Music Played in Thin Air",
+  "titleKo": "손대지 않고 연주하는 악기 테레민",
+  "country": "Russia",
+  "emoji": "🎶",
+  "color": "#4C3A73",
+  "cefr": "A2",
+  "words": 165,
+  "places": [
+   "Russia",
+   "United States"
+  ]
+ },
+ {
+  "id": "why-keyboards-start-with-qwerty",
+  "title": "Why Does a Keyboard Start with QWERTY?",
+  "titleKo": "키보드는 왜 QWERTY로 시작할까?",
+  "country": "United States",
+  "emoji": "⌨️",
+  "color": "#3B4A5A",
+  "cefr": "A2",
+  "words": 162,
+  "places": [
+   "United States"
+  ]
+ },
+ {
   "id": "why-shield-kites-have-a-hole",
   "title": "Why Korean Shield Kites Have a Hole",
   "titleKo": "방패연 가운데에 구멍이 있는 까닭",
@@ -4218,6 +4408,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "bridge-made-of-living-roots",
+  "title": "A Bridge Made of Living Roots",
+  "titleKo": "살아 있는 뿌리로 만든 다리",
+  "country": "India",
+  "emoji": "🌉",
+  "color": "#3E5A2A",
+  "cefr": "A2",
+  "words": 156,
+  "places": [
+   "India"
+  ]
+ },
+ {
   "id": "chunhyangga",
   "title": "Chunhyangga: A Pansori Love Story",
   "titleKo": "춘향가: 판소리로 듣는 사랑 이야기",
@@ -4268,6 +4471,19 @@ window.BOOKS = [
   "places": [
    "China",
    "South Korea",
+   "Japan"
+  ]
+ },
+ {
+  "id": "is-emoji-an-english-word",
+  "title": "Is Emoji an English Word?",
+  "titleKo": "이모지는 영어에서 온 말일까?",
+  "country": "Japan",
+  "emoji": "😀",
+  "color": "#7A5A12",
+  "cefr": "A2",
+  "words": 165,
+  "places": [
    "Japan"
   ]
  },
@@ -4557,6 +4773,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "upside-down-question-mark",
+  "title": "Why Is That Question Mark Upside Down?",
+  "titleKo": "물음표가 왜 거꾸로 서 있을까?",
+  "country": "Spain",
+  "emoji": "❓",
+  "color": "#8A3A1E",
+  "cefr": "A2",
+  "words": 151,
+  "places": [
+   "Spain"
+  ]
+ },
+ {
   "id": "what-is-pickleball",
   "title": "What Is Pickleball?",
   "titleKo": "피클볼은 어떤 운동일까?",
@@ -4606,6 +4835,19 @@ window.BOOKS = [
   "words": 164,
   "places": [
    "South Korea"
+  ]
+ },
+ {
+  "id": "how-a-boy-added-1-to-100",
+  "title": "How a Boy Added 1 to 100 in Seconds",
+  "titleKo": "1부터 100까지 순식간에 더한 소년 가우스",
+  "country": "Germany",
+  "emoji": "🧮",
+  "color": "#5A4320",
+  "cefr": "A2",
+  "words": 161,
+  "places": [
+   "Germany"
   ]
  },
  {
@@ -4665,6 +4907,29 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "can-you-name-your-baby-anything",
+  "title": "Can You Name Your Baby Anything in Denmark?",
+  "titleKo": "아기 이름을 법으로 정하는 덴마크",
+  "country": "Denmark",
+  "emoji": "🍼",
+  "color": "#8A2F3C",
+  "cefr": "B1",
+  "words": 266,
+  "places": [
+   "Denmark"
+  ]
+ },
+ {
+  "id": "chessboard-with-two-missing-corners",
+  "title": "The Chessboard with Two Missing Corners",
+  "titleKo": "두 귀퉁이가 사라진 체스판",
+  "emoji": "♟️",
+  "color": "#3A3A3A",
+  "cefr": "B1",
+  "words": 257,
+  "places": []
+ },
+ {
   "id": "cost-of-a-free-trial",
   "title": "The Cost of a Free Trial",
   "titleKo": "무료 체험에 숨어 있는 비용",
@@ -4702,6 +4967,16 @@ window.BOOKS = [
    "France",
    "United States"
   ]
+ },
+ {
+  "id": "how-can-a-bank-pay-you-to-save",
+  "title": "How Can a Bank Pay You to Save?",
+  "titleKo": "은행은 왜 저축한 사람에게 돈을 줄까?",
+  "emoji": "🏦",
+  "color": "#2F5D3A",
+  "cefr": "B1",
+  "words": 272,
+  "places": []
  },
  {
   "id": "movie-or-an-ad",
@@ -4748,6 +5023,19 @@ window.BOOKS = [
   "places": [
    "United Kingdom",
    "South Korea"
+  ]
+ },
+ {
+  "id": "the-k-that-nobody-hears",
+  "title": "The K That Nobody Hears",
+  "titleKo": "아무도 듣지 못하는 K",
+  "country": "United Kingdom",
+  "emoji": "🤫",
+  "color": "#4B3B6B",
+  "cefr": "B1",
+  "words": 223,
+  "places": [
+   "United Kingdom"
   ]
  },
  {
@@ -5173,6 +5461,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "why-is-my-mug-worth-more",
+  "title": "Why Is My Mug Worth More to Me?",
+  "titleKo": "내 컵은 왜 더 비싸게 느껴질까?",
+  "country": "United States",
+  "emoji": "☕",
+  "color": "#5C3D2E",
+  "cefr": "B1",
+  "words": 272,
+  "places": [
+   "United States"
+  ]
+ },
+ {
   "id": "why-is-the-sky-blue",
   "title": "Why Is the Sky Blue?",
   "titleKo": "하늘은 왜 파랄까?",
@@ -5184,6 +5485,16 @@ window.BOOKS = [
   "places": [
    "United Kingdom"
   ]
+ },
+ {
+  "id": "why-we-get-dizzy-after-spinning",
+  "title": "Why Do We Get Dizzy After Spinning?",
+  "titleKo": "빙글빙글 돌고 나면 왜 어지러울까?",
+  "emoji": "💫",
+  "color": "#1E5F5B",
+  "cefr": "B1",
+  "words": 267,
+  "places": []
  },
  {
   "id": "why-we-laugh",
@@ -5736,6 +6047,19 @@ window.BOOKS = [
    "France",
    "China",
    "South Korea"
+  ]
+ },
+ {
+  "id": "how-at-sign-found-email",
+  "title": "How @ Found a Home in Email",
+  "titleKo": "골뱅이 기호는 어떻게 이메일에 들어갔을까?",
+  "country": "United States",
+  "emoji": "📧",
+  "color": "#1F4F7A",
+  "cefr": "B1",
+  "words": 245,
+  "places": [
+   "United States"
   ]
  },
  {
@@ -6448,6 +6772,16 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "when-everyone-leaves-the-lights-on",
+  "title": "When Everyone Leaves the Lights On",
+  "titleKo": "다들 교실 불을 끄지 않는다면?",
+  "emoji": "💡",
+  "color": "#54471C",
+  "cefr": "B1",
+  "words": 243,
+  "places": []
+ },
+ {
   "id": "why-do-we-vote",
   "title": "Why Do We Vote?",
   "titleKo": "우리는 왜 투표할까요?",
@@ -6499,6 +6833,29 @@ window.BOOKS = [
    "United States",
    "Canada"
   ]
+ },
+ {
+  "id": "full-hotel-with-room-for-everyone",
+  "title": "A Full Hotel with Room for Everyone",
+  "titleKo": "빈방이 없는데 손님을 더 받는 호텔",
+  "country": "Germany",
+  "emoji": "🏨",
+  "color": "#4B2E63",
+  "cefr": "B2",
+  "words": 387,
+  "places": [
+   "Germany"
+  ]
+ },
+ {
+  "id": "should-the-internet-ever-forget",
+  "title": "Should the Internet Ever Forget?",
+  "titleKo": "인터넷에서 잊힐 권리와 알 권리",
+  "emoji": "🔍",
+  "color": "#2F4F4F",
+  "cefr": "B2",
+  "words": 364,
+  "places": []
  },
  {
   "id": "snack-getting-smaller",
@@ -6639,6 +6996,16 @@ window.BOOKS = [
    "United Kingdom",
    "France"
   ]
+ },
+ {
+  "id": "minute-that-lasted-61-seconds",
+  "title": "The Minute That Lasted 61 Seconds",
+  "titleKo": "61초 동안 이어진 1분",
+  "emoji": "⏱️",
+  "color": "#1F3A5F",
+  "cefr": "B2",
+  "words": 363,
+  "places": []
  },
  {
   "id": "newtons-laws-of-motion",
@@ -7157,6 +7524,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "why-the-parthenon-has-no-straight-lines",
+  "title": "Why the Parthenon Has Almost No Straight Lines",
+  "titleKo": "직선이 거의 없는 파르테논 신전",
+  "country": "Greece",
+  "emoji": "🏛️",
+  "color": "#5A4B3C",
+  "cefr": "B2",
+  "words": 374,
+  "places": [
+   "Greece"
+  ]
+ },
+ {
   "id": "lunar-new-year-asia",
   "title": "Lunar New Year Across Asia",
   "titleKo": "아시아의 음력 설",
@@ -7652,6 +8032,16 @@ window.BOOKS = [
   "color": "#4f8a3c",
   "cefr": "B2",
   "words": 399,
+  "places": []
+ },
+ {
+  "id": "copy-paste-whose-words",
+  "title": "Copy, Paste, and Whose Words Are They?",
+  "titleKo": "표절은 왜 문제가 될까?",
+  "emoji": "📋",
+  "color": "#3F4C6B",
+  "cefr": "B2",
+  "words": 360,
   "places": []
  },
  {

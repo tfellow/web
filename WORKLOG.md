@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-27 · Claude · **reading2 (v91)** · (선생님 요청) MY Knowledge Passport 새 후보 목록 셋째 묶음 34편, 605→639편: Pre-A1 5, A1 8, A2 8, B1 8, B2 5. Codex 초안 7편, Antigravity 초안 4편, Claude 초안 23편, Antigravity가 퀴즈 340문항을 정답 없이 풀어 확인. 설명서 숫자 갱신(639편). 서버 r2_books 639·r2_quiz_questions 6390 확인 · 이 커밋
 - 2026-12-27 · Claude · **reading2 (v90)** · (선생님 요청) MY Knowledge Passport 새 후보 목록 둘째 묶음 34편, 571→605편: Pre-A1 6, A1 8, A2 8, B1 8, B2 4. Codex 초안 17편, Claude 초안 17편, Antigravity가 퀴즈 340문항을 정답 없이 풀어 확인. 설명서 숫자 갱신(605편). 서버 r2_books 605·r2_quiz_questions 6050 확인 · 이 커밋
 - 2026-12-27 · Claude · **reading2 (v89)** · (선생님 요청) MY Knowledge Passport 새 후보 목록의 나머지 글을 네 묶음으로 추가하는 중. 첫째 묶음 34편, 537→571편: Pre-A1 6, A1 8, A2 8, B1 8, B2 4. 새 나라 18곳(바하마·브루나이·슬로바키아·세네갈·벨리즈·리투아니아·아르메니아·레소토·트리니다드 토바고·키르기스스탄·라트비아·우간다·엘살바도르·보츠와나·아제르바이잔·파라과이·짐바브웨·수리남). Codex 초안 13편, Claude 초안 21편, Antigravity가 퀴즈 340문항을 정답 없이 풀어 확인. 설명서 숫자 갱신(571편, 109개 나라). 서버 r2_books 571·r2_quiz_questions 5710 확인 · 이 커밋
 - 2026-12-27 · Claude · **reading2 (v88)** · (선생님 요청) MY Knowledge Passport에 새 후보 목록의 추천 글 30편 추가, 507→537편: Pre-A1 4, A1 7, A2 10, B1 5, B2 4. 새 나라 바누아투·룩셈부르크(COUNTRIES, CONT_OF). Codex 초안 12편, Claude 초안 18편, Antigravity가 퀴즈 300문항을 정답 없이 풀어 확인. 설명서 숫자 갱신(537편, 91개 나라). 서버 r2_books 537·r2_quiz_questions 5370 확인. 관리표는 저장소 밖 `reading2/Knowledge Passport 관리.xlsx` · 이 커밋
