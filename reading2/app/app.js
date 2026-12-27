@@ -5,7 +5,7 @@
   var SUPABASE_KEY = "sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF"; // 공개 키 (비밀 키는 절대 넣지 않음)
   var GOOGLE_CLIENT_ID = "359186883636-p0v5hfmvii2b91a4d9cccn5099bbsl0c.apps.googleusercontent.com";
   var SCHOOL_LABEL = "우리 학교";
-  var ASSET_V = "87"; // 파일을 고칠 때마다 index.html 과 여기 숫자를 같이 올려요
+  var ASSET_V = "88"; // 파일을 고칠 때마다 index.html 과 여기 숫자를 같이 올려요
   var BASE = window.APP_BASE || ""; // 미리보기용. 실제 사이트에서는 비어 있음
   var LIBS = {
     d3: "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
@@ -284,7 +284,9 @@
     "Morocco": { map: "Morocco", ko: "모로코", iso: "MA", at: [-6.3, 31.9] },
     "Papua New Guinea": { map: "Papua New Guinea", ko: "파푸아뉴기니", iso: "PG", at: [144.3, -6.5] },
     "Estonia": { map: "Estonia", ko: "에스토니아", iso: "EE", at: [25.5, 58.7] },
-    "Kazakhstan": { map: "Kazakhstan", ko: "카자흐스탄", iso: "KZ", at: [67.3, 48.2] }
+    "Kazakhstan": { map: "Kazakhstan", ko: "카자흐스탄", iso: "KZ", at: [67.3, 48.2] },
+    "Vanuatu": { map: "Vanuatu", ko: "바누아투", iso: "VU", at: [167.6, -16.3] },
+    "Luxembourg": { map: "Luxembourg", ko: "룩셈부르크", iso: "LU", at: [6.1, 49.8] }
   };
   // 대륙 배지: 각 대륙에 첫 여권 도장을 찍으면 받아요 (지도 이름 → 대륙)
   var CONTINENTS = [
@@ -307,7 +309,7 @@
     "Thailand": "AS", "Greenland": "NA", "Bangladesh": "AS", "Tanzania": "AF", "Ecuador": "SA", "Slovenia": "EU",
     "Fiji": "OC", "Jordan": "AS", "Cambodia": "AS", "Croatia": "EU", "Jamaica": "NA", "Namibia": "AF",
     "Malaysia": "AS", "Rwanda": "AF", "Oman": "AS", "Morocco": "AF", "Papua New Guinea": "OC", "Estonia": "EU",
-    "Kazakhstan": "AS"
+    "Kazakhstan": "AS", "Vanuatu": "OC", "Luxembourg": "EU"
   };
 
   var sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);

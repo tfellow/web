@@ -357,6 +357,16 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "saturn-and-its-icy-rings",
+  "title": "Saturn and Its Icy Rings",
+  "titleKo": "토성과 얼음 고리",
+  "emoji": "🪐",
+  "color": "#493D69",
+  "cefr": "A0",
+  "words": 81,
+  "places": []
+ },
+ {
   "id": "spoon-in-space",
   "title": "A Spoon in Space",
   "titleKo": "우주에서 쓰는 숟가락",
@@ -479,6 +489,19 @@ window.BOOKS = [
   "places": [
    "Japan",
    "Mexico",
+   "South Korea"
+  ]
+ },
+ {
+  "id": "bungeoppang-fish-shaped-snack",
+  "title": "Bungeoppang: A Warm Fish-Shaped Snack",
+  "titleKo": "겨울에 먹는 물고기 모양 붕어빵",
+  "country": "South Korea",
+  "emoji": "🐟",
+  "color": "#8A4B1F",
+  "cefr": "A0",
+  "words": 88,
+  "places": [
    "South Korea"
   ]
  },
@@ -736,6 +759,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "igloos-warm-houses-of-snow",
+  "title": "Igloos: Warm Houses Made of Snow",
+  "titleKo": "눈으로 짓는 따뜻한 집, 이글루",
+  "country": "Canada",
+  "emoji": "❄️",
+  "color": "#28516A",
+  "cefr": "A0",
+  "words": 86,
+  "places": [
+   "Canada"
+  ]
+ },
+ {
   "id": "kinds-of-paintings",
   "title": "Kinds of Paintings",
   "titleKo": "그림의 종류",
@@ -795,6 +831,19 @@ window.BOOKS = [
   "words": 78,
   "places": [
    "Netherlands"
+  ]
+ },
+ {
+  "id": "underwater-post-office",
+  "title": "An Underwater Post Office",
+  "titleKo": "바닷속에 있는 우체국",
+  "country": "Vanuatu",
+  "emoji": "📮",
+  "color": "#0F5C7A",
+  "cefr": "A0",
+  "words": 91,
+  "places": [
+   "Vanuatu"
   ]
  },
  {
@@ -973,6 +1022,16 @@ window.BOOKS = [
   "places": [
    "Ecuador"
   ]
+ },
+ {
+  "id": "how-heavy-is-your-head",
+  "title": "How Heavy Is Your Head?",
+  "titleKo": "내 머리는 얼마나 무거울까?",
+  "emoji": "🎳",
+  "color": "#3B4F7D",
+  "cefr": "A1",
+  "words": 132,
+  "places": []
  },
  {
   "id": "how-much-can-an-ant-carry",
@@ -1171,6 +1230,16 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "why-cats-say-no-to-candy",
+  "title": "Why Cats Say No to Candy",
+  "titleKo": "고양이가 단맛을 못 느끼는 까닭",
+  "emoji": "🍬",
+  "color": "#5B3F7A",
+  "cefr": "A1",
+  "words": 132,
+  "places": []
+ },
+ {
   "id": "why-do-we-have-seasons",
   "title": "Why Do We Have Seasons?",
   "titleKo": "왜 계절이 있을까요?",
@@ -1235,6 +1304,16 @@ window.BOOKS = [
   "color": "#2E2F4F",
   "cefr": "A1",
   "words": 119,
+  "places": []
+ },
+ {
+  "id": "spaceship-you-can-wear",
+  "title": "A Spaceship You Can Wear",
+  "titleKo": "입을 수 있는 작은 우주선, 우주복",
+  "emoji": "👩‍🚀",
+  "color": "#303E64",
+  "cefr": "A1",
+  "words": 117,
   "places": []
  },
  {
@@ -1539,6 +1618,32 @@ window.BOOKS = [
   "words": 115,
   "places": [
    "Vietnam"
+  ]
+ },
+ {
+  "id": "stretchy-ice-cream",
+  "title": "Stretchy Ice Cream",
+  "titleKo": "쭉쭉 늘어나는 아이스크림",
+  "country": "Turkey",
+  "emoji": "🍨",
+  "color": "#A33B5C",
+  "cefr": "A1",
+  "words": 132,
+  "places": [
+   "Turkey"
+  ]
+ },
+ {
+  "id": "swiss-cheese-holes",
+  "title": "Why Does Swiss Cheese Have Holes?",
+  "titleKo": "스위스 치즈에 구멍이 뚫린 까닭",
+  "country": "Switzerland",
+  "emoji": "🧀",
+  "color": "#704622",
+  "cefr": "A1",
+  "words": 118,
+  "places": [
+   "Switzerland"
   ]
  },
  {
@@ -2071,6 +2176,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "yutnori-four-sticks",
+  "title": "Yutnori: Four Sticks and a Board",
+  "titleKo": "네 개의 막대로 즐기는 윷놀이",
+  "country": "South Korea",
+  "emoji": "🎲",
+  "color": "#7A2E3A",
+  "cefr": "A1",
+  "words": 125,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
   "id": "a-healthy-plate",
   "title": "A Healthy Plate",
   "titleKo": "건강한 한 접시",
@@ -2091,6 +2209,19 @@ window.BOOKS = [
   "words": 117,
   "places": [
    "Bangladesh"
+  ]
+ },
+ {
+  "id": "giant-cone-first-school-day",
+  "title": "A Giant Cone for Your First School Day",
+  "titleKo": "독일 초등학생의 입학 선물 고깔",
+  "country": "Germany",
+  "emoji": "🎒",
+  "color": "#23574F",
+  "cefr": "A1",
+  "words": 123,
+  "places": [
+   "Germany"
   ]
  },
  {
@@ -2175,6 +2306,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "paper-that-keeps-its-shape",
+  "title": "The Paper That Keeps Its Shape",
+  "titleKo": "반으로 잘라도 모양이 같은 종이",
+  "country": "Germany",
+  "emoji": "📄",
+  "color": "#304D74",
+  "cefr": "A2",
+  "words": 161,
+  "places": [
+   "Germany"
+  ]
+ },
+ {
   "id": "sahara-desert",
   "title": "Life in the Sahara",
   "titleKo": "사하라 사막의 삶",
@@ -2198,6 +2342,19 @@ window.BOOKS = [
   "words": 155,
   "places": [
    "United States"
+  ]
+ },
+ {
+  "id": "who-pays-for-the-streetlight",
+  "title": "Who Pays for the Streetlight?",
+  "titleKo": "가로등은 누가 돈을 낼까?",
+  "country": "South Korea",
+  "emoji": "💡",
+  "color": "#4A4A1F",
+  "cefr": "A2",
+  "words": 158,
+  "places": [
+   "South Korea"
   ]
  },
  {
@@ -2343,6 +2500,19 @@ window.BOOKS = [
   "words": 150,
   "places": [
    "Japan"
+  ]
+ },
+ {
+  "id": "garden-under-the-sea",
+  "title": "Planting a Garden Under the Sea",
+  "titleKo": "바닷속에 정원을 심는 사람들",
+  "country": "Australia",
+  "emoji": "🪸",
+  "color": "#0E6B66",
+  "cefr": "A2",
+  "words": 168,
+  "places": [
+   "Australia"
   ]
  },
  {
@@ -2760,6 +2930,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "clay-soldiers-underground",
+  "title": "Eight Thousand Clay Soldiers Underground",
+  "titleKo": "땅속에 숨어 있던 8천 명의 흙 병사",
+  "country": "China",
+  "emoji": "🏺",
+  "color": "#694033",
+  "cefr": "A2",
+  "words": 165,
+  "places": [
+   "China"
+  ]
+ },
+ {
   "id": "croatia-and-the-necktie",
   "title": "How Croatia Gave Us the Necktie",
   "titleKo": "크로아티아가 세상에 넥타이를 선물한 이야기",
@@ -2950,6 +3133,16 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "why-ships-count-knots",
+  "title": "Why Do Ships Count Knots?",
+  "titleKo": "배의 속도는 왜 매듭으로 잴까?",
+  "emoji": "🪢",
+  "color": "#1D4568",
+  "cefr": "A2",
+  "words": 166,
+  "places": []
+ },
+ {
   "id": "boxing-day",
   "title": "Boxing Day",
   "titleKo": "박싱 데이",
@@ -3125,6 +3318,33 @@ window.BOOKS = [
   "places": [
    "China",
    "South Korea"
+  ]
+ },
+ {
+  "id": "named-after-a-viking-king",
+  "title": "Named After a Viking King",
+  "titleKo": "바이킹 왕의 이름을 딴 블루투스",
+  "country": "Denmark",
+  "emoji": "📶",
+  "color": "#1F4E9E",
+  "cefr": "A2",
+  "words": 162,
+  "places": [
+   "Denmark",
+   "Norway"
+  ]
+ },
+ {
+  "id": "qr-code-three-squares",
+  "title": "Why Does a QR Code Have Three Big Squares?",
+  "titleKo": "QR 코드에는 왜 큰 네모가 세 개 있을까?",
+  "country": "Japan",
+  "emoji": "🔳",
+  "color": "#2F2F3A",
+  "cefr": "A2",
+  "words": 167,
+  "places": [
+   "Japan"
   ]
  },
  {
@@ -3438,6 +3658,32 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "arctic-town-with-no-cats",
+  "title": "The Arctic Town with No Cats",
+  "titleKo": "고양이를 키울 수 없는 북극 마을",
+  "country": "Norway",
+  "emoji": "🐈",
+  "color": "#3C5A73",
+  "cefr": "A2",
+  "words": 160,
+  "places": [
+   "Norway"
+  ]
+ },
+ {
+  "id": "before-the-whistle-the-haka",
+  "title": "Before the Whistle: The Haka",
+  "titleKo": "경기 전 추는 뉴질랜드의 하카",
+  "country": "New Zealand",
+  "emoji": "🏉",
+  "color": "#203F3D",
+  "cefr": "A2",
+  "words": 166,
+  "places": [
+   "New Zealand"
+  ]
+ },
+ {
   "id": "chunhyangga",
   "title": "Chunhyangga: A Pansori Love Story",
   "titleKo": "춘향가: 판소리로 듣는 사랑 이야기",
@@ -3519,6 +3765,19 @@ window.BOOKS = [
    "Ireland",
    "Japan",
    "Turkey",
+   "South Korea"
+  ]
+ },
+ {
+  "id": "masks-that-change-their-face",
+  "title": "Wooden Masks That Change Their Face",
+  "titleKo": "고개에 따라 표정이 바뀌는 하회탈",
+  "country": "South Korea",
+  "emoji": "🎭",
+  "color": "#6B3A1E",
+  "cefr": "A2",
+  "words": 163,
+  "places": [
    "South Korea"
   ]
  },
@@ -3843,6 +4102,19 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "country-where-you-ride-for-free",
+  "title": "The Country Where You Ride for Free",
+  "titleKo": "버스도 기차도 공짜로 타는 나라",
+  "country": "Luxembourg",
+  "emoji": "🚋",
+  "color": "#1C5C8C",
+  "cefr": "B1",
+  "words": 251,
+  "places": [
+   "Luxembourg"
+  ]
+ },
+ {
   "id": "driving-on-the-left",
   "title": "Why Do Some Countries Drive on the Left?",
   "titleKo": "왜 어떤 나라는 왼쪽으로 달릴까?",
@@ -3877,6 +4149,33 @@ window.BOOKS = [
   "cefr": "B1",
   "words": 242,
   "places": []
+ },
+ {
+  "id": "should-you-switch-doors",
+  "title": "Should You Switch Doors?",
+  "titleKo": "선택한 문을 바꾸는 게 좋을까?",
+  "country": "United States",
+  "emoji": "🚪",
+  "color": "#493B69",
+  "cefr": "B1",
+  "words": 254,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "stand-still-or-walk-escalator",
+  "title": "Stand Still or Walk? The Escalator Question",
+  "titleKo": "에스컬레이터, 서서 갈까 걸어갈까?",
+  "country": "United Kingdom",
+  "emoji": "🚇",
+  "color": "#7A3E12",
+  "cefr": "B1",
+  "words": 242,
+  "places": [
+   "United Kingdom",
+   "South Korea"
+  ]
  },
  {
   "id": "the-loch-ness-monster",
@@ -4123,6 +4422,19 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "mystery-of-the-sliding-stones",
+  "title": "The Mystery of the Sliding Stones",
+  "titleKo": "사막 위를 저절로 움직이는 돌의 비밀",
+  "country": "United States",
+  "emoji": "🪨",
+  "color": "#62432F",
+  "cefr": "B1",
+  "words": 252,
+  "places": [
+   "United States"
+  ]
+ },
+ {
   "id": "our-internal-clock",
   "title": "Our Internal Clock",
   "titleKo": "우리 몸속의 시계",
@@ -4304,6 +4616,16 @@ window.BOOKS = [
    "United States",
    "Russia"
   ]
+ },
+ {
+  "id": "why-pluto-lost-its-planet-badge",
+  "title": "Why Pluto Lost Its Planet Badge",
+  "titleKo": "명왕성이 행성 지위를 잃은 이유",
+  "emoji": "🌑",
+  "color": "#483966",
+  "cefr": "B1",
+  "words": 251,
+  "places": []
  },
  {
   "id": "art-contests-at-the-olympics",
@@ -5704,6 +6026,19 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "spacecraft-changed-an-asteroid",
+  "title": "How a Spacecraft Changed an Asteroid’s Orbit",
+  "titleKo": "탐사선이 소행성의 궤도를 바꾼 방법",
+  "country": "United States",
+  "emoji": "☄️",
+  "color": "#19465B",
+  "cefr": "B2",
+  "words": 377,
+  "places": [
+   "United States"
+  ]
+ },
+ {
   "id": "spacecraft-lost-by-a-unit-mistake",
   "title": "The Spacecraft Lost to a Unit Mistake",
   "titleKo": "단위 실수로 잃어버린 우주선",
@@ -5770,6 +6105,32 @@ window.BOOKS = [
    "United Kingdom",
    "New Zealand",
    "United States",
+   "South Korea"
+  ]
+ },
+ {
+  "id": "how-gravity-brought-rivers-into-rome",
+  "title": "How Gravity Brought Rivers into Rome",
+  "titleKo": "중력만으로 로마에 물을 끌어온 수도교",
+  "country": "Italy",
+  "emoji": "🏛️",
+  "color": "#8A5A2B",
+  "cefr": "B2",
+  "words": 387,
+  "places": [
+   "Italy"
+  ]
+ },
+ {
+  "id": "library-that-breathes-haeinsa",
+  "title": "A Library That Breathes: Haeinsa’s Wooden Blocks",
+  "titleKo": "숨 쉬는 나무 도서관, 해인사 장경판전",
+  "country": "South Korea",
+  "emoji": "🏯",
+  "color": "#4B3621",
+  "cefr": "B2",
+  "words": 357,
+  "places": [
    "South Korea"
   ]
  },
@@ -6120,6 +6481,19 @@ window.BOOKS = [
   "words": 362,
   "places": [
    "Estonia"
+  ]
+ },
+ {
+  "id": "frozen-vault-saving-crops",
+  "title": "The Frozen Vault Saving the World’s Crops",
+  "titleKo": "인류의 씨앗을 지키는 북극의 금고",
+  "country": "Norway",
+  "emoji": "🌾",
+  "color": "#27506B",
+  "cefr": "B2",
+  "words": 376,
+  "places": [
+   "Norway"
   ]
  },
  {
