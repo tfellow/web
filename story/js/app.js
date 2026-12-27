@@ -1,12 +1,14 @@
-import * as api from './api.js?v=4'
-import {Voice, shutter, knock, sol} from './voice.js?v=4'
-import {STORIES, strip} from './stories.js?v=4'
+import * as api from './api.js?v=5'
+import {Voice, shutter, knock, sol} from './voice.js?v=5'
+import {STORIES, strip} from './stories.js?v=5'
+import {ready as cloudReady} from './drive.js?v=5'
 
 export const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)]
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c])
 export const LV = {a: ['쉬운 영어', 'A2'], b: ['풍부한 영어', 'B1']}
 const main = $('#main'), stage = $('#stage'), bar = $('#rbar')
 let ID, S, D, save, run, voice = new Voice(), alive = 0, busy      // ID·S 지금 이야기, D 그 이야기의 장면, save 그 이야기에서 읽던 자리
+voice.fail = () => toast('소리를 가져오지 못했어요. 글로 계속 읽을 수 있어요.')
 const saves = {}, texts = {}, img = n => S.url(n), total = () => Object.keys(S.ends).length
 
 /* ---------- 이야기 규칙 ---------- */
@@ -206,7 +208,7 @@ addEventListener('keydown', e => {
 function stopVoice(quiet) { voice.stop(); $$('.l.now').forEach(x => x.classList.remove('now')); const b = $('[data-b=play]'); if (b) { b.textContent = '▶ 듣기'; b.setAttribute('aria-pressed', false) } }
 async function startVoice() {
   const L = shown(), au = scene().au, my = alive
-  if (!au) return toast('이 장면은 아직 소리가 없어요.')
+  if (!au || au.g && !cloudReady()) return toast('이 장면은 아직 소리가 없어요.')
   const b = $('[data-b=play]'); b.textContent = '■ 멈춤'; b.setAttribute('aria-pressed', true)
   // 화면에 보이는 첫 줄부터 (끝까지 나온 장면은 처음부터)
   let i = run.n < L.length ? Math.max(0, run.n - 1) : 0
@@ -290,7 +292,7 @@ async function route() {
     if (STORIES[h]) { await open(h); return home() }
     const now = STORIES[api.pref.get('story', '')] ? api.pref.get('story', '') : Object.keys(STORIES)[0]
     if (h === 'read' && u) { await open(now); if (!save.run) return location.hash = '#/' + ID; run = save.run; return run.done ? endPage(false) : read() }
-    if (h === 'teacher' && u?.isAdmin) { await open(now); alive++; voice.stop(); document.body.className = 'teach'; stage.innerHTML = bar.innerHTML = ''; const m = await import('./teacher.js?v=4'); return await m.teacher(main) }
+    if (h === 'teacher' && u?.isAdmin) { await open(now); alive++; voice.stop(); document.body.className = 'teach'; stage.innerHTML = bar.innerHTML = ''; const m = await import('./teacher.js?v=5'); return await m.teacher(main) }
     shelf()
   } catch (e) { fail(e) }
 }

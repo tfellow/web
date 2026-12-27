@@ -2,7 +2,7 @@
 const V = '?v=1'
 export const strip = (cells, note = '') => `<figure class="strip">${cells.join('')}<figcaption>${note}</figcaption></figure>`
 const pics = dir => { const url = n => `img/${dir}${n}.webp${V}`; return {url, crop: (n, i) => `<i class="f q${i}" style="background-image:url(${url(n)})"></i>`, one: n => `<i class="f" style="background-image:url(${url(n)})"></i>`} }
-const A = pics(''), B = pics('thief/'), C = pics('jo/'), D = pics('necklace/'), E = pics('mermaid/'), F = pics('anne/'), G = pics('phantom/'), H = pics('pride/')
+const A = pics(''), B = pics('thief/'), C = pics('jo/'), D = pics('necklace/'), E = pics('mermaid/'), F = pics('anne/'), G = pics('phantom/'), H = pics('pride/'), I = pics('daddy/'), J = pics('garden/'), K = pics('eyre/')
 
 /* 악보와 쪽지 (둘째 줄 음표 = 솔) */
 const LINES = [0, 1, 2, 3, 4].map(i => `<path d="M4 ${18 + i * 10}H296"/>`).join('')
@@ -28,6 +28,10 @@ const LACE = `<svg class="scrap" viewBox="0 0 360 150" role="img" aria-label="br
 /* 크리스틴의 분장실 서랍: 금반지, 붉은 깃털 */
 const RING = '<svg class="scrap" viewBox="0 0 360 150" role="img" aria-label="plain gold ring"><defs><linearGradient id="gold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#d9ab45"/><stop offset="1" stop-color="#8a5f16"/></linearGradient></defs><ellipse cx="180" cy="126" rx="74" ry="9" fill="#231619" opacity=".18"/><ellipse cx="180" cy="74" rx="62" ry="46" fill="none" stroke="url(#gold)" stroke-width="15"/><path fill="none" stroke="#fffbe6" stroke-width="3" stroke-linecap="round" d="M128 56c8-14 24-24 42-27"/></svg>'
 const FEATHER = '<svg viewBox="0 -26 276 170" width="250" role="img" aria-label="붉은 깃털" style="display:block;margin:0 auto"><g fill="none" stroke-linecap="round"><g stroke-width="6.5"><path stroke="#a3141f" d="M71 115Q76 121 86 121M76 113Q84 121 97 121M82 111Q90 120 105 120M88 109Q97 118 112 118M93 107Q103 116 120 116M99 105Q108 113 123 112M104 102Q116 113 134 112M110 100Q122 111 141 109M115 98Q128 108 148 107M120 95Q133 106 154 104M125 93Q137 102 155 100M131 90Q145 101 167 98M136 87Q150 99 173 95M140 85Q155 96 178 92M145 82Q161 93 184 89M150 79Q163 89 182 85M155 77Q171 87 194 83M159 74Q175 84 199 79M164 71Q180 81 203 76M168 68Q185 78 208 73M173 65Q186 73 205 68M177 62Q193 72 216 66M181 59Q198 68 220 62M185 56Q201 65 223 58M190 53Q205 62 226 55M194 50Q207 57 224 51M197 47Q213 55 232 48M201 44Q216 51 235 44M205 41Q219 48 237 41M209 38Q222 44 240 37M212 34Q223 39 237 34M216 31Q228 37 244 31M219 28Q231 33 245 27M223 25Q233 30 246 24M226 22Q236 26 247 21"/><path stroke="#c2202c" d="M71 115Q72 105 82 97M76 113Q78 100 91 89M82 111Q83 96 98 85M88 109Q89 93 104 80M93 107Q94 90 110 75M99 105Q100 89 114 76M104 102Q105 83 122 67M110 100Q110 80 128 62M115 98Q115 77 134 58M120 95Q120 73 139 54M125 93Q125 74 141 57M131 90Q129 67 149 46M136 87Q134 64 154 43M140 85Q139 61 158 39M145 82Q143 58 163 35M150 79Q148 59 164 40M155 77Q152 52 171 28M159 74Q156 49 175 25M164 71Q160 46 179 22M168 68Q165 44 183 19M173 65Q169 45 184 25M177 62Q173 38 190 14M181 59Q177 36 193 11M185 56Q181 33 197 9M190 53Q185 31 200 7M194 50Q189 32 202 12M197 47Q192 26 206 3M201 44Q196 23 209 1M205 41Q200 21 212 -0M209 38Q203 19 215 -2M212 34Q208 20 217 3M216 31Q211 15 221 -4M219 28Q214 13 224 -4M223 25Q218 11 226 -5M226 22Q222 9 229 -5"/></g><g stroke="#e8606a" stroke-width="1" opacity=".7"><path d="M71 115Q72 105 82 97M82 111Q83 96 98 85M93 107Q94 90 110 75M104 102Q105 83 122 67M115 98Q115 77 134 58M125 93Q125 74 141 57M136 87Q134 64 154 43M145 82Q143 58 163 35M155 77Q152 52 171 28M164 71Q160 46 179 22M173 65Q169 45 184 25M181 59Q177 36 193 11M190 53Q185 31 200 7M197 47Q192 26 206 3M205 41Q200 21 212 -0M212 34Q208 20 217 3M219 28Q214 13 224 -4M226 22Q222 9 229 -5"/><path d="M71 115Q76 121 86 121M88 109Q97 118 112 118M104 102Q116 113 134 112M120 95Q133 106 154 104M136 87Q150 99 173 95M150 79Q163 89 182 85M164 71Q180 81 203 76M177 62Q193 72 216 66M190 53Q205 62 226 55M201 44Q216 51 235 44M212 34Q223 39 237 34M223 25Q233 30 246 24"/></g><path stroke="#5f0a12" stroke-width="2.4" d="M18 128C110 112 180 66 226 22"/></g></svg>'
+
+/* 메리의 녹슨 열쇠, 제인의 찢어진 면사포 */
+const KEY = '<svg class="scrap" viewBox="0 0 360 150" role="img" aria-label="old rusty key"><defs><linearGradient id="rust" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#b98a55"/><stop offset=".5" stop-color="#7d5230"/><stop offset="1" stop-color="#4a2d1b"/></linearGradient></defs><ellipse cx="184" cy="130" rx="126" ry="8" fill="#22301f" opacity=".16"/><g fill="none" stroke="url(#rust)" stroke-width="13"><circle cx="88" cy="74" r="31"/><path d="M119 74.01H292" stroke-linecap="round"/></g><path fill="url(#rust)" d="M250 78h14v34h-14zm26 0h16v26h-6v10h-10zM124 62h9v24h-9zm14 3h6v18h-6z"/><path fill="none" stroke="#e0bd8d" stroke-width="2.5" stroke-linecap="round" d="M66 58c6-10 18-14 30-10M150 70h84"/></svg>'
+const VEIL = '<svg class="scrap" viewBox="0 0 360 170" role="img" aria-label="half of a torn white veil"><path fill="#fdfcfa" stroke="#cfc8d2" stroke-width="2" d="M44 26C104 8 178 18 226 30l-9 19 17 12-20 15 15 18-23 13 11 20-19 17c-52-10-104 2-150-14-18-32-18-74-4-104z"/><g fill="none" stroke="#d9d3dc" stroke-width="2"><path d="M70 30c-8 34-8 66 2 96M106 24c-6 36-6 72 2 110M144 24c-4 36-4 72 0 110M182 28c-4 30-4 66-6 104"/></g><g fill="#e9e4ec">'+[[58,120],[84,130],[112,137],[140,138],[168,138],[60,44],[90,37],[124,33],[158,34],[192,38]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join('')+'</g><g stroke="#cfc8d2" stroke-width="1.6" stroke-linecap="round"><path d="M226 30l14 3M234 61l18 2M229 94l16 5M217 127l17 9M214 76l14 0"/></g></svg>'
 
 /* 시간 줄은 뒤로 가지 않아요: 지나온 장면 가운데 가장 늦은 때 */
 const ahead = f => (w, end, seen = []) => Math.max(f(w), ...seen.map(f))
@@ -226,5 +230,66 @@ export const STORIES = {
       ['Mr. Collins and Mr. Darcy both ask Elizabeth to marry them. Who listens to her answer?', '콜린스 씨와 다시 씨가 모두 청혼해요. 엘리자베스의 대답을 귀 기울여 듣는 사람은 누구인가요?'],
       ['When did you change your mind about a person? What did you see or hear?', '어떤 사람에 대한 생각이 바뀐 적이 있나요? 무엇을 보거나 듣고 바뀌었나요? (말하고 싶은 것만 말해요.)'],
       ['"I was wrong" is a short sentence. Why is it so difficult? Compare your ending with Austen\'s ending.', '"내가 틀렸다"는 짧은 말인데 왜 이렇게 어려울까요? 내가 찾은 결말과 오스틴의 결말을 견주어 보세요.']]
+  },
+  daddy: {
+    id: 'daddy', no: 9, t: 'You Never Answer', k: '키다리 아저씨, 답장은 오지 않는다', url: I.url, one: I.one, sky: 'snow',
+    book: {t: '『키다리 아저씨』', en: 'Daddy-Long-Legs', by: '진 웹스터', y: '1912년', end: 'true'},
+    lead: '달마다 편지를 보내요. 답장은 오지 않아요.<br>그 사람은 정말 읽고 있을까요?', tag: '『키다리 아저씨』의 주디가 되어 답장 없는 편지 쓰기',
+    ends: {true: "Didn't You Guess?", guess: 'Twelve Letters', paid: 'Paid in Full', yellow: 'No More Blue Wednesdays', polite: "I'm Very Well, Thank You", stamp: 'The Last Stamp'},
+    who: {J: ['Judy', 0], V: ['Jervis', 1], S: ['Sallie', 2], U: ['Julia', 3], L: ['Mrs. Lippett', 4], M: ['Mrs. Semple', 5], K: ['The secretary']}, faces: 6,
+    steps: ['The Shadow', 'College', 'The Farm', 'Mr. Smith', 'After'],
+    at: (w, end, seen = []) => end ? 4 : ahead(w => /^October|^September · Lock|last day of college/.test(w) ? 4 : /one year later|by the lake|third year|basement|^August/.test(w) ? 3 : /^July/.test(w) ? 2 : /^(The first Wed|The same evening)/.test(w) ? 0 : 1)(w, end, seen),
+    ask: '내가 주디라면 어떻게 할까요?', wall: '주디의 편지함', wallP: '결말을 하나 찾을 때마다 빈칸이 채워져요. 그중 하나는 작가 웹스터가 쓴 결말이에요.',
+    note: ['키다리 아저씨에게, 또는 주디에게 하고 싶은 말을 영어로 한두 문장 써 보세요. 선생님만 볼 수 있어요.', 'Dear Daddy-Long-Legs, ...'],
+    items: {
+      card: ['The card with the roses', '장미와 함께 온 카드', () => '<div class="sheetm slip back"><p>I hope that you will soon be well.</p></div>', 'A funny handwriting. It leans back, like a man in a comfortable chair.'],
+      program: ['The graduation program', '졸업식 순서지', () => '<div class="plate news"><p><b>GRADUATION DAY</b></p><p>Wednesday, ten o\'clock</p></div><div class="sheetm slip back"><p>Jervis Pendleton</p><p>New York</p></div>', 'He wrote his address on the back.']
+    },
+    talk: [
+      ['Judy has to write letters, but nobody has to answer. Is that fair? What would you change in the rules?', '주디는 편지를 써야 하지만 아무도 답장할 의무는 없어요. 공평한가요? 규칙을 어떻게 바꾸고 싶나요?'],
+      ['Find three signs that show who Daddy-Long-Legs is. When did you guess?', '키다리 아저씨가 누구인지 알려 주는 단서를 세 가지 찾아보세요. 여러분은 언제 알아차렸나요?'],
+      ['He knows everything about Judy, and she knows nothing about him. How does that change what he says and does?', '그는 주디를 다 알고, 주디는 그를 전혀 몰라요. 그 사실이 그의 말과 행동을 어떻게 바꾸나요?'],
+      ['Is it always good to accept help? When does help become a string?', '도움은 늘 받는 것이 좋을까요? 도움이 사람을 묶는 끈이 되는 때는 언제일까요?'],
+      ['Compare your ending with the ending in the novel. In which one is Judy the most free?', '내가 찾은 결말과 원작의 결말을 견주어 보세요. 주디가 가장 자유로운 결말은 어느 것인가요?']]
+  },
+  garden: {
+    id: 'garden', no: 10, t: 'The Key in the Ground', k: '비밀의 화원, 땅속에서 찾은 열쇠', url: J.url, one: J.one, sky: 'seed',
+    book: {t: '『비밀의 화원』', en: 'The Secret Garden', by: '프랜시스 호지슨 버넷', y: '1911년', end: 'father'},
+    lead: '방이 백 개인 집, 문이 없는 정원.<br>밤마다 누군가 울어요.', tag: '『비밀의 화원』의 메리가 되어 잠긴 문 열기',
+    ends: {father: 'In the Garden', earth: 'A Bit of Earth', gate: 'A Hundred Keys', lock: 'Both Sides of the Wall', one: 'One Perfect Corner', wind: "It Wasn't the Wind"},
+    who: {M: ['Mary', 0], C: ['Colin', 1], D: ['Dickon', 2], A: ['Martha', 3], K: ['Mrs. Medlock', 4], B: ['Ben', 5], F: ['My uncle', 6]}, faces: 7,
+    steps: ['The House', 'The Key', 'The Crying', 'The Garden', 'Later'],
+    at: (w, end, seen = []) => end ? 4 : ahead(w => /^September/.test(w) ? 4 : /^(May|Summer|The same afternoon)/.test(w) ? 3 : /^(That same night|Two weeks)/.test(w) ? 2 : /^(March|April|The same morning)/.test(w) ? 1 : 0)(w, end, seen),
+    ask: '내가 메리라면 어떻게 할까요?', wall: '메리의 온실', wallP: '결말을 하나 찾을 때마다 빈칸이 채워져요. 그중 하나는 작가 버넷이 쓴 결말이에요.',
+    note: ['메리에게, 또는 콜린이나 디콘에게 하고 싶은 말을 영어로 한두 문장 써 보세요. 선생님만 볼 수 있어요.', 'Dear Mary, ...'],
+    items: {
+      key: ['An old key', '낡은 열쇠', () => KEY, 'It had been in the ground for a long time.']
+    },
+    talk: [
+      ['Everybody in the house says, "It\'s the wind." Why do they say it? Who do they want to protect?', '집안사람들은 모두 "바람 소리"라고 해요. 왜 그렇게 말할까요? 누구를 지키려는 걸까요?'],
+      ['Mary, Colin and the garden are the same in some ways. What do they have in common?', '메리와 콜린과 정원은 닮은 데가 있어요. 무엇이 닮았나요?'],
+      ['Mary is angry with Colin when he screams, and it helps him. Is anger sometimes kind?', '메리는 비명을 지르는 콜린에게 화를 내고, 그것이 콜린을 도와요. 화가 친절이 될 때도 있을까요?'],
+      ['Who should know about the garden? Who should have the key?', '정원을 알아야 할 사람은 누구인가요? 열쇠는 누가 가져야 할까요?'],
+      ['Compare your ending with the ending in the novel. Where is Mary at the end, and is she happy there?', '내가 찾은 결말과 원작의 결말을 견주어 보세요. 마지막에 메리는 어디에 있나요? 거기서 행복한가요?']]
+  },
+  eyre: {
+    id: 'eyre', no: 11, t: 'I Am No Bird', k: '제인 에어, 나는 새가 아니에요', url: K.url, one: K.one, sky: 'ember',
+    book: {t: '『제인 에어』', en: 'Jane Eyre', by: '샬럿 브론테', y: '1847년', end: 'reader'},
+    lead: '3층 문 뒤에서 누가 웃고 있어요.<br>아무도 이름을 말해 주지 않아요.', tag: '『제인 에어』가 되어 하고 싶은 말을 하기',
+    ends: {reader: 'Reader, I Married Him', bertha: 'Her Name Was Bertha', villa: 'The White House by the Sea', school: 'A Front Door of My Own', india: 'Good Is Not the Same as Kind', adele: 'A Present in the Box'},
+    who: {E: ['Jane', 0], R: ['Mr. Rochester', 1], T: ['The woman upstairs', 2], G: ['Grace Poole', 3], Q: ['Adele', 4], S: ['St. John', 5], V: ['Diana', 6], U: ['My aunt'], H: ['Helen'], F: ['Mrs. Fairfax'], L: ['A lawyer'], I: ['The innkeeper']}, faces: 7,
+    steps: ['The Red Room', 'Thornfield', 'The Veil', 'The Moor', 'After'],
+    at: (w, end, seen = []) => end ? 4 : ahead(w => /^Two days later/.test(w) ? 4 : /^(Three days|Autumn|May|That night · The dark)/.test(w) ? 3 : /^(July|Before sunrise|The next morning|That night · Thornfield)/.test(w) ? 2 : /^(October|January|March|Midsummer)/.test(w) ? 1 : 0)(w, end, seen),
+    ask: '내가 제인이라면 어떻게 할까요?', wall: '제인의 창가', wallP: '결말을 하나 찾을 때마다 빈칸이 채워져요. 그중 하나는 작가 브론테가 쓴 결말이에요.',
+    note: ['제인에게, 또는 버사나 로체스터에게 하고 싶은 말을 영어로 한두 문장 써 보세요. 선생님만 볼 수 있어요.', 'Dear Jane, ...'],
+    items: {
+      veil: ['Half of a veil', '찢어진 면사포 반쪽', () => VEIL, "Dreams don't tear things."]
+    },
+    talk: [
+      ['Find all the locked doors in this story. Who is behind each one? Who has the key?', '이 이야기에서 잠긴 문을 모두 찾아보세요. 문마다 뒤에 누가 있고, 열쇠는 누가 가지고 있나요?'],
+      ['"I am no bird, and no net can hold me." What are the nets in Jane\'s life?', '"나는 새가 아니에요. 어떤 그물도 나를 가두지 못해요." 제인의 삶에서 그물은 무엇인가요?'],
+      ['Everybody talks about the woman upstairs. Nobody talks to her. When does that happen in real life?', '모두 위층 여자에 대해 말하지만, 그 사람에게 말을 거는 사람은 없어요. 실제로는 언제 이런 일이 일어날까요?'],
+      ['Jane loves Mr. Rochester, and she leaves. Is she right?', '제인은 로체스터를 사랑하면서도 떠나요. 옳은 선택일까요?'],
+      ['Compare your ending with the ending in the novel. In which one does Jane care for herself the most?', '내가 찾은 결말과 원작의 결말을 견주어 보세요. 제인이 자기 자신을 가장 아끼는 결말은 어느 것인가요?']]
   }
 }

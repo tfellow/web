@@ -1,9 +1,18 @@
 /* 소리: 장면마다 mp3 하나, 줄마다 [시작, 끝] 초. 사진기 소리는 브라우저가 만들어요 */
+import {sound} from './drive.js?v=5'
 export class Voice {
   a = new Audio(); on = false; token = 0
   open(id, s, au, lv) {
-    this.stop(); this.on = true; const src = `audio/${id}/${lv}/${s}.mp3?v=${au.v}`
+    this.stop(); this.on = true
+    if (au.g) return this.cloud(au.g[lv === 'a' ? 0 : 1])
+    this.id = null; const src = `audio/${id}/${lv}/${s}.mp3?v=${au.v}`
     if (!this.a.src.endsWith(src)) this.a.src = src
+  }
+  /** 드라이브에 있는 소리: 먼저 받아서 틀어요. 못 받으면 fail() */
+  async cloud(id) {
+    if (this.id === id) return
+    const a = this.a, my = this.token; this.id = null; a.removeAttribute('src'); a.load()
+    try { const u = await sound(id); if (my === this.token) { a.src = u; this.id = id } } catch (e) { console.warn(e); if (my === this.token) { this.end?.(false); this.fail?.() } }
   }
   stop() { this.token++; this.on = false; this.a.pause(); this.end?.(false); this.end = null }
   /** 한 조각을 틀고, 끝까지 나오면 true */
