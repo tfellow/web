@@ -21,6 +21,7 @@
 ## 기록 (최신이 위)
 
 - 2026-12-27 · Claude · **teacher: 학년도 구별, 기타 반** (hub.js v64, record.js·record-data.js v2), README · (선생님 요청) 학번 앞 네 자리(학년도)가 지금 명단과 다른 옛 계정은 명단과 표에서 빠져요(기록은 그대로). 지금 학년도 = 명단에 가장 많은 학년도라서 명단을 새 학년으로 바꾸면 저절로 바뀌어요. 규칙에 맞지 않는 학교 계정은 **기타** 반에 모이고, 전체 수·비율·보상·학생 페이지에는 넣지 않아요 · (이 커밋)
+- 2026-12-27 · Claude · **AGENTS.md 16번 (새 항목 "화면 테마 준비")** · (선생님 요청) 새 공부 앱은 처음부터 공용 테마 7종을 입힐 수 있게 만들기: 색 변수 이름, 연결 방법, 공개 전 확인, 테마를 넣지 않는 앱. ★Antigravity★·★ChatGPT★ 폴더의 규칙 사본도 저장소와 같게 맞춤 · 이 커밋
 - 2026-12-27 · Claude(+Codex 화면) · **teacher: 근거 모음 새 화면** `#/record` (record.js·record.css 화면과 A4 인쇄, record-data.js 자료, hub.js v63, hub.css v7), README · (선생님 요청) 학생 한 명이 한 학년 동안 한 일, 읽은 책 `제목(저자)`, 쓴 글과 작품을 사실만 모아 인쇄(한 명·반 전체)하고 엑셀(CSV)로 받기. 문장은 만들지 않아요. 새로 저장하는 자료 없음, SQL 없음. **새 앱을 넣으면 record-data.js의 `ROWS`에 한 줄**, 학생이 글을 쓰는 앱이면 `loadExtras`에도 넣어요. 안내 상자의 쪽수는 2026학년도 기재요령 기준이라 해마다 확인해요 · (이 커밋)
 - 2026-12-27 · Claude · **assets/themes/mv-theme.css (v3, 테마 앱 10개의 버전 숫자), wordarcade (themes.css v2)** · (선생님 요청) 미드나이트 테마에서 구글 로그인 단추 둘레에 보이던 하얀 네모를 없앴어요. 두 여권 앱(app/designs/midnight/theme.css)에도 같은 흠이 있어요. 버전을 올리면 기기에 저장된 책을 다시 받아야 해서 다음 책 추가 때 같이 고쳐요. 참고: 테마를 고르지 않은 사람에게는 교사 기본 테마(지금 glass)가 보여요. SQL 변경 없음 · 이 커밋
 - 2026-12-27 · Claude · **6번 MY Second Try 등록**: myeverse(학생·교사 카드, assets/retry.jpg), assets/my-apps.js(불러오는 모든 페이지 v36), qr(apps.js v4), teacher(hub.js v62 `retry`: 표 rt_days, 다시 푼 날 1일 = 기록 1개), me(me.js v10), privacy, TEAM.md · (선생님 요청) 첫 화면과 메뉴에 넣음. **학생에게는 아직 닫혀 있음(rt_settings.open=false)**: 선생님이 교사 화면 설정에서 엶

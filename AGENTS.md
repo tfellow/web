@@ -35,6 +35,12 @@ ChatGPT·Codex, Antigravity·Gemini, Claude 등 이 저장소에서 작업하는
 13. **자료 수**: 첫 페이지 카드에 글·단어·문제 수가 나와요. 셀 자료가 있는 앱이면 `myeverse/tools/count-content.mjs`(파일) 또는 `myeverse/supabase_content_counts.sql`(DB)에 세는 코드를, `myeverse/stats.js`의 `LABELS`에 표시 이름을 넣어요. `myeverse/stats.json`은 매일 자동으로 갱신되니 손으로 고치지 않아요. 카드 설명에는 바뀔 수 있는 자료 수를 쓰지 않아요.
 14. **데이터베이스**: SQL 파일은 앱 폴더에 두고 RLS를 켜요. 학생은 자기 기록만, 관리자는 전체를 읽을 수 있게 해요. SQL은 선생님이 Supabase에서 직접 실행하니, 실행이 필요하면 분명하게 알려 줘요.
 15. **화면이 먼저 뜨게**: `<script src>`에는 모두 `defer`를 붙이고(순서는 그대로 지켜져요), 바로 실행할 짧은 코드는 `<script type="module">`로 써요. 글꼴 CSS(Pretendard·Google Fonts)는 `media="print" onload="this.media='all'"`을 붙여 화면을 막지 않게 해요. `defer`가 없으면 느린 인터넷에서 다 받을 때까지 빈 화면이 나와요.
+16. **화면 테마 준비**: 공부 앱은 처음부터 공용 테마 7종(기본·글라스·벤토 미니멀·팝 스티커·말랑 클레이·여행 다이어리·미드나이트)을 입힐 수 있게 만들어요. 기본 모습은 앱마다 자유롭게 디자인해요. 본보기는 `sentence/`(`index.html`, `style.css`)예요.
+   - **색**: `sentence/style.css`의 `:root`와 같은 변수 이름(`--bg`, `--card`, `--paper`, `--ink`, `--muted`, `--line`, `--navy`, `--gold`, `--ok`, `--warn` 등)으로 정하고, 아래 규칙에는 색을 직접 쓰지 않아요. 진한 단추 위의 글자는 `var(--on-navy, #fff)`, 입력 칸 배경은 `var(--field, #fff)`처럼 테마 색을 먼저 보게 써요. 카드·단추·머리 상자의 클래스 이름도 `.card`, `.btn`, `.hero`로 맞춰요.
+   - **연결**: `<head>`에서 앱 `style.css` 다음에 `../assets/themes/mv-theme.css`와 테마를 바로 적용하는 짧은 코드(이 코드만은 일반 `<script>`), 누르는 단추에 `data-mvtheme`, 끝에 `../assets/themes/mv-theme.js`(`defer`)를 넣어요. `?v=` 숫자는 `sentence/index.html`과 같게 하고, `guide.html`에도 넣어요. 공개할 때 `myeverse/index.html`의 `data-mvt-hub` 목록에 앱 이름을 더해요.
+   - **확인**: 공개하기 전에 7가지를 모두 휴대폰 너비와 태블릿 너비에서 봐요. 미드나이트에서 글자와 입력 칸이 잘 보이는지 꼭 확인해요. 테마를 고르지 않은 학생은 선생님이 정한 기본 테마로 보니, 기본 모습만 보고 끝내지 않아요.
+   - **테마를 넣지 않는 앱**: 화면 자체가 세계관인 앱(예: MY Word Quest, MY Reading Metro, MY History Museum, MY Planet)과 시험·레벨 테스트·투표·급식처럼 단순하고 또렷해야 하는 앱이에요. 선생님이 "테마 적용"이나 "자유 디자인"이라고 말씀하시면 그대로 따르고, 말씀이 없으면 이 기준으로 정한 뒤 알려 드려요.
+   - 공용 테마 파일(`assets/themes/`)은 Claude 담당이에요. 바꿔야 하면 `WORKLOG.md`의 "요청"에 적어요.
 
 ## 저장소 작업
 
