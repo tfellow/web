@@ -463,6 +463,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "giant-snow-art-in-sapporo",
+  "title": "Giant Snow Art in Sapporo",
+  "titleKo": "삿포로의 거대한 눈 조각 축제",
+  "country": "Japan",
+  "emoji": "⛄",
+  "color": "#2F5D8A",
+  "cefr": "A0",
+  "words": 85,
+  "places": [
+   "Japan"
+  ]
+ },
+ {
   "id": "green-st-patricks-day",
   "title": "A Green St. Patrick's Day",
   "titleKo": "온 세상이 초록빛, 성 패트릭의 날",
@@ -488,6 +501,32 @@ window.BOOKS = [
   "places": [
    "South Korea",
    "United States"
+  ]
+ },
+ {
+  "id": "midsummer-in-sweden",
+  "title": "Midsummer: Flowers and Dancing in Sweden",
+  "titleKo": "가장 긴 낮을 축하하는 스웨덴의 하지 축제",
+  "country": "Sweden",
+  "emoji": "🌼",
+  "color": "#28526C",
+  "cefr": "A0",
+  "words": 84,
+  "places": [
+   "Sweden"
+  ]
+ },
+ {
+  "id": "bread-called-life-in-egypt",
+  "title": "Bread Called Life in Egypt",
+  "titleKo": "이집트에서 '생명'이라 불리는 빵",
+  "country": "Egypt",
+  "emoji": "🫓",
+  "color": "#705128",
+  "cefr": "A0",
+  "words": 79,
+  "places": [
+   "Egypt"
   ]
  },
  {
@@ -519,6 +558,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "cinnamon-from-tree-bark",
+  "title": "Cinnamon: Sweet Spice from Tree Bark",
+  "titleKo": "나무껍질로 만드는 향신료 계피",
+  "country": "Sri Lanka",
+  "emoji": "🌲",
+  "color": "#71432F",
+  "cefr": "A0",
+  "words": 80,
+  "places": [
+   "Sri Lanka"
+  ]
+ },
+ {
   "id": "flour",
   "title": "Flour",
   "titleKo": "밀가루",
@@ -526,6 +578,16 @@ window.BOOKS = [
   "color": "#8a6a1a",
   "cefr": "A0",
   "words": 85,
+  "places": []
+ },
+ {
+  "id": "fruit-with-seeds-on-the-outside",
+  "title": "A Fruit with Seeds on the Outside?",
+  "titleKo": "씨가 겉에 붙은 과일일까?",
+  "emoji": "🍓",
+  "color": "#81394D",
+  "cefr": "A0",
+  "words": 76,
   "places": []
  },
  {
@@ -564,6 +626,19 @@ window.BOOKS = [
   "cefr": "A0",
   "words": 79,
   "places": []
+ },
+ {
+  "id": "tofu-from-beans",
+  "title": "Tofu: Soft White Blocks from Beans",
+  "titleKo": "콩으로 만드는 부드러운 두부",
+  "country": "China",
+  "emoji": "🫘",
+  "color": "#385947",
+  "cefr": "A0",
+  "words": 89,
+  "places": [
+   "China"
+  ]
  },
  {
   "id": "open-and-close-a-zipper",
@@ -1026,6 +1101,19 @@ window.BOOKS = [
   "cefr": "A1",
   "words": 118,
   "places": []
+ },
+ {
+  "id": "why-is-my-shoe-size-240",
+  "title": "Why Is My Shoe Size 240?",
+  "titleKo": "내 신발은 왜 240일까?",
+  "country": "South Korea",
+  "emoji": "👟",
+  "color": "#1F6F78",
+  "cefr": "A1",
+  "words": 132,
+  "places": [
+   "South Korea"
+  ]
  },
  {
   "id": "a-world-of-colors",
@@ -1629,6 +1717,32 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "hit-the-pinata",
+  "title": "Hit the Piñata for Treats!",
+  "titleKo": "눈을 가리고 깨뜨리는 멕시코 피냐타",
+  "country": "Mexico",
+  "emoji": "🪅",
+  "color": "#B0306A",
+  "cefr": "A1",
+  "words": 131,
+  "places": [
+   "Mexico"
+  ]
+ },
+ {
+  "id": "naadam-festival-of-three-games",
+  "title": "Naadam: Mongolia’s Festival of Three Games",
+  "titleKo": "몽골의 세 가지 경기 축제 나담",
+  "country": "Mongolia",
+  "emoji": "🏹",
+  "color": "#344D72",
+  "cefr": "A1",
+  "words": 112,
+  "places": [
+   "Mongolia"
+  ]
+ },
+ {
   "id": "presidents-day",
   "title": "Presidents' Day",
   "titleKo": "대통령의 날",
@@ -1749,6 +1863,19 @@ window.BOOKS = [
   "words": 131,
   "places": [
    "Canada"
+  ]
+ },
+ {
+  "id": "no-rabbits-in-bunny-chow",
+  "title": "No Rabbits in Bunny Chow",
+  "titleKo": "토끼가 안 들어간 빵 카레, 버니 차우",
+  "country": "South Africa",
+  "emoji": "🍛",
+  "color": "#8A3B12",
+  "cefr": "A1",
+  "words": 130,
+  "places": [
+   "South Africa"
   ]
  },
  {
@@ -1950,6 +2077,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "maria-montessori-classrooms",
+  "title": "Maria Montessori: Classrooms Made for Kids",
+  "titleKo": "어린이 눈높이 교실을 만든 몬테소리",
+  "country": "Italy",
+  "emoji": "🧸",
+  "color": "#285451",
+  "cefr": "A1",
+  "words": 115,
+  "places": [
+   "Italy"
+  ]
+ },
+ {
   "id": "martin-luther-king-jr-a1",
   "title": "Martin Luther King, Jr.",
   "titleKo": "마틴 루서 킹 주니어",
@@ -1997,6 +2137,19 @@ window.BOOKS = [
   "color": "#344A67",
   "cefr": "A1",
   "words": 115,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "wilma-rudolph-from-brace-to-gold",
+  "title": "Wilma Rudolph: From Leg Brace to Gold",
+  "titleKo": "보조기를 벗고 금메달을 딴 윌마 루돌프",
+  "country": "United States",
+  "emoji": "🥇",
+  "color": "#593450",
+  "cefr": "A1",
+  "words": 116,
   "places": [
    "United States"
   ]
@@ -2121,6 +2274,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "kintsugi-fixing-bowls-with-gold",
+  "title": "Kintsugi: Fixing Bowls with Gold",
+  "titleKo": "깨진 그릇을 금으로 잇는 킨쓰기",
+  "country": "Japan",
+  "emoji": "🥣",
+  "color": "#3A3A3A",
+  "cefr": "A1",
+  "words": 124,
+  "places": [
+   "Japan"
+  ]
+ },
+ {
   "id": "korean-webtoons",
   "title": "Korean Webtoons: Comics Made for Your Phone",
   "titleKo": "한국 웹툰: 스마트폰에 맞춘 세로 만화",
@@ -2223,6 +2389,20 @@ window.BOOKS = [
   "words": 125,
   "places": [
    "South Korea"
+  ]
+ },
+ {
+  "id": "sepak-takraw-volleyball-with-feet",
+  "title": "Sepak Takraw: Volleyball with Your Feet",
+  "titleKo": "발로 하는 배구, 세팍타크로",
+  "country": "Malaysia",
+  "emoji": "🦶",
+  "color": "#713E2D",
+  "cefr": "A1",
+  "words": 123,
+  "places": [
+   "Malaysia",
+   "Thailand"
   ]
  },
  {
@@ -3166,6 +3346,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "four-teenagers-and-lascaux-cave",
+  "title": "Four Teenagers and the Lascaux Cave Paintings",
+  "titleKo": "10대들이 발견한 라스코 동굴 벽화",
+  "country": "France",
+  "emoji": "🐂",
+  "color": "#60422F",
+  "cefr": "A2",
+  "words": 159,
+  "places": [
+   "France"
+  ]
+ },
+ {
   "id": "hwaseong-fortress",
   "title": "Hwaseong Fortress: Built with Pulleys and Plans",
   "titleKo": "수원 화성: 거중기와 기록으로 지은 성곽",
@@ -3435,6 +3628,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "is-your-wasabi-really-wasabi",
+  "title": "Is Your Wasabi Really Wasabi?",
+  "titleKo": "우리가 먹는 와사비의 비밀",
+  "country": "Japan",
+  "emoji": "🍣",
+  "color": "#4F7A28",
+  "cefr": "A2",
+  "words": 163,
+  "places": [
+   "Japan"
+  ]
+ },
+ {
   "id": "kimchi-food-and-sharing",
   "title": "Kimchi: Food and Sharing",
   "titleKo": "김치: 음식과 나눔",
@@ -3445,6 +3651,20 @@ window.BOOKS = [
   "words": 155,
   "places": [
    "South Korea"
+  ]
+ },
+ {
+  "id": "surprising-home-of-fortune-cookies",
+  "title": "The Surprising Home of Fortune Cookies",
+  "titleKo": "포춘 쿠키의 뜻밖의 고향",
+  "country": "Japan",
+  "emoji": "🥠",
+  "color": "#A05A00",
+  "cefr": "A2",
+  "words": 152,
+  "places": [
+   "Japan",
+   "United States"
   ]
  },
  {
@@ -3500,6 +3720,20 @@ window.BOOKS = [
    "Mexico",
    "Spain",
    "Switzerland"
+  ]
+ },
+ {
+  "id": "when-lobster-was-everyday-food",
+  "title": "When Lobster Was Everyday Food",
+  "titleKo": "바닷가재가 값싼 음식이던 시절",
+  "country": "United States",
+  "emoji": "🦞",
+  "color": "#9C2B1F",
+  "cefr": "A2",
+  "words": 157,
+  "places": [
+   "United States",
+   "Canada"
   ]
  },
  {
@@ -3759,6 +3993,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "jacques-cousteau-deep-sea",
+  "title": "Jacques Cousteau: Exploring the Deep Sea",
+  "titleKo": "바닷속을 세상에 알린 자크 쿠스토",
+  "country": "France",
+  "emoji": "🤿",
+  "color": "#134960",
+  "cefr": "A2",
+  "words": 157,
+  "places": [
+   "France"
+  ]
+ },
+ {
   "id": "kim-hong-do",
   "title": "Kim Hong-do: Painter of Everyday Life",
   "titleKo": "김홍도: 일상을 그린 화가",
@@ -3866,6 +4113,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "terry-fox-across-canada",
+  "title": "One Step at a Time Across Canada",
+  "titleKo": "의족으로 캐나다를 달린 테리 폭스",
+  "country": "Canada",
+  "emoji": "🍁",
+  "color": "#733847",
+  "cefr": "A2",
+  "words": 158,
+  "places": [
+   "Canada"
+  ]
+ },
+ {
   "id": "van-gogh-starry-night",
   "title": "Van Gogh and The Starry Night",
   "titleKo": "반 고흐와 별이 빛나는 밤",
@@ -3877,6 +4137,19 @@ window.BOOKS = [
   "places": [
    "Netherlands",
    "France"
+  ]
+ },
+ {
+  "id": "wang-zhenyi-explaining-eclipses",
+  "title": "Wang Zhenyi: Explaining Eclipses at Home",
+  "titleKo": "등불과 거울로 월식을 밝힌 왕전이",
+  "country": "China",
+  "emoji": "🌘",
+  "color": "#3B2F6B",
+  "cefr": "A2",
+  "words": 170,
+  "places": [
+   "China"
   ]
  },
  {
@@ -3996,6 +4269,19 @@ window.BOOKS = [
    "China",
    "South Korea",
    "Japan"
+  ]
+ },
+ {
+  "id": "kabaddi-tag-in-one-breath",
+  "title": "Kabaddi: Tag in One Breath",
+  "titleKo": "한 번의 숨으로 달리는 카바디",
+  "country": "India",
+  "emoji": "🤼",
+  "color": "#235543",
+  "cefr": "A2",
+  "words": 156,
+  "places": [
+   "India"
   ]
  },
  {
@@ -4788,6 +5074,16 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "sound-goes-up-ten-decibels",
+  "title": "What Happens When Sound Goes Up Ten Decibels?",
+  "titleKo": "소리가 10데시벨 커지면?",
+  "emoji": "🔊",
+  "color": "#304875",
+  "cefr": "B1",
+  "words": 247,
+  "places": []
+ },
+ {
   "id": "teenagers-sleep",
   "title": "Why Do Teenagers Need More Sleep?",
   "titleKo": "청소년은 왜 잠을 더 많이 자야 할까요?",
@@ -4995,6 +5291,20 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "from-dinner-table-to-olympics",
+  "title": "From Dinner Table to Olympics: Table Tennis",
+  "titleKo": "식탁에서 올림픽까지, 탁구의 역사",
+  "country": "United Kingdom",
+  "emoji": "🏓",
+  "color": "#20514B",
+  "cefr": "B1",
+  "words": 245,
+  "places": [
+   "United Kingdom",
+   "China"
+  ]
+ },
+ {
   "id": "jikji-the-oldest-metal-type-book",
   "title": "Jikji: The Oldest Metal Type Book",
   "titleKo": "직지: 가장 오래된 금속 활자본",
@@ -5162,6 +5472,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "why-an-hour-has-60-minutes",
+  "title": "Why Does an Hour Have 60 Minutes?",
+  "titleKo": "한 시간은 왜 60분일까?",
+  "country": "Iraq",
+  "emoji": "🕐",
+  "color": "#3E4A6B",
+  "cefr": "B1",
+  "words": 223,
+  "places": [
+   "Iraq"
+  ]
+ },
+ {
   "id": "chuseok-korean-harvest-festival",
   "title": "Chuseok: Korea's Harvest Festival",
   "titleKo": "추석: 한국의 수확 명절",
@@ -5270,6 +5593,20 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "boy-who-unlocked-vanilla",
+  "title": "The Boy Who Unlocked Vanilla for the World",
+  "titleKo": "바닐라의 비밀을 푼 열두 살 소년",
+  "country": "Mexico",
+  "emoji": "🍦",
+  "color": "#6A5A1E",
+  "cefr": "B1",
+  "words": 239,
+  "places": [
+   "Mexico",
+   "France"
+  ]
+ },
+ {
   "id": "can-gum-make-you-smarter",
   "title": "Can Gum Make You Smarter?",
   "titleKo": "껌을 씹으면 더 똑똑해질까요?",
@@ -5329,6 +5666,19 @@ window.BOOKS = [
    "Spain",
    "Ireland",
    "Germany"
+  ]
+ },
+ {
+  "id": "when-a-pineapple-was-a-treasure",
+  "title": "When a Pineapple Was a Treasure",
+  "titleKo": "파인애플이 보물처럼 비쌌던 시절",
+  "country": "United Kingdom",
+  "emoji": "🍍",
+  "color": "#68461F",
+  "cefr": "B1",
+  "words": 256,
+  "places": [
+   "United Kingdom"
   ]
  },
  {
@@ -5829,6 +6179,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "gamelan-tuned-as-one-family",
+  "title": "Gamelan: An Orchestra Tuned as One Family",
+  "titleKo": "한 가족처럼 조율하는 가믈란 오케스트라",
+  "country": "Indonesia",
+  "emoji": "🔔",
+  "color": "#7A4A12",
+  "cefr": "B1",
+  "words": 223,
+  "places": [
+   "Indonesia"
+  ]
+ },
+ {
   "id": "haenyeo",
   "title": "Haenyeo: Women of the Sea",
   "titleKo": "해녀: 바다의 여인들",
@@ -5911,6 +6274,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "sails-from-one-sphere",
+  "title": "Sails from One Sphere: The Sydney Opera House",
+  "titleKo": "공 하나에서 나온 지붕, 시드니 오페라 하우스",
+  "country": "Australia",
+  "emoji": "🎭",
+  "color": "#2B5C7A",
+  "cefr": "B1",
+  "words": 226,
+  "places": [
+   "Australia"
+  ]
+ },
+ {
   "id": "same-gods-different-names",
   "title": "Same Gods, Different Names",
   "titleKo": "같은 신, 다른 이름",
@@ -5965,6 +6341,19 @@ window.BOOKS = [
    "South Korea",
    "Japan",
    "Italy"
+  ]
+ },
+ {
+  "id": "talking-across-valleys-with-a-whistle",
+  "title": "Talking Across Valleys with a Whistle",
+  "titleKo": "휘파람으로 대화하는 스페인의 언어",
+  "country": "Spain",
+  "emoji": "😗",
+  "color": "#384E38",
+  "cefr": "B1",
+  "words": 243,
+  "places": [
+   "Spain"
   ]
  },
  {
@@ -6994,6 +7383,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "carver-who-saved-southern-soil",
+  "title": "The Scientist Who Saved Southern Soil",
+  "titleKo": "땅콩으로 황폐한 땅을 되살린 과학자",
+  "country": "United States",
+  "emoji": "🥜",
+  "color": "#5B4A1F",
+  "cefr": "B2",
+  "words": 352,
+  "places": [
+   "United States"
+  ]
+ },
+ {
   "id": "ernest-shackleton",
   "title": "Ernest Shackleton",
   "titleKo": "어니스트 섀클턴",
@@ -7017,6 +7419,19 @@ window.BOOKS = [
   "words": 390,
   "places": [
    "Mexico"
+  ]
+ },
+ {
+  "id": "grace-hopper-teaching-computers",
+  "title": "Grace Hopper: Teaching Computers to Read English",
+  "titleKo": "컴퓨터에 영어를 가르친 그레이스 호퍼",
+  "country": "United States",
+  "emoji": "💻",
+  "color": "#1E4F6E",
+  "cefr": "B2",
+  "words": 356,
+  "places": [
+   "United States"
   ]
  },
  {
@@ -7057,6 +7472,19 @@ window.BOOKS = [
   "words": 395,
   "places": [
    "South Africa"
+  ]
+ },
+ {
+  "id": "sequoyah-gave-cherokee-a-script",
+  "title": "The Man Who Gave Cherokee Its Own Script",
+  "titleKo": "체로키 말에 글자를 만들어 준 사람",
+  "country": "United States",
+  "emoji": "✍️",
+  "color": "#7C3A2D",
+  "cefr": "B2",
+  "words": 354,
+  "places": [
+   "United States"
   ]
  },
  {
@@ -7200,6 +7628,19 @@ window.BOOKS = [
    "South Korea",
    "China",
    "Japan",
+   "United States"
+  ]
+ },
+ {
+  "id": "ultimate-without-referees",
+  "title": "Ultimate: Big Matches Without Referees",
+  "titleKo": "심판 없이 치르는 얼티밋 프리스비",
+  "country": "United States",
+  "emoji": "🥏",
+  "color": "#2C6E49",
+  "cefr": "B2",
+  "words": 356,
+  "places": [
    "United States"
   ]
  },
