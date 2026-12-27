@@ -126,6 +126,10 @@ insert into public.pl_items (id, price) values
   ('boy.bottom.basket',4), ('boy.bottom.chino',4), ('boy.bottom.checkshorts',4), ('boy.bottom.sweatshorts',4), ('boy.bottom.beach',4),
   ('boy.bottom.linen',4)
 on conflict (id) do nothing;
+-- 2026-12-27 우리 학교 체육복(한 벌 옷)과 새마을 유니폼(윗옷) (교복처럼 기본 옷)
+insert into public.pl_items (id, price) values
+  ('girl.one.gymwin',0), ('girl.one.gymsum',0), ('girl.top.saemaul',0), ('boy.one.gymwin',0), ('boy.one.gymsum',0), ('boy.top.saemaul',0)
+on conflict (id) do nothing;
 
 -- MY Daily 배경 값도 낮춰요 (처음 값 그대로일 때만)
 update public.md_items m set price = v.n from (values ('snow',15,8),('cherry',20,10),('sea',25,12),('aurora',30,14),('library',40,16),('balloon',50,20)) v(id, o, n)

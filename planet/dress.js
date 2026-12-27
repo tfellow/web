@@ -32,7 +32,7 @@ const EYE={g0:[181,114],g1:[180.5,115],g2:[180.5,115],g3:[180.5,115],g4:[182.5,1
 // 함께 입을 수 없는 칸: 고르면 저절로 벗어요
 const OFF={one:['top','bottom','tie','outer'],top:['one'],bottom:['one'],tie:['one'],outer:['one']};
 // 윗옷 가운데 재킷·패딩처럼 걸치는 옷: 겉옷과 겹쳐 입을 수 없고, 앞이 잠긴 옷과 깃 없는 옷(NOTIE)에는 넥타이도 못 매요
-const JACKET=['denimjk','puffer','varsity','blazer','track'],NOTIE=['puffer','varsity','blazer','track','hoodie','sweat','denimjk'];
+const JACKET=['denimjk','puffer','varsity','blazer','track'],NOTIE=['puffer','varsity','blazer','track','hoodie','sweat','denimjk','saemaul'];
 // 넥타이를 매기 좋은 깃 있는 윗옷 (넥타이를 고르면 이 가운데 가진 옷을 함께 입혀요)
 const COLLAR=['dshirt','shirt','summer','checkl','checks','vest'];
 // 소매가 긴 겉옷: 안에 입은 옷이 소매·어깨 밖으로 나오지 않게 가려요

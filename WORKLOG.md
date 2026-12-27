@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-27 · Claude · **planet (parts2.json, dress.js, face/, guide.html, supabase_stars.sql)** · (선생님 요청) 우리 학교 여름·겨울 체육복을 한 벌 옷으로, 새마을 유니폼(새싹 무늬와 글자)을 윗옷으로 남녀 모두 넣었어요. 이름표는 비워 두고 학교 이름은 넣지 않았어요. 모두 기본 옷(별 0개)이에요. **올릴 때 `supabase_stars.sql`의 새 가격 6줄을 Supabase에 넣어야 해요** · 이 커밋
 - 2026-12-27 · Claude · **planet (parts2.json v13, dress.js v13, app.js v15, face/), assets/mv-face.js v7 (불러오는 모든 페이지의 숫자), daily, me, myeverse 버전 숫자** · (선생님 요청 "안경과 목도리도 잘 맞는지 확인") 기본 목도리 둘레의 살색 그림자와 목도리들의 목 옆 가시 같은 선을 지웠어요. 숄을 두르면 옷 어깨가 숄 밖으로 나오지 않아요(`wrap`). 안경은 고칠 것이 없었어요. SQL 변경 없음 · 이 커밋
 - 2026-12-27 · Claude · **planet (parts2.json v12, app.js v14, face/), assets/mv-face.js v6 (불러오는 모든 페이지의 숫자), daily, me, myeverse 버전 숫자** · (선생님 요청 "중절모가 잘 맞는지 다시") 중절모가 머리보다 너무 높고 커서 가로 90%, 세로 78%로 줄였어요. 챙 자리는 그대로예요. SQL 변경 없음 · 이 커밋
 - 2026-12-27 · Claude · **reading2 (v92)** · (선생님 요청) MY Knowledge Passport 새 후보 목록 넷째 묶음 34편, 639→673편: Pre-A1 5, A1 7, A2 9, B1 7, B2 6. 새 후보 목록 166편을 모두 올림. Claude 초안 34편, Antigravity가 퀴즈 340문항을 정답 없이 풀어 확인(339 같음, 헷갈린 1문항은 새로 고침). 설명서 숫자 갱신(673편). 서버 r2_books 673·r2_quiz_questions 6730 확인 · 이 커밋
