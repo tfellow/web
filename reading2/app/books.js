@@ -46,6 +46,19 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "swimming-pigs-in-the-sea",
+  "title": "Swimming Pigs in the Sea",
+  "titleKo": "바다에서 헤엄치는 돼지들",
+  "country": "Bahamas",
+  "emoji": "🐷",
+  "color": "#1F6F8B",
+  "cefr": "A0",
+  "words": 85,
+  "places": [
+   "Bahamas"
+  ]
+ },
+ {
   "id": "two-socks-one-pair",
   "title": "Two Socks, One Pair",
   "titleKo": "양말 두 짝이 한 켤레",
@@ -621,6 +634,33 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "abebe-bikila-barefoot-champion",
+  "title": "Abebe Bikila: The Barefoot Champion",
+  "titleKo": "맨발로 금메달을 딴 아베베 비킬라",
+  "country": "Ethiopia",
+  "emoji": "🏃",
+  "color": "#25483D",
+  "cefr": "A0",
+  "words": 84,
+  "places": [
+   "Ethiopia",
+   "Italy"
+  ]
+ },
+ {
+  "id": "astrid-lindgren-and-pippi",
+  "title": "Astrid Lindgren and Pippi Longstocking",
+  "titleKo": "삐삐 이야기를 만든 아스트리드 린드그렌",
+  "country": "Sweden",
+  "emoji": "👧",
+  "color": "#B5492E",
+  "cefr": "A0",
+  "words": 90,
+  "places": [
+   "Sweden"
+  ]
+ },
+ {
   "id": "beatrix-potter-and-her-rabbits",
   "title": "Beatrix Potter and Her Rabbits",
   "titleKo": "베아트릭스 포터: 토끼를 그리고 자연을 지킨 작가",
@@ -685,6 +725,19 @@ window.BOOKS = [
   "words": 86,
   "places": [
    "Brazil"
+  ]
+ },
+ {
+  "id": "bojagi-square-cloths",
+  "title": "Bojagi: Square Cloths That Wrap Anything",
+  "titleKo": "무엇이든 감싸는 네모난 천, 보자기",
+  "country": "South Korea",
+  "emoji": "🎁",
+  "color": "#A33B5B",
+  "cefr": "A0",
+  "words": 89,
+  "places": [
+   "South Korea"
   ]
  },
  {
@@ -759,6 +812,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "houses-painted-like-lace",
+  "title": "Houses Painted Like Lace",
+  "titleKo": "레이스 무늬를 그린 집들",
+  "country": "Slovakia",
+  "emoji": "🏠",
+  "color": "#523B36",
+  "cefr": "A0",
+  "words": 84,
+  "places": [
+   "Slovakia"
+  ]
+ },
+ {
   "id": "igloos-warm-houses-of-snow",
   "title": "Igloos: Warm Houses Made of Snow",
   "titleKo": "눈으로 짓는 따뜻한 집, 이글루",
@@ -818,6 +884,19 @@ window.BOOKS = [
   "words": 93,
   "places": [
    "South Korea"
+  ]
+ },
+ {
+  "id": "town-built-on-water",
+  "title": "A Town Built on Water",
+  "titleKo": "물 위에 세운 마을",
+  "country": "Brunei",
+  "emoji": "🛶",
+  "color": "#8A4F2A",
+  "cefr": "A0",
+  "words": 81,
+  "places": [
+   "Brunei"
   ]
  },
  {
@@ -900,6 +979,19 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "kingdom-in-the-sky",
+  "title": "The Kingdom in the Sky",
+  "titleKo": "하늘 위의 나라",
+  "country": "Lesotho",
+  "emoji": "⛰️",
+  "color": "#354668",
+  "cefr": "A1",
+  "words": 123,
+  "places": [
+   "Lesotho"
+  ]
+ },
+ {
   "id": "strange-jobs",
   "title": "Strange Jobs",
   "titleKo": "특이한 직업",
@@ -946,6 +1038,19 @@ window.BOOKS = [
   "words": 124,
   "places": [
    "South Korea"
+  ]
+ },
+ {
+  "id": "bright-pink-lake",
+  "title": "A Bright Pink Lake",
+  "titleKo": "분홍빛으로 빛나는 호수",
+  "country": "Senegal",
+  "emoji": "🌸",
+  "color": "#B23A6B",
+  "cefr": "A1",
+  "words": 112,
+  "places": [
+   "Senegal"
   ]
  },
  {
@@ -1011,6 +1116,19 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "giant-blue-hole-in-the-sea",
+  "title": "The Giant Blue Hole in the Sea",
+  "titleKo": "바다 한가운데의 거대한 구멍",
+  "country": "Belize",
+  "emoji": "🔵",
+  "color": "#124B61",
+  "cefr": "A1",
+  "words": 125,
+  "places": [
+   "Belize"
+  ]
+ },
+ {
   "id": "giant-tortoises-of-the-galapagos",
   "title": "Giant Tortoises of the Galápagos",
   "titleKo": "갈라파고스 제도의 코끼리거북",
@@ -1021,6 +1139,19 @@ window.BOOKS = [
   "words": 123,
   "places": [
    "Ecuador"
+  ]
+ },
+ {
+  "id": "gold-stones-from-the-sea",
+  "title": "Gold Stones from the Sea",
+  "titleKo": "바다에서 밀려오는 황금빛 돌",
+  "country": "Lithuania",
+  "emoji": "🟠",
+  "color": "#8C5A12",
+  "cefr": "A1",
+  "words": 117,
+  "places": [
+   "Lithuania"
   ]
  },
  {
@@ -1568,6 +1699,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "flatbread-baked-on-an-oven-wall",
+  "title": "Flatbread Baked on an Oven Wall",
+  "titleKo": "화덕 벽에 붙여 굽는 빵",
+  "country": "Armenia",
+  "emoji": "🫓",
+  "color": "#72432F",
+  "cefr": "A1",
+  "words": 119,
+  "places": [
+   "Armenia"
+  ]
+ },
+ {
   "id": "kimchi",
   "title": "The Story of Kimchi",
   "titleKo": "김치 이야기",
@@ -1751,6 +1895,19 @@ window.BOOKS = [
   "words": 119,
   "places": [
    "United States"
+  ]
+ },
+ {
+  "id": "hokusai-who-loved-waves",
+  "title": "Hokusai: The Artist Who Loved Waves",
+  "titleKo": "파도를 그린 화가 호쿠사이",
+  "country": "Japan",
+  "emoji": "🌊",
+  "color": "#204568",
+  "cefr": "A1",
+  "words": 113,
+  "places": [
+   "Japan"
   ]
  },
  {
@@ -1938,6 +2095,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "jeju-stone-walls-with-tiny-holes",
+  "title": "Jeju’s Stone Walls with Tiny Holes",
+  "titleKo": "바람이 지나가는 제주의 돌담",
+  "country": "South Korea",
+  "emoji": "🪨",
+  "color": "#3F4A54",
+  "cefr": "A1",
+  "words": 114,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
   "id": "kente-cloth",
   "title": "Kente Cloth of Ghana",
   "titleKo": "가나의 켄테 천",
@@ -2051,6 +2221,19 @@ window.BOOKS = [
   "color": "#3a4a6a",
   "cefr": "A1",
   "words": 125,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "smiling-tigers-in-korean-folk-art",
+  "title": "Smiling Tigers in Korean Folk Art",
+  "titleKo": "민화 속 웃고 있는 호랑이",
+  "country": "South Korea",
+  "emoji": "🐯",
+  "color": "#C1571B",
+  "cefr": "A1",
+  "words": 112,
   "places": [
    "South Korea"
   ]
@@ -3172,6 +3355,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "fifteen-thousand-voices",
+  "title": "Fifteen Thousand Voices on One Stage",
+  "titleKo": "1만 5천 명이 함께 부르는 노래",
+  "country": "Latvia",
+  "emoji": "🎤",
+  "color": "#63304A",
+  "cefr": "A2",
+  "words": 156,
+  "places": [
+   "Latvia"
+  ]
+ },
+ {
   "id": "la-tomatina",
   "title": "La Tomatina",
   "titleKo": "라 토마티나",
@@ -3210,6 +3406,19 @@ window.BOOKS = [
   "places": [
    "United States",
    "Canada"
+  ]
+ },
+ {
+  "id": "a-day-for-stuffed-tortillas",
+  "title": "A National Day for Stuffed Tortillas",
+  "titleKo": "속 채운 토르티야를 기념하는 날",
+  "country": "El Salvador",
+  "emoji": "🌽",
+  "color": "#9A6A10",
+  "cefr": "A2",
+  "words": 149,
+  "places": [
+   "El Salvador"
   ]
  },
  {
@@ -3321,6 +3530,32 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "how-joseon-kept-ice-frozen",
+  "title": "How Joseon Kept Ice Frozen in Summer",
+  "titleKo": "여름까지 얼음을 보관한 석빙고",
+  "country": "South Korea",
+  "emoji": "🧊",
+  "color": "#3E6B73",
+  "cefr": "A2",
+  "words": 148,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "music-made-from-oil-drums",
+  "title": "Music Made from Oil Drums",
+  "titleKo": "오일 드럼으로 만든 악기",
+  "country": "Trinidad and Tobago",
+  "emoji": "🥁",
+  "color": "#145350",
+  "cefr": "A2",
+  "words": 154,
+  "places": [
+   "Trinidad and Tobago"
+  ]
+ },
+ {
   "id": "named-after-a-viking-king",
   "title": "Named After a Viking King",
   "titleKo": "바이킹 왕의 이름을 딴 블루투스",
@@ -3414,6 +3649,19 @@ window.BOOKS = [
   "words": 155,
   "places": [
    "United States"
+  ]
+ },
+ {
+  "id": "why-shield-kites-have-a-hole",
+  "title": "Why Korean Shield Kites Have a Hole",
+  "titleKo": "방패연 가운데에 구멍이 있는 까닭",
+  "country": "South Korea",
+  "emoji": "🪁",
+  "color": "#2B5C8A",
+  "cefr": "A2",
+  "words": 150,
+  "places": [
+   "South Korea"
   ]
  },
  {
@@ -3579,6 +3827,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "nellie-bly-around-the-world",
+  "title": "Nellie Bly: Around the World in 72 Days",
+  "titleKo": "72일 만에 세계를 돈 넬리 블라이",
+  "country": "United States",
+  "emoji": "🧳",
+  "color": "#403D6A",
+  "cefr": "A2",
+  "words": 155,
+  "places": [
+   "United States"
+  ]
+ },
+ {
   "id": "picasso",
   "title": "Picasso",
   "titleKo": "피카소",
@@ -3710,6 +3971,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "cloth-hammered-from-tree-bark",
+  "title": "Cloth Hammered from Tree Bark",
+  "titleKo": "나무껍질을 두드려 만든 천",
+  "country": "Uganda",
+  "emoji": "🌳",
+  "color": "#8B4A24",
+  "cefr": "A2",
+  "words": 149,
+  "places": [
+   "Uganda"
+  ]
+ },
+ {
   "id": "dragons-east-and-west",
   "title": "Dragons: East and West",
   "titleKo": "동양과 서양의 용",
@@ -3831,6 +4105,19 @@ window.BOOKS = [
   "words": 162,
   "places": [
    "Bulgaria"
+  ]
+ },
+ {
+  "id": "round-home-built-without-nails",
+  "title": "A Round Home Built Without Nails",
+  "titleKo": "못 없이 짓는 둥근 집",
+  "country": "Kyrgyzstan",
+  "emoji": "⛺",
+  "color": "#7A3B2E",
+  "cefr": "A2",
+  "words": 158,
+  "places": [
+   "Kyrgyzstan"
   ]
  },
  {
@@ -4435,6 +4722,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "onggi-clay-jars-that-breathe",
+  "title": "Onggi: Clay Jars That Breathe",
+  "titleKo": "숨 쉬는 한국의 전통 옹기",
+  "country": "South Korea",
+  "emoji": "🏺",
+  "color": "#6B3E26",
+  "cefr": "B1",
+  "words": 229,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
   "id": "our-internal-clock",
   "title": "Our Internal Clock",
   "titleKo": "우리 몸속의 시계",
@@ -4475,6 +4775,19 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "river-that-flows-into-a-desert",
+  "title": "The River That Flows into a Desert",
+  "titleKo": "바다 대신 사막으로 흐르는 강",
+  "country": "Botswana",
+  "emoji": "🐘",
+  "color": "#2E6B4F",
+  "cefr": "B1",
+  "words": 225,
+  "places": [
+   "Botswana"
+  ]
+ },
+ {
   "id": "teenagers-sleep",
   "title": "Why Do Teenagers Need More Sleep?",
   "titleKo": "청소년은 왜 잠을 더 많이 자야 할까요?",
@@ -4503,6 +4816,19 @@ window.BOOKS = [
   "cefr": "B1",
   "words": 248,
   "places": []
+ },
+ {
+  "id": "volcanoes-that-bubble-cold-mud",
+  "title": "Volcanoes That Bubble Cold Mud",
+  "titleKo": "차가운 진흙이 보글거리는 화산",
+  "country": "Azerbaijan",
+  "emoji": "🌋",
+  "color": "#294E60",
+  "cefr": "B1",
+  "words": 247,
+  "places": [
+   "Azerbaijan"
+  ]
  },
  {
   "id": "whale-and-dolphin-communication",
@@ -5196,6 +5522,46 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "how-chopins-heart-came-home",
+  "title": "How Chopin’s Heart Came Home to Warsaw",
+  "titleKo": "바르샤바로 돌아온 쇼팽의 심장",
+  "country": "Poland",
+  "emoji": "🎹",
+  "color": "#3B3F5C",
+  "cefr": "B1",
+  "words": 222,
+  "places": [
+   "Poland",
+   "France"
+  ]
+ },
+ {
+  "id": "ibn-battuta-29-years-on-the-road",
+  "title": "Ibn Battuta: Twenty-Nine Years on the Road",
+  "titleKo": "29년 동안 세계를 누빈 이븐 바투타",
+  "country": "Morocco",
+  "emoji": "🐪",
+  "color": "#71452E",
+  "cefr": "B1",
+  "words": 241,
+  "places": [
+   "Morocco"
+  ]
+ },
+ {
+  "id": "inge-lehmann-core-inside-the-core",
+  "title": "Inge Lehmann: The Core Inside the Core",
+  "titleKo": "지구 속의 또 다른 핵을 찾은 잉게 레만",
+  "country": "Denmark",
+  "emoji": "🌐",
+  "color": "#7B2D3B",
+  "cefr": "B1",
+  "words": 223,
+  "places": [
+   "Denmark"
+  ]
+ },
+ {
   "id": "isaac-newton",
   "title": "Isaac Newton",
   "titleKo": "아이작 뉴턴",
@@ -5326,6 +5692,19 @@ window.BOOKS = [
   "places": [
    "United States",
    "United Kingdom"
+  ]
+ },
+ {
+  "id": "seok-ju-myeong-butterfly-detective",
+  "title": "Seok Ju-myeong: The Butterfly Detective",
+  "titleKo": "나비 75만 마리를 살핀 석주명",
+  "country": "South Korea",
+  "emoji": "🦋",
+  "color": "#4B5AA0",
+  "cefr": "B1",
+  "words": 226,
+  "places": [
+   "South Korea"
   ]
  },
  {
@@ -5640,6 +6019,19 @@ window.BOOKS = [
   "places": []
  },
  {
+  "id": "country-with-two-official-languages",
+  "title": "A Country That Speaks Two Official Languages",
+  "titleKo": "원주민어를 공용어로 쓰는 나라",
+  "country": "Paraguay",
+  "emoji": "🗣️",
+  "color": "#245647",
+  "cefr": "B1",
+  "words": 234,
+  "places": [
+   "Paraguay"
+  ]
+ },
+ {
   "id": "smartphone-addiction",
   "title": "Smartphone Addiction",
   "titleKo": "스마트폰 중독",
@@ -5780,6 +6172,19 @@ window.BOOKS = [
   "words": 388,
   "places": [
    "France"
+  ]
+ },
+ {
+  "id": "forest-that-covers-a-country",
+  "title": "The Forest That Covers a Country",
+  "titleKo": "국토 대부분이 열대우림인 나라",
+  "country": "Suriname",
+  "emoji": "🌿",
+  "color": "#1F5D3A",
+  "cefr": "B2",
+  "words": 352,
+  "places": [
+   "Suriname"
   ]
  },
  {
@@ -6067,6 +6472,19 @@ window.BOOKS = [
   ]
  },
  {
+  "id": "daedongyeojido-fold-out-map",
+  "title": "Daedongyeojido: A Fold-Out Map of Joseon",
+  "titleKo": "접어 들고 다니던 대동여지도",
+  "country": "South Korea",
+  "emoji": "🗺️",
+  "color": "#5B4636",
+  "cefr": "B2",
+  "words": 367,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
   "id": "derinkuyu-underground-city",
   "title": "Derinkuyu Underground City",
   "titleKo": "데린쿠유 지하 도시",
@@ -6251,6 +6669,19 @@ window.BOOKS = [
   "words": 376,
   "places": [
    "Russia"
+  ]
+ },
+ {
+  "id": "stone-walls-built-without-mortar",
+  "title": "Stone Walls Built Without Mortar",
+  "titleKo": "접착제 없이 쌓은 거대한 돌벽",
+  "country": "Zimbabwe",
+  "emoji": "🏰",
+  "color": "#514565",
+  "cefr": "B2",
+  "words": 380,
+  "places": [
+   "Zimbabwe"
   ]
  },
  {
@@ -6599,6 +7030,20 @@ window.BOOKS = [
   "words": 362,
   "places": [
    "Germany"
+  ]
+ },
+ {
+  "id": "maryam-mirzakhani-giant-shapes",
+  "title": "Maryam Mirzakhani: Drawing Giant Shapes to Solve Math",
+  "titleKo": "큰 도형을 그리며 수학을 푼 미르자하니",
+  "country": "Iran",
+  "emoji": "📐",
+  "color": "#5A3E85",
+  "cefr": "B2",
+  "words": 351,
+  "places": [
+   "Iran",
+   "United States"
   ]
  },
  {
