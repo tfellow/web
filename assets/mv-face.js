@@ -2,7 +2,7 @@
  * 어느 앱에서나 내 캐릭터의 얼굴(가슴 위)을 가볍게 보여 줘요. 옷 그림 전체(parts2.json, 4.4MB)를 받지 않고
  * planet/face/ 에서 그 캐릭터에 필요한 조각만 받아요 (한 명에 그림 3~8장, 모두 합쳐 100KB 이하).
  *
- * 쓰는 법: <script src="../assets/mv-face.js?v=6" defer></script> 를 넣고
+ * 쓰는 법: <script src="../assets/mv-face.js?v=7" defer></script> 를 넣고
  *   <mv-face look="pl:g0;top=cardigan.6;hat=beret.6"></mv-face>   크기는 글자 크기를 따라가요 (1.3em)
  *   <mv-face nick="상식요정" size="30"></mv-face>   닉네임만 쓰면 서버(pl_looks)에서 그 캐릭터를 찾아 그려요. size 는 px.
  *       캐릭터가 없으면 닉네임 첫 글자 동그라미가 나와요. quiet 를 붙이면 캐릭터가 없을 때 아무것도 안 나와요.
@@ -15,7 +15,7 @@
 (function(){
 "use strict";
 if(window.mvFace)return;
-const V=6,SIZE=240,DOWN=36,BASE=new URL("../planet/face/",document.currentScript.src).href;
+const V=7,SIZE=240,DOWN=36,BASE=new URL("../planet/face/",document.currentScript.src).href;
 const SLOTS=["top","one","tie","outer","neck","face","hat","hair"],ORDER=["one","top","tie","outer","HEAD","neck","face","hat"];
 const RE=/^pl:(g[0-9]|b[0-7])((?:;[a-z]{2,6}=[a-z0-9]{2,16}\.\d{1,2}){0,8})$/;
 let meta=null;
@@ -75,6 +75,14 @@ function cover(im,it,cx){
   const make=ok=>{const m=mk(SIZE,SIZE),z=ctx(m),D=z.createImageData(SIZE,SIZE);for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++)if(on(x,y)||ok(x,y,Math.abs(x-cx)))D.data[(y*SIZE+x)*4+3]=255;z.putImageData(D,0,0);return m};
   return {top:make((x,y,d)=>d<50),hood:make((x,y,d)=>d<50||d<80&&y<first[x]&&y<188+(80-d)*.2),body:make((x,y,d)=>d<50||y>last[Math.min(r,Math.max(l,x))])};
 }
+// 숄 밖으로 나온 어깨를 지울 곳 (dress.js 의 wrap)
+function wrap(im,it,cx){
+  const z=it.z||1,v=mk(SIZE,SIZE),x=ctx(v);x.drawImage(im,it.x,it.y,im.width/z,im.height/z);
+  const A=x.getImageData(0,0,SIZE,SIZE).data,on=(a,y)=>A[(y*SIZE+a)*4+3]>150,m=x.createImageData(SIZE,SIZE);
+  for(let y=Math.max(0,Math.floor(it.y)-30);y<SIZE;y++){let l=0,r=SIZE-1;while(l<SIZE&&!on(l,y))l++;while(r>0&&!on(r,y))r--;
+    for(let a=0;a<SIZE;a++)if(Math.abs(a-cx)>85&&(a<l+2||a>r-2))m.data[(y*SIZE+a)*4+3]=255}
+  x.putImageData(m,0,0);return v;
+}
 // 모자 위로 나온 머리카락을 지울 곳 (dress.js 의 trim)
 function trim(im,it,k){
   const T=80,H=220,z=it.z||1,o=mk(SIZE,H+T),q=ctx(o);q.drawImage(im,it.x,it.y+T,im.width/z,im.height/z);
@@ -103,6 +111,7 @@ async function draw(s){
   x.globalCompositeOperation="source-over";
   for(const k of ORDER){
     if(k==="HEAD"){
+      if(w.neck&&w.neck[0]==="shawl"&&A.neck){x.globalCompositeOperation="destination-out";x.drawImage(wrap(A.neck,I.shawl,C.cx),0,0);x.globalCompositeOperation="source-over"}
       const p=C.heads[L.h];let i=w.hair?hairHead(A.head,p,A.hair,C.hair[L.h],M.hair[w.hair]):null;
       if(w.hat&&A.hat&&!M.open.includes(w.hat[0])){
         if(!i){i=mk(SIZE,SIZE);ctx(i).drawImage(A.head,p[0],p[1])}
