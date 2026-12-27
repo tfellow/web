@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-27 · Claude · **planet (parts2.json v12, app.js v14, face/), assets/mv-face.js v6 (불러오는 모든 페이지의 숫자), daily, me, myeverse 버전 숫자** · (선생님 요청 "중절모가 잘 맞는지 다시") 중절모가 머리보다 너무 높고 커서 가로 90%, 세로 78%로 줄였어요. 챙 자리는 그대로예요. SQL 변경 없음 · 이 커밋
 - 2026-12-27 · Claude · **reading2 (v92)** · (선생님 요청) MY Knowledge Passport 새 후보 목록 넷째 묶음 34편, 639→673편: Pre-A1 5, A1 7, A2 9, B1 7, B2 6. 새 후보 목록 166편을 모두 올림. Claude 초안 34편, Antigravity가 퀴즈 340문항을 정답 없이 풀어 확인(339 같음, 헷갈린 1문항은 새로 고침). 설명서 숫자 갱신(673편). 서버 r2_books 673·r2_quiz_questions 6730 확인 · 이 커밋
 - 2026-12-27 · Claude · **reading2 (v91)** · (선생님 요청) MY Knowledge Passport 새 후보 목록 셋째 묶음 34편, 605→639편: Pre-A1 5, A1 8, A2 8, B1 8, B2 5. Codex 초안 7편, Antigravity 초안 4편, Claude 초안 23편, Antigravity가 퀴즈 340문항을 정답 없이 풀어 확인. 설명서 숫자 갱신(639편). 서버 r2_books 639·r2_quiz_questions 6390 확인 · 이 커밋
 - 2026-12-27 · Claude · **reading2 (v90)** · (선생님 요청) MY Knowledge Passport 새 후보 목록 둘째 묶음 34편, 571→605편: Pre-A1 6, A1 8, A2 8, B1 8, B2 4. Codex 초안 17편, Claude 초안 17편, Antigravity가 퀴즈 340문항을 정답 없이 풀어 확인. 설명서 숫자 갱신(605편). 서버 r2_books 605·r2_quiz_questions 6050 확인 · 이 커밋
