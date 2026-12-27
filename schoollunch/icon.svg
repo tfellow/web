@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe794"/><stop offset="1" stop-color="#ffc98a"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#b)"/>
+<g stroke="#674233" stroke-linecap="round" stroke-linejoin="round" stroke-width="11">
+<path fill="#f86c88" stroke="#b94c63" stroke-width="8" d="M256 152c-58-34-32-70 0-40 32-30 58 6 0 40Z"/>
+<path fill="#fffef6" d="M118 284c-16-46 4-74 40-76 6-34 40-46 68-32 22-22 60-18 76 6 34-10 66 10 66 40 36 6 40 38 26 62Z"/>
+<path fill="none" stroke="#efdcc3" stroke-width="10" d="m176 246 12-8m34-26 10 8m50 2 4-11m38 36 12 8m-92-5 12-6"/>
+<rect x="202" y="402" width="108" height="26" rx="11" fill="#87cabb"/>
+<path fill="#a3e1d2" d="M112 288c6 82 60 122 144 122s138-40 144-122Z"/>
+<path fill="#83caba" stroke="none" d="M122 326c18 52 66 78 134 78s116-26 134-78c-30 36-76 50-134 50s-104-14-134-50Z"/>
+<rect x="94" y="268" width="324" height="32" rx="16" fill="#d2f4e7"/>
+<path fill="none" d="M210 328v10m92-10v10m-64 4q18 20 36 0"/>
+<path stroke="#f998a5" stroke-width="17" d="M172 352h18m132 0h18"/>
+</g></svg>
