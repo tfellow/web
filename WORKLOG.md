@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-27 · Claude · **planet (parts2.json v14, face/), assets/mv-face.js v8 (불러오는 모든 페이지의 숫자), daily, me, myeverse 버전 숫자** · (선생님 질문) 머리보다 컸던 밀짚모자를 중절모처럼 머리 너비에 맞게 줄였어요. SQL 변경 없음 · 이 커밋
 - 2026-12-27 · Claude(+Codex 그림, Antigravity 영어·정답 검수) · **story (v5)**, myeverse(index 카드 글, stats, count-content), teacher(hub.js v61 결말 이름), privacy(Google 줄) · (선생님 요청) MY Story Choice에 문학 작품 속 이야기 세 편 추가: 『키다리 아저씨』 You Never Answer(`daddy`, 22장면), 『비밀의 화원』 The Key in the Ground(`garden`, 21장면), 『제인 에어』 I Am No Bird(`eyre`, 21장면). 결말은 여섯씩, A2·B1. **이 세 편의 목소리 128개는 깃허브가 아니라 구글 드라이브에 있어요**: 파일 id는 `story/data/<id>.json`의 `au.g`, 받아 오는 코드는 새 파일 `story/js/drive.js`. 그 안의 열쇠는 Drive API 읽기와 우리 사이트 주소로만 쓰게 묶어 두어서 내 컴퓨터(127.0.0.1)에서는 소리가 나지 않는 것이 정상이에요. 새 mp3를 저장소에 넣지 마세요. 예전 여덟 편의 소리는 그대로. SQL 변경 없음 · 이 커밋
 - 2026-12-27 · Claude · **planet (parts2.json, dress.js, face/, guide.html, supabase_stars.sql)** · (선생님 요청) 우리 학교 여름·겨울 체육복을 한 벌 옷으로, 새마을 유니폼(새싹 무늬와 글자)을 윗옷으로 남녀 모두 넣었어요. 이름표는 비워 두고 학교 이름은 넣지 않았어요. 모두 기본 옷(별 0개)이에요. **올릴 때 `supabase_stars.sql`의 새 가격 6줄을 Supabase에 넣어야 해요** · 이 커밋
 - 2026-12-27 · Claude · **planet (parts2.json v13, dress.js v13, app.js v15, face/), assets/mv-face.js v7 (불러오는 모든 페이지의 숫자), daily, me, myeverse 버전 숫자** · (선생님 요청 "안경과 목도리도 잘 맞는지 확인") 기본 목도리 둘레의 살색 그림자와 목도리들의 목 옆 가시 같은 선을 지웠어요. 숄을 두르면 옷 어깨가 숄 밖으로 나오지 않아요(`wrap`). 안경은 고칠 것이 없었어요. SQL 변경 없음 · 이 커밋

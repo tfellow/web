@@ -179,7 +179,7 @@ async function showLook(email, admin, look) {
     const a = document.createElement(admin ? "div" : "a"); a.className = "me-look"; if (!admin) a.href = "../planet/";
     if (has) {
       await loadJs("../planet/dress.js?v=13");
-      await window.eval("loadParts")("../planet/parts2.json?v=13");
+      await window.eval("loadParts")("../planet/parts2.json?v=14");
       const E = window.eval("({ render, cleanLook })"), l = E.cleanLook(row), v = E.render(l.chr, null, l.wear, .8);
       v.setAttribute("role", "img"); v.setAttribute("aria-label", "내 캐릭터"); a.append(v);
     }
