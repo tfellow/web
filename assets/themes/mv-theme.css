@@ -128,6 +128,8 @@ html[data-design="midnight"] {
   --shadow: 0 5px 15px #01061136; --hero-c: #16243b;
   background: url(../../app/designs/midnight/atlas.svg) center top / max(100%,1330px) auto repeat-y, #080f1e;
 }
+/* 구글 로그인 단추 둘레에 하얀 네모가 생기지 않게 */
+html[data-design="midnight"] iframe[src*="accounts.google.com"] { color-scheme: light; }
 html[data-design="midnight"] :is(.hero,.card.summary) { background: linear-gradient(#16243bcc,#16243bcc), url(../../app/designs/midnight/voyage.svg) right center / auto 100% no-repeat, radial-gradient(ellipse at 85% 62%,#15434f,transparent 60%), #16243b; border: 1px solid var(--line); }
 html[data-design="midnight"] .hero :is(.chip,.stats span,.bank,.seg):not(.on) { background: #0e1829ed; color: #f1eee7; border-color: #546785; }
 html[data-design="midnight"] .hero .bank-bar { background: #33455f; }
