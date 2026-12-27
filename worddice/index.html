@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko" data-app="worddice">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MY Word Dice · 글자판 낱말 찾기</title>
+<meta name="description" content="붙어 있는 글자를 이어 영어 단어를 찾는 주사위 낱말 놀이 — MYeVerse">
+<link rel="icon" href="../assets/myeverse/logo.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="core/style.css?v=2">
+<link rel="stylesheet" href="../assets/themes/mv-theme.css?v=3">
+<script>
+(function () {
+  try {
+    var L = localStorage;
+    var d = L.getItem("mv_design") || L.getItem("myrp_design") || L.getItem("mkp_design") || L.getItem("wa_design") || L.getItem("mv_design_default") || "";
+    if (/^(glass|bento|pop|clay|journal|midnight)$/.test(d)) document.documentElement.setAttribute("data-design", d);
+  } catch (e) {}
+})();
+</script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">
+    <img src="../assets/myeverse/logo.svg" alt="MYeVerse" width="40" height="40">
+    <div>
+      <h1>MY Word Dice</h1>
+      <p>글자판 낱말 찾기 · <span class="brand-mark">MYeVerse</span></p>
+    </div>
+  </a>
+  <div class="top-actions">
+    <button class="btn sm" type="button" data-mvtheme aria-label="화면 테마 고르기">테마</button>
+    <a class="btn sm" href="guide.html" target="_blank" rel="noopener">설명서</a>
+    <span id="who" class="top-actions"></span>
+  </div>
+</header>
+
+<nav class="nav hidden" id="nav" aria-label="주 메뉴">
+  <a href="#/" data-r="">놀이 시작</a>
+  <a href="#/records" data-r="records">내 기록 · 순위</a>
+  <a href="#/teacher" data-r="teacher" class="hidden">교사 화면</a>
+</nav>
+
+<main id="main">
+  <div class="card center muted">단어장과 글자판을 준비하는 중이에요…</div>
+</main>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js?v=2"></script>
+<script src="../assets/themes/mv-theme.js?v=1" defer></script>
+<script src="../assets/my-apps.js?v=37" data-hide-hash="^#/(play|teacher|lane|pair)" defer></script>
+<script src="../assets/myeverse-brand.js?v=3" defer></script>
+</body>
+</html>

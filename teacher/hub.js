@@ -59,6 +59,11 @@ const APPS = [
   { id: "wordrush", name: "Word Rush(이전)", icon: "🏁", src: "sb", url: "../wordarcade/" },
   { id: "warcade", name: "Word Arcade", icon: "🕹️", src: "sb", url: "../wordarcade/" },
   { id: "wquest", name: "단어 퀘스트", icon: "🔤", src: "sb", url: "../wordquest/" },
+  { id: "wordsearch", name: "낱말 찾기", icon: "🔎", src: "sb", url: "../wordsearch/" },
+  { id: "crossword", name: "가로세로 퍼즐", icon: "✏️", src: "sb", url: "../crossword/" },
+  { id: "hangman", name: "낱말 구조대", icon: "🎈", src: "sb", url: "../hangman/" },
+  { id: "worddice", name: "단어 주사위", icon: "🎲", src: "sb", url: "../worddice/" },
+  { id: "mindreader", name: "스무고개", icon: "🦉", src: "sb", url: "../mindreader/" },
   { id: "sgym", name: "문장 체육관", icon: "🏋️", src: "sb", url: "../sentence/" },
   { id: "daily", name: "매일 공부", icon: "☀️", src: "sb", url: "../daily/" },
   { id: "retry", name: "오답 다시 풀기", icon: "✈️", src: "sb", url: "../retry/" },
@@ -269,7 +274,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "listen", "story", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "board", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "qbattle", "sgym", "daily", "retry", "today", "mtf", "puzzle"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "listen", "story", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "board", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "wordsearch", "crossword", "hangman", "worddice", "mindreader", "qbattle", "sgym", "daily", "retry", "today", "mtf", "puzzle"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -626,6 +631,13 @@ async function sbLoad() {
       addEvent({ e: r.email, a: "daily", t, k: "day", title: "매일 공부 · " + ks.map(k => KN[k]).join("·") + " 완료", s: ks.length, n: r.steps.length });
     });
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || ""))) warn("매일 공부", e); }
+
+  try { // 단어 게임 다섯 앱 (낱말 찾기·가로세로 퍼즐·낱말 구조대·단어 주사위·스무고개) — 한 판 = 이벤트 1개 (wg_sessions 를 함께 써요)
+    const MODE = { daily: "오늘의 퍼즐", time: "시간 도전", timed: "시간 도전", relaxed: "천천히", mission: "미션", review: "복습", retry: "복습", class: "교실", classroom: "교실", reverse: "거꾸로", "daily-reverse": "오늘의 거꾸로" };
+    const rows = await sbAll(() => c.from("wg_sessions").select("id,app,email,mode,level,total,ok,score,created_at").order("created_at").order("id"));
+    rows.forEach(r => { const a = APPS.find(x => x.id === r.app); if (a) addEvent({ e: r.email, a: r.app, t: toMs(r.created_at), k: "game", title: a.name + (MODE[r.mode] ? " · " + MODE[r.mode] : ""),
+      s: num(r.ok), n: num(r.total) || null, p: num(r.total) ? pct(r.ok, r.total) : null, xp: num(r.score) }); });
+  } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/wg_sessions/.test(e.message || "")) warn("단어 게임", e); }
 
   try { // MY Second Try (오답 다시 풀기) — 다시 푼 날 1일 = 이벤트 1개 (s 맞힘 · n 푼 문제 · done 졸업)
     const rows = await sbAll(() => c.from("rt_days").select("email,day,n,ok,done,last_at").order("day").order("user_id"));
@@ -1033,7 +1045,8 @@ function cell(id, email, x) {
       const c = ceSum(s.items);
       return { main: c.exams ? 1000 + c.best : c.q, on, html: `<span class="m">💻 ${c.exams ? "최고 " + c.best + "점" : c.q + "문제"}</span><span class="sub">${c.exams ? "모의 " + c.exams + "회" + (c.pass ? " · 합격선 " + c.pass + "회" : "") : "정답률 " + c.acc + "%"}</span>`, csv: `모의고사 ${c.exams}회 / 최고 ${c.best ?? ""} / 합격선 ${c.pass}회 / ${c.q}문제 / 정답률 ${c.acc}%` };
     }
-    case "history": case "myarcade": case "wordrush": case "warcade": case "wquest": case "sgym": case "today": {
+    case "history": case "myarcade": case "wordrush": case "warcade": case "wquest": case "sgym": case "today":
+    case "wordsearch": case "crossword": case "hangman": case "worddice": case "mindreader": {
       if (!s) return x?.lastApp[id] ? { ...none, html: `<span class="sub">${fmtWhen(x.lastApp[id])}</span>`, main: 0 } : none;
       const a = avg(s.ps), sum = k => s.items.reduce((t, e) => t + num(e[k]), 0);
       const plays = id === "wordrush" ? sum("plays") : s.n;
@@ -1348,7 +1361,7 @@ function studentSummary(p, Mall, Mweek) {
   const lnx = items("listen"); if (lnx.length) apps.listen = { ...lnSum(lnx), last: last("listen") };
   const spk = items("speaking"); if (spk.length) apps.speaking = { n: spk.length, avg: Math.round(avg(spk.map(e => num(e.s)))), lines: new Set(spk.map(e => e.set + ":" + e.line)).size, last: last("speaking") };
   const s2 = items("sentence2"); if (s2.length) { const ok = s2.reduce((t, e) => t + num(e.s), 0), n = s2.reduce((t, e) => t + num(e.n), 0); apps.sentence2 = { n, acc: pct(ok, n), days: s2.length, xp: s2.reduce((t, e) => t + num(e.xp), 0), last: last("sentence2") }; }
-  for (const id of ["history", "myarcade", "wordrush", "warcade", "wquest", "sgym", "today"]) {
+  for (const id of ["history", "myarcade", "wordrush", "warcade", "wquest", "sgym", "today", "wordsearch", "crossword", "hangman", "worddice", "mindreader"]) {
     const it = items(id); if (!it.length) continue;
     const ps = it.map(e => e.p).filter(v => v != null), sum = k => it.reduce((t, e) => t + num(e[k]), 0);
     apps[id] = { n: id === "wordrush" ? sum("plays") : it.length, q: sum("n"), avg: ps.length ? Math.round(avg(ps)) : null, xp: sum("xp"), last: last(id) };
@@ -1570,7 +1583,7 @@ async function openRecord(v, M) {
   if (!me.ui) v.innerHTML = `<div class="wait"><span></span>쓴 글과 작품을 모으고 있어요.</div>`;
   try {
     if (!$("#recCss")) { const l = document.createElement("link"); l.id = "recCss"; l.rel = "stylesheet"; l.href = "record.css?v=1"; await new Promise(r => { l.onload = l.onerror = r; document.head.append(l); }); }
-    const [ui, data] = await Promise.all([import("./record.js?v=2"), import("./record-data.js?v=2")]);
+    const [ui, data] = await Promise.all([import("./record.js?v=2"), import("./record-data.js?v=3")]);
     const x = await data.loadExtras({ c: sbClient(), all: sbAll, toMs });
     if (stale()) return;
     x.by = new Map(); x.works.forEach(w => (x.by.get(w.e) || x.by.set(w.e, []).get(w.e)).push(w)); me.x = x;

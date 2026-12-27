@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY Word Dice 설명서</title>
+<link rel="icon" href="../assets/myeverse/logo.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="core/style.css?v=1">
+<link rel="stylesheet" href="../assets/themes/mv-theme.css?v=3">
+<script>
+(function () {
+  try {
+    var L = localStorage;
+    var d = L.getItem("mv_design") || L.getItem("myrp_design") || L.getItem("mkp_design") || L.getItem("wa_design") || L.getItem("mv_design_default") || "";
+    if (/^(glass|bento|pop|clay|journal|midnight)$/.test(d)) document.documentElement.setAttribute("data-design", d);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html#/">
+    <img src="../assets/myeverse/logo.svg" alt="MYeVerse" width="40" height="40">
+    <div>
+      <h1>MY Word Dice 설명서</h1>
+      <p>학생용 한 쪽 안내 · <span class="brand-mark">MYeVerse</span></p>
+    </div>
+  </a>
+  <div class="top-actions">
+    <a class="btn navy sm" href="index.html#/">게임으로 돌아가기</a>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>어떻게 노나요?</h2>
+    <p>주사위 판에서 <strong>가로·세로·대각선으로 붙어 있는 글자</strong>를 이어 <strong>3글자 이상 영어 단어</strong>를 찾아요.</p>
+    <ul>
+      <li><strong>이어서 만들기:</strong> 손가락이나 마우스로 글자를 쭉 끌어 잇고 손을 떼면 바로 채점돼요.</li>
+      <li><strong>눌러서 만들기:</strong> 글자를 하나씩 누른 뒤, 마지막 글자를 한 번 더 누르거나 <b>확인</b> 단추를 눌러요.</li>
+      <li><strong>키보드로 치기 (PC):</strong> 한글 입력 상태여도 영어 글자를 바로 칠 수 있고, <b>Enter</b>로 제출해요.</li>
+      <li><strong>규칙:</strong> 한 주사위는 한 단어에 한 번만 써요. <b>Qu</b>는 두 글자지만 주사위 한 면이에요.</li>
+      <li><strong>판 돌리기:</strong> <b>돌리기</b> 단추로 주사위 판을 90도씩 돌려 보면 숨은 단어가 더 잘 보여요.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>점수와 별 표시</h2>
+    <div class="tbl-wrap">
+      <table class="tt">
+        <thead><tr><th>글자 수</th><th>3~4글자</th><th>5글자</th><th>6글자</th><th>7글자</th><th>8글자 이상</th></tr></thead>
+        <tbody>
+          <tr><td>사전 단어</td><td>1점</td><td>2점</td><td>3점</td><td>5점</td><td>11점</td></tr>
+          <tr><td><b>★ 단어장 단어</b></td><td><b>2점</b></td><td><b>4점</b></td><td><b>6점</b></td><td><b>10점</b></td><td><b>22점</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">고른 단어장에 들어 있는 단어를 찾으면 점수가 2배가 되고 별(★) 표시가 붙어요.</p>
+  </section>
+
+  <section class="card">
+    <h2>5가지 놀이 방식</h2>
+    <ul>
+      <li><strong>풀이 임무:</strong> 판에 숨은 단어장 단어 5개의 영영풀이·한국어 뜻을 보고 찾아요. 시간 제한이 없고 도움(첫 글자 → 길 보기)을 쓸 수 있어요.</li>
+      <li><strong>3분 도전:</strong> 3분 안에 최대한 많은 단어를 찾아 높은 점수에 도전해요.</li>
+      <li><strong>느긋하게:</strong> 시간 제한 없이 여유롭게 단어를 찾고 별점을 모아요.</li>
+      <li><strong>오늘의 판:</strong> 날짜마다 모든 친구가 똑같은 글자판으로 겨뤄요.</li>
+      <li><strong>함께하기:</strong> 전자칠판에서 A팀(▲)과 B팀(●)이 30초씩 번갈아 찾아요.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>판이 끝난 뒤 공부하는 법</h2>
+    <p>게임이 끝나면 <strong>못 찾은 단어장 단어</strong>가 한눈에 정리돼요. 단어 옆 <b>듣기</b> 단추로 원어민 발음을 듣고, <b>길 보기</b> 단추를 눌러 주사위 판 어디에 숨어 있었는지 확인한 뒤 <strong>틀린 단어만 다시 하기</strong>로 복습해 보세요!</p>
+  </section>
+</main>
+<script src="../assets/myeverse-brand.js?v=3" defer></script>
+</body>
+</html>

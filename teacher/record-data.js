@@ -59,7 +59,7 @@ const ROWS = [
   ["lang", ["sgym"], "영어 문장 만들기 연습", "MY Sentence Gym", l => ({ value: `${l.length}번`, note: acc(l), items: byTitle(l, /^문장 체육관 · /) })],
   ["lang", ["steps"], "기초 영어 단계 공부", "MY Basic Steps", l => ({ value: `${uniq(l, e => e.unit)}개 단원`, note: avgText(l), items: byTitle(l, /^$/) })],
   ["lang", ["boost"], "기초 영어 다지기", "MY Basic Boost", l => ({ value: `${uniq(l, e => e.unit)}개 주제`, note: avgText(l), items: byTitle(l, /^기초학력 /) })],
-  ["lang", ["warcade", "wquest", "wordrush", "myarcade"], "낱말과 문장 놀이", "MY Word Arcade · MY Word Quest", l => ({ value: `${comma(l.reduce((t, e) => t + (num(e.plays) || 1), 0))}판`, note: acc(l),
+  ["lang", ["warcade", "wquest", "wordsearch", "crossword", "hangman", "worddice", "mindreader", "wordrush", "myarcade"], "낱말과 문장 놀이", "MY Word Arcade · MY Word Quest · 단어 게임", l => ({ value: `${comma(l.reduce((t, e) => t + (num(e.plays) || 1), 0))}판`, note: acc(l),
     items: byTitle(l, /^(Word Arcade|Word Rush|English Arcade|단어 퀘스트) · /, () => "") })],
   ["habit", ["daily"], "날마다 하는 영어 공부", "MY Daily", l => ({ value: `${l.length}일`, note: `그날 할 일을 모두 마친 날 ${l.filter(e => e.s === e.n).length}일` })],
   ["habit", ["today"], "오늘의 영어 읽고 퀴즈 풀기", "MY Today", l => ({ value: `${uniq(l, e => kday(e.t))}일`, note: acc(l) })],

@@ -28,6 +28,7 @@
 | `myeverse/` | MYeVerse 첫 페이지 | ChatGPT | ChatGPT (새 앱 카드 추가만 Claude) |
 | `my-english-arcade/` | MY English Arcade (2026-12-23 Word Arcade로 합침, 옛 주소는 자동 이동) | Codex | Codex (로그인 기록: `AUTH-HANDOFF.md`) |
 | `wordquest/` | MY Word Quest | Codex (게임·화면·문제 엔진) | Codex · 로그인/DB(`js/api.js`, `supabase_wq.sql`)는 Claude |
+| `wordsearch/`, `crossword/`, `hangman/`, `worddice/`, `mindreader/` | 단어 게임 5종 로그인 버전: MY Word Search(25), MY Crossword(26), MY Hangman(27), MY Word Dice(28), MY Mind Reader(29) | Codex (낱말 찾기·가로세로 퍼즐·낱말 구조대) + Antigravity (글자판 낱말 찾기·스무고개) | Claude. 로그인·저장·교사 통계는 `wordgames/api.js` 하나를 함께 씀 (표 wg_*, `wordgames/supabase_wg.sql`, 단어장 `wordgames/books/`) |
 | `quizbattle/` | MY Quiz Battle (실시간 퀴즈, MY Kahoot 다음 버전) | Codex (게임·화면·음악·모드, 작업 폴더 `★ChatGPT★/영어 학습 게임/quizbattle`) | Codex · 로그인/실시간/DB(`js/api.js`, `js/api.supabase.js`, `supabase_qb.sql`, `supabase_qb_arcade.sql`)는 Claude |
 | `grammartest/` | MY Grammar Test | Claude (엔진·화면·로그인·DB `supabase_gt.sql`) | Claude · 문항·단원 목록은 `grammar2/data`를 함께 써요 |
 | `vocab/` | MY Vocab Test | Codex (문항 은행·적응형 엔진·화면) | Codex · 로그인/DB(`js/api.js`, `supabase_vt.sql`)는 Claude |

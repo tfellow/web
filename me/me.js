@@ -30,6 +30,11 @@ const APPS = [
   ["warcade", 22, "MY Word Arcade", "교과서 단어 게임", "🕹️", "wordarcade/", "word-arcade.jpg?v=2"],
   ["wquest", 23, "MY Word Quest", "단계별 단어 퀘스트", "🔤", "wordquest/", "word-quest.jpg"],
   ["sgym", 24, "MY Sentence Gym", "교과서 문장 게임", "🏋️", "sentence/", "sentence-gym.jpg"],
+  ["wordsearch", 25, "MY Word Search", "낱말 찾기", "🔎", "wordsearch/", "wordsearch.jpg"],
+  ["crossword", 26, "MY Crossword", "가로세로 낱말 퍼즐", "✏️", "crossword/", "crossword.jpg"],
+  ["hangman", 27, "MY Hangman", "낱말 구조대", "🎈", "hangman/", "hangman.jpg"],
+  ["worddice", 28, "MY Word Dice", "글자판 낱말 찾기", "🎲", "worddice/", "worddice.jpg"],
+  ["mindreader", 29, "MY Mind Reader", "마음을 읽는 스무고개", "🦉", "mindreader/", "mindreader.jpg"],
   ["myarcade", 22, "English Arcade", "지난 기록", "🎮", "wordarcade/", "english-arcade.jpg", "old"],
   ["wordrush", 22, "Word Rush", "지난 기록", "🏁", "wordarcade/", "word-rush.jpg", "old"],
   ["grammar", 31, "MY Grammar", "문법 배우고 풀기", "✏️", "grammar/", "grammar.jpg"],
@@ -123,7 +128,7 @@ const REC = {
   daily: d => [`${d.days}일 공부`, `모두 마친 날 ${d.full}일 · 모은 별 ${d.stars}개`],
   retry: r => [`졸업한 문제 ${r.done}개`, `다시 푼 문제 ${num(r.n)}개 · 맞힘 ${r.acc}%`],
   today: t => [`퀴즈 ${t.n}일${t.avg != null ? " · " + t.avg + "%" : ""}`, t.q ? `${t.q}문제 풀이` : ""],
-  warcade: game, myarcade: game, wordrush: game, wquest: game, sgym: game, qbattle: battle, kahoot: battle,
+  warcade: game, myarcade: game, wordrush: game, wquest: game, sgym: game, wordsearch: game, crossword: game, hangman: game, worddice: game, mindreader: game, qbattle: battle, kahoot: battle,
 };
 function rec(id, d) { try { const r = REC[id](d); return [r[0], r.slice(1).filter(Boolean)]; } catch (e) { console.warn(id, e); return ["기록 있음", []]; } }
 
