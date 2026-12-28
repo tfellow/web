@@ -87,7 +87,18 @@ const g=()=>CH[who].g,FREE='지금은 모든 캐릭터와 옷을 자유롭게 �
 // 얼굴 고르기 단추에 쓸 작은 그림 (머리 쪽만)
 const faces={};
 function face(c,hk){const key=c+'/'+(hk||'');if(faces[key])return faces[key];const s=.3,v=render(c,null,hk?{hair:[hk,0]}:{},s),w=P.char[CH[c].g].w*s,t=mk(Math.round(w),Math.round(P.char[CH[c].g].h*s*.27));t.getContext('2d').drawImage(v,-PAD*s,-TOP*s);return faces[key]=t}
-function draw(){
+// 색깔 칸은 고른 옷이 있는 줄 바로 아래에 열려요 (목록이 길어도 색을 바로 바꿀 수 있게)
+let tapped=null;
+function place(){
+  const L=$('items'),C=$('color');L.after(C);const on=L.querySelector('button.on:not(.none)');
+  if(on){let e=on;while(e.nextElementSibling&&e.nextElementSibling.offsetTop===on.offsetTop)e=e.nextElementSibling;e.after(C)}
+  if(tapped===null)return;const y=tapped;tapped=null;if(!on)return;
+  // 누른 옷이 화면에서 움직이지 않게 하고, 색깔 칸이 아래로 가려지면 보일 만큼만 올려요
+  window.scrollBy(0,on.getBoundingClientRect().top-y);
+  const low=innerHeight-(($('cart').classList.contains('on')&&!$('cart').hidden)?$('cart').offsetHeight+16:8),d=C.getBoundingClientRect().bottom-low;if(d>0)window.scrollBy(0,d);
+}
+function draw(){$('items').after($('color'));paint();place()}
+function paint(){
   render(who,$('big'));stage();const on=shop();
   const sky=!!(S&&S.lit);if(mode==='sky'&&!sky||mode==='mine'&&!on)mode='shop';
   $('mode').hidden=!on&&!sky;$('mode').replaceChildren();[...(on?[['shop','🛍️ 별 상점'],['mine','🧺 내 옷장']]:[['shop','👕 꾸미기']]),...(sky?[['sky','🌌 별자리']]:[])].forEach(([k,n])=>btn($('mode'),n,k===mode,()=>{if(mode===k)return;mode=k;if(k==='mine'&&trying().length)takeOff();else draw()}));
@@ -109,7 +120,7 @@ function draw(){
   const list=itemsOf(g(),tab).filter(k=>!on||price(g(),tab,k)!==undefined&&(mode==='shop'||mine(g(),tab,k).length));
   list.forEach(k=>{
     const one=tab==='pet'||tab==='hair',own=on?mine(g(),tab,k):[];let c=cur&&cur[0]===k?cur[1]:(DEF[k]??0);if(locked()&&!one&&!(cur&&cur[0]===k)&&own.length&&!own.includes(c))c=own[0];
-    btn($('items'),tab==='hair'?HAIR[k][0]:tab==='pet'?PET[k][0]:NM[g()][k]||k,cur&&cur[0]===k,()=>{if(!cur||cur[0]!==k){puton(tab,[k,one?0:!locked()&&cur&&!fixed(g(),cur[0])?cur[1]:c]);if(tab==='tie')withShirt();change()}}).prepend(copy(tab==='hair'?face(who,k):look(g(),tab,k,c)));
+    btn($('items'),tab==='hair'?HAIR[k][0]:tab==='pet'?PET[k][0]:NM[g()][k]||k,cur&&cur[0]===k,e=>{tapped=e.currentTarget.getBoundingClientRect().top;if(!cur||cur[0]!==k){puton(tab,[k,one?0:!locked()&&cur&&!fixed(g(),cur[0])?cur[1]:c]);if(tab==='tie')withShirt();change()}else place()}).prepend(copy(tab==='hair'?face(who,k):look(g(),tab,k,c)));
     if(on){const p=price(g(),tab,k),h=S.own[id(g(),tab,k)],s=document.createElement('span');s.className='tag'+(p&&!h?'':' have');s.textContent=!p?'기본':h?'내 옷장':'⭐ '+p;$('items').lastChild.append(s)}});
   if(on&&!list.length){const p=para('아직 없어요. 별 상점에서 골라 보세요.');p.className='note';$('items').append(p)}
   if(tab==='hair'){$('ch').textContent=cur?`머리 색: ${HAIR[cur[0]][0]}`:'머리 색: 원래 색';$('cols').innerHTML='<p>머리카락 색만 바뀌어요. ‘원래 색’을 누르면 처음 색으로 돌아가요.</p>';return}
@@ -117,7 +128,8 @@ function draw(){
   if(cur&&fixed(g(),cur[0])){$('ch').textContent=NM[g()][cur[0]];$('cols').innerHTML='<p>색이 정해져 있어요. 다른 소품의 색을 바꿔서 어울리게 꾸며 보세요.</p>';return}
   $('ch').textContent=cur?`${NM[g()][cur[0]]} 색깔: ${COL[cur[1]][0]}`:'색깔';
   const ownC=cur&&locked()?mine(g(),tab,cur[0]):null;
-  if(cur)COL.forEach(([n,h],i)=>{if(ownC&&mode==='mine'&&!ownC.includes(i))return;const b=btn($('cols'),'',i===cur[1],()=>{if(cur[1]!==i){cur[1]=i;change()}});b.style.background=h;b.setAttribute('aria-label',n+(ownC&&ownC.includes(i)?' (가진 색)':''));b.title=n;if(ownC&&ownC.length<COL.length&&ownC.includes(i))b.classList.add('mine')});
+  if(cur){COL.forEach(([n,h],i)=>{if(ownC&&mode==='mine'&&!ownC.includes(i))return;const b=btn($('cols'),'',i===cur[1],()=>{if(cur[1]!==i){cur[1]=i;change()}});b.style.background=h;b.setAttribute('aria-label',n+(ownC&&ownC.includes(i)?' (가진 색)':''));b.title=n;if(ownC&&ownC.length<COL.length&&ownC.includes(i))b.classList.add('mine')});
+    if(ownC&&mode==='mine'&&ownC.length<COL.length)$('cols').append(para('다른 색은 별 상점에서 ⭐ 1개로 더할 수 있어요.'))}
   else $('cols').innerHTML='<p>먼저 위에서 하나를 골라 주세요.</p>';
 }
 // 행성 배경 (MY Daily 와 같은 배경). 눌러서 미리 보고, 가진 배경은 바로 써요
@@ -196,13 +208,13 @@ function wire(){
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)save();
     // 다른 앱에서 공부하고 돌아오면 별을 새로 세요
     else if(!document.hidden&&S&&!saving&&Date.now()-got>30000&&!$('app').hidden)reload().then(draw)});
-  $('purse').onclick=starBook;window.addEventListener('resize',()=>stage());
+  $('purse').onclick=starBook;window.addEventListener('resize',()=>{stage();place()});
   $('ask').addEventListener('click',e=>{if(e.target.id==='ask')closeAsk()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
 }
 let parts=null;
 window.PL={
   // 교사 화면도 그림이 필요해서 따로 불러요
-  ready:()=>parts||(parts=loadParts("parts2.json?v=15")),
+  ready:()=>parts||(parts=loadParts("parts2.json?v=16")),
   async start(o){
     api=o.api;$('loading').hidden=false;
     try{await window.PL.ready()}catch(e){console.warn(e);$('loading').textContent='그림을 불러오지 못했어요. 새로고침해 주세요.';return}

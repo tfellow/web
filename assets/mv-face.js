@@ -2,7 +2,7 @@
  * 어느 앱에서나 내 캐릭터의 얼굴(가슴 위)을 가볍게 보여 줘요. 옷 그림 전체(parts2.json, 4.4MB)를 받지 않고
  * planet/face/ 에서 그 캐릭터에 필요한 조각만 받아요 (한 명에 그림 3~8장, 모두 합쳐 100KB 이하).
  *
- * 쓰는 법: <script src="../assets/mv-face.js?v=9" defer></script> 를 넣고
+ * 쓰는 법: <script src="../assets/mv-face.js?v=10" defer></script> 를 넣고
  *   <mv-face look="pl:g0;top=cardigan.6;hat=beret.6"></mv-face>   크기는 글자 크기를 따라가요 (1.3em)
  *   <mv-face nick="상식요정" size="30"></mv-face>   닉네임만 쓰면 서버(pl_looks)에서 그 캐릭터를 찾아 그려요. size 는 px.
  *       캐릭터가 없으면 닉네임 첫 글자 동그라미가 나와요. quiet 를 붙이면 캐릭터가 없을 때 아무것도 안 나와요.
@@ -15,7 +15,7 @@
 (function(){
 "use strict";
 if(window.mvFace)return;
-const V=9,SIZE=240,DOWN=36,BASE=new URL("../planet/face/",document.currentScript.src).href;
+const V=10,SIZE=240,DOWN=36,BASE=new URL("../planet/face/",document.currentScript.src).href;
 const SLOTS=["top","one","tie","outer","neck","face","hat","hair"],ORDER=["one","top","tie","outer","HEAD","neck","face","hat"];
 const RE=/^pl:(g[0-9]|b[0-7])((?:;[a-z]{2,6}=[a-z0-9]{2,16}\.\d{1,2}){0,8})$/;
 let meta=null;
@@ -41,8 +41,10 @@ function parse(s,M){
     if(k==="hair"){if(M.hair[n])w.hair=n;continue}
     const it=M[g].item[n];if(it&&it.s===k&&+c<M.col.length)w[k]=[n,+c];
   }
-  if(w.one)for(const k of M.off.one)delete w[k];
-  if(w.outer&&w.top&&M.jacket.includes(w.top[0]))delete w.top;
+  // 코트와 할머니 조끼(M.coat)는 한 벌 옷이나 재킷 위에도 입어요
+  const coat=w.outer&&(M.coat||[]).includes(w.outer[0]);
+  if(w.one)for(const k of M.off.one)if(k!=="outer"||!coat)delete w[k];
+  if(w.outer&&!coat&&w.top&&M.jacket.includes(w.top[0]))delete w.top;
   if(w.tie&&w.top&&M.notie.includes(w.top[0]))delete w.tie;
   return {g,n:g[0],h:+m[1][1],chr:m[1],w};
 }
@@ -68,12 +70,12 @@ function hairHead(head,hp,mask,H,hex){
 }
 // 소매가 긴 겉옷을 입었을 때 안쪽 옷과 맨몸이 보여도 되는 곳 (dress.js 의 cover)
 function cover(im,it,cx){
-  const o=mk(SIZE,SIZE),q=ctx(o);q.drawImage(im,it.x,it.y);
-  const A=q.getImageData(0,0,SIZE,SIZE).data,on=(x,y)=>A[(y*SIZE+x)*4+3]>230,first=[],last=[];
-  for(let x=0;x<SIZE;x++){first[x]=last[x]=-1;for(let y=0;y<SIZE;y++)if(on(x,y)){if(first[x]<0)first[x]=y;last[x]=y}}
+  const o=mk(SIZE,SIZE),q=ctx(o),zz=it.z||1;q.drawImage(im,it.x,it.y,im.width/zz,im.height/zz);
+  const A=q.getImageData(0,0,SIZE,SIZE).data,on=(x,y)=>A[(y*SIZE+x)*4+3]>230,last=[];
+  for(let x=0;x<SIZE;x++){last[x]=-1;for(let y=0;y<SIZE;y++)if(on(x,y))last[x]=y}
   const l=last.findIndex(v=>v>=0),r=SIZE-1-[...last].reverse().findIndex(v=>v>=0);
   const make=ok=>{const m=mk(SIZE,SIZE),z=ctx(m),D=z.createImageData(SIZE,SIZE);for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++)if(on(x,y)||ok(x,y,Math.abs(x-cx)))D.data[(y*SIZE+x)*4+3]=255;z.putImageData(D,0,0);return m};
-  return {top:make((x,y,d)=>d<50),hood:make((x,y,d)=>d<50||d<80&&y<first[x]&&y<188+(80-d)*.2),body:make((x,y,d)=>d<50||y>last[Math.min(r,Math.max(l,x))])};
+  return {top:make((x,y,d)=>d<50),body:make((x,y,d)=>d<50||y>last[Math.min(r,Math.max(l,x))])};
 }
 // 숄 밖으로 나온 어깨를 지울 곳 (dress.js 의 wrap)
 function wrap(im,it,cx){
@@ -93,13 +95,13 @@ function trim(im,it,k){
   for(let x=0;x<SIZE;x++){const n=(x<l?f[l]+(l-x)*.8:x>r?f[r]+(x-r)*.8:f[x]<0?-T:f[x])+2-T;for(let y=0;y<SIZE&&y<n+1;y++)D.data[(y*SIZE+x)*4+3]=255*Math.min(1,Math.max(0,n-y+.5))}
   c.putImageData(D,0,0);return m;
 }
-function cut(im,x0,y0,m){const v=mk(SIZE,SIZE),x=ctx(v);x.drawImage(im,x0,y0);x.globalCompositeOperation="destination-in";x.drawImage(m,0,0);return v}
+function cut(im,x0,y0,m,z=1){const v=mk(SIZE,SIZE),x=ctx(v);x.drawImage(im,x0,y0,im.width/z,im.height/z);x.globalCompositeOperation="destination-in";x.drawImage(m,0,0);return v}
 
 async function draw(s){
   const M=await getMeta(),L=parse(s,M);if(!L)throw new Error("face look");
   const C=M[L.g],I=C.item,w=L.w,n=L.n,A={},jobs=[["body",n+"-body"],["head",n+"-head"+L.h]];
   if(w.hair)jobs.push(["hair",n+"-hair"+L.h]);
-  for(const k in w)if(k!=="hair"){const it=I[w[k][0]];if(!it.none)jobs.push([k,n+"-"+w[k][0]]);if(it.e)jobs.push([k+"-e",n+"-"+w[k][0]+"-e"]);if(it.o&&w.tie)jobs.push([k+"-o",n+"-"+w[k][0]+"-o"])}
+  for(const k in w)if(k!=="hair"){const it=I[w[k][0]];if(!it.none)jobs.push([k,n+"-"+w[k][0]]);if(it.e)jobs.push([k+"-e",n+"-"+w[k][0]+"-e"]);if(it.h&&w.outer)jobs.push([k+"-h",n+"-"+w[k][0]+"-h"]);if(it.o&&w.tie)jobs.push([k+"-o",n+"-"+w[k][0]+"-o"])}
   await Promise.all(jobs.map(([k,f])=>load(f).then(i=>A[k]=i)));
   const v=mk(SIZE,SIZE),x=ctx(v);x.imageSmoothingQuality="high";
   // 얼굴 크기는 모자와 상관없이 같아요. 모자가 높으면 그림을 아래로 내려서 모자 위가 보이게 해요 (마법사 모자 끝은 살짝 잘려요)
@@ -119,7 +121,11 @@ async function draw(s){
       if(i)x.drawImage(i,0,0);else x.drawImage(A.head,p[0],p[1]);continue}
     if(!w[k]||!A[k])continue;
     const it=I[w[k][0]],i=it.f?A[k]:dye(A[k],M.col[w[k][1]]),z=it.z||1;
-    if(k==="top"&&ow)x.drawImage(cut(i,it.x,it.y,w.top[0]==="hoodie"?ow.hood:ow.top),0,0);
+    if((k==="top"||k==="one")&&ow)x.drawImage(cut(i,it.x,it.y,ow.top,z),0,0);
+    else if(k==="outer"&&A["top-h"]){   // 후드티 모자는 겉옷 밖으로 (dress.js 의 overHood)
+      const h=I[w.top[0]],n=h.n,r=n[n.length-1];
+      x.save();x.beginPath();x.rect(0,0,SIZE,SIZE);x.moveTo(n[0][0],0);for(const p of n)x.lineTo(p[0],p[1]);x.lineTo(r[0],0);x.closePath();x.clip("evenodd");
+      x.drawImage(i,it.x,it.y,i.width/z,i.height/z);x.restore();x.drawImage(dye(A["top-h"],M.col[w.top[1]]),h.h[0],h.h[1])}
     else if(k==="face"){const e=M.eye[L.chr];x.drawImage(i,e[0]+it.x,e[1]+it.y,i.width/z,i.height/z)}
     else x.drawImage(i,it.x,it.y,i.width/z,i.height/z);
     if(A[k+"-o"])x.drawImage(dye(A[k+"-o"],M.col[w[k][1]]),it.o[0],it.o[1]);   // 옷에 그려진 넥타이를 덮어요

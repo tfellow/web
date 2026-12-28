@@ -20,9 +20,9 @@ main.dress{max-width:1180px;margin:auto;display:grid;grid-template-columns:minma
 .tabs button,.act button{min-height:46px;padding:0 15px;border-radius:14px;border:2px solid #ded7f7;background:#fff;font-weight:700;font-size:16px}
 .tabs .on{background:#4b3fa8;border-color:#4b3fa8;color:#fff}
 #items{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:14px 0}
-#items button{background:#f5f2ff;border:3px solid #0000;border-radius:18px;padding:8px 6px 9px;font-weight:700;font-size:15.5px;min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+#items>button{background:#f5f2ff;border:3px solid #0000;border-radius:18px;padding:8px 6px 9px;font-weight:700;font-size:15.5px;min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
 #items canvas{width:100%;height:82px;object-fit:contain}
-#items .on{border-color:#ffb703;background:#fff3cf}
+#items>.on{border-color:#ffb703;background:#fff3cf}
 #items .none{justify-content:center}
 .tabs .dim{opacity:.45}
 #items .note{grid-column:1/-1;margin:6px 2px;font-size:16px;line-height:1.6;color:#5f5888;word-break:keep-all}
@@ -30,6 +30,8 @@ h2{font-size:17px;margin:4px 0 8px}
 #cols{display:flex;flex-wrap:wrap;gap:9px;min-height:50px}
 #cols button{width:48px;height:48px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d6cff0;padding:0}
 #cols .on{box-shadow:0 0 0 4px #ffb703}
+/* 고른 옷이 있는 줄 바로 아래에 열리는 색깔 칸 */
+#items #color{grid-column:1/-1;background:#fff3cf;border:3px solid #ffb703;border-radius:18px;padding:10px 12px 12px}#items #cols{min-height:0}#items #cols p{margin:0;flex-basis:100%}
 #cols p{margin:8px 0;font-size:16px;color:#5f5888}
 .act{margin-top:16px;padding-top:14px;border-top:2px dashed #e5dffa}
 @media(max-width:760px){main.dress{grid-template-columns:1fr;gap:12px}main.dress>section:first-child{display:contents}#stage{height:40vh;min-height:260px;position:sticky;top:6px;z-index:3;box-shadow:0 6px 18px #17124a88}#who{margin-top:0}.sex{margin-top:0}#who{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scroll-snap-type:x proximity}#who button{flex:0 0 82px;scroll-snap-align:start}#who canvas{width:74px}#items{grid-template-columns:repeat(3,1fr)}.tabs button,.act button{padding:0 12px}}
