@@ -1,0 +1,8 @@
+table{width:100%;border-collapse:collapse;background:#191043dd}th,td{padding:.65em;border:1px solid #897fc6;text-align:left}th{color:#ffe573}.guide p{text-align:left;line-height:1.75}.guide h2{margin-top:20px;color:#91f4ff}.guide .tiles{font-size:min(13vw,72px)}.example{border-radius:16px;padding:16px}
+@page{size:A4;margin:12mm}
+@media print{
+ :root,body,main,dialog,*{color:black!important;background:white!important;text-shadow:none!important;box-shadow:none!important}
+ #sky,.controls,.burst,dialog>button,body:has(dialog[open]) main,dialog::backdrop{display:none!important}
+ dialog[open]{display:block;position:static;max-height:none;max-width:none;width:100%;padding:0;overflow:visible;border:0}
+ .review{display:block;columns:2}.review button{display:block;width:100%;padding:4px;break-inside:avoid}.wordRow,.wordRow strong,table{font-size:10pt}tr{break-inside:avoid}
+}

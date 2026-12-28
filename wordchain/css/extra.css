@@ -1,0 +1,4 @@
+.play .soloRobot{position:absolute;left:2%;top:9%;font-size:min(13vw,9vh);pointer-events:none}@media(min-aspect-ratio:1/1){.play .soloRobot{font-size:min(12vw,21vh);top:13%;left:1.5%}}.soloRobot>.art{font-size:1em}
+.review{display:grid;gap:8px;text-align:left}.review button{margin:0;padding:12px}.wordRow{display:grid;grid-template-columns:1fr 1.2fr auto auto;align-items:center;gap:.5em;text-align:left}.wordRow strong{font:700 clamp(18px,2vw,25px) var(--display);color:var(--ice)}.mine{border-color:var(--sun)}
+.alphabet{display:grid;grid-template-columns:repeat(13,1fr);gap:6px}.alphabet button{font:700 20px var(--display);padding:10px 0;border-radius:10px}.collected{background:#ffe457;color:#311551}
+@media(max-width:700px){.alphabet{grid-template-columns:repeat(7,1fr)}.wordRow{font-size:14px}.soloRobot{left:5%}}
