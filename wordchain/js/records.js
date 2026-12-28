@@ -1,8 +1,9 @@
-import {admin,records} from './api.js?v=1'
-import {main,div,btn,el,pop,note,put,rank,sc,place} from './ui.js?v=1'
-import {brand} from './common.js?v=1'
-import {review} from './solo.js?v=1'
-import {display} from './board.js?v=1'
+import {admin,records} from './api.js?v=2'
+import {posRule} from './rules.js?v=2'
+import {main,div,btn,el,pop,note,put,rank,sc,place} from './ui.js?v=2'
+import {brand} from './common.js?v=2'
+import {review} from './solo.js?v=2'
+import {display} from './board.js?v=2'
 function table(head,rows){
  const t=el('table')
  for(const [i,row] of [head,...rows].entries())t.append(el('tr','',...row.map(v=>el(i?'td':'th','',v??'—'))))
@@ -24,7 +25,7 @@ export async function past(dict,back,sample){
  const panel=div('panel stack',el('h1','','지난 게임'))
  if(!list.length)panel.append('마친 게임이 여기에 쌓여요.')
  for(const g of list){
-  panel.append(btn(div('stack',g.title+' · '+new Date(g.at).toLocaleString('ko-KR'),div('muted',(g.mode==='team'?'단체전':'개인전')+' · '+g.count+'명 · '+g.cars+'칸'),div('score',g.top.map(p=>p.nick+' '+p.score+'점').join('   '))),async()=>{
+  panel.append(btn(div('stack',g.title+' · '+new Date(g.at).toLocaleString('ko-KR'),div('muted',(g.mode==='team'?'단체전':'개인전')+(posRule(g.pos)?' · '+(g.pos==='mix'?'품사 바꾸기':posRule(g.pos)):'')+' · '+g.count+'명 · '+g.cars+'칸'),div('score',g.top.map(p=>p.nick+' '+p.score+'점').join('   '))),async()=>{
    const r=await records.game(g.gameId)
    const head=['순위','닉네임','이름','학번','팀','점수','뽑힘','따라 쓰기','낱말']
    const above=(a,b)=>a.score-b.score||a.wins-b.wins

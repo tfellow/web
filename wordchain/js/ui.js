@@ -1,6 +1,6 @@
 import {faceEl,bodyEl} from './avatar.js'
-import {linkIndex,EVENTS} from './rules.js'
-import {sound,toggle,enabled} from './sound.js?v=1'
+import {linkIndex,EVENTS,POS} from './rules.js?v=2'
+import {sound,toggle,enabled} from './sound.js?v=2'
 export const main=document.querySelector('main'),query=new URLSearchParams(location.search),scene=query.get('scene')
 if(scene)document.body.classList.add('scene')
 export const names=['달빛 정거장','오로라 행성','사탕 성운','토성 고리 철길','은하 종착역']
@@ -42,13 +42,15 @@ export function sky(i){
  const e=document.querySelector('#sky')
  e.dataset.i=i;e.style.setProperty('--photo','url("../img/'+(i<0?'title':'bg'+(i+1))+'.webp")')
 }
-export function tiles(word,cls=''){
- const line=div('tiles '+cls)
+export function tiles(word,letter){
+ const line=div('tiles'),link=linkIndex(word,letter)
  line.style.setProperty('--n',Math.max(5,word.length))
- Array.from(word).forEach((c,i)=>line.append(div(i===linkIndex(word)?'gold':'',c)))
+ Array.from(word).forEach((c,i)=>line.append(div(i===link?'gold':'',c)))
  return line
 }
 export const eventText=s=>s.event?EVENTS[s.event].icon+' '+EVENTS[s.event].name+(s.gold?' '+s.gold.toUpperCase()+' +5':s.event==='box'?' +1~10':''):''
+// 품사 이름표 (판의 품사 n v a d)
+export const posTag=p=>el('span','posTag pos-'+p,POS[p].name,el('small','',POS[p].en))
 export function pop(...kids){
  const d=el('dialog','',btn('닫기',()=>d.close(),'small close'),...kids)
  d.onclose=()=>d.remove();document.body.append(d);d.showModal();return d

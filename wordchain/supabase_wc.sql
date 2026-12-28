@@ -24,6 +24,8 @@ create or replace function public.wc_ms(t timestamptz) returns bigint language s
 
 -- 1) 낱말 사전 (교사 화면의 "사전 올리기"가 채워요. 원본: ★Claude★/MY Word Chain/data/words.tsv)
 create table if not exists public.wc_words (w text primary key, base text not null, lv int not null default 4, ko text);
+-- pos: 품사 (1 명사, 2 동사, 4 형용사, 8 부사를 더한 수. 0 은 그 밖의 말) + 16 × 볼트와 힌트가 골라도 되는 품사(우리말 뜻도 그 품사인 것만). 2026-12-29
+alter table public.wc_words add column if not exists pos int not null default 0;
 create index if not exists wc_words_pick_idx on public.wc_words (left(w, 1), lv) where ko is not null and w = base;
 create table if not exists public.wc_words_extra (w text primary key check (w ~ '^[a-z]{2,20}$'), kind text not null check (kind in ('add', 'block')), ko text, by_email text, created_at timestamptz not null default now());
 
@@ -32,6 +34,13 @@ create or replace function public.wc_base(p_w text) returns text
 language sql stable security definer set search_path = public as $$
   select case (select kind from public.wc_words_extra where w = p_w) when 'block' then null when 'add' then p_w
     else (select base from public.wc_words where w = p_w) end
+$$;
+-- 그 품사로 쓰는 낱말인가 (n 명사, v 동사, a 형용사, d 부사). 품사를 정하지 않았거나 선생님이 더한 낱말이면 늘 맞아요
+create or replace function public.wc_bit(p_pos text) returns int language sql immutable as $$ select case p_pos when 'n' then 1 when 'v' then 2 when 'a' then 4 when 'd' then 8 else 15 end $$;
+create or replace function public.wc_is(p_w text, p_pos text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select p_pos is null or exists (select 1 from public.wc_words_extra where w = p_w and kind = 'add')
+    or coalesce((select pos & public.wc_bit(p_pos) > 0 from public.wc_words where w = p_w), false)
 $$;
 -- 다음 첫 글자: x로 끝나면 그 앞 글자
 create or replace function public.wc_next(p_w text) returns text language sql immutable as $$
@@ -61,6 +70,7 @@ create table if not exists public.wc_games (
   last        jsonb,
   created_at  timestamptz not null default now(), started_at timestamptz, ended_at timestamptz
 );
+alter table public.wc_games add column if not exists pos text, add column if not exists prev_pos text;
 create unique index if not exists wc_games_pin_idx on public.wc_games (pin) where status in ('lobby', 'play');
 create index if not exists wc_games_time_idx on public.wc_games (created_at desc);
 create table if not exists public.wc_players (
@@ -95,6 +105,13 @@ create unique index if not exists wc_plays_base_idx on public.wc_plays (game_id,
 create unique index if not exists wc_plays_side_idx on public.wc_plays (game_id, round, user_id) where kind in ('also', 'entry');
 create index if not exists wc_plays_user_idx on public.wc_plays (user_id);
 
+-- 이 게임에서 못 쓰는 낱말: '지난 게임 낱말 안 쓰기', '오늘 쓴 낱말 안 쓰기'를 고르면 출발할 때 채워요
+create table if not exists public.wc_ban (
+  game_id text not null references public.wc_games (id) on delete cascade,
+  base    text not null,
+  primary key (game_id, base)
+);
+
 -- 3) 혼자 연습 (볼트와)
 create table if not exists public.wc_solo (
   id      bigint generated always as identity primary key,
@@ -105,6 +122,7 @@ create table if not exists public.wc_solo (
   day     date not null default (now() at time zone 'Asia/Seoul')::date,
   created_at timestamptz not null default now()
 );
+alter table public.wc_solo add column if not exists pos text;
 create index if not exists wc_solo_user_idx on public.wc_solo (user_id, created_at desc);
 create index if not exists wc_solo_day_idx on public.wc_solo (day);
 
@@ -121,7 +139,7 @@ create or replace function public.wc_state_json(g public.wc_games) returns jsonb
 language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
     'v', g.v, 'status', case when g.status = 'closed' then 'end' else g.status end, 'paused', g.paused_at is not null, 'settings', g.settings,
-    'round', g.round, 'word', g.word, 'letter', g.letter, 'event', g.event, 'gold', g.gold,
+    'round', g.round, 'word', g.word, 'letter', g.letter, 'pos', g.pos, 'event', g.event, 'gold', g.gold,
     'openAt', public.wc_ms(g.open_at), 'hintAt', public.wc_ms(g.hint_at), 'closeAt', public.wc_ms(g.close_at), 'endAt', public.wc_ms(g.end_at), 'pausedAt', public.wc_ms(g.paused_at),
     'hint', g.hint, 'last', g.last,
     'cars', (select count(*) from public.wc_plays where game_id = g.id and kind in ('start', 'win', 'bolt')),
@@ -142,7 +160,7 @@ create or replace function public.wc_put(g public.wc_games) returns jsonb
 language plpgsql volatile security definer set search_path = public as $$
 declare r public.wc_games; s jsonb;
 begin
-  update public.wc_games set status = g.status, v = v + 1, round = g.round, word = g.word, letter = g.letter, prev_letter = g.prev_letter, event = g.event, gold = g.gold, box = g.box,
+  update public.wc_games set status = g.status, v = v + 1, round = g.round, word = g.word, letter = g.letter, prev_letter = g.prev_letter, pos = g.pos, prev_pos = g.prev_pos, event = g.event, gold = g.gold, box = g.box,
     bolt_word = g.bolt_word, hint = g.hint, open_at = g.open_at, hint_at = g.hint_at, close_at = g.close_at, end_at = g.end_at, paused_at = g.paused_at, last = g.last,
     settings = g.settings, started_at = g.started_at, ended_at = g.ended_at where id = g.id returning * into r;
   s := public.wc_state_json(r);
@@ -151,18 +169,60 @@ begin
 end $$;
 
 -- 볼트 차장(그리고 힌트)의 낱말: 뜻이 있고 이 게임에 안 나온 쉬운 낱말
-create or replace function public.wc_pick(p_game text, p_letter text, p_lv int default 2) returns text
+drop function if exists public.wc_pick(text, text, int);
+create or replace function public.wc_pick(p_game text, p_letter text, p_lv int default 2, p_pos text default null) returns text
 language plpgsql volatile security definer set search_path = public as $$
 declare r text; n int;
 begin
   for n in p_lv .. 4 loop
     select w into r from public.wc_words d where left(w, 1) = p_letter and w = base and ko is not null and lv <= n and length(w) between 3 and 9
+      and (p_pos is null or pos & (public.wc_bit(p_pos) * 16) > 0)
       and not exists (select 1 from public.wc_plays p where p.game_id = p_game and p.base = d.base and p.kind in ('start', 'win', 'bolt'))
+      and not exists (select 1 from public.wc_ban x where x.game_id = p_game and x.base = d.base)
       and not exists (select 1 from public.wc_words_extra x where x.w = d.w and x.kind = 'block')
       order by random() limit 1;
     if r is not null then return r; end if;
   end loop;
   return null;
+end $$;
+-- 품사를 정한 판의 첫 글자: 끝 글자부터 앞으로 가며, 그 품사의 낱말이 넉넉히(6개) 남은 첫 글자를 골라요 (happy → 형용사는 y가 적어서 p).
+-- 부사는 거의 ly로 끝나서 ly 앞 글자부터 봐요 (slowly → w). 품사를 정하지 않은 판은 원래 규칙 그대로예요
+create or replace function public.wc_letter(p_game text, p_word text, p_pos text, p_old text default null) returns text
+language plpgsql stable security definer set search_path = public as $$
+declare i int; c text; n int; best text; top int := 0;
+begin
+  if p_pos is null then return public.wc_next(p_word); end if;
+  i := length(p_word);
+  if i > 4 and right(p_word, 2) = 'ly' and 'd' in (p_pos, coalesce(p_old, '')) then i := i - 2; end if;
+  while i > 0 loop
+    c := substr(p_word, i, 1);
+    select count(*) into n from (select 1 from public.wc_words d where left(w, 1) = c and w = base and ko is not null and lv <= 3 and pos & (public.wc_bit(p_pos) * 16) > 0
+      and not exists (select 1 from public.wc_plays p where p.game_id = p_game and p.base = d.base and p.kind in ('start', 'win', 'bolt'))
+      and not exists (select 1 from public.wc_ban x where x.game_id = p_game and x.base = d.base) limit 6) x;
+    if n >= 6 then return c; end if;
+    if n > top then top := n; best := c; end if;
+    i := i - 1;
+  end loop;
+  return coalesce(best, public.wc_next(p_word));
+end $$;
+
+-- 못 쓰는 낱말 채우기 (출발할 때 한 번). 다른 반의 낱말 때문에 막히지 않게, 지금 학생들과 절반 넘게 겹치는 게임만 따져요
+create or replace function public.wc_ban_fill(g public.wc_games) returns void
+language plpgsql volatile security definer set search_path = public as $$
+declare k text := g.settings ->> 'reuse'; me int;
+begin
+  if k is null or k not in ('last', 'today') then return; end if;
+  select count(*) into me from public.wc_players where game_id = g.id and not kicked;
+  insert into public.wc_ban (game_id, base)
+    select distinct g.id, p.base from public.wc_plays p where p.kind in ('start', 'win', 'bolt') and p.game_id in (
+      select o.id from public.wc_games o cross join lateral (
+        select count(*) as n, count(*) filter (where exists (select 1 from public.wc_players m where m.game_id = g.id and m.user_id = w.user_id and not m.kicked)) as same
+          from public.wc_players w where w.game_id = o.id and not w.kicked) c
+      where o.id <> g.id and o.status in ('end', 'closed') and o.started_at > now() - interval '120 days'
+        and (k = 'last' or (o.started_at at time zone 'Asia/Seoul')::date = (now() at time zone 'Asia/Seoul')::date)
+        and c.same > 0 and c.same * 2 >= least(c.n, me)
+      order by o.started_at desc limit case when k = 'last' then 1 else 200 end)
+  on conflict do nothing;
 end $$;
 
 -- 다음 판 열기: g.word 가 정해진 뒤에 불러요. 축하 시간 뒤(p_wait 초)에 열려요
@@ -170,7 +230,11 @@ create or replace function public.wc_open(g public.wc_games, p_wait numeric) ret
 language plpgsql volatile security definer set search_path = public as $$
 declare t timestamptz := clock_timestamp(); tempo text := coalesce(g.settings ->> 'tempo', 'normal'); a int; b int;
 begin
-  g.prev_letter := g.letter; g.round := g.round + 1; g.letter := public.wc_next(g.word);
+  g.prev_letter := g.letter; g.prev_pos := g.pos; g.round := g.round + 1;
+  -- 품사: 정해 두었으면 그대로, 'mix'면 판마다 앞 판과 다른 품사로 (부사는 조금 드물게)
+  g.pos := case g.settings ->> 'pos' when 'mix' then (select x from unnest(array['n', 'n', 'v', 'v', 'a', 'a', 'd']) x where x is distinct from g.prev_pos order by random() limit 1)
+    when 'n' then 'n' when 'v' then 'v' when 'a' then 'a' when 'd' then 'd' end;
+  g.letter := public.wc_letter(g.id, g.word, g.pos, g.prev_pos);
   g.event := null; g.gold := null; g.box := null; g.hint := null;
   if coalesce((g.settings ->> 'events')::boolean, true) and g.round % 5 = 0 then
     g.event := (array['double', 'gold', 'box'])[1 + floor(random() * 3)::int];
@@ -178,7 +242,7 @@ begin
       g.gold := (select c from unnest(array['a', 'e', 'i', 'o', 'r', 'n', 'l', 't', 's']) c where c <> g.letter order by random() limit 1);
     elsif g.event = 'box' then g.box := 1 + floor(random() * 10)::int; end if;
   end if;
-  g.bolt_word := public.wc_pick(g.id, g.letter);
+  g.bolt_word := public.wc_pick(g.id, g.letter, 2, g.pos);
   g.open_at := t + make_interval(secs => p_wait);
   if g.pick = 'long' then
     a := case tempo when 'fast' then 10 when 'slow' then 20 else 15 end;
@@ -212,10 +276,10 @@ begin
 end $$;
 create or replace function public.wc_bolt(g public.wc_games) returns public.wc_games
 language plpgsql volatile security definer set search_path = public as $$
-declare w text := coalesce(g.bolt_word, public.wc_pick(g.id, g.letter));
+declare w text := coalesce(g.bolt_word, public.wc_pick(g.id, g.letter, 2, g.pos));
 begin
   -- 그 글자로 이을 낱말이 다 떨어지면 볼트가 새 낱말로 다시 시작해요
-  if w is null then select public.wc_pick(g.id, c, 1) into w from unnest(array['a', 'b', 'c', 'e', 'f', 'm', 'p', 's', 't']) c order by random() limit 1; end if;
+  if w is null then select x into w from (select public.wc_pick(g.id, c, 1, g.pos) x from unnest(array['a', 'b', 'c', 'e', 'f', 'm', 'p', 's', 't']) c order by random()) q where x is not null limit 1; end if;
   if w is null then return public.wc_open(g, 1); end if;
   return public.wc_link(g, 'bolt', w, public.wc_base(w), null, null, null);
 end $$;
@@ -255,6 +319,8 @@ begin
     'teams', least(6, greatest(2, coalesce((s ->> 'teams')::int, 2))),
     'teamNames', case when jsonb_typeof(s -> 'teamNames') = 'array' then (select coalesce(jsonb_agg(left(x, 12)), '[]'::jsonb) from (select x from jsonb_array_elements_text(s -> 'teamNames') x limit 6) q) else '[]'::jsonb end,
     'pick', case when s ->> 'pick' = 'long' then 'long' else 'fast' end,
+    'pos', case when s ->> 'pos' in ('n', 'v', 'a', 'd', 'mix') then s ->> 'pos' else 'all' end,
+    'reuse', case when s ->> 'reuse' in ('last', 'today') then s ->> 'reuse' else 'ok' end,
     'minutes', least(60, greatest(0, coalesce((s ->> 'minutes')::int, 5))),
     'minLen', least(6, greatest(2, coalesce((s ->> 'minLen')::int, 3))),
     'tempo', case when s ->> 'tempo' in ('fast', 'slow') then s ->> 'tempo' else 'normal' end,
@@ -338,11 +404,12 @@ begin
   if not found then raise exception 'WC_NO_GAME'; end if;
   if p_do = 'start' then
     if g.status <> 'lobby' then return public.wc_state_json(g); end if;
+    perform public.wc_ban_fill(g);
     w := lower(trim(coalesce(p_arg ->> 'word', '')));
     if w <> '' then
       b := public.wc_base(w); if b is null then raise exception 'WC_WORD'; end if;
     else
-      select public.wc_pick(g.id, c, 1) into w from unnest(array['a', 'b', 'c', 'd', 'f', 'g', 'h', 'm', 'p', 's', 't', 'w']) c order by random() limit 1;
+      select public.wc_pick(g.id, c, 1, case when g.settings ->> 'pos' in ('n', 'v', 'a', 'd') then g.settings ->> 'pos' end) into w from unnest(array['a', 'b', 'c', 'd', 'f', 'g', 'h', 'm', 'p', 's', 't', 'w']) c order by random() limit 1;
       if w is null then raise exception 'WC_NO_WORDS'; end if;
       b := public.wc_base(w);
     end if;
@@ -458,8 +525,10 @@ begin
   if left(w, 1) <> lt then return jsonb_build_object('r', 'first'); end if;
   if length(w) < coalesce((g.settings ->> 'minLen')::int, 3) then return jsonb_build_object('r', 'short'); end if;
   if b is null then return jsonb_build_object('r', 'unknown'); end if;
+  if not public.wc_is(w, case when side then g.prev_pos else g.pos end) then return jsonb_build_object('r', 'pos'); end if;
   if side and b = public.wc_base(g.last ->> 'word') then return jsonb_build_object('r', 'late'); end if;
   if exists (select 1 from public.wc_plays where game_id = g.id and base = b and kind in ('start', 'win', 'bolt')) then return jsonb_build_object('r', 'used'); end if;
+  if exists (select 1 from public.wc_ban where game_id = g.id and base = b) then return jsonb_build_object('r', g.settings ->> 'reuse'); end if;
   if side then
     if (g.last ->> 'uid')::uuid = p.user_id then return jsonb_build_object('r', 'again'); end if;
     begin
@@ -488,16 +557,18 @@ begin
 end $$;
 
 -- 10) 혼자 연습 저장: 낱말 사슬을 서버가 다시 확인하고 점수(내 낱말 글자 수 합)를 계산해요
-create or replace function public.wc_solo_save(p_level int, p_words jsonb, p_ms int) returns jsonb
+drop function if exists public.wc_solo_save(int, jsonb, int);
+create or replace function public.wc_solo_save(p_level int, p_words jsonb, p_ms int, p_pos text default null) returns jsonb
 language plpgsql volatile security definer set search_path = public as $$
-declare x jsonb; w text; b text; prev text; used text[] := '{}'; sc int := 0; n int := 0; best int;
+declare x jsonb; w text; b text; prev text; used text[] := '{}'; sc int := 0; n int := 0; best int; ps text := case when p_pos in ('n', 'v', 'a', 'd') then p_pos end;
 begin
   perform public.wc_need();
   if jsonb_typeof(p_words) <> 'array' or jsonb_array_length(p_words) > 600 then raise exception 'WC_BAD'; end if;
   for x in select * from jsonb_array_elements(p_words) loop
     w := lower(coalesce(x ->> 'w', '')); b := public.wc_base(w);
     if x ->> 'by' = 'me' then
-      if b is null or prev is null or length(w) < 3 or left(w, 1) <> public.wc_next(prev) or b = any (used) then raise exception 'WC_CHAIN'; end if;
+      if b is null or prev is null or length(w) < 3 or b = any (used)
+        or (case when ps is null then left(w, 1) <> public.wc_next(prev) else position(left(w, 1) in prev) = 0 or not public.wc_is(w, ps) end) then raise exception 'WC_CHAIN'; end if;
       sc := sc + length(w); n := n + 1;
     end if;
     used := used || coalesce(b, w); prev := w;
@@ -505,8 +576,8 @@ begin
   if n = 0 then return jsonb_build_object('score', 0, 'best', coalesce((select max(score) from public.wc_solo where user_id = auth.uid()), 0), 'isBest', false); end if;
   if coalesce(p_ms, 0) < n * 700 then raise exception 'WC_FAST'; end if;
   select max(score) into best from public.wc_solo where user_id = auth.uid();
-  insert into public.wc_solo (user_id, email, level, score, count, ms, words)
-    values (auth.uid(), lower(auth.jwt() ->> 'email'), least(3, greatest(1, p_level)), sc, n, p_ms, (select jsonb_agg(jsonb_build_array(y ->> 'w', case when y ->> 'by' = 'me' then 1 else 0 end)) from jsonb_array_elements(p_words) y));
+  insert into public.wc_solo (user_id, email, level, pos, score, count, ms, words)
+    values (auth.uid(), lower(auth.jwt() ->> 'email'), least(3, greatest(1, p_level)), ps, sc, n, p_ms, (select jsonb_agg(jsonb_build_array(y ->> 'w', case when y ->> 'by' = 'me' then 1 else 0 end)) from jsonb_array_elements(p_words) y));
   return jsonb_build_object('score', sc, 'best', greatest(sc, coalesce(best, 0)), 'isBest', sc > coalesce(best, 0));
 end $$;
 create or replace function public.wc_solo_rank() returns jsonb
@@ -534,7 +605,7 @@ begin
           'words', coalesce((select jsonb_agg(w.word order by w.round) from public.wc_plays w where w.game_id = g.id and w.user_id = p.user_id and w.kind = 'win'), '[]'::jsonb)) x
         from public.wc_players p join public.wc_games g on g.id = p.game_id where p.user_id = auth.uid() and not p.kicked and g.status in ('end', 'closed') and g.started_at is not null order by g.started_at desc limit 60) q), '[]'::jsonb),
     'solo', coalesce((select jsonb_agg(x order by x ->> 'at' desc) from (
-        select jsonb_build_object('at', created_at, 'level', level, 'score', score, 'count', count, 'words', (select coalesce(jsonb_agg(e ->> 0), '[]'::jsonb) from jsonb_array_elements(words) e where (e ->> 1)::int = 1)) x
+        select jsonb_build_object('at', created_at, 'level', level, 'pos', pos, 'score', score, 'count', count, 'words', (select coalesce(jsonb_agg(e ->> 0), '[]'::jsonb) from jsonb_array_elements(words) e where (e ->> 1)::int = 1)) x
         from public.wc_solo where user_id = auth.uid() order by created_at desc limit 60) q), '[]'::jsonb),
     'words', coalesce((select jsonb_agg(jsonb_build_object('w', w, 'n', n) order by w) from (
         select w, count(*) n from (
@@ -552,7 +623,7 @@ begin
   end loop;
   delete from public.wc_games where status = 'lobby' and created_at < now() - interval '1 day';
   return coalesce((select jsonb_agg(x) from (
-    select jsonb_build_object('gameId', g.id, 'title', g.title, 'at', g.started_at, 'mode', g.mode, 'pick', g.pick,
+    select jsonb_build_object('gameId', g.id, 'title', g.title, 'at', g.started_at, 'mode', g.mode, 'pick', g.pick, 'pos', g.settings ->> 'pos',
       'count', (select count(*) from public.wc_players p where p.game_id = g.id and not p.kicked),
       'cars', (select count(*) from public.wc_plays p where p.game_id = g.id and p.kind in ('start', 'win', 'bolt')),
       'top', coalesce((select jsonb_agg(jsonb_build_object('nick', nick, 'score', score)) from (select nick, score from public.wc_players p where p.game_id = g.id and not p.kicked order by score desc, wins desc limit 3) t), '[]'::jsonb)) x
@@ -593,14 +664,14 @@ language plpgsql volatile security definer set search_path = public as $$
 begin
   perform public.wc_need(true);
   if p_first then truncate public.wc_words; end if;
-  insert into public.wc_words (w, base, lv, ko) select r ->> 0, r ->> 1, (r ->> 2)::int, nullif(r ->> 3, '') from jsonb_array_elements(p_rows) r
-    on conflict (w) do update set base = excluded.base, lv = excluded.lv, ko = excluded.ko;
+  insert into public.wc_words (w, base, lv, ko, pos) select r ->> 0, r ->> 1, (r ->> 2)::int, nullif(r ->> 3, ''), coalesce((r ->> 4)::int, 0) from jsonb_array_elements(p_rows) r
+    on conflict (w) do update set base = excluded.base, lv = excluded.lv, ko = excluded.ko, pos = excluded.pos;
   return (select count(*) from public.wc_words);
 end $$;
 
 -- 13) 읽기 권한: 학생은 자기 기록만, 교사는 모두 (Teacher Hub, MY English Journey 가 읽어요). 쓰기는 모두 위의 함수로만
 do $$ declare t text; begin
-  foreach t in array array['wc_settings', 'wc_words', 'wc_words_extra', 'wc_games', 'wc_players', 'wc_plays', 'wc_solo'] loop
+  foreach t in array array['wc_settings', 'wc_words', 'wc_words_extra', 'wc_games', 'wc_players', 'wc_plays', 'wc_ban', 'wc_solo'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on public.%I from anon, authenticated', t);
   end loop;
@@ -617,13 +688,13 @@ grant select on public.wc_games, public.wc_players, public.wc_plays, public.wc_s
 
 do $$ declare f text; begin
   -- 안에서만 쓰는 함수
-  foreach f in array array['wc_need(boolean)', 'wc_base(text)', 'wc_emit(text,text,jsonb,boolean)', 'wc_state_json(public.wc_games)', 'wc_player_json(public.wc_players)', 'wc_put(public.wc_games)', 'wc_pick(text,text,int)',
-      'wc_open(public.wc_games,numeric)', 'wc_link(public.wc_games,text,text,text,uuid,text,int)', 'wc_bolt(public.wc_games)', 'wc_end_row(public.wc_games)'] loop
+  foreach f in array array['wc_need(boolean)', 'wc_base(text)', 'wc_emit(text,text,jsonb,boolean)', 'wc_state_json(public.wc_games)', 'wc_player_json(public.wc_players)', 'wc_put(public.wc_games)', 'wc_pick(text,text,int,text)', 'wc_is(text,text)', 'wc_letter(text,text,text,text)',
+      'wc_open(public.wc_games,numeric)', 'wc_ban_fill(public.wc_games)', 'wc_link(public.wc_games,text,text,text,uuid,text,int)', 'wc_bolt(public.wc_games)', 'wc_end_row(public.wc_games)'] loop
     execute 'revoke all on function public.' || f || ' from public, anon, authenticated';
   end loop;
   -- 화면이 부르는 함수
   foreach f in array array['wc_can()', 'wc_me()', 'wc_create(jsonb)', 'wc_resume()', 'wc_open_games()', 'wc_join(text)', 'wc_leave(text)', 'wc_room(text)', 'wc_host(text,text,jsonb)', 'wc_tick(text)', 'wc_submit(text,int,text)',
-      'wc_solo_save(int,jsonb,int)', 'wc_solo_rank()', 'wc_mine()', 'wc_games_list()', 'wc_game(text)', 'wc_remove(text)', 'wc_word_set(text,text,text)', 'wc_words_load(jsonb,boolean)'] loop
+      'wc_solo_save(int,jsonb,int,text)', 'wc_solo_rank()', 'wc_mine()', 'wc_games_list()', 'wc_game(text)', 'wc_remove(text)', 'wc_word_set(text,text,text)', 'wc_words_load(jsonb,boolean)'] loop
     execute 'revoke all on function public.' || f || ' from public, anon';
     execute 'grant execute on function public.' || f || ' to authenticated';
   end loop;

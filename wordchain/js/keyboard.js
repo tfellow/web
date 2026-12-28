@@ -1,6 +1,6 @@
-import {div,btn,put,motion} from './ui.js?v=1'
-import {points,problem,WHY} from './rules.js'
-import {sound} from './sound.js?v=1'
+import {div,btn,put,motion} from './ui.js?v=2'
+import {points,problem,POS,WHY} from './rules.js?v=2'
+import {sound} from './sound.js?v=2'
 export function keyboard(dict,send,practice=false){
  const line=div('answer'),score=div('estimate'),message=div('message'),keys=div('keys'),root=div('console',message,div('row entry',line,score),keys)
  message.role='status'
@@ -31,6 +31,7 @@ export function keyboard(dict,send,practice=false){
    let w=word
    if(w[1]===prefix&&!dict.has(w)&&dict.has(w.slice(1)))w=w.slice(1)
    const reason=problem(w,{...spec,dict})
+   if(reason==='pos')return error((dict.posNames(w)?w+' → '+dict.posNames(w)+'예요. ':'')+'이번에는 '+POS[spec.pos].name+'만 쓸 수 있어요.')
    if(reason||w.length>15)return error(reason||'15글자까지 쓸 수 있어요.')
    const n=serial;busy=true
    try{

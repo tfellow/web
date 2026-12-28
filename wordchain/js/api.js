@@ -168,7 +168,7 @@ export const player = {
 /* ---------- 혼자 연습 · 기록 · 낱말 관리 ---------- */
 const LEVEL = {easy: 1, normal: 2, hard: 3}
 export const solo = {
-  save: ({level, words, ms}) => rpc('wc_solo_save', {p_level: LEVEL[level] || +level || 2, p_words: words.map(({w, by}) => ({w, by})), p_ms: Math.round(ms || 0)}),
+  save: ({level, words, ms, pos}) => rpc('wc_solo_save', {p_level: LEVEL[level] || +level || 2, p_words: words.map(({w, by}) => ({w, by})), p_ms: Math.round(ms || 0), p_pos: pos || null}),
   rank: () => rpc('wc_solo_rank')
 }
 export const records = {mine: () => rpc('wc_mine'), games: () => rpc('wc_games_list'), game: id => rpc('wc_game', {p_game: id}), remove: id => rpc('wc_remove', {p_game: id})}

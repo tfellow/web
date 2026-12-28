@@ -1,10 +1,11 @@
-import {player,admin,isMock} from './api.js?v=1'
+import {player,admin,isMock} from './api.js?v=2'
 import {faceEl} from './avatar.js'
-import {main,div,el,btn,link,pop,scene,query,sky,teamName,rank,sc,place,awards,confetti,audioBtn,put,bolt,note} from './ui.js?v=1'
-import {brand,boot,logo,logout,watch,connection} from './common.js?v=1'
-import {keyboard} from './keyboard.js?v=1'
-import {play} from './play.js?v=1'
-import {practice,book,weekly,review} from './solo.js?v=1'
+import {main,div,el,btn,link,pop,scene,query,sky,teamName,rank,sc,place,awards,confetti,audioBtn,put,bolt,note} from './ui.js?v=2'
+import {brand,boot,logo,logout,watch,connection} from './common.js?v=2'
+import {posRule,reuseRule} from './rules.js?v=2'
+import {keyboard} from './keyboard.js?v=2'
+import {play} from './play.js?v=2'
+import {practice,book,weekly,review} from './solo.js?v=2'
 if(location.hash==='#/teacher')location.replace('teacher.html'+location.search)
 else boot(false,async(me,dict,demo)=>{
  const dot=connection(),{allowOutside}=isMock?await admin.settings():{allowOutside:true}
@@ -46,12 +47,12 @@ else boot(false,async(me,dict,demo)=>{
     if(again.childElementCount!==list.length)again.replaceChildren(...list.map(g=>btn('🚂 새 대결 타기 · '+g.title,()=>join(g.gameId),'primary')))
    }
    clearInterval(timer);timer=setInterval(look,5000)
-   main.replaceChildren(div('page narrow',brand(),div('panel stack',faceEl(me,92),el('h1','',me.nick+' · '+place(s,ps,me.uid)+'등'),el('h2','score',sc(s,me.uid)[0]+'점 · '+mine.length+'칸'),div('',titles.join('  ')),div('','내 낱말  '+(mine.join(' · ')||'다음에 다시 도전해요!')),long?div('','가장 긴 낱말  '+long):null,again,btn('승강장으로',home)),review(dict,s.chain.map(x=>({w:x.word,by:x.uid===me.uid?'me':'other'})))))
+   main.replaceChildren(div('page narrow',brand(),div('panel stack',faceEl(me,92),el('h1','',me.nick+' · '+place(s,ps,me.uid)+'등'),el('h2','score',sc(s,me.uid)[0]+'점 · '+mine.length+'칸'),div('',titles.join('  ')),div('','내 낱말  '+(mine.join(' · ')||'다음에 다시 도전해요!')),long?div('','가장 긴 낱말  '+long):null,place(s,ps,me.uid)<=10&&sc(s,me.uid)[0]>0?link('⭐ 10등 안에 들었어요! MY Planet에서 별을 확인해요','../planet/'):null,again,btn('승강장으로',home)),review(dict,s.chain.map(x=>({w:x.word,by:x.uid===me.uid?'me':'other'})))))
    confetti();return
   }
   sky(0)
   const info=div(''),kb=keyboard(dict,null,true),a=s.settings
-  const rules=div('rules',div('','① 끝 글자로 '+a.minLen+'글자 이상 이어요.'),div('','② '+(a.pick==='long'?'가장 긴 낱말':'가장 빠른 낱말')+'이 뽑혀요.'),div('','③ 글자 수만큼 점수를 받아요.'))
+  const rules=div('rules',div('','① 끝 글자로 '+a.minLen+'글자 이상 이어요.'),div('','② '+(a.pick==='long'?'가장 긴 낱말':'가장 빠른 낱말')+'이 뽑혀요.'),div('','③ 글자 수만큼 점수를 받아요.'),...[posRule(a.pos)&&(a.pos==='mix'?posRule(a.pos)+'.':posRule(a.pos)+' 쓸 수 있어요!'),reuseRule(a.reuse)&&(a.reuse==='last'?'지난 게임에 나온 낱말은 쓸 수 없어요!':'오늘 나온 낱말은 다시 쓸 수 없어요!')].filter(Boolean).map((x,i)=>div('posLine','④⑤'[i]+' '+x)))
   main.replaceChildren(div('play waiting',div('row',dot,a.title,audioBtn(),btn('나가기',async()=>{await player.leave(id);home()},'small')),div('question',faceEl(me,64),info,rules),kb.root))
   put(kb.message,'기다리며 자유롭게 손을 풀어요!')
   return {update(s,ps){

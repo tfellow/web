@@ -1,13 +1,14 @@
-import {qrCanvas} from './qr.js?v=1'
-import {host,admin,isMock} from './api.js?v=1'
+import {qrCanvas} from './qr.js?v=2'
+import {host,admin,isMock} from './api.js?v=2'
 import {warmBody,faceEl} from './avatar.js'
-import {main,div,el,btn,link,pop,scene,sky,teamName,colors,body,rank,sc,place,awards,confetti,note,audioBtn,put} from './ui.js?v=1'
-import {brand,boot,logout,watch} from './common.js?v=1'
-import {board,train,display} from './board.js?v=1'
-import {sound,music} from './sound.js?v=1'
-import {past,manage,results} from './records.js?v=1'
+import {posRule,reuseRule,POS} from './rules.js?v=2'
+import {main,div,el,btn,link,pop,scene,sky,teamName,colors,body,rank,sc,place,awards,confetti,note,audioBtn,put} from './ui.js?v=2'
+import {brand,boot,logout,watch} from './common.js?v=2'
+import {board,train,display} from './board.js?v=2'
+import {sound,music} from './sound.js?v=2'
+import {past,manage,results} from './records.js?v=2'
 let dict,stop,demo
-const defaults={title:'끝말잇기',mode:'solo',teams:3,teamNames:['혜성','달빛','태양','토성','별빛','오로라'],pick:'fast',minutes:5,minLen:3,tempo:'normal',events:true,rest:0,startWord:''}
+const defaults={title:'끝말잇기',mode:'solo',teams:3,teamNames:['혜성','달빛','태양','토성','별빛','오로라'],pick:'fast',pos:'all',reuse:'ok',minutes:5,minLen:3,tempo:'normal',events:true,rest:0,startWord:''}
 boot(true,async(u,d,m)=>{
  dict=d;demo=m;warmBody()
  if(scene==='records')return past(dict,setup,m.sample)
@@ -36,10 +37,11 @@ function setup(){
   for(let i=0;i<a.teams;i++){const input=el('input');input.maxLength=6;input.value=a.teamNames[i];input.oninput=()=>a.teamNames[i]=input.value;teams.append(input)}
  }
  mode.onchange=n.onchange=update;update()
- field('pick','뽑는 방법','어떤 낱말이 이길까요?',{fast:'가장 빠른 낱말',long:'가장 긴 낱말'})
+ const pick=field('pick','뽑는 방법','어떤 낱말이 이길까요?',{fast:'가장 빠른 낱말',long:'가장 긴 낱말'})
+ field('pos','품사','정한 품사의 낱말만 인정해요',{all:'모든 품사',n:'명사만',v:'동사만',a:'형용사만',d:'부사만',mix:'판마다 바뀌어요'})
+ field('reuse','쓴 낱말','함께한 게임만 따져요',{ok:'다시 써도 돼요',last:'지난 게임 낱말 안 쓰기',today:'오늘 쓴 낱말 안 쓰기'})
  field('minutes','게임 시간','게임 중 1분씩 늘릴 수 있어요',{0:'직접 끝내기',3:'3분',5:'5분',7:'7분',10:'10분'})
- field('tempo','빠르기','힌트 / 볼트까지 시간',{fast:'빠르게 · 8 / 16초',normal:'보통 · 12 / 24초',slow:'천천히 · 20 / 40초'})
- const pick=form.querySelectorAll('select')[2],tempo=form.querySelectorAll('select')[4]
+ const tempo=field('tempo','빠르기','힌트 / 볼트까지 시간',{fast:'빠르게 · 8 / 16초',normal:'보통 · 12 / 24초',slow:'천천히 · 20 / 40초'})
  function tempos(){
   const long=a.pick==='long'
   tempo.parentElement.querySelector('small').textContent=long?'낱말을 모으는 시간':'힌트 / 볼트까지 시간'
@@ -59,6 +61,7 @@ function setup(){
  form.append(checks,btn('대기실 열기  →',async e=>{
   a.startWord=a.startWord.trim().toLowerCase();a.title=a.title.trim()||defaults.title
   if(a.startWord&&(!/^[a-z]{3,15}$/.test(a.startWord)||!dict.has(a.startWord)))return note('사전에 있는 3~15글자 영어 낱말을 넣어 주세요.')
+  if(a.startWord&&POS[a.pos]&&!dict.is(a.startWord,a.pos))return note('시작 낱말도 '+POS[a.pos].name+'로 넣어 주세요.')
   localStorage.setItem('wc.setup',JSON.stringify(a));localStorage.setItem('wc.labels',JSON.stringify(labels.length?labels:['nick']))
   e.target.disabled=true
   try{const {startWord,...settings}=a;enter(await host.create(settings))}finally{e.target.disabled=false}
@@ -81,11 +84,16 @@ function enter(info){
 }
 function lobby({gameId:id,pin,joinUrl}){
  music('lobby')
- const qr=div('qr'),list=div('passengers'),total=el('h2'),shuffle=btn('팀 섞기',()=>host.shuffleTeams(id)),start=btn('출발!',countdown,'primary launch')
+ const qr=btn('',zoom,'qr'),list=div('passengers'),total=el('h2'),shuffle=btn('팀 섞기',()=>host.shuffleTeams(id)),start=btn('출발!',countdown,'primary launch')
  const aside=div('panel stack',div('','탑승 PIN'),div('pin',pin),qr,div('url',joinUrl),start,div('row',audioBtn('music'),btn('방 닫기',()=>host.close(id),'small')))
  main.replaceChildren(div('page wide',brand(),div('lobbyGrid',aside,div('panel',div('row',total,shuffle),list))))
- qr.append(qrCanvas(joinUrl))
- let counter,cover
+ qr.append(qrCanvas(joinUrl),el('small','','🔍 누르면 커져요'));qr.setAttribute('aria-label','QR코드 크게 보기')
+ let counter,cover,big
+ // QR을 화면 가득 크게. 아무 데나 누르면 닫혀요
+ function zoom(){
+  big=pop(div('bigqr',qrCanvas(joinUrl),div('',div('','카메라로 찍고 탑승해요!'),div('pin',pin),div('url',joinUrl))))
+  big.classList.add('qrPop');big.onclick=()=>big.close()
+ }
  function countdown(){
   start.disabled=true;let n=3;cover=div('veil countdown',n);main.append(cover);sound('tick')
   counter=setInterval(async()=>{
@@ -96,7 +104,7 @@ function lobby({gameId:id,pin,joinUrl}){
  }
  const nodes=new Map()
  return {update(s,ps){
-  put(total,s.settings.title+' · '+ps.length+'명 탑승');shuffle.hidden=!s.teams.length
+  put(total,s.settings.title+' · '+ps.length+'명 탑승'+[posRule(s.settings.pos),reuseRule(s.settings.reuse)].map(x=>x&&' · '+x).join(''));shuffle.hidden=!s.teams.length
   const groups=s.teams.length?s.teams.map((t,i)=>div('group',div('teamLabel',teamName(s,i)))):[div('group')]
   list.classList.toggle('teams',!!s.teams.length)
   groups.forEach((group,i)=>group.style.setProperty('--team',colors[i]))
@@ -107,7 +115,7 @@ function lobby({gameId:id,pin,joinUrl}){
    const b=nodes.get(p.uid);b.classList.toggle('joining',!b.dataset.seen);b.dataset.seen='1';b.style.borderColor=colors[p.team]||'#b4aaf9';groups[p.team||0].append(b)
   }
   list.replaceChildren(...groups)
- },dispose(){clearInterval(counter);cover?.remove()}}
+ },dispose(){clearInterval(counter);cover?.remove();big?.close()}}
 }
 function finale(s,ps,id){
  sky(4);music('finale')

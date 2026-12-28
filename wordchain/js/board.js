@@ -1,7 +1,7 @@
-import {div,el,put,btn,main,art,bolt,tiles,body,scene,station,names,sky,colors,icons,teamName,time,eventText,rank,sc,place,confetti,audioBtn,subscribeClock,motion} from './ui.js?v=1'
-import {host} from './api.js?v=1'
+import {div,el,put,btn,main,art,bolt,tiles,posTag,body,scene,station,names,sky,colors,icons,teamName,time,eventText,rank,sc,place,confetti,audioBtn,subscribeClock,motion} from './ui.js?v=2'
+import {host} from './api.js?v=2'
 import {faceEl} from './avatar.js'
-import {sound,music,speak} from './sound.js?v=1'
+import {sound,music,speak} from './sound.js?v=2'
 const peopleName=(p,labels)=>labels.map(k=>p?.[k]).filter(Boolean).join(' ')||p?.nick||'볼트'
 export const display=(p)=>peopleName(p,JSON.parse(localStorage.getItem('wc.labels')||'["nick"]'))
 function carriage(x,ps){
@@ -78,7 +78,7 @@ export function board(id,dict){
   if(key!==shown){
    shown=key;bubbles.replaceChildren();hint.replaceChildren()
    const p=ps.find(p=>p.uid===x.uid)
-   const line=tiles(s.word),meaning=div(dict.ko(s.word).length>23?'meaning longText':'meaning',dict.ko(s.word))
+   const line=tiles(s.word,s.letter),meaning=div(dict.ko(s.word).length>23?'meaning longText':'meaning',dict.ko(s.word))
    if(win){
     const special=x.kind==='start'?'🚂 출발! 첫 낱말이에요':x.kind==='undo'?'취소했어요. 다시 이어요!':s.cars%10===0?'우리 반 기차 '+s.cars+'칸!':!p?'볼트 차장이 이어요!':s.round===2?'첫 낱말 성공!':s.word.length>=8?'긴 낱말의 달인!':s.chain.at(-2)?.uid===p.uid?'연속 1등!':'가장 긴 낱말' 
     put(event,p&&special==='가장 긴 낱말'&&s.settings.pick==='fast'?'⚡ 가장 빨랐어요!':special)
@@ -90,7 +90,7 @@ export function board(id,dict){
     center.className='center'
     put(event,eventText(s)||('Round '+s.round))
     event.classList.toggle('fest',!!s.event)
-    center.replaceChildren(line,meaning,div('prompt row',ring,div('',s.letter.toUpperCase()+'로 시작하는 낱말!',div('min',s.settings.minLen+'글자 이상'))))
+    center.replaceChildren(line,meaning,div('prompt row',ring,div('',s.letter.toUpperCase()+'로 시작하는 ',s.pos?posTag(s.pos):'낱말','!',div('min',(s.pos&&!s.word.endsWith(s.letter)?'금색 글자 '+s.letter.toUpperCase()+'로 이어요  ·  ':'')+s.settings.minLen+'글자 이상'))))
     music('run',station(s.cars))
    }
   }

@@ -1,10 +1,10 @@
-import {main,div,put,tiles,time,eventText,rank,sc,place,teamName,station,names,sky,confetti,bolt,audioBtn,subscribeClock,scene} from './ui.js?v=1'
+import {main,div,el,put,tiles,posTag,time,eventText,rank,sc,place,teamName,station,names,sky,confetti,bolt,audioBtn,subscribeClock,scene} from './ui.js?v=2'
 import {faceEl} from './avatar.js'
-import {keyboard} from './keyboard.js?v=1'
-import {player} from './api.js?v=1'
-import {sound} from './sound.js?v=1'
+import {keyboard} from './keyboard.js?v=2'
+import {player} from './api.js?v=2'
+import {sound} from './sound.js?v=2'
 export function play({dict,id,me,solo,connection}){
- const clock=div('clock'),points=div('score'),stop=div('station'),banner=div('ribbon'),task=div('task'),hint=div('clue'),bar=div('bar'),pause=div('veil','잠시 쉬어요'),win=div('mywin')
+ const clock=div('clock'),points=div('score'),stop=div('station'),told=el('span'),tag=el('span'),banner=div('ribbon',tag,told),task=div('task'),hint=div('clue'),bar=div('bar'),pause=div('veil','잠시 쉬어요'),win=div('mywin')
  const top=div('row hud',connection,clock,points,solo?.button,audioBtn())
  let state,people,active,shown,entry='',locked=false,previous,hold=false
  const kb=keyboard(dict,async w=>{
@@ -18,12 +18,12 @@ export function play({dict,id,me,solo,connection}){
  main.replaceChildren(root)
  function show(s,celebrate){
   const x=s.last,p=people.find(p=>p.uid===x.uid),mine=me.uid===x.uid
-  const title=tiles(s.word),meaning=dict.ko(s.word)
+  const title=tiles(s.word,s.letter),meaning=dict.ko(s.word)
   task.replaceChildren(title,div(meaning.length>20?'meaning longText':'meaning',meaning))
   if(celebrate){
    task.replaceChildren(div('row winner',p?faceEl(p,44):bolt('happy'),p?.nick||({start:'첫 낱말',undo:'취소했어요. 다시!'}[x.kind]||'볼트 차장'),x.pts?' +'+x.pts:''),title,div(meaning.length>20?'meaning longText':'meaning',meaning))
    if(mine){
-    win.replaceChildren(div('big','★ 내가 1등!'),faceEl(me,120),tiles(s.word),div(meaning.length>20?'meaning longText':'meaning',meaning),div('big','+'+x.pts+'점'))
+    win.replaceChildren(div('big','★ 내가 1등!'),faceEl(me,120),tiles(s.word,s.letter),div(meaning.length>20?'meaning longText':'meaning',meaning),div('big','+'+x.pts+'점'))
     confetti();sound('win')
    }
    win.hidden=!mine
@@ -37,6 +37,8 @@ export function play({dict,id,me,solo,connection}){
   const now=s.paused?hold:scene?s.preview:Date.now(),celebrate=now<s.openAt,x=s.last,a=s.settings
   const key=[s.round,s.word,celebrate].join('/')
   const echo=celebrate&&x.kind==='win'&&x.uid!==me.uid&&a.pick==='fast'&&previous?.round===x.round
+  const pos=celebrate?echo&&!locked?previous.pos:null:s.pos
+  if(tag.dataset.pos!==(pos||'')){tag.dataset.pos=pos||'';tag.replaceChildren(...pos?[posTag(pos)]:[])}
   if(key!==shown){
    shown=key;locked=false;show(s,celebrate)
    if(echo&&!active){active=previous;kb.reset({...active,minLen:a.minLen})}
@@ -48,7 +50,7 @@ export function play({dict,id,me,solo,connection}){
   const remaining=(s.closeAt-now)/(s.closeAt-s.openAt)
   bar.style.transform='scaleX('+Math.max(0,Math.min(1,remaining))+')'
   root.classList.toggle('urgent',remaining<.21&&!celebrate)
-  put(banner,celebrate?(locked?'함께 탔어요!':echo?'아직 +1점 기회!  '+Math.ceil((s.openAt-now)/1000)+'초':'다음 판까지 '+Math.ceil((s.openAt-now)/1000)+'초'): [eventText(s),a.pick==='long'?'가장 긴 낱말 · '+Math.ceil(Math.max(0,s.closeAt-now)/1000)+'초':'',s.letter.toUpperCase()+'로 시작 · '+a.minLen+'자 이상'].filter(Boolean).join('  '))
+  put(told,celebrate?(locked?'함께 탔어요!':echo?'아직 +1점 기회!  '+Math.ceil((s.openAt-now)/1000)+'초':'다음 판까지 '+Math.ceil((s.openAt-now)/1000)+'초'): [eventText(s),a.pick==='long'?'가장 긴 낱말 · '+Math.ceil(Math.max(0,s.closeAt-now)/1000)+'초':'',s.letter.toUpperCase()+'로 시작 · '+a.minLen+'자 이상'].filter(Boolean).join('  '))
   const clue=locked?'다음 낱말을 준비해요':resting?'이번 판은 쉬어요 · 다음 낱말을 떠올려 보세요':echo?'앞 글자 '+previous.letter.toUpperCase()+'로 다른 낱말을 내요':entry?entry+' · '+entry.length+'자 접수! 더 길게 도전해요':s.hint?s.hint.mask+'  '+s.hint.ko:solo?.say||''
   hint.classList.toggle('longText',clue.length>22);put(hint,clue)
  }

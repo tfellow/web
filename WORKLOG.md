@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-29 · Claude(+Antigravity·Codex 품사 표시) · **wordchain v2, planet (supabase_stars.sql, guide.html)** · (선생님 요청) ① 품사 설정: 모든 품사·명사·동사·형용사·부사·판마다 바뀌어요, 혼자 연습에도(낱말마다 품사 `wc_words.pos`, dict.json `pos`; 품사 게임은 끝 글자로 시작하는 낱말이 6개보다 적으면 앞 글자로 이음) ② 쓴 낱말 설정: 지난 게임·오늘 쓴 낱말 안 쓰기(새 표 `wc_ban`, 학생이 절반 넘게 겹치는 게임만) ③ 대기실 QR을 누르면 크게 ④ MY Planet 별: 대결 1~10등에게 1개(하루 1개, 1점 이상, `chain`). supabase_wc.sql 과 별 규칙 실행함. 이제 `wordchain/` 이 원본이에요(★ChatGPT★ 작업 폴더에서 덮어쓰지 않기) · 이 커밋
 - 2026-12-29 · Claude(+Codex 화면·그림) · **48번 MY Mind Map (새 앱 mindmap v1, 생각 지도)**: 반 전체·모둠·혼자 수업과 내 지도, 동시에 함께 쓰기, 시작 틀 24가지, 질문 카드, 전자칠판(함께 쓰기·발표·자라는 모습), 모아 보기, 한마디, A4·A3 인쇄, 글쓰기 개요 복사, 지도 모습 6가지 × 모양 4가지, 공용 테마 7종. supabase_mm.sql 실행함(표 mm_*, 함수 mm_call 하나만 열림), 실제 서버 확인 통과. 등록: myeverse(학생·교사 카드, 그림), assets/my-apps.js(v39), qr, teacher(hub, record-data), me, privacy.html, TEAM.md · 이 커밋
 - 2026-12-29 · Claude(+Codex 화면·그림·우리말 뜻) · **75번 MY Word Chain (새 앱 wordchain v1, 영어 끝말잇기)**: 실시간 개인전·단체전, 가장 빠른·가장 긴 낱말, 이벤트 역, 볼트와 연습, 낱말 수첩, 지난 게임. supabase_wc.sql 실행함(표 wc_*, 실시간 채널 wc:), 낱말 53,639개 넣음(wc_words, 원본과 같음 확인). 등록: myeverse(학생·교사 카드, assets/wordchain.jpg), assets/my-apps.js(불러오는 모든 페이지 v38), qr(apps.js v7), teacher(hub.js v66 `wchain`, record-data.js), me(me.js v13), privacy, TEAM.md. 세계관이 있는 게임이라 공용 테마 7종은 넣지 않음. MY Planet 별은 연결하지 않음(선생님이 정하실 일). **남은 확인: 실제 학생 로그인, 태블릿, 전자칠판, 소리, 인쇄** · 이 커밋
 - 2026-12-28 · Claude · **planet (app.js v21, sky.js v4, guide.html)** · (선생님 요청) 별자리 하나와 찍는 사진에서 별자리를 작게(사진 너비의 74% → 42%), 캐릭터를 조금 크게 · 이 커밋

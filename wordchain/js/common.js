@@ -1,6 +1,6 @@
-import * as api from './api.js?v=1'
-import {loadDict} from './dict.js'
-import {main,div,btn,link,el,sky,scene,query,put} from './ui.js?v=1'
+import * as api from './api.js?v=2'
+import {loadDict} from './dict.js?v=2'
+import {main,div,btn,link,el,sky,scene,query,put} from './ui.js?v=2'
 export const brand=()=>div('brand','MYeVerse',el('span','',' ✦  MY Word Chain'))
 export const logo=()=>div('logo',div('eyebrow','✦  MYeVerse  ·  영어 끝말잇기  ✦'),el('h1','','MY Word',el('br'),el('span','','Chain')))
 export const logout=()=>btn('로그아웃',async()=>{await api.signOut();location.href=location.pathname},'small')
@@ -10,7 +10,7 @@ export async function boot(teacher,ready){
  const [{user},dict,extra]=await Promise.all([api.init(),loadDict(),api.dictExtra()])
  dict.extend(extra.add,extra.block)
  if(scene&&api.isMock){
-  const demo=await import('./demo.js?v=1')
+  const demo=await import('./demo.js?v=2')
   return ready(demo.me,dict,demo)
  }
  function start(u){
