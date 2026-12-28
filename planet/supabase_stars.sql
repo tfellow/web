@@ -64,7 +64,8 @@ create table if not exists public.pl_star_apps (
   app text primary key, name text not null, rule text not null, sort int not null, is_on boolean not null default false
 );
 insert into public.pl_star_apps (app, name, rule, sort, is_on) values
-  ('read', 'MY Reading Passport · MY Knowledge Passport', '새 책·글 퀴즈 60점 넘기 2개 (하루 3권)', 1, true),
+  ('read', 'MY Reading Passport', '새 책·글 퀴즈 60점 이상 2개 (하루 2권)', 0, true),
+  ('know', 'MY Knowledge Passport', '새 책·글 퀴즈 60점 이상 2개 (하루 2권)', 1, true),
   ('grammar', 'MY Grammar', '새 단원 도장 2개 (하루 3단원)', 2, true),
   ('forest', 'MY Word Forest', '하루 목표 1개, 새 단원 테스트 80점 넘기 2개 (하루 2과)', 3, true),
   ('brain', 'MY Brain Up', '오늘의 10문제 1개', 4, true),
@@ -79,6 +80,8 @@ insert into public.pl_star_apps (app, name, rule, sort, is_on) values
 on conflict (app) do nothing;
 -- 2026-12-28 규칙이 바뀌었어요 (전에는 끝까지 참여하기). 켜고 끄는 것은 교사 화면에서 해요
 update public.pl_star_apps set rule = '게임에서 10등 안에 들기 1개 (하루 1개)' where app = 'battle';
+-- 2026-12-28 두 여권을 따로 세요: 각각 하루 2권 (전에는 합쳐서 3권). 그전에 받은 지식 여권 별은 장부에 app = 'read', 열쇠 'K:'로 남아 있어요
+update public.pl_star_apps set name = 'MY Reading Passport', rule = '새 책·글 퀴즈 60점 이상 2개 (하루 2권)', sort = 0 where app = 'read';
 
 insert into public.pl_items (id, price) values
   ('girl.top.hoodie',0), ('girl.top.cardigan',4), ('girl.top.blouse',4), ('girl.top.sweat',0), ('girl.top.denimjk',4), ('girl.top.puffer',4),
@@ -170,9 +173,9 @@ create or replace function public.pl_star_events(p_user uuid, p_email text)
 returns table (key text, app text, n int, day date, t timestamptz)
 language sql stable security definer set search_path = public as $$
   with raw(key, app, n, cap, grp, t, d) as (
-    select 'R:' || q.book_id, 'read', 2, 3, 'read', min(q.submitted_at), null::date from quiz_attempts q
+    select 'R:' || q.book_id, 'read', 2, 2, 'read', min(q.submitted_at), null::date from quiz_attempts q
       where q.user_id = p_user and q.total > 0 and q.score * 10 >= q.total * 6 group by q.book_id
-    union all select 'K:' || q.book_id, 'read', 2, 3, 'read', min(q.submitted_at), null from r2_quiz_attempts q
+    union all select 'K:' || q.book_id, 'know', 2, 2, 'know', min(q.submitted_at), null from r2_quiz_attempts q
       where q.user_id = p_user and q.total > 0 and q.score * 10 >= q.total * 6 group by q.book_id
     union all select 'G:' || m.topic_code, 'grammar', 2, 3, 'grammar', m.earned_at, null from mg_stamps m where m.user_id = p_user
     -- 단어숲 하루 목표: 날짜마다 모은 XP 가 목표(30 이상) 넘기

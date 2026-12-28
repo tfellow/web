@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-28 · Claude · **planet: 두 여권의 별 한도를 따로** (supabase_stars.sql, 안내문) · (선생님 요청) MY Reading Passport 하루 2권, MY Knowledge Passport 하루 2권(전에는 합쳐 3권). 별 주는 앱 목록에 `know` 줄이 새로 생겼어요. SQL은 별 규칙 부분만 실행함 · 이 커밋
 - 2026-12-28 · Claude · **planet (parts2.json v16, dress.js v15, app.js v18, style.css v9, face/, guide.html, supabase_stars.sql)**, assets/mv-face.js v10 (불러오는 모든 페이지의 숫자), daily, me, myeverse 버전 숫자 · (선생님 요청) 색깔 칸을 고른 아이템 바로 아래에 열기(슬리퍼 색이 안 보이던 문제), 새 아이템: 학생용 실내화 2가지·학생증(card 칸, 공짜), 더블코트·떡볶이 코트·할머니 조끼(겉옷, 별 5개. 교복·원피스·재킷 위에도 입음), 후드티 모자를 겉옷 밖으로 꺼내 그림 · **올리기 전에 supabase_stars.sql 끝의 새 값 12줄을 실제 DB에 넣어야 상점에 보여요** · 만든 도구: ★Claude★/MY Planet/2.0 작업 (add_school.py → add_coat.py → add_hood.py → build_faces.py)
 - 2026-12-28 · Claude · **planet: 별 주는 앱 12개 모두 켬, MY Quiz Battle 별 규칙** (supabase_stars.sql, 안내문) · (선생님 요청) MY Listening·Story Choice·Word Arcade·Board·Cinquain·Quiz Battle도 별을 줘요. Quiz Battle은 끝까지 참여하기 대신 **게임에서 10등 안에 들면 1개**(하루 1개, 저장된 보고서의 개인 순위). SQL은 별 규칙 부분만 실행함 · 이 커밋
 - 2026-12-28 · Claude(+Codex 점검) · crossword·crossword-open, hangman·hangman-open, worddice·worddice-open **v2**, wordsearch·wordsearch-open **v3** · 가로 화면에서 퍼즐이 사라지던 것, 두 번 누르기, 화면이 위로 튀는 것, 중복 저장, 인쇄 넘침, 교사 통계 한국 날짜를 고침. **연습 규칙을 다섯 앱에서 같게**: 틀린 단어 복습, 이번 주에 이미 한 것과 단어가 똑같은 판(오늘의 퍼즐 다시 하기 포함), 도중에 인쇄한 판은 mode retry, 0점 (순위에 안 들어가고 배움 기록은 남음). 도움말에 적음
