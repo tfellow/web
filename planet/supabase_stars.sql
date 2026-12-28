@@ -70,13 +70,15 @@ insert into public.pl_star_apps (app, name, rule, sort, is_on) values
   ('brain', 'MY Brain Up', '오늘의 10문제 1개', 4, true),
   ('puzzle', 'MY Puzzle Lab', '처음 푸는 퍼즐 3개마다 1개 (하루 2개)', 5, true),
   ('daily', 'MY Daily', '코너 하나마다 1개 (하루 4개)', 6, true),
-  ('listen', 'MY Listening', '새 유형 70점 넘기 1개 (하루 2개), 모의고사 한 회 3개', 7, false),
-  ('story', 'MY Story Choice', '새 결말 1개 (하루 2개)', 8, false),
-  ('arcade', 'MY Word Arcade', '단어 5개 이상 게임 한 판 1개 (하루 1개)', 9, false),
-  ('board', 'MY Board', '게시판마다 첫 카드 1개, 다음 날에 (하루 2개)', 10, false),
-  ('cinquain', 'MY Cinquain', '전시된 시 3개 (하루 1편)', 11, false),
-  ('battle', 'MY Quiz Battle', '끝까지 참여하기 1개 (하루 1개)', 12, false)
+  ('listen', 'MY Listening', '새 유형 70점 넘기 1개 (하루 2개), 모의고사 한 회 3개', 7, true),
+  ('story', 'MY Story Choice', '새 결말 1개 (하루 2개)', 8, true),
+  ('arcade', 'MY Word Arcade', '단어 5개 이상 게임 한 판 1개 (하루 1개)', 9, true),
+  ('board', 'MY Board', '게시판마다 첫 카드 1개, 다음 날에 (하루 2개)', 10, true),
+  ('cinquain', 'MY Cinquain', '전시된 시 3개 (하루 1편)', 11, true),
+  ('battle', 'MY Quiz Battle', '게임에서 10등 안에 들기 1개 (하루 1개)', 12, true)
 on conflict (app) do nothing;
+-- 2026-12-28 규칙이 바뀌었어요 (전에는 끝까지 참여하기). 켜고 끄는 것은 교사 화면에서 해요
+update public.pl_star_apps set rule = '게임에서 10등 안에 들기 1개 (하루 1개)' where app = 'battle';
 
 insert into public.pl_items (id, price) values
   ('girl.top.hoodie',0), ('girl.top.cardigan',4), ('girl.top.blouse',4), ('girl.top.sweat',0), ('girl.top.denimjk',4), ('girl.top.puffer',4),
@@ -205,9 +207,11 @@ language sql stable security definer set search_path = public as $$
     union all select 'B:' || c.board_id, 'board', 1, 2, 'board', min(c.created_at), null from bd_cards c
       where c.email = p_email and c.state = 'ok' and (c.created_at at time zone 'Asia/Seoul')::date < public.md_today() group by c.board_id
     union all select 'C:' || c.id, 'cinquain', 3, 1, 'cinquain', coalesce(c.shown_at, c.at), null from cq_poems c where c.email = p_email and c.state = 'ok'
-    union all select 'Q:' || p.game_id, 'battle', 1, 1, 'battle', coalesce(g.ended_at, p.joined_at), null
-      from qb_players p join qb_games g on g.id = p.game_id
-      where p.email = p_email and not p.kicked and p.left_at is null and g.status = 'ended'
+    -- Quiz Battle: 게임이 끝나고 저장된 보고서의 개인 순위가 10등 안 (2026-12-28 선생님 결정)
+    union all select 'Q:' || r.game_id, 'battle', 1, 1, 'battle', r.played_at, null
+      from qb_reports r cross join lateral jsonb_array_elements(r.report -> 'players') p
+      where r.report -> 'players' @> jsonb_build_array(jsonb_build_object('email', p_email)) and p ->> 'email' = p_email
+        and case when jsonb_typeof(p -> 'rank') = 'number' then (p ->> 'rank')::numeric between 1 and 10 else false end
   ), dated as (
     select r.*, coalesce(r.d, (r.t at time zone 'Asia/Seoul')::date) as dd from raw r join pl_star_apps a on a.app = r.app and a.is_on where r.t is not null
   )
