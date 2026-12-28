@@ -168,7 +168,8 @@ const BGS=[['🪐 우주 행성',(x,W,H)=>{night(x,W,H);land(x,W,H,.65)},[GROUND
   ['🏡 한옥 마당','hanok'],['🏯 궁궐','palace'],['💃 무도회장','ballroom'],['🏆 시상식 무대','stage'],['🏖️ 바닷가','beach'],['⛄ 눈 내리는 마을','snow'],
   ['🍁 단풍길','autumn'],['📚 도서관','library'],['🎠 놀이공원','funpark'],['🕰️ 런던','london'],['🗼 파리','paris'],['🗽 뉴욕','newyork']];
 // 완성한 별자리마다 배경이 하나씩 생겨요. 별자리가 잘 보이게 캐릭터를 조금 작게 그려요
-const bgs=()=>[...(S&&S.sky&&S.sky.length>1?[['🌌 내 별자리 모두',(x,W,H)=>{night(x,W,H);PL_SKY.all(x,W,S.sky,c=>pics[`sky/${c}.webp`]);land(x,W,H,.57)},[...S.sky.map(c=>`sky/${c}.webp`),GROUND],500]]:[]),...(S&&S.sky||[]).map(c=>['🌌 '+PL_SKY.name(c),(x,W,H)=>{night(x,W,H);PL_SKY.photo(x,W,c,pics[`sky/${c}.webp`]);land(x,W,H,.57)},[`sky/${c}.webp`,GROUND],500]),...BGS];
+const ONE=570; // 별자리 하나와 찍을 때의 캐릭터 키
+const bgs=()=>[...(S&&S.sky&&S.sky.length>1?[['🌌 내 별자리 모두',(x,W,H)=>{night(x,W,H);PL_SKY.all(x,W,S.sky,c=>pics[`sky/${c}.webp`]);land(x,W,H,.57)},[...S.sky.map(c=>`sky/${c}.webp`),GROUND],500]]:[]),...(S&&S.sky||[]).map(c=>['🌌 '+PL_SKY.name(c),(x,W,H)=>{night(x,W,H);PL_SKY.photo(x,W,c,pics[`sky/${c}.webp`],H-34-ONE);land(x,W,H,.57)},[`sky/${c}.webp`,GROUND],ONE]),...BGS];
 let bg=BGS[0][0],from='#snap';
 const cur=()=>bgs().find(B=>B[0]===bg)||BGS[0],needs=B=>typeof B[1]==='string'?[`bg/${B[1]}.webp`]:B[2]||[];
 const shotMsg=()=>{$('shotMsg').textContent=(trying().some(x=>x.t!=='bg')?'아직 안 산 옷은 사진에 나오지 않아요. ':'')+'배경을 고르고 저장하세요. 사진은 이 기기에만 저장돼요.'};

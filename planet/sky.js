@@ -92,9 +92,9 @@ function picker(S,o){
   function paint(){num.textContent=`${S.show.length} / ${Math.min(MAX,S.sky.length)}`;msg.textContent=base;B.forEach(b=>{const on=S.show.includes(b.dataset.show);b.className=on?'on':'';b.setAttribute('aria-pressed',on);b.textContent=(on?'✓ ':'')+by(b.dataset.show).ko})}
   paint();return d;
 }
-// 사진 속 하늘: 완성한 별자리 하나를 위쪽에 크게, 영어 이름과 함께 그려요
-function photo(x,w,id,m){
-  const c=by(id),z=w*.74/W,Y=108;x.save();x.textAlign='center';x.fillStyle='#fff2bf';x.shadowColor='#ffd35c99';x.shadowBlur=16;
+// 사진 속 하늘: 완성한 별자리 하나를 영어 이름과 함께 그려요. 이름과 캐릭터 머리(head) 사이의 한가운데에 놓아요
+function photo(x,w,id,m,head){
+  const c=by(id),z=w*.42/W,Y=112+(head-112-H*z)/2;x.save();x.textAlign='center';x.fillStyle='#fff2bf';x.shadowColor='#ffd35c99';x.shadowBlur=16;
   x.font='bold 50px "Playfair Display",Georgia,serif';x.fillText(c.en,w/2,68);x.shadowBlur=0;x.font='600 22px Pretendard,sans-serif';x.fillStyle='#e6deff';x.fillText(c.ko,w/2,100);
   x.translate((w-W*z)/2,Y);x.scale(z,z);x.globalAlpha=.72;x.drawImage(m,...c.art);x.globalAlpha=1;
   x.strokeStyle='#ffdf7e';x.lineWidth=1.7;x.lineCap='round';x.shadowColor='#ffd35c';x.shadowBlur=10;x.beginPath();c.ln.forEach(([a,b])=>{x.moveTo(...c.p[a]);x.lineTo(...c.p[b])});x.stroke();x.shadowBlur=0;

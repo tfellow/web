@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-28 · Claude · **planet (app.js v21, sky.js v4, guide.html)** · (선생님 요청) 별자리 하나와 찍는 사진에서 별자리를 작게(사진 너비의 74% → 42%), 캐릭터를 조금 크게 · 이 커밋
 - 2026-12-28 · Claude · **planet (app.js v20, sky.js v3, style.css v11, auth.js v4, supabase_stars.sql, guide.html)** · (선생님 요청) 내 행성의 하늘에 띄울 별자리를 직접 고르기(6개까지, 전에는 최근 2개만), 사진 배경 "🌌 내 별자리 모두". SQL 실행함: `pl_lit.up` 칸, `pl_sky_ids`·`pl_sky(text[])` 함수, `pl_home`에 `show` · 이 커밋
 - 2026-12-28 · Claude(+Codex 그림) · **planet (app.js v19, sky.js v2, style.css v10, bg/ground.webp, guide.html)** · (선생님 요청) 완성한 별자리와 사진 찍기(별자리마다 배경 하나, 별자리 창의 📸 단추, 별은 안 들어요). 연두색 공 대신 "밤의 정원" 행성 그림: 지평선이 어느 화면에서나 아래에서 35% 안팎이라 태블릿 가로 화면에서 별자리를 가리지 않아요. SQL 변경 없음 · 이 커밋
 - 2026-12-28 · Claude · **planet: 두 여권의 별 한도를 따로** (supabase_stars.sql, 안내문) · (선생님 요청) MY Reading Passport 하루 2권, MY Knowledge Passport 하루 2권(전에는 합쳐 3권). 별 주는 앱 목록에 `know` 줄이 새로 생겼어요. SQL은 별 규칙 부분만 실행함 · 이 커밋
