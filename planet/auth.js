@@ -98,7 +98,8 @@ async function check() {
     home: () => call("pl_home"),
     buy: (list, sum) => call("pl_buy", { p_list: list, p_sum: sum }),
     bg: id => call("pl_bg", { p_id: id }),
-    light: (con, n) => call("pl_light", { p_con: con, p_n: n }) // 별자리의 다음 별 켜기 (n = 켜고 난 뒤의 수)
+    light: (con, n) => call("pl_light", { p_con: con, p_n: n }), // 별자리의 다음 별 켜기 (n = 켜고 난 뒤의 수)
+    sky: list => call("pl_sky", { p_list: list }) // 하늘에 띄울 별자리 고르기 (6개까지)
   };
   let started = false;
   const route = () => {

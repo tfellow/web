@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-28 · Claude · **planet (app.js v20, sky.js v3, style.css v11, auth.js v4, supabase_stars.sql, guide.html)** · (선생님 요청) 내 행성의 하늘에 띄울 별자리를 직접 고르기(6개까지, 전에는 최근 2개만), 사진 배경 "🌌 내 별자리 모두". SQL 실행함: `pl_lit.up` 칸, `pl_sky_ids`·`pl_sky(text[])` 함수, `pl_home`에 `show` · 이 커밋
 - 2026-12-28 · Claude(+Codex 그림) · **planet (app.js v19, sky.js v2, style.css v10, bg/ground.webp, guide.html)** · (선생님 요청) 완성한 별자리와 사진 찍기(별자리마다 배경 하나, 별자리 창의 📸 단추, 별은 안 들어요). 연두색 공 대신 "밤의 정원" 행성 그림: 지평선이 어느 화면에서나 아래에서 35% 안팎이라 태블릿 가로 화면에서 별자리를 가리지 않아요. SQL 변경 없음 · 이 커밋
 - 2026-12-28 · Claude · **planet: 두 여권의 별 한도를 따로** (supabase_stars.sql, 안내문) · (선생님 요청) MY Reading Passport 하루 2권, MY Knowledge Passport 하루 2권(전에는 합쳐 3권). 별 주는 앱 목록에 `know` 줄이 새로 생겼어요. SQL은 별 규칙 부분만 실행함 · 이 커밋
 - 2026-12-28 · Claude · **planet (parts2.json v16, dress.js v15, app.js v18, style.css v9, face/, guide.html, supabase_stars.sql)**, assets/mv-face.js v10 (불러오는 모든 페이지의 숫자), daily, me, myeverse 버전 숫자 · (선생님 요청) 색깔 칸을 고른 아이템 바로 아래에 열기(슬리퍼 색이 안 보이던 문제), 새 아이템: 학생용 실내화 2가지·학생증(card 칸, 공짜), 더블코트·떡볶이 코트·할머니 조끼(겉옷, 별 5개. 교복·원피스·재킷 위에도 입음), 후드티 모자를 겉옷 밖으로 꺼내 그림 · **올리기 전에 supabase_stars.sql 끝의 새 값 12줄을 실제 DB에 넣어야 상점에 보여요** · 만든 도구: ★Claude★/MY Planet/2.0 작업 (add_school.py → add_coat.py → add_hood.py → build_faces.py)

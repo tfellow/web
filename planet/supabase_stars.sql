@@ -59,6 +59,8 @@ create table if not exists public.pl_lit (
   at      timestamptz not null default now(),       -- 마지막으로 켠 때
   primary key (user_id, con)
 );
+-- 내 행성의 하늘에 띄울지 (완성한 별자리만 떠요). 새로 완성하면 저절로 떠요
+alter table public.pl_lit add column if not exists up boolean not null default true;
 create index if not exists pl_stars_day_idx on public.pl_stars (user_id, day);
 create table if not exists public.pl_star_apps (
   app text primary key, name text not null, rule text not null, sort int not null, is_on boolean not null default false
@@ -301,6 +303,14 @@ revoke all on function public.pl_star_events(uuid, text), public.pl_settle(uuid)
 -- ======================================================================
 -- 3) 학생이 부르는 함수
 -- ======================================================================
+-- 내 행성의 하늘에 뜬 별자리: 띄우기로 한 것 가운데 최근에 완성한 6개까지
+create or replace function public.pl_sky_ids(p_user uuid) returns jsonb
+language sql stable security definer set search_path = public as $$
+  select coalesce(jsonb_agg(con order by at desc, con), '[]') from (select l.con, l.at from pl_lit l join pl_cons c on c.id = l.con
+    where l.user_id = p_user and l.n >= c.stars and l.up order by l.at desc, l.con limit 6) s;
+$$;
+revoke all on function public.pl_sky_ids(uuid) from public, anon, authenticated;
+
 create or replace function public.pl_home() returns jsonb
 language plpgsql volatile security definer set search_path = public as $$
 declare u uuid := auth.uid();
@@ -319,6 +329,7 @@ begin
     'bg', (select equip from md_users where user_id = u),
     'lit', coalesce((select jsonb_object_agg(con, n) from pl_lit where user_id = u), '{}'),
     'sky', coalesce((select jsonb_agg(l.con order by l.at desc) from pl_lit l join pl_cons c on c.id = l.con where l.user_id = u and l.n >= c.stars), '[]'),
+    'show', pl_sky_ids(u),
     'rules', (select jsonb_agg(jsonb_build_object('name', name, 'rule', rule) order by sort) from pl_star_apps where is_on),
     'recent', coalesce((select jsonb_agg(jsonb_build_object('name', pl_star_name(app, note, key), 'n', n, 'day', day) order by day desc, at desc, key)
       from (select * from pl_stars where user_id = u and n <> 0 order by day desc, at desc, key limit 12) s), '[]'));
@@ -374,6 +385,18 @@ begin
   insert into pl_lit (user_id, con, n, price) values (u, p_con, 1, p)
     on conflict (user_id, con) do update set n = pl_lit.n + 1, price = pl_lit.price + excluded.price, at = now();
   return pl_home();
+end $$;
+
+-- 하늘에 띄울 별자리 고르기: p_list = 띄울 별자리 전부 (완성한 것만, 6개까지, 빈 목록이면 모두 내려요). 별은 안 들어요
+create or replace function public.pl_sky(p_list text[]) returns jsonb
+language plpgsql volatile security definer set search_path = public as $$
+declare u uuid := auth.uid();
+begin
+  if u is null or not public.pl_allowed() then raise exception 'PL_CLOSED'; end if;
+  if p_list is null or cardinality(p_list) > 6 or exists (select 1 from unnest(p_list) x where not exists
+    (select 1 from pl_lit l join pl_cons c on c.id = l.con where l.user_id = u and l.con = x and l.n >= c.stars)) then raise exception 'PL_BAD'; end if;
+  update pl_lit l set up = (l.con = any(p_list)) from pl_cons c where c.id = l.con and l.user_id = u and l.n >= c.stars and l.up <> (l.con = any(p_list));
+  return pl_sky_ids(u);
 end $$;
 
 -- 내 행성 배경 고르기 (MY Daily 와 같은 배경이에요). null = 처음 배경
@@ -499,7 +522,7 @@ begin
 end $$;
 
 do $$ declare f text; begin
-  foreach f in array array['pl_home()','pl_buy(jsonb,int)','pl_bg(text)','pl_light(text,int)','pl_star_list()','pl_star_count(text[])','pl_star_one(text)','pl_star_give(text[],int,text)',
+  foreach f in array array['pl_home()','pl_buy(jsonb,int)','pl_bg(text)','pl_light(text,int)','pl_sky(text[])','pl_star_list()','pl_star_count(text[])','pl_star_one(text)','pl_star_give(text[],int,text)',
     'pl_star_cancel(text,text)','pl_refund(text,text,int)','pl_star_app_set(text,boolean)','pl_shop_set(boolean)'] loop
     execute 'revoke all on function public.' || f || ' from public, anon';
     execute 'grant execute on function public.' || f || ' to authenticated';

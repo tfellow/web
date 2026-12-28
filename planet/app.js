@@ -24,7 +24,7 @@ const drop=()=>{if(locked()){const G=CH[who].g;for(const t in wear)if(!has(G,t,.
 // 넥타이를 고를 때 깃 있는 윗옷이 없으면, 가진 셔츠를 함께 입혀요
 const withShirt=()=>{const G=CH[who].g;if(wear.top||!P.item[G].dshirt)return;for(const k of COLLAR){const o=locked()?mine(G,'top',k):[DEF[k]??3];if(o.length){wear.top=[k,o.includes(DEF[k])?DEF[k]:o[0]];return}}};
 function btn(p,label,on,f){const b=document.createElement('button');b.type='button';if(label)b.append(label);b.classList.toggle('on',!!on);b.setAttribute('aria-pressed',!!on);b.onclick=f;p.append(b);return b}
-function status(t,err,retry){const s=$('saved');s.textContent=t;s.classList.toggle('err',!!err);if(retry){const b=document.createElement('button');b.type='button';b.textContent='다시 저장';b.onclick=save;s.append(b)}}
+function status(t,err,retry){const s=$('saved');s.textContent=t;s.classList.toggle('err',!!err);if(retry){const b=document.createElement('button');b.type='button';b.textContent='다시 저장';b.onclick=typeof retry==='function'?retry:save;s.append(b)}}
 async function save(){
   if(!api)return;clearTimeout(timer);
   if(saving){timer=setTimeout(save,600);return}
@@ -41,18 +41,24 @@ function change(){
   base=clone({chr:who,wear});dirty=true;draw();clearTimeout(timer);timer=setTimeout(save,1000);status('바꾼 내용을 곧 저장해요')}
 // 안 산 것을 벗고 마지막으로 저장한 모습으로 돌아가요
 function takeOff(){tryBg=null;wear=CH[base.chr].g===CH[who].g?clone(base.wear):fitWear(who,clone(base.wear));drop();change()}
-async function reload(){try{S=await api.home();got=Date.now()}catch(e){console.warn(e)}}
+async function reload(){try{await flush();S=await api.home();got=Date.now()}catch(e){console.warn(e)}}
 // 알림 창: 제목, 내용(글 또는 요소), 단추 [[이름, 할 일, 강조]]
 let back=null;
 function ask(t,body,btns,ret){back=back||ret||document.activeElement;$('askTitle').textContent=t;$('askBody').replaceChildren(body);$('askBtns').replaceChildren();
   btns.forEach(([n,f,m])=>{const b=btn($('askBtns'),n,false,()=>{closeAsk();f&&f()});b.removeAttribute('aria-pressed');if(m)b.className='snap'});$('ask').hidden=false;$('askBtns').lastChild.focus()}
 function closeAsk(){$('ask').hidden=true;window.speechSynthesis&&speechSynthesis.cancel();if(typeof back==='string')back=document.querySelector(back);if(back&&back.isConnected)back.focus();back=null}
 // 별자리의 별 켜기. 실패하면 새로 읽은 별 상태를 오류에 붙여 줘요
-async function light(c,n){try{S=await api.light(c,n);got=Date.now();draw();return S}catch(e){await reload();draw();e.S=S;throw e}}
+async function light(c,n){try{await flush();S=await api.light(c,n);got=Date.now();draw();return S}catch(e){await reload();draw();e.S=S;throw e}}
+// 하늘에 띄울 별자리: 화면은 바로 바꾸고, 0.7초 뒤에 마지막으로 고른 것만 저장해요. 다른 일(별 켜기, 사기, 새로 읽기) 전에는 먼저 저장해요
+let skyT=0,skyQ=Promise.resolve();
+const flush=()=>skyT?saveSky():skyQ;
+function showSky(l){S.show=l;stage();clearTimeout(skyT);skyT=setTimeout(saveSky,700);status('바꾼 내용을 곧 저장해요')}
+function saveSky(){clearTimeout(skyT);skyT=0;const l=S.show;status('저장하는 중…');
+  return skyQ=skyQ.then(()=>api.sky(l)).then(()=>{if(!skyT)status('하늘을 저장했어요 ✓')},e=>{console.warn(e);status('저장하지 못했어요. 인터넷을 확인해 주세요.',true,saveSky)})}
 const para=t=>{const p=document.createElement('p');p.textContent=t;return p};
 async function buy(L,sum){
   status('사는 중이에요…');
-  try{S=await api.buy(L.map(x=>({i:x.i,c:x.c})),sum);got=Date.now();const b=L.find(x=>x.t==='bg');if(b){tryBg=null;await setBg(b.i.slice(3))}change();status('내 옷장에 넣었어요 ✓ 곧 저장해요')}
+  try{await flush();S=await api.buy(L.map(x=>({i:x.i,c:x.c})),sum);got=Date.now();const b=L.find(x=>x.t==='bg');if(b){tryBg=null;await setBg(b.i.slice(3))}change();status('내 옷장에 넣었어요 ✓ 곧 저장해요')}
   catch(e){console.warn(e);const m=e.message||'';await reload();draw();
     ask('사지 못했어요',para(/PL_STARS/.test(m)?'별이 모자라요.':/PL_PRICE/.test(m)?'값이 바뀌었어요. 다시 확인해 주세요.':/PL_OWNED/.test(m)?'이미 내 옷장에 있어요.':/CLOSED/.test(m)?'지금은 상점이 닫혀 있어요.':'인터넷을 확인하고 다시 해 주세요. 별은 그대로예요.'),[['확인']])}
 }
@@ -62,8 +68,8 @@ let skyKey='';
 function stage(){
   const b=tryBg||S&&S.bg,st=$('stage');st.classList.toggle('pic',!!b);st.style.backgroundImage=b?`url("../daily/img/bg_${b}.webp")`:'';
   $('purse').hidden=!S;if(S){$('purse').textContent='⭐ '+S.stars;$('purse').setAttribute('aria-label',`남은 별 ${S.stars}개, 별 기록 보기`)}
-  const v=$('sky'),w=st.clientWidth,h=st.clientHeight,sk=S&&S.sky||[],k=[w,h,S&&S.total,b,sk.slice(0,2)].join();if(k===skyKey||!w)return;skyKey=k;v.width=w;v.height=h;if(!S||b)return;
-  const x=v.getContext('2d'),r=n=>{const s=Math.sin(n*127.1+11.7)*43758.5453;return s-Math.floor(s)};x.fillStyle='#fff';
+  const v=$('sky'),w=st.clientWidth,h=st.clientHeight,sk=S&&(S.show||S.sky)||[],d=Math.min(devicePixelRatio||1,3),k=[w,h,d,S&&S.total,b,sk].join();if(k===skyKey||!w)return;skyKey=k;v.width=w*d;v.height=h*d;if(!S||b)return;
+  const x=v.getContext('2d'),r=n=>{const s=Math.sin(n*127.1+11.7)*43758.5453;return s-Math.floor(s)};x.scale(d,d);x.fillStyle='#fff';
   for(let i=0;i<Math.min(S.total,600);i++){x.globalAlpha=.45+.55*r(i*3+2);x.fillStyle=i%7?'#fff':'#ffe08a';x.beginPath();x.arc(r(i*3)*w,r(i*3+1)*h*.6,.9+1.5*r(i*5+7),0,7);x.fill()}
   x.globalAlpha=1;PL_SKY.stage(x,w,h,sk,()=>{skyKey='';stage()});
 }
@@ -102,7 +108,7 @@ function paint(){
   render(who,$('big'));stage();const on=shop();
   const sky=!!(S&&S.lit);if(mode==='sky'&&!sky||mode==='mine'&&!on)mode='shop';
   $('mode').hidden=!on&&!sky;$('mode').replaceChildren();[...(on?[['shop','🛍️ 별 상점'],['mine','🧺 내 옷장']]:[['shop','👕 꾸미기']]),...(sky?[['sky','🌌 별자리']]:[])].forEach(([k,n])=>btn($('mode'),n,k===mode,()=>{if(mode===k)return;mode=k;if(k==='mine'&&trying().length)takeOff();else draw()}));
-  document.body.classList.toggle('skymode',mode==='sky');$('closet').hidden=mode==='sky';$('cons').hidden=mode!=='sky';if(mode==='sky')PL_SKY.grid($('cons'),S,{ask,light,photo:c=>{closeAsk();openPhoto('🌌 '+PL_SKY.name(c),`[data-con="${c}"]`)}});
+  document.body.classList.toggle('skymode',mode==='sky');$('closet').hidden=mode==='sky';$('cons').hidden=mode!=='sky';if(mode==='sky')PL_SKY.grid($('cons'),S,{ask,light,show:showSky,pic:!!(tryBg||S.bg),photo:c=>{closeAsk();openPhoto('🌌 '+PL_SKY.name(c),`[data-con="${c}"]`)}});
   $('freeMsg').textContent=!S?FREE:S.admin?'선생님 계정은 모든 옷을 바로 입을 수 있어요. 학생에게는 값이 붙은 옷이 상점에서 산 뒤에 저장돼요.'+(S.open?'':' 상점은 아직 닫혀 있어요.'):S.open?'가진 옷은 바꾸면 저절로 저장돼요. 기본 옷(반팔 티·반바지) 위에 입혀요.':FREE+' 모은 별은 별 상점이 열리면 쓸 수 있어요.';
   $('sex').replaceChildren();
   [['girl','👧 여자'],['boy','👦 남자']].forEach(([k,n])=>btn($('sex'),n,k===sex,()=>{sex=k;draw()}));
@@ -162,17 +168,18 @@ const BGS=[['🪐 우주 행성',(x,W,H)=>{night(x,W,H);land(x,W,H,.65)},[GROUND
   ['🏡 한옥 마당','hanok'],['🏯 궁궐','palace'],['💃 무도회장','ballroom'],['🏆 시상식 무대','stage'],['🏖️ 바닷가','beach'],['⛄ 눈 내리는 마을','snow'],
   ['🍁 단풍길','autumn'],['📚 도서관','library'],['🎠 놀이공원','funpark'],['🕰️ 런던','london'],['🗼 파리','paris'],['🗽 뉴욕','newyork']];
 // 완성한 별자리마다 배경이 하나씩 생겨요. 별자리가 잘 보이게 캐릭터를 조금 작게 그려요
-const bgs=()=>[...(S&&S.sky||[]).map(c=>['🌌 '+PL_SKY.name(c),(x,W,H)=>{night(x,W,H);PL_SKY.photo(x,W,c,pics[`sky/${c}.webp`]);land(x,W,H,.57)},[`sky/${c}.webp`,GROUND],500]),...BGS];
+const bgs=()=>[...(S&&S.sky&&S.sky.length>1?[['🌌 내 별자리 모두',(x,W,H)=>{night(x,W,H);PL_SKY.all(x,W,S.sky,c=>pics[`sky/${c}.webp`]);land(x,W,H,.57)},[...S.sky.map(c=>`sky/${c}.webp`),GROUND],500]]:[]),...(S&&S.sky||[]).map(c=>['🌌 '+PL_SKY.name(c),(x,W,H)=>{night(x,W,H);PL_SKY.photo(x,W,c,pics[`sky/${c}.webp`]);land(x,W,H,.57)},[`sky/${c}.webp`,GROUND],500]),...BGS];
 let bg=BGS[0][0],from='#snap';
 const cur=()=>bgs().find(B=>B[0]===bg)||BGS[0],needs=B=>typeof B[1]==='string'?[`bg/${B[1]}.webp`]:B[2]||[];
 const shotMsg=()=>{$('shotMsg').textContent=(trying().some(x=>x.t!=='bg')?'아직 안 산 옷은 사진에 나오지 않아요. ':'')+'배경을 고르고 저장하세요. 사진은 이 기기에만 저장돼요.'};
 // 배경을 그려요. 그림이 아직 안 왔으면 연한 색을 깔고, 다 오면 다시 찍어요
+const here=u=>!!(pics[u]&&pics[u].complete&&pics[u].naturalWidth);
 function backdrop(x,W,H,B){
-  const b=B[1],L=needs(B),wait=L.filter(u=>!(pics[u]&&pics[u].complete&&pics[u].naturalWidth));$('shotSave').disabled=$('shotShare').disabled=wait.length>0;
+  const b=B[1],L=needs(B),wait=L.filter(u=>!here(u));$('shotSave').disabled=$('shotShare').disabled=wait.length>0;
   if(!wait.length)return typeof b==='string'?x.drawImage(pics[L[0]],0,0,W,H):b(x,W,H);
   x.fillStyle='#d9d3f2';x.fillRect(0,0,W,H);$('shotMsg').textContent='배경을 불러오고 있어요…';
   wait.forEach(u=>{if(pics[u])return;const now=()=>!$('photo').hidden&&needs(cur()).includes(u),i=pics[u]=new Image;
-    i.onload=()=>{if(now()){shotMsg();shot()}};
+    i.onload=()=>{if(now()&&needs(cur()).every(here)){shotMsg();shot()}};
     i.onerror=()=>{delete pics[u];if(now())$('shotMsg').textContent='배경을 불러오지 못했어요. 인터넷을 확인하고 다시 골라 주세요.'};
     i.src=u});
 }
@@ -212,8 +219,8 @@ function wire(){
     const pet=wear.pet,hair=wear.hair;wear={};if(r(5)<1&&itemsOf(G,'one').length)pick('one');else{pick('top');pick('bottom')}if(r(10)<7)pick('socks');pick('shoes');if(pet)wear.pet=pet;if(hair)wear.hair=hair;
     if(!wear.one&&r(3)<1)pick('outer');if(wear.outer&&wear.top&&COLLAR.includes(wear.top[0])&&r(2))pick('tie');if(r(5)<2)pick('hat');if(r(10)<3)pick('face');if(r(5)<1)pick('neck');change()};
   // 저장하기 전에 창을 닫으면 알려 줘요
-  window.addEventListener('beforeunload',e=>{if(dirty||saving){e.preventDefault();e.returnValue=''}});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)save();
+  window.addEventListener('beforeunload',e=>{if(dirty||saving||skyT){e.preventDefault();e.returnValue=''}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&skyT)saveSky();if(document.hidden&&dirty)save();
     // 다른 앱에서 공부하고 돌아오면 별을 새로 세요
     else if(!document.hidden&&S&&!saving&&Date.now()-got>30000&&!$('app').hidden)reload().then(draw)});
   $('purse').onclick=starBook;window.addEventListener('resize',()=>{stage();place()});
