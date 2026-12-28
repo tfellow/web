@@ -64,7 +64,7 @@ function stage(){
   $('purse').hidden=!S;if(S){$('purse').textContent='⭐ '+S.stars;$('purse').setAttribute('aria-label',`남은 별 ${S.stars}개, 별 기록 보기`)}
   const v=$('sky'),w=st.clientWidth,h=st.clientHeight,sk=S&&S.sky||[],k=[w,h,S&&S.total,b,sk.slice(0,2)].join();if(k===skyKey||!w)return;skyKey=k;v.width=w;v.height=h;if(!S||b)return;
   const x=v.getContext('2d'),r=n=>{const s=Math.sin(n*127.1+11.7)*43758.5453;return s-Math.floor(s)};x.fillStyle='#fff';
-  for(let i=0;i<Math.min(S.total,600);i++){x.globalAlpha=.45+.55*r(i*3+2);x.fillStyle=i%7?'#fff':'#ffe08a';x.beginPath();x.arc(r(i*3)*w,r(i*3+1)*h*.5,.9+1.5*r(i*5+7),0,7);x.fill()}
+  for(let i=0;i<Math.min(S.total,600);i++){x.globalAlpha=.45+.55*r(i*3+2);x.fillStyle=i%7?'#fff':'#ffe08a';x.beginPath();x.arc(r(i*3)*w,r(i*3+1)*h*.6,.9+1.5*r(i*5+7),0,7);x.fill()}
   x.globalAlpha=1;PL_SKY.stage(x,w,h,sk,()=>{skyKey='';stage()});
 }
 function starBook(){
@@ -102,7 +102,7 @@ function paint(){
   render(who,$('big'));stage();const on=shop();
   const sky=!!(S&&S.lit);if(mode==='sky'&&!sky||mode==='mine'&&!on)mode='shop';
   $('mode').hidden=!on&&!sky;$('mode').replaceChildren();[...(on?[['shop','🛍️ 별 상점'],['mine','🧺 내 옷장']]:[['shop','👕 꾸미기']]),...(sky?[['sky','🌌 별자리']]:[])].forEach(([k,n])=>btn($('mode'),n,k===mode,()=>{if(mode===k)return;mode=k;if(k==='mine'&&trying().length)takeOff();else draw()}));
-  document.body.classList.toggle('skymode',mode==='sky');$('closet').hidden=mode==='sky';$('cons').hidden=mode!=='sky';if(mode==='sky')PL_SKY.grid($('cons'),S,{ask,light});
+  document.body.classList.toggle('skymode',mode==='sky');$('closet').hidden=mode==='sky';$('cons').hidden=mode!=='sky';if(mode==='sky')PL_SKY.grid($('cons'),S,{ask,light,photo:c=>{closeAsk();openPhoto('🌌 '+PL_SKY.name(c),`[data-con="${c}"]`)}});
   $('freeMsg').textContent=!S?FREE:S.admin?'선생님 계정은 모든 옷을 바로 입을 수 있어요. 학생에게는 값이 붙은 옷이 상점에서 산 뒤에 저장돼요.'+(S.open?'':' 상점은 아직 닫혀 있어요.'):S.open?'가진 옷은 바꾸면 저절로 저장돼요. 기본 옷(반팔 티·반바지) 위에 입혀요.':FREE+' 모은 별은 별 상점이 열리면 쓸 수 있어요.';
   $('sex').replaceChildren();
   [['girl','👧 여자'],['boy','👦 남자']].forEach(([k,n])=>btn($('sex'),n,k===sex,()=>{sex=k;draw()}));
@@ -141,9 +141,12 @@ function drawBg(){
   $('cols').append(para('배경은 MY Daily에서도 함께 써요.'));
 }
 // 📸 사진 찍기: 배경을 골라 내 캐릭터 사진을 PNG로 저장해요 (이 기기에만 저장, 서버에는 안 올려요)
-const BGS=[['🪐 우주 행성',(x,W,H)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#211a66');g.addColorStop(1,'#7b6bd6');x.fillStyle=g;x.fillRect(0,0,W,H);
-    x.fillStyle='#fff';for(let i=0;i<60;i++){const a=Math.sin(i*91.7)*.5+.5,b=Math.sin(i*37.3)*.5+.5;x.globalAlpha=.4+.6*Math.abs(Math.sin(i*13));x.beginPath();x.arc(a*W,b*H*.6,1+2*Math.abs(Math.sin(i*7)),0,7);x.fill()}x.globalAlpha=1;
-    const p=x.createRadialGradient(W/2,H*.72,10,W/2,H*1.4,W*1.1);p.addColorStop(0,'#c9eeae');p.addColorStop(1,'#7cc47a');x.fillStyle=p;x.beginPath();x.arc(W/2,H*1.55,W*1.12,0,7);x.fill()}],
+// 배경 = [이름, 그리는 함수 또는 bg/ 그림 이름, 먼저 불러올 그림들, 캐릭터 크기]
+const GROUND='bg/ground.webp',pics={};
+const night=(x,W,H)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b1557');g.addColorStop(1,'#7b6bd6');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const r=n=>{const s=Math.sin(n*127.1+11.7)*43758.5453;return s-Math.floor(s)};for(let i=0;i<120;i++){const a=r(i*3+1),b=r(i*3+2);x.fillStyle=i%7?'#fff':'#ffe08a';x.globalAlpha=.35+.6*Math.abs(Math.sin(i*13));x.beginPath();x.arc(a*W,b*H*.68,.9+1.7*Math.abs(Math.sin(i*7)),0,7);x.fill()}x.globalAlpha=1};
+const land=(x,W,H,z)=>{const m=pics[GROUND],w=m.naturalWidth*z,h=m.naturalHeight*z;x.drawImage(m,(W-w)/2,H-h,w,h)};
+const BGS=[['🪐 우주 행성',(x,W,H)=>{night(x,W,H);land(x,W,H,.65)},[GROUND]],
   ['🌅 노을',(x,W,H)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5b4b9a');g.addColorStop(.45,'#ff9a8b');g.addColorStop(.8,'#ffd6a5');x.fillStyle=g;x.fillRect(0,0,W,H);
     x.fillStyle='#fff3c4';x.beginPath();x.arc(W*.75,H*.42,70,0,7);x.fill();x.fillStyle='#8a6fa8';x.beginPath();x.ellipse(W*.2,H*.9,W*.7,H*.16,0,0,7);x.fill();x.fillStyle='#6f5a93';x.beginPath();x.ellipse(W*.9,H*.95,W*.6,H*.15,0,0,7);x.fill()}],
   ['☀️ 맑은 하늘',(x,W,H)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7fbaf5');g.addColorStop(.75,'#dff1ff');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -158,33 +161,38 @@ const BGS=[['🪐 우주 행성',(x,W,H)=>{const g=x.createLinearGradient(0,0,0,
   // 그림 배경: 고를 때 bg/ 폴더에서 불러와요
   ['🏡 한옥 마당','hanok'],['🏯 궁궐','palace'],['💃 무도회장','ballroom'],['🏆 시상식 무대','stage'],['🏖️ 바닷가','beach'],['⛄ 눈 내리는 마을','snow'],
   ['🍁 단풍길','autumn'],['📚 도서관','library'],['🎠 놀이공원','funpark'],['🕰️ 런던','london'],['🗼 파리','paris'],['🗽 뉴욕','newyork']];
-const bgImg={},SHOT_MSG='배경을 고르고 저장하세요. 사진은 이 기기에만 저장돼요.';
+// 완성한 별자리마다 배경이 하나씩 생겨요. 별자리가 잘 보이게 캐릭터를 조금 작게 그려요
+const bgs=()=>[...(S&&S.sky||[]).map(c=>['🌌 '+PL_SKY.name(c),(x,W,H)=>{night(x,W,H);PL_SKY.photo(x,W,c,pics[`sky/${c}.webp`]);land(x,W,H,.57)},[`sky/${c}.webp`,GROUND],500]),...BGS];
+let bg=BGS[0][0],from='#snap';
+const cur=()=>bgs().find(B=>B[0]===bg)||BGS[0],needs=B=>typeof B[1]==='string'?[`bg/${B[1]}.webp`]:B[2]||[];
+const shotMsg=()=>{$('shotMsg').textContent=(trying().some(x=>x.t!=='bg')?'아직 안 산 옷은 사진에 나오지 않아요. ':'')+'배경을 고르고 저장하세요. 사진은 이 기기에만 저장돼요.'};
 // 배경을 그려요. 그림이 아직 안 왔으면 연한 색을 깔고, 다 오면 다시 찍어요
-function backdrop(x,W,H){
-  const b=BGS[bg][1],save=$('shotSave'),share=$('shotShare');save.disabled=share.disabled=false;
-  if(typeof b==='function')return b(x,W,H);
-  const im=bgImg[b];if(im&&im.complete&&im.naturalWidth)return x.drawImage(im,0,0,W,H);
-  x.fillStyle='#d9d3f2';x.fillRect(0,0,W,H);save.disabled=share.disabled=true;$('shotMsg').textContent='배경을 불러오고 있어요…';
-  if(im)return;const now=()=>BGS[bg][1]===b&&!$('photo').hidden,i=bgImg[b]=new Image;
-  i.onload=()=>{if(now()){$('shotMsg').textContent=SHOT_MSG;shot()}};
-  i.onerror=()=>{delete bgImg[b];if(now())$('shotMsg').textContent='배경을 불러오지 못했어요. 인터넷을 확인하고 다시 골라 주세요.'};
-  i.src='bg/'+b+'.webp';
+function backdrop(x,W,H,B){
+  const b=B[1],L=needs(B),wait=L.filter(u=>!(pics[u]&&pics[u].complete&&pics[u].naturalWidth));$('shotSave').disabled=$('shotShare').disabled=wait.length>0;
+  if(!wait.length)return typeof b==='string'?x.drawImage(pics[L[0]],0,0,W,H):b(x,W,H);
+  x.fillStyle='#d9d3f2';x.fillRect(0,0,W,H);$('shotMsg').textContent='배경을 불러오고 있어요…';
+  wait.forEach(u=>{if(pics[u])return;const now=()=>!$('photo').hidden&&needs(cur()).includes(u),i=pics[u]=new Image;
+    i.onload=()=>{if(now()){shotMsg();shot()}};
+    i.onerror=()=>{delete pics[u];if(now())$('shotMsg').textContent='배경을 불러오지 못했어요. 인터넷을 확인하고 다시 골라 주세요.'};
+    i.src=u});
 }
-let bg=0;
 function shot(){
-  const W=720,H=960,v=$('shot');v.width=W;v.height=H;const x=v.getContext('2d');backdrop(x,W,H);
-  const l=trying().length?base:{chr:who,wear},c=render(l.chr,null,l.wear,1),z=Math.min(898/c.height,(W-20)/c.width),w=c.width*z,h=c.height*z;
-  x.save();x.shadowColor='#0004';x.shadowBlur=14;x.shadowOffsetY=6;x.drawImage(c,(W-w)/2,H-h-34,w,h);x.restore();
+  const W=720,H=960,v=$('shot'),B=cur();v.width=W;v.height=H;const x=v.getContext('2d');backdrop(x,W,H,B);
+  const l=trying().length?base:{chr:who,wear},c=render(l.chr,null,l.wear,1),z=Math.min((B[3]||898)/c.height,(W-20)/c.width),w=c.width*z,h=c.height*z;
+  x.save();x.shadowColor='#0004';x.shadowBlur=14;x.shadowOffsetY=6;x.imageSmoothingQuality='high';x.drawImage(c,(W-w)/2,H-h-34,w,h);x.restore();
   const t=new Date(),d=`${t.getFullYear()}.${t.getMonth()+1}.${t.getDate()}`;
-  x.font='bold 24px Pretendard,sans-serif';x.textAlign='left';x.fillStyle='#fff';x.shadowColor='#0007';x.shadowBlur=6;x.fillText('🪐 MY Planet  ·  '+d,22,H-18);x.shadowBlur=0;
+  x.font='bold 24px Pretendard,sans-serif';x.textAlign='left';x.fillStyle='#fff';x.shadowColor='#000c';x.shadowBlur=9;for(let i=0;i<2;i++)x.fillText('🪐 MY Planet  ·  '+d,22,H-18);x.shadowBlur=0;
 }
-function openPhoto(){
-  const top=$('bgs').scrollTop;$('bgs').replaceChildren();BGS.forEach(([n],i)=>btn($('bgs'),n,i===bg,()=>{bg=i;openPhoto()}));
-  $('bgs').scrollTop=top;$('shotMsg').textContent=(trying().some(x=>x.t!=='bg')?'아직 안 산 옷은 사진에 나오지 않아요. ':'')+SHOT_MSG;const first=$('photo').hidden;$('photo').hidden=false;shot();if(first)($('shotSave').disabled?$('shotClose'):$('shotSave')).focus();
+// pick = 처음부터 고를 배경 이름, ret = 닫으면 돌아갈 단추
+function openPhoto(pick,ret){
+  if(typeof pick==='string')bg=pick;const first=$('photo').hidden,L=bgs(),top=first?0:$('bgs').scrollTop;if(!L.some(B=>B[0]===bg))bg=BGS[0][0];if(first)from=ret||'#snap';
+  $('bgs').replaceChildren();if(S&&S.lit&&!(S.sky||[]).length)$('bgs').append(para('🌌 별자리를 완성하면 별자리와 함께 찍을 수 있어요.'));
+  L.forEach(([n])=>btn($('bgs'),n,n===bg,()=>openPhoto(n)));$('photo').hidden=false;$('bgs').scrollTop=top;shotMsg();shot();
+  if(first)($('shotSave').disabled?$('shotClose'):$('shotSave')).focus();else{const b=$('bgs').querySelector('.on');if(b)b.focus({preventScroll:true})}
 }
 function fileName(){const t=new Date(),p=n=>String(n).padStart(2,'0');return `MY-Planet-${t.getFullYear()}${p(t.getMonth()+1)}${p(t.getDate())}-${p(t.getHours())}${p(t.getMinutes())}.png`}
 function photoWire(){
-  const close=()=>{$('photo').hidden=true;$('snap').focus()};
+  const close=()=>{$('photo').hidden=true;const b=document.querySelector(from);if(b)b.focus()};
   $('shotClose').onclick=close;
   $('photo').addEventListener('keydown',e=>{if(e.key==='Escape')close()});
   $('photo').addEventListener('click',e=>{if(e.target.id==='photo')close()});
@@ -199,7 +207,7 @@ function copy(v){const o=mk(v.width,v.height);o.getContext('2d').drawImage(v,0,0
 function wire(){
   photoWire();
   $('off').onclick=()=>{const p=wear.pet,h=wear.hair;wear={};if(p)wear.pet=p;if(h)wear.hair=h;change()};
-  $('snap').onclick=openPhoto;
+  $('snap').onclick=()=>openPhoto();
   $('rand').onclick=()=>{const r=n=>Math.floor(Math.random()*n),G=g(),pick=k=>{const l=itemsOf(G,k).filter(i=>!locked()||mine(G,k,i).length);if(!l.length)return;const i=l[r(l.length)],o=locked()?mine(G,k,i):null;puton(k,[i,o?o[r(o.length)]:r(COL.length)])};
     const pet=wear.pet,hair=wear.hair;wear={};if(r(5)<1&&itemsOf(G,'one').length)pick('one');else{pick('top');pick('bottom')}if(r(10)<7)pick('socks');pick('shoes');if(pet)wear.pet=pet;if(hair)wear.hair=hair;
     if(!wear.one&&r(3)<1)pick('outer');if(wear.outer&&wear.top&&COLLAR.includes(wear.top[0])&&r(2))pick('tie');if(r(5)<2)pick('hat');if(r(10)<3)pick('face');if(r(5)<1)pick('neck');change()};

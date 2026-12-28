@@ -1,7 +1,8 @@
 /* MY Planet · 🌌 별자리 (Claude, 2026-12-26)
  * 모은 별로 별자리의 별을 하나씩 켜요. 다 켜면 그림과 짧은 영어 이야기가 열리고, 내 행성의 하늘에도 떠요.
  * 별 위치·이야기·낱말: sky-data.js (CONS), 그림: sky/<id>.webp, 켜기 규칙: supabase_stars.sql 의 pl_light.
- * app.js 가 PL_SKY.grid(상자, S, {ask, light}) 와 PL_SKY.stage(그림판, 너비, 높이, 별자리 id 들, 다시 그리기) 를 불러요.
+ * app.js 가 PL_SKY.grid(상자, S, {ask, light, photo}), PL_SKY.stage(그림판, 너비, 높이, 별자리 id 들, 다시 그리기),
+ *   PL_SKY.photo(그림판, 사진 너비, 별자리 id, 별자리 그림) 를 불러요. photo = 📸 완성한 별자리와 함께 찍는 사진의 하늘.
  */
 (function(){
 "use strict";
@@ -44,14 +45,14 @@ function open(c,S,o){
     act.replaceChildren();
     if(!done){
       const lack=!S.admin&&S.stars<1,b=btn(!can?'별 상점이 열리면 켤 수 있어요':lack?'별이 모자라요. 공부하고 다시 와요':S.admin?'다음 별 켜기 (선생님은 공짜)':'⭐ 1개로 다음 별 켜기',light,'snap');b.disabled=!can||lack;act.append(b);
-    }
+    }else if(o.photo)act.append(btn('📸 이 별자리와 사진 찍기',()=>o.photo(c.id),'snap'));
     story.replaceChildren();if(done||S.admin)tell(done);
   }
   async function light(){
     if(busy)return;busy=true;const b=act.firstChild,n=lit(S,c)+1;b.disabled=true;b.textContent='켜는 중이에요…';
     try{S=await o.light(c.id,n);paint(true);const x=act.querySelector('button');
       // 다 켰으면 완성 그림이 보이게 맨 위로 올려요
-      if(x)x.focus();else{msg.tabIndex=-1;msg.focus({preventScroll:true});body.parentNode.scrollTop=0}}
+      if(x&&!full(S,c))x.focus();else{msg.tabIndex=-1;msg.focus({preventScroll:true});body.parentNode.scrollTop=0}}
     catch(e){console.warn(e);const m=e.message||'';if(e.S)S=e.S;paint();msg.textContent=/PL_STARS/.test(m)?'별이 모자라요.':/CLOSED/.test(m)?'지금은 상점이 닫혀 있어요.':'켜지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';const x=act.querySelector('button:not(:disabled)');if(x)x.focus()}
     finally{busy=false}
   }
@@ -74,5 +75,14 @@ function stage(x,w,h,ids,again){
     x.globalAlpha=.9;x.strokeStyle='#ffdf7e';x.lineWidth=2.4;x.beginPath();c.ln.forEach(([a,b])=>{x.moveTo(...c.p[a]);x.lineTo(...c.p[b])});x.stroke();
     x.globalAlpha=1;x.fillStyle='#fff2bf';c.p.forEach((q,j)=>{x.beginPath();x.arc(q[0],q[1],rad(c.st[j][2])*1.25,0,7);x.fill()});x.restore()});
 }
-window.PL_SKY={grid,stage,name:id=>{const c=by(id);return c?c.ko:id},size:id=>{const c=by(id);return c?c.st.length:0}};
+// 사진 속 하늘: 완성한 별자리 하나를 위쪽에 크게, 영어 이름과 함께 그려요
+function photo(x,w,id,m){
+  const c=by(id),z=w*.74/W,Y=108;x.save();x.textAlign='center';x.fillStyle='#fff2bf';x.shadowColor='#ffd35c99';x.shadowBlur=16;
+  x.font='bold 50px "Playfair Display",Georgia,serif';x.fillText(c.en,w/2,68);x.shadowBlur=0;x.font='600 22px Pretendard,sans-serif';x.fillStyle='#e6deff';x.fillText(c.ko,w/2,100);
+  x.translate((w-W*z)/2,Y);x.scale(z,z);x.globalAlpha=.72;x.drawImage(m,...c.art);x.globalAlpha=1;
+  x.strokeStyle='#ffdf7e';x.lineWidth=1.7;x.lineCap='round';x.shadowColor='#ffd35c';x.shadowBlur=10;x.beginPath();c.ln.forEach(([a,b])=>{x.moveTo(...c.p[a]);x.lineTo(...c.p[b])});x.stroke();x.shadowBlur=0;
+  c.p.forEach((q,j)=>{const r=rad(c.st[j][2]),g=x.createRadialGradient(...q,0,...q,r*3.6);g.addColorStop(0,'#ffe89af2');g.addColorStop(.35,'#ffd35c73');g.addColorStop(1,'#ffd35c00');
+    x.fillStyle=g;x.beginPath();x.arc(...q,r*3.6,0,7);x.fill();x.fillStyle='#fffbe6';x.beginPath();x.arc(...q,r,0,7);x.fill()});x.restore();
+}
+window.PL_SKY={grid,stage,photo,name:id=>{const c=by(id);return c?c.ko:id},size:id=>{const c=by(id);return c?c.st.length:0}};
 })();

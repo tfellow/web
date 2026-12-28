@@ -6,7 +6,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 main.dress{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:16px;align-items:start}
 #stage{position:relative;border-radius:26px;overflow:hidden;background:radial-gradient(circle at 20% 15%,#fff8 0 2px,#0000 3px),radial-gradient(circle at 78% 22%,#fff9 0 2px,#0000 3px),radial-gradient(circle at 60% 8%,#fff7 0 1.5px,#0000 2.5px),linear-gradient(#2c2480,#7b6bd6);height:min(66vh,600px)}
-#stage:before{content:"";position:absolute;left:50%;bottom:-62%;width:150%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 12%,#c9eeae,#93d08a 60%)}
+/* 내가 서 있는 행성 (bg/ground.webp, 만드는 스크립트: MY Planet/2.0 작업/cut_planet.py). 어느 화면에서나 지평선이 아래에서 35% 안팎이라 별자리를 가리지 않아요 */
+#stage:before{content:"";position:absolute;left:0;right:0;bottom:0;height:51%;background:url("bg/ground.webp") 50% 0/cover no-repeat}
 #big{position:absolute;left:50%;bottom:2%;height:96%;transform:translateX(-50%);filter:drop-shadow(0 7px 5px #2a4a2a44)}
 #who{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
 .sex{display:flex;gap:8px;margin-top:10px}
@@ -84,6 +85,7 @@ h2{font-size:17px;margin:4px 0 8px}
 .bgs{display:flex;flex-wrap:wrap;gap:6px;max-height:162px;overflow:auto;padding:2px}
 .photo-card .act button:disabled{opacity:.5}
 .bgs button{min-height:42px;padding:0 12px;border-radius:999px;border:2px solid #ded7f7;background:#fff;font-weight:700;font-size:15px}
+.bgs p{margin:2px 4px;flex-basis:100%;font-size:15px;line-height:1.5;color:#5f5888;word-break:keep-all}
 .bgs .on{background:#4b3fa8;border-color:#4b3fa8;color:#fff}
 .photo-card .act{margin-top:0;padding-top:0;border-top:0}
 @media(max-height:700px){.photo-card{width:min(360px,100%)}}
@@ -141,7 +143,7 @@ button.who-teacher{border:0;font:inherit;font-weight:800;min-height:44px;cursor:
 .s-one .s-msg{margin:10px 0;text-align:center;font-weight:800}.s-one .act{margin:0 0 4px;padding:0;border:0;justify-content:center}.s-one .act button:disabled{opacity:.6}
 .s-story h3{margin:14px 0 6px;font-size:20px;font-family:"Playfair Display",Georgia,serif}.s-text p{margin:0 0 6px;font-size:17px;line-height:1.6}.s-text .ko{font-size:15px;color:#5f5888;margin-bottom:12px}.s-note{color:#5f5888;font-size:15px}
 .s-words{list-style:none;margin:10px 0 0;padding:10px 14px;background:#f5f2ff;border-radius:14px;font-size:15px}.s-words li{padding:3px 0}.s-words b{color:#4b3fa8;margin-right:6px}
-@media(max-width:760px){.skymode #stage{position:relative;top:0}.skymode #sex,.skymode #who{display:none}#stage:before{width:170%;height:76%;aspect-ratio:auto;bottom:-34%}.mode button{font-size:16px;padding:0 4px}}
+@media(max-width:760px){.skymode #stage{position:relative;top:0}.skymode #sex,.skymode #who{display:none}.mode button{font-size:16px;padding:0 4px}}
 @media(prefers-reduced-motion:reduce){.s-next,.s-pic.fresh .s-art{animation:none}}
 #stage .saved{max-width:calc(100% - 124px);word-break:keep-all}
 .s-card svg,.s-pic svg{overflow:visible}
