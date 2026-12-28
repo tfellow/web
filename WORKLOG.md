@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-29 · Claude(+Codex 화면·그림) · **48번 MY Mind Map (새 앱 mindmap v1, 생각 지도)**: 반 전체·모둠·혼자 수업과 내 지도, 동시에 함께 쓰기, 시작 틀 24가지, 질문 카드, 전자칠판(함께 쓰기·발표·자라는 모습), 모아 보기, 한마디, A4·A3 인쇄, 글쓰기 개요 복사, 지도 모습 6가지 × 모양 4가지, 공용 테마 7종. supabase_mm.sql 실행함(표 mm_*, 함수 mm_call 하나만 열림), 실제 서버 확인 통과. 등록: myeverse(학생·교사 카드, 그림), assets/my-apps.js(v39), qr, teacher(hub, record-data), me, privacy.html, TEAM.md · 이 커밋
 - 2026-12-29 · Claude(+Codex 화면·그림·우리말 뜻) · **75번 MY Word Chain (새 앱 wordchain v1, 영어 끝말잇기)**: 실시간 개인전·단체전, 가장 빠른·가장 긴 낱말, 이벤트 역, 볼트와 연습, 낱말 수첩, 지난 게임. supabase_wc.sql 실행함(표 wc_*, 실시간 채널 wc:), 낱말 53,639개 넣음(wc_words, 원본과 같음 확인). 등록: myeverse(학생·교사 카드, assets/wordchain.jpg), assets/my-apps.js(불러오는 모든 페이지 v38), qr(apps.js v7), teacher(hub.js v66 `wchain`, record-data.js), me(me.js v13), privacy, TEAM.md. 세계관이 있는 게임이라 공용 테마 7종은 넣지 않음. MY Planet 별은 연결하지 않음(선생님이 정하실 일). **남은 확인: 실제 학생 로그인, 태블릿, 전자칠판, 소리, 인쇄** · 이 커밋
 - 2026-12-28 · Claude · **planet (app.js v21, sky.js v4, guide.html)** · (선생님 요청) 별자리 하나와 찍는 사진에서 별자리를 작게(사진 너비의 74% → 42%), 캐릭터를 조금 크게 · 이 커밋
 - 2026-12-28 · Claude · **planet (app.js v20, sky.js v3, style.css v11, auth.js v4, supabase_stars.sql, guide.html)** · (선생님 요청) 내 행성의 하늘에 띄울 별자리를 직접 고르기(6개까지, 전에는 최근 2개만), 사진 배경 "🌌 내 별자리 모두". SQL 실행함: `pl_lit.up` 칸, `pl_sky_ids`·`pl_sky(text[])` 함수, `pl_home`에 `show` · 이 커밋

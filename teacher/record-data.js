@@ -46,6 +46,7 @@ const ROWS = [
     items: group(l, e => e.unit, e => x.frames[e.unit] || e.unit, () => "", true) }; }],
   ["write", ["cinquain"], "다섯 줄 영시 쓰기", "MY Cinquain", l => ({ value: `${l.length}편`, note: "" })],
   ["write", ["board"], "게시판에 글 붙이기", "MY Board", l => ({ value: `${l.length}장`, note: "" })],
+  ["write", ["mindmap"], "마인드맵으로 생각 정리하기", "MY Mind Map", l => ({ value: `${l.length}장`, note: `생각 ${comma(sum(l, "n"))}개`, items: byTitle(l, /^마인드맵 · /, e => `생각 ${e.n}개`) })],
   ["talk", ["speaking"], "교과서 대화 소리 내어 말하기", "MY Speaking", l => ({ value: `${l.length}번`, note: join(`대화문 ${uniq(l, e => e.set)}개`, avgText(l, "점")),
     items: group(l, e => e.set, cut(/ · \d+번 줄$/), () => "") })],
   ["talk", ["listen"], "영어 듣기 문제 풀기", "MY Listening", l => ({ value: `${comma(sum(l, "n"))}문제`, note: join(acc(l), `${l.length}번`), items: byTitle(l, /^듣기 · /) })],

@@ -1,0 +1,46 @@
+/* MY Mind Map 공통: 색, 단추, 카드, 창 (Claude). 두 화면 묶음이 함께 쓴다. 고치지 않는다: 편집기는 editor.css, 홈과 교사 화면은 pages.css에.
+   변수 이름은 공용 테마(assets/themes/mv-theme.css)와 같다. 아래 규칙에는 색을 직접 쓰지 않는다. */
+:root {
+  --bg: #f3f1ea; --card: #fff; --paper: #fffdf8; --solid: #fff; --ink: #23302d; --muted: #5f6d68; --line: #dcd9cc;
+  --navy: #1f5b4f; --navy-2: #2b7a69; --navy-soft: #e0efe9; --gold: #d9822b; --gold-2: #f3b562; --gold-soft: #fcecd6; --gold-ink: #86480c;
+  --ok: #1f7a46; --ok-soft: #dcf1e3; --warn: #b3372a; --warn-soft: #fbe4e0; --field: #fff;
+  --shadow: 0 1px 2px rgba(35,48,45,.06), 0 8px 22px -8px rgba(35,48,45,.16);
+  --head: "Hahmlet", "Gowun Batang", serif; --body: "Pretendard Variable", Pretendard, system-ui, "Malgun Gothic", sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { height: 100%; }
+body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); word-break: keep-all; overflow-wrap: anywhere; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--navy-2); }
+h1, h2, h3 { font-family: var(--head); line-height: 1.3; margin: 0; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); } .small { font-size: 14px; } .grow { flex: 1; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .row.end { justify-content: flex-end; margin-top: 16px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font-weight: 650; text-decoration: none; }
+.btn:hover { border-color: var(--navy-2); }
+.btn.navy { background: var(--navy); border-color: var(--navy); color: var(--on-navy, #fff); }
+.btn.gold { background: var(--gold-soft); border-color: transparent; color: var(--gold-ink); }
+.btn.red { background: var(--warn); border-color: var(--warn); color: var(--on-warn, #fff); }
+.btn.big { min-height: 54px; padding: 12px 24px; font-size: 18px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 16px; }
+.chip { min-height: 44px; padding: 7px 15px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); font-weight: 600; }
+.chip.on, .chip[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: var(--on-navy, #fff); }
+.pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 99px; font-size: 13px; font-weight: 700; background: var(--navy-soft); color: var(--navy-2); white-space: nowrap; }
+.pill.gold { background: var(--gold-soft); color: var(--gold-ink); } .pill.ok { background: var(--ok-soft); color: var(--ok); } .pill.bad { background: var(--warn-soft); color: var(--warn); }
+input:not([type=checkbox], [type=radio], [type=range]), textarea, select { width: 100%; min-height: 46px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--field, #fff); color: var(--ink); }
+textarea { resize: vertical; }
+label.k { display: block; margin: 16px 0 6px; font-weight: 700; }
+.dlg { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--solid); color: var(--ink); box-shadow: 0 24px 70px rgba(0,0,0,.3); overflow: auto; }
+.dlg.wide { width: min(920px, calc(100vw - 24px)); }
+.dlg::backdrop { background: rgba(15,25,22,.5); }
+.dlg-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 10px 10px 20px; background: var(--solid); }
+.dlg-top h2 { font-size: 20px; color: var(--navy); } .dlg-top .x { width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; font-size: 18px; }
+.dlg-body { padding: 4px 20px 20px; }
+@media (max-width: 600px) { .dlg.sheet { width: 100vw; max-width: none; margin: auto 0 0; border-radius: 22px 22px 0 0; } }
+.toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 9500; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); padding: 11px 18px; border-radius: 14px; background: var(--ink); color: var(--bg); transform: translateX(-50%); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.toast button { min-height: 36px; border: 0; background: none; color: inherit; font-weight: 800; text-decoration: underline; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
