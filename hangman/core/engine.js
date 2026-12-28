@@ -4,7 +4,7 @@ export function shuffle(list,seed){
  let n=2166136261
  for(const c of String(seed)) n=Math.imul(n^c.charCodeAt(0),16777619)
  const a=[...list]
- for(let i=a.length-1;i;i--){
+ for(let i=a.length-1;i>0;i--){
   n=(Math.imul(n,1664525)+1013904223)>>>0
   const j=Math.floor(n/4294967296*(i+1))
   ;[a[i],a[j]]=[a[j],a[i]]
@@ -78,3 +78,24 @@ export function act(r,type,value=''){
  return true
 }
 export const score=rounds=>rounds.reduce((s,r)=>s+(r.status==='win'?Math.max(0,r.left):0),0)
+
+// Compare spellings across books, seeds, difficulty changes and shuffled order.
+export function practice(game,sessions,words=game.words){
+ if(game.mode==='retry'||game.bookId==='direct')return true
+ const today=Date.parse(day(game.start))
+ const monday=day(today-((new Date(today).getUTCDay()+6)%7)*86400000)
+ return sessions.some(s=>{
+  if(s.id===game.id||s.items.length!==words.length||day(Date.parse(s.at))<monday)return false
+  const shown=new Set(s.items.map(i=>i.w))
+  return words.every(x=>shown.has(x.w))
+ })
+}
+
+export function replayOfActive(game,active){
+ if(!active||active.done)return false
+ const shown=new Set(active.rounds.filter(r=>r.status!=='play').map(r=>r.x.w))
+ if(!shown.size)return false
+ if(game.words.every(x=>shown.has(x.w)))return true
+ const original=new Set(active.words.map(x=>x.w))
+ return original.size===game.words.length&&game.words.every(x=>original.has(x.w))
+}

@@ -73,6 +73,10 @@ function route(){
  if(r==='paper'&&!api.empty)$('#worksheet').onclick()
  }
 }
+// 이번 주(월요일부터, 한국 시간)에 이미 한 것과 단어가 똑같은 판과 틀린 단어 복습은 연습: 기록은 남기고 점수는 0점
+const monday=()=>{const t=Date.now()+32400000,d=Math.floor(t/864e5);return (d-(d+3)%7)*864e5-32400000}
+export const seenAll=(words,rows)=>rows.some(s=>!(Date.parse(s.at)<monday())&&s.items?.length===words.length&&words.every(w=>s.items.some(x=>x.w===w.w)))
+const practice=g=>g.practice||g.mode==='retry'
 const foundCount=words=>words.filter(w=>w.done&&w.hint!==3).length
 export function home(custom=false){
  const resume=resumeGame()
@@ -132,6 +136,11 @@ export async function start(action='',preset){
  const seed=action==='play'||action==='result'?77:src.fixedSeed??(c.mode==='daily'?day():src.seed??Date.now())
  const game={...make(src.words,c.level,seed),...c,title:src.title||"낱말 찾기",bookId:src.bookId,lessons:src.lessons||[],started:Date.now()}
  if(action==='print'){note.textContent='문제와 정답을 한 장씩 인쇄해요.';return paper(game)}
+ if(!['play','result'].includes(action)){
+ const rows=await Promise.resolve().then(()=>api.history()).catch(()=>[])
+ if(!note.isConnected||loading!==note)return
+ if(seenAll(game.words,rows))game.practice=true
+ }
  begin(game,['play','result'].includes(action)?action:'')
  }catch(e){note.textContent=e.message;note.scrollIntoView?.({block:'nearest'})}finally{if(loading===note)loading=false}
 }
@@ -162,7 +171,7 @@ const strokes=(game,all=false)=>game.words.map(({done,path:p},i)=>all||done?line
 function play(){
  clearInterval(timer)
  main.innerHTML=`<div class="toolbar"><a href="#/">‹ 홈</a><strong id="progress"></strong><time></time>${btn('sound',sound?'소리 켬':'소리 끔')}${btn('end','끝내기')}</div>
- <div class="game">${board(g)}<section class="card clues"><div class="tools">${btn('prev','‹')}<b aria-live="polite" id="target"></b>${btn('next','›')}${btn('help','도움')}</div><div id="list"></div></section></div><div id="feedback" role="status">${g.mode==='time'?"3분 도전 · ":g.mode==='daily'?"오늘의 퍼즐 · ":""}${g.words.length}개를 찾아요. 양 끝을 누르거나 그어 보세요.</div>`
+ <div class="game">${board(g)}<section class="card clues"><div class="tools">${btn('prev','‹')}<b aria-live="polite" id="target"></b>${btn('next','›')}${btn('help','도움')}</div><div id="list"></div></section></div><div id="feedback" role="status">${practice(g)?"연습 · ":""}${g.mode==='time'?"3분 도전 · ":g.mode==='daily'?"오늘의 퍼즐 · ":""}${g.words.length}개를 찾아요. 양 끝을 누르거나 그어 보세요.</div>`
  $('#end').onclick=()=>{if(confirm('여기까지 풀고 단어를 정리할까요?'))finish()}
  $('#sound').onclick=e=>{sound=!sound;localStorage.setItem(key+':sound',sound?'on':'off');e.target.textContent=sound?'소리 켬':'소리 끔'}
  const grid=$('.grid'),svg=$('.grid svg'),words=g.words
@@ -287,6 +296,7 @@ function finish(revisit=false){
  return (c==='x'?r:(r&3)|8).toString(16)
  })
  g.session={...result(g),mode,bookId,lessons,clue,level,id,sec:Math.min(mode==='time'?180:Infinity,Math.floor((Date.now()-g.started)/1000))}
+ if(practice(g))Object.assign(g.session,{mode:'retry',score:0})
  if(bookId==='custom')g.session.custom=g.words.map(({id,w,ko,en})=>({id,w,ko,en}))
  if(!g.demo){
   localStorage.removeItem(key)
@@ -300,7 +310,7 @@ function finish(revisit=false){
  const ordered=g.words.map((w,i)=>({w,i,ok:s.items[i].ok})).sort((a,b)=>Number(a.ok)-Number(b.ok))
  main.innerHTML=`<section class="cover finish"><div><small class="stars" aria-label="별 ${s.extra.stars}개">${'★'.repeat(s.extra.stars)+'☆'.repeat(3-s.extra.stars)}</small>
  <h1>${perfect?'모두 찾았어요!':s.ok+'개 찾았어요'} </h1>
- ${g.finalWord?`<p>마지막 단어 · ${esc(g.finalWord.toUpperCase())}</p>`:''}<b>${s.score}점</b> · ${s.ok}/${s.total}개 · 도움 ${s.hints}회${g.best>1?' · 최고 '+g.best+'연속':''}
+ ${g.finalWord?`<p>마지막 단어 · ${esc(g.finalWord.toUpperCase())}</p>`:''}<b>${practice(g)?'연습':s.score+'점'}</b> · ${s.ok}/${s.total}개 · 도움 ${s.hints}회${g.best>1?' · 최고 '+g.best+'연속':''}
  </div><div><div id="save" role="status"></div><a href="#/">새 판 고르기 →</a></div></section>
  <div class="review"><h2>단어 정리</h2>
  ${perfect?'':btn('again','틀린 단어만 다시 하기')}
@@ -360,7 +370,7 @@ async function historyPage(){
  const box=$('#records')
  let failed=false
  const list=await api.history().catch(()=>{failed=true;return []})
- box.innerHTML=list.map((s,i)=>`<article>${new Date(Date.parse(s.at)+32400000).toISOString().slice(0,10)} · ${s.level}단계　${s.ok}/${s.total}개　<strong>${s.score}점</strong> ${s.ok<s.total?btn('r'+i,'오답 다시 하기'):''}</article>`).join('')||(failed?'기록을 불러오지 못했어요. 다시 시도해 주세요.':'아직 기록이 없어요.')
+ box.innerHTML=list.map((s,i)=>`<article>${new Date(Date.parse(s.at)+32400000).toISOString().slice(0,10)} · ${s.level}단계　${s.ok}/${s.total}개　<strong>${s.mode==='retry'?'연습':s.score+'점'}</strong> ${s.ok<s.total?btn('r'+i,'오답 다시 하기'):''}</article>`).join('')||(failed?'기록을 불러오지 못했어요. 다시 시도해 주세요.':'아직 기록이 없어요.')
  list.forEach((s,i)=>{const b=box.querySelector('#r'+i);if(b)b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{const pool=await api.review(s);if(box.isConnected)retry(s,pool)}catch(e){alert(e.message)}finally{b.disabled=false}}})
  for(const k of Object.keys(localStorage).filter(k=>k.startsWith(key+':pending:'))){
  let s

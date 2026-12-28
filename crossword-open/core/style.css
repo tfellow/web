@@ -305,5 +305,20 @@ html[data-design=midnight] .playing .tile.bad:after{opacity:1}
 #print .balanced section{display:contents}
 #print .balanced strong{break-after:avoid}
 .card h2{color:var(--navy)}
+/* 낮은 가로 화면에서는 자판 아래로 밀리던 판을 왼쪽에 둬요. */
+@media screen and (max-width:970px) and (max-height:590px) and (orientation:landscape){
+ header{height:54px;min-height:54px;padding-inline:8px}
+ .playing{height:calc(100dvh - 54px);min-height:260px;max-width:none;grid-template-columns:43% 1fr;grid-template-rows:minmax(0,1fr) auto;padding:3px 5px 5px}
+ .left{display:contents}
+ #board{grid-area:1/1/3/2;min-width:0}
+ #hint{grid-area:1/2;padding:2px 5px;font-size:17px}
+ #hint b,#hint button{font-size:14px;line-height:1.2}
+ #hint button{padding:2px 5px;min-height:32px}
+ .right{grid-area:2/2}
+ .tools,.keyboard>div{gap:2px}
+ .keyboard>div{margin-top:3px}
+ .keyboard .btn{flex-basis:calc((100% - 18px)/10);height:clamp(34px,11dvh,46px);min-height:0}
+ .tools .btn{min-height:36px;padding:3px 0}
+}
 @media(min-width:971px){.settings .books-range #book{flex-basis:185px}}
 

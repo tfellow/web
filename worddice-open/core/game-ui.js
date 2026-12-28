@@ -134,6 +134,7 @@ export function mountGame(root, ctx) {
     onExit = () => {},
   } = ctx;
 
+  let practice = Boolean(ctx.practice);
   const size = board.size;
   const totalCells = size * size;
   const modeMeta = MODE_INFO[mode] || MODE_INFO.timed;
@@ -230,7 +231,7 @@ export function mountGame(root, ctx) {
       <div class="play-bar-left">
         <button type="button" class="btn sm" id="btnBackHome" aria-label="첫 화면으로 돌아가기">← <span class="hide-xs">나가기</span></button>
         <div class="play-meta">
-          <span class="pill mode-pill">${ICONS[modeMeta.icon] || ''} ${esc(modeMeta.name)}</span>
+          <span class="pill mode-pill">${ICONS[modeMeta.icon] || ''} <span id="modeLabel">${esc(modeMeta.name)}${practice ? ' · 연습' : ''}</span></span>
           <strong class="play-scope">${esc(title)}</strong>
           ${subtitle ? `<span class="muted small play-sub">${esc(subtitle)}</span>` : ''}
         </div>
@@ -257,7 +258,7 @@ export function mountGame(root, ctx) {
               <b class="hud-v" id="progressVal">0</b>
             </div>`}
           <div class="hud-box">
-            <span class="hud-k">점수</span>
+            <span class="hud-k" id="scoreLabel">${practice ? "연습 점수" : "점수"}</span>
             <b class="hud-v" id="scoreVal">${state.score}</b>
           </div>
           <div class="hud-box">
@@ -321,7 +322,7 @@ export function mountGame(root, ctx) {
       </aside>
     </div>
   </div>
-  <div id="playPrintHost">${buildPrintSheetHtml({ title, subtitle, board, clueType: state.clueType, mode })}</div>
+  <div id="playPrintHost">${buildPrintSheetHtml({ title, subtitle, board, clueType: state.clueType, mode, rotTurns: state.rotTurns })}</div>
   `;
 
   const gridEl = root.querySelector('#diceGrid');
@@ -785,7 +786,8 @@ export function mountGame(root, ctx) {
       return;
     }
 
-    if (code === 'Enter') {
+    if (code === 'Enter' || code === 'NumpadEnter') {
+      if (e.repeat) { e.preventDefault(); return; }
       if (selectedPath.length > 0) {
         e.preventDefault();
         submitCurrent();
@@ -823,7 +825,9 @@ export function mountGame(root, ctx) {
         <button type="button" class="btn navy big" id="btnStartTurn">준비됐어요 · 시작!</button>
       </div>`;
     turnOverlayEl.querySelector('#btnStartTurn')?.addEventListener('click', () => {
+      if (!state.teamWaiting || state.finished) return;
       state.teamWaiting = false;
+      startClock();
       state.timeLeft = 30;
       turnOverlayEl.classList.add('hidden');
       playRoll();
@@ -835,7 +839,8 @@ export function mountGame(root, ctx) {
   /* ---------- 타이머 루프 ---------- */
   let tickInterval = null;
   let finishTimer = null;
-  if (!shotPreset) {
+  function startClock() {
+    clearInterval(tickInterval);
     tickInterval = setInterval(() => {
       if (state.finished || state.teamWaiting) return;
       state.elapsedSec++;
@@ -859,6 +864,8 @@ export function mountGame(root, ctx) {
     }, 1000);
   }
 
+  if (!shotPreset) startClock();
+
   /* ---------- 판 종료 ---------- */
   function finishGame() {
     if (state.finished) return;
@@ -880,6 +887,7 @@ export function mountGame(root, ctx) {
     });
 
     onFinish({
+      practice,
       board,
       mode,
       clueType: state.clueType,
@@ -938,14 +946,22 @@ export function mountGame(root, ctx) {
     toggleMute();
     updateMuteBtn();
   });
-  root.querySelector('#btnPrintPlay')?.addEventListener('click', () => {
+  function preparePrint() {
+    if (state.finished) return;
+    practice = true;
+    ctx.onPrint?.();
+    root.querySelector('#modeLabel').textContent = modeMeta.name + ' · 연습';
+    root.querySelector('#scoreLabel').textContent = '연습 점수';
     const host = root.querySelector('#playPrintHost');
-    if (host) host.innerHTML = buildPrintSheetHtml({ title, subtitle, board, clueType: state.clueType, mode });
-    window.print();
-  });
+    if (host) host.innerHTML = buildPrintSheetHtml({ title, subtitle, board, clueType: state.clueType, mode, rotTurns: state.rotTurns });
+  }
+  window.addEventListener('beforeprint', preparePrint);
+  root.querySelector('#btnPrintPlay')?.addEventListener('click', () => window.print());
   root.querySelector('#btnFinishNow')?.addEventListener('click', () => finishGame());
   root.querySelector('#btnBackHome')?.addEventListener('click', () => {
     if (state.finished) return;
+    state.finished = true;
+    clearTimeout(finishTimer);
     clearInterval(tickInterval);
     onPersist(snapshot());
     onExit();
@@ -992,6 +1008,7 @@ export function mountGame(root, ctx) {
     if (!state.finished && !shotPreset) onPersist(snapshot());
   }
   window.addEventListener('pagehide', persistProgress);
+  document.addEventListener('visibilitychange', persistProgress);
   if (!shotPreset && isMission && board.missionWords.length && missionFoundCount() === board.missionWords.length) {
     finishTimer = setTimeout(finishGame, 750);
   }
@@ -1011,7 +1028,10 @@ export function mountGame(root, ctx) {
   requestAnimationFrame(onResize);
 
   return function cleanup() {
+    persistProgress();
+    window.removeEventListener('beforeprint', preparePrint);
     window.removeEventListener('pagehide', persistProgress);
+    document.removeEventListener('visibilitychange', persistProgress);
     clearInterval(tickInterval);
     clearTimeout(finishTimer);
     if (typeof document !== 'undefined') document.body.classList.remove('in-play');
@@ -1062,7 +1082,7 @@ export function mountResult(root, result, callbacks = {}) {
     <section class="card result-hero">
       <div class="result-hero-top">
         <div>
-          <span class="pill mode-pill">${esc(MODE_INFO[mode]?.name || '놀이 완료')}</span>
+          <span class="pill mode-pill">${esc(MODE_INFO[mode]?.name || '놀이 완료')}${result.practice ? ' · 연습' : ''}</span>
           <h2>${teamHeadline ? esc(teamHeadline) : '수고했어요! 오늘의 단어를 정리해요'}</h2>
           <p class="muted small">${esc(title)}${subtitle ? ` · ${esc(subtitle)}` : ''} · ${size}×${size} 판</p>
         </div>
@@ -1070,7 +1090,7 @@ export function mountResult(root, result, callbacks = {}) {
       </div>
 
       <div class="kpis result-kpis">
-        <div><span>총 점수</span><b>${score}점</b></div>
+        <div><span>${result.practice ? '연습 점수 (기록 0점)' : '총 점수'}</span><b>${score}점</b></div>
         <div><span>단어장 단어</span><b>${foundVocab.length} / ${board.vocabWords.length}</b></div>
         <div><span>찾은 전체 단어</span><b>${foundList.length} / ${board.allWords.size}</b></div>
         <div><span>가장 긴 단어</span><b>${longestWord ? esc(longestWord) : '—'}</b></div>
@@ -1201,7 +1221,13 @@ export function mountResult(root, result, callbacks = {}) {
     const btn = e.target.closest('[data-show-path]');
     if (!btn) return;
     const w = btn.getAttribute('data-show-path');
-    if (w) showWordPath(w);
+    if (w) {
+      showWordPath(w);
+      const rect = reviewGrid.getBoundingClientRect();
+      if (rect.top < 0 || rect.bottom > window.innerHeight) {
+        reviewGrid.scrollIntoView({ block: 'center' });
+      }
+    }
   };
   root.addEventListener('click', onRootClick);
 

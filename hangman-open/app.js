@@ -91,6 +91,7 @@ if(words)init({
  return {pool:words.filter(x=>['topic','cefr'].every(k=>!$('#'+k)?.value||$('#'+k).value===x[k])),bookId:'open'}
  },
  saved:'이 기기에 저장했어요.',
+ sessions(){try{return history()}catch{return []}},
  async save(s,xs){localStorage.setItem(key,JSON.stringify([{...s,at:new Date().toISOString(),xs},...history().filter(h=>h.id!==s.id)].slice(0,80)))},
  async records(){
  const sessions=history(),m=new Map()

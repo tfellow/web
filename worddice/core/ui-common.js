@@ -1,5 +1,5 @@
 /* MY Word Dice — 공통 UI 유틸 (안전한 이스케이프, SVG 아이콘, 토스트, 인쇄용 학습지) */
-import { coordLabel, faceDisplay, formatEnClue } from './engine.js';
+import { coordLabel, faceDisplay, formatEnClue, rotateIndex } from './engine.js';
 import { speakWord } from './tts.js';
 
 export function esc(s) {
@@ -14,6 +14,32 @@ export function esc(s) {
 export function isLocalhost() {
   if (typeof location === 'undefined') return false;
   return ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+}
+
+// 기존 기록 형식을 유지하고, 인쇄하거나 정답을 연 판만 기기에 따로 기억한다.
+export function answerHistory(key) {
+  const memory = new Set();
+  function load() {
+    try {
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+      if (Array.isArray(list)) return list;
+    } catch {}
+    return [];
+  }
+  const id = board => board.grid.join('.');
+  return {
+    has(board) { return memory.has(id(board)) || load().includes(id(board)); },
+    mark(board) {
+      const grid = id(board);
+      memory.add(grid);
+      const recent = [grid, ...load().filter(x => x !== grid)].slice(0, 500);
+      try { localStorage.setItem(key, JSON.stringify(recent)); } catch {}
+    },
+    clear() {
+      memory.clear();
+      localStorage.removeItem(key);
+    },
+  };
 }
 
 export function formatSec(sec) {
@@ -110,13 +136,13 @@ export function bindGlobalTts() {
 }
 
 /** 인쇄용 A4 2쪽 학습지 HTML 생성 (1쪽 문제지, 2쪽 정답지) */
-export function buildPrintSheetHtml({ title, subtitle, board, clueType = 'both', mode = 'mission' }) {
+export function buildPrintSheetHtml({ title, subtitle, board, clueType = 'both', mode = 'mission', rotTurns = 0 }) {
   const size = board.size;
   const colHeaders = Array.from({ length: size }, (_, i) => String.fromCharCode(65 + i));
   const gridCells = [];
   for (let r = 0; r < size; r++) {
     for (let c = 0; c < size; c++) {
-      gridCells.push(`<div class="pr-cell"><span class="pr-coord">${colHeaders[c]}${r + 1}</span><b>${esc(faceDisplay(board.grid[r * size + c]))}</b></div>`);
+      gridCells.push(`<div class="pr-cell"><span class="pr-coord">${colHeaders[c]}${r + 1}</span><b>${esc(faceDisplay(board.grid[rotateIndex(size, r * size + c, -rotTurns)]))}</b></div>`);
     }
   }
 
@@ -124,6 +150,7 @@ export function buildPrintSheetHtml({ title, subtitle, board, clueType = 'both',
     ? board.missionWords
     : board.vocabWords.slice(0, 10);
 
+  const textLength = targetVocab.reduce((n, v) => n + (v.ko || '').length + (v.en || '').length, 0);
   const clueItemsHtml = targetVocab.map((v, i) => {
     const blanks = `${v.w[0].toUpperCase()} ${'_ '.repeat(Math.max(0, v.w.length - 1)).trim()} (${v.w.length}글자)`;
     const en = v.en ? formatEnClue(v.en) : '';
@@ -137,7 +164,7 @@ export function buildPrintSheetHtml({ title, subtitle, board, clueType = 'both',
 
   const answerRows = targetVocab.map((v, i) => {
     const p = board.allWords.get(v.w) || [];
-    const coords = p.map(idx => coordLabel(size, idx)).join(' → ');
+    const coords = p.map(idx => coordLabel(size, rotateIndex(size, idx, rotTurns))).join(' → ');
     return `<tr>
       <td>${i + 1}</td>
       <td><b>${esc(v.w)}</b>${v.pos ? ` <small>${esc(v.pos)}</small>` : ''}</td>
@@ -153,7 +180,7 @@ export function buildPrintSheetHtml({ title, subtitle, board, clueType = 'both',
     .slice(0, 36);
 
   return `
-  <section class="print-sheet" aria-hidden="true">
+  <section class="print-sheet" aria-hidden="true" data-density="${textLength > 1300 ? 2 : textLength > 600 ? 1 : 0}">
     <div class="pr-page">
       <div class="pr-head">
         <div>

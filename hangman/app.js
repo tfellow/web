@@ -32,6 +32,7 @@ async function start(){
  return {bookId,lessons:ls,pool:(await api.loadWords(bookId)).filter(x=>!ls.length||ls.includes(x.lesson))}
  },
  saved:user.isAdmin?'교사 연습은 기록에 남지 않아요.':'기록을 저장했어요.',
+ sessions:()=>user.isAdmin?[]:api.mySessions(),
  save:s=>user.isAdmin?Promise.resolve():api.saveSession(s),
  async records(){
  const [sessions,m,rank]=await Promise.all([api.mySessions(),api.myWords(),user.isAdmin?null:api.leaderboard()])

@@ -5,10 +5,11 @@ import {
   wordScore,
   dailySeed,
   generateBoard,
-  todayKstDate,
+  hashSeed, todayKstDate, kstDate, sessionCredit, statsRange, inKstRange,
 } from '../core/engine.js';
 import { MODE_INFO, mountGame, mountResult } from '../core/game-ui.js';
 import {
+  answerHistory,
   bindGlobalTts,
   buildPrintSheetHtml,
   esc,
@@ -19,11 +20,11 @@ import {
   showToast,
 } from '../core/ui-common.js';
 
-/** 저장된 시각을 한국 시각으로 (YYYY-MM-DDTHH:MM…) */
-const kstAt = at => { const t = Date.parse(at); return Number.isFinite(t) ? new Date(t + 32400000).toISOString() : ''; };
 
 const ACTIVE_KEY = 'worddice_active_v1';
 const PREF_KEY = 'worddice_prefs_v1';
+
+let answers;
 
 const appState = {
   user: null,
@@ -231,6 +232,19 @@ async function startBoardSession({
       : `r-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`
   );
 
+  // 다른 기기에서 끝낸 오늘의 판과 이미 제출된 이어하기도 확인한다.
+  let replayed = false;
+  if ((mode === 'daily' || seed) && !priorityWords.length) {
+    try {
+      const history = await api.mySessions();
+      replayed = history.some(s => s.extra?.seed === actualSeed);
+    } catch {
+      // 일시적인 조회 실패라면 놀이를 계속하고 저장 직전에 다시 확인한다.
+      replayed = null;
+    }
+    if (seq !== appState.routeSeq) return;
+  }
+
   const trieKey = `book:${book.id}`;
   const combinedTrie = getCombinedTrie(trieKey, allBookWords);
   const board = generateBoard({
@@ -253,6 +267,7 @@ async function startBoardSession({
   appState.currentGame = {
     board,
     config: {
+      replayed,
       bookId: book.id,
       bookTitle: book.title,
       lessons: chosenLessons,
@@ -290,12 +305,11 @@ async function handleGameFinished(result) {
   appState.currentGame = null;
   const sessionPayload = {
     id: crypto.randomUUID ? crypto.randomUUID() : `wd-${Date.now()}-${Math.random().toString(36).slice(2)}`,
-    mode: result.mode,
+    ...sessionCredit(result, result.practice),
     bookId: cfg.bookId || '',
     lessons: cfg.lessons || [],
     clue: result.clueType || cfg.clue || 'both',
     level: result.board.size,
-    score: result.score,
     total: result.items.length,
     ok: result.items.filter(x => x.ok).length,
     hints: result.hints,
@@ -317,15 +331,26 @@ async function handleGameFinished(result) {
 
 async function attemptSaveCurrentResult() {
   const cur = appState.currentResult;
-  if (!cur || !cur.sessionPayload) return;
+  if (!cur?.sessionPayload || cur.saving || cur.saveState.status === 'saved') return;
+  cur.saving = true;
   cur.saveState = { status: 'saving', message: '' };
   cur.handle?.updateSaveState(cur.saveState);
   try {
+    if (cur.config.replayed === null && !cur.result.practice) {
+      const history = await api.mySessions().catch(() => []); // 못 불러와도 저장은 해요 (오프라인이면 나중에 다시 보내요)
+      cur.config.replayed = history.some(s => s.extra?.seed === cur.config.seed);
+      if (cur.config.replayed) {
+        cur.result.practice = true;
+        Object.assign(cur.sessionPayload, sessionCredit(cur.result, true));
+        if (appState.currentResult === cur && getRoute() === 'result') renderResult();
+      }
+    }
     await api.saveSession(cur.sessionPayload);
     cur.saveState = { status: 'saved', message: '' };
   } catch (err) {
     cur.saveState = { status: 'error', message: '연결 상태와 저장 공간을 확인해 주세요.' };
   }
+  cur.saving = false;
   cur.handle?.updateSaveState(cur.saveState);
 }
 
@@ -353,13 +378,10 @@ function renderHome() {
   const modes = ['mission', 'timed', 'relaxed', 'daily', 'team'];
   const LESSON_LIMIT = 14;
   const sortedLessons = appState.prefs.lessons.slice().sort((a, b) => a - b);
-  const maxSelectedLessonIdx = sortedLessons.reduce((mx, n) => {
-    const idx = book.lessons.findIndex(l => l.n === n);
-    return idx > mx ? idx : mx;
-  }, -1);
-  const showAllLessons = appState.lessonsExpanded || maxSelectedLessonIdx >= LESSON_LIMIT || book.lessons.length <= LESSON_LIMIT;
-  const visibleLessons = showAllLessons ? book.lessons : book.lessons.slice(0, LESSON_LIMIT);
-  const hiddenLessonCount = Math.max(0, book.lessons.length - visibleLessons.length);
+  const showAllLessons = appState.lessonsExpanded;
+  const visibleLessons = book.lessons.filter((l, i) =>
+    showAllLessons || i < LESSON_LIMIT || sortedLessons.includes(l.n));
+  const hiddenLessonCount = book.lessons.length - visibleLessons.length;
   const lessonSummary = sortedLessons.length === 0
     ? `전체 ${book.count}단어`
     : sortedLessons.length <= 5
@@ -419,7 +441,7 @@ function renderHome() {
             const on = appState.prefs.lessons.includes(l.n);
             return `<button type="button" class="chip ${on ? 'on' : ''}" data-lesson="${l.n}">${l.n}과 <small>${l.count}</small></button>`;
           }).join('')}
-          ${book.lessons.length > LESSON_LIMIT ? `
+          ${(hiddenLessonCount || showAllLessons && book.lessons.length > LESSON_LIMIT) ? `
             <button type="button" class="chip topic-more-btn" id="btnToggleLessons">
               ${showAllLessons ? '단원 접기' : `+ 단원 ${hiddenLessonCount}개 더 보기`}
             </button>` : ''}
@@ -578,6 +600,7 @@ function renderHome() {
     printBtn.disabled = true;
     try {
       const allBookWords = await getBookWords(book.id);
+      if (!printBtn.isConnected) return;
       const chosen = appState.prefs.lessons;
       const pool = chosen.length > 0 ? allBookWords.filter(w => chosen.includes(Number(w.lesson))) : allBookWords;
       const seed = appState.prefs.mode === 'daily' ? dailySeed(book.id + ':' + (chosen.join('-') || 'all'), appState.prefs.size) : `pr-${Date.now().toString(36)}`;
@@ -597,6 +620,7 @@ function renderHome() {
           clueType: appState.prefs.clue,
           mode: appState.prefs.mode,
         });
+        answers.mark(board);
         window.print();
       }
     } catch {
@@ -635,6 +659,8 @@ function renderPlay() {
   const { board, config, initialState, shotPreset } = appState.currentGame;
   appState.activeCleanup = mountGame(main, {
     board,
+    practice: Boolean(config.priorityWords?.length || config.replayed || answers.has(board)),
+    onPrint: () => answers.mark(board),
     mode: config.mode,
     clueType: config.clue,
     title: config.bookTitle,
@@ -642,7 +668,7 @@ function renderPlay() {
     initialState,
     shotPreset,
     onPersist(snap) {
-      if (shotPreset) return;
+      if (shotPreset || appState.currentGame?.board !== board) return;
       appState.currentGame.initialState = snap;
       saveActive({
         bookId: config.bookId,
@@ -657,6 +683,8 @@ function renderPlay() {
       });
     },
     onFinish(result) {
+      result.practice ||= answers.has(board);
+      answers.mark(board);
       handleGameFinished(result);
     },
     onExit() {
@@ -775,8 +803,8 @@ async function renderRecords() {
               <tbody>
                 ${sessions.slice(0, 40).map(s => `
                   <tr>
-                    <td>${esc(kstAt(s.at).slice(0, 10))}</td>
-                    <td>${esc(MODE_INFO[s.mode]?.name || s.mode)}</td>
+                    <td>${esc(kstDate(s.at))}</td>
+                    <td>${esc(s.mode === 'retry' ? '연습' : MODE_INFO[s.mode]?.name || s.mode)}</td>
                     <td>${esc(bookTitleMap.get(s.bookId) || '비공개 단어장')}</td>
                     <td>${s.level || 4}×${s.level || 4}</td>
                     <td><b>${s.score}점</b></td>
@@ -831,10 +859,15 @@ async function renderTeacher() {
   main.innerHTML = `<div class="card center muted">학생 기록과 통계를 불러오는 중이에요…</div>`;
 
   const today = todayKstDate();
-  const monthAgo = kstAt(new Date(Date.now() - 30 * 86400000)).slice(0, 10);
+  const monthAgo = todayKstDate(new Date(Date.now() - 30 * 86400000));
   const filter = { from: monthAgo, to: today, grade: '', classNo: '' };
 
+  let savingSettings = false;
   async function saveSettings(patch) {
+    if (savingSettings) return false;
+    savingSettings = true;
+    const controls = main.querySelectorAll('#btnSaveAssign, #btnClearAssign, [data-book-toggle]');
+    controls.forEach(el => { el.disabled = true; });
     try {
       await api.saveSettings(patch);
       Object.assign(appState.settings, patch);
@@ -842,6 +875,9 @@ async function renderTeacher() {
     } catch {
       showToast('설정을 저장하지 못했어요. 다시 시도해 주세요.');
       return false;
+    } finally {
+      savingSettings = false;
+      controls.forEach(el => { el.disabled = false; });
     }
   }
 
@@ -849,14 +885,15 @@ async function renderTeacher() {
   async function draw() {
     const request = ++drawSeq;
     const [stats, settings] = await Promise.all([
-      api.teacher.stats({ from: filter.from, to: filter.to }),
+      api.teacher.stats(statsRange(filter)),
       api.getSettings(),
     ]);
     if (seq !== appState.routeSeq || request !== drawSeq) return;
     appState.settings = settings;
+    const sessions = stats.sessions.filter(s => inKstRange(s.at, filter));
 
     // 많이 틀린 단어에 한국어 뜻을 함께 보여 주기 위해 관련 단어장 뜻 맵 구성
-    const seenBookIds = Array.from(new Set(stats.sessions.map(s => s.bookId).filter(Boolean)));
+    const seenBookIds = Array.from(new Set(sessions.map(s => s.bookId).filter(Boolean)));
     const koLookup = new Map();
     await Promise.all(seenBookIds.map(async bid => {
       try {
@@ -879,7 +916,7 @@ async function renderTeacher() {
       (!filter.classNo || String(s.classNo) === String(filter.classNo))
     );
     const emailSet = new Set(studentsFiltered.map(s => s.email));
-    const sessionsFiltered = stats.sessions.filter(s => emailSet.has(s.email));
+    const sessionsFiltered = sessions.filter(s => emailSet.has(s.email));
 
     // 학생별 집계 (선생님 제외)
     const byStudent = new Map();
@@ -895,7 +932,8 @@ async function renderTeacher() {
         rec.score += Number(ses.score || 0);
         rec.ok += Number(ses.ok || 0);
         rec.total += Number(ses.total || 0);
-        if (!rec.lastAt || ses.at > rec.lastAt) rec.lastAt = ses.at;
+        const day = kstDate(ses.at);
+        if (day > rec.lastAt) rec.lastAt = day;
       }
       for (const it of ses.items || []) {
         const wm = wordMiss.get(it.w) || { w: it.w, seen: 0, miss: 0 };
@@ -962,7 +1000,7 @@ async function renderTeacher() {
                     <td>${r.plays}판</td>
                     <td>${r.total > 0 ? `${acc}%` : '—'}</td>
                     <td>${r.score}점</td>
-                    <td>${r.lastAt ? esc(r.lastAt.slice(0, 10)) : '—'}</td>
+                    <td>${r.lastAt ? esc(r.lastAt) : '—'}</td>
                   </tr>`;
                 }).join('')}
               </tbody>
@@ -1049,8 +1087,8 @@ async function renderTeacher() {
       const header = ['학년', '반', '번호', '이름', '판 수', '정답률(%)', '점수', '마지막 날'];
       const lines = [header.join(',')];
       for (const r of rows) {
-        const acc = r.total > 0 ? Math.round((r.ok / r.total) * 100) : 0;
-        const cols = [r.grade, r.classNo, r.studentNo, `"${String(r.name).replace(/"/g, '""')}"`, r.plays, acc, r.score, r.lastAt ? r.lastAt.slice(0, 10) : ''];
+        const acc = r.total > 0 ? Math.round((r.ok / r.total) * 100) : '';
+        const cols = [r.grade, r.classNo, r.studentNo, `"${String(r.name).replace(/"/g, '""')}"`, r.plays, acc, r.score, r.lastAt];
         lines.push(cols.join(','));
       }
       const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
@@ -1093,11 +1131,7 @@ async function renderTeacher() {
         main.querySelectorAll('[data-book-toggle]').forEach(el => {
           if (!el.checked) nextOff.push(el.getAttribute('data-book-toggle'));
         });
-        const toggles = main.querySelectorAll('[data-book-toggle]');
-        toggles.forEach(el => { el.disabled = true; });
-        const saved = await saveSettings({ offBooks: nextOff });
-        toggles.forEach(el => { el.disabled = false; });
-        if (!saved) {
+        if (!await saveSettings({ offBooks: nextOff })) {
           chk.checked = !chk.checked;
           return;
         }
@@ -1234,6 +1268,7 @@ async function loadBaseData() {
     api.getSettings(),
     fetch('data/dict.json').then(r => r.json()),
   ]);
+  answers = answerHistory('worddice_answers_v1_' + hashSeed(appState.user.email));
   appState.books = books;
   appState.settings = settings;
   appState.dictWords = dictRes;

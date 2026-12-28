@@ -154,6 +154,25 @@ export function todayKstDate(now = new Date()) {
   return `${y}-${m}-${day}`;
 }
 
+export function kstDate(at) {
+  const date = new Date(at);
+  return at && Number.isFinite(date.getTime()) ? todayKstDate(date) : '';
+}
+
+// UTC 날짜 단위로 조회하는 API에서도 한국 자정부터 빠짐없이 가져온다.
+export function statsRange({ from, to }) {
+  return { from: from ? new Date(from + 'T00:00:00+09:00').toISOString().slice(0, 10) : '', to };
+}
+
+export function inKstRange(at, { from, to }) {
+  const day = kstDate(at);
+  return Boolean(day && (!from || day >= from) && (!to || day <= to));
+}
+
+export function sessionCredit(result, practice) {
+  return practice ? { mode: 'retry', score: 0 } : { mode: result.mode, score: result.score };
+}
+
 export function dailySeed(scopeKey = 'default', size = 4, dateStr = todayKstDate()) {
   return `daily:${dateStr}:${size}:${scopeKey}`;
 }

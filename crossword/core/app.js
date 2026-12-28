@@ -1,5 +1,5 @@
 const source=await import(new URL('source.js',document.baseURI))
-import {generate,grade,targets} from './engine.js'
+import {generate,grade,targets,isPractice} from './engine.js'
 import {$,main,btn,esc,get,put,tell,day,temporary,illustration} from './ui.js'
 let g,profile,scope,sound=get('sound',true),ctx,shot=['localhost','127.0.0.1'].includes(location.hostname)&&['play','result'].find(v=>v===new URLSearchParams(location.search).get('shot'))
 const lane=window.frameElement?.dataset.lane
@@ -86,6 +86,15 @@ async function start(mode='play',config,print=false){
  if([1,2].some(n=>temporary(scope+'pair'+n)))return tell('둘이서 풀려면 기기 저장 공간이 필요해요.')
  return go('pair')
  }
+ if(!shot){
+ // 이번 주(월요일부터, 한국 시간) 기록만 봐요. 기록을 못 불러와도 놀이는 시작해요.
+ const monday=(()=>{const t=Date.now()+32400000,d=Math.floor(t/864e5);return (d-(d+3)%7)*864e5-32400000})()
+ const records=mode==='review'?[]:(await Promise.resolve().then(()=>profile.records()).catch(()=>[])).filter(t=>!(Date.parse(t.at)<monday))
+ if(path!==location.hash)return
+ const last=read('result')
+ if(isPractice(next,[...records,...read('pending',[]),...(last&&!(last.started<monday)?[last]:[])])||
+    mode==='daily'&&read('days',[]).includes(seed))next.mode='retry'
+ }
  if(!shot&&read('game')&&!confirm('하던 판 대신 새 판을 시작할까요?'))return
  g=next;showKo=false
  if(mode!=='review'&&board.entries.length<targets[level-1]*.9)tell('이어지는 단어가 적어서 '+board.entries.length+'개로 시작해요.')
@@ -98,9 +107,22 @@ async function start(mode='play',config,print=false){
  if(result){for(const t of g.entries.slice(0,2))delete g.input[t.keys[0]];return finish()}
  focusWord(2%g.entries.length)
  }else preview=false
- persist();go('play')
+ if(!preview)write('game',g)
+ go('play')
 }
-function persist(){if(!preview)write(lane?'pair'+lane:'game',g)}
+// 다른 탭에서 끝냈거나 새로 시작한 판을 이전 창이 덮어쓰지 않게 해요.
+const gameKey=()=>lane?'pair'+lane:'game'
+function currentGame(){
+ if(preview)return true
+ const active=read(gameKey())
+ if(active&&active.started===g.started&&active.seed===g.seed){
+ if(active.mode==='retry')g.mode='retry'
+ return true
+ }
+ tell('다른 창에서 판이 바뀌었어요. 새로고침해 주세요.')
+ return false
+}
+function persist(){if(!preview&&currentGame())write(gameKey(),g)}
 function grid(b,answer=false,live=false){
  let html=''
  for(let k=0;k<b.width*b.height;k++){
@@ -111,8 +133,9 @@ function grid(b,answer=false,live=false){
  }
  return `<div class="grid" style="--w:${b.width};--h:${b.height}">${html}</div>`
 }
+const practice=()=>!lane&&isPractice(g)
 function play(){
- lastTyped=null;nav(true);main.className='playing'
+ lastTyped=null;tail='';picked=false;nav(true);main.className='playing'
  main.innerHTML=`<div class="left"><div id="hint" aria-live="polite"></div><div id="board"></div></div><div class="right"><div id="index"></div>
  <div class="tools">${btn('help','도움')+btn('prev','← 이전')+btn('next','다음 →')+btn('finish','채점','primary')}</div>
  <div class="keyboard ${largeKeys?'large':''}">${['QWERTYUIOP','ASDFGHJKL','ZXCVBNM⌫'].map(row=>'<div>'+[...row].map(k=>btn('key:'+k,k)).join('')+'</div>').join('')}</div></div>`
@@ -121,11 +144,11 @@ function play(){
 function list(){
  return g.entries.map((t,i)=>btn('word:'+i,'<b>'+label(t)+'</b> '+(correct(i)?'✓ ':done(t)?'<span aria-label="입력 완료">●</span> ':'')+clue(t),i===g.i?'active':'')).join('')
 }
-function paint(){
+function paint(store=true){
  let t=g.entries[g.i]
  if($('#hint').dataset.word!=g.i)$('#hint').scrollTop=0
  $('#hint').dataset.word=g.i
- $('#hint').innerHTML='<b>'+label(t)+' · '+t.w.length+'칸</b> '+(g.clue==='both'&&t.en?btn('ko',showKo?'뜻 닫기':'뜻 보기'):'')+'<div>'+clue(t)+(showKo?' · '+esc(t.ko):'')+'</div>'
+ $('#hint').innerHTML='<b>'+(practice()?'연습 · ':'')+label(t)+' · '+t.w.length+'칸</b> '+(g.clue==='both'&&t.en?btn('ko',showKo?'뜻 닫기':'뜻 보기'):'')+'<div>'+clue(t)+(showKo?' · '+esc(t.ko):'')+'</div>'
  const hint=$('#hint')
  hint.classList.remove('compact')
  if(hint.scrollHeight>hint.clientHeight)hint.classList.add('compact')
@@ -138,7 +161,7 @@ function paint(){
  if(tile.lastChild.nodeType===3)tile.lastChild.data=char;else if(char)tile.append(char)
  tile.setAttribute('aria-label',c.ids.map(i=>label(g.entries[i])).join(', ')+' '+(char||'빈칸')+(g.marks[k]?' 틀림':''))
  }
- const progress=g.entries.map((t,i)=>correct(i)?'✓':done(t)).join()+':'+g.i+':'+g.cost
+ const progress=(g.chain||0)+':'+g.entries.map((t,i)=>correct(i)?'✓':done(t)).join()+':'+g.i+':'+g.cost
  if($('#index').dataset.progress!==progress){
  $('#index').dataset.progress=progress
  $('#index').innerHTML='<h3>채운 단어　'+g.entries.filter(done).length+' / '+g.entries.length+(g.cost?'　·　도움 −'+g.cost+'점':'')+(g.chain>1?'　★ '+g.chain+'개 연속':'')+'</h3><div>'+list()+'</div>'
@@ -148,9 +171,9 @@ function paint(){
  if(active.offsetTop<box.scrollTop||active.offsetTop+active.offsetHeight>box.scrollTop+box.clientHeight)box.scrollTop=active.offsetTop
  }
  }
- persist()
+ if(store)persist()
 }
-window.addEventListener?.('resize',()=>{if(main.className==='playing')paint()})
+window.addEventListener?.('resize',()=>{if(main.className==='playing')paint(false)})
 function focusWord(i,k){
  lastTyped=null;tail='';picked=k!=null;g.i=i;g.k=k??g.entries[i].keys[0];showKo=false
 }
@@ -169,10 +192,9 @@ function cell(k,toggle=false){
 const correct=i=>!g.miss[i]&&g.entries[i].keys.every(k=>g.input[k]===g.cells[k].c)
 function feedback(affected){
  const won=affected.filter(i=>correct(i))
- if(!won.length){
- if(affected.some(i=>done(g.entries[i])))g.chain=0
- return
- }
+ const wrong=affected.some(i=>done(g.entries[i])&&!correct(i))
+ if(wrong)g.chain=0
+ if(!won.length)return
  g.awarded??={}
  for(const i of won){
  if(!g.awarded[i])g.chain=(g.chain||0)+1
@@ -231,7 +253,7 @@ function key(c){
  paint()
 }
 function aid(n){
- lastTyped=null
+ lastTyped=null;tail=''
  const keys=n%2?g.entries[g.i].keys:[g.k]
  if(n<2&&!keys.some(k=>g.input[k]))return tell('먼저 글자를 써 주세요.')
  if(n>=2)g.chain=0
@@ -268,12 +290,14 @@ async function save(){
  document.querySelectorAll('[data-do="save"]').forEach(b=>b.remove());tell('기록을 저장했어요.')
 }
 function finish(){
+ if(!preview&&(main.className!=='playing'||!currentGame()))return
+ if(!preview&&!lane&&practice())g.mode='retry'
  if(lane){write('final'+lane,g);write('pair'+lane,null);chime(3);return result()}
  let {items,total,ok,stars,score}=grade(g)
  let s={items,total,ok,score,id:crypto.randomUUID?.()||'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>((Math.random()*16& (c==='x'?15:3))|(c==='x'?0:8)).toString(16)),mode:g.mode,bookId:g.bookId,lessons:g.lessons,level:g.level,clue:g.clue,hints:g.hints,sec:Math.round((Date.now()-g.started)/1000),extra:{seed:g.seed,stars,cost:g.cost,cross:g.cross}}
  if(!preview){
  write('result',g);write('game',null)
- if(g.mode==='daily'&&ok===total)write('days',[...new Set([...read('days',[]),g.seed])])
+ if((g.mode==='daily'||g.mode==='retry'&&typeof g.seed==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(g.seed))&&ok===total)write('days',[...new Set([...read('days',[]),g.seed])])
  write('pending',[...read('pending',[]),s])
  }
  history.replaceState(null,'','#/result');result()
@@ -283,7 +307,7 @@ function result(){
  tell('')
  main.className='';nav()
  const {items,total,ok,score,stars}=grade(g)
- main.innerHTML=`<section class="daily final"><h2>${ok===total?'모두 맞혔어요!':ok?'한 판 완성! 다시 볼 단어가 '+(total-ok)+'개예요.':'풀이와 정답을 함께 읽어 봐요.'}</h2><small>${g.best>1?'최고 '+g.best+'개 연속　 /　':''}${sizes[g.level-1]}　 /　 ${ok}개 정답 · 전체 ${total}개　 /　 도움 −${g.cost}점</small><h1><span>${score}점</span> <span class="stars" aria-label="별 3개 중 ${stars}개">${'★'.repeat(stars)+'☆'.repeat(3-stars)}</span></h1>
+ main.innerHTML=`<section class="daily final"><h2>${g.mode==='retry'?'연습 · ':''}${ok===total?'모두 맞혔어요!':ok?'한 판 완성! 다시 볼 단어가 '+(total-ok)+'개예요.':'풀이와 정답을 함께 읽어 봐요.'}</h2><small>${g.best>1?'최고 '+g.best+'개 연속　 /　':''}${sizes[g.level-1]}　 /　 ${ok}개 정답 · 전체 ${total}개　 /　 도움 −${g.cost}점</small><h1><span>${score}점</span> <span class="stars" aria-label="별 3개 중 ${stars}개">${'★'.repeat(stars)+'☆'.repeat(3-stars)}</span></h1>
  ${lane?'함께 점수를 비교해 보세요.':btn('home','새 퍼즐')+(g.remaining?.length?btn('remaining','남은 오답 '+g.remaining.length+'개 이어 풀기'):'')+(ok<total?btn('retry','오답만 다시 풀기'):'')+btn('printResult','인쇄')+(read('pending',[]).length?btn('save','다시 저장'):'')}</section>
  <div class="studybar"><h2>단어 정리</h2>${ok<total?btn('filter','오답만 보기 · '+(total-ok)):''}${btn('cover','답 가리기')}</div>
  <section id="study">${g.entries.map((t,i)=>({t,i})).sort((a,b)=>Number(items[a.i].ok)-Number(items[b.i].ok)).map(({t,i})=>{
@@ -298,7 +322,7 @@ function result(){
  }).join('')}</section>`
  scrollTo(0,0)
 }
-function paper(b){
+function paper(b,open=true){
  const section=(d,answer)=>b.entries.filter(t=>t.d===d).map(t=>'<div><b>'+t.num+'　</b>'+(answer?t.w+' · '+esc(t.ko):clue(t,b.clue)+(b.clue==='both'&&t.en?' · '+esc(t.ko):'')+' ('+t.w.length+')')+'</div>').join('')
  $('#print').innerHTML=[false,true].map(answer=>`<section><h2>MY Crossword <span>${answer?'교사용 정답':'___학년 ___반 ___번　이름 ______________'}</span></h2>
  <p>${sizes[b.level-1]}　·　${b.entries.length}단어　 /　${answer?'가로와 세로의 철자를 확인해요.':'괄호 안은 글자 수예요. 한 칸에 한 글자씩 써요.'}</p>
@@ -321,8 +345,21 @@ function paper(b){
  }
  }
  root.classList.remove('measure')
- window.print()
+ if(open)window.print()
 }
+// 브라우저의 인쇄 단축키도 현재 판을 사용해요.
+function preparePrint(){
+ if(main.className==='playing'&&!lane&&!preview&&g.mode!=='retry'){
+ g.mode='retry';paint()
+ tell('정답지가 함께 열려 이 판은 연습으로 기록돼요.')
+ }
+}
+window.addEventListener?.('beforeprint',()=>{
+ if(main.className==='playing'||$('.final')){
+ preparePrint()
+ paper(g,false)
+ }
+})
 
 async function action(id,arg){
  const i=Number(arg)
@@ -350,7 +387,9 @@ async function action(id,arg){
  case 'remaining':return retry({pool:g.remaining,priority:g.remaining.map(t=>t.id),bookId:g.bookId,lessons:g.lessons,clue:g.clue})
  case 'retry':return retry({pool:g.entries,priority:grade(g).items.filter(t=>!t.ok).map(t=>t.id),carry:g.remaining,bookId:g.bookId,lessons:g.lessons,clue:g.clue})
  case 'save':return save()
- case 'printResult':return paper(g)
+ case 'printResult':
+ preparePrint()
+ return paper(g)
  case 'cover':{
  const hidden=$('#study').classList.toggle('covered')
  for(const a of document.querySelectorAll('#study article'))a.classList.remove('revealed')
@@ -377,7 +416,7 @@ async function action(id,arg){
  return popup('<h2>'+label(t)+' · 칸 선택</h2><p>'+clue(t)+'</p><div class="zoom">'+t.keys.map((k,j)=>btn('pos:'+k,'<small>'+(j+1)+'</small> '+(g.input[k]?.toUpperCase()||'＿'),g.k===k?'active':'')).join('')+'</div>')
  }
  case 'pos':focusWord(g.i,i);break
- case 'menu':return popup('<h2>퍼즐 도구</h2>'+btn('zoom','큰 칸으로 선택')+(window.innerWidth<476?btn('largeKeys',largeKeys?'세 줄 자판':'큰 자판'):'')+btn('sound',sound?'효과음 끄기':'효과음 켜기')+btn('printResult','인쇄')+btn('home',temporary(scope+'game')?'처음으로':'저장하고 나가기'))
+ case 'menu':return popup('<h2>퍼즐 도구</h2>'+btn('zoom','큰 칸으로 선택')+(window.innerWidth<476?btn('largeKeys',largeKeys?'세 줄 자판':'큰 자판'):'')+btn('sound',sound?'효과음 끄기':'효과음 켜기')+btn('printResult',practice()?'인쇄':'인쇄 (연습 전환)')+btn('home',temporary(scope+'game')?'처음으로':'저장하고 나가기'))
  case 'list':return popup('<h2>힌트 목록</h2><div class="list">'+list()+'</div>')
  case 'help':return popup('<h2>도움 받기</h2><p>확인할 때 틀린 글자가 있거나 정답을 열면 그 단어는 오답으로 기록돼요.</p>'+['글자 확인 −1','단어 확인 −2','글자 열기 −4','단어 열기 −8'].map((x,j)=>btn('aid:'+j,x)).join(''))
  case 'finish':return popup('<h2>채점할까요?</h2><p>'+(g.entries.every(done)?'모든 단어를 채웠어요!':'아직 '+g.entries.filter(t=>!done(t)).length+'개를 덜 채웠어요.')+' 채점하면 판이 끝나요.</p>'+btn('submit','결과 보기','primary'))
@@ -402,13 +441,19 @@ function retry(data){
 }
 document.addEventListener('click',async e=>{
  const button=e.target.closest('[data-do]')
- if(!button||busy)return
+ if(!button||busy||button.isConnected===false)return
+ if(button.closest?.('dialog')&&!$('dialog').open)return
  busy=true
  try{await action(...button.dataset.do.split(':'))}catch(error){console.error(error);tell('처리하지 못했어요. 연결과 입력 내용을 확인해 주세요.')}finally{busy=false}
 })
 document.addEventListener('keydown',e=>{
  if(main.className!=='playing'||$('dialog').open||e.ctrlKey||e.metaKey||e.altKey)return
- const code=e.code
+ let code=e.code
+ if(!code||code==='Unidentified'){
+ const jamo='ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔㅁㄴㅇㄹㅎㅗㅓㅏㅣㅋㅌㅊㅍㅠㅜㅡㅃㅉㄸㄲㅆㅒㅖ'
+ const key=e.key&&e.key.length===1?'QWERTYUIOPASDFGHJKLZXCVBNMQWERTOP'[jamo.indexOf(e.key)]||e.key:e.key
+ code=/^[a-z]$/i.test(key||'')?'Key'+key.toUpperCase():key||''
+ }
  if(/^Key[A-Z]$/.test(code)||code==='Backspace')key(code==='Backspace'?'⌫':code.slice(-1))
  else if(code==='Tab')move(e.shiftKey?-1:1)
  else if(code==='Space')cell(g.k,true)
@@ -421,7 +466,7 @@ document.addEventListener('keydown',e=>{
  if(!code.startsWith('Key')&&code!=='Backspace')paint()
 })
 async function route(){
- $('dialog').close();main.className='';scrollTo(0,0)
+ $('dialog').close();main.className='';$('#print').innerHTML='';scrollTo(0,0)
  nav()
  const path=location.hash.slice(2)
  if(path!=='play'&&path!=='pair')tell('')
@@ -443,7 +488,7 @@ async function route(){
  main.innerHTML='기록을 불러오고 있어요…'
  const rows=await profile.records()
  if(location.hash!=='#/records')return
- main.innerHTML='<h2>내 기록 · 연속 '+streak()+'일</h2>'+btn('wrong','틀린 단어로 풀기')+btn('home','처음으로')+(rows.length?rows.map(s=>'<article><b>'+day(Date.parse(s.at))+'　'+sizes[s.level-1]+'</b><span>'+s.ok+' / '+s.total+'개　'+s.score+'점　'+s.sec+'초</span></article>').join(''):'<p>첫 퍼즐에 도전해 보세요.</p>')
+ main.innerHTML='<h2>내 기록 · 연속 '+streak()+'일</h2>'+btn('wrong','틀린 단어로 풀기')+btn('home','처음으로')+(rows.length?rows.map(s=>'<article><b>'+day(Date.parse(s.at))+'　'+(s.mode==='retry'?'연습 · ':'')+sizes[s.level-1]+'</b><span>'+s.ok+' / '+s.total+'개　'+s.score+'점　'+s.sec+'초</span></article>').join(''):'<p>첫 퍼즐에 도전해 보세요.</p>')
  return
  }
  if(await profile.route(path)||location.hash.slice(2)!==path)return

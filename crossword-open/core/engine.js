@@ -70,9 +70,18 @@ export function generate(pool,level,seed,priority=[]){
  }
  return result
 }
+// 똑같은 단어 묶음을 순서나 배치만 바꿔 풀어도 이미 정답을 본 판이에요. (일부만 겹치는 판은 새 판으로 봐요)
+export function isPractice(g,history=[]){
+ if(g.mode==='review'||g.mode==='retry')return true
+ return history.some(row=>{
+ if(g.mode==='daily'&&g.seed===(row.extra?.seed??row.seed))return true
+ const words=new Set((row.items||row.entries||[]).map(t=>t.w))
+ return words.size===g.entries.length&&g.entries.every(t=>words.has(t.w))
+ })
+}
 export function grade(g){
  const items=g.entries.map(({id,w,keys},i)=>({id,w,ok:!g.miss[i]&&keys.every(k=>g.input[k]===g.cells[k].c),hint:g.help[i]||0}))
  const total=items.length,ok=items.filter(t=>t.ok).length
- const score=Math.max(0,Math.round(100*ok/total)-g.cost)
- return {items,total,ok,score,stars:score>=95?3:score>=75?2:score>=50?1:0}
+ const base=Math.max(0,Math.round(100*ok/total)-g.cost),score=g.mode==='retry'?0:base // 연습은 0점이지만 별은 맞힌 만큼
+ return {items,total,ok,score,stars:base>=95?3:base>=75?2:base>=50?1:0}
 }

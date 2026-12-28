@@ -1,4 +1,4 @@
-import {day,deck,begin,slots,mask,act,helpOptions,score} from './engine.js'
+import {day,deck,begin,slots,mask,act,helpOptions,score,practice,replayOfActive} from './engine.js'
 import {sky} from './sky.js'
 export const $=q=>document.querySelector(q), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 export const options=(pairs,selected)=>pairs.map(([k,v])=>`<option value="${esc(k)}" ${k==selected?'selected':''}>${esc(v)}</option>`).join('')
@@ -6,7 +6,18 @@ export const btn=(id,label,cls='')=>`<button id="${id}" class="btn ${cls}">${lab
 export const on=(id,fn,event='click')=>{const el=$('#'+id);if(el)el['on'+event]=async e=>{try{await fn(e)}catch(err){console.error(err);toast(err.message)}}}
 let timer
 export function toast(t){clearTimeout(timer);$('aside').textContent=t;timer=setTimeout(()=>$('aside').textContent='',3200)}
-const main=$('main'), modes={mission:'구조 임무',streak:'연속 도전',retry:'다시 구하기',class:'교실 모드',daily:'오늘의 퍼즐'}
+const main=$('main'), modes={mission:'구조 임무',streak:'연속 도전',retry:'다시 구하기 · 연습',class:'교실 모드',daily:'오늘의 퍼즐'}
+// A second tap can land on a different control after the board redraws.
+let lastTap
+main.addEventListener?.('click',e=>{
+ const button=e.target.closest('.board button')
+ if(!button||!e.detail)return
+ const id=button.id||button.dataset.c,prev=lastTap
+ if(prev&&prev.id!==id&&e.timeStamp-prev.time<350&&Math.hypot(e.clientX-prev.x,e.clientY-prev.y)<10){
+  e.preventDefault();e.stopPropagation();return
+ }
+ lastTap={id,time:e.timeStamp,x:e.clientX,y:e.clientY}
+},true)
 const clues={en:'영영풀이',ko:'한국어 뜻',both:'둘 다',list:'힌트 없이'}
 let a,g,key,sound=true,ctx,whole=null,saving=false,serial=0,settings={mode:'mission',level:2,clue:'en'}
 const previewMode=new URLSearchParams(location.search).get('shot')
@@ -21,7 +32,7 @@ function ping(good,combo=1,win=false){
  if(win)o.frequency.exponentialRampToValueAtTime(1260,ctx.currentTime+.15)
  v.gain.value=.045;v.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.start();o.stop(ctx.currentTime+.18)
 }
-export function view(body,play=false){
+export function view(body,play=false,keepScroll=false){
  main.onchange=null
  main.className=play?'game':''
  main.innerHTML=`<header><a href="#/" class="brand"><img src="assets/myeverse/logo.svg" width="30" alt="MYeVerse"> <b class="brand-title">MY Hangman</b></a>
@@ -29,11 +40,11 @@ export function view(body,play=false){
  ${btn('audio',sound?'소리 켬':'소리 끔')}</nav></header>${body}`
  on('audio',()=>{sound=!sound;store('sound',sound);$('#audio').textContent=sound?'소리 켬':'소리 끔';if(sound)ping(true)})
  a.bindNav?.()
- window.scrollTo(0,0)
+ if(!keepScroll)window.scrollTo(0,0)
 }
 const radio=(name,items,val)=>`<div class="choices">${Object.entries(items).map(([k,v])=>`<label><input type="radio" name="${name}" value="${k}" ${k==val?'checked':''}><span>${v}</span></label>`).join('')}</div>`
 function home(){
- view(`${a.assignment||''}${g?`<div id="resume" class="banner">${g.done?'지난 판의 저장 상태를 확인해 주세요.':modes[g.mode]+' · '+g.rounds.length+'번째 단어'} <a class="btn primary" href="#/${g.done?'result':'play'}">${g.done?'결과 보기':'이어서 구조하기'}</a></div>`:''}
+ view(`${a.assignment||''}${g?`<div id="resume" class="banner">${g.done?'지난 판의 저장 상태를 확인해 주세요.':labelFor(g)+' · '+g.rounds.length+'번째 단어'} <a class="btn primary" href="#/${g.done?'result':'play'}">${g.done?'결과 보기':'이어서 구조하기'}</a></div>`:''}
  <section class="home card" id="harbor">
  <svg class="pennants" aria-hidden="true" viewBox="0 0 210 90" fill="none" stroke="var(--navy)" stroke-width="2.5" stroke-linejoin="round">
  <path d="M-5 40Q96 68 204 -8"/><path fill="var(--coral)" d="M5 43l10 32 19-27zM121 35l25 22 2-33z"/>
@@ -78,7 +89,13 @@ function home(){
  on('daily',()=>launch('daily'))
  on('assign',()=>launch('mission',null,true))
 }
-let loading=false
+let loading=false,training=false
+const labelFor=game=>modes[game.mode]+(training&&game.mode!=='retry'?' · 연습':'')
+async function checkPractice(game){
+ if(practice(game,[]))return true
+ if(shot)return false
+ try{return practice(game,await a.sessions())}catch{return false} // 지난 기록을 못 불러와도 시작해요
+}
 export async function launch(mode='mission',source,assigned=false){
  if(loading)return
  if(mode==='retry'&&g?.done&&!a.allowed(g))return toast('이 단어장은 지금 사용할 수 없어요.')
@@ -97,7 +114,14 @@ export async function launch(mode='mission',source,assigned=false){
  const seed=mode==='daily'?day():shot?'sky42':data.seed??String(Date.now())
  const words=deck(data.pool,seed,['streak','retry'].includes(mode)?Infinity:8)
  if(!words.length)return toast('선택한 범위에 단어가 없어요. 범위를 바꿔 주세요.')
- g={...choices,mode,seed,clue:secret?'list':choices.clue,words,bookId:data.bookId,lessons:data.lessons||[],rounds:[],start:Date.now(),id:uuid()}
+ const game={...choices,mode,seed,clue:secret?'list':choices.clue,words,bookId:data.bookId,lessons:data.lessons||[],rounds:[],start:Date.now(),id:uuid()}
+ // An answer card is visible before the final result is saved.
+ const discarded=replayOfActive(game,g)
+ const repeat=discarded||await checkPractice(game)
+ if(request!==serial)return
+ // Retry uses the same round rules as mission and daily, including on reload.
+ if(discarded&&['mission','daily'].includes(mode))game.mode='retry'
+ g=game;training=repeat
  addRound()
  if(shot==='play'&&mode==='mission'){for(const c of new Set(words[0].w)){act(current(),'guess',c);break}for(const c of 'qzxjk')if(!words[0].w.includes(c)){act(current(),'guess',c);break}}
  if(shot==='result'&&mode!=='retry'){
@@ -155,15 +179,15 @@ function keyboard(r){
  return `<button data-c="${c}" class="btn ${mark==='✓'?'good':mark?'bad':''}" ${mark?'disabled':''}>${c.toUpperCase()}<sup>${mark}</sup></button>`
  }).join('')}</div>`).join('')}</div>`
 }
-function play(before){
+function play(before,keepScroll=false){
  const r=current(),x=r.x,school=g.mode==='class',end=r.status!=='play',won=r.status==='win',n=g.rounds.length
  const clue=(g.clue==='list'?[]:g.clue==='both'?['ko','en']:[x[g.clue]?g.clue:'ko']).filter(f=>x[f])
  const pos={n:'명사',v:'동사',adj:'형용사',adv:'부사',prep:'전치사',conj:'접속사',pron:'대명사','n./ v':'명사·동사'}[x.pos?.replace(/\.$/,'')]||x.pos||'단어'
  let streak=0
  if(won)for(let i=n-1;i>=0&&g.rounds[i].status==='win';i--)streak++
  const letters=whole===null?slots(r):whole.padEnd(x.w.length,'_')
- view(`<section class="board ${school?'classroom':''}"><div class="stats"><strong>${modes[g.mode]} · ${n}/${g.words.length}</strong>
- <b>${school?teamText():g.mode==='streak'?g.rounds.filter(t=>t.status==='win').length+'회 성공':score(g.rounds)+'점'}</b><b>기회 ${r.left}/${r.max}</b></div>
+ view(`<section class="board ${school?'classroom':''}"><div class="stats"><strong>${labelFor(g)} · ${n}/${g.words.length}</strong>
+ <b>${school?teamText():training?'0점':g.mode==='streak'?g.rounds.filter(t=>t.status==='win').length+'회 성공':score(g.rounds)+'점'}</b><b>기회 ${r.left}/${r.max}</b></div>
  <div class="stage ${end?'ended':''}"><div class="scene">${sky(r)}</div><div class="panel card">
  ${end?`<strong class="${won?'good':'bad'}">${won?'✓ 나비를 구했어요!'+(streak>1?' · '+streak+'번 연속 구조!':''):'풍덩! 오리 튜브에 탔어요.'}</strong>${wordCard(x,n-1)}${btn('next',last()?'단어 정리 보기 →':'다음 →','primary')}`:
  `<div class="meta">${school?(r.turn?'바다':'하늘')+' 팀 차례 · ':''}${clue.length?'<b class="tag">'+clue.map(f=>clues[f]).join(' + ')+'</b> ':''}${esc(pos)} · ${x.w.length}글자</div>
@@ -171,10 +195,10 @@ function play(before){
  ${r.helps.includes('example')?'<div>'+esc(mask(x,'ex'))+'</div>':''}</div>
  <div class="slots" aria-label="단어 빈칸">${[...letters].map((c,i)=>'<span'+(before?.[i]==='_'&&c!=='_'?' class="opened"':'')+'>'+(c==='_'?'':c.toUpperCase())+'</span>').join('')}</div>
  <div class="feedback" aria-live="polite">${whole!==null?'단어 전체를 입력해요.':(r.combo>1&&!school?'<b class="combo">'+r.combo+'연속!</b> ':'')+(esc(r.last)||'자판에서 글자를 골라요.')}</div>`}
- </div></div>${end?'':`<div class="actions">${whole===null?helpOptions(r).map(k=>btn(k,{letter:'한 글자 열기',erase:'3개 지우기',example:'예문 보기'}[k])).join('')+btn('whole','단어 맞히기','accent'):btn('cancel','취소')+btn('back','한 칸 삭제')+btn('submit','정답 확인','primary')}</div>${keyboard(r)}`}</section>`,true)
+ </div></div>${end?'':`<div class="actions">${whole===null?helpOptions(r).map(k=>btn(k,{letter:'한 글자 열기',erase:'3개 지우기',example:'예문 보기'}[k])).join('')+btn('whole','단어 맞히기','accent'):btn('cancel','취소')+btn('back','한 칸 삭제')+btn('submit','정답 확인','primary')}</div>${keyboard(r)}`}</section>`,true,!end&&(keepScroll||!!before))
  bindSpeech();on('next',next)
  for(const k of helpOptions(r))on(k,()=>action(k))
- on('whole',()=>{whole=g.draft='';store('active',g);play()});on('cancel',()=>type('Escape'))
+ on('whole',()=>{whole=g.draft='';store('active',g);play(null,true)});on('cancel',()=>type('Escape'))
  on('back',()=>type('Backspace'));on('submit',()=>type('Enter'))
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>type(b.dataset.c))
 }
@@ -194,20 +218,25 @@ function type(c){
  if(c==='Backspace')whole=whole.slice(0,-1)
  else if(c==='Escape')whole=null
  else if(c.length===1&&whole.length<current().x.w.length)whole+=c
- g.draft=whole;store('active',g);play()
+ g.draft=whole;store('active',g);play(null,true)
  }else if(c.length===1&&!revealed(current(),c)&&!(current().used+current().removed).includes(c))action('guess',c)
 }
 window.addEventListener('keydown',e=>{
  if(!$('.board')||!g||g.done||e.ctrlKey||e.altKey||e.metaKey)return
- const c=/^Key[A-Z]$/.test(e.code)?e.code[3].toLowerCase():e.code
+ const code=e.code||''
+ let c=code||e.key||''
+ if(/^Key[A-Z]$/.test(code))c=code[3].toLowerCase()
+ else if(code==='NumpadEnter')c='Enter'
+ else if(/^[a-z]$/i.test(e.key||''))c=e.key.toLowerCase()
  if(c==='Enter'&&e.target?.matches?.('button,a'))return
- if(c.length===1||['Backspace','Enter','Escape'].includes(c)){e.preventDefault();if(!e.repeat)type(c)}
+ if(/^[a-z]$/.test(c)||['Backspace','Enter','Escape'].includes(c)){e.preventDefault();if(!e.repeat)type(c)}
 })
 function finish(){
  const {id,mode,bookId,lessons,level,clue,seed,rounds}=g
  const items=rounds.map(r=>({id:r.x.id,w:r.x.w,ok:r.status==='win',hint:Math.min(2,r.helps.length)}))
  const ok=items.filter(i=>i.ok).length
  g.done={id,mode,bookId,lessons,level,clue,items,ok,total:items.length,sec:Math.round((Date.now()-g.start)/1000),score:mode==='streak'?ok:mode==='class'?totals().reduce((a,b)=>a+b):score(rounds),hints:rounds.reduce((n,r)=>n+r.helps.length,0),extra:{seed,teams:mode==='class'?totals():null,left:rounds.map(r=>r.left),helps:rounds.map(r=>r.helps)}}
+ if(training){g.done.mode='retry';g.done.score=0}
  if(store('pending',g))store('active',null)
  go('result')
 }
@@ -216,7 +245,20 @@ async function save(){
  saving=true
  const target=g,owner=key
  try{
- if(!shot)await a.save(target.done,target.rounds.map(r=>r.x))
+ if(!shot){
+  const adapter=a
+  let past=[]
+  if(target.done.mode!=='retry')try{past=await adapter.sessions()}catch{} // 못 불러와도 저장은 해요
+  if(target.done.mode!=='retry'&&practice(target,past,target.done.items)){
+   target.done.mode='retry';target.done.score=0
+   if(owner===key&&read('pending')?.id===target.id)store('pending',target)
+   if(g===target){
+    training=true
+    if($('#save'))result()
+   }
+  }
+  await adapter.save(target.done,target.rounds.map(r=>r.x))
+ }
  target.saved=true
  if(owner===key&&read('active')?.id===target.id)store('active',null)
  if(owner===key&&read('pending')?.id===target.id)store('pending',null)
@@ -230,7 +272,7 @@ function status(){
 }
 function result(){
  const s=g.done,bad=g.rounds.filter(r=>r.status==='lose').map(r=>r.x)
- view(`<section class="summary card"><div class="finishArt">${sky({status:s.ok?'win':'lose'})}</div><div><small>${modes[g.mode]} ${s.ok===s.total?'· 전원 구조!':'완료'}</small><h1>${s.total}개 중 ${s.ok}개 성공${s.ok?'!':''}</h1><h2>${g.mode==='class'?teamText():s.score+'점'} · 도움 ${s.hints}회</h2>
+ view(`<section class="summary card"><div class="finishArt">${sky({status:s.ok?'win':'lose'})}</div><div><small>${labelFor(g)} ${s.ok===s.total?'· 전원 구조!':'완료'}</small><h1>${s.total}개 중 ${s.ok}개 성공${s.ok?'!':''}</h1><h2>${g.mode==='class'?teamText()+(training?' · 기록 0점':''):s.score+'점'} · 도움 ${s.hints}회</h2>
  <div id="save" role="status"></div><div class="row">${bad.length?btn('retry','틀린 단어만 다시 하기','primary'):''}<a class="btn" href="#/">처음으로</a></div></div></section>
  <div class="studyHead"><h2>단어 정리</h2>${bad.length?btn('missed','오답만 보기 · '+bad.length):''}${g.rounds.some(r=>r.x.ko||r.x.en)?btn('cover','단어 가리기'):''}</div>
  <p>${bad.length?'다시 연습할 단어부터 모았어요. 노란색 밑줄은 못 연 글자예요.':'모두 구했어요!'} ${g.rounds.some(r=>r.x.ko||r.x.en)?'풀이를 보고 단어를 떠올려 보세요.':'발음을 듣고 따라 읽어 보세요.'}</p>
@@ -282,6 +324,11 @@ export async function init(adapter){
  g=shot?null:read('pending')||read('active')
  if(g&&(!Array.isArray(g.words)||!g.words.every(x=>/^[a-z]{3,12}$/.test(x.w))||!g.rounds?.every(r=>/^[a-z]{3,12}$/.test(r.x?.w))||!g.rounds?.length||!modes[g.mode]||!g.done&&!a.allowed(g)))g=null
  if(g?.draft!=null&&!/^[a-z]{0,12}$/.test(g.draft))delete g.draft
+ const request=serial
+ const repeat=g&&(g.done?g.done.mode==='retry'||practice(g,[]):await checkPractice(g))
+ if(request!==serial)return
+ training=!!repeat
+ if(g?.done&&training){g.done.mode='retry';g.done.score=0}
  if(g)settings={mode:['class','streak'].includes(g.mode)?g.mode:'mission',level:g.level,clue:g.clue}
  window.onhashchange=()=>route().catch(error)
  if(shot){home();return launch('mission')}

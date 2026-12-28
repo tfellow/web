@@ -20,7 +20,11 @@ export async function init(boot){
  if(!me){
  $('nav').innerHTML='<a href="guide.html" target="_blank">설명서</a>';main.innerHTML=`<section class="front"><div class="edition"><b>MYeVerse　 /　 영어 낱말 신문</b><time>${day().replaceAll('-',' . ')}</time></div>
  <div class="lead"><div><h1>MY Crossword</h1><p>한 단어를 풀면, 다음 단어의 힌트가 돼요.</p><small>학교 구글 계정으로 로그인해 주세요.</small><div class="row"><button class="btn jump" id="enter">로그인</button></div></div>${illustration()}</div></section>`
- $('#enter').onclick=async()=>{await api.signIn();boot()};return
+ $('#enter').onclick=async e=>{
+ const button=e.currentTarget
+ button.disabled=true
+ try{await api.signIn();await boot()}catch{button.disabled=false;tell('로그인하지 못했어요. 다시 시도해 주세요.')}
+ };return
  }
  ;[books,settings]=await Promise.all([api.loadBooks(),api.getSettings()])
  const update=()=>visible=books.filter(t=>me.isAdmin||!settings.offBooks.includes(t.id))
@@ -86,12 +90,17 @@ async function teacher(){
  const panel=$('#stats')
  panel.textContent='기록을 불러오고 있어요…'
  let data
- try{data=await api.teacher.stats({from,to})}catch{
+ try{data=await api.teacher.stats({from:day(Date.parse(from)-86400000),to})}catch{
  if(current===version)panel.textContent='기록을 불러오지 못했어요. 기간을 다시 선택해 주세요.'
  return
  }
  if(panel!==$('#stats'))return
- const {students,sessions}=data
+ const {students}=data
+ // UTC 날짜로 조회하는 서버에서도 한국 첫날 새벽을 포함하고 종료일 다음 날은 제외해요.
+ const sessions=data.sessions.filter(t=>{
+ const date=day(Date.parse(t.at))
+ return date>=from&&date<=to
+ })
  if(current!==version||!$('#stats'))return
  for(const [id,key,suffix] of [['grade','grade','학년'],['room','classNo','반']]){
  const el=$('#'+id)

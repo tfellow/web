@@ -1070,7 +1070,8 @@ html[data-design] .hero-dice-emblem { color: var(--navy); }
 @media (min-width: 1440px) {
   body { max-width: 1320px; font-size: 17px; }
   .play-arena { grid-template-columns: minmax(420px, 540px) minmax(0, 1fr); gap: 20px; }
-  .dice-tray { width: min(100%, 500px); padding: 15px; }
+  .dice-tray-wrap .dice-tray { width: min(100%, 500px); padding: 15px; }
+  .dice-tray-wrap .path-svg { inset: 15px; width: calc(100% - 30px); height: calc(100% - 30px); }
   .board-actions { max-width: 500px; }
   .die-face { font-size: 40px; }
   .size-5 .die-face { font-size: 32px; }
@@ -1106,12 +1107,12 @@ html[data-design] .hero-dice-emblem { color: var(--navy); }
   .play-bar-right { flex: none; flex-wrap: nowrap; gap: 5px; }
   .play-bar .btn.sm { min-width: 44px; padding: 6px 10px; }
   .board-col { gap: 6px; }
-  .dice-tray { width: min(92vw, 324px, max(248px, calc(100vh - 242px))); padding: 8px; border-radius: 17px; }
+  .dice-tray-wrap .dice-tray { width: min(92vw, 324px, max(248px, calc(100vh - 242px))); padding: 8px; border-radius: 17px; }
   .dice-grid { gap: 6px; }
   .dice-grid.size-5 { gap: 5px; }
   .die { border-radius: 11px; }
   .die-order { top: 3px; right: 3px; min-width: 17px; height: 17px; font-size: 10px; }
-  .path-svg { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
+  .dice-tray-wrap .path-svg { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
   .board-actions { max-width: 324px; gap: 6px; }
   .board-actions .btn { padding: 6px 8px; font-size: 14px; }
   .hud-strip { gap: 5px; }
@@ -1179,8 +1180,16 @@ html[data-design] .hero-dice-emblem { color: var(--navy); }
   .pr-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
   .pr-table th, .pr-table td { border: 1px solid var(--print-line); padding: 4px 6px; text-align: left; }
   .pr-table th { background: var(--print-tint); }
-  .pr-path { font-family: monospace; font-size: 8.5pt; white-space: nowrap; }
+  .pr-path { font-family: monospace; font-size: 8.5pt; width: 24%; }
   .pr-bonus { font-size: 9.5pt; line-height: 1.6; color: var(--print-sub); }
+  .print-sheet[data-density="1"] .pr-page { zoom: .94; }
+  .print-sheet[data-density="2"] .pr-page { zoom: .85; }
+  .print-sheet[data-density="1"] .pr-clues,
+  .print-sheet[data-density="2"] .pr-clues { font-size: 9pt; line-height: 1.25; }
+  .print-sheet[data-density="2"] .pr-grid { width: 65mm; height: 65mm; }
+  .print-sheet[data-density="2"] .pr-clues { font-size: 8pt; line-height: 1.15; }
+  .print-sheet[data-density="2"] .pr-lines div { height: 15px; }
+  .print-sheet[data-density="2"] .pr-table { font-size: 8pt; line-height: 1.2; }
   .pr-foot { margin-top: 12px; font-size: 8.5pt; color: var(--print-sub); text-align: right; }
 }
 

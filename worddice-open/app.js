@@ -8,10 +8,11 @@ import {
   generateBoard,
   MAX_CUSTOM_WORDS,
   parseCustomWords,
-  todayKstDate,
+  todayKstDate, kstDate, sessionCredit,
 } from './core/engine.js';
 import { MODE_INFO, mountGame, mountResult } from './core/game-ui.js';
 import {
+  answerHistory,
   bindGlobalTts,
   buildPrintSheetHtml,
   esc,
@@ -22,8 +23,6 @@ import {
   showToast,
 } from './core/ui-common.js';
 
-/** 저장된 시각을 한국 시각으로 (YYYY-MM-DDTHH:MM…) */
-const kstAt = at => { const t = Date.parse(at); return Number.isFinite(t) ? new Date(t + 32400000).toISOString() : ''; };
 
 const ACTIVE_KEY = 'worddice_open_active_v1';
 const PREF_KEY = 'worddice_open_prefs_v1';
@@ -74,6 +73,8 @@ const SAMPLE_CUSTOM = [
   'travel, 여행하다, To go on a journey to another place',
   'memory, 기억, Something you remember from the past',
 ].join('\n');
+
+const answers = answerHistory('worddice_open_answers_v1');
 
 const appState = {
   openWords: [],
@@ -285,9 +286,8 @@ function handleFinish(result) {
     id: `op-${Date.now()}`,
     at: new Date().toISOString(),
     title: cfg.title || '공개 단어장',
-    mode: result.mode,
+    ...sessionCredit(result, result.practice),
     size: result.board.size,
-    score: result.score,
     ok: result.items.filter(x => x.ok).length,
     total: result.items.length,
     totalFound: result.foundList.length,
@@ -328,10 +328,10 @@ function renderHome() {
   const modes = ['mission', 'timed', 'relaxed', 'daily', 'team'];
 
   const TOPIC_LIMIT = 14;
-  const selectedIdx = topics.findIndex(([k]) => k === appState.prefs.topic);
-  const showAllTopics = appState.topicsExpanded || selectedIdx >= TOPIC_LIMIT || topics.length <= TOPIC_LIMIT;
-  const visibleTopics = showAllTopics ? topics : topics.slice(0, TOPIC_LIMIT);
-  const hiddenTopicCount = Math.max(0, topics.length - visibleTopics.length);
+  const showAllTopics = appState.topicsExpanded;
+  const visibleTopics = topics.filter(([key], i) =>
+    showAllTopics || i < TOPIC_LIMIT || key === appState.prefs.topic);
+  const hiddenTopicCount = topics.length - visibleTopics.length;
 
   main.innerHTML = `
   <div class="home-view">
@@ -374,7 +374,7 @@ function renderHome() {
             <button type="button" class="chip ${appState.prefs.topic === key ? 'on' : ''}" data-topic="${esc(key)}">
               ${esc(TOPIC_KO[key] || key)} <small>${cnt}</small>
             </button>`).join('')}
-          ${topics.length > TOPIC_LIMIT ? `
+          ${(hiddenTopicCount || showAllTopics && topics.length > TOPIC_LIMIT) ? `
             <button type="button" class="chip topic-more-btn" id="btnToggleTopics">
               ${showAllTopics ? '주제 접기' : `+ 주제 ${hiddenTopicCount}개 더 보기`}
             </button>` : ''}
@@ -537,6 +537,7 @@ function renderHome() {
       clueType: appState.prefs.clue,
       mode: appState.prefs.mode,
     });
+    answers.mark(board);
     window.print();
   });
 }
@@ -735,6 +736,7 @@ function renderCustom(prefill = null) {
       clueType: customClue,
       mode: customMode,
     });
+    answers.mark(board);
     window.print();
   });
 
@@ -804,7 +806,7 @@ async function renderShare(payload) {
       mode: d.mode,
       size: d.size,
       clue: d.clue,
-      seed: d.seed || undefined,
+      seed: d.seed || 'shared-print',
       isCustom: true,
     });
   });
@@ -824,6 +826,7 @@ async function renderShare(payload) {
       clueType: d.clue,
       mode: d.mode,
     });
+    answers.mark(board);
     window.print();
   });
 
@@ -868,6 +871,8 @@ function renderPlay() {
   const { board, config, initialState, shotPreset } = appState.currentGame;
   appState.activeCleanup = mountGame(main, {
     board,
+    practice: Boolean(config.priorityWords?.length || answers.has(board)),
+    onPrint: () => answers.mark(board),
     mode: config.mode,
     clueType: config.clue,
     title: config.title,
@@ -875,7 +880,7 @@ function renderPlay() {
     initialState,
     shotPreset,
     onPersist(snap) {
-      if (shotPreset) return;
+      if (shotPreset || appState.currentGame?.board !== board) return;
       appState.currentGame.initialState = snap;
       saveActive({
         title: config.title,
@@ -892,6 +897,8 @@ function renderPlay() {
       });
     },
     onFinish(result) {
+      result.practice ||= answers.has(board);
+      answers.mark(board);
       handleFinish(result);
     },
     onExit() {
@@ -915,6 +922,7 @@ function renderResult() {
     onPlayAgain: () => {
       startOpenSession({
         vocabWords: config.vocabWords,
+        priorityWords: config.priorityWords,
         title: config.title,
         mode: config.mode,
         size: config.size,
@@ -981,9 +989,9 @@ function renderRecords() {
               <tbody>
                 ${logs.slice(0, 50).map(l => `
                   <tr>
-                    <td>${esc(kstAt(l.at).slice(0, 10))}</td>
+                    <td>${esc(kstDate(l.at))}</td>
                     <td>${esc(l.title)}</td>
-                    <td>${esc(MODE_INFO[l.mode]?.name || l.mode)}</td>
+                    <td>${esc(l.mode === 'retry' ? '연습' : MODE_INFO[l.mode]?.name || l.mode)}</td>
                     <td>${l.size}×${l.size}</td>
                     <td><b>${l.score}점</b></td>
                     <td>${l.ok}/${l.total}</td>
@@ -997,7 +1005,7 @@ function renderRecords() {
   </div>`;
 
   main.querySelector('#btnClearLogs')?.addEventListener('click', () => {
-    try { localStorage.removeItem(LOG_KEY); } catch { return showToast('기록을 지우지 못했어요.'); }
+    try { localStorage.removeItem(LOG_KEY); answers.clear(); } catch { return showToast('기록을 지우지 못했어요.'); }
     showToast('이 기기의 기록을 비웠어요.');
     renderRecords();
   });
