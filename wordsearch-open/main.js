@@ -34,8 +34,8 @@ function preview(){
  rows.forEach((line,i)=>{
  if(!line.trim())return
  const sep=line.includes('\t')?'\t':','
- const [word,ko,...rest]=line.split(sep).map(x=>x.trim())
- const en=rest.join(','),extra=sep==='\t'?rest[1]:undefined
+ const [word,ko,...rest]=line.split(sep).map((x,j)=>j<2?x.trim():x)
+ const en=rest.join(',').trim(),extra=sep==='\t'?rest[1]:undefined
  const w=word.toLowerCase(),x={id:'custom:'+w,w,ko,en}
  if(!allowed(w)||!ko||ko.length>40||en.length>120||extra!==undefined||list.some(a=>conflict(a,x)))bad.push(i+1)
  else list.push(x)
@@ -64,17 +64,31 @@ boot({
  try{count=preview().length}catch(e){$('#preview').textContent=e.message}
  for(const id of ['go','paper','copy'])$('#'+id).disabled=!count
  }
+ // Keep the meaning and definition fields under the native IME.
+ el.onkeydown=e=>{
+ if(!/^Key[A-Z]$/.test(e.code)||e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
+ if(e.key!=='Process'&&e.keyCode!==229&&!/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(e.key))return
+ const before=el.value.slice(0,el.selectionStart).split('\n').at(-1)
+ if(/[,\t]/.test(before))return
+ e.preventDefault()
+ if(el.value.length-(el.selectionEnd-el.selectionStart)>=el.maxLength)return
+ el.setRangeText(e.code.slice(3).toLowerCase(),el.selectionStart,el.selectionEnd,'end')
+ el.oninput()
+ }
  refresh();el.oninput=()=>{$('#note').textContent='';input=el.value;error='';shared=null;refresh()}
- $('#copy').onclick=async()=>{
+ const copy=$('#copy')
+ copy.onclick=async()=>{
+ if(copy.disabled)return
+ copy.disabled=true
  const note=$('#note')
  try{
  const {seed,fixedSeed,words}=pool(),obj={input:words.map(x=>[x.w,x.ko,...(x.en?[x.en]:[])].join('\t')).join('\n'),...config(),seed,daily:fixedSeed??day()}
  const code=btoa(String.fromCharCode(...await zip(new TextEncoder().encode(JSON.stringify(obj)))))
  if(obj.input.length>6000||code.length>12000)throw Error('링크가 너무 길어요. 줄 수를 줄여 주세요.')
- if(!note.isConnected)return
+ if(!note.isConnected||shared?.seed!==seed)return
  const url=location.href.split('#')[0]+'#/share/'+code
  try{await navigator.clipboard.writeText(url);note.textContent='링크를 복사했어요.'}catch{prompt('링크를 복사해 주세요.',url)}
- }catch(e){note.textContent=e.message}
+ }catch(e){note.textContent=e.message}finally{if(note.isConnected)refresh()}
  }
  },
  pool,async history(){return JSON.parse(localStorage.getItem(storage)||'[]')},

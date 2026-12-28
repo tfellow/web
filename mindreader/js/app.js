@@ -18,6 +18,9 @@ import {
 } from '../core/game.js';
 import { mountTeacher } from './teacher.js';
 
+/** 저장된 시각을 한국 시각으로 (YYYY-MM-DDTHH:MM…) */
+const kstAt = at => { const t = Date.parse(at); return Number.isFinite(t) ? new Date(t + 32400000).toISOString() : ''; };
+
 const $main = document.getElementById('main');
 const $who = document.getElementById('who');
 const $nav = document.getElementById('nav');
@@ -33,7 +36,7 @@ const appState = {
   wordCache: new Map(),
   wordLookup: new Map(),
   selectedCat: 'all',
-  selectedClue: localStorage.getItem('mindreader_clue') || 'en',
+  selectedClue: (() => { try { return localStorage.getItem('mindreader_clue') || 'en'; } catch { return 'en'; } })(),
   selectedBookId: '',
   selectedLessons: [],
   customPlaySet: null, // { title, bookId, lessons, words }
@@ -64,6 +67,9 @@ $soundBtn?.addEventListener('click', () => {
 updateSoundButton();
 
 function navigate(hash) {
+  if (hash.startsWith('#/reverse?custom=1') && appState.customPlaySet) {
+    try { sessionStorage.setItem('mindreader_login_set', JSON.stringify({ hash, set: appState.customPlaySet })); } catch {}
+  }
   if (location.hash === hash) renderRoute();
   else location.hash = hash;
 }
@@ -93,6 +99,8 @@ function updateHeader() {
   `;
   $who.querySelector('#btn-signout')?.addEventListener('click', async () => {
     await signOut();
+    appState.customPlaySet = null;
+    try { sessionStorage.removeItem('mindreader_login_set'); } catch {}
     appState.me = null;
     updateHeader();
     renderLoginGate();
@@ -173,9 +181,11 @@ function enabledBooks() {
 }
 
 async function renderHome() {
+  const route = location.hash;
   const cats = CATEGORY_GROUPS;
   const books = enabledBooks();
-  const assign = appState.settings?.assign || null;
+  const assignment = appState.settings?.assign;
+  const assign = books.some(b => b.id === assignment?.bookId) ? assignment : null;
   const curBook = books.find(b => b.id === appState.selectedBookId) || books[0];
   if (curBook && appState.selectedBookId !== curBook.id) {
     appState.selectedBookId = curBook.id;
@@ -190,6 +200,7 @@ async function renderHome() {
       .map(([id, v]) => ({ id, w: v.w }));
   } catch {}
 
+  if (route !== location.hash || !appState.me) return;
   const assignBook = assign ? appState.books.find(b => b.id === assign.bookId) : null;
 
   $main.innerHTML = `
@@ -231,8 +242,8 @@ async function renderHome() {
             <label class="k" style="margin-top:0;">2. 질문 · 힌트 표시</label>
             <div class="chip-row">
               <button type="button" class="chip ${appState.selectedClue === 'en' ? 'on' : ''}" data-clue="en">영영풀이 · 영어 먼저</button>
-              <button type="button" class="chip ${appState.selectedClue === 'ko' ? 'on' : ''}" data-clue="ko">한국어 뜻 함께</button>
-              <button type="button" class="chip ${appState.selectedClue === 'both' ? 'on' : ''}" data-clue="both">영영풀이 + 한국어 모두</button>
+              <button type="button" class="chip ${appState.selectedClue === 'ko' ? 'on' : ''}" data-clue="ko">한국어 뜻</button>
+              <button type="button" class="chip ${appState.selectedClue === 'both' ? 'on' : ''}" data-clue="both">영영풀이 + 한국어 뜻</button>
             </div>
           </div>
         </div>
@@ -242,7 +253,7 @@ async function renderHome() {
         <article class="mode-card">
           <div class="mode-badge">${iconSvg('spark', 14)} 기본 모드</div>
           <h3>내 마음을 읽어 봐</h3>
-          <p>내가 생각한 단어를 루미가 영어 질문 20개 안에 맞혀요. 영어 질문을 읽고 5가지 버튼으로 답해요.</p>
+          <p>루미가 영어로 최대 25번 질문하고 단어를 맞혀요. 영어 질문을 읽고 5가지 버튼으로 답해요.</p>
           <button type="button" class="btn navy" id="m-mindreader">시작하기</button>
         </article>
 
@@ -360,7 +371,11 @@ async function renderHome() {
       showToast('인쇄할 단원을 하나 이상 골라 주세요.');
       return;
     }
-    const raw = await getBookWords(curBook.id);
+    let raw;
+    try { raw = await getBookWords(curBook.id); } catch {
+      showToast('인쇄할 단어를 불러오지 못했어요. 다시 시도해 주세요.');
+      return;
+    }
     const filtered = filterSafeWordSet(raw.filter(w => appState.selectedLessons.includes(w.lesson)));
     prepareAndPrintWorksheet({
       title: `${curBook.title} (${appState.selectedLessons.join(', ')}단원)`,
@@ -385,17 +400,19 @@ async function launchBookWords(bookId, lessons, title) {
   }
 }
 
-function launchMissedWords(missedList) {
-  const kbMap = new Map(appState.knowledge.words.map(w => [w.id, w]));
-  const matchedKb = missedList.map(m => kbMap.get(m.id)).filter(Boolean);
-  if (matchedKb.length) {
-    appState.customPlaySet = { title: '틀린 단어 복습', bookId: 'review', lessons: [], words: matchedKb };
-    navigate(`#/reverse?custom=1&diff=easy&r=${Date.now()}`);
-    return;
+async function launchMissedWords(missedList) {
+  const route = location.hash;
+  try {
+    const books = await Promise.all(enabledBooks().map(b => getBookWords(b.id)));
+    if (route !== location.hash || !appState.me) return;
+    const catalog = new Map([...appState.knowledge.words, ...books.flat()].map(w => [w.id, w]));
+    const words = missedList.map(m => catalog.get(m.id)).filter(Boolean);
+    if (!words.length) return showToast('현재 열려 있는 단어장에 복습할 단어가 없어요.');
+    appState.customPlaySet = { title: '틀린 단어 복습', bookId: 'review', lessons: [], words };
+    navigate('#/reverse?custom=1&diff=easy&r=' + Date.now());
+  } catch {
+    showToast('복습할 단어를 불러오지 못했어요. 다시 시도해 주세요.');
   }
-  const fallback = missedList.map(m => ({ id: m.id, w: m.w, ko: '', en: `Think of the English word "${m.w}".` }));
-  appState.customPlaySet = { title: '틀린 단어 복습', bookId: 'review', lessons: [], words: fallback };
-  navigate(`#/reverse?custom=1&diff=easy&r=${Date.now()}`);
 }
 
 async function renderRecords() {
@@ -406,6 +423,7 @@ async function renderRecords() {
       myWords(),
       leaderboard(),
     ]);
+    if (parseHash().path !== '/records' || !appState.me) return;
     const wordEntries = Object.entries(wordsMap).map(([id, v]) => ({ id, ...v }));
     const missedEntries = wordEntries.filter(x => x.last === 'miss');
     const totalScore = sessions.reduce((a, s) => a + (s.score || 0), 0);
@@ -485,7 +503,7 @@ async function renderRecords() {
                 <tbody>
                   ${sessions.slice(0, 20).map(s => `
                     <tr>
-                      <td class="small muted">${esc((s.at || '').slice(0, 16).replace('T', ' '))}</td>
+                      <td class="small muted">${esc(kstAt(s.at).slice(0, 16).replace('T', ' '))}</td>
                       <td><span class="pill">${esc(modeLabel(s.mode))}</span></td>
                       <td><strong>${esc((s.items || []).map(i => i.w).join(', ') || '-')}</strong></td>
                       <td>${s.score || 0}점</td>
@@ -511,6 +529,7 @@ function modeLabel(mode) {
     mindreader: '내 마음을 읽어 봐',
     reverse: '내가 맞힐래',
     'daily-reverse': '오늘의 비밀 단어',
+    retry: '다시 도전 (연습)',
     classroom: '교실 (마음 읽기)',
     'classroom-mr': '교실 (마음 읽기)',
     'classroom-reverse': '교실 (내가 맞힐래)',
@@ -557,9 +576,26 @@ async function renderRoute() {
     const cat = params.get('cat') || appState.selectedCat || 'all';
     const diff = params.get('diff') === 'hard' ? 'hard' : 'easy';
     const daily = params.get('daily') === '1';
-    const useCustom = params.get('custom') === '1' && appState.customPlaySet?.words?.length;
-    const customSet = useCustom ? appState.customPlaySet : null;
+    let customSet = null;
+    if (params.get('custom') === '1') {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('mindreader_login_set'));
+        if (saved?.hash === location.hash) appState.customPlaySet = saved.set;
+      } catch {}
+      customSet = appState.customPlaySet;
+      if (!customSet?.words?.length || appState.settings?.offBooks?.includes(customSet.bookId)) {
+        showToast('단어 세트를 다시 선택해 주세요.');
+        navigate('#/');
+        return;
+      }
+    }
 
+    let dailyDone = false;
+    if (daily) {
+      const route = location.hash;
+      try { dailyDone = (await mySessions()).some(s => s.mode === 'daily-reverse' && todayKstString(new Date(s.at)) === todayKstString()); } catch {}
+      if (route !== location.hash || !appState.me) return;
+    }
     appState.cleanup = mountReverse($main, {
       appKey: 'mindreader_login',
       knowledge: appState.knowledge,
@@ -567,6 +603,7 @@ async function renderRoute() {
       difficulty: diff,
       clue: appState.selectedClue,
       daily,
+      dailyDone,
       customWords: customSet ? customSet.words : null,
       wordLookup: appState.wordLookup,
       onSaveSession: payload => saveSession({

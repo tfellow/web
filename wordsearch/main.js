@@ -46,7 +46,15 @@ async function load(){
  <section class="card"><h2>학습 현황</h2><div class="row filters"><label>시작일<input type="date" id="from"></label><label>종료일<input type="date" id="to"></label><label>학년<select id="grade"></select></label><label>반<select id="room"></select></label></div><button id="csv" disabled>CSV 저장</button><div id="stats">통계를 불러오고 있어요…</div></section>`
  lessons();$('#book').onchange=lessons
  $('#current').textContent=a?'현재 과제 · '+a.title+' · '+(a.lessons?.length?a.lessons.join(', ')+'단원':'전체 단원')+' · '+(a.until||'마감일 없음'):'지금은 과제가 없어요.'
- async function patch(p){try{await api.saveSettings(p);await load()}catch(e){alert(e.message)}}
+ let writing=false
+ async function patch(p){
+ if(writing)return
+ writing=true
+ const buttons=['#assign','#clear','#apply'].map($)
+ buttons.forEach(b=>b.disabled=true)
+ try{await api.saveSettings(p);await load()}catch(e){alert(e.message)}
+ finally{writing=false;buttons.forEach(b=>b.disabled=false)}
+ }
  $('#assign').onclick=()=>{
  const bookId=$('#book').value
  if(settings.offBooks.includes(bookId))return alert('먼저 단어장을 켜 주세요.')
@@ -65,7 +73,15 @@ async function load(){
  $('#csv').disabled=true
  if($('#to').value&&$('#from').value>$('#to').value){stats.textContent='종료일을 시작일과 같거나 늦게 정해 주세요.';return}
  stats.textContent='통계를 불러오고 있어요…'
- const {students,sessions}=await api.teacher.stats({from:$('#from').value,to:$('#to').value})
+ const from=$('#from').value,to=$('#to').value
+ // The mock API filters ISO dates in UTC. Include the preceding UTC day for KST.
+ const since=from?new Date(Date.parse(from+'T00:00:00+09:00')).toISOString().slice(0,10):''
+ const dateOf=x=>new Date(Date.parse(x.at)+32400000).toISOString().slice(0,10)
+ let data
+ try{data=await api.teacher.stats({from:since,to})}
+ catch(e){if(v!==version||!stats.isConnected)return;throw e}
+ const {students}=data
+ const sessions=data.sessions.filter(x=>(!from||dateOf(x)>=from)&&(!to||dateOf(x)<=to))
  if(v!==version||!stats.isConnected)return
  for(const [id,k] of [['#grade','grade'],['#room','classNo']]){
  const el=$(id),old=el.value
@@ -78,14 +94,14 @@ async function load(){
  const games=sessions.filter(x=>x.email===s.email),items=games.flatMap(x=>x.items)
  plays+=games.length;participants+=Number(games.length>0);total+=items.length
  for(const x of items)if(!x.ok)miss.set(x.w,(miss.get(x.w)||0)+1)
- rows.push([s.grade,s.classNo,s.studentNo,s.name,games.length,items.length?Math.round(items.filter(x=>x.ok).length*100/items.length)+'%':'–',games.map(x=>new Date(Date.parse(x.at)+32400000).toISOString().slice(0,10)).sort().at(-1)||'–'])
+ rows.push([s.grade,s.classNo,s.studentNo,s.name,games.length,items.length?Math.round(items.filter(x=>x.ok).length*100/items.length)+'%':'–',games.map(dateOf).sort().at(-1)||'–'])
  }
  const wrong=[...miss].sort((a,b)=>b[1]-a[1])
  const misses=wrong.reduce((sum,[,n])=>sum+n,0)
  stats.innerHTML=`<p class="summaryLine">참여 ${participants} / ${rows.length-1}명　·　${plays}판　·　정답률 ${total?Math.round(100*(total-misses)/total)+'%':'–'}</p><h3>많이 틀린 단어</h3>${wrong.slice(0,10).map(([w,n],i)=>'<span class="rankWord">'+(i+1)+'. '+esc(w)+' <b>'+n+'회</b></span>').join('　')||'오답이 없어요.'}<h3>학생별 기록</h3><div class="scroll"><table>${rows.map(r=>'<tr>'+r.map(x=>r===rows[0]?'<th>'+esc(x)+'</th>':'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')}</table></div>`
  $('#csv').disabled=false
  $('#csv').onclick=()=>{
- const csv=[...rows,[],['단어','오답 수'],...wrong].map(r=>r.map(x=>'"'+String(x).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const csv=[...rows,[],['단어','오답 수'],...wrong].map(r=>r.map(x=>'"'+String(x).replace(/^(?:[\t\r\n]|\s*[=+@-])/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));link.download='WordSearch-'+day()+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
  }
  }

@@ -19,6 +19,9 @@ import {
   showToast,
 } from '../core/ui-common.js';
 
+/** 저장된 시각을 한국 시각으로 (YYYY-MM-DDTHH:MM…) */
+const kstAt = at => { const t = Date.parse(at); return Number.isFinite(t) ? new Date(t + 32400000).toISOString() : ''; };
+
 const ACTIVE_KEY = 'worddice_active_v1';
 const PREF_KEY = 'worddice_prefs_v1';
 
@@ -772,7 +775,7 @@ async function renderRecords() {
               <tbody>
                 ${sessions.slice(0, 40).map(s => `
                   <tr>
-                    <td>${esc((s.at || '').slice(0, 10))}</td>
+                    <td>${esc(kstAt(s.at).slice(0, 10))}</td>
                     <td>${esc(MODE_INFO[s.mode]?.name || s.mode)}</td>
                     <td>${esc(bookTitleMap.get(s.bookId) || '비공개 단어장')}</td>
                     <td>${s.level || 4}×${s.level || 4}</td>
@@ -828,7 +831,7 @@ async function renderTeacher() {
   main.innerHTML = `<div class="card center muted">학생 기록과 통계를 불러오는 중이에요…</div>`;
 
   const today = todayKstDate();
-  const monthAgo = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+  const monthAgo = kstAt(new Date(Date.now() - 30 * 86400000)).slice(0, 10);
   const filter = { from: monthAgo, to: today, grade: '', classNo: '' };
 
   async function saveSettings(patch) {

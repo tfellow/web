@@ -10,7 +10,7 @@ import {
   acceptGuess, rejectGuess, getTopCandidates, getPlausibleCandidateCount,
   getCharacterMood, findAnswerDiffs, calculateMindReaderScore,
   createReverseSession, classifyReverseCards, getQuestionGroup,
-  askReverseQuestion, getReverseChoices, submitReverseGuess,
+  askReverseQuestion, getReverseChoices, submitReverseGuess, calculateReverseScore,
 } from './engine.js';
 import { renderCharacterSvg, MOOD_META, iconSvg } from './character.js';
 import { playTap, playConfident, playSuccess, playOops, speak, stopSpeak } from './audio.js';
@@ -46,6 +46,7 @@ function answerLabelKo(val) {
 export function codeToEnglishChar(code) {
   if (!code) return null;
   if (/^Key[A-Z]$/.test(code)) return code.slice(3).toLowerCase();
+  if (/^Digit[0-9]$/.test(code)) return code.slice(-1);
   if (code === 'Space') return ' ';
   if (code === 'Minus') return '-';
   if (code === 'Backspace') return 'BACKSPACE';
@@ -131,6 +132,10 @@ export function clearResumeState(appKey) {
 }
 
 /* ---------- Mode 1: Mind Reader ("내 마음을 읽어 봐") ---------- */
+function newRoundId() {
+  return globalThis.crypto?.randomUUID?.() || 'mr-' + Date.now() + '-' + Math.floor(Math.random() * 1e6);
+}
+
 export function mountMindReader(container, {
   appKey = 'mindreader',
   knowledge,
@@ -144,6 +149,7 @@ export function mountMindReader(container, {
   shot = null,       // 'play' | 'result' (localhost only)
   onSaveSession = null,
   onSuggest = null,
+  localSuggestions = false,
   onNavigate = null,
   showToast = () => {},
 } = {}) {
@@ -155,15 +161,15 @@ export function mountMindReader(container, {
   let revealStage = null; // null | 'pick' | 'diff' | 'suggest'
   let revealedWord = null;
   let saveState = { saved: false, saving: false, error: null, payload: null };
-  let sessionId = (typeof crypto !== 'undefined' && crypto.randomUUID)
-    ? crypto.randomUUID()
-    : `mr-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
+  let sessionId = newRoundId();
+  let disposed = false;
 
   // Restore in-progress round if available (and not a special shot/classroom run)
   if (!shot && !classroom) {
     const saved = loadResumeState(appKey + '_mr');
     if (saved && saved.categoryGroup === categoryGroup && Array.isArray(saved.history) && saved.history.length > 0 && saved.history.length <= MAX_QUESTIONS) {
-      session = createMindReaderSession(knowledge, { categoryGroup, seed: saved.seed, wordIds: saved.wordIds || wordIds });
+      seed = saved.seed;
+      session = createMindReaderSession(knowledge, { categoryGroup, seed, wordIds: saved.wordIds || wordIds });
       for (const step of saved.history) {
         submitAnswer(session, step.qId, step.answer);
         while (session.status === 'guessing' && saved.rejected?.includes(session.pendingGuess?.id)) {
@@ -210,7 +216,7 @@ export function mountMindReader(container, {
     }
     saveResumeState(appKey + '_mr', {
       categoryGroup: session.categoryGroup,
-      seed: session.seed,
+      seed,
       wordIds,
       history: session.history.map(h => ({ qId: h.qId, answer: h.answer })),
       rejected: session.guesses.filter(g => !g.accepted).map(g => g.wordId),
@@ -224,7 +230,7 @@ export function mountMindReader(container, {
   }
 
   async function finalizeSave(wordObj, okFlag) {
-    clearResumeState(appKey + '_mr');
+    if (!shot && !classroom) clearResumeState(appKey + '_mr');
     if (shot || !onSaveSession) return;
     const { score, stars, qCount } = calculateMindReaderScore(session);
     const sec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
@@ -345,7 +351,7 @@ export function mountMindReader(container, {
 
   // Keyboard shortcuts 1-5 for Yes..No
   function onKeyDown(e) {
-    if (session.status !== 'playing') return;
+    if (session.status !== 'playing' || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
     const map = { Digit1: 1, Digit2: 0.75, Digit3: 0.5, Digit4: 0.25, Digit5: 0 };
     if (e.code in map) {
@@ -369,7 +375,7 @@ export function mountMindReader(container, {
       <div class="pop-in ${classroom ? 'classroom-mode' : ''}">
         ${saveState.error ? `
           <div class="save-err-bar" role="alert">
-            <span><strong>저장하지 못했어요.</strong> (${esc(saveState.error)}) 결과는 안전하게 남아 있어요.</span>
+            <span><strong>저장하지 못했어요.</strong>${saveState.error === '저장하지 못했어요.' ? '' : ' ' + esc(saveState.error)} 이 화면에서 다시 저장해 주세요.</span>
             <button type="button" class="btn red sm" id="mr-retry-save" ${saveState.saving ? 'disabled' : ''}>${saveState.saving ? '저장 중…' : '다시 저장'}</button>
           </div>` : ''}
         <div class="summary-hero">
@@ -486,13 +492,13 @@ export function mountMindReader(container, {
           ${diffs.length ? `
             <p class="muted">루미의 지식과 달랐던 대답이에요. 영어 질문 뜻을 한 번 더 살펴보세요!</p>
             <ul class="diff-list">
-              ${diffs.slice(0, 6).map(d => `
+              ${diffs.map(d => `
                 <li>
                   <div><strong>${esc(d.q.en)}</strong> <span class="muted">(${esc(d.q.ko)})</span></div>
                   <div style="margin-top:4px;">내 대답: <span class="err">${esc(answerLabelKo(d.userAnswer))}</span> · 루미의 지식: <span class="ok-text">${esc(answerLabelKo(d.expected))}</span></div>
                 </li>`).join('')}
             </ul>
-          ` : `<p class="muted">대답이 모두 정확했어요! 질문 수가 조금 모자랐나 봐요. 다음엔 꼭 맞힐게요!</p>`}
+          ` : `<p class="muted">루미가 알고 있는 내용과 크게 다른 대답은 없었어요. 다음에 다시 해 봐요!</p>`}
           <div class="row-btns" style="margin-top:14px;">
             <button type="button" class="btn navy big" id="mr-show-summary">정리 카드 보기</button>
             <button type="button" class="btn" id="mr-home">처음으로</button>
@@ -510,14 +516,15 @@ export function mountMindReader(container, {
     }
 
     if (revealStage === 'suggest') {
+      const submitLabel = localSuggestions ? '이 기기에 저장하기' : '제안 보내기';
       container.innerHTML = `
         <div class="card pop-in">
           <h2>새 낱말 제안하기</h2>
-          <p class="muted">목록에 없는 단어를 떠올리셨군요! 알려 주시면 다음 버전에 반영할 수 있어요.</p>
+          <p class="muted">${localSuggestions ? '이 단어는 이 기기의 내 기록에만 저장돼요.' : '목록에 없는 단어를 선생님께 제안해 보세요.'}</p>
           <label class="k" for="sug-word">영어 단어</label>
-          <input id="sug-word" type="text" maxlength="40" placeholder="예: dolphin, library">
+          <input id="sug-word" type="text" maxlength="40" placeholder="예: seahorse">
           <label class="k" for="sug-ko">한국어 뜻</label>
-          <input id="sug-ko" type="text" maxlength="60" placeholder="예: 돌고래, 도서관">
+          <input id="sug-ko" type="text" maxlength="60" placeholder="예: 해마">
           <label class="k" for="sug-cat">분야</label>
           <select id="sug-cat">
             <option value="animal">동물</option>
@@ -530,7 +537,7 @@ export function mountMindReader(container, {
           <label class="k" for="sug-note">특징 한 줄 (선택)</label>
           <input id="sug-note" type="text" maxlength="100" placeholder="예: 바다에 살고 아주 똑똑해요.">
           <div class="row-btns" style="margin-top:14px;">
-            <button type="button" class="btn navy" id="sug-send">제안 보내기</button>
+            <button type="button" class="btn navy" id="sug-send">${submitLabel}</button>
             <button type="button" class="btn" id="sug-back">목록에서 다시 찾기</button>
           </div>
         </div>
@@ -547,7 +554,7 @@ export function mountMindReader(container, {
           showToast('영어 단어와 한국어 뜻을 모두 적어 주세요.');
           return;
         }
-        if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = '보내는 중…'; }
+        if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = localSuggestions ? '저장 중…' : '보내는 중…'; }
         try {
           if (onSuggest) {
             await onSuggest({
@@ -556,11 +563,12 @@ export function mountMindReader(container, {
               data: { w, ko, cat, category: catNames[cat] || cat, note, qCount: session.history.length },
             });
           }
-          clearResumeState(appKey + '_mr');
-          showToast('새 낱말 제안을 남겼어요. 고마워요!');
+          if (!shot && !classroom) clearResumeState(appKey + '_mr');
+          if (disposed) return;
+          showToast(localSuggestions ? '이 기기에 단어를 저장했어요.' : '선생님께 단어를 제안했어요.');
           onNavigate?.('#/');
         } catch (err) {
-          if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = '제안 보내기'; }
+          if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = submitLabel; }
           showToast(err?.message || '제안을 보내지 못했어요.');
         }
       });
@@ -621,6 +629,7 @@ export function mountMindReader(container, {
   }
 
   function render() {
+    if (disposed) return;
     if (session.status === 'won' && session.finalWord) {
       renderSummary(session.finalWord, true);
       return;
@@ -638,7 +647,7 @@ export function mountMindReader(container, {
     const top = getTopCandidates(session, 1);
     const confPct = top.length ? Math.min(99, Math.max(4, Math.round(top[0].prob * 100))) : 5;
     const plausibleCount = getPlausibleCandidateCount(session);
-    const qNum = session.history.length + 1;
+    const qNum = session.history.length + (session.status === 'guessing' ? 0 : 1);
     const guessesLeft = MAX_GUESSES - session.guesses.length;
     const catMeta = CATEGORY_GROUPS.find(c => c.id === session.categoryGroup);
 
@@ -656,8 +665,8 @@ export function mountMindReader(container, {
         <div class="guess-card pop-in">
           <div class="pill gold" style="margin-bottom:8px;">루미의 추측 (${session.guesses.length + 1} / ${MAX_GUESSES})</div>
           <h2 class="guess-q">${esc(guessQ)}</h2>
-          <div class="guess-ko">${esc(gw.ko)}</div>
-          <p class="guess-en">${esc(formatDefinition(gw.en))}</p>
+          ${clue !== 'en' ? `<div class="guess-ko">${esc(gw.ko)}</div>` : ''}
+          ${clue !== 'ko' ? `<p class="guess-en">${esc(formatDefinition(gw.en))}</p>` : ''}
           <div class="row-btns c" style="margin-bottom:14px;">
             <button type="button" class="btn soft sm" id="mr-speak-guess" aria-label="추측 문장 발음 듣기">
               ${iconSvg('speaker')} 발음 듣기
@@ -764,6 +773,7 @@ export function mountMindReader(container, {
     const toggleQ = () => { showKo = !showKo; render(); };
     container.querySelector('#mr-q-toggle')?.addEventListener('click', toggleQ);
     container.querySelector('#mr-q-toggle')?.addEventListener('keydown', e => {
+      if (e.target !== e.currentTarget) return;
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleQ(); }
     });
 
@@ -773,7 +783,7 @@ export function mountMindReader(container, {
     container.querySelector('#mr-undo')?.addEventListener('click', handleUndo);
     container.querySelector('#mr-quit')?.addEventListener('click', () => {
       stopSpeak();
-      clearResumeState(appKey + '_mr');
+      if (!shot && !classroom) clearResumeState(appKey + '_mr');
       onNavigate?.('#/');
     });
     container.querySelector('#mr-speak-guess')?.addEventListener('click', () => {
@@ -786,6 +796,7 @@ export function mountMindReader(container, {
   render();
 
   return () => {
+    disposed = true;
     window.removeEventListener('keydown', onKeyDown);
     stopSpeak();
   };
@@ -806,6 +817,7 @@ export function mountReverse(container, {
   clue = 'en',
   seed = Date.now(),
   daily = false,
+  dailyDone = false,
   customWords = null,
   classroom = false,
   targetWordId = null,
@@ -814,8 +826,8 @@ export function mountReverse(container, {
   onNavigate = null,
   showToast = () => {},
 } = {}) {
-  const startTime = Date.now();
-  const actualSeed = daily ? todayKstSeed(`reverse:${categoryGroup}`) : seed;
+  let startTime = Date.now();
+  let actualSeed = daily ? todayKstSeed(`reverse:${categoryGroup}`) : seed;
   let session = createReverseSession(knowledge, {
     categoryGroup,
     difficulty,
@@ -830,21 +842,26 @@ export function mountReverse(container, {
   let showRedundant = false;
   let showKoCards = clue !== 'en';
   let saveState = { saved: false, saving: false, error: null, payload: null };
-  let sessionId = (typeof crypto !== 'undefined' && crypto.randomUUID)
-    ? crypto.randomUUID()
-    : `rv-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
+  let sessionId = newRoundId();
+  let disposed = false;
 
-  // Restore in-progress reverse game on page reload (for standard & daily rounds)
-  if (!customWords && !classroom && !targetWordId) {
-    const saved = loadResumeState(appKey + '_rv');
+  let replay = Boolean(daily && dailyDone); // 답을 아는 단어(다시 도전, 오늘 이미 한 비밀 단어)는 연습: 점수를 주지 않아요
+  const scoreOf = () => { const r = calculateReverseScore(session); return replay ? { ...r, score: 0 } : r; };
+  const resumeKey = appKey + (customWords ? '_custom' : daily ? '_daily' : '_rv');
+  const setId = customWords ? hashSeed(customWords.map(w => w.id).join('|')) : null;
+  if (!classroom && !targetWordId) {
+    const saved = loadResumeState(resumeKey);
     const sameDaily = Boolean(saved?.daily) === Boolean(daily);
     const sameDailySeed = !daily || saved?.seed === actualSeed;
-    if (saved && saved.categoryGroup === categoryGroup && sameDaily && sameDailySeed && saved.targetId && Array.isArray(saved.askedIds) && saved.askedIds.length > 0) {
+    if (saved && (!customWords || saved.setId === setId) && saved.categoryGroup === categoryGroup && sameDaily && sameDailySeed && saved.targetId && Array.isArray(saved.askedIds)) {
+      actualSeed = saved.seed;
+      replay ||= Boolean(saved.replay);
       session = createReverseSession(knowledge, {
         categoryGroup,
         difficulty: saved.difficulty || difficulty,
         seed: saved.seed,
         targetWordId: saved.targetId,
+        customWords,
       });
       for (const qid of saved.askedIds) {
         const entry = askReverseQuestion(session, qid);
@@ -857,17 +874,19 @@ export function mountReverse(container, {
   }
 
   function persistReverse() {
-    if (customWords || classroom) return;
+    if (classroom) return;
     if (session.status === 'won' || session.status === 'gave_up') {
-      clearResumeState(appKey + '_rv');
+      clearResumeState(resumeKey);
       return;
     }
     if (session.asked.length > 0 || session.wrongGuesses.length > 0) {
-      saveResumeState(appKey + '_rv', {
+      saveResumeState(resumeKey, {
+        setId,
         categoryGroup: session.categoryGroup,
         difficulty: session.difficulty,
         daily: Boolean(daily),
-        seed: session.seed,
+        replay,
+        seed: actualSeed,
         targetId: session.target?.id,
         askedIds: session.asked.map(x => x.q.id),
         wrongGuesses: session.wrongGuesses.slice(),
@@ -882,13 +901,12 @@ export function mountReverse(container, {
   }
 
   async function finalizeSave(okFlag) {
-    clearResumeState(appKey + '_rv');
     if (!onSaveSession) return;
-    const score = okFlag ? Math.max(40, 300 - session.asked.length * 18 - session.wrongGuesses.length * 40 + (session.difficulty === 'hard' ? 120 : 0)) : 20;
+    const { score, stars } = scoreOf();
     const sec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
     const payload = {
       id: sessionId,
-      mode: daily ? 'daily-reverse' : (classroom ? 'classroom-reverse' : 'reverse'),
+      mode: replay ? 'retry' : daily ? 'daily-reverse' : (classroom ? 'classroom-reverse' : 'reverse'),
       bookId: session.usingCustom ? 'custom' : 'knowledge',
       lessons: [],
       clue,
@@ -902,6 +920,8 @@ export function mountReverse(container, {
       extra: {
         category: session.categoryGroup,
         difficulty: session.difficulty,
+        ...(session.usingCustom && String(session.target.id).startsWith('u:') ? { customWord: { ko: session.target.ko, en: session.target.en } } : {}),
+        stars,
         questionsUsed: session.asked.length,
         wrongGuesses: session.wrongGuesses.length,
         daily,
@@ -971,7 +991,7 @@ export function mountReverse(container, {
       render();
     } else if (ch === 'ENTER') {
       handleGuess(typed);
-    } else if (typed.length < 28) {
+    } else if (typed.length < 32) {
       typed += ch;
       render();
     }
@@ -982,8 +1002,7 @@ export function mountReverse(container, {
     const w = enrichWord(session.target);
     const won = session.status === 'won';
     const qUsed = session.asked.length;
-    const stars = won ? (qUsed <= 6 && session.wrongGuesses.length === 0 ? 3 : qUsed <= 11 ? 2 : 1) : 0;
-    const score = won ? Math.max(40, 300 - qUsed * 18 - session.wrongGuesses.length * 40 + (session.difficulty === 'hard' ? 120 : 0)) : 20;
+    const { score, stars } = scoreOf();
     const sentences = w.a
       ? buildSummaryParagraph(session.asked.map(x => ({ qId: x.q.id, answer: x.answerVal })), w, knowledge)
       : [w.en ? formatDefinition(w.en) : `The word is ${w.w}.`, ...session.asked.map(x => x.factSentence)].filter(Boolean).slice(0, 6);
@@ -992,7 +1011,7 @@ export function mountReverse(container, {
       <div class="pop-in">
         ${saveState.error ? `
           <div class="save-err-bar" role="alert">
-            <span><strong>저장하지 못했어요.</strong> (${esc(saveState.error)})</span>
+            <span><strong>저장하지 못했어요.</strong>${saveState.error === '저장하지 못했어요.' ? '' : ' ' + esc(saveState.error)}</span>
             <button type="button" class="btn red sm" id="rv-retry-save" ${saveState.saving ? 'disabled' : ''}>${saveState.saving ? '저장 중…' : '다시 저장'}</button>
           </div>` : ''}
         <div class="summary-hero">
@@ -1000,9 +1019,9 @@ export function mountReverse(container, {
           <div>
             <div class="row-btns" style="margin-bottom:6px;">
               ${daily ? '<span class="pill gold">오늘의 비밀 단어</span>' : ''}
-              <span class="pill">질문 ${qUsed}번 사용</span>
+              <span class="pill">질문 ${qUsed}개</span>
               ${won ? renderStars(stars) : '<span class="pill bad">포기</span>'}
-              <span class="pill ok">${score}점</span>
+              <span class="pill ok">${replay ? '연습' : score + '점'}</span>
             </div>
             <h2>${won ? '정답을 맞혔어요!' : `정답은 "${esc(w.w)}"였어요!`}</h2>
             <p>${won ? `${qUsed}개의 영어 질문만으로 루미의 비밀 단어를 맞혔어요!` : '단어 정리 카드를 보고 다음 판에 다시 도전해 보세요.'}</p>
@@ -1068,7 +1087,10 @@ export function mountReverse(container, {
     container.querySelectorAll('.sent-btn').forEach(b => b.addEventListener('click', () => speak(sentences[Number(b.dataset.si)])));
     container.querySelector('#rv-next')?.addEventListener('click', () => {
       stopSpeak();
-      clearResumeState(appKey + '_rv');
+      if (classroom) {
+        onNavigate?.('#/classroom?cat=' + encodeURIComponent(categoryGroup) + '&r=' + Date.now());
+        return;
+      }
       const nextUrl = session.usingCustom
         ? `#/reverse?custom=1&diff=${session.difficulty}&r=${Date.now()}`
         : `#/reverse?cat=${encodeURIComponent(categoryGroup)}&diff=${session.difficulty}&r=${Date.now()}`;
@@ -1076,6 +1098,13 @@ export function mountReverse(container, {
     });
     container.querySelector('#rv-retry-same')?.addEventListener('click', () => {
       stopSpeak();
+      if (saveState.saving) { showToast('기록을 저장하고 있어요. 잠시만 기다려 주세요.'); return; }
+      sessionId = newRoundId();
+      replay = true;
+      startTime = Date.now();
+      saveState = { saved: false, saving: false, error: null, payload: null };
+      filterChoice = '';
+      activeGroup = 'all';
       session = createReverseSession(knowledge, { categoryGroup, difficulty: session.difficulty, seed: actualSeed, customWords, targetWordId: w.id });
       typed = '';
       lastReply = null;
@@ -1089,6 +1118,7 @@ export function mountReverse(container, {
   }
 
   function render() {
+    if (disposed) return;
     if (session.status === 'won' || session.status === 'gave_up') {
       renderFinished();
       return;
@@ -1108,6 +1138,9 @@ export function mountReverse(container, {
     });
     if (activeGroup !== 'all' && !groupCounts.has(activeGroup)) {
       activeGroup = 'all';
+    }
+    if (clue === 'ko' && session.usingCustom) {
+      useful.sort((a, b) => Number(b.id === 'x_ko') - Number(a.id === 'x_ko'));
     }
     const visibleUseful = activeGroup === 'all'
       ? useful
@@ -1131,8 +1164,8 @@ export function mountReverse(container, {
                 : '비밀 단어를 하나 숨겼어요! 영어 질문 카드를 눌러 물어보세요.'}
             </div>
             <div class="row-btns between small" style="color:var(--stage-muted);">
-              <span>남은 가능 후보: <strong>${remainingCount}개</strong></span>
-              <span>오답 시도: ${session.wrongGuesses.length}회</span>
+              <span>남은 후보 <strong>${remainingCount}개</strong></span>
+              <span>틀린 횟수 ${session.wrongGuesses.length}회</span>
             </div>
           </div>
           ${asked.length ? `
@@ -1166,7 +1199,7 @@ export function mountReverse(container, {
               </div>` : ''}
             <div class="q-cards-grid">
               ${visibleUseful.map(q => `
-                <button type="button" class="q-card-btn ${q.id === 'x_en' ? 'highlight-card' : ''}" data-ask="${esc(q.id)}">
+                <button type="button" class="q-card-btn ${(q.id === 'x_en' && clue !== 'ko' || q.id === 'x_ko' && clue !== 'en') ? 'highlight-card' : ''}" data-ask="${esc(q.id)}">
                   <b>${esc(q.en)}</b>
                   ${showKoCards ? `<span>${esc(q.ko)}</span>` : ''}
                 </button>`).join('') || '<p class="muted small">중요한 질문을 모두 물어봤어요! 이제 정답을 맞혀 보세요.</p>'}
@@ -1178,7 +1211,7 @@ export function mountReverse(container, {
                 </button>
                 ${showRedundant ? `
                   <div class="clue-trail" style="margin-top:6px;">
-                    ${redundant.slice(0, 20).map(r => `<span class="clue-chip">${esc(r.q.en)} (${esc(r.reason)})</span>`).join('')}
+                    ${redundant.map(r => `<span class="clue-chip">${esc(r.q.en)} (${esc(r.reason)})</span>`).join('')}
                   </div>` : ''}
               </div>` : ''}
           </div>
@@ -1201,7 +1234,7 @@ export function mountReverse(container, {
                 <button type="button" class="btn sm" id="rv-clear">지우기</button>
               </div>
               <div class="kb-wrap" role="group" aria-label="영어 자판">
-                ${KB_ROWS.map(row => `
+                ${(session.pool.some(w => /\d/.test(w.w)) ? ['1234567890'.split(''), ...KB_ROWS] : KB_ROWS).map(row => `
                   <div class="kb-row">
                     ${row.map(ch => `<button type="button" class="kb-key" data-k="${ch}">${ch.toUpperCase()}</button>`).join('')}
                   </div>`).join('')}
@@ -1225,7 +1258,7 @@ export function mountReverse(container, {
         ? choices.filter(w => w.w.toLowerCase().includes(q) || w.ko.includes(filterChoice.trim()))
         : choices;
       grid.innerHTML = filtered.length
-        ? filtered.slice(0, 60).map(w => `
+        ? filtered.map(w => `
             <button type="button" class="choice-btn" data-guess="${esc(w.id)}">
               ${esc(w.w)}${clue !== 'en' && w.ko ? ` <span class="muted small">${esc(w.ko)}</span>` : ''}
             </button>`).join('')
@@ -1272,9 +1305,9 @@ export function mountReverse(container, {
         playTap();
         const k = btn.dataset.k;
         if (k === 'BACK') typed = typed.slice(0, -1);
-        else if (k === 'SPACE') { if (typed.length < 28) typed += ' '; }
+        else if (k === 'SPACE') { if (typed.length < 32) typed += ' '; }
         else if (k === 'ENTER') { handleGuess(typed); return; }
-        else if (typed.length < 28) typed += k;
+        else if (typed.length < 32) typed += k;
         render();
       });
     });
@@ -1283,6 +1316,7 @@ export function mountReverse(container, {
   render();
 
   return () => {
+    disposed = true;
     window.removeEventListener('keydown', onKeyDown);
     stopSpeak();
   };
@@ -1318,6 +1352,13 @@ export function mountClassroom(container, opts) {
           ${cats.map(c => `<button type="button" class="chip ${cat === c.id ? 'on' : ''}" data-cat="${c.id}">${esc(c.ko)}</button>`).join('')}
         </div>
 
+        ${subMode === 'mindreader' ? `
+          <label class="k" for="cls-word">발표자의 비밀 단어</label>
+          <select id="cls-word">
+            <option value="">마음속으로 정할게요</option>
+            ${knowledge.words.filter(w => (cats.find(c => c.id === cat) || cats[0]).cats.includes(w.cat))
+              .map(w => `<option value="${esc(w.id)}">${esc(w.w)} (${esc(w.ko)})</option>`).join('')}
+          </select>` : ''}
         <div class="row-btns" style="margin-top:16px;">
           <button type="button" class="btn navy big" id="cls-start">교실 게임 시작하기</button>
           <button type="button" class="btn" id="cls-home">처음으로</button>
@@ -1330,9 +1371,7 @@ export function mountClassroom(container, opts) {
     container.querySelector('#cls-home')?.addEventListener('click', () => onNavigate?.('#/'));
     container.querySelector('#cls-start')?.addEventListener('click', () => {
       if (cleanup) cleanup();
-      const catDef = CATEGORY_GROUPS.find(c => c.id === cat) || CATEGORY_GROUPS[0];
-      const pool = knowledge.words.filter(w => catDef.cats.includes(w.cat));
-      const picked = pool[Math.floor(Math.random() * pool.length)];
+      const picked = knowledge.words.find(w => w.id === container.querySelector('#cls-word')?.value);
       if (subMode === 'mindreader') {
         cleanup = mountMindReader(container, { ...opts, categoryGroup: cat, clue, classroom: true, secretWord: picked, seed: Date.now(), showToast });
       } else {

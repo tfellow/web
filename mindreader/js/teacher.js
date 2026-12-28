@@ -7,6 +7,9 @@ import { esc } from '../core/game.js';
 import { todayKstString } from '../core/engine.js';
 import { iconSvg } from '../core/character.js';
 
+/** 저장된 시각을 한국 시각으로 (YYYY-MM-DDTHH:MM…) */
+const kstAt = at => { const t = Date.parse(at); return Number.isFinite(t) ? new Date(t + 32400000).toISOString() : ''; };
+
 function daysAgoIso(days) {
   const d = new Date(Date.now() - days * 86400000);
   const kst = new Date(d.getTime() + 9 * 3600000);
@@ -29,6 +32,7 @@ export async function mountTeacher(container, { me, showToast, onSettingsChanged
     return () => {};
   }
 
+  let disposed = false;
   const state = {
     from: daysAgoIso(14),
     to: todayKstString(),
@@ -161,6 +165,7 @@ export async function mountTeacher(container, { me, showToast, onSettingsChanged
   }
 
   function render() {
+    if (disposed) return;
     if (state.loading) {
       container.innerHTML = `
         <div class="card">
@@ -322,7 +327,7 @@ export async function mountTeacher(container, { me, showToast, onSettingsChanged
                   <div class="row-btns between" style="padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);">
                     <div>
                       <strong>${esc(s.text || '')}</strong>
-                      <div class="small muted">제안자: ${esc(s.nick || '학생')} · ${esc((s.at || '').slice(0, 10))}${s.data?.category || s.data?.cat ? ` · 분야: ${esc(s.data.category || s.data.cat)}` : ''}</div>
+                      <div class="small muted">제안자: ${esc(s.nick || '학생')} · ${esc(kstAt(s.at).slice(0, 10))}${s.data?.category || s.data?.cat ? ` · 분야: ${esc(s.data.category || s.data.cat)}` : ''}</div>
                       ${s.data?.note ? `<div class="small" style="margin-top:2px;">메모: ${esc(s.data.note)}</div>` : ''}
                     </div>
                     <button type="button" class="btn sm red" data-del-sug="${esc(s.id)}">삭제</button>
@@ -463,5 +468,5 @@ export async function mountTeacher(container, { me, showToast, onSettingsChanged
   }
 
   loadAll();
-  return () => {};
+  return () => { disposed = true; };
 }

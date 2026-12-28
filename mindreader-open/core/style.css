@@ -1167,6 +1167,11 @@ label.k { display: block; font-size: 13px; font-weight: 700; color: var(--navy);
   .kb-key { min-width: 24px; font-size: 13px; padding: 0 2px; }
 }
 
+/* Long pasted clues and unbroken answers must fit narrow screens. */
+.rev-layout, .typed-display, .vocab-en-box, .card, .summary-hero { overflow-wrap: anywhere; }
+.rev-layout > *, .typed-display > span, .clue-log li > span { min-width: 0; }
+.typed-display .btn, .clue-log .btn { flex-shrink: 0; }
+
 /* ---------- Print Stylesheet (A4: Page 1 Questions, Page 2 Answers) ---------- */
 .print-only { display: none; }
 

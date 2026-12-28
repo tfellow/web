@@ -3,7 +3,7 @@ export const $=s=>document.querySelector(s), main=$('main'), esc=s=>String(s??''
 export const options=a=>a.map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join('')
 export const day=()=>new Date(Date.now()+32400000).toISOString().slice(0,10)
 const shot=['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).get('shot')
-let loading=false,api,g,key,timer,ctx,sound=true,focusIndex=0
+let resetBoard,loading=false,api,g,key,timer,ctx,sound=true,focusIndex=0
 const btn=(id,t)=>`<button class="btn" id="${id}">${t}</button>`
 export const fox=()=>`<svg class="orbit" viewBox="0 0 420 350" aria-hidden="true">
 <defs><path id="spark" d="M0-12Q2-2 10 0Q2 2 0 12Q-2 2-10 0Q-2-2 0-12" fill="var(--marker)"/></defs>
@@ -37,13 +37,27 @@ export function boot(a){
   home();start(shot)
  }else route()
 }
+function resumeGame(){
+ try{
+ const game=JSON.parse(localStorage.getItem(key))
+ if(!game)return null
+ const {n,words,board,focus=0}=game
+ if(!Number.isInteger(n)||n<8||n>18||!Array.isArray(board)||board.length!==n*n||
+    !board.every(c=>typeof c==='string'&&/^[a-z]$/.test(c))||
+    !Array.isArray(words)||!words.length||!Number.isInteger(focus)||!words[focus]||
+    !Number.isFinite(game.started)||api.hidden?.(game.bookId)||
+    !words.every(w=>Array.isArray(w.path)&&w.path.length>=3&&w.path.map(i=>board[i]).join('')===w.w&&Number.isInteger(w.hint)&&w.hint>=0&&w.hint<=3))return null
+ return game
+ }catch{return null}
+}
 function route(){
+ resetBoard?.();resetBoard=null;loading=false
  clearInterval(timer);scrollTo(0,0)
  const r=location.hash.slice(2)
  $('#print').innerHTML=''
  if(r==='play'&&localStorage.getItem(key)){
-  try{g=JSON.parse(localStorage.getItem(key))}catch{g=null}
-  if(!g?.words?.length||!g.board||api.hidden?.(g.bookId)){
+  g=resumeGame()
+  if(!g){
    localStorage.removeItem(key);return home()
   }
   focusIndex=g.focus??Math.max(0,g.words.findIndex(w=>!w.done));play()
@@ -59,16 +73,15 @@ function route(){
  if(r==='paper'&&!api.empty)$('#worksheet').onclick()
  }
 }
+const foundCount=words=>words.filter(w=>w.done&&w.hint!==3).length
 export function home(custom=false){
- let resume
- try{resume=JSON.parse(localStorage.getItem(key))}catch{}
- if(resume&&(!resume.words?.length||!resume.board||api.hidden?.(resume.bookId)))resume=null
+ const resume=resumeGame()
  if(!resume)localStorage.removeItem(key)
  main.innerHTML=`${custom?'':api.assignment}
  ${custom?'<a href="#/">‹ 홈으로</a>':`<section class="cover launch"><div>
  <small>✦　낱말 찾기</small><h1>MY Word Search</h1>
  <p>영어 단서를 읽고 떠오른 단어를<br>별자리처럼 쭉 이어 보세요.</p>
- ${resume?`<a class="btn lift" href="#/play">이어서 풀기 · ${resume.words.filter(w=>w.done).length}/${resume.words.length} →</a>`:''}
+ ${resume?`<a class="btn lift" href="#/play">이어서 풀기 · ${foundCount(resume.words)}/${resume.words.length} →</a>`:''}
  ${api.empty?'':`<button class="btn ${resume?'':'lift'}" id="quick">${resume?'새 판 시작':'바로 시작'} →</button>
  <div class="intro">8 × 8 · 영영풀이 · 최대 6개</div>`}
  </div>${fox()}</section>`}
@@ -107,20 +120,20 @@ export function home(custom=false){
 export const config=()=>({level:+$('#level').value,mode:$('#mode').value,clue:$('input:checked[name=clue]').value})
 export async function start(action='',preset){
  if(loading)return
- loading=true
  const note=$('#note')
+ loading=note
  note.textContent='글자판을 만들고 있어요…'
  try{
  const quick=['daily','quick'].includes(action)
  const c=quick?{mode:action==='daily'?'daily':'play',level:1,clue:'en'}:config()
  const src=await (preset?preset():quick?api.quick():api.pool())
- if(!note.isConnected)return
+ if(!note.isConnected||loading!==note)return
  if(action!=='print'&&!['play','result'].includes(action)&&localStorage.getItem(key)&&!confirm('진행 중인 판을 지우고 새로 시작할까요?')){note.textContent='';return}
  const seed=action==='play'||action==='result'?77:src.fixedSeed??(c.mode==='daily'?day():src.seed??Date.now())
  const game={...make(src.words,c.level,seed),...c,title:src.title||"낱말 찾기",bookId:src.bookId,lessons:src.lessons||[],started:Date.now()}
  if(action==='print'){note.textContent='문제와 정답을 한 장씩 인쇄해요.';return paper(game)}
  begin(game,['play','result'].includes(action)?action:'')
- }catch(e){note.textContent=e.message;note.scrollIntoView?.({block:'nearest'})}finally{loading=false}
+ }catch(e){note.textContent=e.message;note.scrollIntoView?.({block:'nearest'})}finally{if(loading===note)loading=false}
 }
 function begin(game,demo){
  g=game;focusIndex=0
@@ -154,22 +167,32 @@ function play(){
  $('#sound').onclick=e=>{sound=!sound;localStorage.setItem(key+':sound',sound?'on':'off');e.target.textContent=sound?'소리 켬':'소리 끔'}
  const grid=$('.grid'),svg=$('.grid svg'),words=g.words
  let a=null,pointer=null,second=false
+ const list=$('#list')
+ function revealActive(){
+ const active=$('#list .active')
+ if(active.offsetTop<list.scrollTop||active.offsetTop+active.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=active.offsetTop
+ }
+ function restore(){
+ a=pointer=null
+ const w=words[focusIndex]
+ draw(!w.done&&w.hint?line(g.n,w.path[0],w.path[w.hint-1],4):'')
+ }
+ function resize(){restore();revealActive()}
+ window.addEventListener?.('resize',resize)
+ resetBoard=()=>window.removeEventListener?.('resize',resize)
  function draw(temp=''){
  svg.innerHTML=strokes(g)+temp
  }
  function update(i){
- a=pointer=null
  focusIndex=(i+words.length)%words.length
  const w=words[focusIndex]
- $('#progress').textContent=words.filter(x=>x.done&&x.hint!==3).length+' / '+words.length
+ $('#progress').textContent=foundCount(words)+' / '+words.length
  $('#target').textContent=(focusIndex+1)+'번 '+(w.done?w.hint===3?'답 공개':'찾았어요':'찾는 중')
  $('#prev').setAttribute('aria-label','이전 힌트')
  $('#next').setAttribute('aria-label','다음 힌트')
  $('#help').textContent=w.done?'발음 듣기':['첫 글자 −25점','방향 −25점','답 보기 −50점'][w.hint]
  $('#list').innerHTML=words.map((x,j)=>`<button class="${j===focusIndex?'active':''} ${x.done?'found':''}" data-pair="${Math.floor(j/2)===Math.floor(focusIndex/2)}" aria-pressed="${j===focusIndex}" data-i="${j}">${x.done?x.hint===3?'답 공개 ':'✓ ':j+1+'. '}${clue(x,g.clue,x.done)}</button>`).join('')
- const list=$('#list'),active=$('#list .active')
- if(active.offsetTop<list.scrollTop||active.offsetTop+active.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=active.offsetTop
- draw(!w.done&&w.hint?line(g.n,w.path[0],w.path[w.hint-1],4):'');persist()
+ revealActive();restore();persist()
  }
  $('#list').onclick=e=>{const b=e.target.closest('button');if(b)update(+b.dataset.i)}
  $('#prev').onclick=()=>update(focusIndex-1);$('#next').onclick=()=>update(focusIndex+1)
@@ -199,13 +222,19 @@ function play(){
  if(i<0){g.finalWord=hit?w.w:'';return finish()}
  update(i)
  }
- $('#help').onclick=()=>{
+ let lastHelp=-Infinity
+ $('#help').onclick=e=>{
+ if(g.session)return
+ if(e?.detail>0){
+ const now=performance.now()
+ if(e.detail>1||now-lastHelp<350)return
+ lastHelp=now
+ }
  if(expired())return finish()
- const w=words[focusIndex],p=w.path
+ const w=words[focusIndex]
  if(w.done)return speak(w.w)
  if(++w.hint===3){w.done=true;return found(w)}
  update(focusIndex)
- draw(line(g.n,p[0],p[w.hint-1],4))
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)svg.lastElementChild.animate([{opacity:.1},{opacity:1}],{duration:240,iterations:2})
  $('#feedback').textContent=w.hint===1?'첫 글자를 표시했어요.':'첫 두 글자를 따라가세요.'
  }
@@ -214,19 +243,22 @@ function play(){
  return k(e.clientX-r.left)+k(e.clientY-r.top)*g.n
  }
  grid.onpointerdown=e=>{
- if(pointer!==null)return
+ if(pointer!==null||e.button>0||e.isPrimary===false||g.session)return
  if(sound&&window.AudioContext){try{ctx??=new AudioContext();ctx.resume()}catch{ctx=null}}
- grid.setPointerCapture(pointer=e.pointerId)
+ grid.setPointerCapture(e.pointerId);pointer=e.pointerId
  second=a!==null;a??=cell(e);draw(line(g.n,a,snap(g.n,a,cell(e)),4))
  }
  grid.onpointermove=e=>{if(pointer===e.pointerId)draw(line(g.n,a,snap(g.n,a,cell(e)),4))}
- grid.onpointercancel=()=>{pointer=a=null;draw()}
+ grid.onpointercancel=grid.onlostpointercapture=e=>{if(e.pointerId===pointer)restore()}
  grid.onpointerup=e=>{
  if(pointer!==e.pointerId)return
  if(expired())return finish()
  pointer=null
  const b=snap(g.n,a,cell(e))
- if(a===b&&!second)return
+ if(a===b){
+ if(second)restore()
+ return
+ }
  const w=mark(g,a,b);a=null
  if(w)found(w)
  else{g.streak=0;update(focusIndex);$('#feedback').textContent='아직 찾지 않은 단어의 양 끝을 짚어 보세요.'}
@@ -245,6 +277,7 @@ function speak(w){
  const u=new SpeechSynthesisUtterance(w);u.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(u)
 }
 function finish(revisit=false){
+ resetBoard?.();resetBoard=null
  clearInterval(timer)
  const {mode,bookId,lessons,clue,level}=g
  if(!revisit){
@@ -298,6 +331,7 @@ function finish(revisit=false){
  if($('#again'))$('#again').onclick=()=>retry(s,g.words)
  if(!g.demo){
  if(!revisit)save(s,$('#save'))
+ else if(saving.has(key+':pending:'+s.id))save(s,$('#save'))
  else if(localStorage.getItem(key+':pending:'+s.id))offerSave(s,$('#save'))
  }
 }
@@ -305,11 +339,17 @@ function offerSave(s,el){
  el.innerHTML='저장하지 못했어요. '+btn('resave','다시 저장')
  el.querySelector('button').onclick=()=>save(s,el)
 }
+const saving=new Map()
 async function save(s,el){
  const k=key+':pending:'+s.id
  el.textContent='저장하고 있어요…'
- try{localStorage.setItem(k,JSON.stringify(s));await api.save(s);localStorage.removeItem(k);el.textContent='저장했어요.'}
- catch{offerSave(s,el)}
+ if(!saving.has(k)){
+ try{localStorage.setItem(k,JSON.stringify(s))}catch{}
+ const request=api.save(s).then(()=>localStorage.removeItem(k))
+ saving.set(k,request)
+ }
+ try{await saving.get(k);el.textContent='저장했어요.'}
+ catch{offerSave(s,el)}finally{saving.delete(k)}
 }
 function retry(s,pool){
  if(localStorage.getItem(key)&&!confirm('진행 중인 판을 대신해 복습을 시작할까요?'))return
@@ -321,9 +361,12 @@ async function historyPage(){
  let failed=false
  const list=await api.history().catch(()=>{failed=true;return []})
  box.innerHTML=list.map((s,i)=>`<article>${new Date(Date.parse(s.at)+32400000).toISOString().slice(0,10)} · ${s.level}단계　${s.ok}/${s.total}개　<strong>${s.score}점</strong> ${s.ok<s.total?btn('r'+i,'오답 다시 하기'):''}</article>`).join('')||(failed?'기록을 불러오지 못했어요. 다시 시도해 주세요.':'아직 기록이 없어요.')
- list.forEach((s,i)=>{const b=box.querySelector('#r'+i);if(b)b.onclick=async()=>{try{const pool=await api.review(s);if(box.isConnected)retry(s,pool)}catch(e){alert(e.message)}}})
+ list.forEach((s,i)=>{const b=box.querySelector('#r'+i);if(b)b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{const pool=await api.review(s);if(box.isConnected)retry(s,pool)}catch(e){alert(e.message)}finally{b.disabled=false}}})
  for(const k of Object.keys(localStorage).filter(k=>k.startsWith(key+':pending:'))){
- const el=document.createElement('div');box.prepend(el);const s=JSON.parse(localStorage.getItem(k));el.innerHTML=s.score+'점 · '+btn('retrySave'+s.id,'다시 저장');el.querySelector('button').onclick=()=>save(s,el)
+ let s
+ try{s=JSON.parse(localStorage.getItem(k))}catch{continue}
+ if(!s?.id||!Array.isArray(s.items))continue
+ const el=document.createElement('div');box.prepend(el);if(saving.has(k)){save(s,el);continue}el.innerHTML=esc(s.score)+'점 · '+btn('retrySave'+esc(s.id),'다시 저장');el.querySelector('button').onclick=()=>save(s,el)
  }
 }
 function paper(game){

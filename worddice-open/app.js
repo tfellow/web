@@ -22,6 +22,9 @@ import {
   showToast,
 } from './core/ui-common.js';
 
+/** 저장된 시각을 한국 시각으로 (YYYY-MM-DDTHH:MM…) */
+const kstAt = at => { const t = Date.parse(at); return Number.isFinite(t) ? new Date(t + 32400000).toISOString() : ''; };
+
 const ACTIVE_KEY = 'worddice_open_active_v1';
 const PREF_KEY = 'worddice_open_prefs_v1';
 const LOG_KEY = 'worddice_open_logs_v1';
@@ -978,7 +981,7 @@ function renderRecords() {
               <tbody>
                 ${logs.slice(0, 50).map(l => `
                   <tr>
-                    <td>${esc((l.at || '').slice(0, 10))}</td>
+                    <td>${esc(kstAt(l.at).slice(0, 10))}</td>
                     <td>${esc(l.title)}</td>
                     <td>${esc(MODE_INFO[l.mode]?.name || l.mode)}</td>
                     <td>${l.size}×${l.size}</td>

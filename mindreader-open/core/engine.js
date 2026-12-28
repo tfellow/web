@@ -168,7 +168,10 @@ export function formatFactSentence(question, answerVal, wordObj) {
 
   const pronoun = wordObj?.pronoun || 'it';
 
-  if (pronoun === 'they') {
+  if (pronoun === 'person' && question.id.startsWith('u')) {
+    if (question.id === 'u05') return isYes ? 'This is a job.' : 'This is not a job.';
+    s = s.replace(/^It /, 'This person ').replace(/\bfind it\b/g, 'find this person');
+  } else if (pronoun === 'they') {
     s = pluralizeFactSentence(s);
   } else if (pronoun === 'he' || pronoun === 'she') {
     const subj = pronoun === 'he' ? 'He' : 'She';
@@ -200,7 +203,7 @@ export function buildSummaryParagraph(qaLog, wordObj, knowledge) {
     food: `${wordObj.pronoun === 'they' ? 'They are' : 'It is'} a food or drink.`,
     object: `${wordObj.pronoun === 'they' ? 'They are objects' : 'It is an object'} that people use.`,
     place: 'It is a place people can visit.',
-    job: 'It is a job people do for work.',
+    job: 'This is a job.',
     character: `${wordObj.pronoun === 'she' ? 'She' : wordObj.pronoun === 'he' ? 'He' : 'It'} is a character from a famous story.`,
   };
   const opener = catOpening[wordObj?.cat];
@@ -211,7 +214,8 @@ export function buildSummaryParagraph(qaLog, wordObj, knowledge) {
     if (!q) continue;
     // Use ground-truth value when available so summary card teaches true English facts!
     const truth = wordObj?.a?.[q.id];
-    const effectiveVal = typeof truth === 'number' ? truth : entry.answer;
+    if (typeof truth !== 'number') continue;
+    const effectiveVal = truth;
     if (effectiveVal === 0.5) continue;
     const sent = formatFactSentence(q, effectiveVal >= 0.75 ? 1 : 0, wordObj);
     if (!sent || seen.has(sent)) continue;
@@ -520,10 +524,14 @@ export function undoAnswer(session) {
   if (!session.history.length) return false;
   const last = session.history.pop();
   session.logWeights = last.prevWeights;
+  session.stepIndex = session.history.length;
+  while (session.guesses.at(-1)?.atQ > session.history.length) {
+    session.eliminated.delete(session.guesses.pop().wordId);
+  }
   session.askedIds.delete(last.qId);
   session.status = 'playing';
   session.pendingGuess = null;
-  session.questionsSinceLastGuess = Math.max(0, session.questionsSinceLastGuess - 1);
+  session.questionsSinceLastGuess = session.history.length - (session.guesses.at(-1)?.atQ || 0);
   return true;
 }
 
@@ -624,10 +632,10 @@ function buildCustomQuestionCards(targetWord) {
   const hasA = clean.includes('a');
   const hasR = clean.includes('r');
   const hasS = clean.includes('s');
-  const pos = String(targetWord.pos || 'n').toLowerCase();
-  const isNoun = pos.startsWith('n');
-  const isVerb = pos.startsWith('v');
-  const isAdj = pos.startsWith('adj');
+  const pos = String(targetWord.pos || '').toLowerCase().split(/[^a-z]+/);
+  const isNoun = pos.includes('n');
+  const isVerb = pos.includes('v');
+  const isAdj = pos.includes('adj');
 
   const cards = [];
   if (targetWord.en) {
@@ -651,7 +659,7 @@ function buildCustomQuestionCards(targetWord) {
     { id: 'x_pos_v', group: '품사', en: 'Is it a verb (an action word)?', ko: '동사(움직임이나 행동)인가요?', val: isVerb ? 1 : 0, yes: 'It is a verb.', no: 'It is not a verb.' },
     { id: 'x_pos_adj', group: '품사', en: 'Is it an adjective (a describing word)?', ko: '형용사(상태나 성질)인가요?', val: isAdj ? 1 : 0, yes: 'It is an adjective.', no: 'It is not an adjective.' }
   );
-  return cards;
+  return targetWord.pos ? cards : cards.filter(q => !q.id.startsWith('x_pos_'));
 }
 
 export function createReverseSession(knowledge, { categoryGroup = 'all', difficulty = 'easy', seed = 1, customWords = null, targetWordId = null } = {}) {
@@ -663,7 +671,7 @@ export function createReverseSession(knowledge, { categoryGroup = 'all', difficu
     const kbByWord = new Map(knowledge.words.map(w => [w.w.toLowerCase(), w]));
     pool = customWords.map((cw, idx) => {
       const match = kbByWord.get(String(cw.w || '').trim().toLowerCase());
-      if (match) {
+      if (match && (cw.id === match.id || cw.ko === match.ko)) {
         return { ...match, id: cw.id || match.id, ko: cw.ko || match.ko, en: cw.en || match.en, ex: cw.ex || match.ex, exKo: cw.exKo || match.exKo };
       }
       return {
@@ -671,7 +679,7 @@ export function createReverseSession(knowledge, { categoryGroup = 'all', difficu
         w: String(cw.w || '').trim(),
         ko: String(cw.ko || '').trim(),
         en: String(cw.en || '').trim(),
-        pos: cw.pos || 'n',
+        pos: cw.pos || '',
         ex: cw.ex || '',
         exKo: cw.exKo || '',
         cat: 'custom',
@@ -730,7 +738,11 @@ export function evaluateReverseAnswer(target, q) {
     };
   }
   const raw = target.a[q.id];
-  const v = raw === undefined ? 0 : raw;
+  if (raw === undefined) {
+    return { val: 0, value: 0, labelEn: 'Not applicable', labelKo: '다른 분야예요',
+      factSentence: 'This question is for a different category.' };
+  }
+  const v = raw;
   let labelEn = 'No';
   let labelKo = '아니에요';
   if (v >= 0.9) { labelEn = 'Yes'; labelKo = '맞아요'; }
@@ -754,6 +766,7 @@ export function getConsistentCandidates(session) {
       for (const item of session.asked) {
         const id = item.q.id;
         const expected = item.answerVal;
+        if (id.startsWith('x_pos_') && w.pos && Number(w.pos.toLowerCase().split(/[^a-z]+/).includes(id.slice(6))) !== expected) return false;
         if (id === 'x_len5' && (clean.length >= 5 ? 1 : 0) !== expected) return false;
         if (id === 'x_len7' && (clean.length >= 7 ? 1 : 0) !== expected) return false;
         if (id === 'x_am' && ((clean[0] >= 'a' && clean[0] <= 'm') ? 1 : 0) !== expected) return false;
@@ -773,12 +786,8 @@ export function getConsistentCandidates(session) {
     if (session.wrongGuesses.includes(w.id)) return false;
     for (const item of session.asked) {
       const qId = item.q.id;
-      const ans = item.answerVal;
       const wv = w.a?.[qId];
-      // Treat missing (out-of-category) as 0 when checking strict consistency
-      const val = wv === undefined ? 0 : wv;
-      if (ans >= 0.75 && val < 0.5) return false;
-      if (ans <= 0.25 && val > 0.5) return false;
+      if (wv !== session.target.a[qId]) return false;
     }
     return true;
   });
@@ -989,7 +998,7 @@ export function parseCustomWords(rawText) {
     const ko = sanitizePlain(parts[1] || '', 60);
     const en = sanitizePlain(parts[2] || '', 160);
 
-    if (!rawWord || /[<>]/.test(rawWord) || !w || !/^[a-zA-Z][a-zA-Z0-9 '\-]{1,31}$/.test(w)) {
+    if (!rawWord || rawWord.length > 32 || /[<>]/.test(rawWord) || !w || !/^[a-zA-Z][a-zA-Z0-9 '\-]{1,31}$/.test(w)) {
       errors.push({ line: lineNum, raw: trimmed.slice(0, 60), reason: '영어 단어가 올바르지 않아요 (영문자 2~32자).' });
       return;
     }
@@ -1002,6 +1011,10 @@ export function parseCustomWords(rawText) {
       errors.push({ line: lineNum, raw: trimmed.slice(0, 60), reason: '이미 위에 같은 단어가 있어요.' });
       return;
     }
+    if (valid.some(prev => filterSafeWordSet([prev, { w, ko, en }]).length < 2)) {
+      errors.push({ line: lineNum, raw: trimmed.slice(0, 60), reason: '앞선 단어와 뜻이나 풀이가 같거나 한 단어가 다른 단어에 들어 있어요.' });
+      return;
+    }
     if (valid.length >= CUSTOM_MAX_WORDS) {
       errors.push({ line: lineNum, raw: trimmed.slice(0, 60), reason: `최대 ${CUSTOM_MAX_WORDS}개까지만 넣을 수 있어요.` });
       return;
@@ -1012,7 +1025,7 @@ export function parseCustomWords(rawText) {
       w,
       ko,
       en,
-      pos: 'n',
+      pos: '',
     });
   });
 

@@ -6,6 +6,7 @@
 import {
   CATEGORY_GROUPS, filterSafeWordSet, formatDefinition, parseCustomWords,
   encodeCustomWords, decodeCustomWords,
+  todayKstString,
 } from '@core/engine.js';
 import { renderCharacterSvg, iconSvg } from '@core/character.js';
 import { isMuted, setMuted, stopSpeak } from '@core/audio.js';
@@ -13,6 +14,9 @@ import {
   esc, isLocalhost, mountMindReader, mountReverse, mountClassroom,
   prepareAndPrintWorksheet,
 } from '@core/game.js';
+
+/** 저장된 시각을 한국 시각으로 (YYYY-MM-DDTHH:MM…) */
+const kstAt = at => { const t = Date.parse(at); return Number.isFinite(t) ? new Date(t + 32400000).toISOString() : ''; };
 
 const SESSIONS_KEY = 'mindreader_open_sessions';
 const SUGGESTIONS_KEY = 'mindreader_open_suggestions';
@@ -29,7 +33,7 @@ const appState = {
   topics: [],
   cefrs: [],
   selectedCat: 'all',
-  selectedClue: localStorage.getItem(CLUE_KEY) || 'en',
+  selectedClue: (() => { try { return localStorage.getItem(CLUE_KEY) || 'en'; } catch { return 'en'; } })(),
   selectedTopic: 'all',
   selectedCefr: 'all',
   customTitle: '내 영어 단어 세트',
@@ -69,13 +73,14 @@ function readSessions() {
 async function saveLocalSession(payload) {
   const all = readSessions().filter(x => x.id !== payload.id);
   all.unshift({ ...payload, at: new Date().toISOString() });
-  try { localStorage.setItem(SESSIONS_KEY, JSON.stringify(all.slice(0, 300))); } catch {}
+  try { localStorage.setItem(SESSIONS_KEY, JSON.stringify(all.slice(0, 300))); } catch { throw new Error('기기의 저장 공간과 브라우저 저장 권한을 확인해 주세요.'); }
 }
 function readMissedWords() {
   const m = {};
   for (const s of readSessions().slice().reverse()) {
     for (const it of s.items || []) {
       const r = m[it.id] || (m[it.id] = { id: it.id, w: it.w, seen: 0, ok: 0, miss: 0, last: '' });
+      if (s.extra?.customWord) Object.assign(r, s.extra.customWord);
       r.seen += 1;
       if (it.ok) r.ok += 1; else r.miss += 1;
       r.last = it.ok ? 'ok' : 'miss';
@@ -93,14 +98,17 @@ async function saveLocalSuggestion(item) {
     at: new Date().toISOString(),
     ...item,
   });
-  try { localStorage.setItem(SUGGESTIONS_KEY, JSON.stringify(all.slice(0, 100))); } catch {}
+  try { localStorage.setItem(SUGGESTIONS_KEY, JSON.stringify(all.slice(0, 100))); } catch { throw new Error('기기의 저장 공간과 브라우저 저장 권한을 확인해 주세요.'); }
 }
 function deleteLocalSuggestion(id) {
   const next = readSuggestions().filter(x => x.id !== id);
-  try { localStorage.setItem(SUGGESTIONS_KEY, JSON.stringify(next)); } catch {}
+  localStorage.setItem(SUGGESTIONS_KEY, JSON.stringify(next));
 }
 
 function navigate(hash) {
+  if (hash.startsWith('#/reverse?custom=1') && appState.activeCustomSet) {
+    try { sessionStorage.setItem('mindreader_open_set', JSON.stringify({ hash, set: appState.activeCustomSet })); } catch {}
+  }
   if (location.hash === hash) renderRoute();
   else location.hash = hash;
 }
@@ -188,8 +196,8 @@ function renderHome() {
             <label class="k" style="margin-top:0;">2. 질문 · 힌트 표시</label>
             <div class="chip-row">
               <button type="button" class="chip ${appState.selectedClue === 'en' ? 'on' : ''}" data-clue="en">영영풀이 · 영어 먼저</button>
-              <button type="button" class="chip ${appState.selectedClue === 'ko' ? 'on' : ''}" data-clue="ko">한국어 뜻 함께</button>
-              <button type="button" class="chip ${appState.selectedClue === 'both' ? 'on' : ''}" data-clue="both">영영풀이 + 한국어 모두</button>
+              <button type="button" class="chip ${appState.selectedClue === 'ko' ? 'on' : ''}" data-clue="ko">한국어 뜻</button>
+              <button type="button" class="chip ${appState.selectedClue === 'both' ? 'on' : ''}" data-clue="both">영영풀이 + 한국어 뜻</button>
             </div>
           </div>
         </div>
@@ -199,7 +207,7 @@ function renderHome() {
         <article class="mode-card">
           <div class="mode-badge">${iconSvg('spark', 14)} 기본 모드</div>
           <h3>내 마음을 읽어 봐</h3>
-          <p>내가 생각한 단어를 루미가 영어 질문 20개 안에 맞혀요. 영어 질문을 읽고 5가지 버튼으로 답해요.</p>
+          <p>루미가 영어로 최대 25번 질문하고 단어를 맞혀요. 영어 질문을 읽고 5가지 버튼으로 답해요.</p>
           <button type="button" class="btn navy" id="m-mindreader">시작하기</button>
         </article>
 
@@ -294,7 +302,7 @@ function renderHome() {
   $main.querySelector('#open-play-words')?.addEventListener('click', () => {
     if (!openPool.length) return;
     const label = `${appState.selectedTopic === 'all' ? '전체 주제' : appState.selectedTopic} · ${appState.selectedCefr === 'all' ? '전체 단계' : appState.selectedCefr}`;
-    appState.activeCustomSet = { title: label, words: openPool.slice(0, 60) };
+    appState.activeCustomSet = { title: label, words: openPool };
     navigate(`#/reverse?custom=1&diff=easy&r=${Date.now()}`);
   });
   $main.querySelector('#open-print-words')?.addEventListener('click', () => {
@@ -305,9 +313,8 @@ function renderHome() {
 }
 
 function launchMissedWords(missedList) {
-  const kbMap = new Map(appState.knowledge.words.map(w => [w.id, w]));
-  const openMap = new Map(appState.openWords.map(w => [w.id, w]));
-  const words = missedList.map(m => kbMap.get(m.id) || openMap.get(m.id) || { id: m.id, w: m.w, ko: '', en: `Think of the English word "${m.w}".` });
+  const catalog = new Map([...appState.knowledge.words, ...appState.openWords].map(w => [w.id, w]));
+  const words = missedList.map(m => catalog.get(m.id) || m);
   appState.activeCustomSet = { title: '틀린 단어 복습', words };
   navigate(`#/reverse?custom=1&diff=easy&r=${Date.now()}`);
 }
@@ -379,7 +386,7 @@ function renderCustomBuilder() {
         <div class="card" style="border-color:var(--warn);background:var(--warn-soft);">
           <h3 style="color:var(--warn);">확인이 필요한 줄 (${latestParsed.errors.length}건)</h3>
           <ul class="small" style="margin:6px 0 0;padding-left:20px;line-height:1.7;">
-            ${latestParsed.errors.slice(0, 15).map(e => `<li><strong>${e.line}번째 줄:</strong> ${esc(e.reason)}</li>`).join('')}
+            ${latestParsed.errors.map(e => `<li><strong>${e.line}번째 줄:</strong> ${esc(e.reason)}</li>`).join('')}
           </ul>
         </div>` : '';
     }
@@ -603,7 +610,7 @@ function renderRecords() {
                 <div class="row-btns between" style="padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);">
                   <div>
                     <strong>${esc(s.text || '')}</strong>
-                    <div class="small muted">${esc((s.at || '').slice(0, 10))}${s.data?.category || s.data?.cat ? ` · 분야: ${esc(s.data.category || s.data.cat)}` : ''}</div>
+                    <div class="small muted">${esc(kstAt(s.at).slice(0, 10))}${s.data?.category || s.data?.cat ? ` · 분야: ${esc(s.data.category || s.data.cat)}` : ''}</div>
                     ${s.data?.note ? `<div class="small" style="margin-top:2px;">메모: ${esc(s.data.note)}</div>` : ''}
                   </div>
                   <button type="button" class="btn sm red" data-del-osug="${esc(s.id)}">지우기</button>
@@ -624,7 +631,7 @@ function renderRecords() {
               <tbody>
                 ${sessions.slice(0, 20).map(s => `
                   <tr>
-                    <td class="small muted">${esc((s.at || '').slice(0, 16).replace('T', ' '))}</td>
+                    <td class="small muted">${esc(kstAt(s.at).slice(0, 16).replace('T', ' '))}</td>
                     <td><span class="pill">${esc(modeLabel(s.mode))}</span></td>
                     <td><strong>${esc((s.items || []).map(i => i.w).join(', ') || '-')}</strong></td>
                     <td>${s.score || 0}점</td>
@@ -640,13 +647,13 @@ function renderRecords() {
   $main.querySelector('#orec-retry-missed')?.addEventListener('click', () => launchMissedWords(missed));
   $main.querySelectorAll('[data-del-osug]').forEach(btn => {
     btn.addEventListener('click', () => {
-      deleteLocalSuggestion(btn.dataset.delOsug);
+      try { deleteLocalSuggestion(btn.dataset.delOsug); } catch { return showToast('메모를 지우지 못했어요.'); }
       showToast('메모를 지웠어요.');
       renderRecords();
     });
   });
   $main.querySelector('#orec-clear')?.addEventListener('click', () => {
-    try { localStorage.removeItem(SESSIONS_KEY); } catch {}
+    try { localStorage.removeItem(SESSIONS_KEY); } catch { return showToast('기록을 지우지 못했어요.'); }
     showToast('이 기기의 기록을 비웠어요.');
     renderRecords();
   });
@@ -657,6 +664,7 @@ function modeLabel(mode) {
     mindreader: '내 마음을 읽어 봐',
     reverse: '내가 맞힐래',
     'daily-reverse': '오늘의 비밀 단어',
+    retry: '다시 도전 (연습)',
     classroom: '교실 (마음 읽기)',
     'classroom-mr': '교실 (마음 읽기)',
     'classroom-reverse': '교실 (내가 맞힐래)',
@@ -690,6 +698,7 @@ function renderRoute() {
       shot,
       onSaveSession: saveLocalSession,
       onSuggest: saveLocalSuggestion,
+      localSuggestions: true,
       onNavigate: navigate,
       showToast,
     });
@@ -700,8 +709,19 @@ function renderRoute() {
     const cat = params.get('cat') || appState.selectedCat || 'all';
     const diff = params.get('diff') === 'hard' ? 'hard' : 'easy';
     const daily = params.get('daily') === '1';
-    const useCustom = params.get('custom') === '1' && appState.activeCustomSet?.words?.length;
-    const customSet = useCustom ? appState.activeCustomSet : null;
+    let customSet = null;
+    if (params.get('custom') === '1') {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('mindreader_open_set'));
+        if (saved?.hash === location.hash) appState.activeCustomSet = saved.set;
+      } catch {}
+      customSet = appState.activeCustomSet;
+      if (!customSet?.words?.length) {
+        showToast('단어 세트를 다시 선택해 주세요.');
+        navigate('#/');
+        return;
+      }
+    }
 
     appState.cleanup = mountReverse($main, {
       appKey: 'mindreader_open',
@@ -710,6 +730,7 @@ function renderRoute() {
       difficulty: diff,
       clue: appState.selectedClue,
       daily,
+      dailyDone: daily && readSessions().some(s => s.mode === 'daily-reverse' && todayKstString(new Date(s.at)) === todayKstString()),
       customWords: customSet ? customSet.words : null,
       onSaveSession: saveLocalSession,
       onNavigate: navigate,
@@ -732,6 +753,7 @@ function renderRoute() {
       clue: appState.selectedClue,
       onSaveSession: saveLocalSession,
       onSuggest: saveLocalSuggestion,
+      localSuggestions: true,
       onNavigate: navigate,
       showToast,
     });
