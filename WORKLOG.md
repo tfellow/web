@@ -7,7 +7,6 @@
 작업을 시작할 때 한 줄 적고, 끝나면 지워요. 다른 AI가 같은 폴더를 작업 중이면 끝날 때까지 기다리거나 선생님께 물어봐요.
 형식: `- 폴더 · AI · 시작 시각 · 하는 일`
 
-- wordchain (새 앱 75번) · Claude · 2026-12-29 · 공개 작업 중 (앱 파일 → SQL → 낱말 → 등록)
 - 2026-12-14 · Claude · teacher (hub.js v39) · (선생님 요청) 지급 대기함: 같은 학생의 두 번째 줄부터도 이름·학번을 흐리게 표시. MY Class를 못 찾은 줄에 까닭 표시(반 없음 / 이름·번호 다름 / 자료 못 불러옴), "MY Class 반을 이렇게 읽었어요" 목록 추가 · (이 커밋)
 - 2026-12-14 · Claude · grammartest, teacher(hub.js v38), me · (선생님 요청) θ 대신 **문법 지수**(500+100θ, 10 단위, 100G~900G)와 **CEFR 참고 수준**(층·하중상 → Pre-A1~B2, engine.js gIndex·cefrOf, hub.js gtScore 같은 계산)을 학생 결과·나의 결과·교사 표·상세·CSV(θ도 남김)·Teacher Hub·MY English Journey에 표시, 설명서 고침, engine v2·app v3·css v2 · cf39fd9
 - 2026-12-14 · Claude · grammartest · (선생님 요청) 교사 표의 θ 칸 이름을 "실력 점수"로, 표 아래·설명서에 뜻과 층 기준 설명, CSV 머리글 "실력 점수(θ)", app.js v2 · 3fbc35c
@@ -21,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-29 · Claude(+Codex 화면·그림·우리말 뜻) · **75번 MY Word Chain (새 앱 wordchain v1, 영어 끝말잇기)**: 실시간 개인전·단체전, 가장 빠른·가장 긴 낱말, 이벤트 역, 볼트와 연습, 낱말 수첩, 지난 게임. supabase_wc.sql 실행함(표 wc_*, 실시간 채널 wc:), 낱말 53,639개 넣음(wc_words, 원본과 같음 확인). 등록: myeverse(학생·교사 카드, assets/wordchain.jpg), assets/my-apps.js(불러오는 모든 페이지 v38), qr(apps.js v7), teacher(hub.js v66 `wchain`, record-data.js), me(me.js v13), privacy, TEAM.md. 세계관이 있는 게임이라 공용 테마 7종은 넣지 않음. MY Planet 별은 연결하지 않음(선생님이 정하실 일). **남은 확인: 실제 학생 로그인, 태블릿, 전자칠판, 소리, 인쇄** · 이 커밋
 - 2026-12-28 · Claude · **planet (app.js v21, sky.js v4, guide.html)** · (선생님 요청) 별자리 하나와 찍는 사진에서 별자리를 작게(사진 너비의 74% → 42%), 캐릭터를 조금 크게 · 이 커밋
 - 2026-12-28 · Claude · **planet (app.js v20, sky.js v3, style.css v11, auth.js v4, supabase_stars.sql, guide.html)** · (선생님 요청) 내 행성의 하늘에 띄울 별자리를 직접 고르기(6개까지, 전에는 최근 2개만), 사진 배경 "🌌 내 별자리 모두". SQL 실행함: `pl_lit.up` 칸, `pl_sky_ids`·`pl_sky(text[])` 함수, `pl_home`에 `show` · 이 커밋
 - 2026-12-28 · Claude(+Codex 그림) · **planet (app.js v19, sky.js v2, style.css v10, bg/ground.webp, guide.html)** · (선생님 요청) 완성한 별자리와 사진 찍기(별자리마다 배경 하나, 별자리 창의 📸 단추, 별은 안 들어요). 연두색 공 대신 "밤의 정원" 행성 그림: 지평선이 어느 화면에서나 아래에서 35% 안팎이라 태블릿 가로 화면에서 별자리를 가리지 않아요. SQL 변경 없음 · 이 커밋

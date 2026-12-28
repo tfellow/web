@@ -61,6 +61,7 @@ const APPS = [
   ["puzzle", 72, "MY Puzzle Lab", "두뇌 퍼즐 연구소", "🔬", "puzzle/", "puzzle-lab.jpg"],
   ["quiz", 73, "Quiz Queens", "룰렛 상식 퀴즈", "👑", "quiz/", "quiz-queens.jpg"],
   ["qbattle", 74, "MY Quiz Battle", "실시간 퀴즈 대결", "⚔️", "quizbattle/", "quiz-battle.jpg"],
+  ["wchain", 75, "MY Word Chain", "영어 끝말잇기", "🚂", "wordchain/", "wordchain.jpg"],
   ["kahoot", 74, "옛 MY Kahoot", "지난 기록", "⚡", "", "kahoot.jpg", "old"],
   ["c123", 0, "MY Class", "으쓱", "⭐", "", "", "class"],
 ].map(([id, no, name, ko, icon, url, art, kind]) => ({ id, no, name, ko, icon, url: url && "../" + url, art: art && "../myeverse/assets/" + art, kind: kind || "", land: Math.floor(no / 10) }));
@@ -127,6 +128,7 @@ const REC = {
   board: b => [`붙인 카드 ${b.n}장`, `친구들에게 보이는 카드 ${b.shown}장`],
   daily: d => [`${d.days}일 공부`, `모두 마친 날 ${d.full}일 · 모은 별 ${d.stars}개`],
   retry: r => [`졸업한 문제 ${r.done}개`, `다시 푼 문제 ${num(r.n)}개 · 맞힘 ${r.acc}%`],
+  wchain: w => [`이은 낱말 ${num(w.words)}개`, `대결 ${w.live}판 · 연습 ${w.n - w.live}판`, w.best ? `최고 ${w.best}등` : ""],
   today: t => [`퀴즈 ${t.n}일${t.avg != null ? " · " + t.avg + "%" : ""}`, t.q ? `${t.q}문제 풀이` : ""],
   warcade: game, myarcade: game, wordrush: game, wquest: game, sgym: game, wordsearch: game, crossword: game, hangman: game, worddice: game, mindreader: game, qbattle: battle, kahoot: battle,
 };

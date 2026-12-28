@@ -72,6 +72,7 @@ const APPS = [
   { id: "planet", name: "나의 행성", icon: "🪐", src: "sb", url: "../planet/" },
   { id: "kahoot", name: "옛 Kahoot", icon: "⚡", src: "fk", url: "../kahoot/" },
   { id: "qbattle", name: "퀴즈 배틀", icon: "⚔️", src: "sb", url: "../quizbattle/" },
+  { id: "wchain", name: "끝말잇기", icon: "🚂", src: "sb", url: "../wordchain/" },
   { id: "c123", name: "MY Class", icon: "⭐", src: "fk", url: "../class123/", cumulative: true },
 ];
 const APP = Object.fromEntries(APPS.map(a => [a.id, a]));
@@ -274,7 +275,7 @@ function showGsi() {
 async function sbLoad() {
   const S = state.src.sb, c = sbClient();
   S.st = "load"; S.err = ""; S.warn = []; renderConn();
-  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "listen", "story", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "board", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "wordsearch", "crossword", "hangman", "worddice", "mindreader", "qbattle", "sgym", "daily", "retry", "today", "mtf", "puzzle"]);
+  clearApps(["passport", "knowledge", "metro", "grammar", "vocab", "cloze", "writing", "quiz", "brainup", "speaking", "listen", "story", "level", "vtest", "gtest", "kvtest", "basic", "steps", "boost", "xray", "grammar2", "pattern", "cinquain", "board", "planet", "lessonlab", "escape", "cexam", "history", "hexam", "myarcade", "wordrush", "warcade", "wquest", "wordsearch", "crossword", "hangman", "worddice", "mindreader", "wchain", "qbattle", "sgym", "daily", "retry", "today", "mtf", "puzzle"]);
   const warn = (what, e) => { console.warn(what, e); S.warn.push(`${what}: ${e?.message || e}`); };
 
   try { // 명단 (독서 여권의 roster 표 = 실제 학생 명단)
@@ -587,6 +588,15 @@ async function sbLoad() {
     best.forEach(r => addEvent({ e: r.email, a: "qbattle", t: toMs(r.created_at), k: "hw", title: (hws[r.hw_id] || "퀴즈") + " (과제)",
       s: num(r.correct), n: num(r.total) || null, p: num(r.total) ? pct(r.correct, r.total) : null, tries: r.tries }));
   } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/qb_/.test(e.message || "")) warn("퀴즈 배틀", e); }
+
+  try { // MY Word Chain (영어 끝말잇기) — 대결 1판 = 학생마다 이벤트 1개, 볼트와 연습 1판 = 이벤트 1개 (s = 이은 낱말 수)
+    const games = Object.fromEntries((await sbAll(() => c.from("wc_games").select("id,title,mode,started_at,status").in("status", ["end", "closed"]).order("id"))).filter(g => g.started_at).map(g => [g.id, g]));
+    const pl = (await sbAll(() => c.from("wc_players").select("game_id,email,score,wins,also,rank,kicked").order("game_id").order("user_id"))).filter(p => games[p.game_id] && !p.kicked);
+    const of = {}; pl.forEach(p => { of[p.game_id] = (of[p.game_id] || 0) + 1; });
+    pl.forEach(p => { const g = games[p.game_id]; addEvent({ e: p.email, a: "wchain", t: toMs(g.started_at), k: "live", title: "끝말잇기 · " + (g.title || "대결") + (g.mode === "team" ? " (단체전)" : ""), s: num(p.wins) + num(p.also), n: null, p: null, xp: num(p.score), rank: num(p.rank) || null, of: of[p.game_id] }); });
+    const LV = ["", "쉬움", "보통", "어려움"];
+    (await sbAll(() => c.from("wc_solo").select("id,email,level,score,count,created_at").order("id"))).forEach(r => addEvent({ e: r.email, a: "wchain", t: toMs(r.created_at), k: "solo", title: "끝말잇기 · 볼트와 연습 " + (LV[r.level] || ""), s: num(r.count), n: null, p: null, xp: num(r.score) }));
+  } catch (e) { if (!GAME_SKIP.test((e.message || "") + (e.code || "")) && !/wc_/.test(e.message || "")) warn("끝말잇기", e); }
 
   try { // MY Sentence Gym — 게임 1판 = 이벤트 1개 (s = 처음에 맞힌 문장 수)
     const GAME = { assemble: "문장 조립", blanks: "빈칸 4단계", choice: "어법 고르기", spot: "틀린 곳 찾기", form: "형태 바꾸기", dictation: "받아쓰기", next: "대화 이어가기", order: "순서 맞추기", match: "스피드 매칭" };
@@ -1054,6 +1064,11 @@ function cell(id, email, x) {
       const sub = id === "history" ? `퍼즐 ${sum("puzzles")} · 카드 ${sum("mastered")}` : `${sum("n")}문제${sum("xp") ? " · " + sum("xp") + " XP" : ""}`;
       return { main: plays, on, html: `<span class="m">${head}${a != null ? " · " + Math.round(a) + "%" : ""}</span><span class="sub">${sub}</span>`, csv: `${head} / ${a != null ? Math.round(a) + "%" : ""} / ${sub}` };
     }
+    case "wchain": {
+      if (!s) return x?.lastApp[id] ? { ...none, html: `<span class="sub">${fmtWhen(x.lastApp[id])}</span>`, main: 0 } : none;
+      const w = s.items.reduce((t, e) => t + num(e.s), 0), lv = s.items.filter(e => e.k === "live").length, sub = `대결 ${lv} · 연습 ${s.n - lv}`;
+      return { main: s.n, on, html: `<span class="m">🚂${s.n}판 · 낱말 ${w}개</span><span class="sub">${sub}</span>`, csv: `${s.n}판 / 낱말 ${w}개 / ${sub}` };
+    }
     case "puzzle": { // 푼 문제·정답률은 고른 기간, 별·맞힌 퍼즐은 누적
       const g = state.snap.puzzle.get(email), u = s ? s.items : [];
       if (!u.length && !g) return none;
@@ -1390,6 +1405,7 @@ function studentSummary(p, Mall, Mweek) {
   const es = state.snap.escape.get(p.email), esi = items("escape"); if (es) apps.escape = { done: es.done, stars: es.stars, tries: esi.length, acc: es.n ? pct(es.ok, es.n) : null, last: es.last };
   const sx = state.snap.xray.get(p.email), sxi = items("xray"); if (sx) apps.xray = { passed: sx.passed, place: sx.place, wrong: sx.wrong, tries: sxi.length, avg: sxi.length ? Math.round(avg(sxi.map(e => num(e.p)))) : null, last: sx.last };
   const qb = items("qbattle"); if (qb.length) { const k = kahootStats(qb); apps.qbattle = { live: k.live, hw: k.hw, acc: k.acc != null ? Math.round(k.acc) : null, top3: k.top3, top10: k.top10, best: k.best, last: last("qbattle") }; }
+  const wc = items("wchain"); if (wc.length) { const lv = wc.filter(e => e.k === "live"), rk = lv.map(e => e.rank).filter(Boolean); apps.wchain = { n: wc.length, live: lv.length, words: wc.reduce((t, e) => t + num(e.s), 0), xp: wc.reduce((t, e) => t + num(e.xp), 0), best: rk.length ? Math.min(...rk) : null, last: last("wchain") }; }
   const kh = items("kahoot"); if (kh.length) { const k = kahootStats(kh); apps.kahoot = { live: k.live, hw: k.hw, acc: k.acc != null ? Math.round(k.acc) : null, top3: k.top3, top10: k.top10, best: k.best, last: last("kahoot") }; }
   const c = state.snap.c123.get(p.email); if (c) apps.c123 = { e: c.e, m: c.m };
   const week = {}; APPS.forEach(a => { if (isActive(w, a.id)) week[a.id] = a.id === "grammar" ? (w.apps.grammar.attempts || w.apps.grammar.n) : a.id === "brainup" ? buStats(w.apps.brainup.items).n : a.id === "sentence2" ? w.apps.sentence2.items.reduce((t, e) => t + num(e.n), 0) : (w.apps[a.id].n || 1); });
@@ -1583,7 +1599,7 @@ async function openRecord(v, M) {
   if (!me.ui) v.innerHTML = `<div class="wait"><span></span>쓴 글과 작품을 모으고 있어요.</div>`;
   try {
     if (!$("#recCss")) { const l = document.createElement("link"); l.id = "recCss"; l.rel = "stylesheet"; l.href = "record.css?v=1"; await new Promise(r => { l.onload = l.onerror = r; document.head.append(l); }); }
-    const [ui, data] = await Promise.all([import("./record.js?v=2"), import("./record-data.js?v=3")]);
+    const [ui, data] = await Promise.all([import("./record.js?v=2"), import("./record-data.js?v=4")]);
     const x = await data.loadExtras({ c: sbClient(), all: sbAll, toMs });
     if (stale()) return;
     x.by = new Map(); x.works.forEach(w => (x.by.get(w.e) || x.by.set(w.e, []).get(w.e)).push(w)); me.x = x;
