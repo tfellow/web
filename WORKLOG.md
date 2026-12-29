@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-30 · Claude · `wordsplash/` · (선생님 요청) 크로스워드에서 바탕과 칸이 잘 구별되지 않던 것 고침: 판 뒤에 진한 파랑 받침, 고른 낱말은 노란색(`--pick`), 지금 쓰는 칸은 흰색과 굵은 잉크 테두리, 풀이 목록도 같은 노란색. 학생·전자칠판·결과·미리보기에 모두 적용 (splash.css v2, student.css v2, 설명서) · 이 커밋
 - 2026-12-30 · Claude · `planet/`(supabase_stars.sql, guide.html), `wordsplash/`(guide.html) · (선생님 결정) MY Word Splash 게임에서 1~10등은 MY Planet 별 1개 (하루 1개, 1점 이상, 단체전도 개인 순위). 별 앱 id `splash`, 열쇠 `WS:방:판`. 실제 Supabase에 적용함(pl_star_events와 pl_star_apps 한 줄만), 이미 받은 별은 그대로 · 이 커밋
 - 2026-12-29 · Claude(+Codex 그림) · **76번 MY Word Splash (새 앱 wordsplash v1, 함께 하는 워드서치·크로스워드)** · (선생님 요청) 전자칠판의 큰 낱말판을 우리 반이 함께 채움: 워드서치(가로·세로·대각선·거꾸로, 14×10~30×20칸)와 크로스워드, 개인전·단체전, 판 나누기(반 전체·팀·각자), 덤 +2, 힌트 두 단계, 같은 낱말로 이어 하기, 총점 시상식, 지난 게임(CSV·인쇄). supabase_ws.sql 실행함(표 ws_*, 실시간 채널 ws:). 등록: myeverse(학생·교사 카드), my-apps v40, qr/apps.js, teacher(hub.js v68, record-data.js), me.js v16, privacy, TEAM. 25·26번(혼자 하는 낱말 찾기·크로스워드)은 그대로. MY Planet 별은 아직 연결 안 함 · 이 커밋
 - 2026-12-29 · Claude · `mindreader/`, `mindreader-open/` · (선생님 요청) 첫 화면에서 인쇄하는 학습지(교과서 단원, 주제·단계 단어장, 내 단어 넣기)도 단어가 12개보다 많으면 인쇄할 때마다 12개를 새로 뽑음(전에는 늘 앞의 12개). 12개까지는 순서 그대로. 설명서에 한 줄씩 추가 (core/game.js, open js/app.js v3, 원본 ★Antigravity★ 폴더도 같게) · 이 커밋
