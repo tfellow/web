@@ -1,7 +1,8 @@
-import {div,el,put,btn,main,art,bolt,tiles,posTag,body,scene,station,names,sky,colors,icons,teamName,time,eventText,rank,sc,place,confetti,audioBtn,subscribeClock,motion} from './ui.js?v=2'
-import {host} from './api.js?v=2'
+import {READY,div,el,put,btn,main,art,bolt,tiles,posTag,body,scene,station,names,sky,colors,icons,teamName,time,eventText,rank,sc,place,confetti,audioBtn,subscribeClock,motion} from './ui.js?v=3'
+import {host} from './api.js?v=3'
 import {faceEl} from './avatar.js'
-import {sound,music,speak} from './sound.js?v=2'
+import {sound,music,speak} from './sound.js?v=3'
+import {bigQR,aboard} from './bigqr.js?v=3'
 const peopleName=(p,labels)=>labels.map(k=>p?.[k]).filter(Boolean).join(' ')||p?.nick||'볼트'
 export const display=(p)=>peopleName(p,JSON.parse(localStorage.getItem('wc.labels')||'["nick"]'))
 function carriage(x,ps){
@@ -51,16 +52,19 @@ function ranking(box,s,ps){
  box.replaceChildren(...rows)
  if(motion())for(const e of rows)if(old.has(e.dataset.id))e.animate([{transform:'translateY('+(old.get(e.dataset.id)-e.getBoundingClientRect().top)+'px)'},{transform:'none'}],420)
 }
-export function board(id,dict){
+export function board(info,dict){
+ const id=info.gameId
  const stop=div('stop'),clock=div('clock'),count=div('score'),mode=div('mode'),center=div('center'),pod=div('rankings'),rail=div('rail'),bubbles=div('bubbles'),veil=div('veil','잠시 쉬어요'),overlay=div('arrival')
  const ring=div('ring'),hint=div('boardHint'),event=div('event')
- let s,ps,shown,prevRound,hold,lastBeep,stationTimer,lastRanking
+ let s,ps,shown,prevRound,big,old='',hold,lastBeep,stationTimer,lastRanking
  const pause=btn('Ⅱ 정지',()=>s.paused?host.unpause(id):host.pause(id))
  const skip=btn('새 낱말',()=>host.skip(id)),undo=btn('취소',()=>host.undo(id)),extend=btn('+1분',()=>host.extend(id,1))
  const end=btn('끝내기',()=>{if(confirm('지금 시상식으로 갈까요?'))host.end(id)})
  const fx=audioBtn(),full=btn('⛶ 전체 화면',()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())
+ // 늦게 온 학생도 볼 수 있게 PIN을 늘 보여요. 누르면 QR이 커져요 (게임은 계속돼요)
+ const pin=btn(el('span','','PIN '),()=>{big=bigQR(info,aboard(ps||[]).length)},'pinChip');pin.append(info.pin);pin.setAttribute('aria-label','탑승 PIN '+info.pin+', 누르면 QR코드가 커져요')
  const tools=div('tools row',pause,skip,undo,extend,end,fx,audioBtn('music'),audioBtn('voice'),full)
- const root=div('board',div('row boardHead',stop,count,mode,clock),div('field',event,center,hint,bubbles),div('leaders',div('leadTitle','★ 실시간 순위'),pod),rail,veil,overlay,tools)
+ const root=div('board',div('row boardHead',stop,count,mode,pin,clock),div('field',event,center,hint,bubbles),div('leaders',div('leadTitle','★ 실시간 순위'),pod),rail,veil,overlay,tools)
  main.replaceChildren(root)
  function hot(e){
   if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
@@ -83,6 +87,7 @@ export function board(id,dict){
     const special=x.kind==='start'?'🚂 출발! 첫 낱말이에요':x.kind==='undo'?'취소했어요. 다시 이어요!':s.cars%10===0?'우리 반 기차 '+s.cars+'칸!':!p?'볼트 차장이 이어요!':s.round===2?'첫 낱말 성공!':s.word.length>=8?'긴 낱말의 달인!':s.chain.at(-2)?.uid===p.uid?'연속 1등!':'가장 긴 낱말' 
     put(event,p&&special==='가장 긴 낱말'&&s.settings.pick==='fast'?'⚡ 가장 빨랐어요!':special)
     const badge=div('prize',p?'+'+x.pts+'점':'🚂',x.bonus?el('small','',x.box?' 🎁 +'+x.box:' ✨ +'+x.bonus):null)
+    line.classList.add('plain')
     center.replaceChildren(div('victor',p?body(p,132):bolt('happy'),div('champ',p?display(p):({start:'첫 낱말',undo:'다시 한 번!'}[x.kind]||'볼트 차장'),p?div('speed',(x.ms/1000).toFixed(1)+'초'):null),badge),line,meaning)
     center.className='center celebration'
     confetti(true);sound(x.box?'box':'win');speak(s.word)
@@ -99,12 +104,19 @@ export function board(id,dict){
    ring.style.setProperty('--pct',Math.max(0,(s.closeAt-now)/(s.closeAt-s.openAt)*100)+'%')
    if(s.hint&&!hint.childElementCount)hint.replaceChildren(bolt('think'),div('',s.hint.mask+'  '+s.hint.ko))
   }
+  if(win){
+   // 앞의 3초: 옛 글자로 +1점 기회. 마지막 2초: 새 글자 준비 (학생 화면과 같은 때)
+   const echo=now<s.openAt-READY&&x.kind==='win'&&s.settings.pick==='fast'&&old&&ps.length>1
+   center.querySelector('.tiles')?.classList.toggle('plain',!!echo)
+   put(hint,echo?old.toUpperCase()+'로 시작하는 다른 낱말도 아직 +1점!':'다음 글자는 '+s.letter.toUpperCase()+'!')
+  }
   put(mode,(s.settings.pick==='long'?'가장 긴 낱말':'가장 빠른 낱말')+'  ·  '+(win?'다음 판 '+Math.ceil((s.openAt-now)/1000):seconds)+'초')
  }
  const clear=subscribeClock(draw)
  return {update(state,players){
   if(state.paused&&!s?.paused)hold=state.pausedAt||Date.now()
-  s=state;ps=players
+  if(s&&state.round===s.round+1)old=s.letter;else if(!s||state.round!==s.round)old=''
+  s=state;ps=players;big?.set(aboard(ps).length)
   const i=station(s.cars)
   if(prevRound!==s.round){
    sky(i);put(stop,'✦ 0'+(i+1)+'  '+names[i]);put(count,'🚂 '+s.cars+'칸')
@@ -126,5 +138,5 @@ export function board(id,dict){
   const e=div('bubble',faceEl(ps.find(p=>p.uid===x.uid),32),x.word?x.word+' +1':x.len+'자 접수!')
   bubbles.append(e);while(bubbles.childElementCount>1&&(bubbles.childElementCount>3||bubbles.scrollWidth>bubbles.clientWidth+1))bubbles.firstChild.remove()
   if(!scene)setTimeout(()=>e.remove(),1900)
- },dispose(){clear();clearTimeout(stationTimer);window.removeEventListener('keydown',hot)}}
+ },dispose(){clear();clearTimeout(stationTimer);big?.close();window.removeEventListener('keydown',hot)}}
 }

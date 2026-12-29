@@ -1,11 +1,13 @@
 import {faceEl,bodyEl} from './avatar.js'
-import {linkIndex,EVENTS,POS} from './rules.js?v=2'
-import {sound,toggle,enabled} from './sound.js?v=2'
+import {linkIndex,EVENTS,POS} from './rules.js?v=3'
+import {sound,toggle,enabled} from './sound.js?v=3'
 export const main=document.querySelector('main'),query=new URLSearchParams(location.search),scene=query.get('scene')
 if(scene)document.body.classList.add('scene')
 export const names=['달빛 정거장','오로라 행성','사탕 성운','토성 고리 철길','은하 종착역']
 export const colors=['#ff5795','#49ccff','#ffb32f','#9ee653','#bb8aff','#38ead1'],icons=['♥','◆','☀','♣','★','▲']
 export const teamName=(s,i)=>icons[i]+' '+s.teams[i].name
+// 1등이 나온 뒤 마지막 2초는 새 낱말을 보고 준비하는 때예요 (그 앞은 옛 낱말로 +1점 기회)
+export const READY=2000
 export const station=(n,step=8)=>Math.floor(n/step)%5
 export const motion=()=>!scene&&!matchMedia('(prefers-reduced-motion: reduce)').matches
 export function el(tag,cls='',...children){

@@ -57,6 +57,14 @@ input,select{min-width:0;background:#181039}input[type=checkbox]{accent-color:#f
 .ribbon .posTag{margin-right:.5em}.posLine{color:var(--sun);font-weight:900}
 .kinds button[aria-pressed=true]{background:var(--sun);color:#311551}
 @media(max-width:780px){.play:has(.soloRobot) .ribbon{padding-left:13vw}}
+/* +1점 기회 때는 아직 다음 글자를 밝히지 않아요 */
+.tiles.plain .gold{color:#312364;background:linear-gradient(#fff 30%,#d7e7ff);box-shadow:inset 0 3px white,0 .075em #8595de,0 .13em #271057,0 .2em .32em #08043677}
+/* 자판이 잠긴 때(새 낱말 준비, 쉬는 판, 멈춤)는 흐리게 */
+.console{transition:opacity .15s}.play:not(.waiting) .console[inert]{opacity:.5}.console.busy .go{background:linear-gradient(#e9e4ff,#bdb2f2);box-shadow:0 5px #6d62a8}
+.winner b{font:700 1.15em var(--display);text-transform:uppercase;color:var(--ice)}
+/* 학생이 게임하는 동안은 뒤의 별을 멈춰서 기기를 가볍게 */
+.calm #sky:before,.calm #sky:after{animation:none}.calm #sky:after{display:none}
+.bigCount{font-size:clamp(24px,5.6vh,76px);color:var(--ice);margin:.1em 0 .5em}.bigCount strong{display:inline-block;font:700 1.7em/1 var(--display);color:var(--sun);margin-right:.12em}
 /* QR 크게 보기 */
 button.qr{padding:10px;background:#fff1;border:0;box-shadow:none;border-radius:16px;color:inherit;display:grid;justify-items:center;gap:6px}button.qr small{font-size:clamp(13px,1.6vh,20px)}
 dialog.qrPop{width:96vw;max-width:96vw;height:94dvh;max-height:94dvh;padding:2.5vh 2vw;cursor:zoom-out;overflow:hidden}

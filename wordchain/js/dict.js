@@ -1,5 +1,5 @@
 /* MY Word Chain · 낱말 사전 (Claude). data/dict.json 은 ★Claude★/MY Word Chain/work/build_dict.py 가 만들어요. 손으로 고치지 않아요. */
-import {POS, posLetter} from './rules.js?v=2'
+import {POS, posLetter} from './rules.js?v=3'
 const V = 2
 let loading
 export function loadDict() {

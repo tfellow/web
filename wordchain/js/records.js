@@ -1,9 +1,9 @@
-import {admin,records} from './api.js?v=2'
-import {posRule} from './rules.js?v=2'
-import {main,div,btn,el,pop,note,put,rank,sc,place} from './ui.js?v=2'
-import {brand} from './common.js?v=2'
-import {review} from './solo.js?v=2'
-import {display} from './board.js?v=2'
+import {admin,records} from './api.js?v=3'
+import {posRule} from './rules.js?v=3'
+import {main,div,btn,el,pop,note,put,rank,sc,place} from './ui.js?v=3'
+import {brand} from './common.js?v=3'
+import {review} from './solo.js?v=3'
+import {display} from './board.js?v=3'
 function table(head,rows){
  const t=el('table')
  for(const [i,row] of [head,...rows].entries())t.append(el('tr','',...row.map(v=>el(i?'td':'th','',v??'—'))))

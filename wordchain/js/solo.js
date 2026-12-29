@@ -1,10 +1,10 @@
-import {solo,records} from './api.js?v=2'
+import {solo,records} from './api.js?v=3'
 import {faceEl} from './avatar.js'
-import {nextLetter,POS} from './rules.js?v=2'
-import {main,div,el,btn,put,pop,bolt,choose,confetti,sky} from './ui.js?v=2'
-import {brand} from './common.js?v=2'
-import {play} from './play.js?v=2'
-import {speak,sound} from './sound.js?v=2'
+import {nextLetter,POS} from './rules.js?v=3'
+import {main,div,el,btn,put,pop,bolt,choose,confetti,sky} from './ui.js?v=3'
+import {brand} from './common.js?v=3'
+import {play} from './play.js?v=3'
+import {speak,sound} from './sound.js?v=3'
 const levels=['쉬움','보통','어려움']
 export function review(dict,words){
  const list=div('review')

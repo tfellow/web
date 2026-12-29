@@ -41,9 +41,9 @@ export async function onConnection(cb) { conn.add(cb); cb(net); return () => con
 
 /* ---------- 로그인 ---------- */
 let me = null, denied = '', extra = {add: [], block: []}, offset = 0 // offset = 서버 시각 − 이 기기 시각
-async function clock(fn, args) { // 오가는 시간이 짧은 답일수록 시각이 정확해요
+async function clock(fn, args) { // 오가는 시간이 짧은 답일수록 시각이 정확해요. 느린 답은 버리고, 오래된 값일수록 조금 느린 답도 받아들여요
   const t = Date.now(), d = await rpc(fn, args), trip = Date.now() - t
-  if (d?.now && (trip <= clock.trip || Date.now() - clock.at > 6e4)) { offset = Number(d.now) - Math.round(t + trip / 2); clock.trip = trip + 20; clock.at = Date.now() }
+  if (d?.now && trip <= clock.trip + (Date.now() - clock.at) * .003) { offset = Number(d.now) - Math.round(t + trip / 2); clock.trip = trip; clock.at = Date.now() }
   return d
 }
 clock.trip = 1e9; clock.at = 0
@@ -102,7 +102,7 @@ export const room = {
   async subscribe(id, {onState, onPlayers, onGone, onEcho, onEntry} = {}) {
     const c = await client(); if (!me) await loadMe()
     const token = (await c.auth.getSession()).data?.session?.access_token; if (token) await c.realtime.setAuth(token)
-    let v = 0, st = null, people = new Map(), off = false, gone = false, timer = 0, heard = 0, busy = false
+    let v = 0, st = null, people = new Map(), off = false, gone = false, timer = 0, heard = 0, busy = false, up = false, gap = 0
     const chans = [], bye = () => { if (!gone && !off) { gone = true; onGone?.(); stop() } }
     const state = s => { if (off || !s || s.v < v || (s.v === v && st)) return; v = s.v; st = s; heard = Date.now(); onState?.(local(s)); plan() }
     const list = () => onPlayers?.([...people.values()])
@@ -116,6 +116,16 @@ export const room = {
         heard = Date.now(); state(d.state); if (net !== 'offline') setNet('online')
       } catch (e) { if (e.code === 'net') setNet(navigator.onLine ? 'connecting' : 'offline') } finally { busy = false }
     }
+    // 가벼운 확인: 번호(v)와 사람 수만 물어보고, 달라졌을 때만 전체를 받아요. 모든 기기가 전체를 자주 받으면 서버가 느려져요 (2026-12-29)
+    const crowd = () => { const l = [...people.values()]; return l.length + '/' + l.filter(p => p.online !== false).length }
+    const light = async () => {
+      if (off || busy) return; busy = true; let d
+      try { d = await clock('wc_ver', {p_game: id}); heard = Date.now(); if (net !== 'offline') setNet('online') } catch (e) { heard = Date.now(); if (e.code === 'net') setNet(navigator.onLine ? 'connecting' : 'offline') } finally { busy = false }
+      if (d && !off && (d.v !== v || d.p !== crowd())) sync()
+    }
+    // 기기마다 다른 때에 물어봐요. 알림이 잘 오면 드물게, 알림 길이 끊겼으면 자주
+    const rest = () => { gap = (st?.status === 'play' ? (up ? 6500 : 2200) : (up ? 15000 : 4000)) * (.8 + Math.random() * .7) }
+    rest()
     // 시간이 되면 서버에 알려요 (힌트·볼트·끝). 교사 화면이 먼저, 학생 화면은 늦게 대신
     const tick = async () => {
       let wait = 700
@@ -125,12 +135,12 @@ export const room = {
     const plan = (min = 0) => {
       clearTimeout(timer); if (off || !st || st.status !== 'play' || st.paused) return
       const now = Date.now() + offset, at = Math.min(...[st.hint ? null : st.hintAt, st.closeAt, st.endAt].filter(Boolean))
-      timer = setTimeout(tick, Math.max(min, at - now + (me?.isTeacher ? 30 : 2500 + Math.random() * 2500)))
+      timer = setTimeout(tick, Math.max(min, at - now + (me?.isTeacher ? 30 : 2500 + Math.random() * 4000)))
     }
     const on = (topic, map) => new Promise(res => {
       let was = false; const ch = c.channel(topic, {config: {private: true}})
       for (const [ev, f] of Object.entries(map)) ch.on('broadcast', {event: ev}, m => { heard = Date.now(); f(m.payload) })
-      ch.subscribe(s => { if (s === 'SUBSCRIBED') { setNet('online'); if (was) sync(); was = true; res() } else if (s === 'CHANNEL_ERROR' || s === 'TIMED_OUT') { if (!off) setNet(navigator.onLine ? 'connecting' : 'offline'); res() } })
+      ch.subscribe(s => { up = s === 'SUBSCRIBED'; rest(); if (up) { setNet('online'); if (was) sync(); was = true; res() } else if (s === 'CHANNEL_ERROR' || s === 'TIMED_OUT') { if (!off) setNet(navigator.onLine ? 'connecting' : 'offline'); res() } })
       chans.push(ch); setTimeout(res, 5000)
     })
     const player = p => {
@@ -142,8 +152,8 @@ export const room = {
       teams: m => { for (const [u, t] of Object.entries(m)) if (people.has(u)) people.set(u, {...people.get(u), team: t}); list() },
       kick: m => { if (m.uid === me?.uid && !me.isTeacher) return bye(); people.delete(m.uid); list() }})]
     if (me?.isTeacher && (onEcho || onEntry)) jobs.push(on(`wc:${id}:host`, {echo: m => onEcho?.(m), entry: m => onEntry?.(m)}))
-    // 게임 중에 5초 넘게 아무 알림이 없으면(대기실은 12초) 직접 물어봐요
-    const poll = setInterval(() => { if (document.visibilityState === 'visible' && st?.status !== 'end' && Date.now() - heard > (st?.status === 'play' ? 5000 : 12000)) sync() }, 1500)
+    // 한동안 아무 알림이 없으면 직접 물어봐요
+    const poll = setInterval(() => { if (document.visibilityState === 'visible' && st?.status !== 'end' && Date.now() - heard > gap) { rest(); if (st) light(); else sync() } }, 700)
     const back = () => { if (document.visibilityState === 'visible') sync() }
     document.addEventListener('visibilitychange', back); addEventListener('online', back)
     function stop() { off = true; clearInterval(poll); clearTimeout(timer); clearTimeout(player.t); document.removeEventListener('visibilitychange', back); removeEventListener('online', back); chans.forEach(ch => c.removeChannel(ch).catch(() => {})); if (live[id]?.stop === stop) delete live[id] }

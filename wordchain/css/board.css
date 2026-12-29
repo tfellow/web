@@ -1,5 +1,6 @@
 .board{height:100dvh;overflow:hidden;position:relative;background:linear-gradient(180deg,#10053277,transparent 65%,#11082eaa);text-shadow:0 3px 5px #12072d}
-.boardHead{height:10%;padding:0 3vw;justify-content:space-between;font-size:3.6vh;background:#11093ab8;border-bottom:1px solid #ffffff45}.boardHead .clock{font-size:5vh}.stop{color:var(--ice)}
+.boardHead{height:10%;padding:0 3vw;justify-content:space-between;font-size:3.6vh;background:#11093ab8;border-bottom:1px solid #ffffff45}.boardHead .clock{font-size:5vh}
+.pinChip{font:700 3.5vh/1 var(--display);padding:.32em .7em;border-radius:2em;background:#2b1c6b;border:2px solid #ffdb50;color:var(--sun);letter-spacing:.04em;white-space:nowrap}.pinChip span{font-size:.62em;color:#fff;letter-spacing:.08em}.stop{color:var(--ice)}
 .field,.leaders{position:absolute;top:12%;height:57%;text-align:center}
 .field{left:1%;width:73%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;container-type:inline-size}
 .leaders{right:1.5%;width:23%;border:2px solid #bda4ff77;border-radius:3vh;background:linear-gradient(#302068e8,#100a36de);box-shadow:0 1vh 4vh #09032050,inset 0 0 2vh #896cff40;padding:1vh 1vw}
@@ -15,12 +16,13 @@
 .ring:before{content:'';position:absolute;inset:.75vh;background:#251248;border-radius:50%;z-index:-1}
 .boardHint{display:flex;align-items:center;gap:.4em;font-size:3vh;color:#fff398}.boardHint .art{font-size:5vh}
 .victor{display:flex;align-items:center;justify-content:center;gap:2vw;height:19vh;font-size:5vh}.heroBody{display:grid;place-items:center}.heroBody canvas{height:100%;max-width:100%;object-fit:contain}
-.victor .heroBody,.victor .art{height:20vh;animation:jump .52s alternate infinite}.victor .art{font-size:13vh}.champ{max-width:32vw}.speed{font-size:3vh;color:#a0ffff}
+.victor .heroBody,.victor .art{height:20vh;animation:tada .55s both,breathe 2.4s .55s ease-in-out infinite alternate}.victor .art{font-size:13vh}.champ{max-width:32vw}.speed{font-size:3vh;color:#a0ffff}
 .prize,.big{font:950 7vh Pretendard,sans-serif;color:#ffe446;text-shadow:0 .07em #b83c33,0 .13em #521351,0 0 .5em #ffab5777;transform:rotate(6deg)}
 .prize small{display:block;font-size:.45em}.celebration{animation:bang .56s cubic-bezier(.2,.95,.36,1.3);background:radial-gradient(ellipse,#ff4d9944,transparent 70%)}
 .celebration .tiles{font-size:min(calc(87cqw / var(--n)),13vh)}
-@keyframes bang{from{transform:scale(.25) rotate(-10deg);opacity:0}}
-@keyframes jump{to{transform:translateY(-1.4vh) rotate(-4deg)}}
+@keyframes bang{from{transform:scale(.4);opacity:0}}
+/* 1등 캐릭터: 짠 하고 나타난 뒤 아주 조금씩 커졌다 작아져요 (흔들지 않아요) */
+@keyframes tada{from{transform:scale(.3);opacity:0}65%{transform:scale(1.1);opacity:1}to{transform:scale(1)}}@keyframes breathe{to{transform:scale(1.045)}}
 .bubbles{position:absolute;right:0;bottom:1%;display:grid;gap:.6vh}.bubble{display:flex;gap:.3em;align-items:center;background:#efffff;color:#21306a;text-shadow:none;font-size:2.45vh;padding:.25em .65em;border-radius:1.5em 1.5em 0;animation:pop .32s}
 .arrival{position:absolute;top:22%;left:12%;width:54%;padding:3vh;font-size:7vh;text-align:center;animation:bang .4s;z-index:5}.arrival>div:first-child{font:700 4vh var(--display);color:var(--sun)}
 .tools{position:absolute;bottom:1.1vh;right:1vw;opacity:.55;z-index:25;gap:.4vw}.tools:hover,.tools:focus-within{opacity:1}.tools button{font-size:1.8vh;padding:.45em .85em;background:#1c1449}
@@ -28,14 +30,14 @@
 .track:after{content:'';position:absolute;inset:auto 0 -1.5vh;height:1.7vh;border-top:4px solid #ffde83;border-bottom:3px solid #f99c54;background:repeating-linear-gradient(110deg,#aa6153 0 2vw,#1c0b33 2vw 4vw);animation:sleepers .45s linear infinite;box-shadow:0 0 1.5vh #ff8359}
 @keyframes sleepers{to{background-position:4vw 0}}
 .cars{position:absolute;display:flex;bottom:0;left:1em;align-items:end;gap:1em;width:max-content}
-.car{isolation:isolate;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;border:.32em solid #31164f;border-radius:1em;width:12.1em;height:8.95em;background:linear-gradient(#fff4,#fff0 45%,#12054130),var(--paint);box-shadow:inset 0 0 0 .22em #fff7,0 0 2em #ffb68755;margin-bottom:1.15em;animation:rock .43s ease-in-out infinite alternate}
+.car{isolation:isolate;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;border:.32em solid #31164f;border-radius:1em;width:12.1em;height:8.95em;background:linear-gradient(#fff4,#fff0 45%,#12054130),var(--paint);box-shadow:inset 0 0 0 .22em #fff7,0 0 2em #ffb68755;margin-bottom:1.15em}
 .car:before{content:'';position:absolute;right:100%;bottom:.7em;height:.65em;width:2em;background:#ffcc6e;border:.2em solid #552b4b;z-index:-1}
 .roof,.plate{position:absolute;display:grid;place-items:center;background:#291547;border:.13em solid #ffe789;box-shadow:0 .2em #391945;border-radius:1em;color:#fff1ae;font:700 1.23em var(--display)}
 .roof{top:-1em;min-width:68%;padding:0 .5em}.plate{bottom:.33em;width:96%;height:3.45vh;font-size:min(1.63em,calc(11.1em / var(--letters)));color:white}
 .window{width:65%;height:58%;border-radius:45% 45% 18% 18%;background:linear-gradient(#ff9d47,#fff5bd);display:grid;place-items:center;margin-bottom:1.35em;box-shadow:inset 0 0 0 .23em #742e46,0 0 1em #fff5af}.window .art{font-size:2.5em}
 .wheel{position:absolute;width:2.5em;height:2.5em;bottom:-1.48em;left:.8em;border-radius:50%;background:repeating-conic-gradient(#fb9533 0 15deg,#582044 15deg 60deg);border:.3em solid #ffda66;box-shadow:0 0 0 .2em #331343,inset 0 0 0 .3em #8f3530;animation:spin .88s linear infinite}.wheel.rear{left:auto;right:.8em}
-@keyframes spin{to{transform:rotate(-360deg)}}@keyframes rock{to{transform:translateY(-.2em)}}
-.track:not(.full) .car:last-child{animation:couple .64s cubic-bezier(.3,.7,.15,1.1),rock .43s .65s infinite alternate}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.track:not(.full) .car:last-child{animation:couple .64s cubic-bezier(.3,.7,.15,1.1)}
 .track:not(.full) .car:last-child:after{content:'✦';position:absolute;left:-.9em;bottom:0;color:#fff5a0;font-size:3em;text-shadow:0 0 .4em orange;animation:spark .55s .52s both}
 @keyframes couple{from{transform:translate(105vw,-16vh) rotate(-13deg)}85%{transform:translateX(-.5em)}}
 @keyframes spark{0%,100%{opacity:0;transform:scale(.25)}50%{opacity:1;transform:scale(1.6)}}

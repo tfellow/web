@@ -1,15 +1,21 @@
-import {player,admin,isMock} from './api.js?v=2'
+import {player,admin,isMock} from './api.js?v=3'
 import {faceEl} from './avatar.js'
-import {main,div,el,btn,link,pop,scene,query,sky,teamName,rank,sc,place,awards,confetti,audioBtn,put,bolt,note} from './ui.js?v=2'
-import {brand,boot,logo,logout,watch,connection} from './common.js?v=2'
-import {posRule,reuseRule} from './rules.js?v=2'
-import {keyboard} from './keyboard.js?v=2'
-import {play} from './play.js?v=2'
-import {practice,book,weekly,review} from './solo.js?v=2'
+import {main,div,el,btn,link,pop,scene,query,sky,teamName,rank,sc,place,awards,confetti,audioBtn,put,bolt,note} from './ui.js?v=3'
+import {brand,boot,logo,logout,watch,connection} from './common.js?v=3'
+import {posRule,reuseRule} from './rules.js?v=3'
+import {keyboard} from './keyboard.js?v=3'
+import {play} from './play.js?v=3'
+import {practice,book,weekly,review} from './solo.js?v=3'
 if(location.hash==='#/teacher')location.replace('teacher.html'+location.search)
 else boot(false,async(me,dict,demo)=>{
  const dot=connection(),{allowOutside}=isMock?await admin.settings():{allowOutside:true}
  let stop,timer
+ // 역 그림은 대기실에서 천천히 미리 받아요. 게임 중에 모두가 한꺼번에 받으면 인터넷이 느려져요
+ let loaded=false
+ function preload(){
+  if(loaded)return
+  loaded=true;for(let i=1;i<6;i++)setTimeout(()=>{new Image().src='img/bg'+i+'.webp'},i*2500+Math.random()*2500)
+ }
  function home(){
   stop?.();clearInterval(timer);sky(-1)
   const rooms=div('stack'),pin=el('input');pin.inputMode='numeric';pin.maxLength=6;pin.placeholder='PIN 6자리';pin.setAttribute('aria-label','탑승 PIN')
@@ -25,7 +31,7 @@ else boot(false,async(me,dict,demo)=>{
    old=JSON.stringify(list)
    rooms.replaceChildren(...list.map(g=>btn(g.title+' · '+(g.mode==='team'?'단체전':'개인전')+' · '+g.count+'명  →',()=>join(g.gameId),'primary')))
   }
-  refresh();timer=setInterval(()=>{if(!document.hidden)refresh()},5000)
+  refresh();timer=setInterval(()=>{if(!document.hidden)refresh()},6000+Math.random()*2500)
  }
  async function join(pin){
   try{
@@ -46,11 +52,11 @@ else boot(false,async(me,dict,demo)=>{
     const list=(await player.openGames().catch(()=>[])).filter(g=>g.gameId!==id)
     if(again.childElementCount!==list.length)again.replaceChildren(...list.map(g=>btn('🚂 새 대결 타기 · '+g.title,()=>join(g.gameId),'primary')))
    }
-   clearInterval(timer);timer=setInterval(look,5000)
+   clearInterval(timer);timer=setInterval(look,5000+Math.random()*2500)
    main.replaceChildren(div('page narrow',brand(),div('panel stack',faceEl(me,92),el('h1','',me.nick+' · '+place(s,ps,me.uid)+'등'),el('h2','score',sc(s,me.uid)[0]+'점 · '+mine.length+'칸'),div('',titles.join('  ')),div('','내 낱말  '+(mine.join(' · ')||'다음에 다시 도전해요!')),long?div('','가장 긴 낱말  '+long):null,place(s,ps,me.uid)<=10&&sc(s,me.uid)[0]>0?link('⭐ 10등 안에 들었어요! MY Planet에서 별을 확인해요','../planet/'):null,again,btn('승강장으로',home)),review(dict,s.chain.map(x=>({w:x.word,by:x.uid===me.uid?'me':'other'})))))
    confetti();return
   }
-  sky(0)
+  sky(0);preload()
   const info=div(''),kb=keyboard(dict,null,true),a=s.settings
   const rules=div('rules',div('','① 끝 글자로 '+a.minLen+'글자 이상 이어요.'),div('','② '+(a.pick==='long'?'가장 긴 낱말':'가장 빠른 낱말')+'이 뽑혀요.'),div('','③ 글자 수만큼 점수를 받아요.'),...[posRule(a.pos)&&(a.pos==='mix'?posRule(a.pos)+'.':posRule(a.pos)+' 쓸 수 있어요!'),reuseRule(a.reuse)&&(a.reuse==='last'?'지난 게임에 나온 낱말은 쓸 수 없어요!':'오늘 나온 낱말은 다시 쓸 수 없어요!')].filter(Boolean).map((x,i)=>div('posLine','④⑤'[i]+' '+x)))
   main.replaceChildren(div('play waiting',div('row',dot,a.title,audioBtn(),btn('나가기',async()=>{await player.leave(id);home()},'small')),div('question',faceEl(me,64),info,rules),kb.root))

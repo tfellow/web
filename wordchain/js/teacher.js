@@ -1,12 +1,13 @@
-import {qrCanvas} from './qr.js?v=2'
-import {host,admin,isMock} from './api.js?v=2'
+import {qrCanvas} from './qr.js?v=3'
+import {host,admin,isMock} from './api.js?v=3'
 import {warmBody,faceEl} from './avatar.js'
-import {posRule,reuseRule,POS} from './rules.js?v=2'
-import {main,div,el,btn,link,pop,scene,sky,teamName,colors,body,rank,sc,place,awards,confetti,note,audioBtn,put} from './ui.js?v=2'
-import {brand,boot,logout,watch} from './common.js?v=2'
-import {board,train,display} from './board.js?v=2'
-import {sound,music} from './sound.js?v=2'
-import {past,manage,results} from './records.js?v=2'
+import {posRule,reuseRule,POS} from './rules.js?v=3'
+import {main,div,el,btn,link,pop,scene,sky,teamName,colors,body,rank,sc,place,awards,confetti,note,audioBtn,put} from './ui.js?v=3'
+import {brand,boot,logout,watch} from './common.js?v=3'
+import {board,train,display} from './board.js?v=3'
+import {bigQR,aboard} from './bigqr.js?v=3'
+import {sound,music} from './sound.js?v=3'
+import {past,manage,results} from './records.js?v=3'
 let dict,stop,demo
 const defaults={title:'끝말잇기',mode:'solo',teams:3,teamNames:['혜성','달빛','태양','토성','별빛','오로라'],pick:'fast',pos:'all',reuse:'ok',minutes:5,minLen:3,tempo:'normal',events:true,rest:0,startWord:''}
 boot(true,async(u,d,m)=>{
@@ -72,7 +73,7 @@ function enter(info){
  const id=info.gameId
  function create(s,ps){
   if(s.status==='lobby')return lobby(info)
-  if(s.status==='play')return board(id,dict)
+  if(s.status==='play')return board(info,dict)
   return finale(s,ps,id)
  }
  if(demo){
@@ -82,18 +83,14 @@ function enter(info){
   if(scene==='long')v.bubble({uid:'bot4',len:8})
  }else stop=watch(id,create,setup)
 }
-function lobby({gameId:id,pin,joinUrl}){
+function lobby(info){
+ const {gameId:id,pin,joinUrl}=info
  music('lobby')
- const qr=btn('',zoom,'qr'),list=div('passengers'),total=el('h2'),shuffle=btn('팀 섞기',()=>host.shuffleTeams(id)),start=btn('출발!',countdown,'primary launch')
+ const qr=btn('',()=>{big=bigQR(info,count)},'qr'),list=div('passengers'),total=el('h2'),shuffle=btn('팀 섞기',()=>host.shuffleTeams(id)),start=btn('출발!',countdown,'primary launch')
  const aside=div('panel stack',div('','탑승 PIN'),div('pin',pin),qr,div('url',joinUrl),start,div('row',audioBtn('music'),btn('방 닫기',()=>host.close(id),'small')))
  main.replaceChildren(div('page wide',brand(),div('lobbyGrid',aside,div('panel',div('row',total,shuffle),list))))
  qr.append(qrCanvas(joinUrl),el('small','','🔍 누르면 커져요'));qr.setAttribute('aria-label','QR코드 크게 보기')
- let counter,cover,big
- // QR을 화면 가득 크게. 아무 데나 누르면 닫혀요
- function zoom(){
-  big=pop(div('bigqr',qrCanvas(joinUrl),div('',div('','카메라로 찍고 탑승해요!'),div('pin',pin),div('url',joinUrl))))
-  big.classList.add('qrPop');big.onclick=()=>big.close()
- }
+ let counter,cover,big,count=0
  function countdown(){
   start.disabled=true;let n=3;cover=div('veil countdown',n);main.append(cover);sound('tick')
   counter=setInterval(async()=>{
@@ -103,7 +100,8 @@ function lobby({gameId:id,pin,joinUrl}){
   },1000)
  }
  const nodes=new Map()
- return {update(s,ps){
+ return {update(s,all){
+  const ps=aboard(all);count=ps.length;big?.set(count)
   put(total,s.settings.title+' · '+ps.length+'명 탑승'+[posRule(s.settings.pos),reuseRule(s.settings.reuse)].map(x=>x&&' · '+x).join(''));shuffle.hidden=!s.teams.length
   const groups=s.teams.length?s.teams.map((t,i)=>div('group',div('teamLabel',teamName(s,i)))):[div('group')]
   list.classList.toggle('teams',!!s.teams.length)
