@@ -1,6 +1,6 @@
 /* MY Planet 2.0 · 옷 입히기 엔진 (Claude)
  * 그림 조각은 parts2.json: char.girl / char.boy = { w, h, body(같은 몸 1장), heads(얼굴·머리카락, 여자 10 · 남자 8) },
- *   item.girl / item.boy = { 옷 이름: { s: 칸, x, y, d: 그림, e: 지우개(맨몸에서 지울 곳), z: 그림이 몇 배로 큰지(넥타이 3배), f: 1이면 색이 정해진 옷(교복), o: 때에 따라 덮는 그림, p: 학생증의 사진 칸 [x,y,너비,높이], h·n: 후드티의 모자 그림과 모자 아랫선 } }.
+ *   item.girl / item.boy = { 옷 이름: { s: 칸, x, y, d: 그림, e: 지우개(맨몸에서 지울 곳), z: 그림이 몇 배로 큰지(넥타이 3배), f: 1이면 색이 정해진 옷(교복), o: 때에 따라 덮는 그림, t: 1이면 정수리에 서는 머리핀, p: 학생증의 사진 칸 [x,y,너비,높이], h·n: 후드티의 모자 그림과 모자 아랫선 } }.
  * 옷은 파란색으로 그려 두고 dye()가 고른 색으로 바꿔요. 크림색 단추·줄무늬, 금색 단추는 그대로 남아요.
  * 그림 원본과 자르는 스크립트: ★Claude★/MY Planet/2.0 작업 (cut_chars.py, cut_items_fast.py, page3.html).
  * 2026-12-22: 머리 색(hair 칸, 11가지)도 바꿀 수 있어요. 몸은 맨발이고 양말(socks)·신발(shoes)을 따로 입어요. 애완동물은 parts2.json pet 에 (색 바꾸기 없음).
@@ -12,9 +12,9 @@ const HN={girl:['긴 생머리','단발','포니테일','숏컷','반묶음 웨�
   boy:['투블럭','쉼표 머리','짧은 머리','곱슬 파마','가르마 앞머리','덥수룩 머리','올린 머리','선생님']};
 const CH={};
 for(const p in GN)HN[GN[p]].forEach((n,h)=>CH[p+h]={n,g:GN[p],h});
-const NM={girl:{hoodie:'후드티',cardigan:'카디건',blouse:'블라우스',sweat:'맨투맨',denimjk:'청재킷',puffer:'패딩',stripe:'줄무늬 티',vest:'니트 조끼',pleats:'주름치마',longskirt:'롱스커트',jeans:'와이드 청바지',jogger:'트레이닝 바지',pantsuit:'바지 정장',tweed:'트위드 정장',office:'오피스 원피스',trench:'트렌치코트',shirtdress:'셔츠 원피스',pinafore:'멜빵 원피스',hanbok:'한복',knitdress:'니트 원피스',win:'우리 학교 동복',sum:'우리 학교 하복',gymwin:'겨울 체육복',gymsum:'여름 체육복',saemaul:'새마을 유니폼',wintop:'우리 학교 동복 상의',winbot:'우리 학교 동복 치마',sumtop:'우리 학교 하복 상의',sumbot:'우리 학교 하복 치마',gwtop:'겨울 체육복 상의',gwbot:'겨울 체육복 하의',gstop:'여름 체육복 상의',gsbot:'여름 체육복 하의',ballgown:'공주 드레스',evening:'이브닝 드레스',party:'파티 드레스',lace:'레이스 드레스',star:'별빛 드레스',flower:'꽃 드레스',velvet:'벨벳 드레스',royal:'로열 드레스',dangui:'당의 한복',saekdong:'색동 한복',flowerhb:'꽃자수 한복',baeja:'털배자 한복',dailyhb:'생활한복',wonsam:'궁중 원삼',blazer:'교복 재킷',summer:'하복 블라우스',check:'체크 치마',slacks:'와이드 슬랙스',crew:'양말',knee:'무릎 양말',ankle:'발목 양말',stripesock:'줄무늬 양말',tights:'타이츠',sneakers:'운동화',loafers:'로퍼',boots:'앵클 부츠',mary:'메리제인',hightop:'하이탑',sandal:'샌들',slipper:'슬리퍼',kkotsin:'꽃신',danghye:'당혜',gomusin:'고무신',furshoe:'털 꽃신',pumps:'정장 구두',ribbonflat:'리본 플랫 슈즈',strap:'스트랩 구두',oxford:'옥스퍼드 구두',indoor:'학생용 실내화',clog:'구멍 실내화',idcard:'학생증',dcoat:'더블코트',duffle:'떡볶이 코트',gvest:'할머니 조끼',beret:'베레모',bucket:'버킷햇',cap:'야구 모자',beanie:'비니',round:'동그란 안경',square:'네모 안경',sunglass:'선글라스',cateye:'캣아이 안경',halfrim:'반테 안경',heart:'하트 선글라스',scarf:'목도리',strawhat:'밀짚모자',fedora:'중절모',newsboy:'빵모자',visor:'선캡',pompom:'방울 털모자',trapper:'귀마개 털모자',sailor:'마린 모자',earmuffs:'귀마개',crown:'왕관',flowercrown:'꽃 화관',bunny:'토끼 귀 머리띠',catear:'고양이 귀 머리띠',santa:'산타 모자',gradcap:'학사모',witch:'마법사 모자',partyhat:'파티 모자',gat:'갓',bokgeon:'복건',ikseon:'익선관',jokduri:'족두리',ayam:'아얌',baetssi:'배씨댕기 머리띠',ribbonband:'리본 머리띠',headscarf:'두건',checkmuf:'체크 목도리',stripemuf:'줄무늬 목도리',snood:'넥워머',furmuf:'털 목도리',silk:'실크 스카프',neckerchief:'삼각 스카프',cable:'긴 꽈배기 목도리',shawl:'숄',denimskirt:'청치마',tiered:'티어드 스커트',tutu:'튤 스커트',button:'단추 플레어스커트',sailorskirt:'마린 주름치마',bowskirt:'리본 스커트',denimshorts:'청 반바지',culottes:'치마바지',flare:'나팔 청바지',widebelt:'와이드 슬랙스',overall:'카고 청바지',tullelong:'롱 튤 스커트'},
-  boy:{hoodie:'후드티',sweat:'맨투맨',shirt:'셔츠',dshirt:'와이셔츠',checkl:'체크 셔츠(긴팔)',checks:'체크 셔츠(반팔)',vest:'니트 조끼',denimjk:'청재킷',puffer:'패딩',varsity:'야구 점퍼',blazer:'교복 재킷',summer:'하복 셔츠',track:'트레이닝 재킷',jeans:'청바지',slacks:'슬랙스',jogger:'트레이닝 바지',cargo:'카고 바지',hanbok:'한복',tie:'넥타이',bowtie:'나비넥타이',suitjk:'정장 재킷',suitopen:'열린 정장 재킷',suitvest:'정장 조끼',cardi:'카디건',win:'우리 학교 동복',sum:'우리 학교 하복',gymwin:'겨울 체육복',gymsum:'여름 체육복',saemaul:'새마을 유니폼',wintop:'우리 학교 동복 상의',winbot:'우리 학교 동복 바지',sumtop:'우리 학교 하복 상의',sumbot:'우리 학교 하복 바지',gwtop:'겨울 체육복 상의',gwbot:'겨울 체육복 하의',gstop:'여름 체육복 상의',gsbot:'여름 체육복 하의',three:'스리피스 정장',double:'더블 정장',tux:'턱시도',checksuit:'체크 정장',turtle:'터틀넥 정장',longcoat:'롱코트 정장',tailcoat:'연미복',prince:'왕자 예복',dopo:'선비 도포',gonryong:'곤룡포',kwaeja:'쾌자 한복',cheollik:'무관 철릭',magoja:'마고자 한복',dailyhb:'생활한복',crew:'양말',ankle:'발목 양말',stripesock:'줄무늬 양말',sneakers:'운동화',loafers:'로퍼',dress:'구두',boots:'워커',hightop:'하이탑',runner:'러닝화',sandal:'샌들',rainboots:'장화',slipper:'슬리퍼',taesahye:'태사혜',mokhwa:'목화(긴 신)',gomusin:'고무신',jipsin:'짚신',wingtip:'윙팁 구두',monk:'버클 구두',chelsea:'첼시 부츠',tassel:'태슬 로퍼',indoor:'학생용 실내화',clog:'구멍 실내화',idcard:'학생증',dcoat:'더블코트',duffle:'떡볶이 코트',gvest:'할머니 조끼',cap:'야구 모자',beanie:'비니',bucket:'버킷햇',phones:'헤드폰',round:'동그란 안경',square:'네모 안경',sunglass:'선글라스',cateye:'캣아이 안경',halfrim:'반테 안경',heart:'하트 선글라스',scarf:'목도리',strawhat:'밀짚모자',fedora:'중절모',newsboy:'빵모자',visor:'선캡',pompom:'방울 털모자',trapper:'귀마개 털모자',sailor:'마린 모자',earmuffs:'귀마개',crown:'왕관',flowercrown:'꽃 화관',bunny:'토끼 귀 머리띠',catear:'고양이 귀 머리띠',santa:'산타 모자',gradcap:'학사모',witch:'마법사 모자',partyhat:'파티 모자',gat:'갓',bokgeon:'복건',ikseon:'익선관',jokduri:'족두리',ayam:'아얌',baetssi:'배씨댕기 머리띠',ribbonband:'리본 머리띠',headscarf:'두건',checkmuf:'체크 목도리',stripemuf:'줄무늬 목도리',snood:'넥워머',furmuf:'털 목도리',silk:'실크 스카프',neckerchief:'삼각 스카프',cable:'긴 꽈배기 목도리',shawl:'숄',widejeans:'와이드 청바지',checkpants:'체크 바지',corduroy:'코듀로이 바지',sidestripe:'줄무늬 트레이닝 바지',denimshorts:'청 반바지',cargoshorts:'카고 반바지',basket:'농구 반바지',chino:'면 반바지',checkshorts:'체크 반바지',sweatshorts:'트레이닝 반바지',beach:'여름 반바지',linen:'줄무늬 반바지'}};
-const TAB=[['top','👕 윗옷'],['bottom','👖 아래옷'],['one','👗 한 벌 옷'],['tie','👔 넥타이'],['outer','🧥 겉옷'],['socks','🧦 양말'],['shoes','👟 신발'],['hat','🧢 모자'],['face','👓 안경'],['neck','🧣 목도리'],['card','🪪 학생증'],['hair','💇 머리 색'],['pet','🐾 애완동물']];
+const NM={girl:{hoodie:'후드티',cardigan:'카디건',blouse:'블라우스',sweat:'맨투맨',denimjk:'청재킷',puffer:'패딩',stripe:'줄무늬 티',vest:'니트 조끼',pleats:'주름치마',longskirt:'롱스커트',jeans:'와이드 청바지',jogger:'트레이닝 바지',pantsuit:'바지 정장',tweed:'트위드 정장',office:'오피스 원피스',trench:'트렌치코트',shirtdress:'셔츠 원피스',pinafore:'멜빵 원피스',hanbok:'한복',knitdress:'니트 원피스',win:'우리 학교 동복',sum:'우리 학교 하복',gymwin:'겨울 체육복',gymsum:'여름 체육복',saemaul:'새마을 유니폼',wintop:'우리 학교 동복 상의',winbot:'우리 학교 동복 치마',sumtop:'우리 학교 하복 상의',sumbot:'우리 학교 하복 치마',gwtop:'겨울 체육복 상의',gwbot:'겨울 체육복 하의',gstop:'여름 체육복 상의',gsbot:'여름 체육복 하의',ballgown:'공주 드레스',evening:'이브닝 드레스',party:'파티 드레스',lace:'레이스 드레스',star:'별빛 드레스',flower:'꽃 드레스',velvet:'벨벳 드레스',royal:'로열 드레스',dangui:'당의 한복',saekdong:'색동 한복',flowerhb:'꽃자수 한복',baeja:'털배자 한복',dailyhb:'생활한복',wonsam:'궁중 원삼',blazer:'교복 재킷',summer:'하복 블라우스',check:'체크 치마',slacks:'와이드 슬랙스',crew:'양말',knee:'무릎 양말',ankle:'발목 양말',stripesock:'줄무늬 양말',tights:'타이츠',sneakers:'운동화',loafers:'로퍼',boots:'앵클 부츠',mary:'메리제인',hightop:'하이탑',sandal:'샌들',slipper:'슬리퍼',kkotsin:'꽃신',danghye:'당혜',gomusin:'고무신',furshoe:'털 꽃신',pumps:'정장 구두',ribbonflat:'리본 플랫 슈즈',strap:'스트랩 구두',oxford:'옥스퍼드 구두',indoor:'학생용 실내화',clog:'구멍 실내화',idcard:'학생증',dcoat:'더블코트',duffle:'떡볶이 코트',gvest:'할머니 조끼',lpad:'롱패딩',lcoat:'롱코트',snap:'똑딱핀',bobby:'실핀',ribbonpin:'리본 핀',checkbow:'체크 리본 핀',heartpin:'하트 핀',starpin:'별 핀',flowerpin:'꽃 핀',butterfly:'나비 핀',pearl:'진주 핀',claw:'집게핀',bearpin:'곰돌이 핀',snowpin:'눈꽃 핀',cherry:'체리 핀',berry:'딸기 핀',tangerine:'귤 핀',clover:'네잎클로버 핀',rainbow:'무지개 핀',sprout:'새싹 핀',beret:'베레모',bucket:'버킷햇',cap:'야구 모자',beanie:'비니',round:'동그란 안경',square:'네모 안경',sunglass:'선글라스',cateye:'캣아이 안경',halfrim:'반테 안경',heart:'하트 선글라스',scarf:'목도리',strawhat:'밀짚모자',fedora:'중절모',newsboy:'빵모자',visor:'선캡',pompom:'방울 털모자',trapper:'귀마개 털모자',sailor:'마린 모자',earmuffs:'귀마개',crown:'왕관',flowercrown:'꽃 화관',bunny:'토끼 귀 머리띠',catear:'고양이 귀 머리띠',santa:'산타 모자',gradcap:'학사모',witch:'마법사 모자',partyhat:'파티 모자',gat:'갓',bokgeon:'복건',ikseon:'익선관',jokduri:'족두리',ayam:'아얌',baetssi:'배씨댕기 머리띠',ribbonband:'리본 머리띠',headscarf:'두건',checkmuf:'체크 목도리',stripemuf:'줄무늬 목도리',snood:'넥워머',furmuf:'털 목도리',silk:'실크 스카프',neckerchief:'삼각 스카프',cable:'긴 꽈배기 목도리',shawl:'숄',denimskirt:'청치마',tiered:'티어드 스커트',tutu:'튤 스커트',button:'단추 플레어스커트',sailorskirt:'마린 주름치마',bowskirt:'리본 스커트',denimshorts:'청 반바지',culottes:'치마바지',flare:'나팔 청바지',widebelt:'와이드 슬랙스',overall:'카고 청바지',tullelong:'롱 튤 스커트'},
+  boy:{hoodie:'후드티',sweat:'맨투맨',shirt:'셔츠',dshirt:'와이셔츠',checkl:'체크 셔츠(긴팔)',checks:'체크 셔츠(반팔)',vest:'니트 조끼',denimjk:'청재킷',puffer:'패딩',varsity:'야구 점퍼',blazer:'교복 재킷',summer:'하복 셔츠',track:'트레이닝 재킷',jeans:'청바지',slacks:'슬랙스',jogger:'트레이닝 바지',cargo:'카고 바지',hanbok:'한복',tie:'넥타이',bowtie:'나비넥타이',suitjk:'정장 재킷',suitopen:'열린 정장 재킷',suitvest:'정장 조끼',cardi:'카디건',win:'우리 학교 동복',sum:'우리 학교 하복',gymwin:'겨울 체육복',gymsum:'여름 체육복',saemaul:'새마을 유니폼',wintop:'우리 학교 동복 상의',winbot:'우리 학교 동복 바지',sumtop:'우리 학교 하복 상의',sumbot:'우리 학교 하복 바지',gwtop:'겨울 체육복 상의',gwbot:'겨울 체육복 하의',gstop:'여름 체육복 상의',gsbot:'여름 체육복 하의',three:'스리피스 정장',double:'더블 정장',tux:'턱시도',checksuit:'체크 정장',turtle:'터틀넥 정장',longcoat:'롱코트 정장',tailcoat:'연미복',prince:'왕자 예복',dopo:'선비 도포',gonryong:'곤룡포',kwaeja:'쾌자 한복',cheollik:'무관 철릭',magoja:'마고자 한복',dailyhb:'생활한복',crew:'양말',ankle:'발목 양말',stripesock:'줄무늬 양말',sneakers:'운동화',loafers:'로퍼',dress:'구두',boots:'워커',hightop:'하이탑',runner:'러닝화',sandal:'샌들',rainboots:'장화',slipper:'슬리퍼',taesahye:'태사혜',mokhwa:'목화(긴 신)',gomusin:'고무신',jipsin:'짚신',wingtip:'윙팁 구두',monk:'버클 구두',chelsea:'첼시 부츠',tassel:'태슬 로퍼',indoor:'학생용 실내화',clog:'구멍 실내화',idcard:'학생증',dcoat:'더블코트',duffle:'떡볶이 코트',gvest:'할머니 조끼',lpad:'롱패딩',lcoat:'롱코트',snap:'똑딱핀',bobby:'실핀',ribbonpin:'리본 핀',checkbow:'체크 리본 핀',heartpin:'하트 핀',starpin:'별 핀',flowerpin:'꽃 핀',butterfly:'나비 핀',pearl:'진주 핀',claw:'집게핀',bearpin:'곰돌이 핀',snowpin:'눈꽃 핀',cherry:'체리 핀',berry:'딸기 핀',tangerine:'귤 핀',clover:'네잎클로버 핀',rainbow:'무지개 핀',sprout:'새싹 핀',cap:'야구 모자',beanie:'비니',bucket:'버킷햇',phones:'헤드폰',round:'동그란 안경',square:'네모 안경',sunglass:'선글라스',cateye:'캣아이 안경',halfrim:'반테 안경',heart:'하트 선글라스',scarf:'목도리',strawhat:'밀짚모자',fedora:'중절모',newsboy:'빵모자',visor:'선캡',pompom:'방울 털모자',trapper:'귀마개 털모자',sailor:'마린 모자',earmuffs:'귀마개',crown:'왕관',flowercrown:'꽃 화관',bunny:'토끼 귀 머리띠',catear:'고양이 귀 머리띠',santa:'산타 모자',gradcap:'학사모',witch:'마법사 모자',partyhat:'파티 모자',gat:'갓',bokgeon:'복건',ikseon:'익선관',jokduri:'족두리',ayam:'아얌',baetssi:'배씨댕기 머리띠',ribbonband:'리본 머리띠',headscarf:'두건',checkmuf:'체크 목도리',stripemuf:'줄무늬 목도리',snood:'넥워머',furmuf:'털 목도리',silk:'실크 스카프',neckerchief:'삼각 스카프',cable:'긴 꽈배기 목도리',shawl:'숄',widejeans:'와이드 청바지',checkpants:'체크 바지',corduroy:'코듀로이 바지',sidestripe:'줄무늬 트레이닝 바지',denimshorts:'청 반바지',cargoshorts:'카고 반바지',basket:'농구 반바지',chino:'면 반바지',checkshorts:'체크 반바지',sweatshorts:'트레이닝 반바지',beach:'여름 반바지',linen:'줄무늬 반바지'}};
+const TAB=[['top','👕 윗옷'],['bottom','👖 아래옷'],['one','👗 한 벌 옷'],['tie','👔 넥타이'],['outer','🧥 겉옷'],['socks','🧦 양말'],['shoes','👟 신발'],['hat','🧢 모자'],['pin','🎀 머리핀'],['face','👓 안경'],['neck','🧣 목도리'],['card','🪪 학생증'],['hair','💇 머리 색'],['pet','🐾 애완동물']];
 // 애완동물: 이름, 그림 높이(캐릭터 키 990 기준)
 // 머리 색: 이름, 색 (원래 머리의 밝고 어두운 결은 그대로 두고 색만 바꿔요)
 const HAIR={black:['검정','#3b302c'],dark:['흑갈색','#553828'],brown:['갈색','#82522d'],light:['밝은 갈색','#b07a44'],blond:['금발','#e2b864'],silver:['은발','#c8c8d4'],red:['빨강','#a8352f'],pink:['분홍','#e88fab'],purple:['보라','#8f6cc6'],blue:['파랑','#4b70c2'],mint:['민트','#5fbca8']};
@@ -26,9 +26,12 @@ const TOP=52;
 // 머리 위를 덮지 않는 모자(띠·왕관·귀마개 등). 나머지 모자는 모자 위로 나온 머리카락을 지워요
 const OPEN=['visor','earmuffs','phones','flowercrown','crown','bunny','catear','partyhat','jokduri','baetssi','ribbonband'];
 // 그리는 순서 (뒤에 있을수록 위에 보여요)
-const ORDER=['socks','shoes','bottom','one','top','tie','outer','card','HEAD','neck','face','hat'];
+const ORDER=['socks','shoes','bottom','one','top','tie','outer','card','HEAD','neck','face','hat','pin'];
 // 캐릭터마다 두 눈의 한가운데 (안경을 눈에 맞춰 씌워요)
 const EYE={g0:[181,114],g1:[180.5,115],g2:[180.5,115],g3:[180.5,115],g4:[182.5,121],g5:[182,121],g6:[181,121],g7:[181,122],g8:[181,113],g9:[181,113],b0:[181,107],b1:[181,107],b2:[181,107.5],b3:[180,107],b4:[181.5,105.5],b5:[181,105.5],b6:[180.5,106],b7:[182,105]};
+// 머리핀을 꽂는 자리 [옆머리 x, y, 정수리 x, y]. 모자를 쓰면 모자 위에 꽂아요. 새싹 핀(그림에 t:1)만 정수리에 서고, 모자와 함께 쓰지 않아요
+const PIN={g0:[214,73,181,35],g1:[212,72,181,35],g2:[208,61,172,42],g3:[212,70,181,33],g4:[217,69,181,33],g5:[213,71,181,37],g6:[214,72,181,36],g7:[208,63,181,15],g8:[211,64,181,33],g9:[207,62,181,33],b0:[211,62,182,31],b1:[216,55,180,29],b2:[209,55,180,31],b3:[213,60,181,30],b4:[211,64,181,31],b5:[213,62,181,27],b6:[207,50,181,30],b7:[209,56,181,29]};
+const topPin=(g,k)=>!!(P.item[g][k]&&P.item[g][k].t);
 // 함께 입을 수 없는 칸: 고르면 저절로 벗어요
 const OFF={one:['top','bottom','tie','outer'],top:['one'],bottom:['one'],tie:['one'],outer:['one']};
 // 윗옷 가운데 재킷·패딩처럼 걸치는 옷: 겉옷과 겹쳐 입을 수 없고, 앞이 잠긴 옷과 깃 없는 옷(NOTIE)에는 넥타이도 못 매요
@@ -36,14 +39,15 @@ const JACKET=['denimjk','puffer','varsity','blazer','track','wintop','gwtop'],NO
 // 넥타이를 매기 좋은 깃 있는 윗옷 (넥타이를 고르면 이 가운데 가진 옷을 함께 입혀요)
 const COLLAR=['dshirt','shirt','summer','checkl','checks','vest'];
 // 소매가 긴 겉옷: 안에 입은 옷이 소매·어깨 밖으로 나오지 않게 가려요
-const SLEEVED=['suitjk','suitopen','cardi','dcoat','duffle'];
+const SLEEVED=['suitjk','suitopen','cardi','dcoat','duffle','lpad','lcoat'];
 // 한 벌 옷(교복, 원피스)이나 재킷 위에도 걸칠 수 있는 겉옷
-const COAT=['dcoat','duffle','gvest'],coat=w=>!!w.outer&&COAT.includes(w.outer[0]);
+const COAT=['dcoat','duffle','gvest','lpad','lcoat'],LONG=['dcoat','lpad','lcoat'],coat=w=>!!w.outer&&COAT.includes(w.outer[0]);
 // 소매가 아주 넓은 옷: 짧은 떡볶이 코트 안에는 못 입어요
 const WIDE=['wonsam','dopo','gonryong'];
+const ROBE=['dopo','gonryong','kwaeja','cheollik'];
 const COL=[['남색','#3e4a7a'],['하늘','#7fb0e0'],['크림','#efe6d2'],['하양','#f7f5f0'],['회색','#8d9098'],['검정','#3a3940'],['빨강','#b9473f'],['카멜','#c08a55'],['노랑','#e6c35c'],['올리브','#7e8551'],['민트','#8ec8b4'],['분홍','#e6a1b3'],['보라','#9a87c8'],['갈색','#78553f']];
 // 처음 고를 때의 색
-const DEF={indoor:3,clog:3,idcard:0,dcoat:7,duffle:2,gvest:12,pantsuit:0,tweed:2,office:12,trench:7,hoodie:0,cardigan:6,blouse:3,sweat:4,denimjk:1,puffer:5,stripe:0,vest:0,pleats:4,longskirt:9,jeans:1,jogger:5,shirtdress:1,pinafore:0,hanbok:11,knitdress:2,blazer:0,summer:3,check:4,slacks:5,loafers:5,boots:13,mary:5,hightop:3,beret:6,bucket:2,cap:0,beanie:8,round:7,square:5,sunglass:5,cateye:6,halfrim:5,heart:11,scarf:6,shirt:3,varsity:0,cargo:9,dshirt:3,checkl:0,checks:1,slipper:4,tie:6,bowtie:6,suitjk:0,suitopen:4,cardi:7,suitvest:4,track:0,dress:5,phones:5,crew:3,knee:0,ankle:3,stripesock:0,tights:5,sneakers:3,sandal:7,runner:4,rainboots:8,three:0,double:4,tux:5,checksuit:13,turtle:7,longcoat:5,tailcoat:5,prince:3,ballgown:11,evening:6,party:12,lace:1,star:0,flower:10,velvet:13,royal:3,dangui:10,saekdong:6,flowerhb:11,baeja:12,dailyhb:0,wonsam:9,dopo:1,gonryong:6,kwaeja:0,cheollik:6,magoja:9,kkotsin:11,danghye:6,gomusin:3,furshoe:12,pumps:5,ribbonflat:2,strap:6,oxford:13,taesahye:5,mokhwa:5,jipsin:7,wingtip:13,monk:5,chelsea:7,tassel:13,strawhat:6,fedora:13,newsboy:7,visor:3,pompom:6,trapper:13,sailor:0,earmuffs:11,bunny:11,catear:5,santa:6,gradcap:5,witch:12,partyhat:8,bokgeon:0,ayam:6,baetssi:6,ribbonband:11,headscarf:6,checkmuf:6,stripemuf:0,snood:4,furmuf:2,silk:1,neckerchief:6,cable:2,shawl:7,denimskirt:1,tiered:2,tutu:11,button:7,sailorskirt:0,bowskirt:6,denimshorts:1,culottes:2,flare:0,widebelt:5,overall:1,tullelong:12,widejeans:0,checkpants:4,corduroy:13,sidestripe:5,cargoshorts:9,basket:6,chino:7,checkshorts:0,sweatshorts:4,beach:1,linen:3};
+const DEF={lpad:5,lcoat:7,snap:6,bobby:8,ribbonpin:6,checkbow:0,heartpin:11,starpin:8,flowerpin:3,butterfly:1,claw:2,bearpin:13,snowpin:1,indoor:3,clog:3,idcard:0,dcoat:7,duffle:2,gvest:12,pantsuit:0,tweed:2,office:12,trench:7,hoodie:0,cardigan:6,blouse:3,sweat:4,denimjk:1,puffer:5,stripe:0,vest:0,pleats:4,longskirt:9,jeans:1,jogger:5,shirtdress:1,pinafore:0,hanbok:11,knitdress:2,blazer:0,summer:3,check:4,slacks:5,loafers:5,boots:13,mary:5,hightop:3,beret:6,bucket:2,cap:0,beanie:8,round:7,square:5,sunglass:5,cateye:6,halfrim:5,heart:11,scarf:6,shirt:3,varsity:0,cargo:9,dshirt:3,checkl:0,checks:1,slipper:4,tie:6,bowtie:6,suitjk:0,suitopen:4,cardi:7,suitvest:4,track:0,dress:5,phones:5,crew:3,knee:0,ankle:3,stripesock:0,tights:5,sneakers:3,sandal:7,runner:4,rainboots:8,three:0,double:4,tux:5,checksuit:13,turtle:7,longcoat:5,tailcoat:5,prince:3,ballgown:11,evening:6,party:12,lace:1,star:0,flower:10,velvet:13,royal:3,dangui:10,saekdong:6,flowerhb:11,baeja:12,dailyhb:0,wonsam:9,dopo:1,gonryong:6,kwaeja:0,cheollik:6,magoja:9,kkotsin:11,danghye:6,gomusin:3,furshoe:12,pumps:5,ribbonflat:2,strap:6,oxford:13,taesahye:5,mokhwa:5,jipsin:7,wingtip:13,monk:5,chelsea:7,tassel:13,strawhat:6,fedora:13,newsboy:7,visor:3,pompom:6,trapper:13,sailor:0,earmuffs:11,bunny:11,catear:5,santa:6,gradcap:5,witch:12,partyhat:8,bokgeon:0,ayam:6,baetssi:6,ribbonband:11,headscarf:6,checkmuf:6,stripemuf:0,snood:4,furmuf:2,silk:1,neckerchief:6,cable:2,shawl:7,denimskirt:1,tiered:2,tutu:11,button:7,sailorskirt:0,bowskirt:6,denimshorts:1,culottes:2,flare:0,widebelt:5,overall:1,tullelong:12,widejeans:0,checkpants:4,corduroy:13,sidestripe:5,cargoshorts:9,basket:6,chino:7,checkshorts:0,sweatshorts:4,beach:1,linen:3};
 // 처음 모습은 기본 옷(공짜)으로만 입혀요. 상점이 열려 있으면 가진 옷만 저장되기 때문이에요
 const DEFAULT_LOOK={chr:'g0',wear:{top:['hoodie',0],bottom:['pleats',4],socks:['crew',3],shoes:['loafers',5]}};
 const puton=(t,v)=>{(OFF[t]||[]).forEach(k=>{if(!(t==='outer'?COAT.includes(v[0]):k==='outer'&&coat(wear)))delete wear[k]});wear[t]=v;noClash(wear,t)};
@@ -54,6 +58,7 @@ function noClash(w,t){
   const has=l=>w.top&&l.includes(w.top[0]);
   if(w.outer&&!coat(w)&&has(JACKET))delete w[t==='top'?'outer':'top'];
   if(w.tie&&has(NOTIE))delete w[t==='tie'?'top':'tie'];
+  if(w.hat&&w.pin&&(topPin('girl',w.pin[0])||topPin('boy',w.pin[0])))delete w[t==='pin'?'hat':'pin'];
   return w;
 }
 const itemsOf=(g,slot)=>slot==='hair'?Object.keys(HAIR):slot==='pet'?Object.keys(PET).filter(k=>P.pet[k]):Object.keys(P.item[g]).filter(k=>P.item[g][k].s===slot).sort((a,b)=>['one','top','bottom'].includes(slot)?(P.item[g][b].f||0)-(P.item[g][a].f||0):0);
@@ -105,9 +110,9 @@ function cover(g,k){
   const l=last.findIndex(v=>v>=0),r=W-1-[...last].reverse().findIndex(v=>v>=0);
   const make=ok=>{const m=mk(W,H),z=m.getContext('2d'),D=z.createImageData(W,H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(on(x,y)||ok(x,y,Math.abs(x-C.cx)))D.data[(y*W+x)*4+3]=255;z.putImageData(D,0,0);return m};
   // 긴 코트의 밑단(세로줄마다). 코트보다 넓은 치마는 밑단 모서리에서 비스듬히 퍼져 나와요
-  const long=k==='dcoat',a=last.findIndex(v=>v>hem-40),z2=W-1-[...last].reverse().findIndex(v=>v>hem-40),line=x=>x<a?last[a]+(a-x)*1.3:x>z2?last[z2]+(x-z2)*1.3:last[x];
+  const long=LONG.includes(k),a=last.findIndex(v=>v>hem-40),z2=W-1-[...last].reverse().findIndex(v=>v>hem-40),line=x=>x<a?last[a]+(a-x)*1.3:x>z2?last[z2]+(x-z2)*1.3:last[x];
   const sl=Math.max(...last.slice(l,l+30)),sr=Math.max(...last.slice(r-29,r+1));   // 짧은 코트의 소매 끝 높이
-  return coverMemo[g+k]={hem,
+  return coverMemo[g+k]={hem,l:a,r:z2,
     top:make((x,y,d)=>d<50&&y<=hem),
     // 긴 코트: 맨몸은 지우개(e)로만 지우고, 아래옷과 한 벌 옷은 코트 밑단 아래로 나온 곳도 보여요
     body:long?null:make((x,y,d)=>d<50||y>last[Math.min(r,Math.max(l,x))]),
@@ -150,9 +155,17 @@ function idCard(x,c,g,w,it,wr){
   x.restore();
 }
 // 후드티 위에 겉옷을 입으면 모자와 끈을 겉옷 밖으로 꺼내요: 모자 자리의 겉옷은 빼고 그린 다음, 모자를 위에 다시 그려요
+// 롱패딩은 제 모자가 후드보다 넓어서, 후드 모양만큼만 빼고 양옆의 패딩 모자는 남겨요
+function hoodTop(im,ix,iy,n,up){
+  const v=mk(im.width,im.height),q=v.getContext('2d',{willReadFrequently:true});q.drawImage(im,0,0);const A=q.getImageData(0,0,v.width,v.height).data,o=[];
+  for(let x=Math.ceil(n[0][0])+2;x<=n[n.length-1][0]-2;x++){let y=0;while(y<v.height-1&&!(A[(y*v.width+Math.round(x-ix))*4+3]>150))y++;o.push([x,y+iy+2])}
+  const m=o.length>>1,pk=l=>l.reduce((a,b)=>b[1]<a[1]?b:a)[0],l=pk(o.slice(0,m)),r=pk(o.slice(m));   // 목이 나오는 가운데는 위까지 비워요
+  return o.map(([x,y])=>[x,x>l&&x<r?up:y]);
+}
 function overHood(x,g,w,it,h,c){
   const i=dye(g,w[0],w[1]),z=it.z||1,n=h.n,r=n[n.length-1];
-  x.save();x.beginPath();x.rect(-PAD,-TOP,P.char[g].w+2*PAD,P.char[g].h+TOP);x.moveTo(n[0][0],-TOP);for(const p of n)x.lineTo(p[0],p[1]);x.lineTo(r[0],-TOP);x.closePath();x.clip('evenodd');
+  const up=w[0]==='lpad'?hoodTop(h.h.img,h.h.x,h.h.y,n,-TOP).reverse():[[r[0],-TOP],[n[0][0],-TOP]];
+  x.save();x.beginPath();x.rect(-PAD,-TOP,P.char[g].w+2*PAD,P.char[g].h+TOP);n.concat(up).forEach((p,j)=>j?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.clip('evenodd');
   x.drawImage(i,it.x,it.y,i.width/z,i.height/z);x.restore();x.drawImage(dye(g,'hoodie',c,'h'),h.h.x,h.h.y);
 }
 function render(c,out,wr=wear,s=1){
@@ -176,13 +189,18 @@ function render(c,out,wr=wear,s=1){
       if(k&&P.item[g][k]&&!OPEN.includes(k)){const t=mk(C.w,C.h),y=t.getContext('2d');y.drawImage(i,0,0);y.globalCompositeOperation='destination-out';y.drawImage(trim(g,k),0,0);i=t}
       x.drawImage(i,0,0);continue}
     const w=wr[L],it=w&&P.item[g][w[0]];if(!it)continue;
-    if(L==='top'&&ow)x.drawImage(cut(C,dye(g,w[0],w[1]),it.x,it.y,ow.top,it.z),0,0);
-    else if(ow&&(L==='one'||L==='bottom'&&ow.low))x.drawImage(cut(C,dye(g,w[0],w[1]),it.x,it.y,L==='one'?ow.one:ow.low,it.z),0,0);
+    // 긴 코트보다 아주 조금 긴 치마는 밑단이 지저분하게 삐져나오지 않게 코트 안에 감춰요
+    if(ow&&ow.low&&L!=='outer'&&['one','bottom'].includes(L)&&it.y+it.img.height/(it.z||1)<ow.hem+34){if(L==='one')x.drawImage(cut(C,dye(g,w[0],w[1]),it.x,it.y,ow.top,it.z),0,0)}
+    else if(L==='top'&&ow)x.drawImage(cut(C,dye(g,w[0],w[1]),it.x,it.y,ow.top,it.z),0,0);
+    else if(ow&&(L==='one'||L==='bottom'&&ow.low)){
+      // 도포·곤룡포·쾌자·철릭은 롱패딩·롱코트보다 조금만 길어서, 밑단이 코트 옆으로 뾰족하게 나오지 않게 코트 너비만큼만 보여요
+      const m=cut(C,dye(g,w[0],w[1]),it.x,it.y,L==='one'?ow.one:ow.low,it.z),q=ow.hem>740&&ROBE.includes(w[0])?ow.l+3:0,W=q?ow.r-3-q:C.w;x.drawImage(m,q,0,W,C.h,q,0,W,C.h)}
     // 앞이 잠긴 겉옷 아래로 넥타이 끝이 나오지 않게 윗부분만 그려요
-    else if(L==='tie'&&wr.outer&&['suitjk','suitvest','dcoat','duffle','gvest'].includes(wr.outer[0])){const i=dye(g,w[0],w[1]),z=it.z||1,h=Math.min(i.height/z,330-it.y);x.drawImage(i,0,0,i.width,h*z,it.x,it.y,i.width/z,h)}
+    else if(L==='tie'&&wr.outer&&['suitjk','suitvest',...COAT].includes(wr.outer[0])){const i=dye(g,w[0],w[1]),z=it.z||1,h=Math.min(i.height/z,330-it.y);x.drawImage(i,0,0,i.width,h*z,it.x,it.y,i.width/z,h)}
     else if(L==='outer'&&wr.top&&P.item[g][wr.top[0]]&&P.item[g][wr.top[0]].h)overHood(x,g,w,it,P.item[g][wr.top[0]],wr.top[1]);
     else if(L==='card')idCard(x,c,g,w,it,wr);
     else if(L==='face'){const i=dye(g,w[0],w[1]),e=EYE[c]||EYE.g0;x.drawImage(i,e[0]+it.x,e[1]+it.y,i.width/it.z,i.height/it.z)}   // x,y는 눈 한가운데부터의 거리
+    else if(L==='pin'){const i=dye(g,w[0],w[1]),a=PIN[c]||PIN.g0,o=it.t?2:0;x.drawImage(i,a[o]+it.x,a[o+1]+it.y,i.width/it.z,i.height/it.z)}   // x,y는 꽂는 자리부터의 거리
     else{const i=dye(g,w[0],w[1]),z=it.z||1;x.drawImage(i,it.x,it.y,i.width/z,i.height/z)}
     // 덮는 그림(o): 하복 셔츠에 그려진 넥타이는 다른 넥타이를 매면 가리고, 슬리퍼·샌들의 발가락은 양말을 신으면 양말 색으로 가려요
     // 실내화는 양말이 신발 밖으로 비치는 곳도 지워요

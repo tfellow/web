@@ -74,7 +74,7 @@ function draw(){
  document.querySelectorAll('canvas.person:not([data-drawn])').forEach(async canvas=>{
   canvas.dataset.drawn='1'
   try{
-   parts ||= loadParts('../planet/parts2.json?v=16')
+   parts ||= loadParts('../planet/parts2.json?v=17')
    await parts
    if(!canvas.isConnected)return
    const avatar=cleanLook(home.avatar||DEFAULT_LOOK)

@@ -2,7 +2,7 @@
  * 어느 앱에서나 내 캐릭터의 얼굴(가슴 위)을 가볍게 보여 줘요. 옷 그림 전체(parts2.json, 4.4MB)를 받지 않고
  * planet/face/ 에서 그 캐릭터에 필요한 조각만 받아요 (한 명에 그림 3~8장, 모두 합쳐 100KB 이하).
  *
- * 쓰는 법: <script src="../assets/mv-face.js?v=10" defer></script> 를 넣고
+ * 쓰는 법: <script src="../assets/mv-face.js?v=11" defer></script> 를 넣고
  *   <mv-face look="pl:g0;top=cardigan.6;hat=beret.6"></mv-face>   크기는 글자 크기를 따라가요 (1.3em)
  *   <mv-face nick="상식요정" size="30"></mv-face>   닉네임만 쓰면 서버(pl_looks)에서 그 캐릭터를 찾아 그려요. size 는 px.
  *       캐릭터가 없으면 닉네임 첫 글자 동그라미가 나와요. quiet 를 붙이면 캐릭터가 없을 때 아무것도 안 나와요.
@@ -15,8 +15,8 @@
 (function(){
 "use strict";
 if(window.mvFace)return;
-const V=10,SIZE=240,DOWN=36,BASE=new URL("../planet/face/",document.currentScript.src).href;
-const SLOTS=["top","one","tie","outer","neck","face","hat","hair"],ORDER=["one","top","tie","outer","HEAD","neck","face","hat"];
+const V=11,SIZE=240,DOWN=36,BASE=new URL("../planet/face/",document.currentScript.src).href;
+const SLOTS=["top","one","tie","outer","neck","face","hat","hair","pin"],ORDER=["one","top","tie","outer","HEAD","neck","face","hat","pin"];
 const RE=/^pl:(g[0-9]|b[0-7])((?:;[a-z]{2,6}=[a-z0-9]{2,16}\.\d{1,2}){0,8})$/;
 let meta=null;
 const getMeta=()=>meta||(meta=fetch(BASE+"meta.json?v="+V).then(r=>{if(!r.ok)throw new Error("face "+r.status);return r.json()}).catch(e=>{meta=null;throw e}));
@@ -46,6 +46,7 @@ function parse(s,M){
   if(w.one)for(const k of M.off.one)if(k!=="outer"||!coat)delete w[k];
   if(w.outer&&!coat&&w.top&&M.jacket.includes(w.top[0]))delete w.top;
   if(w.tie&&w.top&&M.notie.includes(w.top[0]))delete w.tie;
+  if(w.hat&&w.pin&&M[g].item[w.pin[0]].t)delete w.pin;   // 새싹 핀은 모자와 함께 쓰지 않아요
   return {g,n:g[0],h:+m[1][1],chr:m[1],w};
 }
 // 파란색으로 그린 부분만 고른 색으로 (planet/dress.js 의 dye 와 같은 셈)
@@ -97,6 +98,13 @@ function trim(im,it,k){
 }
 function cut(im,x0,y0,m,z=1){const v=mk(SIZE,SIZE),x=ctx(v);x.drawImage(im,x0,y0,im.width/z,im.height/z);x.globalCompositeOperation="destination-in";x.drawImage(m,0,0);return v}
 
+// 롱패딩 위의 후드티 모자: 후드 모양만큼만 빼요 (dress.js 의 hoodTop)
+function hoodTop(im,ix,iy,n){
+  const v=mk(im.width,im.height),q=ctx(v);q.drawImage(im,0,0);const A=q.getImageData(0,0,v.width,v.height).data,o=[];
+  for(let x=Math.ceil(n[0][0])+2;x<=n[n.length-1][0]-2;x++){let y=0;while(y<v.height-1&&!(A[(y*v.width+Math.round(x-ix))*4+3]>150))y++;o.push([x,y+iy+2])}
+  const m=o.length>>1,pk=l=>l.reduce((a,b)=>b[1]<a[1]?b:a)[0],l=pk(o.slice(0,m)),r=pk(o.slice(m));
+  return o.map(([x,y])=>[x,x>l&&x<r?0:y]);
+}
 async function draw(s){
   const M=await getMeta(),L=parse(s,M);if(!L)throw new Error("face look");
   const C=M[L.g],I=C.item,w=L.w,n=L.n,A={},jobs=[["body",n+"-body"],["head",n+"-head"+L.h]];
@@ -105,7 +113,8 @@ async function draw(s){
   await Promise.all(jobs.map(([k,f])=>load(f).then(i=>A[k]=i)));
   const v=mk(SIZE,SIZE),x=ctx(v);x.imageSmoothingQuality="high";
   // 얼굴 크기는 모자와 상관없이 같아요. 모자가 높으면 그림을 아래로 내려서 모자 위가 보이게 해요 (마법사 모자 끝은 살짝 잘려요)
-  x.setTransform(1,0,0,1,0,w.hat?Math.min(DOWN,-(I[w.hat[0]].up||0)):0);
+  const ph=w.pin&&I[w.pin[0]].t?M.pin[L.chr][3]+I[w.pin[0]].y-16:0;   // 정수리에 서는 핀의 맨 위 (동그라미 안에 잎이 다 보이게 조금 더 내려요)
+  x.setTransform(1,0,0,1,0,w.hat?Math.min(DOWN,-(I[w.hat[0]].up||0)):Math.min(DOWN,Math.max(0,-ph)));
   const ow=w.outer&&M.sleeved.includes(w.outer[0])&&A.outer?cover(A.outer,I[w.outer[0]],C.cx):null;
   if(ow)x.drawImage(cut(A.body,C.body[0],C.body[1],ow.body),0,0);else x.drawImage(A.body,C.body[0],C.body[1]);
   x.globalCompositeOperation="destination-out";
@@ -124,9 +133,11 @@ async function draw(s){
     if((k==="top"||k==="one")&&ow)x.drawImage(cut(i,it.x,it.y,ow.top,z),0,0);
     else if(k==="outer"&&A["top-h"]){   // 후드티 모자는 겉옷 밖으로 (dress.js 의 overHood)
       const h=I[w.top[0]],n=h.n,r=n[n.length-1];
-      x.save();x.beginPath();x.rect(0,0,SIZE,SIZE);x.moveTo(n[0][0],0);for(const p of n)x.lineTo(p[0],p[1]);x.lineTo(r[0],0);x.closePath();x.clip("evenodd");
+      const up=w.outer[0]==="lpad"?hoodTop(A["top-h"],h.h[0],h.h[1],n).reverse():[[r[0],0],[n[0][0],0]];
+      x.save();x.beginPath();x.rect(0,0,SIZE,SIZE);n.concat(up).forEach((p,j)=>j?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.clip("evenodd");
       x.drawImage(i,it.x,it.y,i.width/z,i.height/z);x.restore();x.drawImage(dye(A["top-h"],M.col[w.top[1]]),h.h[0],h.h[1])}
     else if(k==="face"){const e=M.eye[L.chr];x.drawImage(i,e[0]+it.x,e[1]+it.y,i.width/z,i.height/z)}
+    else if(k==="pin"){const a=M.pin[L.chr],o=it.t?2:0;x.drawImage(i,a[o]+it.x,a[o+1]+it.y,i.width/z,i.height/z)}
     else x.drawImage(i,it.x,it.y,i.width/z,i.height/z);
     if(A[k+"-o"])x.drawImage(dye(A[k+"-o"],M.col[w[k][1]]),it.o[0],it.o[1]);   // 옷에 그려진 넥타이를 덮어요
   }

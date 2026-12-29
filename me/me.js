@@ -189,8 +189,8 @@ async function showLook(email, admin, look) {
     if (!has && admin) return; // 선생님 미리보기: 캐릭터가 없는 학생
     const a = document.createElement(admin ? "div" : "a"); a.className = "me-look"; if (!admin) a.href = "../planet/";
     if (has) {
-      await loadJs("../planet/dress.js?v=15");
-      await window.eval("loadParts")("../planet/parts2.json?v=16");
+      await loadJs("../planet/dress.js?v=16");
+      await window.eval("loadParts")("../planet/parts2.json?v=17");
       const E = window.eval("({ render, cleanLook })"), l = E.cleanLook(row), v = E.render(l.chr, null, l.wear, .8);
       v.setAttribute("role", "img"); v.setAttribute("aria-label", "내 캐릭터"); a.append(v);
     }

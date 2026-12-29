@@ -13,7 +13,7 @@ let api=null,timer=0,dirty=false,saving=false;
 let S=null,mode='shop',base=null,tryBg=null,got=0;
 const clone=o=>JSON.parse(JSON.stringify(o)),shop=()=>!!S&&(S.open||S.admin),locked=()=>!!S&&S.open&&!S.admin,plain=t=>t==='hair'||t==='pet';
 const id=(G,t,k)=>(plain(t)?t:G+'.'+t)+'.'+k,price=(G,t,k)=>S.items[id(G,t,k)];
-// 가진 색 번호들. 기본 옷(값 0)은 모든 색
+// 가진 색 번호들. 기본 옷(값 0)은 모든 색. 한 번 사면 모든 색이 공짜인 것(S.any: 슬리퍼)은 서버가 S.own 에 14가지 색을 모두 넣어 줘요
 const mine=(G,t,k)=>price(G,t,k)===0||S.admin?COL.map((_,i)=>i):S.own[id(G,t,k)]||[];
 const has=(G,t,k,c)=>!locked()||(plain(t)||fixed(G,k)?mine(G,t,k).length>0:mine(G,t,k).includes(c));
 const label=(G,t,k)=>t==='hair'?HAIR[k][0]+' 머리':t==='pet'?PET[k][0]:NM[G][k]||k;
@@ -135,6 +135,7 @@ function paint(){
   $('ch').textContent=cur?`${NM[g()][cur[0]]} 색깔: ${COL[cur[1]][0]}`:'색깔';
   const ownC=cur&&locked()?mine(g(),tab,cur[0]):null;
   if(cur){COL.forEach(([n,h],i)=>{if(ownC&&mode==='mine'&&!ownC.includes(i))return;const b=btn($('cols'),'',i===cur[1],()=>{if(cur[1]!==i){cur[1]=i;change()}});b.style.background=h;b.setAttribute('aria-label',n+(ownC&&ownC.includes(i)?' (가진 색)':''));b.title=n;if(ownC&&ownC.length<COL.length&&ownC.includes(i))b.classList.add('mine')});
+    if(ownC&&!ownC.length&&(S.any||[]).includes(id(g(),tab,cur[0])))$('cols').append(para('한 번 사면 모든 색을 별 없이 바꿀 수 있어요.'));
     if(ownC&&mode==='mine'&&ownC.length<COL.length)$('cols').append(para('다른 색은 별 상점에서 ⭐ 1개로 더할 수 있어요.'))}
   else $('cols').innerHTML='<p>먼저 위에서 하나를 골라 주세요.</p>';
 }
@@ -218,7 +219,7 @@ function wire(){
   $('snap').onclick=()=>openPhoto();
   $('rand').onclick=()=>{const r=n=>Math.floor(Math.random()*n),G=g(),pick=k=>{const l=itemsOf(G,k).filter(i=>!locked()||mine(G,k,i).length);if(!l.length)return;const i=l[r(l.length)],o=locked()?mine(G,k,i):null;puton(k,[i,o?o[r(o.length)]:r(COL.length)])};
     const pet=wear.pet,hair=wear.hair;wear={};if(r(5)<1&&itemsOf(G,'one').length)pick('one');else{pick('top');pick('bottom')}if(r(10)<7)pick('socks');pick('shoes');if(pet)wear.pet=pet;if(hair)wear.hair=hair;
-    if(!wear.one&&r(3)<1)pick('outer');if(wear.outer&&wear.top&&COLLAR.includes(wear.top[0])&&r(2))pick('tie');if(r(5)<2)pick('hat');if(r(10)<3)pick('face');if(r(5)<1)pick('neck');change()};
+    if(!wear.one&&r(3)<1)pick('outer');if(wear.outer&&wear.top&&COLLAR.includes(wear.top[0])&&r(2))pick('tie');if(r(5)<2)pick('hat');if(r(10)<3)pick('face');if(r(5)<1)pick('neck');if(r(6)<1)pick('pin');change()};
   // 저장하기 전에 창을 닫으면 알려 줘요
   window.addEventListener('beforeunload',e=>{if(dirty||saving||skyT){e.preventDefault();e.returnValue=''}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&skyT)saveSky();if(document.hidden&&dirty)save();
@@ -230,7 +231,7 @@ function wire(){
 let parts=null;
 window.PL={
   // 교사 화면도 그림이 필요해서 따로 불러요
-  ready:()=>parts||(parts=loadParts("parts2.json?v=16")),
+  ready:()=>parts||(parts=loadParts("parts2.json?v=17")),
   async start(o){
     api=o.api;$('loading').hidden=false;
     try{await window.PL.ready()}catch(e){console.warn(e);$('loading').textContent='그림을 불러오지 못했어요. 새로고침해 주세요.';return}

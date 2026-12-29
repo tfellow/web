@@ -9,7 +9,7 @@ language sql immutable set search_path = '' as $$
   select case when p_chr ~ '^(g[0-9]|b[0-7])$' then 'pl:' || p_chr || coalesce((
     select string_agg(';' || s.k || '=' || (p_wear -> s.k ->> 0) || '.'
              || case when p_wear -> s.k ->> 1 ~ '^\d{1,2}$' then p_wear -> s.k ->> 1 else '0' end, '' order by s.i)
-      from unnest(array['top', 'one', 'tie', 'outer', 'neck', 'face', 'hat', 'hair']) with ordinality s(k, i)
+      from unnest(array['top', 'one', 'tie', 'outer', 'neck', 'face', 'hat', 'hair', 'pin']) with ordinality s(k, i)
      where jsonb_typeof(p_wear -> s.k) = 'array' and p_wear -> s.k ->> 0 ~ '^[a-z0-9]{2,16}$'), '') end
 $$;
 revoke all on function public.pl_code(text, jsonb) from public, anon, authenticated;

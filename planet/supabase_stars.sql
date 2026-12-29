@@ -24,6 +24,8 @@ create table if not exists public.pl_items (
   price  int not null check (price between 0 and 500),
   active boolean not null default true
 );
+-- 한 번 사면 모든 색을 별 없이 바꾸는 아이템 (2026-12-29 선생님 결정: 슬리퍼)
+alter table public.pl_items add column if not exists anycolor boolean not null default false;
 create table if not exists public.pl_own (
   user_id uuid not null references auth.users(id) on delete cascade,
   item    text not null references public.pl_items(id),
@@ -153,6 +155,18 @@ on conflict (id) do nothing;
 insert into public.pl_items (id, price) values
   ('girl.outer.dcoat',5), ('girl.outer.duffle',5), ('girl.outer.gvest',5), ('boy.outer.dcoat',5), ('boy.outer.duffle',5), ('boy.outer.gvest',5)
 on conflict (id) do nothing;
+-- 2026-12-29 롱패딩, 롱코트, 머리핀 18가지 (똑딱핀과 실핀은 기본 아이템)
+insert into public.pl_items (id, price) values
+  ('girl.outer.lpad',5), ('girl.outer.lcoat',5), ('girl.pin.snap',0), ('girl.pin.bobby',0), ('girl.pin.ribbonpin',2), ('girl.pin.checkbow',2),
+  ('girl.pin.heartpin',2), ('girl.pin.starpin',2), ('girl.pin.flowerpin',2), ('girl.pin.butterfly',2), ('girl.pin.pearl',2), ('girl.pin.claw',2),
+  ('girl.pin.bearpin',2), ('girl.pin.snowpin',2), ('girl.pin.cherry',2), ('girl.pin.berry',2), ('girl.pin.tangerine',2), ('girl.pin.clover',2),
+  ('girl.pin.rainbow',2), ('girl.pin.sprout',2), ('boy.outer.lpad',5), ('boy.outer.lcoat',5), ('boy.pin.snap',0), ('boy.pin.bobby',0),
+  ('boy.pin.ribbonpin',2), ('boy.pin.checkbow',2), ('boy.pin.heartpin',2), ('boy.pin.starpin',2), ('boy.pin.flowerpin',2), ('boy.pin.butterfly',2),
+  ('boy.pin.pearl',2), ('boy.pin.claw',2), ('boy.pin.bearpin',2), ('boy.pin.snowpin',2), ('boy.pin.cherry',2), ('boy.pin.berry',2),
+  ('boy.pin.tangerine',2), ('boy.pin.clover',2), ('boy.pin.rainbow',2), ('boy.pin.sprout',2)
+on conflict (id) do nothing;
+-- 2026-12-29 슬리퍼는 한 번 사면 색을 별 없이 바꿔요
+update public.pl_items set anycolor = true where id in ('girl.shoes.slipper', 'boy.shoes.slipper') and not anycolor;
 
 -- MY Daily 배경 값도 낮춰요 (처음 값 그대로일 때만)
 update public.md_items m set price = v.n from (values ('snow',15,8),('cherry',20,10),('sea',25,12),('aurora',30,14),('library',40,16),('balloon',50,20)) v(id, o, n)
@@ -285,7 +299,8 @@ begin
   if auth.uid() is null or (tg_op = 'UPDATE' and new.chr = old.chr and new.wear = old.wear)
      or not coalesce((select shop_open from pl_config where id = 1), false) or public.is_admin() then return new; end if;
   if exists (select 1 from pl_worn(new.chr, new.wear) w
-      where w.item is null or not exists (select 1 from pl_own o where o.user_id = new.user_id and o.item = w.item and o.color = w.color)) then
+      where w.item is null or not exists (select 1 from pl_own o where o.user_id = new.user_id and o.item = w.item
+        and (o.color = w.color or exists (select 1 from pl_items i where i.id = w.item and i.anycolor and w.color < 14)))) then
     raise exception 'PL_NOT_OWNED'; end if;
   return new;
 end $$;
@@ -328,7 +343,11 @@ begin
     'today', (select coalesce(sum(n), 0) from pl_stars where user_id = u and day = md_today() and app not in ('gift', 'bonus', 'teacher')),
     'cap', (select day_cap from pl_config where id = 1),
     'items', (select jsonb_object_agg(id, price) from pl_items where active),
-    'own', coalesce((select jsonb_object_agg(item, c) from (select item, jsonb_agg(color order by at, color) c from pl_own where user_id = u group by item) o), '{}'),
+    'own', coalesce((select jsonb_object_agg(item, c) from (select item, jsonb_agg(color order by at, color) c from (
+        select item, color, at from pl_own where user_id = u
+        union all select i.id, k, 'infinity' from pl_items i cross join generate_series(0, 13) k where i.anycolor
+          and exists (select 1 from pl_own o where o.user_id = u and o.item = i.id) and not exists (select 1 from pl_own o where o.user_id = u and o.item = i.id and o.color = k)) a group by item) o), '{}'),
+    'any', coalesce((select jsonb_agg(id) from pl_items where active and anycolor), '[]'),
     'bgs', coalesce((select jsonb_agg(jsonb_build_object('id', id, 'name', name, 'price', price) order by sort) from md_items where active), '[]'),
     'bgown', coalesce((select jsonb_agg(item order by at) from md_owned where user_id = u), '[]'),
     'bg', (select equip from md_users where user_id = u),
@@ -361,7 +380,7 @@ begin
       select price into p from pl_items where id = it and active;
       if p is null or p = 0 or c > 13 then raise exception 'PL_BAD'; end if;
       if it like 'hair.%' or it like 'pet.%' then c := 0; end if;
-      if exists (select 1 from pl_own where user_id = u and item = it and color = c) then raise exception 'PL_OWNED'; end if;
+      if exists (select 1 from pl_own where user_id = u and item = it and (color = c or (select anycolor from pl_items where id = it))) then raise exception 'PL_OWNED'; end if;
       if exists (select 1 from pl_own where user_id = u and item = it) then p := 1; end if;  -- 색만 더하기
       insert into pl_own (user_id, item, color, price) values (u, it, c, p);
     end if;
@@ -502,7 +521,8 @@ begin
   if p > 1 and exists (select 1 from pl_own where user_id = u and item = p_item and color <> p_color) then raise exception 'PL_COLOR_FIRST'; end if;
   delete from pl_own where user_id = u and item = p_item and color = p_color;
   update pl_avatars a set wear = a.wear - w.slot from pl_worn((select chr from pl_avatars where user_id = u), (select wear from pl_avatars where user_id = u)) w
-    where a.user_id = u and w.item = p_item and w.color = p_color;
+    where a.user_id = u and w.item = p_item and case when (select anycolor from pl_items where id = p_item)
+      then not exists (select 1 from pl_own where user_id = u and item = p_item) else w.color = p_color end;
 end $$;
 
 create or replace function public.pl_star_app_set(p_app text, p_on boolean) returns void
