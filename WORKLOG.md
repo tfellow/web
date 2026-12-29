@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-29 · Claude · `mindreader/`, `mindreader-open/` · (선생님 요청) 게임을 마친 뒤 인쇄하는 학습지의 2~8번 단어를 인쇄할 때마다 새로 뽑음(전에는 늘 앞의 7단어). 1번은 방금 게임에 나온 단어 (core/game.js pickRandom, 원본 ★Antigravity★ 폴더도 같게) · 이 커밋
 - 2026-12-29 · Claude · `mindreader/`, `mindreader-open/` · (선생님 요청) 게임을 마친 뒤 인쇄하는 학습지의 힌트를 단어마다 다른 영영풀이로 바꿈(전에는 질문 문장이라 여러 문제가 똑같았음). 풀이에 정답이 들어 있으면 ____로 가림 (core/game.js prepareAndPrintWorksheet, 원본 ★Antigravity★ 폴더도 같게) · 이 커밋
 - 2026-12-29 · Claude · `mindreader/`, `mindreader-open/` · (선생님 요청) A4 학습지에서 번호가 두 번 나오고 10번부터 앞 번호가 잘리던 것 고침: 목록 번호를 숨기고 글 안의 번호만 남김 (core/style.css v3, 원본 ★Antigravity★ 폴더도 같게) · 이 커밋
 - 2026-12-29 · Claude · danuhsup · (선생님 요청) 선생님 캐릭터를 MY Planet 아바타로 교체: 한마디(교사·학생 화면)와 단원 테스트 결과. 아바타를 바꾸면 저절로 바뀜(서버 함수 ds_teacher_look, `danuhsup/supabase_ds_teacher_look.sql` 실행 필요), 예전 그림 12장 삭제, 설명서 갱신 · 이 커밋

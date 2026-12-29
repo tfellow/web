@@ -11,6 +11,7 @@ import {
   getCharacterMood, findAnswerDiffs, calculateMindReaderScore,
   createReverseSession, classifyReverseCards, getQuestionGroup,
   askReverseQuestion, getReverseChoices, submitReverseGuess, calculateReverseScore,
+  shuffleSeeded,
 } from './engine.js';
 import { renderCharacterSvg, MOOD_META, iconSvg } from './character.js';
 import { playTap, playConfident, playSuccess, playOops, speak, stopSpeak } from './audio.js';
@@ -55,6 +56,8 @@ export function codeToEnglishChar(code) {
 }
 
 /* ---------- Print Worksheet Generator (A4 Page 1 Questions / Page 2 Answers) ---------- */
+const pickRandom = (items, n) => shuffleSeeded(items, Math.random).slice(0, n);
+
 // 풀이에 정답이 그대로 들어 있으면 빈칸으로 가려요 (예: orange → a thick ____ peel)
 function hideAnswer(text, word) {
   const parts = String(word || '').trim().split(/[\s-]+/).filter(Boolean).map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
@@ -475,7 +478,7 @@ export function mountMindReader(container, {
       onNavigate?.(`#/reverse?cat=${encodeURIComponent(categoryGroup)}`);
     });
     container.querySelector('#mr-print')?.addEventListener('click', () => {
-      const sample = [w, ...session.words.filter(x => x.id !== w.id).slice(0, 7)];
+      const sample = [w, ...pickRandom(session.words.filter(x => x.id !== w.id), 7)]; // 인쇄할 때마다 새로 뽑아요
       prepareAndPrintWorksheet({ title: 'MY Mind Reader 단어 정리지', words: sample, knowledge });
     });
     container.querySelector('#mr-home')?.addEventListener('click', () => {
@@ -1115,7 +1118,7 @@ export function mountReverse(container, {
       render();
     });
     container.querySelector('#rv-print')?.addEventListener('click', () => {
-      const sample = [w, ...session.pool.filter(x => x.id !== w.id).slice(0, 7)];
+      const sample = [w, ...pickRandom(session.pool.filter(x => x.id !== w.id), 7)]; // 인쇄할 때마다 새로 뽑아요
       prepareAndPrintWorksheet({ title: 'MY Mind Reader 내가 맞힐래 학습지', words: sample, knowledge });
     });
     container.querySelector('#rv-home')?.addEventListener('click', () => { stopSpeak(); onNavigate?.('#/'); });
