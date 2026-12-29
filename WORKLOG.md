@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-29 · Claude · `mindreader/`, `mindreader-open/` · (선생님 요청) 게임을 마친 뒤 인쇄하는 학습지의 힌트를 단어마다 다른 영영풀이로 바꿈(전에는 질문 문장이라 여러 문제가 똑같았음). 풀이에 정답이 들어 있으면 ____로 가림 (core/game.js prepareAndPrintWorksheet, 원본 ★Antigravity★ 폴더도 같게) · 이 커밋
 - 2026-12-29 · Claude · `mindreader/`, `mindreader-open/` · (선생님 요청) A4 학습지에서 번호가 두 번 나오고 10번부터 앞 번호가 잘리던 것 고침: 목록 번호를 숨기고 글 안의 번호만 남김 (core/style.css v3, 원본 ★Antigravity★ 폴더도 같게) · 이 커밋
 - 2026-12-29 · Claude · danuhsup · (선생님 요청) 선생님 캐릭터를 MY Planet 아바타로 교체: 한마디(교사·학생 화면)와 단원 테스트 결과. 아바타를 바꾸면 저절로 바뀜(서버 함수 ds_teacher_look, `danuhsup/supabase_ds_teacher_look.sql` 실행 필요), 예전 그림 12장 삭제, 설명서 갱신 · 이 커밋
 - 2026-12-29 · Claude · **planet (parts2.json v17, dress.js v16, app.js v22, face/, guide.html, supabase_stars.sql, supabase_looks.sql)**, assets/mv-face.js v11 (불러오는 모든 페이지의 번호도), daily·me·myeverse·wordchain/js/avatar.js 번호 · (선생님 요청) 머리핀 칸(pin) 18가지, 롱패딩(lpad)·롱코트(lcoat), 슬리퍼는 한 번 사면 모든 색이 공짜(pl_items.anycolor). 올릴 때 SQL 두 파일을 먼저 실행해요

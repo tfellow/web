@@ -55,6 +55,12 @@ export function codeToEnglishChar(code) {
 }
 
 /* ---------- Print Worksheet Generator (A4 Page 1 Questions / Page 2 Answers) ---------- */
+// 풀이에 정답이 그대로 들어 있으면 빈칸으로 가려요 (예: orange → a thick ____ peel)
+function hideAnswer(text, word) {
+  const parts = String(word || '').trim().split(/[\s-]+/).filter(Boolean).map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  return parts.length ? text.replace(new RegExp(`\\b${parts.join('[\\s-]+')}\\b`, 'gi'), '____') : text;
+}
+
 export function prepareAndPrintWorksheet({ title = 'MY Mind Reader 학습지', words = [], knowledge = null } = {}) {
   let root = document.getElementById('print-root');
   if (!root) {
@@ -68,13 +74,11 @@ export function prepareAndPrintWorksheet({ title = 'MY Mind Reader 학습지', w
 
   const qItems = list.map((w, idx) => {
     const hints = [];
-    if (w.a && knowledge) {
-      const sents = buildSummaryParagraph([], w, knowledge).slice(0, 3);
-      hints.push(...sents);
-    } else {
-      if (w.en) hints.push(formatDefinition(w.en));
-      if (w.ko) hints.push(`뜻 힌트: ${w.ko}`);
-    }
+    const known = !!(w.a && knowledge);
+    // 단어마다 다른 영영풀이가 먼저예요. 풀이가 없는 단어만 질문 문장으로 대신해요.
+    if (w.en) hints.push(hideAnswer(formatDefinition(w.en), w.w));
+    else if (known) hints.push(...buildSummaryParagraph([], w, knowledge).slice(0, 3));
+    if (w.ko && !known) hints.push(`뜻 힌트: ${w.ko}`);
     const first = String(w.w || '').trim()[0] || '';
     const len = String(w.w || '').replace(/\s+/g, '').length;
     return `
