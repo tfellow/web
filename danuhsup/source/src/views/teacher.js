@@ -1,7 +1,7 @@
 // 교사 화면: 대시보드(반별), 학생별, 단어 분석, 테스트, 단어장 관리
 import { S } from '../lib/state.js';
 import { allBooks, getBook, getWord, normalizeBook, rowsFromSheet, setCustomBooks, bookSettings, setBookSettings, originalName, removeBook } from '../data/books.js';
-import { teacherImg } from '../lib/teacher.js';
+import { teacherImg, refreshTeacher } from '../lib/teacher.js';
 import { levelOf, liveStreak, isMastered, isSeen, BADGES, BOX_LABEL } from '../lib/game.js';
 import { esc, dayNum, dayNumToKey, keyToDayNum, pct, avg, sum, modal, toast, fmtDate, daysAgoText, downloadCSV, ls, speak } from '../lib/util.js';
 import { heatmap } from './student.js';
@@ -97,11 +97,11 @@ function noticeEditor(main, go) {
   const save = async notice => {
     const prev = bookSettings(), next = { ...prev, notice };
     setBookSettings(next);
-    try { await S.store.saveBook({ ...next, id: '_settings', updatedAt: Date.now() }); toast(notice ? '학생 홈에 올렸어요.' : '한마디를 내렸어요.', 'good'); }
+    try { await S.store.saveBook({ ...next, id: '_settings', updatedAt: Date.now() }); refreshTeacher(true); toast(notice ? '학생 홈에 올렸어요.' : '한마디를 내렸어요.', 'good'); }
     catch (e) { setBookSettings(prev); toast('저장 실패: ' + e.message, 'bad'); }
     go('t_dash');
   };
-  main.querySelector('#nform').addEventListener('submit', e => { e.preventDefault(); const text = main.querySelector('#ntext').value.trim(); if (!text) return save(null); save({ text, grade: +main.querySelector('#ngrade').value, from: (S.user.name || '').replace(/\s*선생님$/, ''), ts: Date.now() }); });
+  main.querySelector('#nform').addEventListener('submit', e => { e.preventDefault(); const text = main.querySelector('#ntext').value.trim(); if (!text) return save(null); save({ text, grade: +main.querySelector('#ngrade').value, from: (S.user.name || '').replace(/\s*선생님$/, ''), by: S.user.uid.split('@')[0], ts: Date.now() }); });
   main.querySelector('#nclear')?.addEventListener('click', () => save(null));
 }
 

@@ -252,6 +252,8 @@ export const supabaseStore = {
   },
   async saveBook(b) { await q(sb.from('ds_books').upsert({ id: b.id, data: clean(b) })); },
   async deleteBook(id) { await q(sb.from('ds_books').delete().eq('id', id)); },
+  // 선생님 캐릭터: 한마디를 쓴 선생님이 지금 MY Planet 에서 쓰는 아바타 글자 (danuhsup/supabase_ds_teacher_look.sql)
+  teacherLook() { return q(sb.rpc('ds_teacher_look')); },
   // ----- 영어 어휘 챌린지 (danuhsup/supabase_ds_challenge.sql) -----
   // 학생은 함수(rpc)로만: 정답은 서버에만 있고, 시각·채점도 서버가 해요. 인터넷이 꼭 필요해서 기기에 쌓아 두지 않아요.
   chList() { return q(sb.rpc('ds_ch_list')); },
