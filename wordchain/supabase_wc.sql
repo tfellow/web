@@ -525,8 +525,11 @@ begin
   t := clock_timestamp();
   if not found or g.status <> 'play' or g.paused_at is not null then return jsonb_build_object('r', 'closed'); end if;
   if p_round < g.round - 1 or (p_round = g.round - 1 and not (t < g.open_at and g.pick = 'fast' and g.last ->> 'kind' = 'win')) then return jsonb_build_object('r', 'late'); end if;
-  -- +1점은 서로 다투지 않으니 함께 보는 잠금, 1등을 정할 때만 한 명씩
-  if p_round = g.round - 1 then select * into g from public.wc_games where id = p_game for share;
+  if p_round = g.round and g.pick = 'long' and t >= g.close_at then return jsonb_build_object('r', 'late'); end if;
+  if p_round = g.round and t < g.open_at - interval '150 milliseconds' then return jsonb_build_object('r', 'closed'); end if;
+  -- +1점과 긴 낱말 접수는 서로 다투지 않으니 함께 보는 잠금, 1등을 정할 때만 한 명씩. 3초 넘게 줄을 서면 그만둬요 (줄이 길어지면 다른 앱까지 멈춰요)
+  perform set_config('lock_timeout', '3s', true);
+  if p_round = g.round - 1 or g.pick = 'long' then select * into g from public.wc_games where id = p_game for share;
   else select * into g from public.wc_games where id = p_game for update; end if;
   t := clock_timestamp();
   if not found or g.status <> 'play' or g.paused_at is not null then return jsonb_build_object('r', 'closed'); end if;
@@ -558,6 +561,7 @@ begin
   ms := greatest(0, extract(epoch from t - g.open_at) * 1000)::int;
   if g.pick = 'long' then
     if t >= g.close_at then return jsonb_build_object('r', 'late'); end if;
+    perform 1 from public.wc_players where game_id = g.id and user_id = p.user_id for update; -- 한 사람이 거의 동시에 두 번 내도 차례대로
     select * into old from public.wc_plays where game_id = g.id and round = g.round and user_id = p.user_id and kind = 'entry';
     if found then
       if length(w) <= length(old.word) then return jsonb_build_object('r', 'shorter'); end if;
