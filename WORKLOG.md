@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-29 · Claude · `mindreader/`, `mindreader-open/` · (선생님 요청) 첫 화면에서 인쇄하는 학습지(교과서 단원, 주제·단계 단어장, 내 단어 넣기)도 단어가 12개보다 많으면 인쇄할 때마다 12개를 새로 뽑음(전에는 늘 앞의 12개). 12개까지는 순서 그대로. 설명서에 한 줄씩 추가 (core/game.js, open js/app.js v3, 원본 ★Antigravity★ 폴더도 같게) · 이 커밋
 - 2026-12-29 · Claude · `retry/`, `daily/`, `lessonlab/` · (선생님 제보) 테마를 고른 화면에서 본문·제목 둘레에 검은 테두리가 나오던 것 고침: 코드가 초점을 옮기는 칸(tabindex="-1")은 테마의 초점 테두리에서 뺌. 버튼·링크의 키보드 테두리는 그대로 (retry style.css v3, daily style.css v4, lessonlab app.css v4) · 이 커밋
 - 2026-12-29 · Claude · `mindreader/`, `mindreader-open/` · (선생님 요청) 게임을 마친 뒤 인쇄하는 학습지의 2~8번 단어를 인쇄할 때마다 새로 뽑음(전에는 늘 앞의 7단어). 1번은 방금 게임에 나온 단어 (core/game.js pickRandom, 원본 ★Antigravity★ 폴더도 같게) · 이 커밋
 - 2026-12-29 · Claude · `mindreader/`, `mindreader-open/` · (선생님 요청) 게임을 마친 뒤 인쇄하는 학습지의 힌트를 단어마다 다른 영영풀이로 바꿈(전에는 질문 문장이라 여러 문제가 똑같았음). 풀이에 정답이 들어 있으면 ____로 가림 (core/game.js prepareAndPrintWorksheet, 원본 ★Antigravity★ 폴더도 같게) · 이 커밋

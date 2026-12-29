@@ -308,7 +308,7 @@ function renderHome() {
   $main.querySelector('#open-print-words')?.addEventListener('click', () => {
     if (!openPool.length) return;
     const label = `MY Mind Reader (${appState.selectedTopic === 'all' ? '전체 주제' : appState.selectedTopic} / ${appState.selectedCefr === 'all' ? '전체' : appState.selectedCefr})`;
-    prepareAndPrintWorksheet({ title: label, words: openPool.slice(0, 12), knowledge: appState.knowledge });
+    prepareAndPrintWorksheet({ title: label, words: openPool, knowledge: appState.knowledge });
   });
 }
 

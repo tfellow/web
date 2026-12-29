@@ -72,7 +72,9 @@ export function prepareAndPrintWorksheet({ title = 'MY Mind Reader 학습지', w
     root.className = 'print-only';
     document.body.appendChild(root);
   }
-  const list = (words || []).slice(0, 12);
+  // 한 장에 12단어: 더 많으면 인쇄할 때마다 새로 뽑고, 적으면 순서 그대로
+  const all = words || [];
+  const list = all.length > 12 ? pickRandom(all, 12) : all;
   const dateStr = todayKstString();
 
   const qItems = list.map((w, idx) => {
