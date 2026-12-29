@@ -1,9 +1,9 @@
 /* 워드서치 · 학생 화면 (Claude, 2026-12-29). 쭉 긋기 · 두 번 누르기 · 두 손가락으로 옮기기 */
-import {div, btn, put, colorOf, note} from './ui.js?v=1'
-import {makeGrid} from './grid.js?v=1'
-import {line, snap} from './makesearch.js?v=1'
-import {clueList} from './play.js?v=1'
-import {sound} from './sound.js?v=1'
+import {div, btn, put, colorOf, note} from './ui.js?v=2'
+import {makeGrid} from './grid.js?v=2'
+import {line, snap} from './makesearch.js?v=2'
+import {clueList} from './play.js?v=2'
+import {sound} from './sound.js?v=2'
 export function searchPlay(P, stage, tools) {
   const {R} = P, b = R.b, grid = makeGrid(b, {upper: P.upper()}), port = div('port', grid.root)
   P.colorOf = uid => colorOf(P.R.s, P.who(uid) || {})

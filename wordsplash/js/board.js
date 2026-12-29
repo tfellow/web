@@ -1,13 +1,13 @@
 /* MY Word Splash · 전자칠판 (Claude, 2026-12-29)
  * 한 판을 함께 쓸 때: 큰 판에 물감이 칠해져요. 덤 시간 동안에는 자리를 숨겨요.
  * 팀 판·각자 판: 자리가 새어 나가지 않게 판 대신 달리기 막대를 보여 줘요. */
-import {main, div, el, btn, put, time, display, ranked, place, sc, colorOf, teamName, teamColor, soft, clockwork, audioBtn, pico, motion, scenery, fireworks} from './ui.js?v=1'
-import {faceEl} from './avatar.js?v=1'
-import {makeGrid} from './grid.js?v=1'
-import {host} from './api.js?v=1'
-import {bigQR, here} from './bigqr.js?v=1'
-import {sound, speak, music} from './sound.js?v=1'
-import {KINDS, SHARES} from './rules.js?v=1'
+import {main, div, el, btn, put, time, display, ranked, place, sc, colorOf, teamName, teamColor, soft, clockwork, audioBtn, pico, motion, scenery, fireworks} from './ui.js?v=2'
+import {faceEl} from './avatar.js?v=2'
+import {makeGrid} from './grid.js?v=2'
+import {host} from './api.js?v=2'
+import {bigQR, here} from './bigqr.js?v=2'
+import {sound, speak, music} from './sound.js?v=2'
+import {KINDS, SHARES} from './rules.js?v=2'
 export function pinChip(info, count) { const b = btn(el('span', '', 'PIN '), () => { b.big = bigQR(info, count()); }, 'pinchip'); b.append(info.pin); b.setAttribute('aria-label', '방 번호 ' + info.pin + ', 누르면 QR코드가 커져요'); return b }
 /** 순위 목록. 자리가 바뀌면 미끄러져요 */
 export function ranking(box, s, ps, {all = false, max = 8} = {}) {

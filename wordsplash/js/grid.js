@@ -1,8 +1,8 @@
 /* 낱말판 그리기: 워드서치와 크로스워드, 학생 화면과 전자칠판이 함께 써요 (Claude, 2026-12-29)
  * 층: 종이 → 물감(SVG) → 글자. 물감은 글자 아래에 깔려서 글자가 늘 잘 보여요. */
-import {div, el, blob, soft, motion} from './ui.js?v=1'
-import {faceEl} from './avatar.js?v=1'
-import {cellsOf} from './makecross.js?v=1'
+import {div, el, blob, soft, motion} from './ui.js?v=2'
+import {faceEl} from './avatar.js?v=2'
+import {cellsOf} from './makecross.js?v=2'
 const NS = 'http://www.w3.org/2000/svg'
 const svg = (t, a = {}, ...kids) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); e.append(...kids); return e }
 export function makeGrid(b, {upper = true} = {}) {

@@ -1,9 +1,9 @@
 /* MY Word Splash · 지난 게임 (교사, Claude 2026-12-29) */
-import {records} from './api.js?v=1'
-import {main, div, el, btn, note, scenery, speakBtn} from './ui.js?v=1'
-import {brand} from './common.js?v=1'
-import {speak} from './sound.js?v=1'
-import {KINDS, SHARES, CLUES} from './rules.js?v=1'
+import {records} from './api.js?v=2'
+import {main, div, el, btn, note, scenery, speakBtn} from './ui.js?v=2'
+import {brand} from './common.js?v=2'
+import {speak} from './sound.js?v=2'
+import {KINDS, SHARES, CLUES} from './rules.js?v=2'
 const table = (head, rows) => el('table', '', el('tr', '', ...head.map(h => el('th', '', h))), ...rows.map(r => el('tr', '', ...r.map(v => el('td', '', v ?? '')))))
 export const wordTable = words => table(['낱말', '', '뜻', '영어 풀이', '찾은 사람'], words.map(x => [el('b', '', x.w), speakBtn(x.w, speak), x.ko, (x.en || '').replaceAll('~', '____'), x.by || '—']))
 function csv(name, rows) {

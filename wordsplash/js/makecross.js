@@ -1,5 +1,5 @@
 /* 크로스워드 판 만들기 (Claude, 2026-12-29). 많은 낱말을 서로 걸어서 정해진 판 안에 놓아요 */
-import {clash, shuffle} from './words.js?v=1'
+import {clash, shuffle} from './words.js?v=2'
 function attempt(pool, target, C, R) {
   const g = new Array(C * R).fill(''), own = new Array(C * R).fill(0), out = [], used = new Set() // own: 1 가로 2 세로 3 둘 다
   let x0 = C, x1 = -1, y0 = R, y1 = -1, crosses = 0

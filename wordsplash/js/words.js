@@ -1,5 +1,5 @@
 /* 낱말 고르기: 단어장(wordgames/books)과 선생님이 붙여 넣은 낱말 (Claude, 2026-12-29) */
-import {fits} from './rules.js?v=1'
+import {fits} from './rules.js?v=2'
 const base = new URL('../../wordgames/books/', import.meta.url), cache = {}
 const file = n => cache[n] ||= fetch(new URL(encodeURIComponent(n) + '.json?v=1', base)).then(r => { if (!r.ok) throw Error('단어장을 불러오지 못했어요.'); return r.json() }).catch(e => { delete cache[n]; throw e })
 export const books = () => file('index')

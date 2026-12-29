@@ -20,6 +20,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-30 · Claude · `wordsplash/`, `myeverse/assets/wordsplash.jpg` · (선생님 결정) 주인공을 카멜레온 피코에서 **교복 입은 화가**로 바꿈: `img/student-*.webp` 네 자세와 `title-student.webp`, 카드 그림. 캐릭터는 `js/ui.js`의 `HERO`와 `css/splash.css`의 첫 화면 그림에서 바꿔요(피코 그림 `pico-*`, `title-pico.webp`는 남겨 둠). 세로 화면은 주인공을 온몸으로 따로 세우고, 카운트다운·멈춤·완주 화면에서 크게 보이게 함. 교복에는 학교 마크와 이름 없음. js v2, splash.css v4, student.css v3, board.css v2 · 이 커밋
 - 2026-12-30 · Claude · `wordsplash/` · (선생님 결정) 크로스워드 바탕을 처음의 하늘색으로 되돌림: 진한 파랑 받침(925b05c)을 뺌. 고른 낱말의 노란색과 지금 쓰는 칸의 굵은 테두리는 그대로 (splash.css v3) · 이 커밋
 - 2026-12-30 · Claude · `wordsplash/` · (선생님 요청) 크로스워드에서 바탕과 칸이 잘 구별되지 않던 것 고침: 판 뒤에 진한 파랑 받침, 고른 낱말은 노란색(`--pick`), 지금 쓰는 칸은 흰색과 굵은 잉크 테두리, 풀이 목록도 같은 노란색. 학생·전자칠판·결과·미리보기에 모두 적용 (splash.css v2, student.css v2, 설명서) · 이 커밋
 - 2026-12-30 · Claude · `planet/`(supabase_stars.sql, guide.html), `wordsplash/`(guide.html) · (선생님 결정) MY Word Splash 게임에서 1~10등은 MY Planet 별 1개 (하루 1개, 1점 이상, 단체전도 개인 순위). 별 앱 id `splash`, 열쇠 `WS:방:판`. 실제 Supabase에 적용함(pl_star_events와 pl_star_apps 한 줄만), 이미 받은 별은 그대로 · 이 커밋

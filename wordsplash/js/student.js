@@ -1,11 +1,11 @@
 /* MY Word Splash · 학생 화면 (Claude, 2026-12-29) */
-import {player, records, watchRoom} from './api.js?v=1'
-import {main, div, el, btn, link, put, query, note, pop, sc, place, colorOf, teamName, audioBtn, fireworks, pico, scenery, blob, soft, motion, speakBtn} from './ui.js?v=1'
-import {faceEl} from './avatar.js?v=1'
-import {boot, brand, logo, logout, connection, about, rulesOf} from './common.js?v=1'
-import {play} from './play.js?v=1'
-import {speak, sound, music} from './sound.js?v=1'
-import {KINDS} from './rules.js?v=1'
+import {player, records, watchRoom} from './api.js?v=2'
+import {main, div, el, btn, link, put, query, note, pop, sc, place, colorOf, teamName, audioBtn, fireworks, pico, scenery, blob, soft, motion, speakBtn} from './ui.js?v=2'
+import {faceEl} from './avatar.js?v=2'
+import {boot, brand, logo, logout, connection, about, rulesOf} from './common.js?v=2'
+import {play} from './play.js?v=2'
+import {speak, sound, music} from './sound.js?v=2'
+import {KINDS} from './rules.js?v=2'
 if (location.hash === '#/teacher') location.replace('teacher.html' + location.search)
 else boot(false, me => {
   let stop = null, timer = 0, view = null, key = '', room = null

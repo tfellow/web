@@ -1,7 +1,7 @@
 /* MY Word Splash · 화면 공통 부품 (Claude, 2026-12-29) */
-import {faceEl, bodyEl} from './avatar.js?v=1'
-import {PAINTS, TEAM_ICONS, paintOf} from './rules.js?v=1'
-import {toggle, enabled} from './sound.js?v=1'
+import {faceEl, bodyEl} from './avatar.js?v=2'
+import {PAINTS, TEAM_ICONS, paintOf} from './rules.js?v=2'
+import {toggle, enabled} from './sound.js?v=2'
 export const main = document.querySelector('main'), query = new URLSearchParams(location.search)
 export const motion = () => !matchMedia('(prefers-reduced-motion: reduce)').matches
 export function el(tag, cls = '', ...kids) {
@@ -24,7 +24,9 @@ export function pop(...kids) {
 }
 export function note(t) { document.querySelector('.toast')?.remove(); const e = div('toast', t); e.role = 'status'; document.body.append(e); setTimeout(() => e.remove(), 2800) }
 addEventListener('unhandledrejection', e => note(e.reason?.message || '연결을 확인해 주세요.'))
-export const pico = (mood = 'idle', cls = '') => { const i = new Image(); i.src = `img/pico-${mood}.webp`; i.alt = ''; i.className = 'pico ' + cls; i.onerror = () => i.remove(); return i }
+// 주인공 그림: img/<이름>-idle·think·happy·wow.webp. 바꿀 때는 여기 이름과 splash.css의 첫 화면 그림(title-<이름>.webp, <이름>-idle.webp)을 함께 바꿔요. 처음 캐릭터 'pico'의 그림도 남아 있어요
+export const HERO = 'student'
+export const pico = (mood = 'idle', cls = '') => { const i = new Image(); i.src = `img/${HERO}-${mood}.webp`; i.alt = ''; i.className = 'pico ' + cls; i.onerror = () => i.remove(); return i }
 export const scenery = k => { document.body.dataset.scene = k }
 
 /* ---------- 점수 ---------- */
