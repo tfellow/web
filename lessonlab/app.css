@@ -715,7 +715,8 @@ html:not([data-design]) .mvt-ov {
 .mvt-box .btn[hidden] { display: none; }
 html[data-design] { color-scheme: light; }
 html[data-design="midnight"] { color-scheme: dark; }
-html[data-design] body :focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+/* 코드가 초점을 옮기는 칸(tabindex=-1)에는 테두리를 그리지 않아요 */
+html[data-design] body :focus-visible:where(:not([tabindex="-1"])) { outline: 3px solid var(--navy); outline-offset: 2px; }
 html[data-design] body :is(input,select,textarea) { border-color: var(--muted); background-color: var(--field, #fff); color: var(--ink); }
 html[data-design] ::placeholder { color: var(--muted); opacity: 1; }
 @media print {

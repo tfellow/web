@@ -14,7 +14,7 @@ a,button{display:inline-flex;align-items:center;justify-content:center;text-deco
 a,.bar button{border:none;background:transparent;padding:4px 6px}
 button:hover,a:hover,summary:hover{background:var(--light)}
 :focus-visible{outline:3px solid #1564c6;outline-offset:2px}
-main:focus,h1:focus{outline:none}
+[tabindex="-1"]:focus{outline:none}
 main{padding:28px 0 80px}
 section{border-top:2px solid #7ea7d9;padding:18px 0 28px}
 h1,h2,h3,p{margin:0 0 14px}
@@ -156,7 +156,8 @@ html[data-design]{color-scheme:light;--blue:var(--navy);--gray:var(--muted);--li
 html:not([data-design]) .mvt-ov{--navy:#1956ba;--navy-2:#1956ba;--paper:#fff;--muted:#565574;--line:#b0b4cc;--ink:#211d43}
 .mvt-box .btn{min-height:44px;padding:8px 14px;font:inherit;font-weight:700;color:var(--navy);background:var(--paper);border:1px solid var(--navy);cursor:pointer}
 .mvt-box .btn.navy{background:var(--navy);color:var(--on-navy,#fff)}
-html[data-design] :focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+/* 화면이 바뀔 때 코드가 초점을 옮기는 칸(tabindex=-1)에는 테두리를 그리지 않아요 */
+html[data-design] :focus-visible:where(:not([tabindex="-1"])){outline:3px solid var(--navy);outline-offset:3px}
 html[data-design] :is(main>section,.quiz,main.guide,main>article){background:var(--card);box-shadow:var(--shadow)}
 html[data-design="glass"] :is(main>section,.quiz,main.guide,main>article){border-color:#ffffffdb;border-radius:24px}
 html[data-design="glass"] :is(main .primary:not(:disabled),main button[aria-pressed=true]:enabled){background:linear-gradient(#08788a,#00586e);color:#fff}

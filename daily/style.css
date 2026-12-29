@@ -140,7 +140,7 @@ dialog p{margin:16px 0}
 
 @media(prefers-reduced-motion:reduce){.press .art{animation:none}}
 button{scroll-margin-block:12px 96px}
-h1:focus{outline:none}
+[tabindex="-1"]:focus{outline:none}
 .art:has(.recap){border-radius:50%;background:var(--lav)}
 .finished .row{flex-wrap:wrap;gap:5px}
 .finished .row>*{white-space:nowrap}
@@ -231,7 +231,8 @@ html[data-design]{color-scheme:light;--v:var(--navy);--lav:var(--navy-soft);--li
 html:not([data-design]) .mvt-ov{--navy:#5644cb;--navy-2:#5644cb;--paper:#fff;--muted:#565574;--line:#b0b4cc;--ink:#211d43}
 .mvt-box .btn{min-height:44px;padding:8px 14px;font:inherit;font-weight:700;color:var(--navy);background:var(--paper);border:1px solid var(--navy);cursor:pointer}
 .mvt-box .btn.navy{background:var(--navy);color:var(--on-navy,#fff)}
-html[data-design] :focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+/* 코드가 초점을 옮기는 제목(tabindex=-1)에는 테두리를 그리지 않아요 */
+html[data-design] :focus-visible:where(:not([tabindex="-1"])){outline:3px solid var(--navy);outline-offset:3px}
 html[data-design] :is(.study,.product){background:var(--card);box-shadow:var(--shadow)}
 html[data-design="glass"] :is(.study,.product){border-color:#ffffffdb;border-radius:24px}
 html[data-design="glass"] :is(.primary,.setting button[aria-pressed=true],.tabs button[aria-pressed=true],.teacher [data-filter][aria-pressed=true],nav button[aria-current]){background:linear-gradient(#08788a,#00586e);color:#fff}
