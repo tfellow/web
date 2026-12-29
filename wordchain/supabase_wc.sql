@@ -257,7 +257,7 @@ end $$;
 -- 칸 하나 잇기 (뽑힌 낱말·볼트의 낱말)
 create or replace function public.wc_link(g public.wc_games, p_kind text, p_word text, p_base text, p_user uuid, p_email text, p_ms int) returns public.wc_games
 language plpgsql volatile security definer set search_path = public as $$
-declare bn int := 0; pt int := 0; rest int; n int;
+declare bn int := 0; pt int := 0; rest int; n int; gap int := 4;
 begin
   if p_kind = 'win' then pt := length(p_word); bn := public.wc_bonus(p_word, g.event, g.gold, g.box); end if;
   insert into public.wc_plays (game_id, round, kind, word, base, user_id, email, pts, bonus, event, box, ms)
@@ -265,6 +265,8 @@ begin
   if p_kind = 'win' then
     -- 뽑힌 사람 쉬기: 함께 하는 사람이 적으면 모두 쉬게 되지 않도록 줄여요
     select count(*) into n from public.wc_players where game_id = g.id and not kicked and left_at is null;
+    -- 가장 빠른 낱말: 앞의 3초는 옛 글자로 +1점 기회, 뒤의 2초는 새 낱말 준비 (화면의 READY). 혼자면 기다릴 까닭이 없어 짧게
+    if g.pick = 'fast' then gap := case when n > 1 then 5 else 3 end; end if;
     rest := least(coalesce((g.settings ->> 'rest')::int, 0), greatest(n - 1, 0));
     update public.wc_players set score = score + pt + bn, wins = wins + 1, rest_until = case when rest > 0 then g.round + rest else 0 end
       where game_id = g.id and user_id = p_user;
@@ -272,7 +274,7 @@ begin
   g.last := jsonb_build_object('round', g.round, 'word', p_word, 'uid', p_user, 'kind', p_kind, 'pts', pt, 'bonus', bn, 'event', g.event, 'gold', g.gold,
     'box', case when g.event = 'box' and p_kind = 'win' then g.box end, 'ms', p_ms);
   g.word := p_word;
-  return public.wc_open(g, 4);
+  return public.wc_open(g, gap);
 end $$;
 create or replace function public.wc_bolt(g public.wc_games) returns public.wc_games
 language plpgsql volatile security definer set search_path = public as $$
@@ -390,9 +392,16 @@ begin
   if not ad and not exists (select 1 from public.wc_players where game_id = p_game and user_id = auth.uid() and not kicked) then return jsonb_build_object('gone', true); end if;
   return jsonb_build_object('gone', g.status = 'closed', 'now', public.wc_ms(clock_timestamp()), 'state', public.wc_state_json(g), 'players', coalesce((
     select jsonb_agg(public.wc_player_json(p) || case when ad then jsonb_build_object('name', coalesce(r.name, ''), 'no', coalesce((r.grade * 10000 + r.class_no * 100 + r.student_no)::text, '')) else '{}'::jsonb end order by p.joined_at)
-    from public.wc_players p left join lateral (select name, grade, class_no, student_no from public.roster where lower(email) = p.email limit 1) r on true
+    from public.wc_players p left join lateral (select name, grade, class_no, student_no from public.roster where ad and lower(email) = p.email limit 1) r on true
     where p.game_id = p_game and not p.kicked), '[]'::jsonb));
 end $$;
+-- 가벼운 확인: 게임 번호(v)와 사람 수(모두/지금)만. 화면은 이것이 달라졌을 때만 wc_room 으로 전체를 받아요. -1 은 없어졌거나 내보내진 방
+create or replace function public.wc_ver(p_game text) returns jsonb
+language sql stable security definer set search_path = public as $$
+  select coalesce((select jsonb_build_object('v', g.v, 'p', (select count(*) || '/' || count(*) filter (where left_at is null) from public.wc_players where game_id = g.id and not kicked), 'now', public.wc_ms(clock_timestamp()))
+    from public.wc_games g where g.id = p_game and g.status <> 'closed'
+      and (exists (select 1 from public.wc_players where game_id = g.id and user_id = auth.uid() and not kicked) or public.is_admin())), '{"v": -1}'::jsonb)
+$$;
 
 -- 7) 진행 (교사)
 create or replace function public.wc_host(p_game text, p_do text, p_arg jsonb default '{}') returns jsonb
@@ -511,7 +520,14 @@ declare g public.wc_games; p public.wc_players; t timestamptz; w text := lower(t
 begin
   perform public.wc_need();
   b := public.wc_base(w);
-  select * into g from public.wc_games where id = p_game for update;
+  -- 먼저 잠그지 않고 봐요. 이미 지나간 판이면 줄을 서지 않고 바로 답해요 (여러 명이 한꺼번에 내면 줄이 길어져서 느려져요, 2026-12-29)
+  select * into g from public.wc_games where id = p_game;
+  t := clock_timestamp();
+  if not found or g.status <> 'play' or g.paused_at is not null then return jsonb_build_object('r', 'closed'); end if;
+  if p_round < g.round - 1 or (p_round = g.round - 1 and not (t < g.open_at and g.pick = 'fast' and g.last ->> 'kind' = 'win')) then return jsonb_build_object('r', 'late'); end if;
+  -- +1점은 서로 다투지 않으니 함께 보는 잠금, 1등을 정할 때만 한 명씩
+  if p_round = g.round - 1 then select * into g from public.wc_games where id = p_game for share;
+  else select * into g from public.wc_games where id = p_game for update; end if;
   t := clock_timestamp();
   if not found or g.status <> 'play' or g.paused_at is not null then return jsonb_build_object('r', 'closed'); end if;
   select * into p from public.wc_players where game_id = g.id and user_id = auth.uid() and not kicked;
@@ -693,7 +709,7 @@ do $$ declare f text; begin
     execute 'revoke all on function public.' || f || ' from public, anon, authenticated';
   end loop;
   -- 화면이 부르는 함수
-  foreach f in array array['wc_can()', 'wc_me()', 'wc_create(jsonb)', 'wc_resume()', 'wc_open_games()', 'wc_join(text)', 'wc_leave(text)', 'wc_room(text)', 'wc_host(text,text,jsonb)', 'wc_tick(text)', 'wc_submit(text,int,text)',
+  foreach f in array array['wc_can()', 'wc_me()', 'wc_create(jsonb)', 'wc_resume()', 'wc_open_games()', 'wc_join(text)', 'wc_leave(text)', 'wc_room(text)', 'wc_ver(text)', 'wc_host(text,text,jsonb)', 'wc_tick(text)', 'wc_submit(text,int,text)',
       'wc_solo_save(int,jsonb,int,text)', 'wc_solo_rank()', 'wc_mine()', 'wc_games_list()', 'wc_game(text)', 'wc_remove(text)', 'wc_word_set(text,text,text)', 'wc_words_load(jsonb,boolean)'] loop
     execute 'revoke all on function public.' || f || ' from public, anon';
     execute 'grant execute on function public.' || f || ' to authenticated';
