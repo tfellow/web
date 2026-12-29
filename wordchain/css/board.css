@@ -10,7 +10,9 @@
 .event,.arrival{background:linear-gradient(120deg,#6526ad,#e52e82);box-shadow:0 .5vh #601771,0 0 3vh #ff65e349;border:2px solid #ff9bdf;border-radius:3em;padding:.2em 1.4em;transform:rotate(-2deg);font-size:3.2vh;font-weight:950}
 .event.fest{background:linear-gradient(100deg,#c3265f,#af3eda);color:#fff989;animation:pop .45s;font-size:4vh}
 .center{width:100%;display:grid;justify-items:center;gap:1.5vh}
-.field .tiles{font-size:min(calc(88cqw / var(--n)),15vh)}.field .meaning{font-size:3.7vh;margin:.2em 0 0;max-width:94%;line-height:1.15}
+/* 낱말 크기는 여기서만 정해요. 자리마다 너비(--tw)와 높이(--th)만 바꿔요 (규칙끼리 겹쳐 글자가 순위 칸 뒤로 넘어간 적이 있어요) */
+.field{--tw:88;--th:15vh}.field:has(.boardHint:not(:empty)){--th:13vh}.celebration{--tw:65;--th:13vh}
+.field .tiles{font-size:min(calc(var(--tw) * 1cqw / var(--n)),var(--th))}.field .meaning{font-size:3.7vh;margin:.2em 0 0;max-width:94%;line-height:1.15}
 .prompt{font-size:4.3vh}.min{font-size:2.5vh;color:var(--ice);text-align:left}
 .ring{position:relative;isolation:isolate;font:700 7vh var(--display);color:var(--sun);display:grid;place-items:center;border-radius:50%;width:11.5vh;height:11.5vh;background:conic-gradient(#ffdd58 var(--pct),#352366 0);box-shadow:0 0 3vh #ffda4460}
 .ring:before{content:'';position:absolute;inset:.75vh;background:#251248;border-radius:50%;z-index:-1}
@@ -19,7 +21,6 @@
 .victor .heroBody,.victor .art{height:20vh;animation:tada .55s both,breathe 2.4s .55s ease-in-out infinite alternate}.victor .art{font-size:13vh}.champ{max-width:32vw}.speed{font-size:3vh;color:#a0ffff}
 .prize,.big{font:950 7vh Pretendard,sans-serif;color:#ffe446;text-shadow:0 .07em #b83c33,0 .13em #521351,0 0 .5em #ffab5777;transform:rotate(6deg)}
 .prize small{display:block;font-size:.45em}.celebration{animation:bang .56s cubic-bezier(.2,.95,.36,1.3);background:radial-gradient(ellipse,#ff4d9944,transparent 70%)}
-.celebration .tiles{font-size:min(calc(87cqw / var(--n)),13vh)}
 @keyframes bang{from{transform:scale(.4);opacity:0}}
 /* 1등 캐릭터: 짠 하고 나타난 뒤 아주 조금씩 커졌다 작아져요 (흔들지 않아요) */
 @keyframes tada{from{transform:scale(.3);opacity:0}65%{transform:scale(1.1);opacity:1}to{transform:scale(1)}}@keyframes breathe{to{transform:scale(1.045)}}
@@ -53,13 +54,12 @@
 .heroBody{display:flex;justify-content:center;align-items:center;min-height:0}
 .heroBody canvas{height:100%;width:auto;min-height:0;filter:drop-shadow(0 0 12px #fff4ab88)}
 .celebration{position:relative;padding-left:24%;background:none}
-.celebration .tiles{font-size:min(calc(65cqw / var(--n)),13vh)}
 .celebration .victor{height:12vh}
 .victor .heroBody,.victor .art{position:absolute;left:1%;width:23%;height:41vh;top:50%;margin-top:-20vh;background:radial-gradient(ellipse,#fff4b885,transparent 67%)}
 .victor .art img{width:100%;height:auto}
 .celebration:before{content:'';position:absolute;pointer-events:none;inset:-8% 0;background:radial-gradient(ellipse,#f547a048,transparent 70%);z-index:-1}
-.field:has(.celebration) .event{margin-left:24%}
-.field:has(.celebration) .bubbles{bottom:0;right:0;display:flex;max-width:78%;justify-content:end}
+.field:has(.celebration) :is(.event,.boardHint){margin-left:24%}
+.field:has(.celebration) .bubbles{bottom:-2.7vh;right:0;display:flex;max-width:78%;justify-content:end}
 .bubble{font-size:2vh;white-space:nowrap}
 .bubble:has(mv-face){gap:.5em}
 .rankRow .who{line-height:1.02}
@@ -68,7 +68,6 @@
 .track .loco img{max-height:100%;width:100%;min-width:0}
 .boardHint{max-width:95%;font-size:2.65vh}
 .boardHint .art{flex:none}
-.field:has(.boardHint:not(:empty)) .tiles{font-size:min(calc(88cqw / var(--n)),13vh)}
 .field .meaning.longText{font-size:2.5vh}
 .celebration .meaning{max-width:90%}
 .scene .full .cars{animation:none;transform:translateX(-12vw)}
@@ -83,7 +82,6 @@
 .celebration .heroBody{isolation:isolate}
 .arrival{top:11.4%;left:3%;font-size:3vh;display:flex;justify-content:center;align-items:center;gap:1em;width:68%;padding:.45vh}
 .arrival>div:first-child{font-size:3.5vh}
-.field:has(.celebration) .bubbles{bottom:0}
 .rail .steam{top:0;left:22%;z-index:-1}
 .teamLabel{font-weight:900}
 .track .plate{height:3.45vh}
