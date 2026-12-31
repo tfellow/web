@@ -17,7 +17,7 @@ window.VoyageStudy=function(U,leg){
  const isCard=leg.k==='study',free=leg.k==='practice',rev=leg.k==='review';
  let ids=(isCard?leg.done?leg.ids:leg.left:free?leg.ids:leg.left).slice(),index=0,hidden=p.card.hide;
  const before=W.sea(st),wasDone=st.day?.done,grew=[];
- let s,q,checking=false,locked=false,timer,chosen=[],continuation,batch=[],seconds=0,begin=null,elapsed=0;
+ let s,q,checking=false,locked=false,timer,chosen=[],typing='',continuation,batch=[],seconds=0,begin=null,elapsed=0;
  const title=free?'자유 연습':rev?'돌아온 편지':(leg.i+1)+'묶음 '+(isCard?'카드':'문제');
  function top(n,m,t=title){
   return `<div class="playtop"><b>${t}</b><span class="wake">${meter(n,m)}<span style="left:${100*n/m}%">${art(rev?'bottle':'ship',32)}</span></span><b>${n} / ${m}</b>${link('닫기','', 'sm')}</div>`;
@@ -92,11 +92,11 @@ window.VoyageStudy=function(U,leg){
  const prompts={mean:'알맞은 뜻을 골라요',listen:'듣고 뜻을 골라요',word:'알맞은 영어를 골라요',def:'풀이에 맞는 단어를 골라요',cloze:'빈칸에 들어갈 말을 골라요',spell:'영어로 완성해요'};
  function question(next){
   if(!next)return result();
-  q=next;locked=false;chosen=[];continuation=null;
+  q=next;locked=false;chosen=[];typing='';continuation=null;
   const w=q.word,k=q.type,ko=k==='mean'||k==='listen';
   const prompt={mean:en(w.w),listen:btn(speaker+' 다시 듣기','say',w.id,'big navy')+btn('소리가 안 들려요','reveal','','sm'),word:esc(w.ko),def:en(w.en),cloze:'',spell:esc(w.ko)}[k];
   show(`${checking?top(index+1,ids.length,'아는 단어 확인'):top(s.n,s.total)}
-  <div class="question center"><small class="taskLabel">${free?'연습은 기록에 남지 않아요 · ':''}${prompts[k]}</small>
+  <div class="question center"><small class="taskLabel">${free?'연습은 기록에 남지 않아요 · ':''}${prompts[k]}${q.input==='tile'?'<span class="keyhint"> · 키보드로 써도 돼요</span>':''}</small>
   <section class="card ask"><h1 class="${k==='def'||String(ko?w.w:w.ko).length>13?'long':''}">${prompt}</h1>${k==='cloze'||k==='spell'?example(U,w,true):''}</section>
   <div id="answer">${q.options?`<div class="options">${q.options.map((o,i)=>btn(`<small>${i+1}</small><span>${ko?esc(o.text):en(o.text)}</span>`,'answer',o.id,'opt')).join('')}</div>`:spelling()}</div>
   <div id="feedback" role="status" aria-live="polite"></div></div>`);
@@ -113,6 +113,15 @@ window.VoyageStudy=function(U,leg){
    if(input&&document.activeElement===input&&/^Key[A-Z]$/.test(e.code)){
     e.preventDefault();input.setRangeText(e.code.slice(-1).toLowerCase(),input.selectionStart,input.selectionEnd,'end');return;
    }
+   if(q.input==='tile'){
+    const c=/^[a-z]$/i.test(e.key)?e.key.toLowerCase():/^Key[A-Z]$/.test(e.code)?e.code.slice(-1).toLowerCase():'';
+    if(c||e.key==='Backspace'||e.code==='Space'&&q.mode==='part'){
+     e.preventDefault();
+     if(document.activeElement?.matches('button,a'))document.activeElement.blur();   // 남아 있던 단추 대신 Enter 가 확인이 되게
+     if(!c)e.key==='Backspace'?erase():typing&&put(typing);else if(!e.repeat)write(c);
+     tiles();return;
+    }
+   }
    if(q.options&&/^[1-4]$/.test(e.key)){e.preventDefault();answer(q.options[+e.key-1].id);return}
    keyboard(e);
   };
@@ -121,17 +130,35 @@ window.VoyageStudy=function(U,leg){
   return `${q.input==='type'?'<input id="typed" aria-label="영어 답" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">':`<div id="slots" lang="en"></div><div class="bank">${q.tiles.map((t,i)=>btn(en(t),'tile',i,'tile')).join('')}</div>`}
   <div class="row middle spelltools">${btn('첫 글자 힌트','hint','','sm')}${btn('지우기','erase','','sm')}${btn('확인','submit','','navy','data-primary')}</div>`;
  }
+ // 글자 맞추기를 키보드로 쓰기. 숙어는 낱말을 다 쓰면 그 조각이 올라가고, 쓰는 중인 글자는 typing 에 있어요.
+ const plain=t=>t.toLowerCase().replace(/[^a-z]/g,'');
+ function put(word){
+  const i=q.tiles.findIndex((t,i)=>!chosen.includes(i)&&plain(t)===word);
+  if(i<0)return false;
+  chosen.push(i);typing='';return true;
+ }
+ function write(c){
+  const left=q.tiles.filter((_,i)=>!chosen.includes(i)).map(plain),starts=x=>left.some(t=>t.startsWith(x));
+  if(!starts(typing+c)){
+   if(!typing||!left.includes(typing)||!starts(c))return toast(q.mode==='part'?'그렇게 시작하는 낱말은 남아 있지 않아요.':'그 글자는 남아 있지 않아요.');
+   put(typing);   // a 다음에 lot 처럼 띄어 쓰지 않고 이어 썼을 때
+  }
+  typing+=c;
+  if(left.includes(typing)&&!left.some(t=>t!==typing&&t.startsWith(typing)))put(typing);
+ }
+ function erase(){if(typing)typing=typing.slice(0,-1);else chosen.pop()}
+ function settle(){if(typing&&!put(typing))typing=''}
  function tiles(){
-  $('#slots').innerHTML=chosen.map((i,j)=>btn(en(q.tiles[i]),'remove',j,'tile')).join('');
+  $('#slots').innerHTML=chosen.map((i,j)=>btn(en(q.tiles[i]),'remove',j,'tile')).join('')+(typing?`<span class="tile typing">${en(typing)}</span>`:'');
   document.querySelectorAll('[data-act=tile]').forEach((b,i)=>b.disabled=chosen.includes(i));
  }
  function proceed(){const fn=continuation;continuation=null;fn?.()}
  bind({
   reveal:(_,b)=>{b.outerHTML=en(q.word.w)},answer,
-  tile:i=>{chosen.push(+i);tiles()},remove:j=>{chosen.splice(j,1);tiles()},
-  erase:()=>{if($('#typed')){$('#typed').value='';$('#typed').focus()}else{chosen.pop();tiles()}},
+  tile:i=>{settle();if(!chosen.includes(+i))chosen.push(+i);tiles()},remove:j=>{settle();chosen.splice(j,1);tiles()},
+  erase:()=>{if($('#typed')){$('#typed').value='';$('#typed').focus()}else{erase();tiles()}},
   hint:(_,b)=>{b.innerHTML='첫 글자 '+en(q.word.w[0]);b.disabled=true;$('#typed')?.focus()},
-  submit:()=>{const v=$('#typed')?.value??chosen.map(i=>q.tiles[i]).join(q.mode==='part'?' ':'');if(!v.trim())return toast('먼저 답을 완성해요.');answer(v)},proceed
+  submit:()=>{if(typing){if(!put(typing))return toast('쓰던 낱말을 끝까지 써요.');tiles()}const v=$('#typed')?.value??chosen.map(i=>q.tiles[i]).join(q.mode==='part'?' ':'');if(!v.trim())return toast('먼저 답을 완성해요.');answer(v)},proceed
  });
  function answer(given){
   if(locked)return;locked=true;pause();

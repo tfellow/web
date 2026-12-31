@@ -210,6 +210,9 @@ mark{color:var(--navy);background:var(--gold-soft);border-bottom:2px solid var(-
 #slots .tile{background:var(--navy-soft)}
 .tile{font-size:19px;padding:3px 9px;min-width:45px}
 .bank .tile:disabled{opacity:.25}
+#slots .typing{display:inline-flex;align-items:center;justify-content:center;border:2px dashed var(--navy-2);border-radius:12px;font-weight:bold}
+.keyhint{display:none}
+@media(hover:hover) and (pointer:fine){.keyhint{display:inline}}
 #typed{text-align:center;font-size:25px;margin-bottom:10px}
 #feedback:not(:empty){position:relative;margin:13px auto;border-radius:18px;padding:12px;font-weight:bold;font-size:18px}
 #feedback h2{margin:14px auto}
