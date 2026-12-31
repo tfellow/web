@@ -12,7 +12,7 @@
     'vocab-test': [['문항', '개', ['items']]],
     'grammar-test': [['문항', '개', ['items']]],
     'korean-vocab-test': [['문항', '개', ['items']]],
-    'word-forest': words, 'word-arcade': words, 'word-quest': words,
+    'word-forest': words, 'word-arcade': words, 'word-quest': words, 'voyage': words,
     'grammar': [['문제', '개', ['questions']]],
     'speaking': [['대화', '개', ['dialogs']], ['문장', '개', ['sentences']]],
     'listening': [['문항', '개', ['questions']]],

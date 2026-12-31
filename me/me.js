@@ -20,6 +20,7 @@ const APPS = [
   ["planet", 4, "MY Planet", "캐릭터 꾸미기", "🪐", "planet/", "planet.jpg?v=2", "me"],
   ["mtf", 5, "MY Type Finder", "성격유형 탐험", "🧩", "mbti/", "type-finder.jpg", "me"],
   ["retry", 6, "MY Second Try", "오답 모아 풀기", "✈️", "retry/", "retry.jpg"],
+  ["voyage", 7, "MY Word Voyage", "매일 단어 항해", "⛵", "voyage/", "voyage.jpg"],
   ["passport", 11, "MY Reading Passport", "독서 여권", "📖", "app/", "reading-passport.jpg"],
   ["knowledge", 12, "MY Knowledge Passport", "지식 여권", "🔭", "reading2/app/", "knowledge-passport.jpg"],
   ["metro", 13, "MY Reading Metro", "교과서 본문 읽기", "🚇", "metro/", "reading-metro.jpg"],
@@ -130,6 +131,7 @@ const REC = {
   board: b => [`붙인 카드 ${b.n}장`, `친구들에게 보이는 카드 ${b.shown}장`],
   mindmap: b => [`함께하거나 혼자 만든 지도 ${b.n}장`, `지도에 쓴 생각 ${b.thoughts}개`],
   daily: d => [`${d.days}일 공부`, `모두 마친 날 ${d.full}일 · 모은 별 ${d.stars}개`],
+  voyage: v => [`배운 단어 ${num(v.words)}개`, `${v.days}일 공부 · 모두 마친 날 ${v.full}일`, v.rev ? `복습 ${num(v.rev)}개 · 맞힘 ${v.acc}%` : ""],
   retry: r => [`졸업한 문제 ${r.done}개`, `다시 푼 문제 ${num(r.n)}개 · 맞힘 ${r.acc}%`],
   wchain: w => [`이은 낱말 ${num(w.words)}개`, `대결 ${w.live}판 · 연습 ${w.n - w.live}판`, w.best ? `최고 ${w.best}등` : ""],
   wsplash: w => [`찾은 낱말 ${num(w.words)}개`, `워드서치 ${w.search}판 · 크로스워드 ${w.n - w.search}판`, w.best ? `최고 ${w.best}등` : ""],
@@ -245,7 +247,7 @@ function goOn() {
   return `<section class="go"><h2>${last.length ? "이어서 하기" : "여기서 시작해요"}</h2><div class="go-l">${[...last, ...more].map(a => `<a href="${a.url}">${face(a)}<span><b>${a.name}</b><small>${A[a.id]?.last ? `${when(A[a.id].last)} · ${rec(a.id, A[a.id])[0]}` : a.ko}</small></span>${ic("go")}</a>`).join("")}</div></section>`;
 }
 
-const UNIT = { grammar: "문제", brainup: "문제", puzzle: "문제", daily: "일", retry: "일", today: "일" };
+const UNIT = { grammar: "문제", brainup: "문제", puzzle: "문제", daily: "일", retry: "일", voyage: "일", today: "일" };
 function week() {
   const { W, weekApps, late } = D, n = Math.min(weekApps.length, 3), lim = S.more.week ? 99 : few(5, 8, 8);
   const chal = `<div class="chal ${n >= 3 ? "done" : ""}"><span class="dots" aria-hidden="true">${[0, 1, 2].map(i => `<i class="${i < n ? "on" : ""}">${i < n ? ic("check") : ""}</i>`).join("")}</span><p><b>${n >= 3 ? "3개 앱 도전 성공!" : "3개 앱 도전"}</b><small>${n >= 3 ? "이번 주에 세 가지 넘게 공부했어요." : `다른 앱 ${3 - n}개에서 더 공부하면 성공이에요.`}</small></p></div>`;

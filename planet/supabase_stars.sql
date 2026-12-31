@@ -82,7 +82,8 @@ insert into public.pl_star_apps (app, name, rule, sort, is_on) values
   ('cinquain', 'MY Cinquain', '전시된 시 3개 (하루 1편)', 11, true),
   ('battle', 'MY Quiz Battle', '게임에서 10등 안에 들기 1개 (하루 1개)', 12, true),
   ('chain', 'MY Word Chain', '대결에서 10등 안에 들기 1개 (하루 1개)', 13, true),
-  ('splash', 'MY Word Splash', '게임에서 10등 안에 들기 1개 (하루 1개)', 14, true)
+  ('splash', 'MY Word Splash', '게임에서 10등 안에 들기 1개 (하루 1개)', 14, true),
+  ('voyage', 'MY Word Voyage', '그날의 새 단어와 복습 모두 마치기 1개 (하루 1개)', 15, true)
 on conflict (app) do nothing;
 -- 2026-12-28 규칙이 바뀌었어요 (전에는 끝까지 참여하기). 켜고 끄는 것은 교사 화면에서 해요
 update public.pl_star_apps set rule = '게임에서 10등 안에 들기 1개 (하루 1개)' where app = 'battle';
@@ -242,6 +243,9 @@ language sql stable security definer set search_path = public as $$
     -- Word Splash: 끝난 게임(워드서치·크로스워드)의 개인 순위가 10등 안이고 1점이라도 얻었을 때. 결과는 게임이 끝날 때만 적혀요 (2026-12-30 선생님 결정)
     union all select 'WS:' || s.game_id || ':' || s.no, 'splash', 1, 1, 'splash', s.created_at, null
       from ws_results s where s.user_id = p_user and s.rank between 1 and 10 and s.pts > 0
+    -- Word Voyage: 그날의 새 단어와 복습을 모두 마친 날 (2026-12-31 선생님 결정)
+    union all select 'V:' || v.day, 'voyage', 1, 1, 'voyage', v.done_at, v.day
+      from wv_days v where v.user_id = p_user and v.done_at is not null
   ), dated as (
     select r.*, coalesce(r.d, (r.t at time zone 'Asia/Seoul')::date) as dd from raw r join pl_star_apps a on a.app = r.app and a.is_on where r.t is not null
   )

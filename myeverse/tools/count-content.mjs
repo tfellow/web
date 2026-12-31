@@ -37,6 +37,7 @@ const COUNTERS = {
   'korean-vocab-test': r => ({ items: run(`${r('korvocab/bank.js')}\n${r('korvocab/items.js')}`, 'pool').length }),
   'word-forest': r => ({ words: JSON.parse(r('danuhsup/source/src/data/g2-park.json')).length }),
   'word-arcade': r => ({ words: sum([1, 2], g => JSON.parse(r(`wordarcade/data/g${g}.json`)).words.length) }),
+  'voyage': r => ({ words: JSON.parse(r('voyage/data/words.json')).words.length }),
   'word-quest': r => ({ words: JSON.parse(r('wordquest/data/words.json')).length }),
   'sentence-gym': r => {
     // sentence/core.js 의 SG.load 와 같은 기준 (제목·두 단어 이하 문장은 빼요)

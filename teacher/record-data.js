@@ -64,6 +64,7 @@ const ROWS = [
     items: byTitle(l, /^(Word Arcade|Word Rush|English Arcade|단어 퀘스트) · /, () => "") })],
   ["habit", ["daily"], "날마다 하는 영어 공부", "MY Daily", l => ({ value: `${l.length}일`, note: `그날 할 일을 모두 마친 날 ${l.filter(e => e.s === e.n).length}일` })],
   ["habit", ["today"], "오늘의 영어 읽고 퀴즈 풀기", "MY Today", l => ({ value: `${uniq(l, e => kday(e.t))}일`, note: acc(l) })],
+  ["habit", ["voyage"], "날마다 하는 영어 단어 공부", "MY Word Voyage", l => ({ value: `단어 ${comma(sum(l, "s"))}개`, note: join(`${l.length}일 공부`, l.some(e => e.full) && `그날 할 일을 모두 마친 날 ${l.filter(e => e.full).length}일`, sum(l, "rv") && `복습 맞힘 ${pct(sum(l, "rok"), sum(l, "rv"))}%`) })],
   ["habit", ["retry"], "틀린 문제 다시 풀기", "MY Second Try", l => ({ value: `${comma(sum(l, "n"))}문제`, note: join(acc(l), sum(l, "done") && `다 익힌 문제 ${sum(l, "done")}개`) })],
   ["class", ["qbattle", "kahoot"], "수업 퀴즈 참여", "MY Quiz Battle", l => { const v = l.filter(e => e.k === "live"), h = l.filter(e => e.k !== "live"); return { value: `${v.length}번`, note: join(avgText(v) && avgText(v).replace("평균", "맞힘 평균"), h.length && `집에서 푼 퀴즈 ${h.length}개`), items: byTitle(l, /^퀴즈 배틀( 게임)? · /) }; }],
   ["class", ["wchain"], "영어 끝말잇기", "MY Word Chain", l => { const v = l.filter(e => e.k === "live"); return { value: `낱말 ${comma(sum(l, "s"))}개`, note: join(v.length && `수업 대결 ${v.length}번`, l.length > v.length && `혼자 연습 ${l.length - v.length}번`), items: byTitle(l, /^끝말잇기 · /, e => `낱말 ${num(e.s)}개`) }; }],
