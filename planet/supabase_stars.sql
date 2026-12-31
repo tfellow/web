@@ -166,6 +166,8 @@ insert into public.pl_items (id, price) values
   ('boy.pin.pearl',2), ('boy.pin.claw',2), ('boy.pin.bearpin',2), ('boy.pin.snowpin',2), ('boy.pin.cherry',2), ('boy.pin.berry',2),
   ('boy.pin.tangerine',2), ('boy.pin.clover',2), ('boy.pin.rainbow',2), ('boy.pin.sprout',2)
 on conflict (id) do nothing;
+-- 2026-12-31 교복 조끼 (기본 옷)
+insert into public.pl_items (id, price) values ('girl.top.winvest',0), ('boy.top.winvest',0) on conflict (id) do nothing;
 -- 2026-12-29 슬리퍼는 한 번 사면 색을 별 없이 바꿔요
 update public.pl_items set anycolor = true where id in ('girl.shoes.slipper', 'boy.shoes.slipper') and not anycolor;
 

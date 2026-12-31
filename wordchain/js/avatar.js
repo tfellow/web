@@ -16,8 +16,8 @@ const script = src => new Promise((ok, no) => { const s = document.createElement
 /** 전자칠판에서 미리 불러 두면 첫 우승자가 바로 나와요 */
 export function warmBody() {
   return engine ||= (async () => {
-    await script(new URL('../../planet/dress.js?v=16', import.meta.url).href)
-    await window.eval('loadParts')(new URL('../../planet/parts2.json?v=17', import.meta.url).href)
+    await script(new URL('../../planet/dress.js?v=17', import.meta.url).href)
+    await window.eval('loadParts')(new URL('../../planet/parts2.json?v=18', import.meta.url).href)
     return window.eval('({render, cleanLook})')
   })().catch(e => { console.warn(e); engine = null; return null })
 }
