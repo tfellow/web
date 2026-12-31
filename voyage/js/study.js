@@ -13,14 +13,14 @@ window.wordFace=function(U,w,hidden=false){
  <small>${w.cats.map(c=>esc(W.topics.find(t=>t.id===c)?.ko)).filter(Boolean).join(' · ')}</small></div>`}</div>`;
 };
 window.VoyageStudy=function(U,leg){
- const {W,A,st,$,esc,en,art,btn,link,meter,toast,bind,show,go,start,label}=U,p=st.plan;
+ const {W,A,st,$,esc,en,art,boat,mate,btn,link,meter,toast,bind,show,go,start,label}=U,p=st.plan;
  const isCard=leg.k==='study',free=leg.k==='practice',rev=leg.k==='review';
  let ids=(isCard?leg.done?leg.ids:leg.left:free?leg.ids:leg.left).slice(),index=0,hidden=p.card.hide;
  const before=W.sea(st),wasDone=st.day?.done,grew=[];
  let s,q,checking=false,locked=false,timer,chosen=[],typing='',continuation,batch=[],seconds=0,begin=null,elapsed=0;
  const title=free?'자유 연습':rev?'돌아온 편지':(leg.i+1)+'묶음 '+(isCard?'카드':'문제');
  function top(n,m,t=title){
-  return `<div class="playtop"><b>${t}</b><span class="wake">${meter(n,m)}<span style="left:${100*n/m}%">${art(rev?'bottle':'ship',32)}</span></span><b>${n} / ${m}</b>${link('닫기','', 'sm')}</div>`;
+  return `<div class="playtop"><b>${t}</b><span class="wake">${meter(n,m)}<span style="left:${100*n/m}%">${rev?art('bottle',32):boat(50,'tiny')}</span></span><b>${n} / ${m}</b>${link('닫기','', 'sm')}</div>`;
  }
  // 세션에서 채점이 끝난 항목만 저장해요. 정답을 다시 묻는 동안 중복 저장하지 않아요.
  function flush(){
@@ -75,7 +75,7 @@ window.VoyageStudy=function(U,leg){
     if(!fresh.length)return start(next);
     start({k:'quiz',left:fresh,ids:fresh,i:leg.i},true);
    }});
-   show(`<div class="card center">${art('otti-cheer',155)}<h1>카드를 다 봤어요!</h1>${btn(ids.some(i=>!st.words.has(i))?'문제 풀러 가기 →':label(next),'launch','','big navy')}<p>${link('오늘의 항로','')}</p></div>`);return;
+   show(`<div class="card center">${mate('cheer',155)}<h1>카드를 다 봤어요!</h1>${btn(ids.some(i=>!st.words.has(i))?'문제 풀러 가기 →':label(next),'launch','','big navy')}<p>${link('오늘의 항로','')}</p></div>`);return;
   }
   const sets=W.pairs(list,st.today+offset);let last,count=0;
   const column=k=>`<div>${sets[k].map(w=>btn(k==='en'?en(w.text):esc(w.text),'match',w.id,'pair',`data-side="${k}"`)).join('')}</div>`;
@@ -180,7 +180,7 @@ window.VoyageStudy=function(U,leg){
   }else{
    $('#answer').hidden=true;$('.ask').hidden=true;$('.taskLabel').textContent='정답을 확인해요';
    box.className='wrong';
-   box.innerHTML=`${art('otti-care',64)}<br><b>↻ ${checking?'한 번 더 배워 두면 좋겠어요':'잠시 뒤에 다시 만나요'}</b><h2>${en(w.w)} · ${esc(w.ko)}</h2>${example(U,w)}<div class="row middle">${btn(speaker+' 발음','say',w.id)}${btn('다음 →','proceed','','big navy')}</div>`;
+   box.innerHTML=`${mate('care',64)}<br><b>↻ ${checking?'한 번 더 배워 두면 좋겠어요':'잠시 뒤에 다시 만나요'}</b><h2>${en(w.w)} · ${esc(w.ko)}</h2>${example(U,w)}<div class="row middle">${btn(speaker+' 발음','say',w.id)}${btn('다음 →','proceed','','big navy')}</div>`;
    continuation=()=>checking?flip():question(s.next());$('[data-act=proceed]').focus();
   }
  }
@@ -190,7 +190,7 @@ window.VoyageStudy=function(U,leg){
   const wrong=s?.wrong||[],first=ids.filter(id=>!wrong.includes(id));
   const list=arr=>arr.map(id=>btn(en(W.word(id).w)+' · '+esc(W.word(id).ko),'say',id,'sm')).join('');
   show(`<div class="finish center">
-  ${newIsland||complete?`<div class="ocean discovery">${newIsland?'<div class="sparkles" aria-hidden="true">'+Array.from({length:12},(_,i)=>`<i style="--angle:${30*i}deg;--delay:${1.1+.12*(i%4)}s">✦</i>`).join('')+'</div>':''}<div class="arrival">${art(U.isle(newIsland?m.islands-1:m.islands),235)}</div><div class="landing">${art('ship',135)}</div><div class="banner"><small>${newIsland?'새 섬 발견! · '+m.islands+'번째':'오늘의 목표 달성!'}</small><h1>${newIsland?U.name(m.islands-1):'오늘도 멋진 항해였어요!'}</h1></div></div>`:art('otti-cheer',132)}
+  ${newIsland||complete?`<div class="ocean discovery">${newIsland?'<div class="sparkles" aria-hidden="true">'+Array.from({length:12},(_,i)=>`<i style="--angle:${30*i}deg;--delay:${1.1+.12*(i%4)}s">✦</i>`).join('')+'</div>':''}<div class="arrival">${art(U.isle(newIsland?m.islands-1:m.islands),235)}</div><div class="landing">${boat(135)}</div><div class="banner"><small>${newIsland?'새 섬 발견! · '+m.islands+'번째':'오늘의 목표 달성!'}</small><h1>${newIsland?U.name(m.islands-1):'오늘도 멋진 항해였어요!'}</h1></div></div>`:mate('cheer',132)}
   <section class="card"><h2>${free?'연습을 마쳤어요':rev?'편지를 다 읽었어요':isCard?'아는 단어를 확인했어요!':'한 묶음을 마쳤어요!'}</h2>
   ${s?`<p>${+s.asked}문제 중 ${s.right}번 정답 · 한 번에 맞힌 단어 ${first.length}개</p>`:''}
   ${grew.length?`<div class="row middle">${grew.map(([id,n])=>`<span>${art('pearl-'+n,52)}${en(W.word(id).w)} ${W.stepKo(n)}</span>`).join('')}</div>`:''}

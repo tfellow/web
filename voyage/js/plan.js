@@ -20,7 +20,7 @@ window.VoyagePlan=function(U,teacher){
   const title=step===2?'하루 몇 개씩 만날까요?':step===3?'어떻게 공부할까요?':mode?routes.find(r=>r[0]===mode)?.[2]||'1분 확인':teacher?'추천 항로 만들기':base?'계획 바꾸기':'선장님, 어디로 떠날까요?';
   const body=step===2?amount():step===3?methods():mode?choose():menu();
   show(`<div class="planner"><div class="steps">${['항로','하루 분량','공부 방법'].map((s,i)=>`<span class="${step===i+1?'current':''}">${i+1}　${s}</span>`).join('')}</div>
-  <div class="row spread heading"><h1>${title}</h1>${step>1||mode?btn('← 이전','back'):teacher?btn('취소','cancel'):base?link('닫기',''):''}</div>
+  <div class="row spread heading"><h1>${title}</h1>${step===1&&!mode&&U.hasLook()?`<span class="mini">${U.boat(66)}</span>`:''}${step>1||mode?btn('← 이전','back'):teacher?btn('취소','cancel'):base?link('닫기',''):''}</div>
   ${body}${step===1&&mode&&mode!=='quick'&&(mode!=='vt'||st.vt)?`<div class="foot row spread"><b>${info().stage?`${info().stage.lv}단계 단어 ${info().stage.left}개부터`:`선택한 단어 ${info().total}개`}</b>${btn('하루 분량 고르기 →','step',2,'navy')}</div>`:''}</div>`,keep);
   if($('#find')){$('#find').oninput=e=>{query=e.target.value;results()};results()}
   if($('#count'))$('#count').oninput=e=>{
@@ -36,8 +36,8 @@ window.VoyagePlan=function(U,teacher){
  function menu(){
   return `${!st.open?'<p>지금은 선생님만 볼 수 있어요.</p>':''}
   ${base?`<section class="card"><h2>${esc(W.srcKo(p))} · 하루 ${p.n}개</h2><p>배운 단어 기록은 그대로 남아요.${!teacher&&hasProgress?' 오늘 풀기 시작한 목록은 그대로예요. 새 항로는 내일부터 시작해요.':''}</p><div class="row">${btn('하루 분량 바꾸기','step',2)}${btn('공부 방법 바꾸기','step',3)}</div></section>`:''}
-  ${!teacher&&st.rec?.plan?btn(`${art('otti-cheer',70)}<span>선생님 추천 · ${esc(W.srcKo(st.rec.plan))}<small>${esc(st.rec.note)}</small></span>→`,'recommend','','route rec'):''}
-  <div class="chart"><div class="intro center">${art('otti-hello',174)}<h2>오티와 함께 출항해요!</h2><p>첫 항로를 골라요.<br>나중에 바꿔도 괜찮아요.</p></div>
+  ${!teacher&&st.rec?.plan?btn(`${U.mate('cheer',70)}<span>선생님 추천 · ${esc(W.srcKo(st.rec.plan))}<small>${esc(st.rec.note)}</small></span>→`,'recommend','','route rec'):''}
+  <div class="chart"><div class="intro center">${U.mate('hello',174)}<h2>${U.hasLook()?'내 캐릭터와':'오티와'} 함께 출항해요!</h2><p>첫 항로를 골라요.<br>나중에 바꿔도 괜찮아요.</p></div>
   <div class="routes">${routes.map(([id,img,t,s])=>btn(`${art(img,64)}<span>${t}<small>${s}</small></span><b>→</b>`,'mode',id,'route')).join('')}</div></div>`;
  }
  function select(m){
@@ -82,7 +82,7 @@ window.VoyagePlan=function(U,teacher){
  const arrive=d=>esc(d.slice(0,4))+'년 '+W.dayKo(d)+'에 도착';
  function forecast(){
   const e=info();
-  return `<div class="voyageStrip"><div style="left:${5+60*(p.n-st.min)/Math.max(1,st.max-st.min)}%">${art('ship',84)}</div>${art('isle-01',102)}</div><h2>하루 약 ${e.min}분</h2><p>${e.stage?`${e.stage.lv}단계 ${e.stage.left}개 · ${arrive(e.stage.end)}<br><small>다 배우면 ${e.stage.lv<10?'다음 단계로 저절로 이어져요':'모든 단계를 마쳐요'}</small>`:e.left?`${e.left}개 남음 · ${arrive(e.end)}`:'모두 배웠어요'}</p>${p.n>=30?`<p>복습도 하루 ${e.rev}개쯤 생겨요.</p>`:''}`;
+  return `<div class="voyageStrip"><div style="left:${5+60*(p.n-st.min)/Math.max(1,st.max-st.min)}%">${U.boat(84)}</div>${art('isle-01',102)}</div><h2>하루 약 ${e.min}분</h2><p>${e.stage?`${e.stage.lv}단계 ${e.stage.left}개 · ${arrive(e.stage.end)}<br><small>다 배우면 ${e.stage.lv<10?'다음 단계로 저절로 이어져요':'모든 단계를 마쳐요'}</small>`:e.left?`${e.left}개 남음 · ${arrive(e.end)}`:'모두 배웠어요'}</p>${p.n>=30?`<p>복습도 하루 ${e.rev}개쯤 생겨요.</p>`:''}`;
  }
  function amount(){
   return `<section class="card center"><div class="row middle">${W.presets.filter(n=>n>=st.min&&n<=st.max).map(n=>pick(n+'개','n',n,n===p.n)).join('')}<label>직접 <input type="number" id="count" min="${+st.min}" max="${+st.max}" value="${p.n}" required>개</label></div>
@@ -93,7 +93,7 @@ window.VoyagePlan=function(U,teacher){
   const val=key=>key.split('.').reduce((obj,k)=>obj[k],p);
   const check=(k,t)=>`<label><input type="checkbox" name="${k}" ${val(k)?'checked':''}>${t}</label>`;
   const select=(k,t,opts)=>`<label>${t} <select name="${k}">${Object.entries(opts).map(([v,l])=>`<option value="${v}" ${String(val(k))===v?'selected':''}>${l}</option>`).join('')}</select></label>`;
-  return `<section class="card hero center">${art('ship',116)}<div id="overview">${overview()}</div></section>
+  return `<section class="card hero center">${U.boat(116)}<div id="overview">${overview()}</div></section>
   <details class="card" id="settings"><summary>공부 방법 자세히 바꾸기</summary><h3>단어와 복습</h3><p class="muted">한 묶음을 카드로 익힌 다음 바로 문제를 풀어요.</p><div class="row">
   ${select('order','순서',{easy:'쉬운 것부터',...(['book','mine'].includes(p.src.t)?{book:p.src.t==='mine'?'담은 순서':'책 순서'}:{}),mix:'섞어서'})}
   ${select('set','한 묶음',{5:'5개씩',10:'10개씩',0:'한꺼번에'})}

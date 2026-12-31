@@ -19,6 +19,40 @@ function art(name,n=72){
  const key=name.split('-')[0],path=paths[key]||paths.compass;
  return `<span class="art ${key}" style="--size:${n}px" aria-hidden="true"><img width="${n}" height="${n}" alt="" src="img/${name}.webp" onerror="this.hidden=true" onload="this.parentNode.classList.add('loaded')"><svg viewBox="0 0 100 100" stroke="#183e53" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none">${path}</svg></span>`;
 }
+// 내 MY Planet 캐릭터. 그림까지 다 받은 뒤에만 쓰고, 없거나 못 받으면 오티가 나와요.
+let look='',lookAt=0;
+const later=ms=>new Promise(r=>setTimeout(r,ms)),lookKey=()=>'wv_look_'+st.uid;
+async function wearLook(s){
+ await customElements.whenDefined('mv-face');
+ if(s&&!mvFace.is(s))s='';
+ if(s)await mvFace.url(s);
+ const changed=s!==look;look=s;return changed;
+}
+async function askLook(){
+ if(!st?.nick)return false;
+ lookAt=Date.now();await customElements.whenDefined('mv-face');
+ const s=(await mvFace.rpc('pl_looks',{p_names:[st.nick]}))[st.nick]||'',changed=await wearLook(s);
+ try{localStorage.setItem(lookKey(),look)}catch(e){}
+ return changed;
+}
+// 지난번 모습이 있으면 바로 쓰고 서버에는 뒤에서 물어봐요. 옷을 바꿨으면 홈만 다시 그려요 (문제 푸는 중에는 다음 화면부터)
+async function meetLook(){
+ look='';let old='';try{old=localStorage.getItem(lookKey())||''}catch(e){}
+ const again=()=>askLook().then(c=>{if(c&&!location.hash.slice(2)&&!dlg.open)route()}).catch(()=>{});
+ if(old){await Promise.race([wearLook(old).catch(()=>{}),later(900)]);again()}
+ else await Promise.race([askLook().catch(()=>{}),later(1200).then(()=>{})]);
+}
+// 배에 탄 내 캐릭터: 배 그림 위에 캐릭터, 그 위에 뱃전만 한 번 더 얹어요
+function boat(n,cls=''){
+ return look?`<span class="aboard ${cls}" style="--size:${n}px" aria-hidden="true">${art('ship',n)}<mv-face look="${look}"></mv-face><img class="rim" src="img/ship.webp" alt="" onerror="this.hidden=true"></span>`:art('ship',cls?32:n);
+}
+// 오티 자리: 내 캐릭터가 있으면 구명 튜브 안에 캐릭터와 그때의 꾸밈
+function mate(kind,n){
+ if(!look)return art('otti-'+kind,n);
+ if(kind==='hello')return boat(n);
+ const deco=kind==='cheer'?Array.from({length:8},(_,i)=>`<i class="star" style="--angle:${i*45}deg">✦</i>`).join(''):kind==='care'?'<em>괜찮아요!</em>':kind==='rest'?'<b>z</b><b>z</b><b>z</b>':art('bottle',Math.round(n*.42));
+ return `<span class="mate ${kind}" style="--size:${n}px" aria-hidden="true">${kind==='cheer'?deco:''}<span class="ring"><mv-face look="${look}"></mv-face></span>${kind==='cheer'?'':deco}</span>`;
+}
 const btn=(label,act,v='',cls='',attrs='')=>`<button type="button" class="btn ${cls}" data-act="${act}" data-v="${esc(v)}" ${attrs}>${label}</button>`;
 const link=(label,to,cls='')=>`<a class="btn ${cls}" href="#/${to}">${label}</a>`;
 const meter=(n,m)=>`<span class="meter"><i style="width:${Math.min(100,100*n/(m||1))}%"></i></span>`;
@@ -39,7 +73,7 @@ function show(html,keep=false){
 }
 function go(path=''){if(location.hash==='#/'+path)route();else location.hash='/'+path}
 // 화면 모듈은 이 공통 도구만 공유하고, 화면이 바뀔 때 동작과 타이머를 정리해요.
-const UI=window.Voyage={W,A,$,esc,en,art,btn,link,meter,toast,modal,show,go,dlg,main};
+const UI=window.Voyage={W,A,$,esc,en,art,boat,mate,hasLook:()=>!!look,btn,link,meter,toast,modal,show,go,dlg,main};
 let st,actions={},pending,practice,previous=0;
 // 주소만으로는 공부할 단어가 정해지지 않으므로 묶음을 한 번만 전달해요.
 function bind(obj){Object.assign(actions,obj)}
@@ -61,7 +95,9 @@ function header(page){
 $('#logout').onclick=()=>A.signOut();
 A.onSync(s=>$('#sync').textContent=s==='offline'?'인터넷이 끊겼어요. 기록은 이 기기에 있고, 이어지면 저장돼요.':s==='saving'&&$('#sync').textContent?'저장하고 있어요…':'');
 document.addEventListener('visibilitychange',()=>{
- UI.visibility?.();if(!document.hidden&&A.stale())$('#stale').innerHTML='새날이 밝았어요. '+btn('새로고침','reload');
+ UI.visibility?.();
+ if(!document.hidden&&st?.can&&UI.ready&&Date.now()-lookAt>6e4)askLook().then(c=>{if(c&&!location.hash.slice(2)&&!dlg.open)route()}).catch(()=>{});
+ if(!document.hidden&&A.stale())$('#stale').innerHTML='새날이 밝았어요. '+btn('새로고침','reload');
 });
 addEventListener('pagehide',()=>UI.flush?.());
 function welcome(title,body){
@@ -69,7 +105,7 @@ function welcome(title,body){
 }
 async function boot(){
  UI.ready=false;
- try{await W.load();st=UI.st=await A.home();UI.ready=true;route()}
+ try{await W.load();st=UI.st=await A.home();if(st?.can)await meetLook();UI.ready=true;route()}
  catch(err){show(`<section class="card center"><h1>잠시 닻을 내렸어요</h1><p>${esc(err.message)}</p>${btn('다시 시도','reload','','navy')}</section>`)}
 }
 function route(){
@@ -158,7 +194,7 @@ function scene(t,m){
  <div class="horizon"><div class="trail" style="min-width:${legs.length*69}px">
  <svg class="course" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${path}" vector-effect="non-scaling-stroke"/></svg>
  ${legs.map((l,i)=>`<button class="stop" data-act="leg" data-v="${i}" style="left:${x(i)}%;top:${y(i)}%" aria-label="${esc(label(l))}">${art(l.done?'buoy-done':l.k==='review'?'bottle':'buoy',43)}<small>${l.k==='review'?'복습 편지':(l.i+1)+(l.k==='study'?' 공부':' 문제')}</small></button>`).join('')}
- <div class="boat" style="--target:${rest?46:position(cur)}%;--from:${position(previous)}%"><div>${art(rest?'otti-rest':'ship',155)}${rest?'':`<mv-face nick="${esc(st.nick)}" size="56" quiet></mv-face>`}</div></div>
+ <div class="boat" style="--target:${rest?46:position(cur)}%;--from:${position(previous)}%"><div>${rest?mate('rest',look?118:155):boat(155)}</div></div>
  </div></div></section>`;
  previous=Math.max(0,cur);return html;
 }
@@ -177,7 +213,7 @@ function home(){
  <div class="metrics">${[['새 단어',part(+st.day?.new_n||0,t.rest?0:Math.max(0,t.list.length-(+st.day?.known_n||0)))],['복습',part(+t.revDone,+t.revGoal)],['연속',W.streak(st)+'일'],['배운 단어',m.learned+'개']].map(([a,b])=>`<div><small>${a}</small><strong>${b}</strong></div>`).join('')}</div></div></div>
  <div class="columns"><div><a class="card islandlink" href="#/sea">${art('map',110)}<div><small>바다 지도　↗</small><h2>${m.toNext}개 더 배우면 새 섬</h2>${meter(m.inIsland,50)}</div></a>
  <section class="card planlink"><div class="row spread"><h2>나의 항해 계획</h2>${link('바꾸기','plan','sm')}</div><p>${esc(W.srcKo(st.plan))}</p><b>${W.daysKo(st.plan.days)} · 하루 ${+st.plan.n}개</b></section>
- <div class="row tip">${art('otti-look',92)}<p>복습 편지를 읽을 때마다<br>단어가 자라 진주가 돼요.</p></div></div>${calendar(st)}</div>`);
+ <div class="row tip">${mate('look',92)}<p>복습 편지를 읽을 때마다<br>단어가 자라 진주가 돼요.</p></div></div>${calendar(st)}</div>`);
  const port=$('.horizon'),boat=$('.boat');port.scrollLeft=port.scrollWidth*parseFloat(boat.style.getPropertyValue('--target'))/100-port.clientWidth/2;
 }
 

@@ -21,6 +21,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-31 · Claude · voyage (app.js·plan.js v2, study.js·style.css v3, guide.html) · (선생님 요청) 수달 오티 자리에 학생의 MY Planet 캐릭터: 배에 타기(boat)와 구명 튜브(mate), 캐릭터가 없거나 그림을 못 받으면 오티 · 이 커밋
 - 2026-12-31 · Claude · voyage (study.js v2, style.css v2, guide.html) · (선생님 요청) 글자 맞추기 문제를 키보드로도 쓰기: 한글 자판이어도 영어로, 백스페이스로 지우고 엔터로 확인, 숙어는 낱말을 다 쓰면 조각이 올라감 · 이 커밋
 - 2026-12-31 · Claude(+Codex 그림·화면, Antigravity 검토) · **7번 MY Word Voyage (새 앱 voyage v1, 매일 단어 항해)** · (선생님 요청) 수준과 하루 단어 수를 정하면 매일 배우기 → 문제 → 복습(1·3·7·21·60일). 고르는 방법 다섯(어휘 레벨 결과, 내가 정하기, 학년과 단어장, 주제, 직접 담기)과 교사 추천, 단어 4,908개 10단계, 단어 50개마다 섬 하나, 인터넷이 끊겨도 이어 하기, 교사 화면(현황·많이 틀린 단어·시험지·설정), 테마 7종. supabase_wv.sql 실행함(표 wv_*). MY Planet 별 1개(그날 할 일을 모두 마치면, 하루 1개, 앱 id `voyage`, 열쇠 `V:날짜`)를 pl_star_events 와 pl_star_apps 에 더함. 등록: myeverse(학생·교사 카드, 자료 수), my-apps v41, qr/apps.js, teacher(hub.js v69, record-data.js v7), me.js v18, privacy, TEAM. 처음에는 교사만 보임(교사 화면 → 설정 → 학생에게 열기) · 이 커밋
 - 2026-12-30 · Claude · `wordsplash/`, `myeverse/assets/wordsplash.jpg` · (선생님 결정) 주인공을 카멜레온 피코에서 **교복 입은 화가**로 바꿈: `img/student-*.webp` 네 자세와 `title-student.webp`, 카드 그림. 캐릭터는 `js/ui.js`의 `HERO`와 `css/splash.css`의 첫 화면 그림에서 바꿔요(피코 그림 `pico-*`, `title-pico.webp`는 남겨 둠). 세로 화면은 주인공을 온몸으로 따로 세우고, 카운트다운·멈춤·완주 화면에서 크게 보이게 함. 교복에는 학교 마크와 이름 없음. js v2, splash.css v4, student.css v3, board.css v2 · 이 커밋

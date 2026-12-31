@@ -83,7 +83,28 @@ dialog>.row:first-child{margin-bottom:14px}
 .boat{position:absolute;--edge:clamp(77px,11vw,92px);left:clamp(var(--edge),var(--target),100% - var(--edge));width:clamp(115px,16vw,145px);bottom:81%;translate:-50% 0;pointer-events:none;animation:sail 1.1s ease-out}
 .boat:before{content:"";position:absolute;bottom:-3px;left:0;width:100%;height:10px;border-radius:50%;background:radial-gradient(ellipse,var(--haze),transparent 70%)}
 .boat>div,.stop .art{animation:bob 3.8s ease-in-out infinite}
-.boat mv-face{position:absolute;bottom:17%;right:5%;scale:.78;transform-origin:bottom}
+/* 내 MY Planet 캐릭터: 배에 타기(.aboard)와 구명 튜브(.mate) */
+.aboard,.mate{position:relative;display:inline-block;width:var(--size);max-width:100%;aspect-ratio:1;vertical-align:middle;flex:none;pointer-events:none}
+.aboard .art{width:100%;display:block}
+.aboard mv-face{position:absolute;left:3%;bottom:10%;width:63%;height:63%;margin:0;border-radius:0;box-shadow:none;background-color:transparent;background-size:100% 100%;background-position:0 0}
+.aboard .rim{position:absolute;left:0;bottom:0;width:100%;height:97.86%;clip-path:polygon(0.0% 82.8%,7.1% 83.4%,14.3% 83.8%,21.4% 84.1%,28.6% 84.2%,42.9% 84.1%,50.0% 83.6%,57.1% 82.8%,64.3% 81.5%,71.4% 79.6%,78.6% 77.4%,85.1% 74.6%,100.0% 74.6%,100.0% 100.0%,0.0% 100.0%)}
+.aboard.tiny mv-face{left:1%;bottom:8%;width:83%;height:83%}
+.mate .ring{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 22.5deg,var(--gold) 0 45deg,var(--foam) 45deg 90deg);box-shadow:0 2px 7px var(--shade),inset 0 0 0 1px var(--shade)}
+.mate mv-face{position:absolute;inset:11%;width:auto;height:auto;margin:0;background-color:var(--sky);background-size:108%;box-shadow:0 0 0 1px var(--shade)}
+.mate .star{position:absolute;left:50%;top:50%;width:1em;height:1em;margin:-.5em;font:normal calc(var(--size)*.17)/1 sans-serif;text-align:center;color:var(--navy-2);transform:rotate(var(--angle)) translateY(calc(var(--size)*-.6));animation:twinkle 1.5s ease-in-out infinite alternate}
+.mate .star:nth-child(odd){color:var(--gold);animation-delay:-.75s;font-size:calc(var(--size)*.12)}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+.mate.cheer{margin:calc(var(--size)*.14)}.mate.cheer .ring{animation:pop .55s both}
+.mate em{position:absolute;left:92%;top:-4%;white-space:nowrap;font-size:14px;line-height:1;font-style:normal;font-weight:700;color:var(--navy);background:var(--paper);border-radius:14px 14px 14px 3px;padding:7px 10px;box-shadow:0 1px 4px var(--shade)}
+.mate.rest{aspect-ratio:1/.93}.mate.rest .ring{inset:0 0 auto;aspect-ratio:1}
+.mate b{position:absolute;left:92%;top:6%;font:700 calc(var(--size)*.15)/1 Georgia,serif;color:var(--navy)}
+.mate b:nth-of-type(2){left:103%;top:-9%;font-size:calc(var(--size)*.2)}.mate b:nth-of-type(3){left:117%;top:-28%;font-size:calc(var(--size)*.26)}
+.mate.look>.art{position:absolute;right:-12%;bottom:-6%}
+.mini{display:none}
+.intro .aboard{margin-top:-50px}.intro .aboard .art{margin-top:0}
+.playtop .wake:has(.aboard){margin:0 27px}
+.boat .mate.rest{top:30px}
+@media(max-width:600px){.aboard.tiny{width:40px}.playtop .wake:has(.aboard){margin:0 22px}}
 @keyframes sail{from{left:clamp(var(--edge),var(--from),100% - var(--edge))}}
 @keyframes bob{50%{transform:translateY(-5px) rotate(3deg)}}
 .command{padding:0 12px 18px}
@@ -164,7 +185,7 @@ dialog>.row:first-child{margin-bottom:14px}
 @keyframes depart{from{transform:translateX(-38px)}}
 main summary,dialog summary{line-height:44px;color:var(--navy);font-weight:700}
 @media(max-width:650px){
- .chart{display:block;padding:10px}.intro{display:none}.planner:has(.chart) .heading{position:relative;padding-right:53px}.planner:has(.chart) .heading h1{max-width:100%;font-size:21px}.planner:has(.chart) .heading:after{content:"";background:url(img/otti-hello.webp) center/contain no-repeat;position:absolute;right:0;bottom:-20px;width:62px;height:68px}.btn.route{font-size:17px;gap:10px;padding:10px}
+ .chart{display:block;padding:10px}.intro{display:none}.planner:has(.chart) .heading{position:relative;padding-right:53px}.planner:has(.chart) .heading h1{max-width:100%;font-size:21px}.planner:has(.chart) .heading:after{content:"";background:url(img/otti-hello.webp) center/contain no-repeat;position:absolute;right:0;bottom:-20px;width:62px;height:68px}.planner:has(.mini) .heading:after{display:none}.mini{display:block;position:absolute;right:-4px;bottom:-14px}.btn.route{font-size:17px;gap:10px;padding:10px}
  .route .art{width:50px}.route small{font-size:13px}
  .steps span{padding:7px 4px}.heading h1{max-width:80%}
  .levels button{padding:7px;font-size:13px;gap:3px}.levels small{font-size:13px}
