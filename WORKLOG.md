@@ -21,6 +21,7 @@
 
 ## 기록 (최신이 위)
 
+- 2026-12-31 · Claude · **AGENTS.md 17번 (새 항목 "캐릭터")** · (선생님 요청) 앱에 캐릭터가 필요하면 학생 자리에는 MY Planet 아바타, 앱을 대표하는 캐릭터는 우리 학교 교복을 입은 학생 모습을 많이 쓰기. ★Antigravity★·★ChatGPT★ 폴더의 규칙 사본도 같게 맞춤 · 이 커밋
 - 2026-12-31 · Claude · voyage (app.js·plan.js v2, study.js·style.css v3, guide.html) · (선생님 요청) 수달 오티 자리에 학생의 MY Planet 캐릭터: 배에 타기(boat)와 구명 튜브(mate), 캐릭터가 없거나 그림을 못 받으면 오티 · 이 커밋
 - 2026-12-31 · Claude · voyage (study.js v2, style.css v2, guide.html) · (선생님 요청) 글자 맞추기 문제를 키보드로도 쓰기: 한글 자판이어도 영어로, 백스페이스로 지우고 엔터로 확인, 숙어는 낱말을 다 쓰면 조각이 올라감 · 이 커밋
 - 2026-12-31 · Claude(+Codex 그림·화면, Antigravity 검토) · **7번 MY Word Voyage (새 앱 voyage v1, 매일 단어 항해)** · (선생님 요청) 수준과 하루 단어 수를 정하면 매일 배우기 → 문제 → 복습(1·3·7·21·60일). 고르는 방법 다섯(어휘 레벨 결과, 내가 정하기, 학년과 단어장, 주제, 직접 담기)과 교사 추천, 단어 4,908개 10단계, 단어 50개마다 섬 하나, 인터넷이 끊겨도 이어 하기, 교사 화면(현황·많이 틀린 단어·시험지·설정), 테마 7종. supabase_wv.sql 실행함(표 wv_*). MY Planet 별 1개(그날 할 일을 모두 마치면, 하루 1개, 앱 id `voyage`, 열쇠 `V:날짜`)를 pl_star_events 와 pl_star_apps 에 더함. 등록: myeverse(학생·교사 카드, 자료 수), my-apps v41, qr/apps.js, teacher(hub.js v69, record-data.js v7), me.js v18, privacy, TEAM. 처음에는 교사만 보임(교사 화면 → 설정 → 학생에게 열기) · 이 커밋
