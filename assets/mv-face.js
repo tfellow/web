@@ -2,13 +2,15 @@
  * 어느 앱에서나 내 캐릭터의 얼굴(가슴 위)을 가볍게 보여 줘요. 옷 그림 전체(parts2.json, 4.4MB)를 받지 않고
  * planet/face/ 에서 그 캐릭터에 필요한 조각만 받아요 (한 명에 그림 3~8장, 모두 합쳐 100KB 이하).
  *
- * 쓰는 법: <script src="../assets/mv-face.js?v=12" defer></script> 를 넣고
+ * 쓰는 법: <script src="../assets/mv-face.js?v=13" defer></script> 를 넣고
  *   <mv-face look="pl:g0;top=cardigan.6;hat=beret.6"></mv-face>   크기는 글자 크기를 따라가요 (1.3em)
  *   <mv-face nick="상식요정" size="30"></mv-face>   닉네임만 쓰면 서버(pl_looks)에서 그 캐릭터를 찾아 그려요. size 는 px.
- *       캐릭터가 없으면 닉네임 첫 글자 동그라미가 나와요. quiet 를 붙이면 캐릭터가 없을 때 아무것도 안 나와요.
+ *       캐릭터가 없는 학생은 기본 교복 아바타(BASIC)가 나와요 (2026-12-31 선생님 결정). 선생님 자리에는 teacher 를 붙여요 (교복이 나오지 않아요).
+ *       로그인이 없거나 서버에 물어보지 못했으면 닉네임 첫 글자 동그라미가 나와요. quiet 를 붙이면 그때 아무것도 안 나와요.
  *       화면에 이미 보이는 닉네임에만 써요. 학생이 보는 화면에서는 실명·학번 옆에 쓰지 않아요 (닉네임의 주인이 드러나요).
  *       교사 화면의 "닉네임 · 이름 · 학번"(who_label) 글자를 그대로 넣어도 돼요.
  *   mvFace.code({chr, wear})  저장된 캐릭터(pl_avatars 한 줄) → look 글자
+ *   mvFace.basic            기본 교복 아바타의 look 글자. 직접 그릴 때는 mvFace.code(줄)||mvFace.basic
  *   mvFace.is(글자)           캐릭터 글자인지 (이모지와 구별할 때)
  * 그림을 새로 만들려면: ★Claude★/MY Planet/2.0 작업/build_faces.py (parts2.json 을 바꿀 때마다 다시 돌리고 V 를 올려요)
  */
@@ -18,6 +20,8 @@ if(window.mvFace)return;
 const V=12,SIZE=240,DOWN=36,BASE=new URL("../planet/face/",document.currentScript.src).href;
 const SLOTS=["top","one","tie","outer","neck","face","hat","hair","pin"],ORDER=["one","top","tie","outer","HEAD","neck","face","hat","pin"];
 const RE=/^pl:(g[0-9]|b[0-7])((?:;[a-z]{2,6}=[a-z0-9]{2,16}\.\d{1,2}){0,8})$/;
+// 기본 아바타: planet/dress.js 의 DEFAULT_LOOK 과 늘 같게 고쳐요
+const BASIC="pl:g1;top=winvest.0";
 let meta=null;
 const getMeta=()=>meta||(meta=fetch(BASE+"meta.json?v="+V).then(r=>{if(!r.ok)throw new Error("face "+r.status);return r.json()}).catch(e=>{meta=null;throw e}));
 const imgs={};
@@ -198,10 +202,10 @@ customElements.define("mv-face",class extends HTMLElement{
     if(RE.test(s))return this.paint(s,()=>this.getAttribute("look")===s);
     this.style.backgroundImage="";this.removeAttribute("on");
     if(!n)return;
-    const same=()=>(this.getAttribute("nick")||"").trim()===n,none=()=>{if(same()&&!this.hasAttribute("quiet"))this.setAttribute("letter",[...n][0])};
+    const same=()=>(this.getAttribute("nick")||"").trim()===n,fail=()=>{if(same()&&!this.hasAttribute("quiet"))this.setAttribute("letter",[...n][0])},none=()=>this.hasAttribute("teacher")?fail():this.paint(BASIC,same);
     if(known.get(n))return this.paint(known.get(n),same);
     if(known.has(n))return none();
-    lookOf(n).then(l=>{if(!same())return;if(RE.test(l))this.paint(l,same);else none()}).catch(e=>{if(e.code!=="login")console.warn(e);none()});
+    lookOf(n).then(l=>{if(!same())return;if(RE.test(l))this.paint(l,same);else none()}).catch(e=>{if(e.code!=="login")console.warn(e);fail()});
   }
   paint(s,same){
     const put=u=>{if(!same())return;this.removeAttribute("letter");this.setAttribute("on","");this.style.backgroundImage=`url(${u})`};
@@ -209,5 +213,5 @@ customElements.define("mv-face",class extends HTMLElement{
     url(s).then(put).catch(e=>console.warn(e));
   }
 });
-window.mvFace={code,url,draw,rpc,is:s=>RE.test(s||""),size:SIZE};
+window.mvFace={code,basic:BASIC,url,draw,rpc,is:s=>RE.test(s||""),size:SIZE};
 })();

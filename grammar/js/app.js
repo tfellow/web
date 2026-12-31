@@ -80,7 +80,7 @@
       '<button class="avatar-btn" id="avbtn" title="내 정보" aria-label="내 정보">' + myFace(36) + "</button>";
     $("#avbtn").onclick = function () { location.hash = "#/me"; };
   }
-  // 내 캐릭터 얼굴 (없으면 닉네임 첫 글자)
+  // 내 캐릭터 얼굴 (없으면 기본 교복 아바타)
   function myFace(px) { return S.me.nickname ? '<mv-face nick="' + esc(S.me.nickname) + '" size="' + px + '"></mv-face>' : "?"; }
   function setNav(h) {
     $$("[data-nav]").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-nav") === h); });

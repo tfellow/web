@@ -133,7 +133,7 @@ async function loadMine() {
   mineLoading = user;
   try { const saved = JSON.parse(localStorage.getItem(meKey)); if (saved?.id === user) mine = saved; } catch (_) {}
   try {
-    if (!window.mvFace) await loadScript('../assets/mv-face.js?v=12');
+    if (!window.mvFace) await loadScript('../assets/mv-face.js?v=13');
     renderMine();
     const [avatar, profile] = await Promise.all([
       authClient.from('pl_avatars').select('chr,wear').eq('user_id', user).maybeSingle(),
@@ -156,8 +156,9 @@ function renderMine() {
   const universe = document.querySelector('.universe');
   let bubble = document.getElementById('my-face');
   if (!ready) { bubble?.remove(); return; }
-  const words = mine.look ? '내 캐릭터 꾸미기' : '내 캐릭터 만들기';
-  card.querySelector('.account-face').replaceChildren(mine.look ? makeFace(mine.look) : '🪐');
+  // 아직 만들지 않았으면 기본 교복 아바타
+  const words = '내 캐릭터 꾸미기', look = mine.look || window.mvFace.basic;
+  card.querySelector('.account-face').replaceChildren(makeFace(look));
   card.querySelector('strong').textContent = mine.nick || '반가워요!';
   card.querySelector('a').textContent = words;
   if (!bubble) {
@@ -168,8 +169,8 @@ function renderMine() {
     universe.append(bubble);
   }
   const tag = document.createElement('span');
-  tag.textContent = mine.look ? mine.nick || '나' : '캐릭터 만들기';
-  bubble.replaceChildren(mine.look ? makeFace(mine.look) : Object.assign(document.createElement('i'), { textContent: '🪐' }), tag);
+  tag.textContent = mine.look ? mine.nick || '나' : '캐릭터 꾸미기';
+  bubble.replaceChildren(makeFace(look), tag);
   bubble.setAttribute('aria-label', mine.nick ? `${mine.nick}, ${words}` : words);
 }
 function renderAccount() {
@@ -178,7 +179,7 @@ function renderAccount() {
   const accountName = session ? known?.nick || (session.user.email || '').split('@')[0] || '내 계정' : '';
   const label = document.createElement('span');
   label.textContent = accountName || '로그인';
-  const face = known?.look && window.mvFace ? [makeFace(known.look)] : [];
+  const face = known && window.mvFace ? [makeFace(known.look || window.mvFace.basic)] : [];
   accountButton.classList.toggle('has-face', face.length > 0);
   accountButton.replaceChildren(...face, label);
   if (accountName) accountButton.setAttribute('aria-label', `내 계정 ${accountName}`);

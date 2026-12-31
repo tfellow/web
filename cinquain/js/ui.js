@@ -78,7 +78,7 @@ export function picture(p,nick='',big=false){
  let fig=el('figure','',frame,el('figcaption','',p.title||p.lines[0]||'나의 첫 시',nick&&el('small','',face(nick),nick)))
  return fig
 }
-// 시인의 캐릭터 얼굴 (MY Planet). 캐릭터가 없으면 아무것도 안 나와요
+// 시인의 캐릭터 얼굴 (MY Planet). 캐릭터가 없으면 기본 교복 아바타가 나와요
 function face(nick){let x=el('mv-face');x.setAttribute('quiet','');x.setAttribute('nick',nick);x.style.fontSize='1.5em';return x}
 export const states={draft:'쓰는 중',wait:'확인 중',ok:'전시 중',back:'다시 다듬기'}
 export function empty(t){return box(owl(5),para(t))}

@@ -190,16 +190,15 @@ async function showLook(email, admin, look) {
     let row = look;
     if (row === undefined) { const r = await client().from("pl_avatars").select("chr,wear").eq("email", email).maybeSingle(); if (r.error) throw r.error; row = r.data; }
     const has = /^(g[0-9]|b[0-7])$/.test(row?.chr || "");
-    if (!has && admin) return; // 선생님 미리보기: 캐릭터가 없는 학생
     const a = document.createElement(admin ? "div" : "a"); a.className = "me-look"; if (!admin) a.href = "../planet/";
-    if (has) {
-      await loadJs("../planet/dress.js?v=17");
+    { // 아직 만들지 않았으면 기본 교복 아바타 (cleanLook(null))
+      await loadJs("../planet/dress.js?v=18");
       await window.eval("loadParts")("../planet/parts2.json?v=18");
-      const E = window.eval("({ render, cleanLook })"), l = E.cleanLook(row), v = E.render(l.chr, null, l.wear, .8);
-      v.setAttribute("role", "img"); v.setAttribute("aria-label", "내 캐릭터"); a.append(v);
+      const E = window.eval("({ render, cleanLook })"), l = E.cleanLook(has ? row : null), v = E.render(l.chr, null, l.wear, .8);
+      v.setAttribute("role", "img"); v.setAttribute("aria-label", has ? "내 캐릭터" : "기본 교복을 입은 캐릭터"); a.append(v);
     }
-    if (!admin) { const t = document.createElement("span"); t.textContent = has ? "꾸미기" : "내 캐릭터 만들기"; a.append(t); }
-    hero.append(a); hero.classList.add(has ? "has-me" : "no-me");
+    if (!admin) { const t = document.createElement("span"); t.textContent = "꾸미기"; a.append(t); }
+    hero.append(a); hero.classList.add("has-me");
   } catch (e) { console.warn(e); }
 }
 // 모은 별 (MY Planet 별 지갑). 못 불러오면 조용히 빼요

@@ -1,9 +1,9 @@
 /* 크로스워드 · 학생 화면 (Claude, 2026-12-29). 내가 쓰는 글자는 연필(pencil), 푼 낱말은 물감 */
-import {div, el, btn, put, colorOf, pop} from './ui.js?v=2'
-import {makeGrid} from './grid.js?v=2'
-import {cellsOf} from './makecross.js?v=2'
-import {clueList} from './play.js?v=2'
-import {sound} from './sound.js?v=2'
+import {div, el, btn, put, colorOf, pop} from './ui.js?v=3'
+import {makeGrid} from './grid.js?v=3'
+import {cellsOf} from './makecross.js?v=3'
+import {clueList} from './play.js?v=3'
+import {sound} from './sound.js?v=3'
 const HAN = 'ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔㅁㄴㅇㄹㅎㅗㅓㅏㅣㅋㅌㅊㅍㅠㅜㅡ', QWE = 'qwertyuiopasdfghjklzxcvbnm' // 한글 자판이어도 같은 자리의 영어 글자로
 export function crossPlay(P, stage) {
   const {R} = P, b = R.b, grid = makeGrid(b, {upper: P.upper()}), port = div('port', grid.root), cells = b.items.map(x => cellsOf(x, b.cols)), solid = new Map(), pencil = new Map(), hinted = new Map(), shown = new Set()

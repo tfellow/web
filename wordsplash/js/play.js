@@ -1,12 +1,12 @@
 /* 학생 게임 화면의 공통 부분: 위쪽 막대, 풀이 목록, 덤 시간, 멈춤, 출발 신호 (Claude, 2026-12-29) */
-import {main, div, el, btn, put, time, sc, place, colorOf, teamName, note, clockwork, audioBtn, fireworks, pico, speakBtn, motion, scenery} from './ui.js?v=2'
-import {faceEl} from './avatar.js?v=2'
-import {connection} from './common.js?v=2'
-import {sound, speak, music} from './sound.js?v=2'
-import {player} from './api.js?v=2'
-import {hash} from './rules.js?v=2'
-import {searchPlay} from './searchplay.js?v=2'
-import {crossPlay} from './crossplay.js?v=2'
+import {main, div, el, btn, put, time, sc, place, colorOf, teamName, note, clockwork, audioBtn, fireworks, pico, speakBtn, motion, scenery} from './ui.js?v=3'
+import {faceEl} from './avatar.js?v=3'
+import {connection} from './common.js?v=3'
+import {sound, speak, music} from './sound.js?v=3'
+import {player} from './api.js?v=3'
+import {hash} from './rules.js?v=3'
+import {searchPlay} from './searchplay.js?v=3'
+import {crossPlay} from './crossplay.js?v=3'
 export function play({id, me, leave}) {
   scenery('play'); document.body.classList.add('playing')
   const clock = div('clock'), score = div('myscore'), say = div('say'), tools = div('hudtools'), hud = div('hud', connection(), clock, score, tools), stage = div('stage'), veil = div('veil'), root = div('play', hud, say, stage, veil)

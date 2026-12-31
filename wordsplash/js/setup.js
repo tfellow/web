@@ -1,10 +1,10 @@
 /* MY Word Splash · 게임 정하기 (교사, Claude 2026-12-29): 게임 → 낱말 → 판 → 규칙. 오른쪽에 판이 바로 보여요 */
-import {div, el, btn, put} from './ui.js?v=2'
-import {KINDS, SHARES, CLUES, SIZES, TEAM_NAMES, TEAM_ICONS, PAINTS, clueOf} from './rules.js?v=2'
-import {books, bookWords, parse, pick, clash} from './words.js?v=2'
-import {makeSearch} from './makesearch.js?v=2'
-import {makeCross} from './makecross.js?v=2'
-import {makeGrid} from './grid.js?v=2'
+import {div, el, btn, put} from './ui.js?v=3'
+import {KINDS, SHARES, CLUES, SIZES, TEAM_NAMES, TEAM_ICONS, PAINTS, clueOf} from './rules.js?v=3'
+import {books, bookWords, parse, pick, clash} from './words.js?v=3'
+import {makeSearch} from './makesearch.js?v=3'
+import {makeCross} from './makecross.js?v=3'
+import {makeGrid} from './grid.js?v=3'
 const defaults = {title: '', kind: 'search', src: 'book', book: '', lessons: [], text: '', size: 'm', shape: 'wide', count: 0, h: true, v: true, d: true, r: false, clueS: 'ko', clueC: 'ko', share: 'all', mode: 'solo', teams: 3, teamNames: TEAM_NAMES, minutes: 5, echo: 8, gold: 3, autoHint: true, first: false}
 export const saved = () => { try { return {...defaults, ...JSON.parse(localStorage.getItem('ws.setup') || '{}')} } catch { return {...defaults} } }
 export const save = a => localStorage.setItem('ws.setup', JSON.stringify(a))

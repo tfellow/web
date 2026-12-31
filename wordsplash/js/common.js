@@ -1,7 +1,7 @@
 /* MY Word Splash · 시작·로그인·연결 표시 (Claude, 2026-12-29) */
-import * as api from './api.js?v=2'
-import {main, div, btn, link, el, put, scenery, pico, HERO, note} from './ui.js?v=2'
-import {KINDS, SHARES, CLUES} from './rules.js?v=2'
+import * as api from './api.js?v=3'
+import {main, div, btn, link, el, put, scenery, pico, HERO, note} from './ui.js?v=3'
+import {KINDS, SHARES, CLUES} from './rules.js?v=3'
 export const brand = () => div('brand', el('b', '', 'MY Word Splash'), el('span', '', '함께 하는 워드서치 · 크로스워드'))
 export const logo = () => div('logo', div('eyebrow', '함께 하는 워드서치 · 크로스워드'), el('h1', '', el('span', 'w1', 'MY Word'), el('span', 'w2', ...[...'Splash'].map((c, i) => { const s = el('i', '', c); s.style.setProperty('--k', i); return s }))))
 export const logout = () => btn('로그아웃', async () => { await api.signOut(); location.href = location.pathname }, 'small ghost')

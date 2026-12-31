@@ -1,5 +1,5 @@
 /* 워드서치 판 만들기 (Claude, 2026-12-29). 낱말은 판에 딱 한 번만 나오고, 우연히 나쁜 말이 생기지 않아요 */
-import {shuffle} from './words.js?v=2'
+import {shuffle} from './words.js?v=3'
 const BAD = 'nff phz shpx fuvg ovgpu phag qvpx pbpx cvff fyhg juber penc qnza gvg gvgf cnt frk cravf intvan cbea onyyf obbo obbof nany jnax gjng xvxr avttn avtre fuvgf fhpx cevpx fcrez encr anmv'.split(' ').map(s => s.replace(/[a-z]/g, c => String.fromCharCode((c.charCodeAt(0) - 97 + 13) % 26 + 97)))
 const rev = s => [...s].reverse().join('')
 /** 방향: h 가로 → · v 세로 ↓ · d 대각선 ↘ ↗ · r 거꾸로 (켜 둔 방향의 반대쪽) */

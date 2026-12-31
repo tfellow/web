@@ -62,13 +62,14 @@
       looksNote=e.code==='login'?'MYeVerse 첫 화면에서 선생님 계정으로 로그인한 뒤 새로고침해 주세요.':'얼굴을 불러오지 못했어요. 잠시 뒤 다시 켜 주세요.';
     }).then(()=>{ if(current()&&!show) paint(); });
   }
-  // 반 이름("1학년 3반", "2026-1-3")과 학생 이름이 모두 맞을 때만 얼굴을 보여요
+  // 반 이름("1학년 3반", "2026-1-3")과 학생 이름이 모두 맞으면 그 학생의 얼굴, 아직 없으면 기본 교복 아바타
   function lookFor(p) {
     if(!looks || !p) return '';
     const n=String(cls.name||'').trim().replace(/^\d{4}\s*(?:년\s*)?[-./_\s]?\s*/,'');
     const g=+cls.grade || +(n.match(/(\d)\s*학년/)||n.match(/^(\d)\s*-\s*\d+/)||[])[1];
     const c=+(n.match(/(\d+)\s*반/)||n.match(/^\d\s*-\s*(\d+)/)||[])[1];
-    return looks.get([g,c,String(p.name||'').trim()].join('|'))||'';
+    if(!g || !c) return '';
+    return looks.get([g,c,String(p.name||'').trim()].join('|'))||window.mvFace.basic||'';
   }
   let selected, undo, redo, draft, pending, show, pairStart, ruleTab, full, drag, lastDay;
   const current = () => db.current;
@@ -385,7 +386,7 @@
       <h4>자리 카드</h4>
       ${toggle('numbers','번호 보이기',v.numbers)}${toggle('points','으쓱 점수 보이기',v.points)}
       ${toggle('faces','캐릭터 얼굴 보이기',v.faces)}
-      ${v.faces?`<p class="seat-note">${looksNote==='wait'?'얼굴을 불러오고 있어요…':looksNote || 'MY Planet에서 만든 얼굴이에요. 얼굴을 보면 순위표의 닉네임이 누구인지 알 수 있어요. 학생들이 보는 칠판에서는 꺼 두는 게 좋아요.'}</p>`:''}
+      ${v.faces?`<p class="seat-note">${looksNote==='wait'?'얼굴을 불러오고 있어요…':looksNote || 'MY Planet에서 만든 얼굴이에요. 아직 만들지 않은 학생은 기본 교복 얼굴이에요. 얼굴을 보면 순위표의 닉네임이 누구인지 알 수 있어요. 학생들이 보는 칠판에서는 꺼 두는 게 좋아요.'}</p>`:''}
       ${toggle('instant','한 번에 바로 주기',v.instant)}
       ${tool('rewardUndo','undo','방금 준 점수 취소','',cls.history?.length?'':'disabled')}
       ${groups?`<h4>모둠 점수판</h4>

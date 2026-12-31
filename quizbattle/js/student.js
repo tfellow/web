@@ -8,9 +8,10 @@ import {ask} from './ui/question.js'
 import {arcadeStudent} from './ui/arcade-student.js'
 const {player}=api
 const me=await login(false)
-// MY Planet에서 만든 내 캐릭터가 있으면 그 얼굴로, 없거나 동물을 골랐으면 동물로 참여해요
+// MY Planet에서 만든 내 캐릭터로, 없으면 기본 교복 아바타로 참여해요. 동물을 골랐거나 서버에 물어보지 못했으면 동물이에요
 // 인터넷이 느려도 2초 넘게 기다리지 않아요
-const mine=me&&window.mvFace?window.mvFace.code(await Promise.race([player.look?.().catch(()=>null),new Promise(r=>setTimeout(r,2000))])):''
+const got=me&&window.mvFace?await Promise.race([Promise.resolve(player.look?.()).then(o=>o||{},()=>null),new Promise(r=>setTimeout(r,2000))]):null
+const made=got?window.mvFace.code(got):'',mine=made||(got?window.mvFace.basic:'')
 let avatar=(sessionStorage.qb_avatar?.startsWith('pl:')?'':sessionStorage.qb_avatar)||mine||avatars[(me?.studentNum||1)-1]||avatars[0],game,off,team,last,clock,poll,sfx=sessionStorage.qb_fx==='1',current
 audio.configure({music:false,sfx})
 let joining,asked,session
@@ -28,7 +29,7 @@ function home(){
  on('#net',()=>sim({action:'network'}));on('#out',logout)
  on('#avatar',()=>{
    const list=[...(mine?[mine]:[]),...avatars]
-   const d=pop(`<h2>아바타 선택</h2>${mine?'':'<a class="planet" href="../planet/">🪐 MY Planet에서 내 캐릭터 만들기</a>'}<div class="avatars">`+list.map(a=>`<button class="${a===mine?'mine':''}">${face(a)}${a===mine?'<b>내 캐릭터</b>':''}</button>`).join('')+'</div>')
+   const d=pop(`<h2>아바타 선택</h2>${made?'':'<a class="planet" href="../planet/">🪐 MY Planet에서 내 캐릭터 만들기</a>'}<div class="avatars">`+list.map(a=>`<button class="${a===mine?'mine':''}">${face(a)}${a===mine?`<b>${made?'내 캐릭터':'기본 교복'}</b>`:''}</button>`).join('')+'</div>')
    each('.avatars button',(b,i)=>{avatar=list[i];if(avatar===mine)sessionStorage.removeItem('qb_avatar');else sessionStorage.qb_avatar=avatar;$('#avatar').innerHTML=face(avatar);d.close()})
  })
  on('#live',home)

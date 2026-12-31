@@ -1,6 +1,6 @@
 /* MY Planet · 교사 화면 #/teacher (Claude)
  * 학생들이 저장한 캐릭터를 한눈에 봐요. 이름 표시는 서버 who_label (닉네임 · 이름 · 학번).
- * 반 단체 사진: pl_class_looks 로 받은 캐릭터를 이 컴퓨터에서 한 장으로 그려요.
+ * 반 단체 사진: pl_class_looks 로 받은 캐릭터를 이 컴퓨터에서 한 장으로 그려요. 아직 안 만든 학생은 명단(roster)에서 찾아 기본 교복으로 함께 넣어요 (끌 수 있어요).
  * "다른 계정 허용"은 pl_config.allow_outside (처음에는 꺼짐).
  */
 (function(){
@@ -40,28 +40,32 @@ async function classPhoto(c,box){
   box.hidden=false;box.innerHTML='<p class="t-note">반 캐릭터를 모으고 있어요…</p>';
   let rows,mine=null;
   try{await window.PL.ready();const r=await c.rpc("pl_class_looks");if(r.error)throw r.error;rows=(r.data||[]).filter(r=>CH[r.chr]).map(r=>({...r,...cleanLook(r)}));
+    const ro=await c.from("roster").select("grade,class_no,student_no").range(0,4999),key=s=>[s.g,s.c,s.n].join("|"),have=new Set(rows.map(key));if(ro.error)console.warn(ro.error);
+    rows=rows.concat((ro.data||[]).filter(s=>s.grade&&s.class_no).map(s=>({g:s.grade,c:s.class_no,n:s.student_no,nick:"",plain:true,...cleanLook(null)})).filter(s=>!have.has(key(s)))).sort((a,b)=>a.g-b.g||a.c-b.c||a.n-b.n);
     const u=(await c.auth.getSession()).data.session?.user,m=u&&await c.from("pl_avatars").select("chr,wear").eq("user_id",u.id).maybeSingle();if(m?.data&&CH[m.data.chr])mine={...cleanLook(m.data),me:true,nick:"선생님"}}
   catch(e){console.warn(e);box.innerHTML=`<p class="t-note">불러오지 못했어요: ${esc(e.message||e)}</p>`;return}
   const by=new Map();rows.forEach(r=>{const k=r.g+"-"+r.c;by.set(k,[...(by.get(k)||[]),r])});
-  if(!by.size){box.innerHTML='<p class="t-note">아직 명단에 있는 학생 가운데 캐릭터를 만든 학생이 없어요.</p>';return}
+  if(!by.size){box.innerHTML='<p class="t-note">명단에 학생이 없어요.</p>';return}
   box.innerHTML=`<div class="gp-set"><label>반 <select id="gpc">${[...by].map(([k,l])=>`<option value="${k}">${k.replace("-","학년 ")}반 (${l.length}명)</option>`).join("")}</select></label>
     <label>배경 <select id="gpb">${GBG.map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}</select></label>
     <label>제목 <input id="gpt" maxlength="30"></label>
     ${mine?'<label class="opt"><input type="checkbox" id="gpm" checked> 선생님도 함께</label>':""}
+    <label class="opt"><input type="checkbox" id="gpa" checked> 아직 안 만든 학생도 기본 교복으로</label>
     <label class="opt"><input type="checkbox" id="gpn"> 닉네임 넣기</label>
     <button type="button" id="gpx">자리 섞기</button><button type="button" id="gps" class="go">사진 저장</button></div>
     <p class="t-note" id="gpi" role="status"></p><canvas id="gpv" role="img"></canvas>`;
   const $=id=>box.querySelector("#"+id);let order=[],turn=0;
-  const pick=()=>{const [g,k]=$("gpc").value.split("-");$("gpt").value=`${g}학년 ${k}반`;order=by.get($("gpc").value);draw()};
+  const pick=()=>{const [g,k]=$("gpc").value.split("-");$("gpt").value=`${g}학년 ${k}반`;who()};
+  const who=()=>{order=by.get($("gpc").value).filter(r=>$("gpa").checked||!r.plain);draw()};
   async function draw(){
     const t=++turn;$("gps").disabled=true;
     try{const bg=await loadBg($("gpb").value);await document.fonts?.ready;if(t!==turn||!box.isConnected||box.hidden)return;
       const L=order.slice(0,36);if(mine&&$("gpm").checked)L.push(mine);
       drawClass($("gpv"),bg,L,$("gpt").value.trim(),$("gpn").checked);$("gpv").setAttribute("aria-label",`${$("gpt").value} 단체 사진, ${L.length}명`);
-      $("gpi").textContent=`캐릭터를 만든 학생 ${order.length}명이에요. 아직 안 만든 학생은 사진에 없어요. 실명은 넣지 않아요.`+(order.length>36?" 한 장에는 36명까지 나와요.":"")+(mine?"":" 선생님 캐릭터도 만들어 저장하면 함께 찍을 수 있어요.");$("gps").disabled=false}
+      $("gpi").textContent=`캐릭터를 만든 학생 ${order.filter(r=>!r.plain).length}명${$("gpa").checked?`, 기본 교복을 입은 학생 ${order.filter(r=>r.plain).length}명이에요.`:"이에요. 아직 안 만든 학생은 사진에 없어요."} 실명은 넣지 않아요.`+(order.length>36?" 한 장에는 36명까지 나와요.":"")+(mine?"":" 선생님 캐릭터도 만들어 저장하면 함께 찍을 수 있어요.");$("gps").disabled=false}
     catch(e){console.warn(e);if(t===turn)$("gpi").textContent=e.message}
   }
-  $("gpc").onchange=pick;$("gpb").onchange=$("gpn").onchange=$("gpt").onchange=draw;if(mine)$("gpm").onchange=draw;
+  $("gpc").onchange=pick;$("gpa").onchange=who;$("gpb").onchange=$("gpn").onchange=$("gpt").onchange=draw;if(mine)$("gpm").onchange=draw;
   $("gpx").onclick=()=>{order=mix(order);draw()};
   $("gps").onclick=()=>$("gpv").toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=`MY-Planet-${$("gpc").value}.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)},"image/png");
   pick();

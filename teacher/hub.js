@@ -1776,9 +1776,9 @@ function viewStudents(people, M, all) {
     + (list.length ? `<div class="card flush"><div class="tbl"><table class="t-stu ${full ? "full" : "simple"}"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div></div>` : `<div class="empty">찾는 학생이 없어요.</div>`);
 }
 
-// 학생의 MY Planet 캐릭터 얼굴 (assets/mv-face.js). 캐릭터가 없으면 이름 첫 글자
+// 학생의 MY Planet 캐릭터 얼굴 (assets/mv-face.js). 없으면 기본 교복 아바타, 아직 못 불러왔으면 이름 첫 글자
 function face(p, px) {
-  const l = state.looks?.get(p.email);
+  const l = state.looks && (state.looks.get(p.email) || window.mvFace?.basic);
   return `<mv-face size="${px}" ${l ? `look="${esc(l)}"` : `letter="${esc([...(p.name || p.email)][0])}"`}></mv-face>`;
 }
 

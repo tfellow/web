@@ -1,7 +1,7 @@
 /* MY Word Splash · 화면 공통 부품 (Claude, 2026-12-29) */
-import {faceEl, bodyEl} from './avatar.js?v=2'
-import {PAINTS, TEAM_ICONS, paintOf} from './rules.js?v=2'
-import {toggle, enabled} from './sound.js?v=2'
+import {faceEl, bodyEl} from './avatar.js?v=3'
+import {PAINTS, TEAM_ICONS, paintOf} from './rules.js?v=3'
+import {toggle, enabled} from './sound.js?v=3'
 export const main = document.querySelector('main'), query = new URLSearchParams(location.search)
 export const motion = () => !matchMedia('(prefers-reduced-motion: reduce)').matches
 export function el(tag, cls = '', ...kids) {

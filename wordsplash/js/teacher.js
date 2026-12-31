@@ -1,16 +1,16 @@
 /* MY Word Splash · 교사 화면 (Claude, 2026-12-29) */
-import {host, admin, watchRoom} from './api.js?v=2'
-import {main, div, el, btn, link, pop, put, note, display, labels, ranked, place, sc, colorOf, teamName, teamColor, body, fireworks, audioBtn, pico, scenery, motion} from './ui.js?v=2'
-import {faceEl, warmBody} from './avatar.js?v=2'
-import {boot, brand, logout, connection, about, rulesOf} from './common.js?v=2'
-import {setup, saved, save, build, asBoard, remember} from './setup.js?v=2'
-import {board, ranking} from './board.js?v=2'
-import {makeGrid} from './grid.js?v=2'
-import {qrCanvas} from './qr.js?v=2'
-import {bigQR, here} from './bigqr.js?v=2'
-import {sound, music} from './sound.js?v=2'
-import {past, wordTable} from './records.js?v=2'
-import {KINDS} from './rules.js?v=2'
+import {host, admin, watchRoom} from './api.js?v=3'
+import {main, div, el, btn, link, pop, put, note, display, labels, ranked, place, sc, colorOf, teamName, teamColor, body, fireworks, audioBtn, pico, scenery, motion} from './ui.js?v=3'
+import {faceEl, warmBody} from './avatar.js?v=3'
+import {boot, brand, logout, connection, about, rulesOf} from './common.js?v=3'
+import {setup, saved, save, build, asBoard, remember} from './setup.js?v=3'
+import {board, ranking} from './board.js?v=3'
+import {makeGrid} from './grid.js?v=3'
+import {qrCanvas} from './qr.js?v=3'
+import {bigQR, here} from './bigqr.js?v=3'
+import {sound, music} from './sound.js?v=3'
+import {past, wordTable} from './records.js?v=3'
+import {KINDS} from './rules.js?v=3'
 boot(true, async () => { warmBody(); const r = await host.resume().catch(() => null); if (r) enter(r); else home() })
 let stop = null, view = null, key = '', room = null, info = null, setting = null
 const clear = () => { view?.dispose?.(); view = null; key = ''; setting?.dispose(); setting = null }
@@ -49,7 +49,7 @@ async function quick(e, {kind, same}) {
   const a = {...saved(), kind}, words = lastWords(); e.target.disabled = true
   try {
     let b; if (same) b = await build(a, words, true)
-    else { const {bookWords, parse} = await import('./words.js?v=2'); const pool = a.src === 'text' ? parse(a.text).words : a.src === 'book' ? await bookWords(a.book, a.lessons) : words; b = await build(a, pool, a.src === 'last') }
+    else { const {bookWords, parse} = await import('./words.js?v=3'); const pool = a.src === 'text' ? parse(a.text).words : a.src === 'book' ? await bookWords(a.book, a.lessons) : words; b = await build(a, pool, a.src === 'last') }
     b.title = room.s.title; save({...a, title: room.s.title}); await host.board(info.gameId, b); remember(b.words.map(x => x.w))
   } catch (err) { note(err.message) } finally { e.target.disabled = false }
 }

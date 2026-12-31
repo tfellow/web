@@ -19,7 +19,7 @@ function art(name,n=72){
  const key=name.split('-')[0],path=paths[key]||paths.compass;
  return `<span class="art ${key}" style="--size:${n}px" aria-hidden="true"><img width="${n}" height="${n}" alt="" src="img/${name}.webp" onerror="this.hidden=true" onload="this.parentNode.classList.add('loaded')"><svg viewBox="0 0 100 100" stroke="#183e53" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none">${path}</svg></span>`;
 }
-// 내 MY Planet 캐릭터. 그림까지 다 받은 뒤에만 쓰고, 없거나 못 받으면 오티가 나와요.
+// 내 MY Planet 캐릭터. 그림까지 다 받은 뒤에만 써요. 아직 만들지 않았으면 기본 교복 아바타, 못 받으면 오티가 나와요.
 let look='',lookAt=0;
 const later=ms=>new Promise(r=>setTimeout(r,ms)),lookKey=()=>'wv_look_'+st.uid;
 async function wearLook(s){
@@ -29,9 +29,9 @@ async function wearLook(s){
  const changed=s!==look;look=s;return changed;
 }
 async function askLook(){
- if(!st?.nick)return false;
+ if(!st)return false;
  lookAt=Date.now();await customElements.whenDefined('mv-face');
- const s=(await mvFace.rpc('pl_looks',{p_names:[st.nick]}))[st.nick]||'',changed=await wearLook(s);
+ const s=st.nick&&(await mvFace.rpc('pl_looks',{p_names:[st.nick]}))[st.nick]||mvFace.basic,changed=await wearLook(s);
  try{localStorage.setItem(lookKey(),look)}catch(e){}
  return changed;
 }
