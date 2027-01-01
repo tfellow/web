@@ -305,7 +305,7 @@ mark{color:var(--navy);background:var(--gold-soft);border-bottom:2px solid var(-
  #print:not(:empty){display:block!important;--ink:#111;--navy:#111;--paper:#fff;background:var(--paper);color:var(--ink)}
  #print section{break-after:page;font-size:10pt}
  #print section:last-child{break-after:auto}
- #print section>div{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:start}
+ #print section>div{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:start;padding:0 1px}
  #print table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:11pt;line-height:1.25}
  #print td,#print th{border:1px solid;padding:1mm;height:13.5mm;overflow-wrap:anywhere}
  #print th:first-child{width:10mm}

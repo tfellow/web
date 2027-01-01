@@ -21,6 +21,7 @@
 
 ## 기록 (최신이 위)
 
+- 2027-01-01 · Claude · voyage (style.css v4) · (선생님 요청) 단어표·시험지 인쇄에서 오른쪽 표의 바깥 세로선이 종이 밖으로 잘려 거의 안 보이던 것 고침 · 이 커밋
 - 2027-01-01 · Claude · `myeverse/index.html`, `myeverse/assets/book-shelf.jpg` · (선생님 요청) 구글 사이트 **플립북 책장**(학교 계정 전용, 교재·졸업앨범·수업활동)을 첫 화면에 추가: 학생용 읽기·교과서와 교사용 교사 도구에 카드 한 장씩, 다른 전자책 카드처럼 번호 없음 · 이 커밋
 - 2026-12-31 · Claude · **기본 아바타 = 교복** (assets/mv-face.js v13 `mvFace.basic`, planet/dress.js v18 `DEFAULT_LOOK`, planet·myeverse·me·teacher·class123·quizbattle·wordchain·wordsplash·voyage·board, 안내 글, AGENTS.md 10번 줄·17번) · (선생님 요청) MY Planet 아바타를 만들지 않은 학생은 어느 앱에서나 단발머리에 교복 조끼(교표)와 동복 치마를 입은 모습으로 나옴. 서버에는 저장하지 않음(SQL 없음). 반 단체 사진에 아직 안 만든 학생도 기본 교복으로 함께(끌 수 있음). 교복·옷의 교표는 허용. 시험 `MY Word Voyage/점검/basic.mjs`, `avatar.mjs` · 이 커밋
 - 2026-12-31 · Claude · **AGENTS.md 17번 (새 항목 "캐릭터")** · (선생님 요청) 앱에 캐릭터가 필요하면 학생 자리에는 MY Planet 아바타, 앱을 대표하는 캐릭터는 우리 학교 교복을 입은 학생 모습을 많이 쓰기. ★Antigravity★·★ChatGPT★ 폴더의 규칙 사본도 같게 맞춤 · 이 커밋
