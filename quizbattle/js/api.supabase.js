@@ -251,6 +251,11 @@ export const host = {
     await send(id, {msg})
   },
   async broadcast(id, msg) {
+    if (msg.type === 'arcade-rally') {                      // 깜짝 미션: 시작할 내용은 qb_rally 가 저장해요. 시각은 서버 시각으로 바꿔서
+      const m = {...msg}
+      for (const k of ['startedAt', 'endsAt']) if (typeof m[k] === 'number') m[k] += offset
+      return send(id, {msg: m})
+    }
     if (msg.type === 'arcade-time' && msg.endsAt == null) return send(id, {msg})   // 탑 높이 알림은 저장 없이 바로 보내요 (자주 와요)
     const saved = await rpc('qb_set_state', {p_game: id, p_msg: msg})
     await send(id, {msg: saved})
@@ -259,6 +264,8 @@ export const host = {
     (pending[id] ||= {})[low(email)] = msg
     clearTimeout(pending['t' + id]); pending['t' + id] = setTimeout(() => flushPrivate(id), 120)
   },
+  // 저장하지 않고 몇 명에게만 바로 (응원 보내기)
+  async whisper(id, emails, msg) { await send(id, {to: Object.fromEntries(emails.map(e => [keyOf(e), msg]))}) },
   async kick(id, email) {
     ok(await (await client()).from('qb_players').update({kicked: true}).eq('game_id', id).eq('email', low(email)))
     await send(id, {to: {[keyOf(email)]: {type: 'kicked'}}})
@@ -321,7 +328,7 @@ export const player = {
 }
 
 /* ---------- 보고서 ---------- */
-/* ---------- 게임 모드 (학생 자율: 로켓 레이스·보물 캐기·탑 쌓기) ----------
+/* ---------- 게임 모드 (학생 자율: 로켓 레이스·보물 캐기·탑 쌓기·반딧불 섬) ----------
    채점·보상은 서버(qb_arcade_answer)가 해요. 규칙은 js/game/arcade.js(모의 서버)와 같아요. */
 export const arcade = {
   async create({setId, game, minutes, settings, questions}) {
@@ -342,7 +349,8 @@ export const arcade = {
     await replay()
     return () => { c.removeChannel(pg).catch(() => {}); offHost() }
   },
-  async start(id, {minutes, teams} = {}) {
+  async start(id, {minutes, teams, map} = {}) {
+    if (map) await rpc('qb_rally', {p_game: id, p_def: {map: {cols: map.cols, rows: map.rows, seed: map.seed}, round: 0, plus: 0}})
     const t = localTimes(await rpc('qb_arcade_start', {p_game: id, p_minutes: minutes}))
     const g = ok(await (await client()).from('qb_games').select('mode').eq('id', id).single())
     await host.broadcast(id, {type: 'arcade-play', game: g.mode, startedAt: t.startedAt + offset, endsAt: t.endsAt + offset, ...(teams ? {teams} : {})})
@@ -367,7 +375,18 @@ export const arcade = {
   async answer(id, qid, answer, ms) {
     return rpc('qb_arcade_answer', {p_game: id, p_qid: String(qid), p_answer: answer ?? null, p_ms: Math.max(0, Math.round(ms || 0))})
   },
-  async mine(id) { return localTimes(await rpc('qb_arcade_mine', {p_game: id})) },
+  async mine(id) { const r = await rpc('qb_arcade_mine', {p_game: id}); return {...localTimes(r), rally: localTimes(r.rally)} },
+  /* 반딧불 섬과 깜짝 미션 (supabase_qb_rally.sql) */
+  async rally(id, def) { return localTimes(await rpc('qb_rally', {p_game: id, p_def: def})) },
+  async misses(id) {                                        // 문제마다 몇 번 풀고 몇 번 틀렸나
+    const c = await client(), out = {}
+    for (const r of await allRows(() => c.from('qb_play_log').select('qid,correct').eq('game_id', id).order('id'))) { const m = out[r.qid] ||= {tries: 0, wrong: 0}; m.tries++; if (!r.correct) m.wrong++ }
+    return out
+  },
+  async walk(id, path) { return rpc('qb_isle_walk', {p_game: id, p_path: path}) },
+  async help(id, qid) { return rpc('qb_arcade_help', {p_game: id, p_qid: String(qid)}) },
+  async rallyAnswer(id, rid, qid, value) { return rpc('qb_rally_answer', {p_game: id, p_id: rid, p_qid: String(qid), p_value: value ?? null}) },
+  async rallyRole(id, rid, role) { return rpc('qb_rally_role', {p_game: id, p_id: rid, p_role: role}) },
 }
 
 export const reports = {

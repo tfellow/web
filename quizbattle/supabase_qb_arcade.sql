@@ -1,5 +1,6 @@
--- MY Quiz Battle · 게임 모드 (학생 자율: 로켓 레이스·보물 캐기·탑 쌓기)
+-- MY Quiz Battle · 게임 모드 (학생 자율: 로켓 레이스·보물 캐기·탑 쌓기·반딧불 섬)
 -- supabase_qb.sql 다음에 실행해요. 여러 번 실행해도 괜찮아요. 기존 데이터는 지우지 않아요.
+-- 반딧불 섬과 깜짝 미션은 supabase_qb_rally.sql 에 더 있어요 (이 파일 다음에 실행).
 -- 점수 규칙은 js/game/arcade.js (모의 서버)와 똑같아요 — 바꾸면 두 곳을 함께 바꿔요.
 
 alter table public.qb_players add column if not exists progress jsonb not null default '{}';
@@ -14,6 +15,7 @@ create table if not exists public.qb_play_log (
   at timestamptz not null default now()
 );
 create index if not exists qb_play_log_game_idx on public.qb_play_log (game_id);
+alter table public.qb_games add column if not exists rally jsonb not null default '{}';   -- 지금 미션과 섬 지도
 alter table public.qb_play_log enable row level security;
 drop policy if exists qb_admin_all on public.qb_play_log;
 create policy qb_admin_all on public.qb_play_log for all to authenticated using (public.is_admin()) with check (public.is_admin());
@@ -124,6 +126,7 @@ create or replace function public.qb_arcade_answer(p_game text, p_qid text, p_an
 language plpgsql security definer set search_path = public as $$
 declare v_me text := lower(coalesce(auth.jwt() ->> 'email', '')); g qb_games; p qb_players; q jsonb;
   v_now timestamptz := clock_timestamp(); ok boolean; pr jsonb; v_streak int; v_reward jsonb := '{}'; v_add int; r numeric; v_gold int; v_chest text;
+  v_help boolean; v_mend boolean := false;
 begin
   select * into g from qb_games where id = p_game and status = 'open';
   select * into p from qb_players where game_id = p_game and email = v_me for update;
@@ -134,28 +137,36 @@ begin
   q := public.qb_arcade_q(g.questions, p_qid);
   if q is null then raise exception 'QB_NO_QUESTION'; end if;
   ok := public.qb_judge(q, p_answer);
-  pr := jsonb_build_object('score', 0, 'correct', 0, 'wrong', 0, 'streak', 0, 'best', 0, 'fuel', 0, 'gold', 0, 'blocks', 0) || coalesce(p.progress, '{}');
+  pr := '{"score":0,"correct":0,"wrong":0,"streak":0,"best":0,"fuel":0,"gold":0,"blocks":0,"star":0,"moves":0}'::jsonb || coalesce(p.progress, '{}');
+  v_help := coalesce(pr ->> 'help' = p_qid, false);           -- 도움을 받은 문제: 연속 기록은 그대로, 기본 보상만
+  pr := pr || '{"help":null}';
   if ok then
-    v_streak := (pr ->> 'streak')::int + 1;
+    v_streak := (pr ->> 'streak')::int + case when v_help then 0 else 1 end;
     pr := pr || jsonb_build_object('streak', v_streak, 'best', greatest((pr ->> 'best')::int, v_streak), 'correct', (pr ->> 'correct')::int + 1);
     if g.mode = 'arcade-rocket' then
-      v_add := 1 + case when v_streak >= 3 then 1 else 0 end;
+      v_add := 1 + case when v_streak >= 3 and not v_help then 1 else 0 end;
       pr := pr || jsonb_build_object('fuel', (pr ->> 'fuel')::int + v_add);
       pr := pr || jsonb_build_object('score', (pr ->> 'fuel')::int * 100);
-      v_reward := jsonb_build_object('fuel', v_add, 'boost', v_streak >= 3);
+      v_reward := jsonb_build_object('fuel', v_add, 'boost', v_streak >= 3 and not v_help);
     elsif g.mode = 'arcade-treasure' then
       r := random();
       v_gold := case when r < 0.30 then 10 when r < 0.55 then 20 when r < 0.75 then 30 when r < 0.88 then 50 when r < 0.96 then 100 else 200 end;
-      if v_streak >= 5 then v_gold := v_gold * 2; end if;
+      if v_streak >= 5 and not v_help then v_gold := v_gold * 2; end if;
       v_chest := case when v_gold >= 200 then 'legend' when v_gold >= 100 then 'big' else 'small' end;
       pr := pr || jsonb_build_object('gold', (pr ->> 'gold')::int + v_gold);
       pr := pr || jsonb_build_object('score', (pr ->> 'gold')::int);
       v_reward := jsonb_build_object('gold', v_gold, 'chest', v_chest);
     elsif g.mode = 'arcade-tower' then
-      v_add := 1 + case when v_streak >= 3 then 1 else 0 end;
+      v_add := 1 + case when v_streak >= 3 and not v_help then 1 else 0 end;
       pr := pr || jsonb_build_object('blocks', (pr ->> 'blocks')::int + v_add);
       pr := pr || jsonb_build_object('score', (pr ->> 'blocks')::int * 10);
       v_reward := jsonb_build_object('blocks', v_add);
+    elsif g.mode = 'arcade-island' then                       -- 맞힌 만큼 걸어요 (qb_isle_walk). 아까 틀린 문제를 다시 맞히면 별 1개 더
+      v_mend := coalesce((select not l.correct from qb_play_log l where l.game_id = p_game and l.email = v_me and l.qid = p_qid order by l.id desc limit 1), false);
+      v_add := least(3, (pr ->> 'moves')::int + 1 + case when v_streak >= 3 and not v_help then 1 else 0 end);
+      pr := pr || jsonb_build_object('moves', v_add, 'star', (pr ->> 'star')::int + case when v_mend then 1 else 0 end);
+      pr := pr || jsonb_build_object('score', (pr ->> 'star')::int * 10);
+      v_reward := jsonb_build_object('moves', v_add, 'mend', case when v_mend then 1 else 0 end);
     end if;
   else
     pr := pr || jsonb_build_object('streak', 0, 'wrong', (pr ->> 'wrong')::int + 1);
@@ -175,7 +186,11 @@ begin
   select * into g from qb_games where id = p_game;
   select * into p from qb_players where game_id = p_game and email = v_me;
   if g.id is null or p.email is null or p.kicked then raise exception 'QB_DENIED'; end if;
-  return jsonb_build_object('progress', p.progress, 'game', g.mode, 'team', p.team,
+  if g.rally ? 'map' and p.progress ->> 'pos' is null then      -- 섬에 처음 서는 자리 (js/game/island.js 의 spawn)
+    p.progress := p.progress || jsonb_build_object('pos', ('x' || substr(p.user_id::text, 1, 6))::bit(24)::int % ((g.rally -> 'map' ->> 'cols')::int * (g.rally -> 'map' ->> 'rows')::int));
+  end if;
+  return jsonb_build_object('progress', p.progress, 'game', g.mode, 'team', p.team, 'rally', g.rally - 'truth' - 'map',
+    'map', case when g.rally ? 'map' then (g.rally -> 'map') || jsonb_build_object('round', coalesce(g.rally -> 'round', '0'), 'plus', coalesce(g.rally -> 'plus', '0')) end,
     'startedAt', (extract(epoch from g.q_started_at) * 1000)::bigint, 'endsAt', (extract(epoch from g.q_ends_at) * 1000)::bigint);
 end $$;
 

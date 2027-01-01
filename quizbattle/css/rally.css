@@ -1,0 +1,55 @@
+.rallyBoard,.rallyLayer{position:absolute;z-index:50;color:#fff;text-align:center;line-height:1.3;font-weight:850}
+.rallyLayer{position:fixed;z-index:200}
+.rNotice{top:2vh;left:50%;translate:-50%;display:flex;align-items:center;justify-content:center;gap:3vw;width:max-content;max-width:98vw;pointer-events:none;padding:1vh 3vw;border-radius:4vh;background:linear-gradient(110deg,#ffef9f,#ffb946);border:2px solid #fff3ac;color:#321944;font-size:4.8vh;box-shadow:0 8px 32px #040a3866;animation:pop .2s}
+.rallyLayer.rNotice{font-size:clamp(14px,4.1vmin,24px);top:max(4px,env(safe-area-inset-top));padding:5px 12px;gap:2vw}
+.rStage{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4vh 5vw;gap:2.3vh;isolation:isolate;background:radial-gradient(ellipse at 50% 36%,#40318b,transparent 68%),linear-gradient(135deg,#13214b,#24174f 74%,#471d64);font-size:min(5vh,4vw);overflow:hidden}
+.rStage:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#fff8 1px,transparent 1.6px) 8px 16px/133px 117px,radial-gradient(#c2bdff77 1px,transparent 1.5px) 18px 0/73px 83px;pointer-events:none}
+.rTop,.rLights{display:flex;align-items:center;justify-content:space-between;width:100%;gap:2vw}
+.rTime,.rLights b{background:#110f36;padding:.18em .64em;border-radius:2em;color:#ffe580;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rHow{color:#dbd9ff;font-size:3.4vh}
+.rChallenge,.rTask{display:flex;flex:1;flex-direction:column;justify-content:center;align-items:center;gap:2.5vh;min-height:0;width:100%}
+.rQuestion{display:flex;flex:1;align-items:center;justify-content:center;gap:2vw;width:100%;min-height:0;font-size:6.1vh}
+.rQuestion .photo{max-width:38%}
+.rQuestion .fit,.rAnswer{white-space:pre-line;max-height:100%;min-width:0}
+.rChallenge .tiles,.rPoses{width:100%;flex:1.15;min-height:0}
+.rChallenge .tile{display:flex;align-items:center;justify-content:center;text-align:center;font-size:4.7vh;padding:1vh 1vw}
+.rChallenge .tile span,.rTask .tiles span{max-height:100%}
+.rPoses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vmin}
+.rPoses>*{background:linear-gradient(160deg,#b6fff0,#5de1d4);color:#112549;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1vh;border-radius:3vh;box-shadow:inset 0 -6px #28144a25}
+.rPoses>*+*{background:linear-gradient(160deg,#ffddb2,#ff919c)}
+.rPoses b{font:1000 10vh/1 system-ui}
+.rLights{font-size:3.7vh;border-top:1px solid #fff4;padding-top:2vh}
+.rLights>div{display:flex;flex:1;min-width:0;justify-content:center}
+.rLights svg{width:5vh;min-width:0;opacity:.27;filter:grayscale(1)}
+.rLights svg.on{opacity:1;filter:none;animation:pop .24s}
+.rChallenge>.fireLamp,.rCard>.fireLamp{height:26vh;max-width:50%;filter:drop-shadow(0 0 26px #ffb13070)}
+.rSlots{display:grid;grid-template-columns:repeat(var(--slots),minmax(0,1fr));width:100%;height:54vh;gap:1.5vh}
+.rSlots>div{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #fffd;border-radius:3vh;background:#ffffff15;min-height:0}
+.rSlots span{font-size:15vh}
+.rSlots b{max-width:95%;max-height:40%}
+.rSlots.byTeam{grid-template-columns:100%;grid-auto-rows:minmax(0,1fr)}
+.byTeam>div{flex-direction:row;gap:2vw}
+.byTeam span{font-size:min(10vh,calc(27vh / var(--slots)))}
+.byTeam b{max-height:95%}
+.rAnswer{font-size:10vh;max-height:45vh;background:#ffffff12;border:2px solid #ffffff40;border-radius:3vh;padding:2vh 4vw;max-width:100%}
+.rStage #next{font-size:3.6vh}
+.rallyLayer.rStage{padding:max(14px,env(safe-area-inset-top)) 4vw max(14px,env(safe-area-inset-bottom));font-size:clamp(20px,5.4vmin,38px);gap:1.5dvh;overflow:auto}
+.rCard{display:flex;flex-direction:column;gap:3dvh;width:min(100%,860px);margin:auto;align-items:center;animation:pop .2s}
+.rCard strong{font-size:1.36em;white-space:pre-line}
+.rCard>span{font-size:3em}
+.rStage .starRain{z-index:-1;opacity:.65;mask-image:linear-gradient(90deg,black,transparent 34% 66%,black)}
+.rCard button{width:100%;min-height:10dvh;font-size:.94em}
+.rTask .answering{width:100%;height:100%;padding:0}
+.rTask .answering header{display:none}
+.rTask .tiles .tile{justify-content:center;text-align:center}
+.rTask .rPoses{flex:0 1 65dvh}
+.rTask .rPoses button{font-size:1em}
+.rTask .rPoses b{font-size:1.45em}
+@media(orientation:portrait){
+ .rTask .rPoses{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+ .rallyBoard.rStage{font-size:5vw;padding:3vh 3vw}
+ .rHow,.rLights{font-size:4.3vw}
+ .rQuestion,.rChallenge .tile,.rStage #next{font-size:5vw}
+ .rSlots span{font-size:12vw}
+ .rPoses b,.rAnswer{font-size:9vw}
+}

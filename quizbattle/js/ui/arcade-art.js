@@ -1,4 +1,5 @@
 import {face} from './face.js'
+import {islandArt} from './island-art.js'
 
 export const ship=avatar=>`<div class="ship"><div class="jet"></div><svg viewBox="0 0 80 100" aria-hidden="true">
 <path fill="#309fff" stroke="#91f8ff" stroke-width="2" d="M23 50Q2 65 7 94L25 81H55L73 94Q78 65 57 50Z"/>
@@ -25,8 +26,10 @@ export function blocks(n){
  return Array.from({length:n},(_,i)=>`<i style="--i:${i}"></i>`).join('')
 }
 export const art=(game,avatar='',floors=3)=>game==='arcade-rocket'?ship(avatar):game==='arcade-treasure'?chest:
+ game==='arcade-island'?islandArt(avatar):
  `<div class="brickwork">${blocks(Math.min(6,Math.max(1,floors)))}</div>`
 export function scenery(game){
+ if(game==='arcade-island')return '<div class="scenery tide"></div>'
  if(game==='arcade-rocket')return `<div class="scenery cosmos"><i></i><i></i><i></i></div>`
  if(game==='arcade-tower')return `<div class="scenery sky"><i></i><i></i><i></i><i></i>
  <svg viewBox="0 0 1000 180" preserveAspectRatio="none"><path fill="#7ac4c1" d="M0 50Q100 -10 220 85T520 77T800 90T1000 24V180H0Z"/>

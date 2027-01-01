@@ -49,17 +49,18 @@ export async function render(panel,id,{page}){
    const qs=r.questions,ps=r.players
    const total=qs.reduce((n,q)=>n+q.attempts,0)
    const summary={'참여 인원':ps.length+'명','전체 시도':fmt(total)+'회','평균 정답률':percent(r.avgAccuracy),'최고 연속':Math.max(0,...ps.map(p=>p.best))+'개'}
-   const ph=['순위','닉네임','이름','반','번호','푼 문제','정답','오답','정답률','최대 연속','점수']
+   const ph=['순위','닉네임','이름','반','번호','푼 문제','정답','오답','정답률','최대 연속','점수',...(ps.some(p=>p.gap!=null)?[...(r.missions?['미션 참여','미션 정답']:[]),'도움','가장 긴 공백']:[])]
    const qh=['번호','문제','정답','시도 수','정답률']
-   const student=p=>[p.rank,nick(p),p.name,studentClass(p),rosterByEmail.get(p.email)?.studentNum??'–',p.answered,p.correct,p.wrong,p.answered?percent(acc(p,r)):'–',p.best,p.score]
+   const student=p=>[p.rank,nick(p),p.name,studentClass(p),rosterByEmail.get(p.email)?.studentNum??'–',p.answered,p.correct,p.wrong,p.answered?percent(acc(p,r)):'–',p.best,p.score,...(ph.length>11?[...(r.missions?[p.joined+' / '+r.missions,p.hit]:[]),p.helps+'번',p.gap+'초']:[])]
    const question=(q,i)=>[i+1,q.text,q.correctText,q.attempts,q.attempts?percent(q.accuracy):'–']
-   const th=['순위','팀','층수','MVP','팀원']
+   const th=['순위','팀',r.mode==='arcade-island'?'밝힌 칸':'층수','MVP','팀원']
    const teams=r.teams?.map(t=>[t.rank,t.name,t.score,mvp(t,ps),ps.filter(p=>p.team===t.id).map(p=>p.name).join(', ')])||[]
    panel.innerHTML=`<section class="report"><header class="toolbar"><div>${b('back','← 보고서 목록','flat')}<h1>${esc(r.title)}</h1>
    <p>${date(r.playedAt)} · ${modes[r.mode]} · ${esc(r.classKeys.join(', '))}</p></div>
    <div class="row">${b('compareOne','반 비교')}${b('excel','엑셀 내보내기','primary big')}</div></header>
    ${stats(summary)}
    ${teams.length?'<h2>팀 결과</h2>'+table(th,teams.map(row=>row.map(esc))):''}
+   ${ps.some(p=>p.gap!=null)?'<p>가장 긴 공백은 답과 답 사이에 가장 오래 쉰 시간이에요. 1분이 넘으면 어려운 문제에서 막혔을 수도 있어요.</p>':''}
    <h2>문항별 결과</h2><p>같은 문제를 다시 풀면 시도 수에 포함돼요.</p>
    ${table(qh,qs.map((q,i)=>{const row=question(q,i).map(esc);if(q.attempts)row[4]=bar(q.accuracy);return row}))}
    <header><h2>학생별 결과</h2><select id="order">${options({rank:'순위순',name:'이름순',answered:'푼 문제순',correct:'정답 수순',accuracy:'정답률순',best:'최대 연속순',score:'점수순'})}</select></header>

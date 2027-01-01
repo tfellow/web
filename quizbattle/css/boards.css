@@ -53,3 +53,13 @@ dialog.choose{width:min(1100px,95vw)}
 .pilot b:has(nk-box){width:100%;padding-inline:.3vw}.pilot nk-box{text-align:center}.vault b:has(nk-box){display:flex;align-items:center;gap:.3em;width:86%}
 .pilot .who{text-align:center}
 .vault:has(.who2) .chest{font-size:min(6vh,calc(var(--h)*.25))}.vault:has(.who2) strong{line-height:1.05}
+/* 게임 네 가지와 깜짝 미션 고르기 */
+.choose .games{grid-template-columns:repeat(4,1fr)}
+.choose .games button{padding:20px 6px 14px}.choose .games h3{font-size:21px}.choose .games p{font-size:15px;line-height:1.35;word-break:keep-all}
+#gameOptions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px 20px}#gameOptions[hidden],#gameOptions [hidden]{display:none}#gameOptions button{margin-left:0}
+.arena header .lively{background:#ffffff1f;color:#fff;border:1.5px solid #ffffff52;font-variant-numeric:tabular-nums}
+.arena header .lively.all{background:var(--glow);color:var(--night);border-color:transparent}
+.arena #rallyNow{background:#ffcf4a;color:#3a2300}
+.cheer{max-width:720px}.cheer #cheerNames{font-size:22px;line-height:1.8}
+#gameOptions label{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}#gameOptions label select{width:auto}
+dialog.cheer{width:min(92vw,max(560px,44vw));max-width:none;font-size:max(17px,1.35vw)}dialog.cheer h2{font-size:1.5em}dialog.cheer p{font-size:1em;line-height:1.6}dialog.cheer .row{margin:.8em 0}dialog.cheer button:not(.close){font-size:1em;white-space:nowrap}

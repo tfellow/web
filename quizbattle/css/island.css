@@ -1,0 +1,49 @@
+.arcade-island,.movePad{--glow:#ffe680;--night:#081934;background:radial-gradient(ellipse at 43% 65%,#117283,#103759 65%,#0b1a3a);color:#fff}
+.tide,.seaStep{background:radial-gradient(ellipse at 50% -35%,transparent 62%,#70e4ed45 65% 70%,transparent 73%) 0 0/46px 13px repeat-x,radial-gradient(ellipse,#89ecff70 1px,transparent 2px) 7px 9px/69px 59px,radial-gradient(ellipse,#78effe66 2px,transparent 4px) 22px 22px/107px 41px}
+.isleArt{position:relative;width:1em;height:1em;flex:none;background:radial-gradient(#fff99577,transparent 70%)}
+.isleArt svg{position:absolute;inset:0;width:100%}
+.isleArt .fireLamp{width:56%;left:22%;top:4%}
+.isleArt span{position:absolute;right:0;bottom:17%;font-size:.33em;line-height:1}
+.games .isleArt{font-size:66px;margin-bottom:10px}
+.arena header .isleArt{font-size:6.5vh}
+.arena.arcade-island header #remaining{position:static;translate:none;font-size:min(6.5vh,3.8vw)}
+.arena.arcade-island header .row{gap:.65vw}
+.arena.arcade-island header button{padding-inline:.75vw;font-size:min(2.2vh,1.28vw)}
+.arena.arcade-island header h1{font-size:min(4vh,2.2vw)}
+.strolling>.movePad{display:flex;padding:2.5vmin;gap:2vmin;font-size:clamp(17px,4.6vmin,32px)}
+.strolling .movePad>strong{font:900 1.06em/1.4 "Malgun Gothic",sans-serif}
+.isleField{display:grid;grid-template-rows:5.8vh minmax(0,1fr);gap:2.5vh;padding:0 1.6vw 2.7vh;--lit:#ffdc67}
+.isleMeter,.isleMeter>div{display:flex;align-items:center;gap:1vw}
+.isleMeter{background:#081934d9;padding:0 1.2vw;border-radius:3vh;font-size:min(3vh,1.8vw);font-weight:850}
+.isleMeter>div{flex:1;gap:.42vw;white-space:nowrap}
+.isleMeter strong{color:#ffeaa3}
+.isleMeter i{flex:1;height:1.4vh;border-radius:2vh;background:linear-gradient(90deg,var(--lit) var(--fill),#ffffff25 0)}
+.shore{position:relative;background:#154741;border-radius:2vh;box-shadow:0 0 0 .55vh #7dc478,0 0 0 1.4vh #f8d991,0 .5vh 0 1.55vh #cc8757,0 .4vh 0 2vh #67d4ce,0 .4vh 0 2.5vh #48c3cf55}
+.shore:before,.shore:after{content:"🌴";position:absolute;z-index:2;font-size:4vh;top:-3.5vh;left:-2.6vh;rotate:-16deg}
+.shore:after{content:"🪨";inset:auto -2.6vh -3vh auto}
+.grass,.walkers{position:absolute;inset:0}
+.grass{display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr)}
+.grass>div{position:relative;margin:1px;border-radius:1vh;background:linear-gradient(150deg,#25695c,#144644);box-shadow:inset 0 2px #ffffff18,inset 0 -3px #05273f40}
+.grass>div:nth-child(3n):not(.alight){background:linear-gradient(150deg,#246052,#12403f)}
+.grass>div:not(.alight):nth-child(4n+1):after{content:"";position:absolute;bottom:9%;left:9%;width:22%;height:16%;background:#64b07888;clip-path:polygon(25% 100%,0 20%,43% 62%,53% 0,66% 64%,100% 30%,79% 100%)}
+.grass>div.alight{background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--lit),white 48%),var(--lit) 69%,color-mix(in srgb,var(--lit),#683135 25%));background-blend-mode:normal}
+.grass b{position:absolute;inset:0;display:grid;place-content:center;color:#f3e8a2;font:800 min(2.55vh,1.6vw)/1 system-ui}
+.alight b{color:#392135}
+.grass i{position:absolute;right:3%;top:1%;font:normal min(2vh,1.25vw)/1.1 system-ui}
+.walkers>div{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;width:calc(100% / var(--cols));height:calc(100% / var(--rows));transition:transform .35s ease-out;font-size:min(4.2vh,2.7vw);line-height:1}
+.walkers>div>span{border-radius:50%;background:#09233d}
+.walkers b{font-size:.51em;width:98%;padding:2px;border-radius:8px;background:#08152f;color:white;text-align:center}
+.walkers nk-box{text-align:center}
+.movePad{display:flex;flex-direction:column;align-items:center;gap:1.8vmin;padding:2vmin;border-radius:24px;text-align:center;font-size:clamp(17px,4.6vmin,32px);max-width:100%;margin:auto}
+.movePad>b{color:var(--glow);font-size:.93em}
+.stepGrid{width:clamp(200px,min(82vw,51dvh),560px);max-width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2%;padding:9px;border-radius:24px;background:linear-gradient(#081934,#081934) padding-box,conic-gradient(var(--glow) var(--left),#49abb3 0) border-box;border:5px solid transparent}
+.stepGrid>*{display:grid;place-content:center;position:relative;min-width:56px;min-height:56px;border-radius:16px}
+.stepGrid button{padding:0;background:linear-gradient(150deg,#ffffff17,#0003),var(--lit,#206453);font-size:1.4em;font-weight:900;text-shadow:0 2px 4px #081934;color:white;border:2px solid #ffffff47;box-shadow:inset 0 -5px #10224150}
+.stepGrid small{position:absolute;top:1px;right:3px;font-size:.62em}
+.stepGrid .sparkArea{border:2px solid #ffda58;box-shadow:inset 0 0 15px #ffbf47a3}
+.stepGrid .myStep{font-size:2.4em;background:#fff2b9;line-height:1;z-index:1;pointer-events:none;text-shadow:none}
+.seaStep{background-color:#0b4066;color:#71e4fb;font-size:2em}
+.starRain{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.starRain i{position:absolute;color:#ffed84;top:-10%;font-size:4vmin;animation:rainDown .62s linear forwards}
+@keyframes rainDown{to{top:105%;rotate:120deg}}
+@media(prefers-reduced-motion:reduce){.starRain{display:none}}

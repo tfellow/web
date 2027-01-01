@@ -2,7 +2,7 @@ import {whoBox,whoText,whoPick,button,on,$,esc,fmt,confetti,count,pop} from './s
 import {play,sound} from '../audio/engine.js'
 import {face} from './face.js'
 export function podium({g,rows,frame,name,named,finish}){
- const unit=g.mode==='arcade-tower'?'층':'점'
+ const unit=g.mode==='arcade-tower'?'층':g.mode==='arcade-island'&&g.teams.length?'칸':'점'
  const star=p=>g.players.find(v=>v.team===p.id&&v.nickname===p.mvp)
  const mvp=p=>p.mvp?'MVP · '+(star(p)?`<span data-mvp="${p.id}">${esc(whoText(star(p),g.settings))}</span>`:esc(p.mvp)):''
  const item=p=>`<div class="row"><em>${p.rank}위</em> <b>${face(p.avatar)} ${p.email?whoBox(p,g.settings):name(p)}</b><small>${mvp(p)}</small><strong class="end">${fmt(p.score)}${p.email?'점':unit}</strong></div>`

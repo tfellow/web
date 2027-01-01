@@ -12,11 +12,15 @@ import * as audio from '../audio/engine.js'
 import {face} from './face.js'
 import {nickBox,app,$,$$,on,each,button as btn,esc,fmt,toast,pop,fit,connect,sim,timer,tick,tiles,picture,logo,count,clueBox,showClues,secs,whoBox,whoText,whoPick,onWho} from './shared.js'
 import {defaults,settings,persist} from './settings.js'
+import {levels} from '../game/rally.js'
+import {size as isleSize,lights} from '../game/island.js'
+import {rallyHost} from './rally-host.js'
 import {qr} from './qr.js'
 import {podium} from './podium.js'
 let g,page,off,clock,nextTimer,busy=false,lobbyTimer,queue=Promise.resolve()
 const isGame=()=>!!rules[g.mode]
-let redraw,teamTimer
+let redraw,teamTimer,rally,newcomer=false
+const isle=()=>g.mode==='arcade-island'
 const teamList=()=>g.teams.map(t=>({...t,members:g.players.filter(p=>p.team===t.id).map(p=>p.uid)}))
 const save=()=>sessionStorage.setItem('qb_host',JSON.stringify(g))
 // 순위에는 선생님이 고른 이름(학번·실명·닉네임)이 나와요. 대기실과 학생 기기로 보내는 이름은 늘 닉네임이에요. (팀에는 email 이 없어요)
@@ -27,7 +31,7 @@ const teamOf=p=>g.teams.find(t=>t.id===p.team)
 const broadcast=msg=>host.broadcast(g.gameId,msg)
 const visible=()=>g.teams.length?g.teams:g.mode==='survival'?g.players.filter(p=>p.hearts):g.players
 const top=n=>visible().slice(0,n).map(p=>({name:nick(p),avatar:p.avatar,score:Math.round(p.score),rank:p.rank}))
-const clear=()=>{clearInterval(clock);clearTimeout(nextTimer);clearTimeout(lobbyTimer);clearTimeout(teamTimer);teamTimer=null}
+const clear=()=>{clearInterval(clock);clearTimeout(nextTimer);clearTimeout(lobbyTimer);clearTimeout(teamTimer);teamTimer=null;rally?.stop();rally=null}
 const last=()=>g.i+1>=g.questions.length||g.winner!=null
 async function guard(fn){
  if(busy)return
@@ -48,6 +52,8 @@ export async function start(id,navigate=page){
  <div class="modegrid games">${Object.keys(rules).map(k=>`<button class="${k}" data-mode="${k}">${art(k)}<h3>${modes[k]}</h3><p>${rules[k]}</p></button>`).join('')}</div>
  <div id="gameOptions" hidden>시간 <select id="minutes">${options([3,5,7,10,15,20],7)}</select> 분　
  <span id="towerCount">팀 수 <select id="towerTeams">${options([2,3,4,5,6],s.teamCount)}</select></span>
+ <span id="isleCount">방식 <select id="isleTeams"><option value="0">개인전</option>${[2,3,4,5,6].map(n=>`<option value="${n}">팀 대결 · ${n}팀</option>`).join('')}</select></span>
+ <label title="가끔 사이렌이 울리고 모두가 함께 하는 짧은 미션이 나와요">⚡ 깜짝 미션 <select id="rallyLevel">${Object.entries(levels).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
  ${btn('createGame','대기실 열기 →','primary')}</div>`,'wide choose')
  each('[data-mode]',b=>{
    const mode=b.dataset.mode
@@ -59,14 +65,15 @@ export async function start(id,navigate=page){
    const qs=set.questions.filter(q=>q.type!=='poll').map(asQuiz)
    if(!qs.length)return toast('게임에 쓸 문제가 없어요')
    $$('.modegrid button').forEach(el=>el.classList.toggle('selected',el===b))
-   $('#gameOptions').hidden=false;$('#towerCount').hidden=mode!=='arcade-tower'
+   $('#gameOptions').hidden=false;$('#towerCount').hidden=mode!=='arcade-tower';$('#isleCount').hidden=mode!=='arcade-island'
+   $('#rallyLevel').value=mode==='arcade-island'?'normal':'off'
    on('#createGame',()=>guard(()=>create(mode,qs)))
  })
  async function create(mode,questions){
-   s.teamCount=+(mode==='arcade-tower'?$('#towerTeams'):$('#teams')).value
-   const size=mode==='team'||mode==='arcade-tower'?s.teamCount:0
+   if(mode!=='arcade-island')s.teamCount=+(mode==='arcade-tower'?$('#towerTeams'):$('#teams')).value
+   const size=mode==='arcade-island'?+$('#isleTeams').value:mode==='team'||mode==='arcade-tower'?s.teamCount:0
    const teams=Array.from({length:size},(_,id)=>({id,name:['보라별','파도','체리','햇살','숲속','은하'][id],avatar:['🦄','🐳','🦊','🐥','🐸','🐧'][id],color:colors[id],score:0}))
-   if(rules[mode]){s.minutes=+$('#minutes').value;s.late=false}
+   if(rules[mode]){s.minutes=+$('#minutes').value;s.late=false;s.rally=$('#rallyLevel').value}
    const room=rules[mode]?await arcade.create({setId:id,game:mode,minutes:s.minutes,settings:s,questions}):await host.create({setId:id,mode,settings:s,questions})
    g={...room,mode,settings:s,questions,title:set.title,setId:id,teams,players:[],rope:0,phase:'lobby',i:-1,answers:{}}
    d.close();await attach()
@@ -112,16 +119,17 @@ async function attach(){
    let row=g.players.find(v=>v.email===p.email)
    if(row){Object.assign(row,p);save();return}
    const smallest=g.teams.slice().sort((a,b)=>size(a)-size(b))[0]
+   rally?.join(p)
    g.players.push({...p,...(isGame()?{progress:fresh()}:{}),team:smallest?.id,score:0,streak:0,maxStreak:0,hearts:g.mode==='survival'?3:undefined,perQuestion:Array(Math.max(0,g.i+(g.phase==='reveal'||g.phase==='leaderboard'?1:0))).fill(null)})
    audio.sound('join');save()
-   if(g.phase==='lobby')lobbyUpdate(g.players.at(-1));else{updateCount();if(smallest)host.sendTo(g.gameId,p.email,{type:'assignment',team:smallest})}
+   if(g.phase==='lobby')lobbyUpdate(g.players.at(-1));else{updateCount();if(g.phase==='playing')newcomer=true;if(smallest)host.sendTo(g.gameId,p.email,{type:'assignment',team:smallest})}
  },onLeave(email){
    if(g.phase==='lobby'){g.players=g.players.filter(p=>p.email!==email);lobbyUpdate();save()}
  },onProgress({email,progress}){
    const p=g.players.find(p=>p.email===email)
    if(!p||g.phase!=='playing')return
-   p.progress=progress;save();redraw?.(p)
-   if(g.teams.length&&!teamTimer)teamTimer=setTimeout(syncHeights,1000)
+   p.progress={...fresh(),...progress};save();redraw?.(p);rally?.progress(p)
+   if(g.teams.length&&!teamTimer)teamTimer=setTimeout(syncHeights,isle()?2500:1000)
  },onAnswer(a){
    if(g.i!==a.qIndex||g.answers[a.email]||!['question','paused'].includes(g.phase))return
    g.answers[a.email]=a;save();updateCount()
@@ -337,20 +345,26 @@ async function board(){
 }
 async function beginGame(){
  try{
-   Object.assign(g,await arcade.start(g.gameId,{minutes:g.settings.minutes,teams:teamList()}))
+   g.map=isle()?{...isleSize(g.players.length),seed:Math.floor(Math.random()*9000)+1,round:0,plus:0}:null
+   Object.assign(g,await arcade.start(g.gameId,{minutes:g.settings.minutes,teams:teamList(),map:g.map}))
    g.phase='playing';save();playGame()
  }catch(e){g.phase='lobby';save();lobby();toast(e.message)}
 }
 function syncHeights(){
  teamTimer=null
  if(g.phase!=='playing')return
+ if(isle()){ // 단체전: 칸마다 지금 주인 팀 (학생 화면의 작은 판에 색으로 나와요)
+   const owners=lights(g.players,g.map).map(l=>l?.team??null)
+   // sides: 늦게 온 학생도 상대 팀 그림을 알게. (teams 로 보내면 서버에 저장된 팀원 명단을 덮어써요)
+   return broadcast({type:'arcade-time',sides:g.teams.map(({id,name,avatar,color})=>({id,name,avatar,color})),owners,floors:Object.fromEntries(g.teams.map(t=>[t.id,owners.filter(o=>o===t.id).length]))})
+ }
  const {teams}=standings(g.players,g.teams)
  // 진행 시각 변경과 독립적인 팀 상태 알림
  const floors=Object.fromEntries(teams.map(t=>[t.id,t.score]))
  return broadcast({type:'arcade-time',floors})
 }
 function playGame(){
- clear();audio.play(g.mode)
+ clear();audio.play(g.mode);newcomer=false
  redraw=mountBoard(g,name)
  const s=g.settings
  on('#music',e=>{s.music=!s.music;e.target.textContent=s.music?'♫ 음악 켬':'♫ 음악 끔';persist(s);save()})
@@ -361,6 +375,7 @@ function playGame(){
  }))
  on('#who',()=>{pop('<h2>이름 표시</h2>'+whoPick(s));named()})
  on('#finishNow',()=>{if(confirm('지금 게임을 끝내고 순위를 집계할까요?'))guard(stopGame)})
+ rally=rallyHost({g,save,reshuffle:()=>redraw?.shuffle?.()})
  if(g.teams.length)syncHeights()
  if(isMock&&s.bots)sim({action:'arcade'})
  function tickGame(){
@@ -369,19 +384,22 @@ function playGame(){
    const text=timeLeft(g.endsAt)
    if(el.textContent!==text)el.textContent=text
    el.classList.toggle('urgent',left<=30000);audio.tension(left<=30000)
-   if(left<=0)guard(stopGame)
+   if(left<=0)return guard(stopGame)
+   if(newcomer&&!rally?.busy)return playGame() // 늦게 온 학생의 자리를 만들려고 판을 다시 그려요
+   rally?.tick()
  }
  clock=setInterval(tickGame,200);tickGame()
 }
 async function stopGame(){
+ rally?.stop()
  const {players,log}=await arcade.stop(g.gameId)
  clear();redraw=null;audio.play(null);audio.sound('gong')
  const results=new Map(players.map(p=>[p.email,p]))
  const rows=g.players.map(p=>{
    const row=results.get(p.email)
-   return {...p,progress:row?.progress||p.progress}
+   return {...p,progress:{...fresh(),...(row?.progress||p.progress)}}
  })
- Object.assign(g,standings(rows,g.teams))
+ Object.assign(g,standings(rows,g.teams,g.map))
  g.report=arcadeReport(g,log);g.phase='timeup';save();keep();timeUp()
 }
 function timeUp(){
