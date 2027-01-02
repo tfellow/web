@@ -11696,5 +11696,454 @@ window.BOOKS = [
   "places": [
    "Russia"
   ]
+ },
+ {
+  "id": "a-successful-life",
+  "title": "A Successful Life",
+  "titleKo": "성공한 인생",
+  "author": "Kim Dong-sik",
+  "authorKo": "김동식",
+  "country": "South Korea",
+  "emoji": "📅",
+  "color": "#465982",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 218,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "a-week-without-yonggi",
+  "title": "A Week Without Yonggi",
+  "titleKo": "용기 없는 일주일",
+  "author": "Jeong Eun-suk",
+  "authorKo": "정은숙",
+  "country": "South Korea",
+  "emoji": "🔎",
+  "color": "#395673",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 207,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "and-then-pumpkin-man-appeared",
+  "title": "And Then Pumpkin Man Appeared",
+  "titleKo": "그리고 펌킨맨이 나타났다",
+  "author": "Yu So-jeong",
+  "authorKo": "유소정",
+  "country": "South Korea",
+  "emoji": "🎃",
+  "color": "#87482E",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 229,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "erasing-you-from-the-world",
+  "title": "Black Box: Erasing You from the World",
+  "titleKo": "블랙박스: 세상에서 너를 지우려면",
+  "author": "Hwang Ji-young",
+  "authorKo": "황지영",
+  "country": "South Korea",
+  "emoji": "🍂",
+  "color": "#805044",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 212,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "hooked-on-poems",
+  "title": "Somehow Hooked on Poems",
+  "titleKo": "어쩌다 시에 꽂혀서는",
+  "author": "Jeong Yeon-cheol",
+  "authorKo": "정연철",
+  "country": "South Korea",
+  "emoji": "📖",
+  "color": "#42665D",
+  "cefr": "A2",
+  "lexile": "약 590L",
+  "words": 223,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "hulhul",
+  "title": "Hulhul",
+  "titleKo": "훌훌",
+  "author": "Moon Kyung-min",
+  "authorKo": "문경민",
+  "country": "South Korea",
+  "emoji": "🪶",
+  "color": "#386560",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 206,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "i-see-lies",
+  "title": "I See Lies, but I Love Honest You",
+  "titleKo": "거짓말이 보이는 나는, 솔직한 너에게 사랑을 했다",
+  "author": "Mina Sakurai",
+  "authorKo": "사쿠라이 미나",
+  "country": "Japan",
+  "emoji": "🐈",
+  "color": "#346361",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 208,
+  "places": [
+   "Japan"
+  ]
+ },
+ {
+  "id": "i-will-cross-the-world-to-you",
+  "title": "I Will Cross the World to You",
+  "titleKo": "세계를 건너 너에게 갈게",
+  "author": "Lee Kkoch-nim",
+  "authorKo": "이꽃님",
+  "country": "South Korea",
+  "emoji": "✉️",
+  "color": "#525888",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 220,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "nana-of-the-red-roof",
+  "title": "Nana of the Red Roof",
+  "titleKo": "빨간 지붕의 나나",
+  "author": "Seon Ja-eun",
+  "authorKo": "선자은",
+  "country": "South Korea",
+  "emoji": "🏠",
+  "color": "#904743",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 210,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "nana",
+  "title": "Nana",
+  "titleKo": "나나",
+  "author": "Lee Hee-young",
+  "authorKo": "이희영",
+  "country": "South Korea",
+  "emoji": "🪞",
+  "color": "#525584",
+  "cefr": "A2",
+  "lexile": "약 590L",
+  "words": 211,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "sunrye-house",
+  "title": "Sunrye House",
+  "titleKo": "순례 주택",
+  "author": "Yu Eun-sil",
+  "authorKo": "유은실",
+  "country": "South Korea",
+  "emoji": "🏘️",
+  "color": "#376555",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 219,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-boy-who-swallowed-sound",
+  "title": "The Boy Who Swallowed Sound",
+  "titleKo": "소리를 삼킨 소년",
+  "author": "Bu Yeon-jeong",
+  "authorKo": "부연정",
+  "country": "South Korea",
+  "emoji": "🌌",
+  "color": "#304868",
+  "cefr": "A2",
+  "lexile": "약 580L",
+  "words": 208,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-dallergut-dream-department-store",
+  "title": "The DallerGut Dream Department Store",
+  "titleKo": "달러구트 꿈 백화점",
+  "author": "Lee Mi-ye",
+  "authorKo": "이미예",
+  "country": "South Korea",
+  "emoji": "🌙",
+  "color": "#514779",
+  "cefr": "A2",
+  "lexile": "약 590L",
+  "words": 210,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-gumiho-restaurant",
+  "title": "The Gumiho Restaurant",
+  "titleKo": "구미호 식당",
+  "author": "Park Hyun-sook",
+  "authorKo": "박현숙",
+  "country": "South Korea",
+  "emoji": "🦊",
+  "color": "#89502E",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 210,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-lake",
+  "title": "The Lake",
+  "titleKo": "호수의 일",
+  "author": "Lee Hyun",
+  "authorKo": "이현",
+  "country": "South Korea",
+  "emoji": "🍂",
+  "color": "#406581",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 216,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-last-event",
+  "title": "The Last Event",
+  "titleKo": "마지막 이벤트",
+  "author": "Yu Eun-sil",
+  "authorKo": "유은실",
+  "country": "South Korea",
+  "emoji": "📦",
+  "color": "#72516A",
+  "cefr": "A2",
+  "lexile": "약 590L",
+  "words": 207,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-long-long-night",
+  "title": "The Long, Long Night",
+  "titleKo": "긴긴밤",
+  "author": "Luli",
+  "authorKo": "루리",
+  "country": "South Korea",
+  "emoji": "🦏",
+  "color": "#365979",
+  "cefr": "A2",
+  "lexile": "약 580L",
+  "words": 213,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-looks-rental-shop",
+  "title": "The Looks Rental Shop",
+  "titleKo": "외모 대여점",
+  "author": "Hirochika Ishikawa",
+  "authorKo": "이시카와 히로치카",
+  "country": "Japan",
+  "emoji": "🦊",
+  "color": "#804F42",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 227,
+  "places": [
+   "Japan"
+  ]
+ },
+ {
+  "id": "the-second-chance-convenience-store",
+  "title": "The Second Chance Convenience Store",
+  "titleKo": "불편한 편의점",
+  "author": "Kim Ho-yeon",
+  "authorKo": "김호연",
+  "country": "South Korea",
+  "emoji": "🏪",
+  "color": "#326763",
+  "cefr": "A2",
+  "lexile": "약 590L",
+  "words": 214,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "wandeuk",
+  "title": "Wandeuk",
+  "titleKo": "완득이",
+  "author": "Kim Ryeo-ryeong",
+  "authorKo": "김려령",
+  "country": "South Korea",
+  "emoji": "🥊",
+  "color": "#804937",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 209,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "welcome-to-the-hyunam-dong-bookshop",
+  "title": "Welcome to the Hyunam-dong Bookshop",
+  "titleKo": "어서 오세요, 휴남동 서점입니다",
+  "author": "Hwang Bo-reum",
+  "authorKo": "황보름",
+  "country": "South Korea",
+  "emoji": "☕",
+  "color": "#765342",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 207,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "you-wont-remember",
+  "title": "You Won’t Remember",
+  "titleKo": "너는 기억 못하겠지만",
+  "author": "Fujimaru",
+  "authorKo": "후지마루",
+  "country": "Japan",
+  "emoji": "🌙",
+  "color": "#575284",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 214,
+  "places": [
+   "Japan"
+  ]
+ },
+ {
+  "id": "youre-a-wheel-lily-too",
+  "title": "You’re a Wheel Lily, Too",
+  "titleKo": "너도 하늘말나리야",
+  "author": "Lee Geum-yi",
+  "authorKo": "이금이",
+  "country": "South Korea",
+  "emoji": "🌺",
+  "color": "#805047",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 217,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "yuwon",
+  "title": "Yuwon",
+  "titleKo": "유원",
+  "author": "Baek On-yu",
+  "authorKo": "백온유",
+  "country": "South Korea",
+  "emoji": "🌿",
+  "color": "#446653",
+  "cefr": "A2",
+  "lexile": "약 590L",
+  "words": 213,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "paint",
+  "title": "Paint",
+  "titleKo": "페인트",
+  "author": "Lee Hee-young",
+  "authorKo": "이희영",
+  "country": "South Korea",
+  "emoji": "💬",
+  "color": "#386176",
+  "cefr": "B1",
+  "lexile": "약 820L",
+  "words": 258,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-kid-i-want-to-kill",
+  "title": "The Kid I Want to Kill",
+  "titleKo": "죽이고 싶은 아이",
+  "author": "Lee Kkoch-nim",
+  "authorKo": "이꽃님",
+  "country": "South Korea",
+  "emoji": "🎙️",
+  "color": "#465575",
+  "cefr": "B1",
+  "lexile": "약 830L",
+  "words": 255,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-picture-bride",
+  "title": "The Picture Bride",
+  "titleKo": "알로하, 나의 엄마들",
+  "author": "Lee Geum-yi",
+  "authorKo": "이금이",
+  "country": "South Korea",
+  "emoji": "🌊",
+  "color": "#286568",
+  "cefr": "B1",
+  "lexile": "약 840L",
+  "words": 262,
+  "places": [
+   "South Korea",
+   "United States"
+  ]
+ },
+ {
+  "id": "to-every-you-ive-loved-before",
+  "title": "To Every You I’ve Loved Before",
+  "titleKo": "내가 사랑했던 모든 너에게",
+  "author": "Yomoji Otono",
+  "authorKo": "오토노 요모지",
+  "country": "Japan",
+  "emoji": "🌌",
+  "color": "#454575",
+  "cefr": "B1",
+  "lexile": "약 840L",
+  "words": 260,
+  "places": [
+   "Japan"
+  ]
  }
 ];
