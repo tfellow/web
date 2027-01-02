@@ -11385,5 +11385,71 @@ window.BOOKS = [
   "places": [
    "United States"
   ]
+ },
+ {
+  "id": "the-butterfly-lovers",
+  "title": "The Butterfly Lovers",
+  "titleKo": "양산백과 축영대",
+  "author": "Chinese Legend",
+  "authorKo": "중국 전설",
+  "country": "China",
+  "emoji": "🦋",
+  "color": "#73537C",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 238,
+  "places": [
+   "China"
+  ]
+ },
+ {
+  "id": "a-dream-of-nine-clouds",
+  "title": "A Dream of Nine Clouds",
+  "titleKo": "구운몽",
+  "author": "Kim Man-jung",
+  "authorKo": "김만중",
+  "country": "South Korea",
+  "emoji": "☁️",
+  "color": "#505985",
+  "cefr": "B1",
+  "lexile": "약 850L",
+  "words": 300,
+  "places": [
+   "South Korea",
+   "China"
+  ]
+ },
+ {
+  "id": "the-sign-of-the-four",
+  "title": "The Sign of the Four",
+  "titleKo": "네 사람의 서명",
+  "author": "Arthur Conan Doyle",
+  "authorKo": "아서 코넌 도일",
+  "country": "United Kingdom",
+  "emoji": "🔎",
+  "color": "#305D65",
+  "cefr": "B1",
+  "lexile": "약 875L",
+  "words": 301,
+  "places": [
+   "United Kingdom",
+   "India"
+  ]
+ },
+ {
+  "id": "the-story-of-an-hour",
+  "title": "The Story of an Hour",
+  "titleKo": "한 시간 이야기",
+  "author": "Kate Chopin",
+  "authorKo": "케이트 쇼팽",
+  "country": "United States",
+  "emoji": "🪟",
+  "color": "#456477",
+  "cefr": "B1",
+  "lexile": "약 840L",
+  "words": 298,
+  "places": [
+   "United States"
+  ]
  }
 ];

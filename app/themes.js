@@ -735,5 +735,9 @@ window.BOOK_THEMES = {
   "the-green-door": "adventure,love|short",
   "the-lost-world": "adventure,friend|adv",
   "the-tale-of-heo-saeng": "wisdom,justice|classic",
-  "up-from-slavery": "growth,history|true"
+  "up-from-slavery": "growth,history|true",
+  "the-butterfly-lovers": "love,friend|myth",
+  "a-dream-of-nine-clouds": "dream,wisdom|classic",
+  "the-sign-of-the-four": "justice,adventure|mystery",
+  "the-story-of-an-hour": "dream|short"
 };
