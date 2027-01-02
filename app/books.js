@@ -11545,7 +11545,7 @@ window.BOOKS = [
   "color": "#416863",
   "cefr": "A2",
   "lexile": "약 580L",
-  "words": 221,
+  "words": 244,
   "places": [
    "South Korea"
   ]
@@ -11627,7 +11627,7 @@ window.BOOKS = [
   "color": "#805039",
   "cefr": "B1",
   "lexile": "약 800L",
-  "words": 281,
+  "words": 303,
   "places": [
    "South Korea"
   ]
