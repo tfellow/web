@@ -54,7 +54,7 @@ Supabase 프로젝트를 만들고(무료), Google 로그인(클라이언트 ID)
 
 ```
 src/config.js          설정 (Supabase 값, 교사 이메일, 학교 이름)
-src/data/              단어장 (g2-park.json = 첨부 엑셀 356단어)
+src/data/              단어장 (g2-park.json = 중2 교과서 356단어 371줄, g3-park.json = 중3 교과서 225단어 237줄. 뜻마다 한 줄. 중1 318단어는 서버 ds_books 의 bmvxux6sr)
 src/lib/game.js        간격 반복, XP·레벨, 연속 학습, 배지 규칙
 src/lib/quiz.js        문제 생성기 (예문 빈칸 자동 생성 포함)
 src/store/local.js     체험 모드 저장소 (+가상 학생 데이터)

@@ -35,7 +35,8 @@ const COUNTERS = {
   'vocab-test': r => ({ items: JSON.parse(r('vocab/data/bank.json')).words.length * 2 }),
   'grammar-test': r => ({ items: run(r('grammar2/data/test_bank.js'), 'MG2_BANK').length }),
   'korean-vocab-test': r => ({ items: run(`${r('korvocab/bank.js')}\n${r('korvocab/items.js')}`, 'pool').length }),
-  'word-forest': r => ({ words: JSON.parse(r('danuhsup/source/src/data/g2-park.json')).length }),
+  // 2·3학년 교과서 단어장 (1학년과 Word Master 는 서버에서 세요). 뜻이 여러 줄인 단어는 한 번만
+  'word-forest': r => ({ words: sum([2, 3], g => new Set(JSON.parse(r(`danuhsup/source/src/data/g${g}-park.json`)).map(w => `${w.l}-${w.n}`)).size) }),
   // 뜻이 여러 줄인 단어는 한 번만 세요 (같은 단원·번호)
   'word-arcade': r => ({ words: sum([1, 2, 3], g => new Set(JSON.parse(r(`wordarcade/data/g${g}.json`)).words.map(w => `${w.l}-${w.n}`)).size) }),
   'voyage': r => ({ words: JSON.parse(r('voyage/data/words.json')).words.length }),

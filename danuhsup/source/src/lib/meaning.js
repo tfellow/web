@@ -2,7 +2,9 @@
 //  1) 뜻을 쉼표·쌍반점 등으로 나눈 조각이 같거나 한쪽이 다른 쪽에 들어 있으면 같은 뜻
 //  2) 비슷한 말 묶음(data/syn.json)에 함께 있으면 같은 뜻
 //  3) 같은 단어가 여러 단어장에 다른 뜻으로 있으면 그 뜻을 모두 합쳐서 비교
+//  4) 우리말 뜻은 달라도 영영풀이나 쓰임이 비슷한 짝(data/near.js, 다른 단어 앱과 같은 목록)도 보기에 함께 넣지 않아요
 import SYN from '../data/syn.json';
+import { near } from '../data/near.js';
 
 const toHead = s => String(s).toLowerCase().replace(/’/g, "'").trim();
 const heads = new WeakMap();
@@ -41,7 +43,7 @@ const sensesOf = (w, ix) => (ix && ix.of.get(headOf(w))) || own(w);
 
 export function sameMeaning(a, b, ix) {
   const ha = headOf(a), hb = headOf(b);
-  if (ha === hb || synShare(ha, hb) || ((/[,/]/.test(ha) || /[,/]/.test(hb)) && alts(ha).some(x => alts(hb).includes(x)))) return true;
+  if (ha === hb || synShare(ha, hb) || near(ha, hb) || ((/[,/]/.test(ha) || /[,/]/.test(hb)) && alts(ha).some(x => alts(hb).includes(x)))) return true;
   const A = sensesOf(a, ix), B = sensesOf(b, ix);
   for (const x of A) for (const y of B) if (x === y || (x.length > 1 && y.length > 1 && (x.includes(y) || y.includes(x)))) return true;
   return false;

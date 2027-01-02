@@ -1,14 +1,16 @@
 // 단어장 레지스트리. 기본 내장 단어장 + 교사가 업로드한 단어장(스토어에서 로드)
 import g2park from './g2-park.json';
+import g3park from './g3-park.json';
 
-// 압축 형식 {l,n,w,p,k,e,x,xk} → 단어 객체
+// 압축 형식 {l,n,w,p,k,e,x,xk} → 단어 객체. 뜻이 여러 개인 단어는 같은 번호로 뜻마다 한 줄이에요.
+// i = 번호표를 따로 정할 때만 (단원을 옮긴 단어가 예전 학습 기록을 그대로 이어 쓰게)
 export function normalizeBook(meta, rows) {
   // 같은 단원에 같은 번호가 두 번 나오면(번호 열이 비었거나 겹친 엑셀) 두 단어가 한 id를 나눠 써서
   // 빈칸 예문·정답 판정·학습 기록이 서로 섞였다. 처음 나온 단어는 원래 id를 그대로 두고(기존 기록 유지),
   // 뒤에 나온 단어에만 꼬리표(-2, -3…)를 붙여 id가 겹치지 않게 한다.
   const used = new Set();
   const words = rows.map(r => {
-    const base = `${meta.id}:${r.l}:${r.n}`;
+    const base = `${meta.id}:${r.i || `${r.l}:${r.n}`}`;
     let id = base;
     for (let k = 2; used.has(id); k++) id = `${base}-${k}`;
     used.add(id);
@@ -25,6 +27,7 @@ export function normalizeBook(meta, rows) {
 
 export const BUILTIN_BOOKS = [
   normalizeBook({ id: 'g2-park', title: '중2 영어 New Words', short: '중2 (박)', grade: 2, publisher: '출판사 교과서', builtin: true }, g2park),
+  normalizeBook({ id: 'g3-park', title: 'YBM 중3(박) New Words', short: '중3(박)', grade: 3, publisher: '출판사 교과서', builtin: true }, g3park),
 ];
 
 const registry = new Map(BUILTIN_BOOKS.map(b => [b.id, b]));
@@ -63,7 +66,7 @@ export function getWord(id) { const b = registry.get(id.split(':')[0]); return b
 export function booksForGrade(g) { const l = allBooks().filter(b => !g || b.grade == g); return l.length ? l : allBooks(); }
 
 // 엑셀/CSV 행 → 압축 행. 머리글: grade, lesson, no., words, 한글 뜻, 영영풀이, 예문, 예문 해석
-const POS = /^\s*((?:n|v|adj|adv|a|prep|conj|pron|int)\.(?:\s*\/\s*(?:n|v|adj|adv|a|prep|conj|pron)\.)*)\s*/;
+const POS = /^\s*((?:n|v|adj|adv|a|prep|conj|pron|det|int)\.(?:\s*\/\s*(?:n|v|adj|adv|a|prep|conj|pron)\.)*)\s*/;
 function splitPos(s) { s = String(s ?? '').trim(); const m = s.match(POS); return m ? [m[1] === 'a.' ? 'adj.' : m[1], s.slice(m[0].length).trim()] : ['', s]; }
 export function rowsFromSheet(aoa) {
   const head = aoa[0].map(h => String(h ?? '').trim().toLowerCase());

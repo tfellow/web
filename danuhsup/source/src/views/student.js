@@ -6,6 +6,7 @@ import { levelOf, todayOf, liveStreak, BADGES, isMastered, isSeen, isDue, BOX_LA
 import { esc, speak, dayKey, dayNum, dayNumToKey, pct, prefs, savePrefs, modal, toast, sample, shuffle, fmtDate, ls } from '../lib/util.js';
 import { startSession, startCards, startMatch, wordCardHTML, QTYPES } from './session.js';
 import { logout, refreshTop } from '../main.js';
+import { headOf } from '../lib/meaning.js';
 import { homeBanner } from './challenge.js';
 import { mascot, mascotSays } from '../lib/mascot.js';
 import { APP } from '../config.js';
@@ -190,9 +191,15 @@ function bindModes(box, { title, words, pool, back, review, close, lesson }) {
     if (m === 'smart') startSession({ title, words: set, pool, mode: 'smart', back, review });
     else if (m === 'cards') startCards({ title, words, back });
     else if (m === 'match') startMatch({ title, words, back });
-    else if (m === 'test') startSession({ title: `${title} 테스트`, words: sample(words, Math.min(20, words.length)), pool, mode: 'test', back, lesson });
+    else if (m === 'test') startSession({ title: `${title} 테스트`, words: testSet(words), pool, mode: 'test', back, lesson });
     else startSession({ title: `${title} · ${QTYPES[m.slice(2)].name}`, words: set, pool, mode: 'type', qtype: m.slice(2), back });
   });
+}
+// 단원 테스트 20단어: 같은 단어의 다른 뜻은 한 시험에 함께 내지 않아요 (앞 문제가 뒤 문제의 답을 알려 주지 않게). 단어가 모자랄 때만 넣어요
+function testSet(words) {
+  const seen = new Set(), first = [], rest = [];
+  for (const w of shuffle(words)) { const h = headOf(w); (seen.has(h) ? rest : first).push(w); seen.add(h); }
+  return [...first, ...rest].slice(0, 20);
 }
 // 한 번에 12단어: 복습할 단어 → 익히는 중 → 새 단어 순
 function pickForStudy(words) {

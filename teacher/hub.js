@@ -1640,7 +1640,7 @@ async function openRecord(v, M) {
   if (!me.ui) v.innerHTML = `<div class="wait"><span></span>쓴 글과 작품을 모으고 있어요.</div>`;
   try {
     if (!$("#recCss")) { const l = document.createElement("link"); l.id = "recCss"; l.rel = "stylesheet"; l.href = "record.css?v=1"; await new Promise(r => { l.onload = l.onerror = r; document.head.append(l); }); }
-    const [ui, data] = await Promise.all([import("./record.js?v=2"), import("./record-data.js?v=7")]);
+    const [ui, data] = await Promise.all([import("./record.js?v=2"), import("./record-data.js?v=8")]);
     const x = await data.loadExtras({ c: sbClient(), all: sbAll, toMs });
     if (stale()) return;
     x.by = new Map(); x.works.forEach(w => (x.by.get(w.e) || x.by.set(w.e, []).get(w.e)).push(w)); me.x = x;

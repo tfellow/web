@@ -1,7 +1,8 @@
 // 학습/퀴즈/테스트 진행 화면
 import { fullscreen, go, refreshTop } from '../main.js';
 import { S, record, bonus, newBadges, flush, progressOf, stats } from '../lib/state.js';
-import { makeQ, typeForBox, clozeOf, checkSpell, QTYPES } from '../lib/quiz.js';
+import { makeQ, typeForBox, clozeOf, checkSpell, clash, QTYPES } from '../lib/quiz.js';
+import { headOf } from '../lib/meaning.js';
 import { mascot } from '../lib/mascot.js';
 import { teacherImg, teacherReaction } from '../lib/teacher.js';
 import { esc, speak, sfx, vibrate, shuffle, confetti, prefs, toast, pct, el } from '../lib/util.js';
@@ -301,7 +302,9 @@ export function startCards({ title, words, back }) {
 // ---------- 짝 맞추기 게임 ----------
 export function startMatch({ title, words, back }) {
   fullscreen(stage => {
-    const set = shuffle(words).slice(0, 6);
+    // 같은 단어의 두 뜻이나 뜻이 비슷한 단어가 한 판에 함께 나오면 어느 것끼리 짝인지 알 수 없어요. 단어가 모자랄 때만 비슷한 단어를 넣어요
+    const set = [], mixed = shuffle(words);
+    for (const bad of [clash, (a, b) => headOf(a) === headOf(b) || a.ko === b.ko]) for (const w of mixed) if (set.length < 6 && !set.includes(w) && !set.some(x => bad(x, w))) set.push(w);
     if (set.length < 3) { toast('짝 맞추기는 단어가 3개 이상 필요해요.'); const [r, p] = back; go(r, p); return; }
     const tiles = shuffle([...set.map(w => ({ id: w.id, t: w.word, k: 'en' })), ...set.map(w => ({ id: w.id, t: w.ko, k: 'ko' }))]);
     const t0 = Date.now(); let sel = null, left = set.length, miss = 0, tInt;

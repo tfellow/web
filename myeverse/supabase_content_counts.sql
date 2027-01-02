@@ -33,8 +33,8 @@ begin
   exception when undefined_table or undefined_column then null; end;
   -- 선생님이 더 올린 단어 (앱에 들어 있는 기본 단어장은 파일에서 세요)
   begin
-    select coalesce(sum(case when jsonb_typeof(data -> 'rows') = 'array' then jsonb_array_length(data -> 'rows') else 0 end), 0)
-      into n from public.ds_books where id <> '_settings';
+    select count(distinct (b.id, x ->> 'l', x ->> 'n'))   -- 뜻이 여러 줄인 단어는 한 번만
+      into n from public.ds_books b, jsonb_array_elements(case when jsonb_typeof(b.data -> 'rows') = 'array' then b.data -> 'rows' else '[]' end) x where b.id <> '_settings';
     r := r || jsonb_build_object('word-forest', jsonb_build_object('extraWords', n));
   exception when undefined_table or undefined_column then null; end;
   begin

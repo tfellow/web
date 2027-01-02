@@ -121,7 +121,7 @@ export function makeRecord(ctx) {
 // ---------- 쓴 글과 작품의 본문, 이름표 읽기 ----------
 // io = { all(만들기) 1000줄씩 읽기, c Supabase, toMs }. 못 읽은 것은 warns 에 앱 이름만 담아요.
 export async function loadExtras({ c, all, toMs }) {
-  const works = [], warns = [], out = { works, warns, app: {}, know: {}, topics: {}, frames: {}, wbooks: { "g2-park": "중2 영어 New Words" } };
+  const works = [], warns = [], out = { works, warns, app: {}, know: {}, topics: {}, frames: {}, wbooks: { "g2-park": "중2 영어 New Words", "g3-park": "YBM 중3(박) New Words" } };
   const add = (e, t, w) => { t = toMs(t); if (e && t && String(w.text || "").trim()) works.push({ e: low(e), t, prompt: "", note: "", teacher: "", meta: "", ...w, text: String(w.text).trim() }); };
   const call = async (fn, p_fn, p = {}) => { const r = await c.rpc(fn, { p_fn, p }); if (r.error) throw r.error; return r.data; };
   const script = async (url, key) => { const r = await fetch(url); if (!r.ok) throw new Error(url); const w = {}; new Function("window", await r.text())(w); return w[key]; };
