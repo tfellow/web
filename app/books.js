@@ -11451,5 +11451,250 @@ window.BOOKS = [
   "places": [
    "United States"
   ]
+ },
+ {
+  "id": "swan-lake",
+  "title": "Swan Lake",
+  "titleKo": "백조의 호수",
+  "author": "Pyotr Ilyich Tchaikovsky",
+  "authorKo": "표트르 일리치 차이콥스키",
+  "country": "Russia",
+  "emoji": "🦢",
+  "color": "#365780",
+  "cefr": "A1",
+  "lexile": "약 480L",
+  "words": 161,
+  "places": [
+   "Russia",
+   "Germany"
+  ]
+ },
+ {
+  "id": "janghwa-and-hongryeon",
+  "title": "The Tale of Janghwa and Hongryeon",
+  "titleKo": "장화홍련전",
+  "author": "Korean Classic",
+  "authorKo": "한국 고전",
+  "country": "South Korea",
+  "emoji": "🪷",
+  "color": "#744464",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 233,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "king-arthur",
+  "title": "King Arthur and the Knights of the Round Table",
+  "titleKo": "아서 왕과 원탁의 기사",
+  "author": "Arthurian Legend",
+  "authorKo": "아서왕 전설",
+  "country": "United Kingdom",
+  "emoji": "⚔️",
+  "color": "#514979",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 207,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "lobo-the-king-of-currumpaw",
+  "title": "Lobo, the King of Currumpaw",
+  "titleKo": "시턴 동물기: 늑대 왕 로보",
+  "author": "Ernest Thompson Seton",
+  "authorKo": "어니스트 톰프슨 시턴",
+  "country": "Canada",
+  "emoji": "🐺",
+  "color": "#465C51",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 221,
+  "places": [
+   "Canada",
+   "United States"
+  ]
+ },
+ {
+  "id": "the-nine-tailed-fox",
+  "title": "The Nine-Tailed Fox",
+  "titleKo": "구미호(여우 누이)",
+  "author": "Korean Folktale",
+  "authorKo": "한국 전래동화",
+  "country": "South Korea",
+  "emoji": "🦊",
+  "color": "#86442F",
+  "cefr": "A2",
+  "lexile": "약 590L",
+  "words": 232,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-shower",
+  "title": "The Shower",
+  "titleKo": "소나기",
+  "author": "Hwang Sun-won",
+  "authorKo": "황순원",
+  "country": "South Korea",
+  "emoji": "🌧️",
+  "color": "#416863",
+  "cefr": "A2",
+  "lexile": "약 580L",
+  "words": 221,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-tempest",
+  "title": "The Tempest",
+  "titleKo": "템페스트",
+  "author": "William Shakespeare",
+  "authorKo": "윌리엄 셰익스피어",
+  "country": "United Kingdom",
+  "emoji": "🌊",
+  "color": "#245B69",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 227,
+  "places": [
+   "United Kingdom",
+   "Italy"
+  ]
+ },
+ {
+  "id": "twelfth-night",
+  "title": "Twelfth Night",
+  "titleKo": "십이야",
+  "author": "William Shakespeare",
+  "authorKo": "윌리엄 셰익스피어",
+  "country": "United Kingdom",
+  "emoji": "🎭",
+  "color": "#804661",
+  "cefr": "A2",
+  "lexile": "약 580L",
+  "words": 208,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "two-years-vacation",
+  "title": "Two Years’ Vacation",
+  "titleKo": "15소년 표류기",
+  "author": "Jules Verne",
+  "authorKo": "쥘 베른",
+  "country": "France",
+  "emoji": "⛵",
+  "color": "#23617B",
+  "cefr": "A2",
+  "lexile": "약 590L",
+  "words": 227,
+  "places": [
+   "France",
+   "New Zealand"
+  ]
+ },
+ {
+  "id": "water-margin",
+  "title": "Water Margin",
+  "titleKo": "수호지",
+  "author": "Shi Nai’an",
+  "authorKo": "시내암",
+  "country": "China",
+  "emoji": "🐅",
+  "color": "#765031",
+  "cefr": "A2",
+  "lexile": "약 620L",
+  "words": 212,
+  "places": [
+   "China"
+  ]
+ },
+ {
+  "id": "almond",
+  "title": "Almond",
+  "titleKo": "아몬드",
+  "author": "Sohn Won-pyung",
+  "authorKo": "손원평",
+  "country": "South Korea",
+  "emoji": "🌰",
+  "color": "#805039",
+  "cefr": "B1",
+  "lexile": "약 800L",
+  "words": 281,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "julius-caesar",
+  "title": "Julius Caesar",
+  "titleKo": "줄리어스 시저",
+  "author": "William Shakespeare",
+  "authorKo": "윌리엄 셰익스피어",
+  "country": "United Kingdom",
+  "emoji": "🏛️",
+  "color": "#614963",
+  "cefr": "B1",
+  "lexile": "약 850L",
+  "words": 280,
+  "places": [
+   "United Kingdom",
+   "Italy"
+  ]
+ },
+ {
+  "id": "the-black-cat",
+  "title": "The Black Cat",
+  "titleKo": "검은 고양이",
+  "author": "Edgar Allan Poe",
+  "authorKo": "에드거 앨런 포",
+  "country": "United States",
+  "emoji": "🐈‍⬛",
+  "color": "#34485C",
+  "cefr": "B1",
+  "lexile": "약 830L",
+  "words": 300,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "david-copperfield",
+  "title": "David Copperfield",
+  "titleKo": "데이비드 코퍼필드",
+  "author": "Charles Dickens",
+  "authorKo": "찰스 디킨스",
+  "country": "United Kingdom",
+  "emoji": "📚",
+  "color": "#405C55",
+  "cefr": "B2",
+  "lexile": "약 980L",
+  "words": 368,
+  "places": [
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": "war-and-peace",
+  "title": "War and Peace",
+  "titleKo": "전쟁과 평화",
+  "author": "Leo Tolstoy",
+  "authorKo": "레프 톨스토이",
+  "country": "Russia",
+  "emoji": "🕊️",
+  "color": "#425F70",
+  "cefr": "B2",
+  "lexile": "약 1010L",
+  "words": 368,
+  "places": [
+   "Russia"
+  ]
  }
 ];

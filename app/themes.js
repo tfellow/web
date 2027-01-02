@@ -739,5 +739,20 @@ window.BOOK_THEMES = {
   "the-butterfly-lovers": "love,friend|myth",
   "a-dream-of-nine-clouds": "dream,wisdom|classic",
   "the-sign-of-the-four": "justice,adventure|mystery",
-  "the-story-of-an-hour": "dream|short"
+  "the-story-of-an-hour": "dream|short",
+  "swan-lake": "love,honesty|tale",
+  "janghwa-and-hongryeon": "family,justice|classic",
+  "king-arthur": "justice,friend|myth",
+  "lobo-the-king-of-currumpaw": "nature,love|true",
+  "the-nine-tailed-fox": "family,adventure|tale",
+  "the-shower": "love,nature|short",
+  "the-tempest": "wisdom,family|play",
+  "twelfth-night": "love,wisdom|play",
+  "two-years-vacation": "adventure,friend|adv",
+  "water-margin": "justice,friend|classic",
+  "almond": "friend,growth|ya",
+  "julius-caesar": "justice,history|play",
+  "the-black-cat": "justice,honesty|mystery",
+  "david-copperfield": "growth,family|classic",
+  "war-and-peace": "history,growth|classic"
 };
