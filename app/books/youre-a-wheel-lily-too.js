@@ -3,54 +3,54 @@ window.BOOK_CONTENT = window.BOOK_CONTENT || {};
 window.BOOK_CONTENT["youre-a-wheel-lily-too"] = {
  "story": [
   {
-   "en": "After her parents’ divorce, a girl named Mireu moves to Dalbat with her mother. Dalbat is a village in the country. Mireu never wanted to come here. She makes up her mind about one thing. “I won’t let anyone here get close to me.”",
-   "ko": "부모님이 이혼한 뒤 미르는 엄마와 함께 달밭마을로 이사합니다. 달밭마을은 시골 마을입니다. 미르는 애초에 이곳에 오고 싶지 않았습니다. 미르는 한 가지를 굳게 다짐합니다. “여기서는 아무한테도 마음을 주지 않을 거야.”"
+   "en": "After her parents’ divorce, Mireu moves to Dalbat village with her mother. Angry, she decides to keep everyone away. Two children there are her age. Sohee lives with her grandmother and seems strong and grown-up. Bau loves plants and draws wild flowers. Since losing his mother as a little boy, he’s spoken only to his father and Sohee.",
+   "ko": "부모님이 이혼한 뒤 미르는 엄마와 달밭마을로 이사합니다. 화가 난 미르는 아무에게도 곁을 주지 않기로 합니다. 마을에는 미르와 동갑인 아이가 둘 있습니다. 할머니와 사는 소희는 씩씩하고 어른스러워 보입니다. 바우는 식물을 좋아하고 들꽃을 그립니다. 어릴 때 엄마를 잃은 뒤로는 아빠와 소희에게만 말을 해 왔습니다."
   },
   {
-   "en": "Two children in the village are the same age as Mireu. Sohee lives with her grandmother. She has never known her parents, and she seems strong and grown-up. Bau lives with his father. He lost his mother when he was little. Since then, he has hardly spoken to anyone. He loves plants and draws wild flowers in his sketchbook.",
-   "ko": "마을에는 미르와 나이가 같은 아이가 둘 있습니다. 소희는 할머니와 함께 삽니다. 부모님을 모르고 자란 소희는 씩씩하고 어른스러워 보입니다. 바우는 아빠와 함께 삽니다. 어릴 때 엄마를 잃은 뒤로 사람들과 거의 말을 하지 않습니다. 식물을 좋아하는 바우는 스케치북에 들꽃을 그립니다."
+   "en": "The three feel awkward together at first. Then Mireu hears that her father plans to marry another woman. She cries bitterly. Sohee and Bau comfort her, and the three grow close. Slowly Mireu begins to understand her mother.",
+   "ko": "처음에는 세 아이가 서로 어색합니다. 그러다 미르는 아빠가 다른 여자와 결혼할 거라는 소식을 듣습니다. 미르는 서럽게 웁니다. 소희와 바우가 미르를 위로하면서 셋은 가까워집니다. 미르는 조금씩 엄마를 이해하기 시작합니다."
   },
   {
-   "en": "At first the three children feel awkward together. Each of them carries a hurt deep inside, and each keeps it hidden from the others. Little by little, they begin to show how they feel. Now each of them can see that someone else knows what it is like to hurt. They are not alone.",
-   "ko": "처음에는 세 아이가 함께 있으면 어색합니다. 저마다 마음 깊은 곳에 아픔을 품고 다른 아이들에게는 그 아픔을 감춥니다. 그러다 조금씩 속마음을 드러내기 시작합니다. 이제 세 아이는 마음이 아프다는 게 어떤 건지 아는 친구가 곁에 있다는 걸 깨닫습니다. 혼자가 아닙니다."
+   "en": "When Bau sees his father bring flowers to Mireu’s mother, he thinks they’re getting married. He’s so shocked that he speaks out loud in front of Mireu. From then on, he talks again. One flower Bau loves is the orange-red wheel lily. Other lilies look down, but this one looks straight up at the sky. It reminds him of Sohee, who knows how to love herself.",
+   "ko": "아빠가 미르 엄마에게 꽃을 가져다주는 모습을 본 바우는 두 사람이 결혼할 거라고 생각합니다. 너무 놀란 나머지 미르 앞에서도 소리 내어 말을 합니다. 그때부터 바우는 다시 말을 합니다. 바우가 좋아하는 꽃 가운데 하나는 주황빛이 도는 붉은 하늘말나리입니다. 다른 나리꽃은 아래를 보지만 하늘말나리는 하늘을 똑바로 올려다봅니다. 바우는 이 꽃을 보면 자신을 사랑할 줄 아는 소희가 떠오릅니다."
   },
   {
-   "en": "One day Bau finds a wheel lily in the woods behind the village. The orange-red flower looks straight up at the sky. It makes Bau think of Sohee. To him, it looks like a flower that knows how to love itself. As Mireu, Sohee and Bau grow, each of them still has to learn to love himself or herself first.",
-   "ko": "어느 날 바우가 마을 뒤 숲에서 하늘말나리 한 송이를 발견합니다. 주황빛이 도는 붉은 꽃이 하늘을 똑바로 올려다봅니다. 그 꽃을 보니 바우는 소희가 떠오릅니다. 바우의 눈에는 스스로를 사랑할 줄 아는 꽃처럼 보입니다. 자라나는 미르와 소희와 바우에게는 저마다 자기 자신을 먼저 사랑하는 법을 배워 가는 일이 남아 있습니다."
+   "en": "At winter’s end, Sohee’s grandmother dies. With no family left in Dalbat, Sohee must live with her uncle’s family in the city. Beside the truck that belongs to Bau’s father, Mireu holds Sohee’s hand. Bau gives Sohee his drawing of a wheel lily. “It looks like you.” Sohee smiles at both friends. “You two look like wheel lilies to me, too.” She gets in and leaves. All three are sad, but none of them is alone anymore.",
+   "ko": "겨울이 끝날 무렵 소희의 할머니가 돌아가십니다. 이제 달밭마을에 의지할 사람이 없는 소희는 도시의 삼촌네 가족과 살아야 합니다. 바우 아빠의 트럭 옆에서 미르가 소희의 손을 잡습니다. 바우는 소희에게 자신이 그린 하늘말나리 그림을 건넵니다. “이 꽃이 너를 닮았어.” 소희는 두 친구를 보며 웃습니다. “내 눈엔 너희 둘도 하늘말나리를 닮았어.” 소희는 트럭에 올라 떠납니다. 세 아이 모두 슬프지만 이제는 아무도 혼자가 아닙니다."
   }
  ],
  "analysis": [
   {
    "label": "Topic (글감)",
-   "en": "Three children and a flower in the woods",
-   "ko": "세 아이와 숲속의 꽃 한 송이"
+   "en": "Three village friends and a wheel lily",
+   "ko": "마을 친구 셋과 하늘말나리"
   },
   {
    "label": "Main Idea (요지)",
-   "en": "As Mireu, Sohee and Bau slowly share their feelings, they realize they are not alone in their pain.",
-   "ko": "미르와 소희와 바우는 조금씩 마음을 나누며 자신만 아픈 게 아니라는 사실을 깨닫습니다."
+   "en": "Mireu, Sohee and Bau grow close, and even when Sohee moves away, each knows they have friends.",
+   "ko": "미르와 소희와 바우는 가까워지고 소희가 떠나는 순간에도 서로에게 친구가 있다는 걸 압니다."
   },
   {
    "label": "Theme (주제)",
-   "en": "Learning to love ourselves is part of growing up.",
-   "ko": "자기 자신을 사랑하는 법을 배우는 것도 성장의 한 부분입니다."
+   "en": "Friends can help us see our own worth even when we have to part.",
+   "ko": "헤어져야 하는 순간에도 친구는 우리가 자신의 소중함을 깨닫도록 도와줄 수 있습니다."
   }
  ],
  "characters": [
   {
    "name": "Mireu (미르)",
-   "en": "A girl who wants to keep her distance from everyone in Dalbat.",
-   "ko": "달밭마을 사람들에게 마음을 주지 않으려는 아이입니다."
+   "en": "A girl who finds friends despite her wish to keep people away.",
+   "ko": "아무에게도 곁을 주지 않으려다가 친구를 사귀는 소녀입니다."
   },
   {
    "name": "Sohee (소희)",
-   "en": "A girl who lives with her grandmother and seems strong.",
-   "ko": "할머니와 함께 사는 씩씩해 보이는 아이입니다."
+   "en": "A girl who sees something of the wheel lily in both friends.",
+   "ko": "두 친구에게서도 하늘말나리의 모습을 발견하는 소녀입니다."
   },
   {
    "name": "Bau (바우)",
-   "en": "A quiet boy who loves drawing wild flowers.",
-   "ko": "말수가 적고 들꽃 그리기를 좋아하는 소년입니다."
+   "en": "A boy who gives Sohee a drawing as they part.",
+   "ko": "헤어질 때 소희에게 그림을 선물하는 소년입니다."
   }
  ],
  "vocab": [
@@ -58,22 +58,28 @@ window.BOOK_CONTENT["youre-a-wheel-lily-too"] = {
    "level": "B2 - Upper Intermediate",
    "items": [
     [
-     "sketchbook",
-     "n.",
-     "스케치북",
-     "a book of plain paper for drawing"
+     "bitterly",
+     "adv.",
+     "서럽게",
+     "with deep sadness"
     ],
     [
      "awkward",
      "adj.",
      "어색한",
-     "not comfortable with other people"
+     "not feeling relaxed around others"
     ],
     [
      "lily",
      "n.",
-     "백합류의 꽃",
-     "a plant with large flowers"
+     "나리꽃",
+     "a plant with large flowers and long petals"
+    ],
+    [
+     "comfort",
+     "v.",
+     "위로하다",
+     "to help someone feel less sad"
     ]
    ]
   },
@@ -84,25 +90,25 @@ window.BOOK_CONTENT["youre-a-wheel-lily-too"] = {
      "divorce",
      "n.",
      "이혼",
-     "the legal end of a marriage"
-    ],
-    [
-     "hardly",
-     "adv.",
-     "거의 ~않다",
-     "almost not at all"
+     "the official end of a marriage"
     ],
     [
      "grown-up",
      "adj.",
      "어른스러운",
-     "acting or looking like an adult"
+     "like an adult"
     ],
     [
-     "make up one’s mind",
-     "phr.",
-     "마음을 정하다",
-     "to decide what to do"
+     "shocked",
+     "adj.",
+     "충격을 받은",
+     "very surprised and upset"
+    ],
+    [
+     "remind",
+     "v.",
+     "떠올리게 하다",
+     "to make someone think of a person or thing"
     ]
    ]
   },
@@ -110,22 +116,10 @@ window.BOOK_CONTENT["youre-a-wheel-lily-too"] = {
    "level": "A2 - Elementary",
    "items": [
     [
-     "woods",
-     "n.",
-     "숲",
-     "an area covered with trees"
-    ],
-    [
      "wild",
      "adj.",
      "야생의",
-     "growing without anyone planting it"
-    ],
-    [
-     "plant",
-     "n.",
-     "식물",
-     "a living thing like a tree or a flower"
+     "growing without human care"
     ],
     [
      "straight",
@@ -134,10 +128,16 @@ window.BOOK_CONTENT["youre-a-wheel-lily-too"] = {
      "directly in one direction"
     ],
     [
-     "alone",
-     "adj.",
-     "혼자인",
-     "without anyone else"
+     "marry",
+     "v.",
+     "결혼하다",
+     "to become someone’s husband or wife"
+    ],
+    [
+     "beside",
+     "prep.",
+     "~ 옆에",
+     "next to"
     ]
    ]
   }

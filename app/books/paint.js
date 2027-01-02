@@ -3,53 +3,63 @@ window.BOOK_CONTENT = window.BOOK_CONTENT || {};
 window.BOOK_CONTENT["paint"] = {
  "story": [
   {
-   "en": "Imagine going to an interview where two adults want a place in your family. They sit down, and you get to ask the questions. In the future, this is part of life for Jenu 301, a thoughtful boy of seventeen whose name ends in a number.",
-   "ko": "두 어른이 여러분의 가족이 되고 싶어서 면접을 보러 온다고 상상해 보십시오. 두 사람이 자리에 앉으면 질문은 여러분이 합니다. 미래에 사는 열일곱 살 소년 제누 301에게는 이런 면접이 일상의 일부입니다. 생각이 깊은 이 소년의 이름 끝에는 숫자가 붙습니다."
+   "en": "At NC centers, the government raises children without parents. From age thirteen, the children can interview adults who want to be their parents. They call each interview a “paint.” At twenty, they must leave on their own, and people outside often look down on anyone who grew up in a center.",
+   "ko": "NC 센터에서는 정부가 부모 없는 아이들을 키웁니다. 아이들은 열세 살부터 자기 부모가 되고 싶어 하는 어른들을 면접할 수 있습니다. 아이들은 이 면접을 ‘페인트’라고 부릅니다. 스무 살이 되면 혼자 센터를 떠나야 하는데, 바깥 사람들은 센터에서 자란 사람을 흔히 얕봅니다."
   },
   {
-   "en": "Jenu lives in an NC center. In places like this, the government raises children whose parents cannot keep them or do not want to. From the age of thirteen, the children can interview adults who wish to become their parents. Each child can choose the adults or turn them down. The children have a short name for a parents’ interview. They call it “paint” because of the way the two words sound together.",
-   "ko": "제누는 NC 센터에서 지냅니다. 이곳에서는 부모가 키울 수 없거나 키우기를 원하지 않는 아이들을 정부가 돌봅니다. 아이들은 열세 살부터 자기 부모가 되고 싶어 하는 어른들을 면접할 수 있습니다. 그 어른들을 선택해도 되고 거절해도 됩니다. 아이들은 부모 면접을 영어로 말할 때 두 단어를 이어서 발음하면 나는 소리를 따서 짧게 “페인트”라고 부릅니다."
+   "en": "For Jenu 301, a boy of seventeen, every paint ends in disappointment. Most visitors just want the money the government offers. Park, the head of the center, hopes to find Jenu a good family. Then a young couple arrives.",
+   "ko": "열일곱 살 소년 제누 301은 페인트를 할 때마다 실망합니다. 찾아오는 사람들 대부분은 정부가 주는 돈에만 관심이 있습니다. 센터장 박은 제누에게 좋은 가족을 찾아 주고 싶어 합니다. 그러던 어느 날 젊은 부부가 찾아옵니다."
   },
   {
-   "en": "In four years, Jenu has been through many paints. Each one leaves him disappointed. He sees false smiles again and again. Most visitors are really interested in the money and other help the government offers families who take in a child.",
-   "ko": "제누는 4년 동안 여러 번 페인트를 치르지만 번번이 실망합니다. 거짓 미소를 짓는 사람들을 자꾸 만납니다. 찾아오는 사람들 대부분이 정말로 관심을 갖는 것은 아이를 맞아들이는 가정에 정부가 주는 돈과 여러 가지 지원입니다."
+   "en": "Hana and her husband Haeoreum have hardly prepared for the interview. “We don’t know how to be parents,” they admit. They even talk about the ways their own parents hurt them. Jenu likes the couple, and the three meet again.",
+   "ko": "하나와 남편 해오름은 면접 준비를 거의 하지 않은 채로 옵니다. “우린 어떻게 부모 노릇을 해야 할지 몰라.” 두 사람은 솔직하게 털어놓습니다. 자기 부모에게 어떤 상처를 받았는지도 이야기합니다. 제누는 두 사람이 마음에 들어 다시 만납니다."
   },
   {
-   "en": "Park, the head of the center, wants Jenu to find a good family. Jenu has about two years left. At twenty, anyone who still has no parents must leave the center alone. Outside, people often look down on those who grow up in an NC center.",
-   "ko": "센터장 박은 제누가 좋은 가족을 만나기를 바랍니다. 제누에게 남은 시간은 2년 남짓입니다. 스무 살까지 부모를 만나지 못하면 혼자 센터를 떠나야 합니다. 바깥세상에서는 NC 센터에서 자란 사람들을 얕보는 이들이 많습니다."
+   "en": "Meanwhile, Jenu learns something about Park. Park grew up with parents, but his father treated him badly. Now that his father is dying, Park has to sit beside him. Jenu begins to understand that it takes more than a blood relationship to make a family.",
+   "ko": "한편 제누는 박의 사정을 알게 됩니다. 박은 부모 곁에서 자라면서 아버지에게 모진 대우를 받습니다. 이제 그 아버지가 죽음을 앞두고 있어 박은 아버지 곁을 지켜야 합니다. 제누는 피가 이어진 것만으로 가족이 되는 건 아니라는 사실을 깨닫기 시작합니다."
   },
   {
-   "en": "Then a young couple comes for a paint. They have done little to prepare for the interview, and their manner is awkward. Yet when it comes to their fears, they speak honestly. Jenu is curious about the people sitting across from him. What makes a good parent? And does everyone need one?",
-   "ko": "그러던 어느 날 젊은 부부가 페인트를 보러 옵니다. 면접 준비를 거의 하지 않았고 태도도 어색합니다. 그런데 두 사람은 무엇이 두려운지 솔직하게 털어놓습니다. 제누는 마주 앉은 사람들이 궁금해집니다. 어떤 사람이 좋은 부모일까요? 그리고 누구에게나 부모가 필요할까요?"
+   "en": "Just one step remains before the couple and Jenu can become a family. They can try living together for a month. Jenu turns down the offer. “I’d like us to be friends,” he explains. He wants to meet them as equals. They give him a portrait they drew of him, with their address on the back. Jenu tells Park he is finished with interviews. At twenty he will walk out of the center on his own two feet, without hiding where he comes from. He feels complete without parents and is ready to choose his own life.",
+   "ko": "제누와 부부가 가족이 되기까지 이제 한 단계만 남습니다. 한 달 동안 함께 살아 볼 수 있습니다. 제누는 그 제안을 거절합니다. “저는 두 분이랑 친구로 지내고 싶어요.” 제누는 서로 동등한 사이로 만나고 싶어 합니다. 부부는 직접 그린 제누의 초상화 뒷면에 주소를 적어 건넵니다. 제누는 박에게 이제 면접을 더 보지 않겠다고 말합니다. 스무 살이 되면 어디서 자랐는지 숨기지 않고 제 발로 센터를 걸어 나갈 생각입니다. 부모가 없어도 이미 온전한 제누는 이제 자기 삶을 스스로 선택할 준비가 되어 있습니다."
   }
  ],
  "analysis": [
   {
    "label": "Topic (글감)",
-   "en": "A boy who interviews possible parents",
-   "ko": "부모가 될 사람들을 면접하는 소년"
+   "en": "A teenager’s search for family",
+   "ko": "한 소년이 생각하는 가족의 의미"
   },
   {
    "label": "Main Idea (요지)",
-   "en": "After many disappointing interviews, Jenu meets a couple whose honesty makes him curious.",
-   "ko": "수많은 면접에서 실망을 거듭하던 제누는 솔직한 모습이 호기심을 불러일으키는 부부를 만납니다."
+   "en": "Jenu chooses friendship with a couple he likes and decides to leave the center on his own at twenty.",
+   "ko": "제누는 마음에 드는 부부와 친구로 지내기를 원하며 스무 살에 혼자 센터를 떠나기로 합니다."
   },
   {
    "label": "Theme (주제)",
-   "en": "Speaking honestly about our fears can help others get to know us.",
-   "ko": "두려운 마음을 솔직히 이야기하면 상대가 우리를 알아 가는 데 도움이 될 수 있습니다."
+   "en": "People can decide for themselves what kind of relationship feels right to them.",
+   "ko": "어떤 관계가 자신에게 잘 맞는지는 스스로 정할 수 있습니다."
   }
  ],
  "characters": [
   {
    "name": "Jenu 301 (제누 301)",
-   "en": "A thoughtful teenager who can choose his own parents.",
-   "ko": "직접 부모를 고를 수 있는 생각 깊은 십 대 소년입니다."
+   "en": "A boy who decides when to stop interviewing adults.",
+   "ko": "언제 어른들과의 면접을 그만둘지 스스로 정하는 소년입니다."
   },
   {
    "name": "Park (박)",
-   "en": "The head of the NC center who hopes Jenu finds a good family.",
-   "ko": "제누가 좋은 가족을 만나길 바라는 NC 센터장입니다."
+   "en": "The center director who sits beside his dying father.",
+   "ko": "죽음을 앞둔 아버지 곁을 지키는 센터장입니다."
+  },
+  {
+   "name": "Hana (하나)",
+   "en": "Haeoreum’s wife, who speaks openly about her childhood.",
+   "ko": "어린 시절 이야기를 솔직하게 들려주는 해오름의 아내입니다."
+  },
+  {
+   "name": "Haeoreum (해오름)",
+   "en": "Hana’s husband, who admits how little he knows about being a parent.",
+   "ko": "부모 노릇을 잘 모른다고 털어놓는 하나의 남편입니다."
   }
  ],
  "vocab": [
@@ -60,37 +70,19 @@ window.BOOK_CONTENT["paint"] = {
      "look down on",
      "phr.",
      "얕보다",
-     "to think someone is less important than you"
+     "to think someone is less worthy than you"
     ],
     [
-     "manner",
+     "equal",
      "n.",
-     "태도",
-     "the way someone acts"
-    ],
-    [
-     "awkward",
-     "adj.",
-     "서투른",
-     "not sure how to act in a situation"
-    ],
-    [
-     "thoughtful",
-     "adj.",
-     "생각이 깊은",
-     "thinking carefully about things"
+     "동등한 사람",
+     "someone with the same position or rights as another"
     ],
     [
      "turn down",
      "phr.",
      "거절하다",
-     "to say no to someone’s offer"
-    ],
-    [
-     "take in",
-     "phr.",
-     "가족으로 맞아들이다",
-     "to give someone a home with you"
+     "to say no to an offer"
     ]
    ]
   },
@@ -98,34 +90,46 @@ window.BOOK_CONTENT["paint"] = {
    "level": "B1 - Intermediate",
    "items": [
     [
-     "curious",
-     "adj.",
-     "궁금해하는",
-     "wanting to know more"
+     "portrait",
+     "n.",
+     "초상화",
+     "a picture of a person"
     ],
     [
-     "disappointed",
-     "adj.",
-     "실망한",
-     "sad because something is worse than you hoped"
+     "disappointment",
+     "n.",
+     "실망",
+     "sadness when things go less well than you hoped"
+    ],
+    [
+     "admit",
+     "v.",
+     "인정하다",
+     "to say something difficult is true"
+    ],
+    [
+     "hardly",
+     "adv.",
+     "거의 ~않다",
+     "almost not at all"
+    ],
+    [
+     "treat",
+     "v.",
+     "대하다",
+     "to act in a certain way toward someone"
     ],
     [
      "raise",
      "v.",
-     "기르다",
-     "to care for a child who is growing up"
+     "키우다",
+     "to care for a child as they grow"
     ],
     [
-     "honestly",
-     "adv.",
-     "솔직하게",
-     "without hiding the truth"
-    ],
-    [
-     "false",
+     "complete",
      "adj.",
-     "거짓된",
-     "not showing what someone really feels"
+     "온전한",
+     "having nothing missing"
     ]
    ]
   },
@@ -140,15 +144,21 @@ window.BOOK_CONTENT["paint"] = {
     ],
     [
      "interview",
-     "n.",
-     "면접",
-     "a meeting where someone asks questions to make a choice"
+     "v.",
+     "면접하다",
+     "to ask someone questions to decide whether to choose them"
     ],
     [
      "couple",
      "n.",
      "부부",
-     "two people who are married to each other"
+     "two people who are partners"
+    ],
+    [
+     "prepare",
+     "v.",
+     "준비하다",
+     "to get ready for something"
     ]
    ]
   }

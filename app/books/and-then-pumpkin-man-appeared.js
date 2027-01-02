@@ -3,49 +3,59 @@ window.BOOK_CONTENT = window.BOOK_CONTENT || {};
 window.BOOK_CONTENT["and-then-pumpkin-man-appeared"] = {
  "story": [
   {
-   "en": "Nobody at school talks to Yeji. She sees her father once a month, and she never feels quite comfortable with him. Her mother seems disappointed in her, too. Yeji feels lonely. But there is one place where she can go anywhere she likes and make anything she wants.",
-   "ko": "학교에서는 아무도 예지에게 말을 걸지 않습니다. 한 달에 한 번 만나는 아버지와는 어딘가 어색합니다. 어머니도 예지에게 실망한 것 같습니다. 예지는 외롭습니다. 그런데 예지가 어디든 마음대로 가고 원하는 것은 무엇이든 만들 수 있는 곳이 하나 있습니다."
+   "en": "Yeji’s parents are divorced, and she has just moved to a new place. She feels lonely. She likes spending time in Paikiki, the biggest virtual world. Here she’s Luna. The mysterious Helmet Boy is very good with computers. “Let’s build a city together,” he says to Luna. At last someone believes in her!",
+   "ko": "부모님이 이혼하고 얼마 전 낯선 곳으로 이사한 예지는 외롭습니다. 예지는 가장 큰 가상 세계인 파이키키에서 시간 보내기를 좋아합니다. 이곳에서 예지의 이름은 루나입니다. 수수께끼 같은 헬멧 보이는 컴퓨터를 아주 잘 다룹니다. 헬멧 보이가 루나에게 말합니다. “우리 같이 도시를 만들자.” 드디어 예지를 믿어 주는 사람이 생깁니다!"
   },
   {
-   "en": "That place is Paikiki, the biggest virtual world of all. Here Yeji goes by the name of Luna. One day she meets someone in a helmet. Who is this mysterious Helmet Boy? He can see how good Luna is at making things. “Will you build a city with me?” he asks.",
-   "ko": "그곳은 세상에서 가장 큰 가상 세계인 파이키키입니다. 이곳에서 예지는 루나라는 이름으로 지냅니다. 어느 날 예지는 헬멧을 쓴 사람을 만납니다. 이 수수께끼 같은 헬멧 보이는 누구일까요? 헬멧 보이는 루나가 물건을 만드는 데 얼마나 재능이 있는지 알아봅니다. “나랑 같이 도시를 만들래?” 헬멧 보이가 묻습니다."
+   "en": "Luna becomes famous. For a scary festival, she and Helmet Boy make a figure with a pumpkin for a head. Everyone is talking about Pumpkin Man! He’s only supposed to surprise people. But Helmet Boy has secretly put a virus inside him. Pumpkin Man steals users’ personal information. Then nobody can leave Paikiki.",
+   "ko": "루나는 유명해집니다. 루나와 헬멧 보이는 공포 축제를 위해 호박 머리를 한 캐릭터를 만듭니다. 다들 펌킨맨 이야기로 떠들썩합니다! 펌킨맨은 그저 사람들을 깜짝 놀라게 하는 역할입니다. 그런데 헬멧 보이는 몰래 그 안에 바이러스를 심습니다. 펌킨맨이 이용자들의 개인 정보를 훔칩니다. 그러더니 아무도 파이키키를 나갈 수 없게 됩니다."
   },
   {
-   "en": "At last, someone believes in her! Yeji is so happy that she works very hard for Helmet Boy. But the city is part of a dangerous plan. Helmet Boy wants more than a place for people to visit. He wants Paikiki to take the place of the real world.",
-   "ko": "드디어 예지를 믿어 주는 사람이 생깁니다! 예지는 무척 기뻐서 헬멧 보이를 위해 열심히 일합니다. 하지만 이 도시는 위험한 계획의 일부입니다. 헬멧 보이가 원하는 것은 사람들이 잠시 들르는 공간 그 이상입니다. 그는 파이키키가 현실 세계를 대신하기를 바랍니다."
+   "en": "For Helmet Boy, this is no game. He wants Paikiki to take the place of the real world forever. Yeji is shocked. She helped make Pumpkin Man! Her friend Minseo is in trouble, too. Yeji decides she won’t run away. She finds other users who are ready to help. Together they stand up to Helmet Boy in a big fight.",
+   "ko": "헬멧 보이에게 이건 놀이가 아닙니다. 헬멧 보이는 파이키키가 영원히 현실 세계를 대신하기를 바랍니다. 예지는 큰 충격을 받습니다. 펌킨맨을 만드는 데 자신도 한몫했기 때문입니다. 친구 민서도 곤경에 처합니다. 예지는 도망치지 않기로 마음먹습니다. 자신을 도와줄 이용자들을 찾아냅니다. 이들은 함께 헬멧 보이에 맞서 큰 싸움을 벌입니다."
   },
   {
-   "en": "Then Pumpkin Man, a figure with a pumpkin head, appears, and scary stories go around. By the time Yeji learns about the plan, a virus has already spread through Paikiki. The users cannot get out. Luna can still go anywhere she likes inside this world. But the one thing she cannot do now is leave it. The place where Yeji feels so free is a prison, and she has helped build it. Can she find the courage to put things right?",
-   "ko": "그러다 호박 머리를 한 펌킨맨이 나타나고 무서운 이야기가 떠돕니다. 예지가 그 계획을 알게 될 무렵에는 이미 파이키키에 바이러스가 퍼져 있습니다. 이용자들은 밖으로 나갈 수 없습니다. 루나는 여전히 이 세계 안에서는 어디든 갈 수 있지만 이제 이곳을 벗어날 수는 없습니다. 예지가 그토록 자유를 느끼는 곳이 감옥이 되고, 그 감옥을 만드는 데 예지도 힘을 보탠 셈입니다. 예지는 용기를 내어 잘못을 바로잡을 수 있을까요?"
+   "en": "They stop Helmet Boy, and the door to the real world opens again. Everyone can go home, including Yeji. Now she understands what being Luna meant to her. It gave her a place to hide. One warm smile from her real-world friend Minseo means more to her than thousands of fans in a made-up world. Real life can be hard, but it’s her life. She’s ready to live it.",
+   "ko": "마침내 이들이 헬멧 보이를 막아 내자 현실 세계로 통하는 문이 다시 열립니다. 예지를 비롯해 모두가 집으로 돌아갈 수 있습니다. 이제 예지는 루나로 지내는 일이 자신에게 어떤 의미였는지 깨닫습니다. 루나라는 이름 뒤에 자신이 숨어 지냈음을 알게 됩니다. 예지에게는 가상 세계의 수천 명의 팬보다 현실의 친구 민서가 짓는 따뜻한 미소 한 번이 더 소중합니다. 현실의 삶은 힘들 때도 있지만 자기 자신의 삶입니다. 이제 예지는 그 삶을 살아갈 준비가 되어 있습니다."
   }
  ],
  "analysis": [
   {
    "label": "Topic (글감)",
-   "en": "A city in Yeji’s virtual world",
-   "ko": "예지의 가상 세계 속 도시"
+   "en": "Yeji’s life as Luna in Paikiki",
+   "ko": "파이키키에서 루나로 지내는 예지의 생활"
   },
   {
    "label": "Main Idea (요지)",
-   "en": "Yeji helps Helmet Boy build a city and then discovers his plan as a virus traps users in Paikiki.",
-   "ko": "예지는 헬멧 보이와 함께 도시를 만들고, 바이러스로 이용자들이 파이키키에 갇힐 무렵 그의 계획을 알게 됩니다."
+   "en": "Yeji and other users stop Helmet Boy, and Yeji is ready to return to her own life when the way home opens again.",
+   "ko": "예지는 다른 이용자들과 함께 헬멧 보이를 막아 내고, 집으로 가는 길이 다시 열리자 자신의 삶으로 돌아갈 준비가 됩니다."
   },
   {
    "label": "Theme (주제)",
-   "en": "When someone believes in us, we may work hard for them before we understand their plans.",
-   "ko": "누군가가 우리를 믿어 주면 그 사람의 계획을 미처 이해하기도 전에 그를 위해 열심히 일하게 될 수 있습니다."
+   "en": "A little warmth from a friend can mean more than the attention of thousands of strangers.",
+   "ko": "친구 한 명이 건네는 작은 온기가 낯선 수천 명의 관심보다 더 소중할 수 있습니다."
   }
  ],
  "characters": [
   {
    "name": "Yeji (예지)",
-   "en": "A lonely girl who makes things as Luna in Paikiki.",
-   "ko": "파이키키에서 루나라는 이름으로 무언가를 만드는 외로운 소녀입니다."
+   "en": "A girl who becomes famous as Luna and decides to face Helmet Boy.",
+   "ko": "루나로 유명해지고 헬멧 보이에게 맞서기로 하는 소녀입니다."
   },
   {
    "name": "Helmet Boy (헬멧 보이)",
-   "en": "A mysterious person who asks Luna to build a city with him.",
-   "ko": "루나에게 함께 도시를 만들자고 하는 수수께끼의 인물입니다."
+   "en": "A mysterious user with strong computer skills who wants everyone to stay in Paikiki forever.",
+   "ko": "모두가 파이키키에 영원히 머물기를 바라는, 컴퓨터를 잘 다루는 인물입니다."
+  },
+  {
+   "name": "Pumpkin Man (펌킨맨)",
+   "en": "A festival figure that steals information from users.",
+   "ko": "이용자들의 정보를 훔치는 축제 캐릭터입니다."
+  },
+  {
+   "name": "Minseo (민서)",
+   "en": "Yeji’s friend in the real world.",
+   "ko": "현실 세계에서 예지의 친구입니다."
   }
  ],
  "vocab": [
@@ -56,25 +66,25 @@ window.BOOK_CONTENT["and-then-pumpkin-man-appeared"] = {
      "virtual",
      "adj.",
      "가상의",
-     "made by computers to seem real"
-    ],
-    [
-     "mysterious",
-     "adj.",
-     "수수께끼 같은",
-     "hard to understand or know much about"
+     "made by computers to look or feel real"
     ],
     [
      "virus",
      "n.",
      "컴퓨터 바이러스",
-     "a harmful program that can spread between computers"
+     "a computer program that can spread and cause harm"
     ],
     [
-     "courage",
-     "n.",
-     "용기",
-     "the strength to do something difficult or scary"
+     "mysterious",
+     "adj.",
+     "수수께끼 같은",
+     "hard to explain or know much about"
+    ],
+    [
+     "stand up to",
+     "v.",
+     "~에 맞서다",
+     "to face someone who is trying to control you"
     ]
    ]
   },
@@ -82,34 +92,22 @@ window.BOOK_CONTENT["and-then-pumpkin-man-appeared"] = {
    "level": "B1 - Intermediate",
    "items": [
     [
-     "take the place of",
-     "v.",
-     "대신하다",
-     "to become what people use instead of something else"
+     "figure",
+     "n.",
+     "캐릭터, 형상",
+     "a shape that looks like a person"
     ],
     [
-     "disappointed",
+     "shocked",
      "adj.",
-     "실망한",
-     "sad because something is not as good as you hoped"
+     "충격을 받은",
+     "very upset by something unexpected"
     ],
     [
-     "helmet",
-     "n.",
-     "헬멧",
-     "a hard hat that protects your head"
-    ],
-    [
-     "prison",
-     "n.",
-     "감옥",
-     "a place where people are kept and cannot leave"
-    ],
-    [
-     "spread",
-     "v.",
-     "퍼지다",
-     "to reach more and more places"
+     "secretly",
+     "adv.",
+     "몰래",
+     "without letting other people know"
     ]
    ]
   },
@@ -117,22 +115,34 @@ window.BOOK_CONTENT["and-then-pumpkin-man-appeared"] = {
    "level": "A2 - Elementary",
    "items": [
     [
-     "comfortable",
+     "divorced",
      "adj.",
-     "편안한",
-     "feeling relaxed and at ease"
+     "이혼한",
+     "no longer married after a marriage has ended"
     ],
     [
-     "dangerous",
-     "adj.",
-     "위험한",
-     "likely to cause harm"
+     "steal",
+     "v.",
+     "훔치다",
+     "to take something without permission"
     ],
     [
-     "user",
+     "personal",
+     "adj.",
+     "개인의",
+     "about a particular person"
+    ],
+    [
+     "fan",
      "n.",
-     "이용자",
-     "a person who uses something"
+     "팬",
+     "someone who likes a person or their work very much"
+    ],
+    [
+     "lonely",
+     "adj.",
+     "외로운",
+     "sad because you feel alone"
     ]
    ]
   }

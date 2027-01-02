@@ -3,70 +3,91 @@ window.BOOK_CONTENT = window.BOOK_CONTENT || {};
 window.BOOK_CONTENT["the-kid-i-want-to-kill"] = {
  "story": [
   {
-   "en": "How well do you know your best friend? Imagine someone asking you both to describe your friendship. Would the two of you tell the same story? Juyeon and Seoeun are both seventeen. They have been best friends since middle school, but one day they have a very serious fight.",
-   "ko": "가장 친한 친구를 얼마나 잘 알고 있을까요? 누군가 두 사람에게 서로 어떤 친구인지 묻는다고 상상해 봅니다. 두 사람은 같은 이야기를 할까요? 주연과 서은은 둘 다 열일곱 살입니다. 중학교 때부터 둘도 없는 친구인 두 사람이 어느 날 크게 다툽니다."
+   "en": "Juyeon and Seoeun, both seventeen, have been best friends since middle school. One day they have a serious fight. Soon afterward, Seoeun is found dead behind the school building. The police arrest Juyeon, but she cannot remember what happened.",
+   "ko": "둘 다 열일곱 살인 주연과 서은은 중학교 때부터 둘도 없는 친구입니다. 어느 날 두 사람이 크게 다툽니다. 얼마 뒤 서은이 학교 건물 뒤에서 숨진 채 발견됩니다. 경찰은 주연을 체포하지만 주연은 무슨 일이 있었는지 기억하지 못합니다."
   },
   {
-   "en": "Soon afterward, Seoeun is found dead in an empty lot behind the school building. The police arrest Juyeon. Of all the people who might explain what happened that day, surely Juyeon can tell us something. Yet there is a gap in her memory. She cannot remember the events of that day.",
-   "ko": "얼마 뒤 서은이 학교 건물 뒤 공터에서 숨진 채 발견됩니다. 경찰은 주연을 체포합니다. 그날 무슨 일이 있었는지 다른 사람은 몰라도 주연만큼은 뭔가 들려줄 수 있을 듯합니다. 그런데 주연의 기억 한 부분이 비어 있습니다. 그날 있었던 일이 기억나지 않습니다."
+   "en": "On TV and in interviews, seventeen people describe the girls. Each tells a different story. Some describe a real friendship, while others say one girl was using the other. People believe what they want to believe. Then there are Juyeon’s fingerprints on a brick. One student claims to have seen Juyeon hit Seoeun with it.",
+   "ko": "텔레비전과 인터뷰에서 열일곱 명이 두 아이에 대해 이야기합니다. 저마다 이야기가 다릅니다. 진정한 우정이었다고 말하는 사람도 있고 한쪽이 다른 쪽을 이용했다고 말하는 사람도 있습니다. 사람들은 믿고 싶은 대로 믿습니다. 게다가 벽돌에는 주연의 지문이 남아 있습니다. 한 학생은 주연이 그 벽돌로 서은을 때리는 모습을 봤다고 말합니다."
   },
   {
-   "en": "Reporters hurry to the school, and TV programs discuss the case. Seventeen people who knew the girls give interviews. Imagine listening to them one after another. You know they are all talking about the same two people, yet with each interview you seem to meet a different Juyeon and a different Seoeun.",
-   "ko": "기자들이 학교로 몰려들고 텔레비전 방송에서도 이 사건을 다룹니다. 두 아이를 알던 열일곱 명이 인터뷰에 응합니다. 이들의 이야기를 차례로 듣는다고 상상해 봅니다. 모두 같은 두 사람을 두고 하는 이야기인데도 인터뷰를 하나씩 들을 때마다 새로운 주연과 새로운 서은을 만나는 듯합니다."
+   "en": "Juyeon’s first lawyer gives up. Her new lawyer, Mr. Jang, dislikes her at first, but he begins to doubt that she did it. “I didn’t do it,” Juyeon says. Nobody listens. She hears the same story so many times that even she begins to wonder if she can trust herself.",
+   "ko": "주연의 첫 변호사는 사건을 포기합니다. 새로 맡은 장 변호사는 처음에는 주연이 마음에 들지 않지만 점차 주연이 정말 그랬는지 의문을 품습니다. “제가 한 게 아니에요.” 주연의 말에 아무도 귀를 기울이지 않습니다. 같은 이야기를 하도 많이 듣다 보니 주연조차 자기 자신을 믿어도 될지 흔들립니다."
   },
   {
-   "en": "Even the words “best friends” begin to sound like a question. Did the girls really care about each other? Or was one of them using the other to get what she wanted? The answers depend on who is speaking. Whose account of the friendship can you trust?",
-   "ko": "이제는 ‘둘도 없는 친구’라는 말에조차 물음표가 붙습니다. 두 아이는 서로를 진심으로 아꼈을까요? 아니면 한 아이가 원하는 것을 얻으려고 다른 아이를 이용했을까요? 말하는 사람에 따라 대답이 달라집니다. 두 아이의 우정에 관해 누구의 말을 믿을 수 있을까요?"
+   "en": "Here is what really happens during the fight. Juyeon is so angry that she picks up a brick. Then she puts it down on a windowsill and runs away. Another student comes to the window. It is the very person who later claims to be a witness. Surprised to see Seoeun below, the student turns quickly. The student’s bag pushes the brick off the windowsill by accident. Frightened, the student tells everyone that Juyeon did it.",
+   "ko": "두 사람이 다투던 날 실제로 벌어진 일은 이렇습니다. 주연은 너무 화가 나서 벽돌을 집어 듭니다. 그러고는 벽돌을 창턱에 내려놓고 달아납니다. 다른 학생이 창가로 다가옵니다. 바로 나중에 자신이 목격자라고 주장하는 그 아이입니다. 아래에 있는 서은을 보고 놀란 아이가 홱 돌아섭니다. 그 바람에 가방이 창턱에 놓인 벽돌을 밀어 떨어뜨립니다. 겁이 난 아이는 모두에게 주연이 그랬다고 말합니다."
   },
   {
-   "en": "Something strange happens as the interviews go on. The stories hardly agree, but more and more people feel certain that Juyeon is responsible for Seoeun’s death. What people want to believe seems to matter more to them than the facts. If enough people share an opinion, does that make it true? Did Juyeon really do it?",
-   "ko": "인터뷰가 이어지면서 이상한 일이 벌어집니다. 사람들의 이야기는 좀처럼 일치하지 않는데 서은의 죽음이 주연의 탓이라고 확신하는 사람은 갈수록 늘어납니다. 사람들에게는 사실보다 자신이 믿고 싶은 것이 더 중요한 듯합니다. 같은 생각을 하는 사람이 많으면 그 생각이 사실이 될까요? 정말 주연이 그랬을까요?"
+   "en": "Even in court, the truth stays hidden. The world is sure Juyeon is guilty. In the final scene, the witness prays alone, telling God what really happened and wondering whether even God believes Juyeon. The truth finally comes out in the second book.",
+   "ko": "법정에서도 진실은 드러나지 않습니다. 세상은 주연이 유죄라고 확신합니다. 마지막 장면에서 목격자는 혼자 기도합니다. 하느님께 실제로 일어난 일을 털어놓으며 하느님은 과연 주연의 말을 믿으실지 궁금해합니다. 진실은 두 번째 책에서야 비로소 드러납니다."
   }
  ],
  "analysis": [
   {
    "label": "Topic (글감)",
-   "en": "Different accounts of a friendship",
-   "ko": "엇갈리는 두 친구 이야기"
+   "en": "Conflicting stories about two best friends",
+   "ko": "두 단짝 친구를 둘러싼 엇갈린 이야기"
   },
   {
    "label": "Main Idea (요지)",
-   "en": "As seventeen people describe Juyeon and Seoeun in different ways, more people blame Juyeon for Seoeun’s death.",
-   "ko": "열일곱 명이 주연과 서은을 저마다 다르게 이야기하는 동안 서은의 죽음을 주연 탓으로 돌리는 사람이 늘어납니다."
+   "en": "People blame Juyeon for Seoeun’s death, and the witness tells the truth about the accident only in a private prayer.",
+   "ko": "사람들은 서은의 죽음을 주연 탓으로 돌리고 목격자는 혼자 기도할 때만 사고의 진실을 털어놓습니다."
   },
   {
    "label": "Theme (주제)",
-   "en": "What we want to believe can shape how we judge others.",
-   "ko": "믿고 싶은 마음이 다른 사람을 판단하는 데 영향을 줄 수 있습니다."
+   "en": "Hearing a claim many times can make us believe it without enough evidence.",
+   "ko": "같은 주장을 여러 번 들으면 근거가 부족해도 믿게 될 수 있습니다."
   }
  ],
  "characters": [
   {
    "name": "Juyeon (주연)",
-   "en": "A girl who cannot remember the day of the fight.",
-   "ko": "다툰 날의 일을 기억하지 못하는 소녀입니다."
+   "en": "A girl who starts to doubt her own words.",
+   "ko": "자기가 한 말조차 의심하게 되는 소녀입니다."
   },
   {
    "name": "Seoeun (서은)",
-   "en": "Juyeon’s best friend since middle school, who is found dead behind the school.",
-   "ko": "중학교 때부터 주연과 가장 친한 친구로 학교 뒤에서 숨진 채 발견됩니다."
+   "en": "Juyeon’s closest friend who dies after their fight.",
+   "ko": "다툼 뒤에 세상을 떠나는 주연의 단짝 친구입니다."
+  },
+  {
+   "name": "Mr. Jang (장 변호사)",
+   "en": "The second lawyer who questions Juyeon’s guilt.",
+   "ko": "주연이 유죄인지 의문을 품는 두 번째 변호사입니다."
+  },
+  {
+   "name": "The witness (목격자)",
+   "en": "A student who hides the truth about the accident.",
+   "ko": "사고의 진실을 숨기는 학생입니다."
   }
  ],
  "vocab": [
   {
+   "level": "C1 - Advanced",
+   "items": [
+    [
+     "windowsill",
+     "n.",
+     "창턱",
+     "the narrow shelf at the bottom of a window"
+    ]
+   ]
+  },
+  {
    "level": "B2 - Upper Intermediate",
    "items": [
     [
-     "account",
+     "fingerprint",
      "n.",
-     "설명, 이야기",
-     "a description of what happened"
+     "지문",
+     "a mark left by the tip of a finger"
     ],
     [
-     "lot",
-     "n.",
-     "부지, 공터",
-     "a piece of land"
+     "claim",
+     "v.",
+     "주장하다",
+     "to say something is true without proving it"
     ]
    ]
   },
@@ -74,46 +95,52 @@ window.BOOK_CONTENT["the-kid-i-want-to-kill"] = {
    "level": "B1 - Intermediate",
    "items": [
     [
+     "witness",
+     "n.",
+     "목격자",
+     "someone who sees an event happen"
+    ],
+    [
+     "guilty",
+     "adj.",
+     "유죄인",
+     "having done something against the law"
+    ],
+    [
+     "court",
+     "n.",
+     "법정",
+     "a place where a judge hears a case"
+    ],
+    [
+     "doubt",
+     "v.",
+     "의심하다",
+     "to feel unsure that something is true"
+    ],
+    [
      "arrest",
      "v.",
      "체포하다",
-     "to take someone away because they may have broken the law"
+     "to take someone away because of a possible crime"
     ],
     [
-     "gap",
+     "brick",
      "n.",
-     "빈 부분",
-     "a space where something is missing"
+     "벽돌",
+     "a hard block used to build walls"
     ],
     [
-     "responsible",
-     "adj.",
-     "책임이 있는",
-     "having caused something to happen"
-    ],
-    [
-     "case",
-     "n.",
-     "사건",
-     "a matter the police are looking into"
-    ],
-    [
-     "depend on",
-     "phr.",
-     "~에 따라 달라지다",
-     "to change according to something"
-    ],
-    [
-     "trust",
+     "pray",
      "v.",
-     "믿다",
-     "to believe that someone tells the truth"
+     "기도하다",
+     "to speak to God"
     ],
     [
-     "hardly",
-     "adv.",
-     "거의 ~않다",
-     "almost not at all"
+     "by accident",
+     "phr.",
+     "우연히, 실수로",
+     "without meaning to"
     ]
    ]
   },
@@ -121,34 +148,22 @@ window.BOOK_CONTENT["the-kid-i-want-to-kill"] = {
    "level": "A2 - Elementary",
    "items": [
     [
-     "certain",
+     "lawyer",
+     "n.",
+     "변호사",
+     "someone who helps people with the law"
+    ],
+    [
+     "serious",
      "adj.",
-     "확신하는",
-     "sure about something"
+     "심각한",
+     "important and worrying"
     ],
     [
-     "memory",
+     "friendship",
      "n.",
-     "기억",
-     "the ability to remember things"
-    ],
-    [
-     "interview",
-     "n.",
-     "인터뷰",
-     "a talk in which someone answers questions"
-    ],
-    [
-     "opinion",
-     "n.",
-     "의견",
-     "what someone thinks about something"
-    ],
-    [
-     "describe",
-     "v.",
-     "묘사하다",
-     "to say what someone or something is like"
+     "우정",
+     "the connection between friends"
     ]
    ]
   }

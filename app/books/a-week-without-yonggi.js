@@ -3,59 +3,59 @@ window.BOOK_CONTENT = window.BOOK_CONTENT || {};
 window.BOOK_CONTENT["a-week-without-yonggi"] = {
  "story": [
   {
-   "en": "Again and again, students make Park Yonggi run to the convenience store near school to buy bread for them. One day, a car hits him on his way back. For a week, Yonggi is in the hospital, and his seat in Class 2-4 is empty.",
-   "ko": "학생들은 툭하면 박용기에게 학교 근처 편의점으로 달려가 빵을 사 오라고 시킵니다. 어느 날 용기는 돌아오는 길에 차에 치입니다. 용기가 병원에 있는 일주일 동안 2학년 4반 용기의 자리는 비어 있습니다."
+   "en": "Students keep making Park Yonggi buy them bread. One day a car hits him on the way, and he has to stay in the hospital. His homeroom teacher tells Class 2-4, “Three students bullied Yonggi. You have a week to come and tell me the truth.” Everyone knows two of them, Heo Chiseung and Oh Jaeyeol. Who is the third?",
+   "ko": "몇몇 학생이 박용기에게 자꾸 빵을 사 오라고 시킵니다. 어느 날 용기는 빵 심부름을 하다가 차에 치여 병원에 입원합니다. 담임 선생님이 2학년 4반 아이들에게 말합니다. “세 명이 용기를 괴롭혔어. 일주일 안에 찾아와서 사실대로 말해 줘.” 그중 두 명이 허치승과 오재열이라는 건 모두가 압니다. 세 번째는 누구일까요?"
   },
   {
-   "en": "The next day, the homeroom teacher tells the class that three students bullied Yonggi. If all three come forward and tell the truth within a week, the teacher will keep the case out of the school violence committee. Everyone knows who two of them are. Who is the third?",
-   "ko": "사고 다음 날, 담임 선생님은 반 아이들에게 세 명이 용기를 괴롭혔다고 말합니다. 일주일 안에 세 명이 모두 나서서 사실대로 말하면 학교폭력위원회에 이 일을 넘기지 않겠다고 합니다. 그중 두 명이 누구인지는 다들 압니다. 세 번째는 누구일까요?"
+   "en": "Someone posts an answer on the school message board without saying who wrote it. The post points to Kim Jaebin, the class president. Yun Bomi is new to the class. She feels guilty because Yonggi called her twice just before the accident and she didn’t answer either call. Bomi joins Chiseung and Jaebin to look for the third student.",
+   "ko": "누군가 이름을 밝히지 않고 학교 게시판에 답을 올립니다. 그 글은 반장 김재빈을 세 번째 아이로 지목합니다. 윤보미는 이 반에 새로 온 아이입니다. 사고 직전 용기가 두 번이나 전화를 걸었는데 한 번도 받지 않은 일로 죄책감을 느낍니다. 보미는 치승, 재빈과 함께 세 번째 아이를 찾아 나섭니다."
   },
   {
-   "en": "Three classmates start asking questions, each for a different reason. Just before the accident, Yonggi called Yun Bomi twice. She feels bad because she didn’t answer either call. Heo Chiseung is one of the two students everyone knows about. He wants this to end quickly. Someone names Kim Jaebin, the class president, on the school message board. “I didn’t do anything,” he says.",
-   "ko": "같은 반 친구 세 명이 저마다 다른 이유로 여기저기 묻기 시작합니다. 사고 직전 용기는 윤보미에게 두 번 전화를 걸었습니다. 보미는 두 번 다 받지 않은 일이 마음에 걸립니다. 허치승은 모두가 아는 두 명 중 한 명입니다. 치승은 이 일이 빨리 끝나기를 바랍니다. 누군가 학교 게시판에 반장 김재빈의 이름을 올립니다. 재빈은 “난 아무 짓도 안 했어.”라고 말합니다."
+   "en": "They ask one classmate after another. One paid Yonggi to do homework. Another sent him rude messages. Someone else “borrowed” money from him and never paid it back. Others ate the bread, laughed or looked away. Nobody helped him. How can the three pick just one student? Too many classmates hurt Yonggi.",
+   "ko": "세 사람은 반 아이들에게 한 명씩 물어봅니다. 한 아이가 용기에게 돈을 주고 숙제를 시킨 일이 드러납니다. 용기에게 무례한 메시지를 보낸 아이도 있습니다. 용기에게 돈을 “빌리고” 갚지 않은 아이도 있습니다. 빵을 먹거나 웃거나 외면한 아이들도 있습니다. 용기를 도와준 사람은 아무도 없습니다. 세 사람이 어떻게 딱 한 명만 고를 수 있을까요? 용기에게 상처를 준 아이가 너무나 많습니다."
   },
   {
-   "en": "Little by little, the class hears about other cruel acts. One student paid Yonggi to do homework. Another sent him rude messages. Someone else “borrowed” money from him and never gave it back. In Korean, Yonggi’s name also means “courage.” Now everyone quietly wonders, “Could I be the third one?”",
-   "ko": "다른 아이들이 용기에게 한 모진 짓도 하나둘 드러납니다. 한 아이는 용기에게 돈을 주고 숙제를 맡겼습니다. 또 다른 아이는 무례한 메시지를 보냈습니다. 용기에게 돈을 ‘빌리고’ 갚지 않은 아이도 있습니다. 용기라는 이름에는 두려움을 이겨 내는 힘이라는 뜻도 있습니다. 이제 다들 마음속으로 조용히 묻습니다. “혹시 내가 세 번째일까?”"
+   "en": "On the last day, Chiseung, Jaeyeol and Jaebin go to the teachers’ room to say they’re sorry for what they did. The teacher made up the third student so everyone would ask, “Was it me?” In Korean, Yonggi also means “courage.” All week his seat has been empty, and the class has been without courage, too. Now they know that looking away can hurt someone.",
+   "ko": "마지막 날, 치승과 재열, 그리고 재빈은 교무실에 찾아가 자신들이 한 일을 사과합니다. 세 번째 아이는 선생님이 모두에게 “혹시 나였을까?” 하고 스스로 묻게 하려고 지어낸 인물입니다. 용기라는 이름에는 두려워도 나서는 힘이라는 뜻도 있습니다. 일주일 내내 용기의 자리가 비어 있고, 반 아이들에게는 그 용기도 없습니다. 이제 아이들은 외면하는 일도 누군가에게 상처를 줄 수 있음을 압니다."
   }
  ],
  "analysis": [
   {
    "label": "Topic (글감)",
-   "en": "The mystery of the third student in Class 2-4",
-   "ko": "2학년 4반의 세 번째 아이를 둘러싼 수수께끼"
+   "en": "An empty seat and a search in Class 2-4",
+   "ko": "2학년 4반의 빈자리와 세 번째 아이 찾기"
   },
   {
    "label": "Main Idea (요지)",
-   "en": "As three classmates try to find out who bullied Yonggi, others begin to question their own actions.",
-   "ko": "세 친구가 용기를 괴롭힌 아이를 찾는 사이 다른 아이들도 자신의 행동을 돌아봅니다."
+   "en": "As three students look for a classmate who bullied Yonggi, the class learns that even those who looked away hurt him.",
+   "ko": "세 학생이 용기를 괴롭힌 반 친구를 찾는 동안 반 아이들은 외면한 사람도 용기에게 상처를 주었다는 사실을 깨닫습니다."
   },
   {
    "label": "Theme (주제)",
-   "en": "When we look closely at how others hurt someone, we may see our own part in it.",
-   "ko": "남들이 누군가에게 준 상처를 들여다보면 자신도 상처를 주었다는 사실을 깨달을 수 있습니다."
+   "en": "People who see someone being bullied can add to the hurt by doing nothing.",
+   "ko": "괴롭힘을 보고도 가만히 있으면 피해를 입은 사람에게 더 큰 상처를 줄 수 있습니다."
   }
  ],
  "characters": [
   {
    "name": "Park Yonggi (박용기)",
-   "en": "A student whom others keep sending out for bread.",
-   "ko": "걸핏하면 빵 심부름을 떠맡는 학생입니다."
+   "en": "A boy whose classmates keep sending him to buy bread.",
+   "ko": "반 아이들의 빵 심부름을 거듭 떠맡는 소년입니다."
   },
   {
    "name": "Yun Bomi (윤보미)",
-   "en": "A girl who feels bad about two missed calls.",
-   "ko": "전화를 두 번 받지 않은 일이 마음에 걸리는 여학생입니다."
+   "en": "A new classmate who joins the search after missing Yonggi’s calls.",
+   "ko": "용기의 전화를 받지 못한 뒤 세 번째 아이를 찾는 일에 나서는 새 반 친구입니다."
   },
   {
    "name": "Heo Chiseung (허치승)",
-   "en": "One of the two students the class knows about.",
-   "ko": "반 아이들이 이미 아는 두 명 중 한 명입니다."
+   "en": "One of the boys who bullied Yonggi and later apologize.",
+   "ko": "용기를 괴롭히고 나중에 사과하는 학생 중 한 명입니다."
   },
   {
    "name": "Kim Jaebin (김재빈)",
-   "en": "The class president who says he did nothing.",
-   "ko": "아무 짓도 하지 않았다고 말하는 반장입니다."
+   "en": "The class president named in a post on the school message board.",
+   "ko": "학교 게시판 글에서 세 번째 아이로 지목된 반장입니다."
   }
  ],
  "vocab": [
@@ -66,25 +66,7 @@ window.BOOK_CONTENT["a-week-without-yonggi"] = {
      "bully",
      "v.",
      "괴롭히다",
-     "to keep hurting or frightening someone less powerful"
-    ],
-    [
-     "committee",
-     "n.",
-     "위원회",
-     "a group chosen to make decisions together"
-    ],
-    [
-     "come forward",
-     "v.",
-     "나서다",
-     "to offer to tell what you know"
-    ],
-    [
-     "violence",
-     "n.",
-     "폭력",
-     "the use of force to hurt someone"
+     "to keep hurting someone who finds it hard to fight back"
     ]
    ]
   },
@@ -92,28 +74,28 @@ window.BOOK_CONTENT["a-week-without-yonggi"] = {
    "level": "B1 - Intermediate",
    "items": [
     [
+     "made up",
+     "v.",
+     "지어냈다",
+     "invented something that was not true"
+    ],
+    [
      "courage",
      "n.",
      "용기",
-     "the strength to do something scary or hard"
+     "the strength to act even when you feel afraid"
     ],
     [
-     "cruel",
+     "guilty",
      "adj.",
-     "잔인한",
-     "causing pain to others on purpose"
-    ],
-    [
-     "case",
-     "n.",
-     "사건",
-     "a matter that needs to be looked into"
+     "죄책감을 느끼는",
+     "feeling bad about what you did or failed to do"
     ],
     [
      "truth",
      "n.",
      "진실",
-     "what really happened"
+     "the facts about what happened"
     ]
    ]
   },
@@ -124,19 +106,37 @@ window.BOOK_CONTENT["a-week-without-yonggi"] = {
      "rude",
      "adj.",
      "무례한",
-     "showing little respect for others"
+     "showing little care for other people’s feelings"
     ],
     [
      "borrow",
      "v.",
      "빌리다",
-     "to take something with a promise to return it"
+     "to take something you are expected to give back"
     ],
     [
      "accident",
      "n.",
      "사고",
-     "a sudden bad event that hurts someone"
+     "an unexpected event that causes harm"
+    ],
+    [
+     "post",
+     "n.",
+     "게시글",
+     "a piece of writing shared online"
+    ],
+    [
+     "message",
+     "n.",
+     "메시지",
+     "a short piece of news or information sent to someone"
+    ],
+    [
+     "classmate",
+     "n.",
+     "같은 반 친구",
+     "a person in your class at school"
     ],
     [
      "twice",

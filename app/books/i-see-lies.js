@@ -3,94 +3,89 @@ window.BOOK_CONTENT = window.BOOK_CONTENT || {};
 window.BOOK_CONTENT["i-see-lies"] = {
  "story": [
   {
-   "en": "For Hijiri, a lie is a beautiful thing to see. That is what makes it hurt so much. Hijiri is in his second year of high school, and he has a strange power. When someone he likes tells a lie, he can see it. He knows what lies look like from watching his family and a friend.",
-   "ko": "히지리의 눈에 거짓말은 아름답게 보입니다. 그래서 더 마음이 아픕니다. 고등학교 2학년인 히지리에게는 이상한 능력이 있습니다. 좋아하는 사람이 거짓말을 하면 그 거짓말이 눈에 보입니다. 히지리는 가족과 친구 한 명이 거짓말하는 모습을 보아서 거짓말이 어떻게 생겼는지 압니다."
+   "en": "Hijiri is in his second year of high school. He has a strange power. He can see a lie, but only when someone he likes tells it. Lies from his family and a friend hurt him so much that he decides, “I won’t like anyone anymore.” He eats alone. All he has is his old cat, Nya.",
+   "ko": "고등학교 2학년인 히지리에게는 신기한 능력이 있습니다. 거짓말이 눈에 보이는데, 좋아하는 사람이 하는 거짓말만 보입니다. 가족과 친구 한 명의 거짓말에 큰 상처를 받은 히지리는 이렇게 결심합니다. “이제 아무도 좋아하지 않을 거야.” 히지리는 혼자 밥을 먹습니다. 곁에는 나이 든 고양이 냐아뿐입니다."
   },
   {
-   "en": "“I won’t like anyone anymore,” he decides. That way, he won’t have to see any more lies. At school he eats alone. Between classes he is alone too. He spends every break that way. He never tells a lie himself. Only Nya, his old cat, is always close by.",
-   "ko": "“이제 아무도 좋아하지 않을 거야.” 히지리는 이렇게 결심합니다. 그러면 더는 거짓말을 보지 않아도 됩니다. 학교에서는 혼자 밥을 먹습니다. 수업과 수업 사이에도 혼자입니다. 쉬는 시간마다 그렇게 지냅니다. 히지리 자신은 결코 거짓말을 하지 않습니다. 늘 곁에 있는 건 나이 든 고양이 냐아뿐입니다."
+   "en": "Then he meets Haruka, a cheerful, honest girl who loves cats. One day he sees her climb down to a river. He follows her and helps her. As they talk about cats, Hijiri slowly opens his heart to her. With Haruka, his gray days fill with color.",
+   "ko": "그러다 히지리는 고양이를 좋아하는 밝고 솔직한 소녀 하루카를 만납니다. 어느 날 히지리는 하루카가 강가로 내려가는 모습을 봅니다. 히지리는 하루카를 따라 내려가 도와줍니다. 둘이 고양이 이야기를 나누면서 히지리는 하루카에게 조금씩 마음을 엽니다. 하루카와 함께하면 히지리의 잿빛 하루하루에 색이 입혀집니다."
   },
   {
-   "en": "Then Hijiri gets to know Haruka, a girl in his class. She is cheerful and gets along with everyone. She loves cats, so she often comes to the little shop where Nya spends time. Haruka seems so open and honest. Little by little, Hijiri starts to like her after all.",
-   "ko": "그러다 히지리는 같은 반 여자아이 하루카와 가까워집니다. 하루카는 밝고 누구와도 잘 지냅니다. 고양이를 좋아해서 냐아가 지내는 작은 가게에도 자주 찾아옵니다. 하루카는 무척 솔직하고 정직해 보입니다. 결국 히지리는 조금씩 하루카를 좋아하게 됩니다."
+   "en": "Then Haruka misses school for days. When they meet again, she smiles. “I’ll stay by your side forever,” she says. He has never seen such a bright lie! Seeing it also tells Hijiri that he likes her. Later he learns the truth. Haruka is seriously ill, and she may not be able to keep her promise. Hijiri is dear to her, so she wants to save him from pain. For the first time, he sees how a lie can protect someone.",
+   "ko": "그러다 하루카가 여러 날 학교에 나오지 않습니다. 다시 만난 날, 하루카는 웃으며 말합니다. “영원히 네 곁에 있을게.” 히지리는 이렇게 밝게 빛나는 거짓말을 본 적이 없습니다! 거짓말이 보인다는 건 히지리가 하루카를 좋아한다는 뜻이기도 합니다. 나중에 히지리는 진실을 알게 됩니다. 하루카는 병이 깊어서 그 약속을 지키지 못할지도 모릅니다. 히지리가 소중하기에 하루카는 그가 마음 아파하지 않기를 바랍니다. 히지리는 거짓말로도 누군가를 지킬 수 있다는 걸 처음으로 깨닫습니다."
   },
   {
-   "en": "Hijiri knows what it means to like Haruka. If she ever tells a lie, he will see it. And one day he does see a lie of hers. Haruka tells it for the sake of someone she loves. Is every lie wrong? Why do people lie to the very people they love?",
-   "ko": "히지리는 하루카를 좋아한다는 게 무엇을 뜻하는지 압니다. 이제 하루카가 거짓말을 하면 히지리의 눈에 보일 겁니다. 그러던 어느 날 정말로 하루카의 거짓말이 보입니다. 하루카가 사랑하는 누군가를 위해 하는 거짓말입니다. 거짓말을 하는 건 언제나 잘못일까요? 사람들은 왜 하필 사랑하는 사람에게 거짓말을 할까요?"
+   "en": "What happens to Haruka? The book leaves that to the reader. Nya is still with Hijiri. He can still see lies, but he no longer runs away from people. Haruka has shown him how to be close to others. Someone is waiting for him. He will see lies again, but he leaves the house to meet that person anyway.",
+   "ko": "하루카는 끝내 어떻게 될까요? 책은 그 답을 독자에게 맡깁니다. 냐아는 여전히 히지리 곁에 있습니다. 히지리에게는 아직도 거짓말이 보이지만, 더는 사람들을 피하지 않습니다. 하루카 덕분에 다른 사람들과 가까워지는 법을 배웠기 때문입니다. 누군가가 히지리를 기다리고 있습니다. 앞으로도 거짓말이 보일 거라는 걸 알면서도 히지리는 그 사람을 만나러 집을 나섭니다."
   }
  ],
  "analysis": [
   {
    "label": "Topic (글감)",
-   "en": "A boy who can see lies",
-   "ko": "거짓말이 보이는 소년"
+   "en": "Hijiri’s power to see lies",
+   "ko": "거짓말을 볼 수 있는 히지리의 능력"
   },
   {
    "label": "Main Idea (요지)",
-   "en": "Hijiri tries to avoid seeing lies by staying alone, but he grows fond of Haruka and sees her lie for someone she loves.",
-   "ko": "히지리는 거짓말을 보지 않으려고 혼자 지내지만 하루카를 좋아하게 되고 하루카가 소중한 사람을 위해 하는 거짓말을 봅니다."
+   "en": "After learning why Haruka lies, Hijiri goes out to meet someone even though he can still see lies.",
+   "ko": "하루카가 거짓말한 이유를 알게 된 히지리는 여전히 거짓말이 보이는데도 누군가를 만나러 나섭니다."
   },
   {
    "label": "Theme (주제)",
-   "en": "To understand a lie, we may need to ask why someone tells it.",
-   "ko": "거짓말을 이해하려면 그 사람이 왜 거짓말을 하는지 물어볼 필요가 있습니다."
+   "en": "Understanding why someone lies can help us open our hearts to others again.",
+   "ko": "누군가 거짓말을 한 이유를 이해하면 다른 사람들에게 다시 마음을 열 수 있습니다."
   }
  ],
  "characters": [
   {
    "name": "Hijiri (히지리)",
-   "en": "A boy who sees the lies of people he likes.",
-   "ko": "좋아하는 사람의 거짓말이 보이는 소년입니다."
-  },
-  {
-   "name": "Nya (냐아)",
-   "en": "Hijiri’s old cat who stays close to him.",
-   "ko": "히지리 곁을 지키는 나이 든 고양이입니다."
+   "en": "A high school student who learns to let people into his life again.",
+   "ko": "다시 사람들에게 마음을 여는 법을 배우는 고등학생입니다."
   },
   {
    "name": "Haruka (하루카)",
-   "en": "A cheerful classmate who loves cats.",
-   "ko": "고양이를 좋아하는 밝은 같은 반 친구입니다."
+   "en": "A girl who loves cats and wants to protect Hijiri from pain.",
+   "ko": "고양이를 좋아하고 히지리가 상처받지 않기를 바라는 소녀입니다."
+  },
+  {
+   "name": "Nya (냐아)",
+   "en": "The old cat still with Hijiri at the end.",
+   "ko": "마지막까지 히지리 곁에 있는 나이 든 고양이입니다."
   }
  ],
  "vocab": [
   {
-   "level": "B2 - Upper Intermediate",
-   "items": [
-    [
-     "for the sake of",
-     "phr.",
-     "~을 위해",
-     "in order to help someone"
-    ]
-   ]
-  },
-  {
    "level": "B1 - Intermediate",
    "items": [
     [
-     "get along with",
-     "phr.",
-     "~와 잘 지내다",
-     "to be friendly with someone"
+     "dear",
+     "adj.",
+     "소중한",
+     "loved very much"
     ],
     [
      "cheerful",
      "adj.",
-     "밝고 명랑한",
-     "happy and positive"
+     "명랑한",
+     "happy and full of life"
     ],
     [
      "honest",
      "adj.",
-     "정직한",
-     "telling the truth"
+     "솔직한",
+     "usually saying what is true"
     ],
     [
-     "open",
-     "adj.",
-     "솔직한",
-     "willing to share thoughts and feelings"
+     "protect",
+     "v.",
+     "지키다",
+     "to keep someone safe from harm"
+    ],
+    [
+     "seriously",
+     "adv.",
+     "심하게",
+     "to a dangerous degree"
     ]
    ]
   },
@@ -98,51 +93,46 @@ window.BOOK_CONTENT["i-see-lies"] = {
    "level": "A2 - Elementary",
    "items": [
     [
+     "promise",
+     "n.",
+     "약속",
+     "words saying that you will surely do something"
+    ],
+    [
+     "pain",
+     "n.",
+     "마음의 아픔",
+     "a strong feeling of sadness"
+    ],
+    [
      "power",
      "n.",
      "능력",
-     "an ability to do something special"
+     "the ability to do something special"
     ],
     [
      "lie",
      "n.",
      "거짓말",
-     "something you say that you know is untrue"
+     "something you say that you know is false"
     ],
     [
-     "strange",
-     "adj.",
-     "이상한",
-     "different from what is usual"
-    ],
-    [
-     "break",
-     "n.",
-     "쉬는 시간",
-     "a short rest between lessons"
-    ],
-    [
-     "decide",
+     "hurt",
      "v.",
-     "결심하다",
-     "to choose what to do"
+     "마음을 아프게 하다",
+     "to make someone feel sad or upset"
+    ],
+    [
+     "follow",
+     "v.",
+     "따라가다",
+     "to go after someone"
     ],
     [
      "alone",
      "adv.",
      "혼자서",
-     "without anyone else"
-    ]
-   ]
-  },
-  {
-   "level": "A1 - Beginner",
-   "items": [
-    [
-     "beautiful",
-     "adj.",
-     "아름다운",
-     "very nice to look at"
+     "with no one else there"
     ]
    ]
   }

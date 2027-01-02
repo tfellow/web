@@ -11708,7 +11708,7 @@ window.BOOKS = [
   "color": "#465982",
   "cefr": "A2",
   "lexile": "약 610L",
-  "words": 218,
+  "words": 221,
   "places": [
    "South Korea"
   ]
@@ -11724,7 +11724,7 @@ window.BOOKS = [
   "color": "#395673",
   "cefr": "A2",
   "lexile": "약 610L",
-  "words": 207,
+  "words": 236,
   "places": [
    "South Korea"
   ]
@@ -11740,7 +11740,7 @@ window.BOOKS = [
   "color": "#87482E",
   "cefr": "A2",
   "lexile": "약 600L",
-  "words": 229,
+  "words": 235,
   "places": [
    "South Korea"
   ]
@@ -11756,7 +11756,7 @@ window.BOOKS = [
   "color": "#805044",
   "cefr": "A2",
   "lexile": "약 610L",
-  "words": 212,
+  "words": 230,
   "places": [
    "South Korea"
   ]
@@ -11772,7 +11772,7 @@ window.BOOKS = [
   "color": "#42665D",
   "cefr": "A2",
   "lexile": "약 590L",
-  "words": 223,
+  "words": 233,
   "places": [
    "South Korea"
   ]
@@ -11788,7 +11788,7 @@ window.BOOKS = [
   "color": "#386560",
   "cefr": "A2",
   "lexile": "약 600L",
-  "words": 206,
+  "words": 222,
   "places": [
    "South Korea"
   ]
@@ -11804,7 +11804,7 @@ window.BOOKS = [
   "color": "#346361",
   "cefr": "A2",
   "lexile": "약 600L",
-  "words": 208,
+  "words": 244,
   "places": [
    "Japan"
   ]
@@ -11820,7 +11820,7 @@ window.BOOKS = [
   "color": "#525888",
   "cefr": "A2",
   "lexile": "약 600L",
-  "words": 220,
+  "words": 230,
   "places": [
    "South Korea"
   ]
@@ -11852,7 +11852,7 @@ window.BOOKS = [
   "color": "#525584",
   "cefr": "A2",
   "lexile": "약 590L",
-  "words": 211,
+  "words": 240,
   "places": [
    "South Korea"
   ]
@@ -11868,7 +11868,7 @@ window.BOOKS = [
   "color": "#376555",
   "cefr": "A2",
   "lexile": "약 610L",
-  "words": 219,
+  "words": 238,
   "places": [
    "South Korea"
   ]
@@ -11884,7 +11884,7 @@ window.BOOKS = [
   "color": "#304868",
   "cefr": "A2",
   "lexile": "약 580L",
-  "words": 208,
+  "words": 235,
   "places": [
    "South Korea"
   ]
@@ -11900,7 +11900,7 @@ window.BOOKS = [
   "color": "#514779",
   "cefr": "A2",
   "lexile": "약 590L",
-  "words": 210,
+  "words": 221,
   "places": [
    "South Korea"
   ]
@@ -11916,7 +11916,7 @@ window.BOOKS = [
   "color": "#89502E",
   "cefr": "A2",
   "lexile": "약 610L",
-  "words": 210,
+  "words": 230,
   "places": [
    "South Korea"
   ]
@@ -11932,7 +11932,7 @@ window.BOOKS = [
   "color": "#406581",
   "cefr": "A2",
   "lexile": "약 600L",
-  "words": 216,
+  "words": 237,
   "places": [
    "South Korea"
   ]
@@ -11948,7 +11948,7 @@ window.BOOKS = [
   "color": "#72516A",
   "cefr": "A2",
   "lexile": "약 590L",
-  "words": 207,
+  "words": 237,
   "places": [
    "South Korea"
   ]
@@ -11964,7 +11964,7 @@ window.BOOKS = [
   "color": "#365979",
   "cefr": "A2",
   "lexile": "약 580L",
-  "words": 213,
+  "words": 237,
   "places": [
    "South Korea"
   ]
@@ -11980,7 +11980,7 @@ window.BOOKS = [
   "color": "#804F42",
   "cefr": "A2",
   "lexile": "약 600L",
-  "words": 227,
+  "words": 245,
   "places": [
    "Japan"
   ]
@@ -11996,7 +11996,7 @@ window.BOOKS = [
   "color": "#326763",
   "cefr": "A2",
   "lexile": "약 590L",
-  "words": 214,
+  "words": 227,
   "places": [
    "South Korea"
   ]
@@ -12012,7 +12012,7 @@ window.BOOKS = [
   "color": "#804937",
   "cefr": "A2",
   "lexile": "약 600L",
-  "words": 209,
+  "words": 224,
   "places": [
    "South Korea"
   ]
@@ -12028,7 +12028,7 @@ window.BOOKS = [
   "color": "#765342",
   "cefr": "A2",
   "lexile": "약 600L",
-  "words": 207,
+  "words": 231,
   "places": [
    "South Korea"
   ]
@@ -12044,7 +12044,7 @@ window.BOOKS = [
   "color": "#575284",
   "cefr": "A2",
   "lexile": "약 610L",
-  "words": 214,
+  "words": 234,
   "places": [
    "Japan"
   ]
@@ -12060,7 +12060,7 @@ window.BOOKS = [
   "color": "#805047",
   "cefr": "A2",
   "lexile": "약 610L",
-  "words": 217,
+  "words": 239,
   "places": [
    "South Korea"
   ]
@@ -12076,7 +12076,7 @@ window.BOOKS = [
   "color": "#446653",
   "cefr": "A2",
   "lexile": "약 590L",
-  "words": 213,
+  "words": 225,
   "places": [
    "South Korea"
   ]
@@ -12092,7 +12092,7 @@ window.BOOKS = [
   "color": "#386176",
   "cefr": "B1",
   "lexile": "약 820L",
-  "words": 258,
+  "words": 272,
   "places": [
    "South Korea"
   ]
@@ -12108,7 +12108,7 @@ window.BOOKS = [
   "color": "#465575",
   "cefr": "B1",
   "lexile": "약 830L",
-  "words": 255,
+  "words": 263,
   "places": [
    "South Korea"
   ]
@@ -12124,7 +12124,7 @@ window.BOOKS = [
   "color": "#286568",
   "cefr": "B1",
   "lexile": "약 840L",
-  "words": 262,
+  "words": 289,
   "places": [
    "South Korea",
    "United States"
@@ -12141,7 +12141,7 @@ window.BOOKS = [
   "color": "#454575",
   "cefr": "B1",
   "lexile": "약 840L",
-  "words": 260,
+  "words": 297,
   "places": [
    "Japan"
   ]

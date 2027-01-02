@@ -3,68 +3,57 @@ window.BOOK_CONTENT = window.BOOK_CONTENT || {};
 window.BOOK_CONTENT["sunrye-house"] = {
  "story": [
   {
-   "en": "Surim is sixteen, and she knows how to take care of herself. When she was little, her mother was ill. So Surim grew up with her grandfather in a small apartment building called Sunrye House. Her grandfather is no longer alive, but the woman he loved is Surim’s best friend!",
-   "ko": "수림은 열여섯 살인데 자기 앞가림을 참 잘합니다. 수림이 어릴 때 엄마가 아파서 수림은 순례 주택이라는 작은 공동 주택에서 할아버지와 함께 자랐습니다. 할아버지는 이제 세상을 떠나고 안 계시지만 할아버지가 사랑하던 분이 바로 수림의 단짝입니다!"
+   "en": "Sixteen-year-old Surim grew up with her grandfather in a small apartment building called Sunrye House. The owner, Kim Sunrye, was Grandfather’s girlfriend. Now she’s Surim’s best friend! She’s seventy-five. She earned her money by working hard at a public bath, scrubbing people’s backs.",
+   "ko": "열여섯 살 수림은 순례 주택이라는 작은 공동 주택에서 할아버지와 함께 자란 아이입니다. 건물 주인 김순례 씨는 할아버지의 여자 친구였던 분입니다. 지금은 수림의 단짝입니다! 일흔다섯 살인 순례 씨는 목욕탕에서 열심히 손님들의 등을 밀어 돈을 번 분입니다."
   },
   {
-   "en": "Her name is Kim Sunrye. She is seventy-five and owns the building. She earned her money by working hard at a public bath. Her job there was to scrub people’s backs. She wants to be like a pilgrim, thankful as she travels around this planet. She worries about rubbish that never rots. She and Surim talk about everything.",
-   "ko": "그분의 이름은 김순례입니다. 일흔다섯 살인 김순례 씨는 순례 주택의 주인입니다. 목욕탕에서 열심히 일해 돈을 번 분입니다. 그 일은 손님들의 등을 밀어 주는 것입니다. 김순례 씨는 이 별을 여행하는 순례자처럼 감사하는 마음으로 살고 싶어 합니다. 썩지 않는 쓰레기가 걱정입니다. 김순례 씨와 수림은 무슨 이야기든 나눕니다."
+   "en": "Surim’s parents and her older sister Mirim live in a fine new apartment. They look down on places like Sunrye House. Yet they always need help from others. Then Grandfather dies, the money is gone, and they have to move into Sunrye House. They can’t do a thing alone! Ms. Sunrye wants to teach them to take care of themselves. To her, a real adult tries to do that.",
+   "ko": "수림의 부모님과 언니 미림은 근사한 새 아파트에 삽니다. 순례 주택 같은 곳은 얕잡아 봅니다. 그러면서 늘 남의 도움을 받아 삽니다. 그러다 할아버지가 돌아가시고 돈도 다 떨어져 순례 주택으로 이사해야 합니다. 식구들은 혼자서 할 줄 아는 게 하나도 없습니다! 순례 씨는 이들에게 자기 앞가림을 하는 법을 가르쳐 주고 싶습니다. 순례 씨가 생각하는 진짜 어른은 그렇게 해 보려고 애쓰는 사람입니다."
   },
   {
-   "en": "Surim’s parents and older sister live in a fine new apartment. They look down on places like Sunrye House. They are proud people, yet they have always needed help from others. Then they lose all their money. Guess where they have to live now! They have nowhere else to go, so they must move into Sunrye House.",
-   "ko": "수림의 부모님과 언니는 근사한 새 아파트에 삽니다. 순례 주택 같은 곳은 얕잡아 봅니다. 콧대는 높지만 늘 남의 도움을 받아 살아온 식구들입니다. 그러던 어느 날 가진 돈을 몽땅 잃습니다. 이제 어디서 살아야 할까요? 달리 갈 곳이 없어 순례 주택으로 이사해야 합니다."
+   "en": "Suddenly both parents work hard. Mother rolls kimbap in a small restaurant, and Father does heavy work. Their secret hope is that Ms. Sunrye loves Surim enough to give her the building someday. Then they hear her plan. She’ll give everything to Doctors Without Borders, a group of doctors who help sick people around the world. Their dream bursts like a bubble!",
+   "ko": "갑자기 부모님이 두 분 다 열심히 일합니다. 엄마는 작은 식당에서 김밥을 말고 아빠는 힘쓰는 일을 합니다. 두 사람에게는 남몰래 품은 기대가 있습니다. 순례 씨가 수림을 워낙 좋아하니 언젠가 건물을 수림에게 주리라는 기대입니다. 그러다 순례 씨의 계획을 듣습니다. 전 세계 아픈 사람들을 돕는 의사들의 단체인 국경없는의사회에 전 재산을 줄 생각입니다. 두 사람의 꿈이 비눗방울처럼 터집니다."
   },
   {
-   "en": "How much can Surim’s sister do in the kitchen? Well, she can pour hot water over cup noodles. And that is about it! Ms. Sunrye has a plan. “I’ll teach them to take care of themselves.” To her, being an adult means trying to do things for yourself. Can Surim’s family finally grow up?",
-   "ko": "수림의 언니가 부엌에서 할 줄 아는 일은 얼마나 될까요? 일단 컵라면에 뜨거운 물을 부을 줄 압니다. 그런데 그게 거의 다입니다! 김순례 씨에게는 계획이 있습니다. “자기 앞가림은 스스로 하도록 내가 가르쳐야지.” 김순례 씨가 생각하는 어른은 제 힘으로 살아 보려고 애쓰는 사람입니다. 수림의 식구들도 드디어 철이 들 수 있을까요?"
+   "en": "The family is far from perfect. One day, for the first time in seventeen years, Mother shouts at Father. “Pick up your socks or I’ll stop washing them!” Father gets angry. Mirim complains she can’t study. The noise goes on. Surim nearly cries with joy. Her parents always used to blame others. Now they’re talking honestly to each other. They’re starting to grow up!",
+   "ko": "식구들은 여전히 완벽과는 거리가 멉니다. 어느 날 엄마가 십칠 년 만에 처음으로 아빠에게 소리를 지릅니다. “양말은 당신이 주워! 안 그러면 이제 안 빨아 줄 거야!” 아빠는 화를 내고 미림은 공부를 못 하겠다고 투덜거립니다. 시끌시끌한 소리가 이어집니다. 수림은 기뻐서 눈물이 날 지경입니다. 늘 남 탓만 하던 부모님이 이제 서로에게 솔직하게 속마음을 털어놓습니다. 드디어 철이 들기 시작합니다!"
   }
  ],
  "analysis": [
   {
    "label": "Topic (글감)",
-   "en": "A family’s move to Sunrye House",
-   "ko": "순례 주택으로 이사하는 가족"
+   "en": "Growing up at Sunrye House",
+   "ko": "순례 주택에서 철들기"
   },
   {
    "label": "Main Idea (요지)",
-   "en": "When Surim’s family loses its money and must move into Sunrye House, Ms. Sunrye plans to teach them to live without so much help.",
-   "ko": "돈을 잃은 수림의 가족이 순례 주택으로 이사하게 되자 김순례 씨는 식구들에게 자기 앞가림을 하는 법을 가르치려 합니다."
+   "en": "Surim’s parents lose their dream of getting the building, but a noisy fight about socks shows Surim that they are beginning to change.",
+   "ko": "건물을 물려받으려던 부모님의 꿈은 깨지지만 수림은 시끄러운 양말 다툼에서 부모님이 변하기 시작한 모습을 봅니다."
   },
   {
    "label": "Theme (주제)",
-   "en": "Growing up has more to do with taking care of yourself than with your age.",
-   "ko": "어른이 되는 데는 나이보다 스스로 생활을 꾸려 가려는 마음이 더 중요합니다."
+   "en": "Growing up can begin with telling someone honestly what you need from them.",
+   "ko": "상대에게 바라는 것을 솔직하게 말하는 일에서 성장이 시작될 수 있습니다."
   }
  ],
  "characters": [
   {
    "name": "Surim (수림)",
-   "en": "A sixteen-year-old who is good at everyday tasks.",
-   "ko": "일상생활에 필요한 일을 척척 해내는 열여섯 살 소녀입니다."
+   "en": "A girl who hears good news in a noisy family fight.",
+   "ko": "시끄러운 가족 다툼 속에서 반가운 변화를 느끼는 소녀입니다."
   },
   {
-   "name": "Kim Sunrye (김순례 씨)",
-   "en": "The owner of Sunrye House and Surim’s closest friend.",
-   "ko": "순례 주택의 주인이자 수림의 단짝입니다."
+   "name": "Kim Sunrye (순례 씨)",
+   "en": "Surim’s best friend who wants the family to need less help.",
+   "ko": "수림의 식구들이 남의 도움을 덜 받고 살기를 바라는 수림의 단짝입니다."
   },
   {
-   "name": "Surim’s sister (수림의 언니)",
-   "en": "Surim’s older sister who can do very little in the kitchen.",
-   "ko": "부엌에서 할 줄 아는 일이 거의 없는 수림의 언니입니다."
+   "name": "Mirim (미림)",
+   "en": "Surim’s older sister who finds it hard to study in the noise.",
+   "ko": "시끄러워서 공부를 못 하겠다는 수림의 언니입니다."
   }
  ],
  "vocab": [
-  {
-   "level": "C1 - Advanced",
-   "items": [
-    [
-     "pilgrim",
-     "n.",
-     "순례자",
-     "someone who travels to a place for religious reasons"
-    ]
-   ]
-  },
   {
    "level": "B2 - Upper Intermediate",
    "items": [
@@ -72,19 +61,13 @@ window.BOOK_CONTENT["sunrye-house"] = {
      "scrub",
      "v.",
      "문질러 씻다",
-     "to rub hard to make something clean"
-    ],
-    [
-     "rot",
-     "v.",
-     "썩다",
-     "to break down naturally over time"
+     "to rub something hard to clean it"
     ],
     [
      "look down on",
      "phr.",
      "얕잡아 보다",
-     "to think someone or something is below you"
+     "to think something is not good enough for you"
     ]
    ]
   },
@@ -92,16 +75,22 @@ window.BOOK_CONTENT["sunrye-house"] = {
    "level": "B1 - Intermediate",
    "items": [
     [
-     "thankful",
-     "adj.",
-     "감사하는",
-     "feeling happy about what you have"
+     "blame",
+     "v.",
+     "탓하다",
+     "to say someone caused a problem"
     ],
     [
-     "pour",
-     "v.",
-     "붓다",
-     "to make liquid flow out of a container"
+     "honestly",
+     "adv.",
+     "솔직하게",
+     "without hiding what you really think"
+    ],
+    [
+     "joy",
+     "n.",
+     "기쁨",
+     "a feeling of great happiness"
     ]
    ]
   },
@@ -109,40 +98,46 @@ window.BOOK_CONTENT["sunrye-house"] = {
    "level": "A2 - Elementary",
    "items": [
     [
-     "planet",
-     "n.",
-     "행성, 별",
-     "a world like Earth that moves around a star"
-    ],
-    [
-     "rubbish",
-     "n.",
-     "쓰레기",
-     "things people throw away"
+     "complain",
+     "v.",
+     "불평하다",
+     "to say that something bothers you"
     ],
     [
      "earn",
      "v.",
      "벌다",
-     "to get money for work"
+     "to get money for doing work"
     ],
     [
-     "proud",
+     "public",
      "adj.",
-     "콧대가 높은",
-     "thinking too highly of yourself"
+     "공중의",
+     "open for everyone to use"
     ],
     [
-     "own",
-     "v.",
-     "소유하다",
-     "to have something that belongs to you"
+     "adult",
+     "n.",
+     "어른",
+     "a fully grown person"
     ],
     [
-     "take care of",
+     "pick up",
      "phr.",
-     "돌보다",
-     "to do what someone needs to live well"
+     "줍다",
+     "to lift something from the floor"
+    ],
+    [
+     "owner",
+     "n.",
+     "주인",
+     "a person something belongs to"
+    ],
+    [
+     "perfect",
+     "adj.",
+     "완벽한",
+     "having nothing wrong"
     ]
    ]
   }

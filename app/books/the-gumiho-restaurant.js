@@ -3,59 +3,59 @@ window.BOOK_CONTENT = window.BOOK_CONTENT || {};
 window.BOOK_CONTENT["the-gumiho-restaurant"] = {
  "story": [
   {
-   "en": "Doyeong, a teenage boy, and a man who was a hotel chef have just died. Before they cross the river of forgetting, they meet a fox named Seoho. Seoho offers them a deal that will let them return to the world of the living. “Give me one sip of your blood while it’s still warm. You can go back for forty-nine days.”",
-   "ko": "십 대 소년 도영과 호텔 요리사였던 남자가 막 세상을 떠납니다. 두 사람은 망각의 강을 건너기 전에 서호라는 여우를 만납니다. 서호가 살아 있는 사람들의 세상으로 돌아갈 수 있는 거래를 제안합니다. “아직 따뜻할 때 너희 피를 한 모금만 줘. 그러면 마흔아홉 날 동안 세상에 돌아갈 수 있어.”"
+   "en": "Fifteen-year-old Doyeong and a hotel chef die in accidents. For a sip of their warm blood, a fox named Seoho lets them return for forty-nine days. They have new faces and can’t leave the house, so they open the Gumiho Restaurant there. The chef would do anything to find a woman. He cooks a special dish to bring her in.",
+   "ko": "열다섯 살 도영과 호텔 요리사가 사고로 세상을 떠납니다. 서호라는 여우가 두 사람의 따뜻한 피를 한 모금 받는 대가로 49일 동안 세상에 돌아오게 해 줍니다. 두 사람은 얼굴이 달라진 데다 집 밖으로 나갈 수 없어 그 집에 구미호 식당을 엽니다. 요리사는 무슨 수를 써서라도 한 여자를 찾고 싶습니다. 그 여자가 찾아오도록 특별한 요리를 만듭니다."
   },
   {
-   "en": "The chef must find someone. He is ready to pay any price to go back. Doyeong does not care much either way. His grandmother and his older brother were always rough with him. Who will miss him? He thinks nobody will.",
-   "ko": "요리사에게는 꼭 찾아야 할 사람이 있습니다. 돌아갈 수만 있다면 어떤 대가라도 치를 생각입니다. 도영은 돌아가도 그만, 안 돌아가도 그만입니다. 할머니와 형은 늘 도영을 거칠게 대했습니다. 누가 도영을 그리워할까요? 도영은 아무도 그리워하지 않을 거라고 생각합니다."
+   "en": "Doyeong hardly cares about coming back. He thinks his grandmother and older brother never loved him. Then his brother Dosu starts working there without knowing who Doyeong is. Doyeong’s friend Suchan comes in too. Doyeong died on Suchan’s scooter. Surely Suchan is angry about it! But the scooter means nothing to Suchan. He just misses his friend.",
+   "ko": "도영은 세상에 돌아오는 일에 별 관심이 없습니다. 할머니와 형이 자신을 사랑한 적이 없다고 생각합니다. 그런데 형 도수가 도영을 알아보지 못한 채 식당에서 일하기 시작합니다. 도영의 친구 수찬도 찾아옵니다. 도영은 수찬의 스쿠터를 타다가 세상을 떠났습니다. 도영은 수찬이 스쿠터 때문에 틀림없이 화가 났을 거라고 생각합니다. 하지만 수찬에게 스쿠터는 아무래도 상관없습니다. 그저 친구가 그립습니다."
   },
   {
-   "en": "The two return to the world with different faces. Nobody knows who they are. There is one rule. They cannot leave the house where they live. So they open a small restaurant right there and call it the Gumiho Restaurant. The chef cooks a special dish. He hopes the person he wants to find will come in for a meal.",
-   "ko": "두 사람은 다른 얼굴로 세상에 돌아옵니다. 아무도 두 사람을 알아보지 못합니다. 지켜야 할 규칙이 하나 있습니다. 자신들이 사는 집 밖으로 나갈 수 없습니다. 그래서 바로 그 집에 작은 식당을 열고 구미호 식당이라는 이름을 붙입니다. 요리사는 특별한 음식을 만듭니다. 자신이 찾는 사람이 식사를 하러 오기를 바랍니다."
+   "en": "Doyeong learns that his grandmother fell down and called his name when she heard he was dead. Even rough Dosu is hiding deep sadness. They loved him all along! The chef sees his past more clearly too. He called it love, but the woman was afraid of him. He followed her everywhere and wouldn’t let her go. He even died while following her.",
+   "ko": "도영은 할머니가 자신의 죽음을 전해 듣고 쓰러져 자기 이름을 불렀다는 사실을 알게 됩니다. 거친 형 도수도 깊은 슬픔을 숨기고 있습니다. 두 사람은 줄곧 도영을 사랑해 왔습니다. 요리사도 지난날을 더 분명하게 돌아봅니다. 요리사는 사랑이라고 했지만 여자는 그를 무서워했습니다. 요리사는 어디든 여자를 따라다니며 놓아주지 않았습니다. 세상을 떠난 순간에도 여자를 뒤따르고 있었습니다."
   },
   {
-   "en": "Then, by chance, Doyeong’s own brother starts working at the restaurant. Doyeong also meets his friend Suchan. With a different face, Doyeong now sees things he never noticed when he was alive. The days pass so quickly. What will Doyeong understand before his forty-nine days are up?",
-   "ko": "그러던 중 우연히 도영의 친형이 식당에서 일하기 시작합니다. 도영은 친구 수찬도 만납니다. 다른 얼굴을 한 도영의 눈에 살아 있을 때는 미처 알아차리지 못한 것들이 보입니다. 하루하루가 참 빨리 지나갑니다. 마흔아홉 날이 다 가기 전에 도영은 무엇을 깨달을까요?"
+   "en": "Now the chef understands that this wasn’t love. He’s sorry and lets her go. Doyeong lets go of his anger. As the forty-nine days end, both leave this world quietly with lighter hearts. Doyeong knows what he’d like to tell the living. “Tell people you love them while you can.”",
+   "ko": "이제 요리사는 그게 사랑이 아니었음을 깨닫습니다. 미안한 마음으로 여자를 놓아줍니다. 도영도 화를 내려놓습니다. 49일이 지나자 두 사람은 한결 가벼운 마음으로 조용히 이 세상을 떠납니다. 도영은 살아 있는 사람들에게 어떤 말을 해 주고 싶은지 압니다. “사랑하는 사람에게 말할 수 있을 때 사랑한다고 말해 줘.”"
   }
  ],
  "analysis": [
   {
    "label": "Topic (글감)",
-   "en": "A boy’s forty-nine days back in the world",
-   "ko": "세상에 돌아온 소년의 마흔아홉 날"
+   "en": "A restaurant and a brief return to life",
+   "ko": "세상에 돌아온 두 사람과 식당"
   },
   {
    "label": "Main Idea (요지)",
-   "en": "Doyeong opens a restaurant with a chef and sees his brother and his friend again while wearing a new face.",
-   "ko": "다른 얼굴로 돌아온 도영은 요리사와 식당을 열고 형과 친구를 다시 만납니다."
+   "en": "During their short return, Doyeong discovers his family’s love and the chef lets a woman go, so both leave in peace.",
+   "ko": "잠시 세상에 돌아온 도영은 가족의 사랑을 깨닫고 요리사는 집착하던 여자를 놓아주면서 두 사람 모두 평온하게 떠납니다."
   },
   {
    "label": "Theme (주제)",
-   "en": "Seeing familiar people in a new situation can help us notice things we missed.",
-   "ko": "익숙한 사람들을 새로운 상황에서 만나면 전에 놓쳤던 것들을 알아차릴 수 있습니다."
+   "en": "Love can be hard to see, and calling something love does not make it so.",
+   "ko": "사랑은 눈에 잘 띄지 않을 때도 있고, 사랑이라고 부른다고 해서 다 사랑인 것도 아닙니다."
   }
  ],
  "characters": [
   {
    "name": "Doyeong (도영)",
-   "en": "A teenage boy who thinks nobody will miss him.",
-   "ko": "아무도 자신을 그리워하지 않을 거라고 생각하는 소년입니다."
+   "en": "A boy who discovers how much others miss him.",
+   "ko": "사람들이 자신을 얼마나 그리워하는지 알게 되는 소년입니다."
   },
   {
    "name": "The chef (요리사)",
-   "en": "A former hotel chef who needs to find someone.",
-   "ko": "꼭 찾아야 할 사람이 있는 전직 호텔 요리사입니다."
+   "en": "A man who finally understands the woman’s fear.",
+   "ko": "마침내 여자의 두려움을 이해하는 남자입니다."
   },
   {
-   "name": "Seoho (서호)",
-   "en": "A fox who offers the two a way back.",
-   "ko": "두 사람에게 돌아갈 방법을 제안하는 여우입니다."
+   "name": "Dosu (도수)",
+   "en": "Doyeong’s older brother who keeps his sadness inside.",
+   "ko": "슬픔을 속에 감춘 도영의 형입니다."
   },
   {
    "name": "Suchan (수찬)",
-   "en": "A friend Doyeong meets after coming back.",
-   "ko": "도영이 돌아온 뒤 만나는 친구입니다."
+   "en": "A friend who cares far more about Doyeong than about his scooter.",
+   "ko": "스쿠터보다 도영을 훨씬 더 소중히 여기는 친구입니다."
   }
  ],
  "vocab": [
@@ -66,13 +66,19 @@ window.BOOK_CONTENT["the-gumiho-restaurant"] = {
      "sip",
      "n.",
      "한 모금",
-     "a very small amount you drink at once"
+     "a little liquid taken in one drink"
     ],
     [
      "rough",
      "adj.",
      "거친",
-     "unkind or hard on someone"
+     "not gentle in the way you act"
+    ],
+    [
+     "all along",
+     "adv.",
+     "줄곧",
+     "from the beginning until now"
     ]
    ]
   },
@@ -80,28 +86,28 @@ window.BOOK_CONTENT["the-gumiho-restaurant"] = {
    "level": "B1 - Intermediate",
    "items": [
     [
-     "deal",
+     "scooter",
      "n.",
-     "거래",
-     "an agreement to give something and get something back"
+     "스쿠터",
+     "a small motorbike"
     ],
     [
-     "by chance",
-     "phr.",
-     "우연히",
-     "without a plan"
-    ],
-    [
-     "notice",
+     "let go of",
      "v.",
-     "알아차리다",
-     "to see or become aware of something"
+     "내려놓다",
+     "to stop holding on to a feeling"
     ],
     [
-     "offer",
-     "v.",
-     "제안하다",
-     "to say what you are willing to give"
+     "anger",
+     "n.",
+     "분노",
+     "the strong feeling of being angry"
+    ],
+    [
+     "surely",
+     "adv.",
+     "틀림없이",
+     "used when you feel almost certain"
     ]
    ]
   },
@@ -109,40 +115,34 @@ window.BOOK_CONTENT["the-gumiho-restaurant"] = {
    "level": "A2 - Elementary",
    "items": [
     [
+     "accident",
+     "n.",
+     "사고",
+     "something bad that happens by chance"
+    ],
+    [
      "chef",
      "n.",
      "요리사",
-     "a person whose job is cooking meals"
-    ],
-    [
-     "cross",
-     "v.",
-     "건너다",
-     "to go from one side to the other"
-    ],
-    [
-     "alive",
-     "adj.",
-     "살아 있는",
-     "living"
+     "a cook in a hotel or restaurant"
     ],
     [
      "dish",
      "n.",
      "요리",
-     "food made in a particular way"
+     "food prepared in a particular way"
     ],
     [
      "miss",
      "v.",
      "그리워하다",
-     "to feel sad because someone is away"
+     "to feel sad because someone is gone"
     ],
     [
-     "rule",
-     "n.",
-     "규칙",
-     "something you must follow"
+     "follow",
+     "v.",
+     "뒤따라가다",
+     "to go where another person goes"
     ]
    ]
   }

@@ -3,77 +3,71 @@ window.BOOK_CONTENT = window.BOOK_CONTENT || {};
 window.BOOK_CONTENT["the-lake"] = {
  "story": [
   {
-   "en": "At school, seventeen-year-old Hojeong is kind and friendly. At home, she hardly speaks, and she is cold to her parents. They give her a lot of attention, and it feels like a heavy weight. She thinks of her heart as a lake in winter. The ice is hard and still. Nobody can see under it, so she feels safe.",
-   "ko": "열일곱 살 호정은 학교에서 다정하고 상냥합니다. 집에서는 말이 거의 없고 부모님을 차갑게 대합니다. 부모님이 쏟는 관심이 무거운 짐처럼 느껴집니다. 호정은 자기 마음이 겨울 호수 같다고 생각합니다. 얼음은 단단하고 꼼짝도 하지 않습니다. 그 아래를 아무도 들여다볼 수 없으니 안심이 됩니다."
+   "en": "At seventeen, Hojeong is friendly at school but cold at home. Her heart feels like a frozen lake. Nobody can see under the ice, so she feels safe. Then Eungi arrives at school, a quiet new boy with an old phone and a bicycle. They go home together and share meals. She likes him more each day.",
+   "ko": "열일곱 살 호정은 학교에서는 상냥하지만 집에서는 차갑습니다. 호정의 마음은 얼어붙은 호수 같습니다. 아무도 얼음 밑을 볼 수 없으니 마음이 놓입니다. 그러던 어느 날 낡은 휴대전화와 자전거를 가진 말수 적은 남학생 은기가 전학을 옵니다. 둘은 함께 집에 가고 밥도 같이 먹습니다. 호정은 날이 갈수록 은기가 더 좋아집니다."
   },
   {
-   "en": "Then a new boy named Eungi comes to her school. He says little. He rides a bicycle to school and carries an old phone that folds in half. He does not use social media at all. Hojeong wants to know more about this quiet boy.",
-   "ko": "그러던 어느 날 은기라는 남학생이 호정의 학교에 새로 옵니다. 은기는 말수가 적습니다. 자전거를 타고 등교하고 반으로 접는 낡은 폴더폰을 들고 다닙니다. 소셜 미디어는 전혀 쓰지 않습니다. 호정은 이 조용한 아이에 대해 더 알고 싶어집니다."
+   "en": "One classmate, Gwakgeun, leads a group that finds out about Eungi’s past and spreads the news around school. When Eungi was younger, his violent father died as Eungi tried to protect his family. The court said it was self-defense. Everyone stares and whispers. Eungi stops coming to school.",
+   "ko": "같은 반 곽근을 중심으로 몇몇 아이들이 은기의 과거를 알아내고 온 학교에 퍼뜨립니다. 어린 은기가 폭력을 휘두르는 아버지에게서 가족을 지키려고 맞서다가 아버지가 세상을 떠났습니다. 법원은 정당방위라고 판단했습니다. 다들 은기를 빤히 쳐다보며 수군거립니다. 은기는 학교에 나오지 않습니다."
   },
   {
-   "en": "The two begin to go home together. They have dinner together, too. Now even a short time with Eungi means a lot to Hojeong. Along the street, the yellow leaves on the ginkgo trees seem brighter to her. At night, when she cannot sleep, she talks to Eungi in her mind. “I want to tell you how lonely I feel.”",
-   "ko": "두 사람은 함께 집에 가기 시작합니다. 저녁도 함께 먹습니다. 이제 호정에게는 은기와 보내는 짧은 시간도 소중합니다. 길가 은행나무의 노란 잎들이 한결 더 환해 보입니다. 잠이 오지 않는 밤이면 호정은 마음속으로 은기에게 말을 건넵니다. “내가 얼마나 외로운지 너한테 얘기하고 싶어.”"
+   "en": "Hojeong feels angry and guilty. She argues with her friends and can hardly eat or sleep. Her sadness makes her ill. A doctor helps her. Her teacher, her friend Narae and her parents stay close even when she’s unkind to them. There’s an old hurt between her and her parents. When their business failed, they left little Hojeong with her grandmother for a long time. She still feels alone.",
+   "ko": "호정은 화가 나고 죄책감도 듭니다. 친구들과 다투고 제대로 먹지도 자지도 못합니다. 슬픔이 깊어져 병이 납니다. 의사가 호정을 돕습니다. 선생님과 친구 나래, 부모님은 호정이 모질게 굴 때도 곁을 지킵니다. 호정과 부모님 사이에는 오래된 상처가 있습니다. 사업이 망하자 부모님은 어린 호정을 오랫동안 할머니 댁에 맡겨 두었습니다. 호정은 아직도 혼자 남겨진 기분입니다."
   },
   {
-   "en": "For the first time, she wants to tell someone about the times when she feels alone. A crack appears in the ice over her heart. But spring makes the ice thin, too. Some classmates begin to spread a rumor about Eungi’s past. What happens to a frozen heart when the ice melts?",
-   "ko": "외롭게 보낸 시간을 누군가에게 이야기하고 싶은 마음은 처음입니다. 마음을 덮은 얼음에 금이 갑니다. 그런데 봄이 오면 얼음은 얇아지기도 합니다. 반 친구 몇 명이 은기의 과거에 관한 소문을 퍼뜨리기 시작합니다. 얼어붙은 마음은 얼음이 녹으면 어떻게 될까요?"
+   "en": "Eungi never returns to the school. When Hojeong feels better, she visits him at his part-time job, and they say goodbye. “I’m sorry,” she tells her friends. She begins to think about telling her family how much those early years hurt. The ice is melting. It hurts and she feels less safe. She can’t stop spring from coming. Now she doesn’t want to.",
+   "ko": "은기는 그 학교로 돌아오지 않습니다. 몸과 마음이 나아지자 호정은 은기가 아르바이트를 하는 곳으로 찾아가고, 둘은 작별 인사를 나눕니다. “미안해.” 호정은 친구들에게 사과합니다. 어린 시절 얼마나 마음이 아팠는지 가족에게 털어놓을 생각도 해 봅니다. 얼음이 녹고 있습니다. 아프고 전처럼 마음이 놓이지도 않습니다. 봄이 오는 걸 막을 수는 없습니다. 이제는 막고 싶지도 않습니다."
   }
  ],
  "analysis": [
   {
    "label": "Topic (글감)",
-   "en": "Hojeong’s heart and a new student",
-   "ko": "호정의 마음과 새로 온 학생"
+   "en": "The ice over Hojeong’s heart",
+   "ko": "호정의 마음을 덮은 얼음"
   },
   {
    "label": "Main Idea (요지)",
-   "en": "As Hojeong starts to open her heart to Eungi, some classmates spread a rumor about his past.",
-   "ko": "호정이 은기에게 마음을 열기 시작할 무렵 반 친구 몇 명이 은기의 과거에 관한 소문을 퍼뜨립니다."
+   "en": "After Eungi leaves school, Hojeong faces her sadness, says sorry to her friends and considers sharing an old hurt with her family.",
+   "ko": "은기가 학교를 떠난 뒤 호정은 슬픔을 마주하고 친구들에게 사과하며 오래된 상처를 가족에게 이야기할 생각을 합니다."
   },
   {
    "label": "Theme (주제)",
-   "en": "Feeling close to someone can make it easier to talk about loneliness.",
-   "ko": "누군가와 가까워지면 마음속 외로움을 좀 더 쉽게 이야기할 수 있습니다."
+   "en": "Opening up to others can hurt even as we begin to heal.",
+   "ko": "마음의 상처가 아물기 시작할 때도 다른 사람에게 마음을 여는 일은 아플 수 있습니다."
   }
  ],
  "characters": [
   {
    "name": "Hojeong (호정)",
-   "en": "A girl of seventeen who keeps her lonely feelings inside.",
-   "ko": "외로운 마음을 속에 담아 두는 열일곱 살 소녀입니다."
+   "en": "A girl who feels safe keeping her feelings hidden.",
+   "ko": "감정을 감추고 있어야 안심이 되는 소녀입니다."
   },
   {
    "name": "Eungi (은기)",
-   "en": "A quiet new student who goes home with Hojeong.",
-   "ko": "호정과 함께 집에 가는 말수 적은 전학생입니다."
+   "en": "A quiet student whose past becomes known at school.",
+   "ko": "과거가 학교에 알려지는 말수 적은 학생입니다."
+  },
+  {
+   "name": "Narae (나래)",
+   "en": "A friend who stays by Hojeong through her illness.",
+   "ko": "호정이 아플 때 곁을 지키는 친구입니다."
   }
  ],
  "vocab": [
   {
-   "level": "C1 - Advanced",
-   "items": [
-    [
-     "ginkgo",
-     "n.",
-     "은행나무",
-     "a tree with fan-shaped leaves that turn yellow"
-    ]
-   ]
-  },
-  {
    "level": "B2 - Upper Intermediate",
    "items": [
     [
-     "rumor",
+     "self-defense",
      "n.",
-     "소문",
-     "a story people pass on without knowing if it is true"
+     "정당방위",
+     "protecting yourself or others from an attack"
     ],
     [
-     "crack",
-     "n.",
-     "금",
-     "a thin line where something starts to break"
+     "violent",
+     "adj.",
+     "폭력적인",
+     "using force to hurt people"
     ]
    ]
   },
@@ -81,34 +75,46 @@ window.BOOK_CONTENT["the-lake"] = {
    "level": "B1 - Intermediate",
    "items": [
     [
-     "melt",
+     "court",
+     "n.",
+     "법원",
+     "a place where a judge decides legal questions"
+    ],
+    [
+     "whisper",
      "v.",
-     "녹다",
-     "to become liquid as it gets warmer"
+     "속삭이다",
+     "to speak very softly"
+    ],
+    [
+     "stare",
+     "v.",
+     "빤히 보다",
+     "to look at someone for a long time"
     ],
     [
      "spread",
      "v.",
      "퍼뜨리다",
-     "to tell more and more people about something"
+     "to pass news on to many people"
     ],
     [
-     "fold",
-     "v.",
-     "접히다",
-     "to bend so one part lies over another"
-    ],
-    [
-     "attention",
-     "n.",
-     "관심",
-     "the interest you show in someone"
+     "guilty",
+     "adj.",
+     "죄책감이 드는",
+     "feeling that you did something wrong"
     ],
     [
      "frozen",
      "adj.",
      "얼어붙은",
-     "turned to ice"
+     "covered with ice"
+    ],
+    [
+     "melt",
+     "v.",
+     "녹다",
+     "to turn from ice into water"
     ]
    ]
   },
@@ -116,28 +122,22 @@ window.BOOK_CONTENT["the-lake"] = {
    "level": "A2 - Elementary",
    "items": [
     [
-     "weight",
-     "n.",
-     "무게",
-     "how heavy something is"
+     "protect",
+     "v.",
+     "보호하다",
+     "to keep someone safe from harm"
     ],
     [
-     "thin",
-     "adj.",
-     "얇은",
-     "not thick"
+     "fail",
+     "v.",
+     "망하다",
+     "to stop being successful"
     ],
     [
-     "lonely",
+     "safe",
      "adj.",
-     "외로운",
-     "sad because you feel alone"
-    ],
-    [
-     "bright",
-     "adj.",
-     "환한",
-     "full of light or strong color"
+     "안전한",
+     "free from danger"
     ]
    ]
   }
