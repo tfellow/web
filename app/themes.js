@@ -782,5 +782,18 @@ window.BOOK_THEMES = {
   "paint": "family,growth|sf",
   "the-kid-i-want-to-kill": "friend,justice|mystery",
   "the-picture-bride": "family,history|ya",
-  "to-every-you-ive-loved-before": "love,wisdom|sf"
+  "to-every-you-ive-loved-before": "love,wisdom|sf",
+  "because-of-winn-dixie": "friend,family|ya",
+  "cherry-shrimp": "friend,growth|ya",
+  "how-to-steal-a-dog": "honesty,family|ya",
+  "mixed-up-files": "adventure,growth|mystery",
+  "the-bicycle-thief": "honesty,growth|classic",
+  "the-hen-who-dreamed-she-could-fly": "family,dream|fantasy",
+  "totto-chan": "growth,friend|true",
+  "wanini-the-blue-lion": "friend,growth|adv",
+  "a-thousand-blues": "love,friend|sf",
+  "i-am-malala": "dream,justice|true",
+  "our-twisted-hero": "justice,growth|classic",
+  "the-lightning-thief": "adventure,myth|fantasy",
+  "tuck-everlasting": "wisdom,family|fantasy"
 };

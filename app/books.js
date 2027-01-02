@@ -12145,5 +12145,213 @@ window.BOOKS = [
   "places": [
    "Japan"
   ]
+ },
+ {
+  "id": "because-of-winn-dixie",
+  "title": "Because of Winn-Dixie",
+  "titleKo": "내 친구 윈딕시",
+  "author": "Kate DiCamillo",
+  "authorKo": "케이트 디카밀로",
+  "country": "United States",
+  "emoji": "🐶",
+  "color": "#49694C",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 236,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "cherry-shrimp",
+  "title": "Cherry Shrimp: This Post Is Private",
+  "titleKo": "체리새우: 비밀글입니다",
+  "author": "Hwang Young-mi",
+  "authorKo": "황영미",
+  "country": "South Korea",
+  "emoji": "🦐",
+  "color": "#8B4958",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 232,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "how-to-steal-a-dog",
+  "title": "How to Steal a Dog",
+  "titleKo": "개를 훔치는 완벽한 방법",
+  "author": "Barbara O’Connor",
+  "authorKo": "바바라 오코너",
+  "country": "United States",
+  "emoji": "🐕",
+  "color": "#825334",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 232,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "mixed-up-files",
+  "title": "From the Mixed-Up Files of Mrs. Basil E. Frankweiler",
+  "titleKo": "클로디아의 비밀",
+  "author": "E. L. Konigsburg",
+  "authorKo": "E. L. 코닉스버그",
+  "country": "United States",
+  "emoji": "⛲",
+  "color": "#675178",
+  "cefr": "A2",
+  "lexile": "약 610L",
+  "words": 245,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "the-bicycle-thief",
+  "title": "The Bicycle Thief",
+  "titleKo": "자전거 도둑",
+  "author": "Park Wan-suh",
+  "authorKo": "박완서",
+  "country": "South Korea",
+  "emoji": "🚲",
+  "color": "#41636D",
+  "cefr": "A2",
+  "lexile": "약 590L",
+  "words": 245,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-hen-who-dreamed-she-could-fly",
+  "title": "The Hen Who Dreamed She Could Fly",
+  "titleKo": "마당을 나온 암탉",
+  "author": "Hwang Sun-mi",
+  "authorKo": "황선미",
+  "country": "South Korea",
+  "emoji": "🐣",
+  "color": "#446948",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 227,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "totto-chan",
+  "title": "Totto-chan: The Little Girl at the Window",
+  "titleKo": "창가의 토토",
+  "author": "Tetsuko Kuroyanagi",
+  "authorKo": "구로야나기 테쓰코",
+  "country": "Japan",
+  "emoji": "🚃",
+  "color": "#34645C",
+  "cefr": "A2",
+  "lexile": "약 590L",
+  "words": 237,
+  "places": [
+   "Japan"
+  ]
+ },
+ {
+  "id": "wanini-the-blue-lion",
+  "title": "Wanini, the Blue Lion",
+  "titleKo": "푸른 사자 와니니",
+  "author": "Lee Hyun",
+  "authorKo": "이현",
+  "country": "South Korea",
+  "emoji": "🦁",
+  "color": "#80532E",
+  "cefr": "A2",
+  "lexile": "약 600L",
+  "words": 230,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "a-thousand-blues",
+  "title": "A Thousand Blues",
+  "titleKo": "천 개의 파랑",
+  "author": "Cheon Seon-ran",
+  "authorKo": "천선란",
+  "country": "South Korea",
+  "emoji": "🐎",
+  "color": "#345E86",
+  "cefr": "B1",
+  "lexile": "약 840L",
+  "words": 291,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "i-am-malala",
+  "title": "I Am Malala",
+  "titleKo": "나는 말랄라",
+  "author": "Malala Yousafzai",
+  "authorKo": "말랄라 유사프자이",
+  "country": "Pakistan",
+  "emoji": "📚",
+  "color": "#326B63",
+  "cefr": "B1",
+  "lexile": "약 820L",
+  "words": 285,
+  "places": [
+   "Pakistan"
+  ]
+ },
+ {
+  "id": "our-twisted-hero",
+  "title": "Our Twisted Hero",
+  "titleKo": "우리들의 일그러진 영웅",
+  "author": "Yi Mun-yol",
+  "authorKo": "이문열",
+  "country": "South Korea",
+  "emoji": "🏫",
+  "color": "#475878",
+  "cefr": "B1",
+  "lexile": "약 840L",
+  "words": 279,
+  "places": [
+   "South Korea"
+  ]
+ },
+ {
+  "id": "the-lightning-thief",
+  "title": "Percy Jackson and the Lightning Thief",
+  "titleKo": "퍼시 잭슨과 번개 도둑",
+  "author": "Rick Riordan",
+  "authorKo": "릭 라이어던",
+  "country": "United States",
+  "emoji": "⚡",
+  "color": "#354D78",
+  "cefr": "B1",
+  "lexile": "약 840L",
+  "words": 301,
+  "places": [
+   "United States"
+  ]
+ },
+ {
+  "id": "tuck-everlasting",
+  "title": "Tuck Everlasting",
+  "titleKo": "트리갭의 샘물",
+  "author": "Natalie Babbitt",
+  "authorKo": "나탈리 배비트",
+  "country": "United States",
+  "emoji": "🐸",
+  "color": "#396350",
+  "cefr": "B1",
+  "lexile": "약 850L",
+  "words": 310,
+  "places": [
+   "United States"
+  ]
  }
 ];
