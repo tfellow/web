@@ -1,9 +1,9 @@
 import * as api from './api.js'
-import {games} from './questions.js'
+import {games} from './questions.js?v=2'
 import {locate} from './inflect.js'
 import {level,badges,due,openStage,openWorld,starTotal} from './score.js'
 import {bookName,uniqWords,$,esc,get,set,root,icon,btn,round,bar,starRow,logo,settings,modal,toast,speak,sentence,modes,fmt,scene} from './ui.js'
-import {play,gameAction,stop} from './game.js'
+import {play,gameAction,stop} from './game.js?v=2'
 import {decorate,dispose} from './scene.js'
 
 let user,words,p,daily,word,review,world=1,scope='class',route='',revision=0
@@ -83,7 +83,8 @@ async function render(){
  decorate()
 }
 function focus(){
- const books=[...new Set(words.map(w=>w.bookId))]
+ const own=b=>b==='g'+user.grade+'-park' // 내 학년 교과서를 맨 앞에
+ const books=[...new Set(words.map(w=>w.bookId))].sort((a,b)=>own(b)-own(a))
  modal('집중 연습',`<label>단어장<select id="book">${options(books.map(b=>[b,bookName(words,b)]))}</select></label><label>단원<select id="lesson"></select></label><label>게임 유형<select id="game">${options(games.map(([ko,en],g)=>[g,`T${1+Math.floor(g/2)} · ${ko} · ${en}`]))}</select></label><p>20문제 · 단어가 부족하면 반복해요.</p>${btn('practice','연습 시작','gold wide')}`)
  const update=()=>$('#lesson').innerHTML=options([['','전체 단원'],...[...new Set(words.filter(w=>w.bookId===$('#book').value).map(w=>w.lesson))].map(n=>[n,n+'단원'])])
  $('#book').onchange=update;update()

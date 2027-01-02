@@ -7,7 +7,9 @@
 - 이 저장소에 올라간 뒤에는 이 폴더가 원본이에요. Codex 폴더의 옛 사본으로 `js/api.js`·`index.html`을 덮어쓰지 마세요.
 
 ## 단어
-- `data/words.json`: 중1 318 + 중2 356 + Word Master BASIC 800·실력 1,200·고난도 900·고난도 P 2,115 = 5,689단어 (단어숲 ds_books에서 2026-12-13 가져옴, `bookTitle`·`head`=원래 표제어). 고난도는 고난도 P에 모두 들어 있어 퀘스트에서는 같은 단어·뜻을 한 번만 내요. `lv`(1–6, 빈도+AI 난이도), `cefr`(참고), `ans`(예문 속 정답 형태), `form`.
+- `data/words.json`: 중1 318 + 중2 356 + 중3 225 (뜻마다 한 줄이라 337 + 371 + 237줄) + Word Master BASIC 800·실력 1,200·고난도 900·고난도 P 2,115 = 5,914단어·5,960줄 (단어숲 ds_books에서 2026-12-13 가져옴, `bookTitle`·`head`=원래 표제어). 고난도는 고난도 P에 모두 들어 있어 퀘스트에서는 같은 단어·뜻을 한 번만 내요. `lv`(1–6, 빈도+AI 난이도), `cefr`(참고), `ans`(예문 속 정답 형태), `form`.
+- 교과서(박) 단어의 원본은 `wordarcade/data/g1·g2·g3.json`(정리본)이에요. 고칠 때는 그 파일을 고친 뒤 `★Claude★/MY Word Quest/work/park_words.py`로 다시 만들어요. 첫 뜻은 예전 id(`g1-park:1:20`)를 그대로 쓰고 둘째 뜻부터 `:2`를 붙여서 학생 기록이 이어져요.
+- 한 문제의 보기에는 같은 단어의 다른 뜻, 뜻이 하나라도 겹치는 단어, `js/near.js`의 비슷한 단어 짝이 함께 나오지 않아요 (`questions.js`의 `clash`).
 - 교사가 올린 단어장은 `wq_books`에 저장돼요. 템플릿: `data/MY_Word_Quest_단어_템플릿.xlsx`.
 
 ## 표 (`supabase_wq.sql`, 여러 번 실행해도 안전)

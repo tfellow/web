@@ -39,7 +39,7 @@ const COUNTERS = {
   // 뜻이 여러 줄인 단어는 한 번만 세요 (같은 단원·번호)
   'word-arcade': r => ({ words: sum([1, 2, 3], g => new Set(JSON.parse(r(`wordarcade/data/g${g}.json`)).words.map(w => `${w.l}-${w.n}`)).size) }),
   'voyage': r => ({ words: JSON.parse(r('voyage/data/words.json')).words.length }),
-  'word-quest': r => ({ words: JSON.parse(r('wordquest/data/words.json')).length }),
+  'word-quest': r => ({ words: JSON.parse(r('wordquest/data/words.json')).filter(w => w.id.split(':').length === 3).length }),
   'sentence-gym': r => {
     // sentence/core.js 의 SG.load 와 같은 기준 (제목·두 단어 이하 문장은 빼요)
     const skip = new Set(['제목', '부제', '소제목', '날짜']);

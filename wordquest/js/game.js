@@ -1,5 +1,5 @@
 import * as api from './api.js'
-import {games,tier,seeded,shuffle,nextQuestion,build,eligible,check,supportsForms} from './questions.js'
+import {games,tier,seeded,shuffle,nextQuestion,build,eligible,check,supportsForms,clash} from './questions.js?v=2'
 import {normalize,locate} from './inflect.js'
 import {score,stars,perfect,level,badges,hint,removeTwo,today} from './score.js'
 import {$,root,esc,round,icon,btn,bar,starRow,toast,speak,tone,modal,settings,sentence,modes,fmt,scene,get,set} from './ui.js'
@@ -46,7 +46,7 @@ function next(){
  if(q.g===1){
    const pairs=[q.w]
    for(const w of [...shuffle(s.pool,s.r),...s.words]){
-     if(!pairs.some(v=>v.word===w.word||v.ko===w.ko))pairs.push(w)
+     if(!pairs.some(v=>clash(v,w,s.words)))pairs.push(w)
      if(pairs.length===4)break
    }
    s.left=shuffle(pairs,s.r)

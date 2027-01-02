@@ -21,6 +21,7 @@
 
 ## 기록 (최신이 위)
 
+- 2027-01-02 · Claude(+Codex 난이도 판정) · wordquest (data/words.json v3, 새 js/near.js, js/questions.js·game.js·app.js·api.js·inflect.js·teacher.js, sw.js v5, guide, README), `myeverse/tools/count-content.mjs` · (선생님 요청) 교과서 단어를 정리본으로 바꾸고 **3학년 225개**를 더함. 뜻이 여러 개인 단어는 뜻마다 한 줄(첫 뜻은 예전 id, 둘째 뜻부터 `:2`)이라 학생 기록이 이어짐. 같은 단어의 다른 뜻·뜻이 겹치는 단어·비슷한 단어 짝은 한 문제의 보기에 함께 나오지 않음. 집중 연습에서 내 학년 단어장이 맨 앞. 예전부터 한글 뜻이 비어 있던 Word Master 40개(실력 13·14단원 39개, 고난도 P 1개)의 뜻을 채움. 만드는 법: README. 실제 학생 로그인·태블릿 확인 남음
 - 2027-01-02 · Claude · wordgames (api.js 단어장 V2, 새 sense.js, books/g1·g2·**g3-park**.json), wordsearch·crossword·hangman·worddice·mindreader (js/api.js, 설명서), wordsplash (js/words.js, 설명서), hangman·hangman-open core/ui.js, TEAM.md · (선생님 요청) 단어 게임 5종과 Word Splash의 교과서 단어장을 정리본으로 바꾸고 **3학년 194개**를 더함(두 낱말 이상인 표현은 빠짐). 쓰던 낱말의 id는 그대로라 기록이 이어짐. 뜻이 여러 개인 낱말 43개는 날마다 뜻이 바뀌어 나옴. 학생에게는 자기 학년 단어장이 맨 앞 · 이 커밋
 - 2027-01-02 · Claude(+Codex 초안, Antigravity 퀴즈 풀이·사실 확인) · `app/` (v81, 764권) · (선생님 요청) 유명 청소년 소설 13편 추가: 마당을 나온 암탉, 우리들의 일그러진 영웅, 자전거 도둑, 체리새우, 푸른 사자 와니니, 천 개의 파랑, 나는 말랄라, 개를 훔치는 완벽한 방법, 내 친구 윈딕시, 창가의 토토, 퍼시 잭슨과 번개 도둑, 클로디아의 비밀, 트리갭의 샘물. 선생님 말씀대로 결말까지 담은 줄거리이고 모두 우리 말로 새로 씀. 나라 목록에 파키스탄 추가. 설명서 권수·버전 맞춤, DB 764권/7640문제 확인 · 이 커밋
 - 2027-01-02 · Claude(+Codex 비슷한 단어 짝 찾기) · wordarcade (core.js v5, games.js v6, teacher.js v4, data/g1·g2·g3.json), `myeverse/tools/count-content.mjs` · (선생님 요청) 교과서 단어 정리본으로 1·2학년 단어를 바꾸고 **3학년 225개**를 더함(모두 899개). 뜻이 여러 개인 단어는 뜻마다 한 줄이고, 한 판에 한 번만 나오며 두 뜻이 같은 문제의 보기로 나오지 않음. 비슷한 단어 짝 98개를 보기에서 떼어 놓음. 설명서·README 갱신 · 이 커밋

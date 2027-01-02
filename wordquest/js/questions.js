@@ -1,4 +1,5 @@
 import {normalize,locate,inflect,formOf} from './inflect.js'
+import {near} from './near.js'
 export const games=[
  ['뜻 찾기','Meaning Pick',1],['짝꿍 매치','Match Rush',1],
  ['단어 찾기','Word Pick',1.2],['듣고 고르기','Listen Pick',1.2],
@@ -29,6 +30,27 @@ const banks={
  '-est':'strong fast small tall old high slow short',
  base:'paper book star water animal happy look quick apple chair'
 }
+// 함께 내면 답이 둘이 되는 짝인지 (Claude, 2027-01-02): 같은 단어의 다른 뜻이거나, 모든 단어장의 뜻 가운데 하나라도 같으면 짝이에요 (award 상 ↔ prize 상, 상품)
+const senses=new WeakMap(), tags=new WeakMap()
+// 단어마다 한 번만 다듬어 두어요 (보기를 고를 때 단어 전체를 훑으므로)
+const tag=w=>{let t=tags.get(w);if(!t)tags.set(w,t={b:normalize(w.word),k:normalize(w.ko),s:parts(w.ko)});return t}
+const parts=ko=>String(ko||'').replace(/\([^)]*\)|\[[^\]]*\]|[~…]/g,'').split(/[,;/·]/).map(t=>t.replace(/\s+/g,'')).filter(Boolean)
+function meanings(words){
+  let m=senses.get(words)
+  if(!m){
+    m=new Map()
+    for(const w of words){const {b,s}=tag(w);if(!m.has(b))m.set(b,new Set());s.forEach(t=>m.get(b).add(t))}
+    senses.set(words,m)
+  }
+  return m
+}
+export function clash(a,b,words){
+  const x=tag(a),y=tag(b)
+  if(x.b===y.b||x.k===y.k||near(x.b,y.b))return true
+  const m=meanings(words),p=m.get(x.b)||new Set(x.s)
+  for(const t of m.get(y.b)||y.s)if(p.has(t))return true
+  return false
+}
 export function gap(w){
   const parts=locate(w.ex,w.ans)
   if(!parts||!w.ans)return null
@@ -41,7 +63,7 @@ export function cloze(w,words,r=Math.random){
   const {form,answer}=q
   const noun=form==='-s'&&w.pos==='n.'
   const choices=[{text:answer,base:w.word,form,noun}]
-  const candidates=shuffle(words.filter(v=>v.word!==w.word&&v.ko!==w.ko&&(
+  const candidates=shuffle(words.filter(v=>!clash(w,v,words)&&(
     form==='base'?v.form==='base'||v.form==='phrase':
     form==='-s'&&noun?v.pos==='n.'&&v.form==='-s':
     form==='-ed'||form==='-s'||form==='-ing'?v.pos==='v.'&&/^[a-z]+$/i.test(v.word)&&!['lie','lay','be'].includes(v.word):false
@@ -92,7 +114,7 @@ export function build(w,g,words,r=Math.random,allowForms=false){
   }else if(g===4)Object.assign(q,board(w.word,r))
   else if(g===7)q.cells=shuffle(w.word.toUpperCase(),r)
   else if(g<6){
-    const others=shuffle(words.filter(v=>normalize(v.word)!==normalize(w.word)&&normalize(v.ko)!==normalize(w.ko)),r)
+    const others=shuffle(words.filter(v=>!clash(w,v,words)),r)
     const values=new Set([q.answer])
     for(const v of others){
       const o=[0,1,3].includes(g)?v.ko:v.word

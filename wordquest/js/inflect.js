@@ -3,7 +3,7 @@ const past = Object.fromEntries((
   'be:was have:had do:did go:went get:got give:gave come:came run:ran swim:swam sing:sang sit:sat cut:cut put:put set:set hit:hit hurt:hurt read:read write:wrote speak:spoke take:took leave:left shake:shook throw:threw fall:fell hang:hung stick:stuck make:made buy:bought bring:brought build:built break:broke bend:bent catch:caught choose:chose drink:drank drive:drove draw:drew eat:ate feel:felt find:found fly:flew forget:forgot freeze:froze grow:grew hear:heard hide:hid hold:held keep:kept know:knew lay:laid lead:led learn:learned lie:lay lose:lost mean:meant meet:met pay:paid ride:rode rise:rose say:said see:saw sell:sold send:sent shake:shook shoot:shot show:showed sleep:slept spend:spent spread:spread stand:stood steal:stole teach:taught tell:told think:thought understand:understood wear:wore win:won become:became bite:bit blow:blew cost:cost feed:fed fight:fought let:let ring:rang shut:shut wake:woke'
 ).split(' ').map(v=>v.split(':')))
 const plural={person:'people',child:'children',man:'men',woman:'women',foot:'feet',tooth:'teeth',mouse:'mice',leaf:'leaves',wolf:'wolves',life:'lives',knife:'knives',half:'halves',wife:'wives',goose:'geese',fish:'fish',sheep:'sheep',deer:'deer',series:'series',have:'has',be:'is',go:'goes',do:'does',potato:'potatoes',tomato:'tomatoes'}
-Object.assign(past,{spin:'spun',dig:'dug',deal:'dealt',shine:'shone',swing:'swung',tear:'tore',undergo:'underwent'})
+Object.assign(past,{spin:'spun',spring:'sprang',dig:'dug',deal:'dealt',shine:'shone',swing:'swung',tear:'tore',undergo:'underwent'})
 export const irregular = past
 function change(w,f) {
   const y=/[^aeiou]y$/.test(w)

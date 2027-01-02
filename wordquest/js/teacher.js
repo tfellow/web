@@ -82,7 +82,7 @@ function wordTable(){
  const search=$('#findWord').value.toLowerCase().trim()
  $('#analysis').innerHTML=`<thead><tr><th>단어</th><th>단원</th><th>오답률</th><th>오답 / 전체</th><th>게임별 오답 횟수</th><th>문장 완성 원형 오류율</th></tr></thead><tbody>${wordRows.filter(x=>byId.get(x.wordId).word.toLowerCase().includes(search)).map(x=>{
  const w=byId.get(x.wordId)
- return `<tr><td><strong>${esc(w.word)}</strong></td><td>${esc(bookName(words,w.bookId))} · ${esc(w.lesson)}</td><td>${pct(x.wrong,x.count)}%</td><td>${x.wrong} / ${x.count}</td><td>${Object.entries(x.byGame).map(([g,n])=>games[g][0]+' '+n).join(' · ')||'—'}</td><td>${x.writes?pct(x.errors,x.writes)+'% ('+x.errors+'/'+x.writes+')':'—'}</td></tr>`
+ return `<tr><td><strong>${esc(w.word)}</strong><br><small>${esc(w.ko)}</small></td><td>${esc(bookName(words,w.bookId))} · ${esc(w.lesson)}</td><td>${pct(x.wrong,x.count)}%</td><td>${x.wrong} / ${x.count}</td><td>${Object.entries(x.byGame).map(([g,n])=>games[g][0]+' '+n).join(' · ')||'—'}</td><td>${x.writes?pct(x.errors,x.writes)+'% ('+x.errors+'/'+x.writes+')':'—'}</td></tr>`
  }).join('')}</tbody>`
 }
 let wordRows
