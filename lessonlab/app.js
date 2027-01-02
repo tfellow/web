@@ -606,10 +606,46 @@
     return card;
   }
 
+  // 대본을 번호 버튼으로 나눠요. 대화는 한 사람의 말 한 마디씩, 혼자 길게 말하는 글은 한 문장씩이에요.
+  function scriptPieces(lines) {
+    const spoken = lines.filter(line => !/^\s*\([^)]*\)\s*$/.test(line.text)); // "(Music turns on.)" 같은 설명 줄은 빼요
+    return spoken.flatMap(line => {
+      const sentences = line.text.replace(/(\b(?:Mr|Mrs|Ms|Dr)\.\s+)|([.!?]["']?)\s+(?=["'(]?[A-Z])/g,
+        (_, title, end) => title || `${end}\n`).split("\n");
+      return sentences.length >= 4 || (spoken.length === 1 && sentences.length > 1)
+        ? sentences.map(text => ({ sp: line.sp, text })) : [line];
+    });
+  }
+
+  function lineButtons(script, state) {
+    if (state.set.cat === "dict") return null; // 받아쓰기는 문항마다 ‘문장 듣기’가 있어요
+    const pieces = scriptPieces(script.lines);
+    if (pieces.length < 2) return null;
+    const row = element("div", "line-audio");
+    const unit = new Set(pieces.map(piece => piece.sp)).size > 1 ? "한 마디씩" : "한 문장씩";
+    const label = element("span", "muted", unit);
+    label.dataset.tts = "";
+    label.hidden = !canSpeak();
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", `${unit} 듣기`);
+    row.append(label, ...pieces.map((piece, i) => {
+      const control = soundButton(String(i + 1), [piece], "line");
+      control.setAttribute("aria-label", `${i + 1}번째 ${unit === "한 마디씩" ? "말" : "문장"} 듣기`);
+      return control;
+    }));
+    // 들은 순서를 묻는 문제는 번호가 곧 답이라서, 채점한 뒤에 보여 줘요
+    if (state.set.blocks.some(block => block.ref === script.id && /순서/.test(block.instr || ""))) {
+      row.hidden = true;
+      state.lineRows.push(row);
+    }
+    return row;
+  }
+
   function scriptBlock(block, state) {
     const card = element("section", "panel script-block");
     const header = element("div", "script-heading");
     header.append(element("h2", "", block.title || "듣기"), soundButton("▶ 전체 듣기", block.lines, "outline"));
+    const lineRow = lineButtons(block, state);
     const message = element("p", "muted", "문제를 모두 채점하면 대본을 볼 수 있어요.");
     const script = element("details", "transcript");
     script.hidden = true;
@@ -623,7 +659,7 @@
       script.append(row);
     }
     state.transcripts.push({ message, script });
-    card.append(header, message, script);
+    card.append(header, ...(lineRow ? [lineRow] : []), message, script);
     return card;
   }
 
@@ -1359,6 +1395,8 @@
           if (script && previous?.id !== block.ref) {
             const playback = element("div", "group-playback");
             playback.append(soundButton("▶ 전체 듣기", script.lines, "outline"));
+            const lineRow = lineButtons(script, state);
+            if (lineRow) playback.append(lineRow);
             group.insertBefore(playback, group.children[1]);
           }
           container.append(group);
@@ -1430,7 +1468,7 @@
     }
     if (entries.some(usesAudio)) page.append(audioSettings());
     const states = entries.map(entry => ({
-      set: entry.set, keys: entry.keys ? new Set(entry.keys) : null, groups: [], transcripts: []
+      set: entry.set, keys: entry.keys ? new Set(entry.keys) : null, groups: [], transcripts: [], lineRows: []
     }));
     const actions = element("div", "session-actions");
     const status = element("span", "muted session-status");
@@ -1442,6 +1480,7 @@
           message.hidden = done;
           script.hidden = !done;
         }
+        for (const row of state.lineRows) row.hidden = !done;
       }
       const groups = states.flatMap(state => state.groups);
       status.textContent = groups.length ? `묶음 채점 ${groups.filter(group => group.done).length}/${groups.length}` : "";
