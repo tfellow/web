@@ -90,3 +90,15 @@ grant select, insert, update, delete on public.ll_lessons  to authenticated;
 grant select, insert, update, delete on public.ll_progress to authenticated;
 grant select, insert, update, delete on public.ll_settings to authenticated;
 grant execute on function public.ll_can() to authenticated;
+
+-- 4) 듣기 대본 녹음 (비공개 보관함, 2027-01-02). 이용 가능한 사람만 듣고, 교사만 올리고 고쳐요
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('ll-voice', 'll-voice', false, 1048576, array['audio/mpeg'])
+on conflict (id) do nothing;
+drop policy if exists ll_voice_read on storage.objects;
+create policy ll_voice_read on storage.objects for select to authenticated using (bucket_id = 'll-voice' and public.ll_can());
+drop policy if exists ll_voice_insert on storage.objects;
+create policy ll_voice_insert on storage.objects for insert to authenticated with check (bucket_id = 'll-voice' and public.is_admin());
+drop policy if exists ll_voice_update on storage.objects;
+create policy ll_voice_update on storage.objects for update to authenticated
+  using (bucket_id = 'll-voice' and public.is_admin()) with check (bucket_id = 'll-voice' and public.is_admin());

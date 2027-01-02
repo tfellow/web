@@ -48,6 +48,13 @@
     return cache[key];
   };
 
+  /* 듣기 대본 녹음: 비공개 보관함 ll-voice 에 있고, 로그인한 이용자에게만 6시간 동안 열리는 주소를 줘요 */
+  window.LL_VOICE = async function (files) {
+    const r = await client().storage.from("ll-voice").createSignedUrls(files, 21600);
+    if (r.error) throw r.error;
+    return Object.fromEntries(r.data.filter(x => x.signedUrl && !x.error).map(x => [x.path, x.signedUrl]));
+  };
+
   /* ---------- 화면 조각 ---------- */
   const css = `
 .ll-login{max-width:560px;margin:40px auto;padding:28px;border-radius:22px;background:var(--card, #fff);box-shadow:0 10px 30px rgba(86,68,203,.12);text-align:center}

@@ -393,15 +393,15 @@
   }
 
   function refreshSpeechUI() {
-    const available = canSpeak();
-    for (const node of host.querySelectorAll("[data-tts]")) node.hidden = !available;
-    for (const node of host.querySelectorAll("[data-tts-fallback]")) node.hidden = available;
-    for (const node of host.querySelectorAll("[data-tts-stop]")) node.hidden = !available || !speaking;
+    for (const node of host.querySelectorAll("[data-tts]")) node.hidden = !canHear(node.dataset.tts === "script");
+    for (const node of host.querySelectorAll("[data-tts-fallback]")) node.hidden = canHear(node.dataset.ttsFallback === "script");
+    for (const node of host.querySelectorAll("[data-tts-stop]")) node.hidden = !speaking;
   }
 
   function stopSpeech() {
     speechVersion++;
-    if (speaking) synth.cancel();
+    if (speaking) synth?.cancel();
+    player?.pause();
     speaking = false;
     currentUtterance = null;
     refreshSpeechUI();
@@ -426,6 +426,77 @@
   // "(1) ", "A: " 같은 번호·화자 표시는 읽지 않아요
   function spokenText(text) {
     return String(text || "").replace(/^\s*\(\d+\)\s*/, "").replace(/^\s*[A-Z][a-z]{0,10}\s*:\s*/, "").replace(/_{2,}/g, " ");
+  }
+
+  /* 녹음 목소리 시작 — 작업 폴더의 work/voice_list.js 도 이 조각으로 파일 이름을 만들어요. 고치면 녹음 이름이 달라져요.
+   * G 소녀 · B 소년 · W 여자 어른 · M 남자 어른 · H 소녀 둘이 말할 때 두 번째 소녀 */
+  function voiceRole(line) {
+    return line.v || { G1: "G", G2: "H", A: "G" }[line.sp] || (/^[GBWM]$/.test(line.sp || "") ? line.sp : "W");
+  }
+  function voiceFile(line) {
+    const text = spokenText(line.text).replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
+    let a = 0xdeadbeef, b = 0x41c6ce57;
+    for (let i = 0; i < text.length; i++) {
+      const code = text.charCodeAt(i);
+      a = Math.imul(a ^ code, 2654435761);
+      b = Math.imul(b ^ code, 1597334677);
+    }
+    a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+    b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+    return `${voiceRole(line)}_${(4294967296 * (2097151 & b) + (a >>> 0)).toString(36)}.mp3`;
+  }
+  /* 녹음 목소리 끝 */
+
+  const player = window.Audio ? new Audio() : null;
+  const voiceUrls = new Map(); // 파일 이름 → 로그인한 사람만 여는 주소 (약속)
+
+  function canHear(script) {
+    return canSpeak() || (script && !!player && typeof window.LL_VOICE === "function");
+  }
+
+  // 세트를 열 때 필요한 녹음 주소를 한 번에 받아 둬요
+  const wantedLines = []; // 지금 그리는 화면의 듣기 버튼이 쓰는 말
+  function prepareVoices(lines) {
+    if (!player || typeof window.LL_VOICE !== "function") return;
+    const files = [...new Set(lines.map(voiceFile))].filter(file => !voiceUrls.has(file));
+    if (!files.length) return;
+    const asked = window.LL_VOICE(files).catch(() => ({}));
+    for (const file of files) voiceUrls.set(file, asked.then(urls => {
+      if (!urls[file]) voiceUrls.delete(file);
+      return urls[file];
+    }));
+  }
+
+  // 듣기 대본은 녹음으로 들려줘요. 녹음을 못 받으면 기기 음성이 대신 읽어요.
+  async function playScript(lines) {
+    stopSpeech();
+    const version = speechVersion;
+    speaking = true;
+    refreshSpeechUI();
+    prepareVoices(lines);
+    const urls = await Promise.all(lines.map(line => voiceUrls.get(voiceFile(line))));
+    if (version !== speechVersion) return;
+    function giveUp(index) {
+      if (version !== speechVersion) return;
+      for (const line of lines) voiceUrls.delete(voiceFile(line));
+      if (canSpeak()) speak(lines.slice(index));
+      else stopSpeech();
+    }
+    function next(index) {
+      if (version !== speechVersion) return;
+      if (index === lines.length) {
+        stopSpeech();
+        return;
+      }
+      player.onended = () => setTimeout(next, 320, index + 1);
+      player.onerror = () => giveUp(index);
+      player.src = urls[index];
+      player.playbackRate = Number(store.get("tts.rate", 1)) === 0.8 ? 0.8 : 1;
+      player.play().catch(error => { if (error.name !== "AbortError") giveUp(index); });
+      if (urls[index + 1]) new Audio(urls[index + 1]).preload = "auto";
+    }
+    if (urls.every(Boolean)) next(0);
+    else giveUp(0);
   }
 
   function speak(lines) {
@@ -461,17 +532,19 @@
     next(0);
   }
 
+  // 듣기 대본을 들려주는 버튼
   function soundButton(label, lines, kind = "quiet") {
-    const control = button(label, () => speak(lines), kind);
-    control.dataset.tts = "";
-    control.hidden = !canSpeak();
+    const control = button(label, () => playScript(lines), kind);
+    wantedLines.push(...lines);
+    control.dataset.tts = "script";
+    control.hidden = !canHear(true);
     return control;
   }
 
   function audioSettings() {
     const bar = element("div", "audio-settings");
     const options = element("div", "audio-options");
-    options.dataset.tts = "";
+    options.dataset.tts = "script";
     options.setAttribute("role", "group");
     options.setAttribute("aria-label", "듣기 속도");
     options.append(element("span", "muted", "듣기 속도"));
@@ -488,7 +561,7 @@
     stop.dataset.tts = "";
     stop.dataset.ttsStop = "";
     const fallback = element("p", "muted audio-fallback", "이 기기에서 영어 음성을 사용할 수 없어요. 기기의 영어 음성 설정을 확인해 주세요.");
-    fallback.dataset.ttsFallback = "";
+    fallback.dataset.ttsFallback = "script";
     bar.append(options, stop, fallback);
     return bar;
   }
@@ -624,8 +697,8 @@
     const row = element("div", "line-audio");
     const unit = new Set(pieces.map(piece => piece.sp)).size > 1 ? "한 마디씩" : "한 문장씩";
     const label = element("span", "muted", unit);
-    label.dataset.tts = "";
-    label.hidden = !canSpeak();
+    label.dataset.tts = "script";
+    label.hidden = !canHear(true);
     row.setAttribute("role", "group");
     row.setAttribute("aria-label", `${unit} 듣기`);
     row.append(label, ...pieces.map((piece, i) => {
@@ -644,7 +717,7 @@
   function scriptBlock(block, state) {
     const card = element("section", "panel script-block");
     const header = element("div", "script-heading");
-    header.append(element("h2", "", block.title || "듣기"), soundButton("▶ 전체 듣기", block.lines, "outline"));
+    header.append(element("h2", "", block.title || "듣기"), soundButton("▶ 전체 듣기", scriptPieces(block.lines), "outline"));
     const lineRow = lineButtons(block, state);
     const message = element("p", "muted", "문제를 모두 채점하면 대본을 볼 수 있어요.");
     const script = element("details", "transcript");
@@ -1397,7 +1470,7 @@
           const script = scripts.get(block.ref);
           if (script && previous?.id !== block.ref) {
             const playback = element("div", "group-playback");
-            playback.append(soundButton("▶ 전체 듣기", script.lines, "outline"));
+            playback.append(soundButton("▶ 전체 듣기", scriptPieces(script.lines), "outline"));
             const lineRow = lineButtons(script, state);
             if (lineRow) playback.append(lineRow);
             group.insertBefore(playback, group.children[1]);
@@ -1503,6 +1576,7 @@
     page.append(stack);
     const groups = states.flatMap(state => state.groups);
     const deckOnly = mode === "set" && states.length === 1 && isDeckOnly(states[0].set);
+    prepareVoices(wantedLines.splice(0));
     update();
     if (!deckOnly) {
       const resultButton = button("결과 보기 →", () => {
