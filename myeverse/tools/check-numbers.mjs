@@ -16,6 +16,9 @@ for (const [, attr, body] of cards) {
 }
 const drawer = new Map([...read('../../assets/my-apps.js').matchAll(/\[(\d+), "([^"]+)", "/g)].map(m => [m[1], m[2]]));
 for (const [no, path] of front) if (drawer.get(no) !== path) errors.push(`사이드 메뉴와 달라요: ${no}번 ${path} / ${drawer.get(no)}`);
+// 아직 학생에게 열지 않아 첫 페이지에 카드가 없는 앱의 번호. 카드를 넣을 때 여기서 지워요
+const reserved = { 8: 'lesson' };
+for (const [no, app] of Object.entries(reserved)) { if (numbers.has(no)) errors.push(`맡아 둔 번호를 이미 쓰고 있어요: ${no} (${app}, ${numbers.get(no)})`); else numbers.set(no, app); }
 for (const no of drawer.keys()) if (!front.has(no)) errors.push(`첫 페이지에 없는 번호: ${no}`);
 for (let ten = 0; ten < 10; ten++) {
   const used = [...numbers.keys()].map(Number).filter(n => Math.floor(n / 10) === ten);

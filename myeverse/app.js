@@ -188,7 +188,7 @@ function renderAccount() {
   logoutButton.hidden = !session;
   accountStatus.textContent = session ? `${session.user.email || 'Google 계정'} 계정으로 로그인했어요.` : '';
 }
-function refreshMine() { loadMine(); if (!session) renderMine(); }
+function refreshMine() { loadMine(); if (!session) renderMine(); window.mvLesson?.(session?.user.id || '', authClient); } // 마지막 = '오늘의 수업' 카드 (lesson-card.js)
 // 캐릭터를 꾸미고 '뒤로'로 돌아오면 새 모습으로 바꿔요
 window.addEventListener('pageshow', event => { if (event.persisted && session) { mineLoading = ''; loadMine(); } });
 // 선생님(관리자)이면 학생용 목록의 번호도 QR 단추가 돼요 (qr-popup.js)

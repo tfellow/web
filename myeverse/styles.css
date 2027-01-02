@@ -112,6 +112,14 @@ button:disabled { cursor: wait }
 
 /* 오늘의 활동 */
 .today { position: relative; margin-top: -62px }
+/* 선생님이 수업을 열었을 때만 나오는 카드 (lesson-card.js) */
+.lesson-now { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 8px 20px; margin-bottom: 14px; padding: 16px 20px; border-radius: 24px; background: var(--brand); color: #fff; box-shadow: 0 12px 32px #3b267626 }
+.lesson-now img { width: 64px; height: 64px; border-radius: 17px; border: 2px solid #ffffff59 }
+.lesson-now strong { display: block; font-size: clamp(19px,2vw,24px); line-height: 1.3; letter-spacing: -.04em }
+.lesson-now small { display: block; margin-top: 3px; font-size: 15px; color: #e6e1ff }
+.lesson-now b { padding: 11px 22px; border-radius: 14px; background: var(--lime); color: var(--ink); font-size: 17px; white-space: nowrap }
+.lesson-now:hover { background: #4835bb }
+@media (max-width: 640px) { .lesson-now { grid-template-columns: auto minmax(0,1fr); gap: 12px 14px; padding: 15px } .lesson-now b { grid-column: 1/-1; text-align: center } }
 .starting-points { display: grid; grid-template-columns: 1.04fr repeat(3,1fr); align-items: center; padding: 22px 12px; border-radius: 24px; background: white; box-shadow: 0 12px 32px #3b267611,0 2px 5px #39246d08; border: 1px solid #eae7f9 }
 .starting-label,.starting-points>a { display: flex; align-items: center; gap: 14px; padding: 6px 8% }
 .starting-label svg { width: 58px }

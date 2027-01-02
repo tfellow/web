@@ -205,7 +205,7 @@
         at = synced = remote.data?.updated_at || "";
         if (at) keepLocal();
       }
-      if (!state.admin && !lget(localKey() + ".colors", false) && !P.last && !P.place && !P.log.length) {
+      if (!location.hash.startsWith("#/u/") && !state.admin && !lget(localKey() + ".colors", false) && !P.last && !P.place && !P.log.length) {
         history.replaceState(null, "", "#/colors");
       }
       state.ready = true;

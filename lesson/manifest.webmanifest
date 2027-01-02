@@ -1,0 +1,17 @@
+{
+  "id": "/web/lesson/",
+  "name": "MY Lesson Path · 오늘의 수업",
+  "short_name": "오늘의 수업",
+  "description": "선생님이 고른 활동을 차례대로 해요",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fafaff",
+  "theme_color": "#fafaff",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
