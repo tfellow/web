@@ -12012,7 +12012,7 @@ window.BOOKS = [
   "color": "#804937",
   "cefr": "A2",
   "lexile": "약 600L",
-  "words": 224,
+  "words": 220,
   "places": [
    "South Korea"
   ]

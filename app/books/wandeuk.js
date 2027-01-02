@@ -11,8 +11,8 @@ window.BOOK_CONTENT["wandeuk"] = {
    "ko": "똥주는 완득이에게 엄마가 살아 계신다고 알려 줍니다. 엄마는 베트남에서 온 분입니다. 낡은 신발을 신고 찾아온 엄마에게 완득이는 무슨 말을 해야 할지 모릅니다. 나중에 완득이는 직접 번 돈으로 엄마에게 새 신발 한 켤레를 사 드립니다. 킥복싱도 시작합니다. 규칙을 배우고 지는 법도 배웁니다. 공부를 가장 잘하는 윤하가 완득이의 여자 친구가 됩니다."
   },
   {
-   "en": "Then his teacher really does disappear! The police take Ttongju away because he helps workers from other countries. Wandeuk learns where Ttongju helps these workers. It’s the very church where he prayed for Ttongju to go away! And all this time, his teacher has cared about him, too.",
-   "ko": "그러더니 선생님이 정말로 사라집니다! 다른 나라에서 온 노동자들을 돕는다는 이유로 경찰이 똥주를 데려갑니다. 완득이는 똥주가 어디에서 이들을 돕는지 알게 됩니다. 바로 똥주가 사라지게 해 달라고 기도한 그 교회입니다! 게다가 선생님은 그동안 줄곧 완득이도 아껴 왔습니다."
+   "en": "Then his teacher really does disappear! The police take Ttongju away because he helps workers from other countries. Ttongju helps them at the very church where Wandeuk prayed for him to go away! And all this time, his teacher has cared about him, too.",
+   "ko": "그러더니 선생님이 정말로 사라집니다! 다른 나라에서 온 노동자들을 돕는다는 이유로 경찰이 똥주를 데려갑니다. 똥주가 이들을 돕는 곳은 바로 완득이가 똥주를 사라지게 해 달라고 기도한 그 교회입니다! 게다가 선생님은 그동안 줄곧 완득이도 아껴 왔습니다."
   },
   {
    "en": "Ttongju comes back. Wandeuk loses a kickboxing match, but instead of getting angry, he smiles. With Ttongju’s help, the old church becomes a dance school. Wandeuk’s father and Uncle can dance and teach there with pride. His mother visits again and again. Wandeuk once wanted to hide from everyone. Now he is glad they found him.",
