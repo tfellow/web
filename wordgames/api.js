@@ -4,11 +4,12 @@
  * 표: wg_sessions(한 판 = 1행, app 칸으로 앱을 구별) · wg_settings(교사 설정) · wg_suggestions(새 낱말 제안). SQL: supabase_wg.sql
  * 한 판 기록은 이 기기(localStorage)에 먼저 두고 서버로 보내요. 인터넷이 끊겨도 다음에 다시 보내요.
  */
+import {oneSense} from './sense.js?v=1'
 const APP = document.documentElement.dataset.app
 const GOOGLE_CLIENT_ID = '359186883636-p0v5hfmvii2b91a4d9cccn5099bbsl0c.apps.googleusercontent.com'
 const SB_URL = 'https://jkxdhyvnrvsiokbbbjtu.supabase.co'
 const SB_KEY = 'sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF'
-const V = 1 // 단어장(books/)을 바꾸면 올려요
+const V = 2 // 단어장(books/)을 바꾸면 올려요
 
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem('wg_' + k)) ?? d } catch { return d } }
 const put = (k, v) => { try { localStorage.setItem('wg_' + k, JSON.stringify(v)); return true } catch { return false } }
@@ -105,10 +106,13 @@ export async function signOut() {
 const file = async name => { const r = await fetch(new URL(`books/${name}.json?v=${V}`, import.meta.url)); if (!r.ok) throw Error('단어장을 불러오지 못했어요.'); return r.json() }
 const books = {}
 const cached = name => books[name] ||= file(name).catch(e => { delete books[name]; throw e })
-/** 단어장 목록: [{id, title, grade, count, lessons:[{n, count}]}] */
-export async function loadBooks() { return structuredClone(await cached('index')) }
-/** 한 권의 단어: [{id, w, pos, ko, en, ex, exKo, lesson, cefr, lv}] */
-export async function loadWords(bookId) { return structuredClone(await cached(encodeURIComponent(bookId))) }
+/** 단어장 목록: [{id, title, grade, count, lessons:[{n, count}]}]. 학생에게는 자기 학년 교과서를 맨 앞에 줘요 */
+export async function loadBooks() {
+  const all = structuredClone(await cached('index')), own = b => !me?.isAdmin && b.id.endsWith('-park') && b.grade === Number(me?.grade)
+  return [...all.filter(own), ...all.filter(b => !own(b))]
+}
+/** 한 권의 단어: [{id, w, pos, ko, en, ex, exKo, lesson}]. 뜻이 여러 개인 단어는 오늘의 뜻 하나로 줘요 */
+export async function loadWords(bookId) { return oneSense(structuredClone(await cached(encodeURIComponent(bookId)))) }
 
 /* ---------- 한 판 기록 (wg_sessions) ---------- */
 const box = () => 'outbox_' + (me?.email || '')

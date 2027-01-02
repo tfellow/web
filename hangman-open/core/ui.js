@@ -182,7 +182,7 @@ function keyboard(r){
 function play(before,keepScroll=false){
  const r=current(),x=r.x,school=g.mode==='class',end=r.status!=='play',won=r.status==='win',n=g.rounds.length
  const clue=(g.clue==='list'?[]:g.clue==='both'?['ko','en']:[x[g.clue]?g.clue:'ko']).filter(f=>x[f])
- const pos={n:'명사',v:'동사',adj:'형용사',adv:'부사',prep:'전치사',conj:'접속사',pron:'대명사','n./ v':'명사·동사'}[x.pos?.replace(/\.$/,'')]||x.pos||'단어'
+ const pos={n:'명사',v:'동사',adj:'형용사',adv:'부사',prep:'전치사',conj:'접속사',pron:'대명사',det:'한정사','n./ v':'명사·동사'}[x.pos?.replace(/\.$/,'')]||x.pos||'단어'
  let streak=0
  if(won)for(let i=n-1;i>=0&&g.rounds[i].status==='win';i--)streak++
  const letters=whole===null?slots(r):whole.padEnd(x.w.length,'_')
