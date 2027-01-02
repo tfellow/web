@@ -716,7 +716,7 @@
       return correct.map(j => options[j].slice(1)).join(" / ");
     }).join("");
     body.append(line);
-    return { check: () => choicesByGap.every(check => check()), solution: completed };
+    return { check: () => choicesByGap.every(check => check()), solution: completed, complete: completed };
   }
 
   function selectionQuestion(item, body) {
@@ -979,7 +979,14 @@
     };
   }
 
-  function questionView(item, index, key, registerBlank) {
+  // 대본에 그대로 나오는 문장인지 봐요. 아니면(순서 번호, 내용 요약 등) 읽어 줄 때 답이 드러나서 듣기 버튼을 달지 않아요.
+  const plainWords = text => ` ${String(text || "").toLowerCase().replace(/[’‘]/g, "'").replace(/[^\p{L}\p{N}']+/gu, " ").trim()} `;
+  function scriptWords(set, ref) {
+    const script = set.blocks.find(block => block.type === "script" && block.id === ref);
+    return script ? plainWords(script.lines.map(line => line.text).join(" ")) : "";
+  }
+
+  function questionView(item, index, key, registerBlank, heard = "") {
     const card = element("article", "question");
     const number = element("span", "question-number", String(index + 1).padStart(2, "0"));
     number.setAttribute("aria-label", `${index + 1}번`);
@@ -1003,7 +1010,7 @@
       case "wordsearch": activity = wordsearchQuestion(item, body); break;
       default: activity = {};
     }
-    if (item.sp && activity.complete) {
+    if (item.sp && activity.complete && heard.includes(plainWords(activity.complete))) {
       const audio = element("div", "item-audio");
       audio.append(element("span", "speaker", item.sp),
         soundButton("🔊 문장 듣기", [{ sp: item.sp, text: activity.complete }]));
@@ -1055,11 +1062,12 @@
       field.addEventListener("focus", () => { activeField = field; });
     }
     const questions = [];
+    const heard = scriptWords(state.set, block.ref);
     const list = element("div", "question-list");
     block.items.forEach((item, index) => {
       const key = `${blockIndex}.${index}`;
       if (state.keys && !state.keys.has(key)) return;
-      const question = questionView(item, index, key, registerBlank);
+      const question = questionView(item, index, key, registerBlank, heard);
       if (question.check) questions.push(question);
       list.append(question.card);
     });
