@@ -2,7 +2,7 @@
  * 단어 자료, 계획, 오늘 목록, 문제 만들기, 복습 간격이 여기 있어요. apply() 는 supabase_wv.sql 의 wv_save 와 같은 규칙이에요. */
 (function (root) {
 "use strict";
-const WV = root.WV = {}, DAY = 864e5, IV = [0, 1, 3, 7, 21, 60], DATA_V = 4;
+const WV = root.WV = {}, DAY = 864e5, IV = [0, 1, 3, 7, 21, 60], DATA_V = 5;
 WV.IV = IV;
 
 /* ---------- 날짜 (모두 'YYYY-MM-DD' 글자, 서버의 today 기준) ---------- */
@@ -20,13 +20,13 @@ const shuffle = (l, r) => { l = l.slice(); for (let i = l.length - 1; i > 0; i--
 WV.hash = hash; WV.shuffle = (l, seed) => shuffle(l, rng(seed));
 
 /* ---------- 단어 자료 ---------- */
-const byId = new Map(); let D = null;
+const byId = new Map(), twins = new Map(); let D = null;   // twins: 단어 글자 → 그 단어의 모든 뜻
 const LEVELS = [["A1", "초등 기본"], ["A1", "중학교 첫걸음"], ["A2", "중1 기초"], ["A2", "중1 탄탄"], ["B1", "중2 기본"], ["B1", "중2 탄탄"], ["B1", "중3 기본"], ["B2", "중3 탄탄"], ["B2", "고등 준비"], ["C1", "고등 도전"]];
 /* raw = data/words.json. 한 단어 = [번호, 단어, 품사, 뜻, 갈래들, 단계, CEFR, 교육과정, 빈도 띠, 풀이, 예문({ } 는 정답 자리), 해석] · 쉬운 것부터 차례로 */
 WV.use = raw => {
-  byId.clear();
+  byId.clear(); twins.clear();
   const words = raw.words.map((a, ord) => { const w = { id: a[0], w: a[1], pos: a[2].split(",")[0], pos2: a[2].split(",")[1] || "", ko: a[3], cats: a[4].split(","), lv: a[5], cefr: a[6], cur: a[7], band: a[8], en: a[9], ex: a[10].replace(/[{}]/g, ""), exKo: a[11], ord };
-    const m = a[10].match(/^(.*?)\{(.+?)\}(.*)$/s); w.gap = m ? { pre: m[1], form: m[2], post: m[3] } : null; byId.set(w.id, w); return w; });
+    const m = a[10].match(/^(.*?)\{(.+?)\}(.*)$/s); w.gap = m ? { pre: m[1], form: m[2], post: m[3] } : null; byId.set(w.id, w); const k = w.w.toLowerCase(); twins.has(k) ? twins.get(k).push(w) : twins.set(k, [w]); return w; });
   D = { words, cats: raw.cats, books: raw.books };
   WV.words = words; WV.topics = raw.cats.map(([id, ko]) => ({ id, ko, n: words.filter(w => w.cats.includes(id)).length }));
   /* books = [{id, title, short, grade(1·2·3, 0 = 교육과정), unit('과'|'일차'|''), lessons:[{n, ids}]}] */
@@ -157,10 +157,12 @@ const group = p => ({ num: "det", pron: "det", conj: "adv", prep: "adv", int: "a
 const okPair = (a, b) => { if (a.id === b.id || a.w.toLowerCase() === b.w.toLowerCase()) return false; if (a.cats.some(c => b.cats.includes(c))) return false;
   const x = a.w.toLowerCase(), y = b.w.toLowerCase(); if (x.includes(y) || y.includes(x) || (x.length > 4 && y.length > 4 && x.slice(0, 5) === y.slice(0, 5))) return false;
   const tb = new Set(tok(b.ko)); if (tok(a.ko).some(t => tb.has(t) || [...tb].some(u => t.length > 1 && u.length > 1 && (t.includes(u) || u.includes(t))))) return false; return true; };
-WV.okPair = okPair;
+/* 한 문제의 보기로 함께 써도 되는지: 뜻이 여러 개인 단어는 다른 뜻까지 모두 견줘요 ('꽃의 꿀' 문제에 honey 가 나오지 않게) */
+const senses = w => twins.get(w.w.toLowerCase()) || [w], apart = (a, b) => senses(a).every(x => senses(b).every(y => okPair(x, y)));
+WV.okPair = apart;
 const wrongs = (w, r, n = 3) => { for (let span = 1; span <= 10; span += 2) { const pool = D.words.filter(x => Math.abs(x.lv - w.lv) <= span && group(x.pos) === group(w.pos) && /\s/.test(x.w) === /\s/.test(w.w)), out = [];
-    for (let k = 0; k < 400 && out.length < n && pool.length; k++) { const x = pool[Math.floor(r() * pool.length)]; if (okPair(w, x) && out.every(o => okPair(o, x))) out.push(x); } if (out.length === n) return out; }
-  return shuffle(D.words.filter(x => okPair(w, x)), r).slice(0, n); };
+    for (let k = 0; k < 400 && out.length < n && pool.length; k++) { const x = pool[Math.floor(r() * pool.length)]; if (apart(w, x) && out.every(o => apart(o, x))) out.push(x); } if (out.length === n) return out; }
+  return shuffle(D.words.filter(x => apart(w, x)), r).slice(0, n); };
 const single = w => /^[A-Za-z]{2,12}$/.test(w.w);
 WV.can = (w, type, p) => type === "mean" || type === "word" ? true : type === "listen" ? p.q.listen && WV.canSpeak() : type === "def" ? p.q.def && !!w.en : type === "cloze" ? p.q.cloze && !!w.gap && w.gap.form.toLowerCase() === w.w.toLowerCase()
   : p.q.spell !== "off" && (single(w) || (/^[A-Za-z' -]+$/.test(w.w) && w.w.split(" ").length >= 2 && w.w.split(" ").length <= 6));
@@ -199,6 +201,12 @@ WV.session = (kind, ids, plan, st) => {
 WV.knowCheck = (id, plan, st) => WV.question(id, "word", "know" + st.today, plan);
 /* 짝 맞추기: [{id, text, side:'en'|'ko'}] 두 줄 */
 WV.pairs = (ids, seed) => ({ en: WV.shuffle(ids, "e" + seed).map(i => ({ id: i, text: byId.get(i).w })), ko: WV.shuffle(ids, "k" + seed).map(i => ({ id: i, text: byId.get(i).ko })) });
+/* 고른 짝(en 카드, ko 카드)이 맞는지. 한 단어의 뜻이 두 장이거나 두 단어의 뜻이 같으면 어느 쪽과 이어도 맞아요. 남은 카드(ens, kos)가 모두 이어질 수 있을 때만 */
+WV.pairOk = (ids, ens, kos, en, ko) => {
+  const fit = (e, k) => ids.some(i => byId.get(i).w === byId.get(e).w && byId.get(i).ko === byId.get(k).ko), rest = (l, x) => l.filter(i => i !== x);
+  const full = (a, b) => !a.length || b.some(k => fit(a[0], k) && full(a.slice(1), rest(b, k)));
+  return fit(en, ko) && full(rest(ens, en), rest(kos, ko));
+};
 
 /* ---------- 소리 ---------- */
 let voices = []; const synth = root.speechSynthesis, loadV = () => { try { voices = synth.getVoices().filter(v => /^en/i.test(v.lang)); } catch (e) {} };

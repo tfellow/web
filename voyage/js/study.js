@@ -77,13 +77,15 @@ window.VoyageStudy=function(U,leg){
    }});
    show(`<div class="card center">${mate('cheer',155)}<h1>카드를 다 봤어요!</h1>${btn(ids.some(i=>!st.words.has(i))?'문제 풀러 가기 →':label(next),'launch','','big navy')}<p>${link('오늘의 항로','')}</p></div>`);return;
   }
-  const sets=W.pairs(list,st.today+offset);let last,count=0;
+  const sets=W.pairs(list,st.today+offset),open={en:list.slice(),ko:list.slice()};let last,count=0;
   const column=k=>`<div>${sets[k].map(w=>btn(k==='en'?en(w.text):esc(w.text),'match',w.id,'pair',`data-side="${k}"`)).join('')}</div>`;
   show(`${top(offset,ids.length,'짝 맞추기')}<h1>단어와 뜻을 이어요</h1><div class="pairs">${column('en')}${column('ko')}</div>${btn('건너뛰기','skipPairs')}`);
   bind({skipPairs:()=>{clearTimeout(timer);pairs(ids.length)},match:(v,b)=>{
    if(!last||last.dataset.side===b.dataset.side){last?.classList.remove('on');last=b;b.classList.add('on');return}
    const a=last;last=null;a.classList.remove('on');
-   if(a.dataset.v===v){
+   const one={[a.dataset.side]:+a.dataset.v,[b.dataset.side]:+v};
+   if(W.pairOk(list,open.en,open.ko,one.en,one.ko)){
+    for(const k of ['en','ko'])open[k]=open[k].filter(i=>i!==one[k]);
     for(const x of [a,b]){x.disabled=true;x.classList.add('right');x.prepend('✓ ')}
     if(++count===list.length)timer=setTimeout(()=>pairs(offset+6),450);
    }else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);toast('다른 짝을 찾아봐요.')}

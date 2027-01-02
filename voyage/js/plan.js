@@ -15,6 +15,8 @@ window.VoyagePlan=function(U,teacher){
  ['mine','bottle','직접 담기','찾아서 만드는 나만의 단어장']
  ];
  const info=()=>W.estimate(p,teacher?{...st,words:new Map()}:st);
+ // 같은 단어가 뜻을 나눠 두 번 나오면 뜻도 함께 보여 줘요
+ const name=(i,ids)=>{const w=W.word(i);return en(w.w)+(ids.some(j=>j!==i&&W.word(j).w===w.w)?` <small>${esc(w.ko.split(',')[0])}</small>`:'')};
  const pick=(text,act,v,on)=>btn(text,act,v,on?'on':'',`aria-pressed="${!!on}"`);
  function draw(keep=false){
   const title=step===2?'하루 몇 개씩 만날까요?':step===3?'어떻게 공부할까요?':mode?routes.find(r=>r[0]===mode)?.[2]||'1분 확인':teacher?'추천 항로 만들기':base?'계획 바꾸기':'선장님, 어디로 떠날까요?';
@@ -71,7 +73,7 @@ window.VoyagePlan=function(U,teacher){
    <div class="row">${W.books.map((b,i)=>b.grade===grade?pick(esc(b.title)+(s.books.some(x=>x.id===b.id)?' ✓':''),'book',i,b===book):'').join('')}</div>
    ${book?`<h3>단원 고르기 · 여러 책을 함께 골라도 돼요</h3><div class="row">${pick('전체','all','',ls.length===book.lessons.length)}${book.lessons.map((l,i)=>pick(esc(l.n+book.unit),'lesson',i,ls.includes(l.n))).join('')}</div>`:''}
    <h3>${esc(W.srcKo(p))}</h3><p>아는 단어는 눌러서 빼요. 다시 누르면 돌아와요.</p>
-   <div class="row">${ids.slice(0,limit).map(i=>pick(en(W.word(i).w),'skip',i,!p.skip.includes(i))).join('')}</div>${ids.length>limit?btn('50개 더 보기','extra'):''}</section>`;
+   <div class="row">${ids.slice(0,limit).map(i=>pick(name(i,ids),'skip',i,!p.skip.includes(i))).join('')}</div>${ids.length>limit?btn('50개 더 보기','extra'):''}</section>`;
   }
   if(s.t==='topic')return `<div class="card"><div class="row spread"><b>단계 범위</b>${[0,1].map(j=>`<label>${j?'끝':'시작'} <select aria-label="${j?'끝':'시작'} 단계" onchange="window.Voyage.range(${j},+this.value)">${W.levels.map(l=>`<option value="${l.n}" ${s.lv[j]===l.n?'selected':''}>${l.n}단계</option>`).join('')}</select></label>`).join('')}</div><h3>주제는 여러 개 골라도 돼요.</h3><div class="topics">${W.topics.map((t,i)=>pick(`${esc(t.ko)} <small>${+t.n}개</small>`,'topic',i,s.cats.includes(t.id))).join('')}</div></div>`;
   return `<section class="card"><label>영어나 한국어로 찾아요 <input id="find" type="search" value="${esc(query)}"></label><div id="matches" class="row"></div><h3>담은 단어 ${s.ids.length}개 · 최소 5개</h3><div class="row">${s.ids.filter(W.word).map(id=>btn(en(W.word(id).w)+' ×','mine',id)).join('')}</div></section>`;
