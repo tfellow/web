@@ -408,7 +408,9 @@ main { width: min(100% - 40px, 1120px); margin: 28px auto 70px; }
   display: grid;
   place-items: center;
   min-width: 28px;
-  height: 27px;
+  height: var(--badge, 27px);
+  /* 번호를 첫 줄(문장 듣기 버튼 줄이나 보기 버튼이 든 문장)의 가운데 높이에 맞춰요 */
+  margin-top: calc((var(--first-row, 29px) - var(--badge, 27px)) / 2);
   border-radius: 8px;
   background: var(--navy-soft, #eee8fb);
   color: var(--navy, #5b459b);
@@ -420,7 +422,11 @@ main { width: min(100% - 40px, 1120px); margin: 28px auto 70px; }
 .inline-question { white-space: pre-wrap; line-height: 2.65; }
 .question-ko { color: var(--ll-ink, #554966); font-size: 14px; margin-bottom: 6px; }
 .hint-chip { margin-bottom: 5px; background: var(--gold-soft, #f2ecd9); color: var(--gold-ink, #6d521d); }
-.item-audio { margin-bottom: 5px; }
+.first-inline { --first-row: 48px; }
+.first-audio { --first-row: 40px; }
+.item-audio { min-height: 40px; margin-bottom: 4px; }
+.item-audio .button { min-height: 40px; padding: 5px 13px; font-size: 15px; }
+.item-audio .speaker { display: grid; place-items: center; min-width: 28px; height: var(--badge, 27px); padding: 0 6px; border: 1px solid var(--ll-muted, #cfc5f3); background: transparent; line-height: 1; }
 .word-bank { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; background: var(--navy-soft, #f5f0ff); margin-bottom: 12px; padding: 9px 12px; border-radius: 12px; }
 .bank-label { color: var(--primary-dark); font-size: 13px; }
 .blank-input, .answer-field {
@@ -446,7 +452,7 @@ main { width: min(100% - 40px, 1120px); margin: 28px auto 70px; }
 .options, .inline-options, .tile-pool, .fix-line, .order-tray { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .options, .tile-pool { margin-top: 9px; }
 .options { align-items: stretch; flex-direction: column; }
-.inline-options { display: inline-flex; vertical-align: middle; max-width: 100%; margin: 2px 0; gap: 3px; white-space: normal; }
+.inline-options { display: inline-flex; vertical-align: baseline; max-width: 100%; margin: 2px 1px; gap: 5px; white-space: normal; }
 .button-option, .button-tile, .button-punctuation, .button-match {
   background: var(--solid, #fff);
   color: var(--ink);
@@ -635,7 +641,8 @@ main { width: min(100% - 40px, 1120px); margin: 28px auto 70px; }
   .set-subtitle { margin-inline: 10px; }
   .set-card-foot { padding-inline: 10px; }
   .question { padding: 9px 7px; gap: 6px; }
-  .question-number { min-width: 22px; height: 24px; }
+  .question { --badge: 24px; }
+  .question-number { min-width: 22px; }
   .puzzle-scroll { scrollbar-width: auto; }
 }
 @media (max-width: 550px) {

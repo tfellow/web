@@ -1052,6 +1052,9 @@
         soundButton("🔊 문장 듣기", [{ sp: item.sp, text: activity.complete }]));
       content.append(audio);
     }
+    const first = content.firstElementChild || legend.nextElementSibling;
+    if (first?.classList.contains("item-audio")) card.classList.add("first-audio");
+    else if (first?.classList.contains("inline-question")) card.classList.add("first-inline");
     content.append(body);
     card.append(number, content);
     return { card, body, content, item, key, ...activity };

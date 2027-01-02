@@ -21,6 +21,7 @@
 
 ## 기록 (최신이 위)
 
+- 2027-01-02 · Claude · `lessonlab/` (app.js v5, app.css v6) · (선생님 요청) 문항 번호, 말하는 사람 표시(G·B·W·M), ‘문장 듣기’ 버튼을 한 줄 높이로 맞추고, 보기 버튼 글자를 문장 글자와 같은 줄에 맞춤 · 이 커밋
 - 2027-01-02 · Claude · `lessonlab/` (app.js v4, app.css v5, guide.html) · (선생님 요청) 듣기·말하기와 의사소통 대본에 한 마디씩 듣는 번호 버튼(대본 114개). 혼자 길게 말하는 글은 한 문장씩. 들은 순서를 묻는 6세트는 번호가 답이라 채점한 뒤에 나옴. 받아쓰기는 문항마다 문장 듣기가 있어 번호 없음 · 이 커밋
 - 2027-01-02 · Claude · `lessonlab/` (app.js v3, guide.html) · (선생님 요청) 받아쓰기와 "들리는 말 고르기" 문항에 빠져 있던 ‘🔊 문장 듣기’ 버튼을 되살림. 대본에 그대로 나오는 문장에만 달아서, 순서 번호나 내용 묻기 문항에서는 답이 드러나지 않음. 2학년 1과 받아쓰기 세 세트의 긴 안내 방송 문항은 문장별로 나눔(보충 16→21, 기본 16→20, 심화 17→22문항, 자료는 Supabase ll_lessons) · 이 커밋
 - 2027-01-02 · Claude · **lesson/ (새 앱 8번 MY Lesson Path · 오늘의 수업)**, myeverse (lesson-card.js 새로, app.js v24, styles.css v15, check-numbers.mjs에 8번 맡아 둠), teacher/index.html (앱 목록 한 줄), privacy.html, TEAM.md, xray (app.js v2, guide.html) · (선생님 요청) 첫 판. 선생님이 앱 9개(11·12·13·14·15·32·33·43·46)의 단원을 골라 반에 열고, 학생은 차례대로 하고, 마친 것은 각 앱의 기록을 **읽어서** 확인. 교사 만들기·현황·칠판(QR)과 학생 화면. **지금은 교사만 볼 수 있음**(`tl_settings.open=false`): 학생에게는 카드도 메뉴도 안 나오고, 주소로 들어와도 '아직 준비하고 있어요'만 보임. SQL `lesson/supabase_tl.sql` 실행함(표 tl_settings·tl_lessons·tl_marks, 함수로만 읽고 씀). X-ray는 단원 주소로 처음 들어온 학생이 '색 약속' 화면으로 옮겨지던 것을 고침(그냥 들어오면 전과 같음). **학생에게 열 때 할 일**: 첫 화면 앱 카드와 number 8(맡아 둔 번호 지우기), assets/my-apps.js, qr/apps.js, me, 화면 테마 앱 목록(data-mvt-hub). 확인 남음: 실제 학생 로그인, 태블릿, 전자칠판 · 이 커밋
