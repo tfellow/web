@@ -115,12 +115,12 @@
         '<select id="wl"><option value="">전체 단원</option>' + WA.lessonsOf(b).map(function (x) { return '<option value="' + x.l + '"' + (lesson === String(x.l) ? " selected" : "") + ">" + x.l + "과</option>"; }).join("") + "</select>" +
         '<button class="btn sm" id="csv">⬇️ CSV</button></div>' +
         '<div class="tbl-wrap"><table class="tbl"><tr><th>#</th><th>단어</th><th>뜻</th><th>단원</th><th>틀린 비율</th><th>틀림/나옴</th><th>학생 수</th></tr>' +
-        rows.map(function (r, k) { var it = byW[r.word] || {}; return "<tr><td>" + (k + 1) + "</td><td><b>" + esc(r.word) + "</b></td><td>" + esc(WA.ko(it)) + "</td><td>" + (it.l || "") + "</td><td><span class=\"bar\" style=\"width:" + Math.round(r.rate) + 'px"></span>' + r.rate + "%</td><td>" + r.wrong + " / " + r.tries + "</td><td>" + r.students + "</td></tr>"; }).join("") +
+        rows.map(function (r, k) { var it = byW[r.word] || {}; return "<tr><td>" + (k + 1) + "</td><td><b>" + esc(r.word) + "</b></td><td>" + esc(WA.koAll(it)) + "</td><td>" + (it.l || "") + "</td><td><span class=\"bar\" style=\"width:" + Math.round(r.rate) + 'px"></span>' + r.rate + "%</td><td>" + r.wrong + " / " + r.tries + "</td><td>" + r.students + "</td></tr>"; }).join("") +
         "</table></div>" + (rows.length ? "" : '<p class="center muted">아직 자료가 충분하지 않아요.</p>') + "</div>";
       bindFilters(viewWords);
       $("#wb").onchange = function () { T.wbank = this.value; T.wlesson = ""; viewWords(); };
       $("#wl").onchange = function () { T.wlesson = this.value; viewWords(); };
-      $("#csv").onclick = function () { csv("word-arcade-weak-words.csv", [["단어", "뜻", "단원", "틀린비율", "틀림", "나옴", "학생수"]].concat(rows.map(function (r) { var it = byW[r.word] || {}; return [r.word, WA.ko(it), it.l, r.rate, r.wrong, r.tries, r.students]; }))); };
+      $("#csv").onclick = function () { csv("word-arcade-weak-words.csv", [["단어", "뜻", "단원", "틀린비율", "틀림", "나옴", "학생수"]].concat(rows.map(function (r) { var it = byW[r.word] || {}; return [r.word, WA.koAll(it), it.l, r.rate, r.wrong, r.tries, r.students]; }))); };
     }).catch(function (e) { tv.innerHTML = '<div class="card err">' + esc(WA.errMsg(e)) + "</div>"; });
   }
 
@@ -145,14 +145,14 @@
       if (!it.ex) warn.push(line + "행 " + w + ": 예문 없음 (빈칸·어순·암호에서 빠져요)");
       else if (!WA.cloze(it)) warn.push(line + "행 " + w + ": 예문에서 단어를 못 찾음 (빈칸 스펠링에서 빠져요)");
     });
-    var seen = {}; out.forEach(function (it) { if (seen[it.w]) warn.push(it.w + ": 같은 단어가 두 번 있어요"); seen[it.w] = 1; });
+    var seen = {}; out.forEach(function (it) { if (seen[it.w]) warn.push(it.w + ": 같은 단어가 두 번 있어요 (뜻이 달라서 나눈 줄이면 괜찮아요)"); seen[it.w] = 1; });
     return { words: out, warn: warn };
   }
   function viewBanks() {
     var tv = $("#tv");
-    tv.innerHTML = '<div class="card"><h2>📚 단어장</h2><p class="small muted">기본 단어장(1·2학년)은 앱 안에 들어 있어요. 엑셀/CSV를 올리면 새 단어장이 생기고, <b>id</b>를 g1·g2 로 하면 기본 단어장을 바꿔요.</p>' +
+    tv.innerHTML = '<div class="card"><h2>📚 단어장</h2><p class="small muted">기본 단어장(1·2·3학년)은 앱 안에 들어 있어요. 엑셀/CSV를 올리면 새 단어장이 생기고, <b>id</b>를 g1·g2·g3 로 하면 기본 단어장을 바꿔요.</p>' +
       '<div class="tbl-wrap"><table class="tbl"><tr><th>id</th><th>이름</th><th>학년</th><th>단어</th><th>단원</th><th>상태</th><th></th></tr>' +
-      state.banks.map(function (b) { return "<tr><td>" + esc(b.id) + "</td><td>" + esc(b.name) + "</td><td>" + (b.grade || "") + "</td><td>" + b.words.length + "</td><td>" + WA.lessonsOf(b).length + "</td><td>" + (b.builtin ? '<span class="pill">기본</span>' : b.active === false ? '<span class="pill bad">숨김</span>' : '<span class="pill ok">올림</span>') + "</td><td>" +
+      state.banks.map(function (b) { return "<tr><td>" + esc(b.id) + "</td><td>" + esc(b.name) + "</td><td>" + (b.grade || "") + "</td><td>" + WA.entries(b).length + "</td><td>" + WA.lessonsOf(b).length + "</td><td>" + (b.builtin ? '<span class="pill">기본</span>' : b.active === false ? '<span class="pill bad">숨김</span>' : '<span class="pill ok">올림</span>') + "</td><td>" +
         '<button class="btn sm" data-dl="' + esc(b.id) + '">JSON</button> ' + (b.builtin ? "" : '<button class="btn sm" data-tg="' + esc(b.id) + '">' + (b.active === false ? "보이기" : "숨기기") + '</button> <button class="btn sm" data-del="' + esc(b.id) + '">삭제</button>') + "</td></tr>"; }).join("") + "</table></div></div>" +
       '<div class="card"><h2>⬆️ 단어장 올리기</h2><p class="small muted">열 이름: <b>grade · lesson · no. · words · 한글 뜻 · 영영풀이 · 예문 · 예문 해석</b> (지금 쓰는 출판사 엑셀 그대로 돼요). 첫 번째 시트를 읽어요.</p>' +
       '<input type="file" id="file" accept=".xlsx,.xls,.csv"><div id="draft"></div></div>';

@@ -5,7 +5,7 @@
   var WA = window.WA, $ = WA.$, $$ = WA.$$, esc = WA.esc;
   function reg(id, g) { g.id = id; WA.games[id] = g; WA.order.push(id); }
   function now() { return Date.now(); }
-  function pick(ctx, n) { return WA.shuffle(ctx.pool).slice(0, Math.min(n || ctx.count, ctx.pool.length)); }
+  function pick(ctx, n) { return WA.uniq(WA.shuffle(ctx.pool)).slice(0, n || ctx.count); }
   function progress(i, n) { return '<div class="prog"><i style="width:' + Math.round(100 * i / n) + '%"></i></div>'; }
   function distract(ctx, it, n, key) {   // 같은 단어장에서 보기를 골라요 (같은 품사 먼저)
     var pos = WA.pos(it), seen = {}; seen[key(it)] = 1;
@@ -29,7 +29,7 @@
       if (ctx.mode === "phrase") {
         var ph = ctx.pool.filter(WA.isPhrase);
         if (ph.length < 4) { ph = ctx.all.filter(WA.isPhrase); WA.toast("고른 단원에 숙어가 적어서 단어장 전체 숙어로 해요."); }
-        words = WA.shuffle(ph).slice(0, ctx.count);
+        words = WA.uniq(WA.shuffle(ph)).slice(0, ctx.count);
       } else words = pick(ctx);
       var per = 6, rounds = [], t0 = now(), wrongClicks = 0, score = 0, res = {}, ri = 0;
       for (var i = 0; i < words.length; i += per) rounds.push(words.slice(i, i + per));
@@ -192,7 +192,7 @@
     modes: [["choice", "듣고 뜻 고르기"], ["type", "듣고 받아쓰기"], ["sent", "문장 듣고 빈칸 쓰기"]],
     start: function (ctx) {
       var g = this, pool = ctx.mode === "sent" ? ctx.pool.filter(function (w) { return !!WA.cloze(w); }) : ctx.pool;
-      var list = WA.shuffle(pool).slice(0, ctx.count), i = 0, score = 0, t0 = now(), res = [], replays = 0;
+      var list = WA.uniq(WA.shuffle(pool)).slice(0, ctx.count), i = 0, score = 0, t0 = now(), res = [], replays = 0;
       if (!WA.canSpeak()) WA.toast("이 기기에서는 소리를 들을 수 없어요.");
       function show() {
         if (i >= list.length) return end();
@@ -475,7 +475,7 @@
     filter: function (it) { var n = WA.tokens(it.ex).length; return n >= 4 && n <= 12; },
     start: function (ctx) {
       var g = this, n = ctx.count >= 30 ? 5 : ctx.count >= 20 ? 4 : 3;
-      var list = WA.shuffle(ctx.pool).slice(0, n), i = 0, score = 0, t0 = now(), hints = 0, res = [], totalChecks = 0;
+      var list = pick(ctx, n), i = 0, score = 0, t0 = now(), hints = 0, res = [], totalChecks = 0;
       var ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
       // 키보드 타이핑: 지금 화면의 처리 함수로 넘겨요
       var keyHandler = null;

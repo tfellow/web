@@ -5,7 +5,7 @@
   var GOOGLE_CLIENT_ID = "359186883636-p0v5hfmvii2b91a4d9cccn5099bbsl0c.apps.googleusercontent.com";
   var SB_URL = "https://jkxdhyvnrvsiokbbbjtu.supabase.co";
   var SB_KEY = "sb_publishable_XVHSc-RymsF_LYq4crnwag_heNOynBF"; // 공개 키
-  var BUILTIN = [{ id: "g1", file: "data/g1.json?v=2" }, { id: "g2", file: "data/g2.json?v=2" }];
+  var BUILTIN = [{ id: "g1", file: "data/g1.json?v=3" }, { id: "g2", file: "data/g2.json?v=3" }, { id: "g3", file: "data/g3.json?v=1" }];
 
   var WA = window.WA = { games: {}, order: [] };
   var $ = WA.$ = function (s, el) { return (el || document).querySelector(s); };
@@ -33,8 +33,8 @@
   // ======================================================================
   //  단어 다루기
   // ======================================================================
-  var POS_RE = /^\s*(n|v|a|ad|adj|adv|prep|conj|pron|int|phr)\.\s*/i;
-  var POS_KO = { n: "명사", v: "동사", a: "형용사", adj: "형용사", ad: "부사", adv: "부사", prep: "전치사", conj: "접속사", pron: "대명사", int: "감탄사", phr: "숙어" };
+  var POS_RE = /^\s*(n|v|a|ad|adj|adv|prep|conj|pron|det|int|phr)\.\s*/i;
+  var POS_KO = { n: "명사", v: "동사", a: "형용사", adj: "형용사", ad: "부사", adv: "부사", prep: "전치사", conj: "접속사", pron: "대명사", det: "한정사", int: "감탄사", phr: "숙어" };
   WA.pos = function (it) { var m = POS_RE.exec(it.ko || "") || POS_RE.exec(it.def || ""); return m ? m[1].toLowerCase() : (/\s/.test(it.w) ? "phr" : ""); };
   WA.posKo = function (it) { return POS_KO[WA.pos(it)] || ""; };
   // 뜻에서 품사 표시를 빼요. "n./ v. 게시글", "v. 경험하다 n. 경험"처럼 둘이 적힌 것도요
@@ -52,6 +52,24 @@
   WA.meanings = function (it) {
     return WA.ko(it).replace(/\([^)]*\)|\[[^\]]*\]/g, "").split(/[,，/;.]+/).map(function (s) { return WA.norm(s).replace(/^~\s*(을|를|에|에게|와|과|이|가)?\s*/, ""); }).filter(Boolean);
   };
+  // 뜻이 여러 개라 여러 줄인 단어는 서로 묶어 둬요 (sib = 같은 단어의 모든 줄, mm = 그 단어의 모든 뜻). 저장 자료에는 나오지 않는 숨은 값이에요
+  WA.link = function (b) {
+    var m = Object.create(null);
+    b.words.forEach(function (w) { var k = low(WA.main(w)); (m[k] || (m[k] = [])).push(w); });
+    Object.keys(m).forEach(function (k) {
+      var mm = []; m[k].forEach(function (w) { mm = mm.concat(WA.meanings(w)); });
+      m[k].forEach(function (w) { Object.defineProperty(w, "sib", { value: m[k], configurable: true }); Object.defineProperty(w, "mm", { value: mm, configurable: true }); });
+    });
+    return b;
+  };
+  // 한 판에는 같은 단어를 한 번만 내요 (뜻이 여러 줄이면 그중 하나)
+  WA.uniq = function (list) { var seen = Object.create(null); return list.filter(function (w) { var k = low(WA.main(w)); return seen[k] ? false : (seen[k] = true); }); };
+  // 목록에 보여 줄 뜻: 뜻이 여러 줄이면 모두 적어요
+  WA.koAll = function (it) {
+    var out = [];
+    (it.sib || [it]).forEach(function (w) { var s = (WA.posKo(w) + " " + WA.ko(w)).trim(); if (out.indexOf(s) < 0) out.push(s); });
+    return out.length > 1 ? out.map(function (s, i) { return (i + 1) + ") " + s; }).join("  ") : out[0] || "";
+  };
   // 뜻이나 영영풀이가 비슷해서 같은 문제의 보기로 함께 내지 않는 단어들
   var NEAR = {};
   ["happen|take place", "cheer|cheer for", "bowl|dish|plate", "spot|dot|mark", "finding|result", "scream|shout", "upset|angry", "easy|simple",
@@ -59,8 +77,25 @@
     "be interested in|care", "breaktime|rest", "dirty|messy", "delete|remove", "skill|ability", "data|information|knowledge", "cafe|bar", "sofa|bench",
     "trail|path", "manage|run", "main|basic|important", "invent|form", "attend|take part in", "amazed|shocked", "law|rule|guideline", "tax|income tax|sales tax|property tax"
   ].forEach(function (g, i) { g.split("|").forEach(function (w) { (NEAR[w] || (NEAR[w] = [])).push(i); }); });
+  // "가 > 나|다": '가'는 '나'와도 '다'와도 함께 내지 않아요 ('나'와 '다'는 함께 내도 돼요)
+  var nearNo = 1000;
+  [
+    "device > sensor|treadmill|battery|drill|instrument", "dish > curry|fondue|risotto|taco", "machine > tool|kiosk|refrigerator|toaster",
+    "message > email|post|text", "event > concert|contest|surprise", "instrument > sensor|drill|ladder", "emotion > curiosity|greed|hate",
+    "expression > term|hashtag|idiom", "vote > cast|polling|election", "be into > enjoy|be interested in", "unusual > special|different",
+    "dessert > gelato|popsicle", "aquarium > tank|museum", "leader > coach|director", "creator > producer|webtoonist",
+    "figure out > discover|calculate", "ingredient > garlic|bean", "insect > ant|firefly", "cast > polling|election", "comment > post",
+    "leave > record", "puzzle > chess", "subject > topic", "then > at that time", "a lot > really", "chat > communicate", "cheer > cheer up",
+    "laptop > tablet", "curry > sauce", "list > menu", "strange > fantastic", "shampoo > soap", "calm > relaxed", "character > role",
+    "helpful > thoughtful", "invent > come up with", "knowledge > experience", "perfect > exact", "headache > pain", "level > height",
+    "cruise > tour", "landmark > sights", "match > final", "recommend > advise", "tower > windmill", "ad > spam", "manage > take care of",
+    "soldier > officer", "webtoon > cartoon", "medicine > ointment", "musician > rapper", "society > community", "award > reward",
+    "encourage > cheer on", "pace > rate", "passport > identification", "bean > seed", "survive > last", "flag > symbol", "chameleon > lizard",
+    "spill > let out", "prefer > prefer A to B", "strength > intensity", "resist > refuse", "effort > make efforts", "polling > election"
+  ].forEach(function (s) { var p = s.split(" > "); p[1].split("|").forEach(function (w) { nearNo++; [p[0], w].forEach(function (x) { (NEAR[x] || (NEAR[x] = [])).push(nearNo); }); }); });
   WA.near = function (a, b) {
-    var ma = WA.meanings(a), mb = WA.meanings(b);
+    if (a.sib && a.sib.indexOf(b) >= 0) return true;
+    var ma = a.mm || WA.meanings(a), mb = b.mm || WA.meanings(b);   // 묶인 단어는 다른 뜻까지 모두 비교해요
     if (ma.some(function (s) { return mb.indexOf(s) >= 0; })) return true;
     return WA.answers(a).some(function (x) { return (NEAR[low(x)] || []).some(function (i) { return WA.answers(b).some(function (y) { return (NEAR[low(y)] || []).indexOf(i) >= 0; }); }); });
   };
@@ -79,7 +114,7 @@
     lay: "laid", hang: "hung", begin: "began begun", break: "broke broken", choose: "chose chosen", drive: "drove driven", fly: "flew flown", grow: "grew grown", know: "knew known",
     draw: "drew drawn", wear: "wore worn", tear: "tore torn", hide: "hid hidden", bite: "bit bitten", rise: "rose risen", speak: "spoke spoken", steal: "stole stolen",
     wake: "woke woken", forget: "forgot forgotten", understand: "understood", stand: "stood", sit: "sat", lead: "led", feed: "fed", fight: "fought", dig: "dug", light: "lit",
-    shoot: "shot", shine: "shone", spin: "spun", swing: "swung", become: "became", put: "put", cut: "cut", hit: "hit", let: "let", hurt: "hurt", cost: "cost", read: "read" };
+    shoot: "shot", shine: "shone", spin: "spun", swing: "swung", spring: "sprang sprung", become: "became", put: "put", cut: "cut", hit: "hit", let: "let", hurt: "hurt", cost: "cost", read: "read" };
   function tokMatch(tok, w) {
     tok = tok.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z'-]/g, ""); w = w.toLowerCase();
     if (!tok) return false;
@@ -88,7 +123,7 @@
     if (IRR[w] && IRR[w].split(" ").indexOf(tok) >= 0) return true;
     if (w.length <= 3) return tok === w + "s" || tok === w + "ed" || tok === w + "es" || (w.length === 3 && tok.indexOf(w) === 0 && tok.length <= w.length + 3);
     var stem = w.replace(/(e|y)$/, "");
-    return tok.indexOf(stem.slice(0, Math.max(3, stem.length - 1))) === 0 && tok.length <= w.length + 4;
+    return tok.indexOf(stem.slice(0, Math.max(3, stem.length - 1))) === 0 && tok.length <= w.length + 4 && tok.length >= w.length - 1;   // 짧은 다른 단어(theme 자리에 The)는 아니에요
   }
   // 예문에서 단어(활용형 포함)를 찾아 빈칸으로: {pre, ans, post} 또는 null
   WA.cloze = function (it) {
@@ -146,7 +181,7 @@
   function showLogin(msg) {
     $("#nav").classList.add("hidden");
     $("#main").innerHTML = '<div class="card center"><div style="font-size:64px">🕹️</div><h2>교과서 단어로 노는 MY Word Arcade</h2>' +
-      '<p class="muted">단어 · 문장 · 퍼즐과 배틀<br>1·2학년 교과서 단어로 16가지 게임을 즐겨요!</p>' +
+      '<p class="muted">단어 · 문장 · 퍼즐과 배틀<br>1·2·3학년 교과서 단어로 16가지 게임을 즐겨요!</p>' +
       (msg ? '<p class="err">' + esc(msg) + "</p>" : "") +
       '<div id="gsi" style="display:flex;justify-content:center;margin-top:14px"></div>' +
       '<p class="small muted" style="margin-top:14px">학교 구글 계정(@smy.ms.kr)으로 로그인하세요.</p>' +
@@ -191,6 +226,7 @@
         var i = list.findIndex(function (x) { return x.id === b.id; });
         if (i >= 0) list[i] = b; else list.push(b);   // 같은 id 로 올리면 기본 단어장을 바꿔요
       });
+      list.forEach(WA.link);
       state.banks = list.filter(function (b) { return b.active !== false || state.admin; });
     });
   };
@@ -216,15 +252,18 @@
       });
   }
   function fixSel() {
-    var s = state.sel;
-    if (!WA.bank(s.bank)) {
-      var g = state.me.grade, b = state.banks.filter(function (x) { return x.grade === g; })[0] || state.banks[0];
+    var s = state.sel, g = state.me.grade;
+    if (!WA.bank(s.bank) || (g && s.grade !== g)) {   // 처음이거나 학년이 바뀌었으면 내 학년 단어장부터 보여 줘요
+      s.grade = g;
+      var b = state.banks.filter(function (x) { return x.grade === g; })[0] || state.banks[0];
       s.bank = b ? b.id : ""; s.lessons = [];
     }
     if ([10, 20, 30].indexOf(s.count) < 0) s.count = 10;
   }
   WA.bank = function (id) { return state.banks.filter(function (b) { return b.id === id; })[0]; };
-  WA.lessonsOf = function (b) { var m = {}; (b ? b.words : []).forEach(function (w) { m[w.l] = (m[w.l] || 0) + 1; }); return Object.keys(m).map(Number).sort(function (a, b) { return a - b; }).map(function (l) { return { l: l, n: m[l] }; }); };
+  // 단원별로 같은 단어는 한 번만 센 목록 (뜻이 두 줄이어도 단어는 1개)
+  WA.entries = function (b) { var seen = {}; return (b ? b.words : []).filter(function (w) { var k = w.l + "|" + low(w.w); return seen[k] ? false : (seen[k] = true); }); };
+  WA.lessonsOf = function (b) { var m = {}; WA.entries(b).forEach(function (w) { m[w.l] = (m[w.l] || 0) + 1; }); return Object.keys(m).map(Number).sort(function (a, b) { return a - b; }).map(function (l) { return { l: l, n: m[l] }; }); };
 
   // 지금 고른 단원의 단어들 (review 이면 내 오답 단어)
   WA.pool = function (review) {
@@ -295,7 +334,7 @@
       '<div class="card hero"><h2>' + esc(name) + ' 님, 어떤 단어로 놀아 볼까요? 🎮</h2><p>학년(단어장)과 단원을 고르고 아래에서 게임을 골라요.</p>' +
       (closed ? '<p class="err" style="background:var(--field);border-radius:10px;padding:6px 10px;margin-top:8px">지금은 선생님이 기록 저장을 멈춰 두었어요. 연습은 할 수 있어요.</p>' : "") +
       '<div class="pick"><div><label class="k">📚 단어장</label><div class="chips" id="banks">' +
-      state.banks.map(function (x) { return '<button class="chip' + (x.id === s.bank ? " on" : "") + '" data-b="' + esc(x.id) + '">' + esc(x.name) + " <small>" + x.words.length + "</small></button>"; }).join("") + "</div></div>" +
+      state.banks.map(function (x) { return '<button class="chip' + (x.id === s.bank ? " on" : "") + '" data-b="' + esc(x.id) + '">' + esc(x.name) + " <small>" + WA.entries(x).length + "</small></button>"; }).join("") + "</div></div>" +
       '<div><label class="k">📖 단원 (여러 개 고를 수 있어요)</label><div class="chips" id="lessons"><button class="chip' + (!s.lessons.length ? " on" : "") + '" data-l="all">전체</button>' +
       WA.lessonsOf(b).map(function (x) { return '<button class="chip' + (s.lessons.indexOf(x.l) >= 0 ? " on" : "") + '" data-l="' + x.l + '">' + x.l + "과 <small>" + x.n + "</small></button>"; }).join("") + "</div></div>" +
       '<div><label class="k">🔢 한 판 문제 수</label><div class="chips" id="count">' + [10, 20, 30].map(function (n) { return '<button class="chip' + (s.count === n ? " on" : "") + '" data-c="' + n + '">' + n + "개</button>"; }).join("") + "</div></div></div></div>" +
@@ -399,7 +438,7 @@
     g.start(c);
   }
   WA.wordRow = function (it, right) {
-    return '<div class="witem"><button class="btn sm" data-say="' + esc(WA.main(it)) + '">🔊</button><b>' + esc(it.w) + '</b><span class="m">' + esc(WA.posKo(it)) + " " + esc(WA.ko(it)) + "</span>" +
+    return '<div class="witem"><button class="btn sm" data-say="' + esc(WA.main(it)) + '">🔊</button><b>' + esc(it.w) + '</b><span class="m">' + esc(WA.koAll(it)) + "</span>" +
       (it.ex ? '<span class="small muted" style="flex-basis:100%">' + esc(it.ex) + "</span>" : "") + (right ? '<span class="n">' + right + "</span>" : "") + "</div>";
   };
   WA.bindSpeak = function (el) { $$("[data-say]", el).forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); WA.say(b.dataset.say); }; }); };
